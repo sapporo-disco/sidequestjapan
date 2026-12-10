@@ -5353,6 +5353,13 @@ function startTour(dense,dest,meters){
  var apA=dense[Math.max(0,dense.length-2)],apB=dense[dense.length-1];
  var apDx=apB[0]-apA[0],apDz=apB[1]-apA[1],apLn=Math.hypot(apDx,apDz)||1;
  var stairBottom=[np[0]-apDx/apLn*12,np[1]-apDz/apLn*12];
+ // From JR Sapporo the walk starts on the station's ground floor: out of
+ // the West Gates, past the Iran Karapte statue, to the South Exit and
+ // down the escalator to B1 (owner's photos / johnny88.jp route).
+ var pre=[];
+ if(Math.hypot(dense[0][0]-N.jr[0],dense[0][1]-N.jr[1])<3)
+  pre=JR_PRE.map(function(q){return new THREE.Vector3(q[0],q[1],q[2]);});
+ pre.forEach(function(q){path.push(q);});
  dense.slice(0,-1).forEach(function(p){path.push(new THREE.Vector3(p[0],DEPTH+0.3,p[1]));});
  path.push(new THREE.Vector3(stairBottom[0],DEPTH+0.3,stairBottom[1]));
  path.push(new THREE.Vector3(np[0],0.3,np[1]));
@@ -5371,12 +5378,13 @@ function startTour(dense,dest,meters){
  for(var si=1;si<surf.length;si++)
   path.push(new THREE.Vector3(surf[si][0],0.3,surf[si][1]));
  var pl=pathLens(path),lens=pl.lens,total=pl.total;
- var underLen=0;
- for(var j=1;j<dense.length;j++)underLen+=path[j].distanceTo(path[j-1]);
+ var underLen=0,NP=pre.length;
+ for(var j=1;j<NP+dense.length;j++)underLen+=path[j].distanceTo(path[j-1]);
+ var preLen=0;for(var pj=1;pj<=NP&&pj<path.length;pj++)preLen+=path[pj].distanceTo(path[pj-1]);
  // Smoothed copy for the camera only, so corners never snap the view.
  var camPath=chaikin(path,3),cpl=pathLens(camPath);
  var endTarget=new THREE.Vector3((np[0]+dest.pos[0])/2,0,(np[1]+dest.pos[1])/2);
- var exitArc=underLen+path[dense.length-1].distanceTo(path[dense.length]); // stair bottom -> street
+ var exitArc=underLen+path[NP+dense.length-1].distanceTo(path[NP+dense.length]); // stair bottom -> street
  // Final overview framing: fit departure -> underground -> exit -> hotel.
  var ovAz=AZ0,ovPol=0.94,minX=1e9,maxX=-1e9,minZ=1e9,maxZ=-1e9;
  path.forEach(function(q){minX=Math.min(minX,q.x);maxX=Math.max(maxX,q.x);
@@ -5404,7 +5412,7 @@ function startTour(dense,dest,meters){
    var dd=Math.hypot(mx-gp[0],mz-gp[1]);
    if(dd<bd){bd=dd;best=acc+segL/2;}
    acc+=segL;}
-  if(best!==null&&bd<70)gateArcs.push(best);});
+  if(best!==null&&bd<70)gateArcs.push(best+preLen);});
  var warp=[],wAcc=0,WN=480;
  for(var wi=0;wi<=WN;wi++){
   var wa=underLen*wi/WN,w=1;
@@ -5581,6 +5589,80 @@ var STN_EXITS=[
  {n:9,y:1320,side:1,ja:'ヒューリックスクエア札幌',zh:'Hulic Square札幌'},
  {n:10,y:1335,side:-1,ja:'北海道庁・D-LIFEPLACE札幌ビル',zh:'北海道廳・D-LIFEPLACE'}];
 function stnZ(y){return -760+(y-770)*0.209;}
+// JR Sapporo station ground floor, placed at the start of this map's
+// passage (the underground here is drawn schematically, so the hall sits
+// over the route start rather than over the real station footprint).
+var JR_PRE=[[54,0.3,-905],[90,0.3,-905],[100,0.3,-893],[100,0.3,-879],[100,DEPTH+0.3,-852]];
+function buildJrConcourse(grp){
+ var ja=CFG.lang==='ja';
+ function M(c,o,add){return cMat(new THREE.MeshBasicMaterial({color:c,depthWrite:false,side:THREE.DoubleSide,
+  blending:add?THREE.AdditiveBlending:THREE.NormalBlending}),o===undefined?0.95:o);}
+ function box(w,h,d,x,y,z,mat,ord){var m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat);
+  m.position.set(x,y,z);m.renderOrder=ord||9;grp.add(m);return m;}
+ function plane(w,h,x,y,z,rx,ry,tex,o){var m=new THREE.Mesh(new THREE.PlaneGeometry(w,h),
+  cMat(new THREE.MeshBasicMaterial({map:tex,depthWrite:false,side:THREE.DoubleSide}),o||0.97));
+  m.rotation.set(rx||0,ry||0,0);m.position.set(x,y,z);m.renderOrder=10;grp.add(m);return m;}
+ function sign(w,bg,fg,main,sub,arrow){return canvasTex(1024,Math.round(1024*0.14),function(g){
+  var H=g.canvas.height;g.fillStyle=bg;g.fillRect(0,0,1024,H);
+  g.fillStyle=fg;g.font='800 58px sans-serif';g.textAlign='left';
+  if(arrow){g.font='800 70px sans-serif';g.fillText(arrow,26,H*0.66);g.font='800 58px sans-serif';}
+  g.fillText(main,arrow?120:36,H*0.58,860);
+  if(sub){g.font='600 24px sans-serif';g.fillText(sub,arrow?122:38,H*0.9,860);}});}
+ var X0=40,X1=118,Z0=-918,Z1=-872,H=6.2,cx=(X0+X1)/2,cz=(Z0+Z1)/2;
+ // floor: cream tiles with dark bands (photo of the West Gate concourse)
+ plane(X1-X0,Z1-Z0,cx,0.05,cz,-Math.PI/2,0,canvasTex(512,256,function(g){
+  g.fillStyle='#e2ddd0';g.fillRect(0,0,512,256);g.strokeStyle='rgba(120,115,100,0.35)';g.lineWidth=1;
+  for(var i=0;i<=32;i++){g.beginPath();g.moveTo(i*16,0);g.lineTo(i*16,256);g.stroke();}
+  for(var j=0;j<=16;j++){g.beginPath();g.moveTo(0,j*16);g.lineTo(512,j*16);g.stroke();}
+  g.fillStyle='#4a4d52';[60,72,180,192].forEach(function(y){g.fillRect(0,y,512,6);});}),0.98).renderOrder=6;
+ // ceiling: warm slatted panels with long light lines
+ plane(X1-X0,Z1-Z0,cx,H,cz,Math.PI/2,0,canvasTex(512,256,function(g){
+  g.fillStyle='#d9c28a';g.fillRect(0,0,512,256);
+  for(var y=0;y<256;y+=6){g.fillStyle='#b99d62';g.fillRect(0,y,512,2);}
+  g.fillStyle='#fff6dc';[40,128,216].forEach(function(y){g.fillRect(0,y-3,512,6);});}),0.95);
+ // walls
+ var wall=M(0xe9e5dc,0.9);
+ box(X1-X0,H,0.3,cx,H/2,Z0,wall,7);
+ box(0.3,H,Z1-Z0,X0,H/2,cz,wall,7);box(0.3,H,Z1-Z0,X1,H/2,cz,wall,7);
+ // square columns clad in cream tile
+ for(var c=0;c<4;c++)[-907,-883].forEach(function(z){box(1.6,H,1.6,52+c*20,H/2,z,M(0xd9d3c4),8);});
+ // West Gates: a row of ticket gates facing east, departure boards above
+ for(var k=0;k<8;k++){var gz=-913+k*1.25;box(1.5,1.0,0.28,X0+3,0.5,gz,M(0x9a9894));
+  box(0.3,0.08,0.3,X0+3.7,1.02,gz,M(k%3?0x3fd27a:0xff5a4a,0.95,true));}
+ plane(10,1.4,X0+3.2,4.6,-909,0,Math.PI/2,canvasTex(1024,144,function(g){
+  g.fillStyle='#111';g.fillRect(0,0,1024,144);
+  for(var r=0;r<3;r++)for(var c2=0;c2<4;c2++){g.fillStyle=c2===0?'#3fd27a':'#ffb000';
+   g.fillRect(20+c2*250,22+r*40,c2===0?90:200,18);}}));
+ plane(9,1.0,X0+3.3,3.5,-901,0,Math.PI/2,sign(9,'#f2d21b','#1d1d1d',ja?'← 西改札口':'← 西剪票口','West Gates  JR'));
+ // Iran Karapte statue in front of the West Gates (marker, not a likeness)
+ box(3.2,0.9,3.2,62,0.45,-905,M(0x2a2a2c));
+ box(0.9,3.6,0.9,62,2.7,-905,M(0xb08a5e));
+ plane(5,0.8,62,5.0,-905,0,-Math.PI/2,sign(5,'#2a2622','#f4ecd8',ja?'イランカラプテ像':'Irankarapte像','Welcome statue'));
+ // JR ticket office sign (photo: 西みどりの窓口)
+ plane(7,0.9,80,4.4,Z0+0.2,0,0,sign(7,'#1a6b3a','#ffffff',ja?'西みどりの窓口':'西綠色窗口','JR ticket office'));
+ // South Exit: glass front, daylight beyond
+ for(var d=0;d<8;d++){var gx=86+d*4;box(0.15,H,0.15,gx,H/2,Z1,M(0x8e8c88),9);}
+ box(32,H,0.1,102,H/2,Z1,M(0xdff0ff,0.35),8);
+ plane(10,1.0,100,5.2,Z1-0.3,0,Math.PI,sign(10,'#f2d21b','#1d1d1d',ja?'南口  大通公園・すすきの方面':'南口  大通公園・薄野方向','South Exit'));
+ // Myomu (white sculpture at the South Exit): marker only
+ box(4.2,0.5,1.6,111,0.25,-883,M(0xd8d4cc));
+ box(3.6,3.0,1.2,111,2.0,-883,M(0xf4f2ee));
+ plane(5,0.8,111,4.4,-883,0,Math.PI,sign(5,'#2a2622','#f4ecd8',ja?'白いオブジェ「妙夢」':'白色雕塑「妙夢」','Meeting point'));
+ // escalator down to B1 (subway, Esta, Apia)
+ var top=[100,0,-879],bot=[100,DEPTH,-852];
+ var run=Math.hypot(bot[2]-top[2],bot[1]-top[1]),ang=Math.atan2(top[1]-bot[1],bot[2]-top[2]);
+ [-1.4,1.4].forEach(function(o){
+  var e=box(1.2,0.6,run,100+o,(top[1]+bot[1])/2-0.2,(top[2]+bot[2])/2,M(0x7c7f84),9);e.rotation.x=ang;
+  var r=box(0.15,0.9,run,100+o+(o>0?0.7:-0.7),(top[1]+bot[1])/2+0.6,(top[2]+bot[2])/2,M(0x2d2f33),9);r.rotation.x=ang;});
+ box(5.4,0.1,6,100,0.06,-876,M(0x202226),8); // floor opening
+ plane(10,1.0,100,4.2,-881,0,Math.PI,sign(10,'#1c2a3a','#ffffff',ja?'地下鉄 南北線・東豊線　アピア':'地鐵 南北線・東豐線　APIA','↓',''));
+ // red route line on the station floor and the escalator
+ var red=M(0xe00012,0.95);
+ for(var q=1;q<JR_PRE.length;q++){var a=JR_PRE[q-1],b=JR_PRE[q];
+  var dx=b[0]-a[0],dy=b[1]-a[1],dz=b[2]-a[2],L=Math.hypot(dx,dy,dz);
+  var seg=box(2.6,0.06,L,(a[0]+b[0])/2,(a[1]+b[1])/2-0.15,(a[2]+b[2])/2,red,10);
+  seg.rotation.order='YXZ';seg.rotation.y=Math.atan2(dx,dz);seg.rotation.x=-Math.atan2(dy,Math.hypot(dx,dz));}
+}
 function buildSapporoConcourse(grp,pts,tags,halfW){
  var on=false;for(var i=0;i<pts.length;i++)if(tags[i]==='sapporoConc')on=true;
  if(!on)return;
@@ -6770,6 +6852,7 @@ function buildCorridor(dense,segTags){
  buildChikahoPlazas(grp,pts,tags);
  buildChikahoExits(grp,pts,tags,halfW);
  buildSapporoConcourse(grp,pts,tags,halfW);
+ if(Math.hypot(pts[0][0]-N.jr[0],pts[0][1]-N.jr[1])<3)buildJrConcourse(grp);
  buildEntrances(grp,pts);
  buildGates(grp,pts);
  buildDeptEntrances(grp,pts);
@@ -7701,7 +7784,7 @@ function animate(){
     tour.fov=58;
     // walking eye level inside the passage: eyes about 1.6 m above
     // the floor, signs overhead, arrow at foot level ahead
-    st.target.y=DEPTH+1.6+Math.sin(t*7)*0.04;
+    st.target.y=tourPoint(arc).pos.y-0.3+1.6+Math.sin(t*7)*0.04;
     // No sideways shift toward the gates: the camera stays on the
     // passage centre line and the gates pass by on the side, at a
     // distance where the sign and machines read without wall-filling.
