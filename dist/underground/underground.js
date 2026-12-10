@@ -5277,9 +5277,14 @@ var CHIKAHO_DOORS=[ // building entrances off the passage (direct links)
  {z:-340,side:-1,ja:'札幌グランドホテル',zh:'札幌格蘭大飯店'},
  {z:-270,side:-1,ja:'札幌ノースプラザ',zh:'札幌North Plaza'}];
 // Skylights (owner's photos): rectangular light wells in the middle of
-// the ceiling, long side with the passage. Their exact places are not
-// published; one is set mid-block between each pair of crossings.
-var CHIKAHO_SKY=[-572,-436,-306,-205];
+// the ceiling, long side with the passage, set at equal intervals along
+// the walkway (owner, 2026-12-10). The interval is not published:
+// 43m here (every fourth column bay), skipping the intersection plazas.
+var CHIKAHO_SKY=(function(){var a=[];
+ for(var z=-615;z<=-120;z+=43){
+  if(CHIKAHO_PLAZAS.some(function(pl){return Math.abs(pl.z-z)<18;}))continue;
+  a.push(z);}
+ return a;})();
 function buildChikahoExits(grp,pts,tags,halfW){
  var ja=CFG.lang==='ja';
  var skyMat=cMat(new THREE.MeshBasicMaterial({map:canvasTex(128,256,function(g){
