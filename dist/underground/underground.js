@@ -6,6 +6,7 @@
 (function(){
 'use strict';
 var CFG=window.UG_CFG||{}, S=Object.assign({},CFG.strings||{},CFG), qp=new URLSearchParams(location.search);
+if(!S.sapporoConc)S.sapporoConc=S.stSapporo||(CFG.lang==='ja'?'さっぽろ駅':'札幌站（地鐵）');
 var DEPTH=-16; // exaggerated underground depth for legibility
 var AZ0=0.184+Math.PI; // camera north of the city: Sapporo Station in the foreground, Susukino beyond (grid stays straight)
 
@@ -53,7 +54,7 @@ function pickExit(dest){
  return best;}
 function exitPointOf(dest){return dest._exit?[dest._exit.x,dest._exit.z]:N[exitNodeOf(dest)];}
 var SEG_NAME={ // segment label key by edge
- 'jr-apia':'apia','apia-sapporoSta':'apia','sapporoSta-k3':'chikaho','k3-k2':'chikaho',
+ 'jr-apia':'apia','apia-sapporoSta':'sapporoConc','sapporoSta-k3':'chikaho','k3-k2':'chikaho',
  'k2-k1':'chikaho','k1-odori':'chikaho','odori-odoriW':'odoriSta','odori-aurora3':'aurora',
  'aurora3-aurora2':'aurora','aurora2-aurora1':'aurora','odori-nan1':'pole','nan1-nan2':'pole',
  'nan2-tanuki':'pole','tanuki-nan3':'pole','nan3-susukino':'pole',
@@ -5530,6 +5531,9 @@ function wallRibbon(pts,offset,y0,y1,mat){
 var SEG_STYLE={
  apia:{half:7,wall:'#4a3b2c',floorA:'#8a7a63',floorB:'#6e5f4c',ceil:'#2c2620',shop:1,sign:['#c8552e','#2e6e8e','#c8a028','#5e8e4e','#8e4e7a']},
  // Chi-ka-ho: 20m wide = 12m walkway + 4m rest space each side (official)
+ // Namboku Line Sapporo station concourse (official station map + owner's
+ // photos): wide, white slatted ceiling, white round columns, cream floor
+ sapporoConc:{half:15,wall:'#ece8df',floorA:'#d9d1bf',floorB:'#cfc6b2',ceil:'#e8e5de',shop:0,chikaho:1,stn:1,sign:['#2f6f9e','#3e8a6a','#c89a2a']},
  chikaho:{half:10,wall:'#ebe3d4',floorA:'#c9bfae',floorB:'#c1b6a4',ceil:'#ddd5c6',shop:0,chikaho:1,sign:['#2f6f9e','#c8553a','#3e8a6a','#c89a2a','#7a5a9e']},
  aurora:{half:6.5,wall:'#54483a',floorA:'#97836a',floorB:'#7a6852',ceil:'#2e2a24',shop:1,sign:['#b85a30','#386e7a','#c09a30','#6e8a4e']},
  pole:{half:5.5,wall:'#4c4238',floorA:'#8f7c62',floorB:'#71614c',ceil:'#2a2622',shop:1,sign:['#c04a3a','#2e7a8e','#c8a028','#5e8e5e','#7a5a9e']},
@@ -5552,6 +5556,106 @@ function chikahoSignTex(st,ex){
   g.fillStyle='#2e9e5e';g.fillRect(300,30,64,64);g.fillStyle='#2f6fd0';g.fillRect(372,30,64,64);
   g.fillStyle='#ffffff';g.font='700 34px sans-serif';g.fillText(ja?'地下鉄':'地鐵',456,74);
   if(ex){g.fillStyle='#d9e05a';g.font='800 50px sans-serif';g.fillText(ex,1420,80);}});}
+// Station wall: white panels, lit ad boxes, a band of route colours.
+function stationWallTex(st){
+ return canvasTex(1024,256,function(g){
+  g.fillStyle=st.wall;g.fillRect(0,0,1024,256);
+  g.fillStyle='rgba(0,0,0,0.12)';for(var q=0;q<=16;q++)g.fillRect(q*64,0,2,256);
+  for(var b=0;b<4;b++){var x=b*256;
+   if(b%2===0){g.fillStyle='#f8f6f0';g.fillRect(x+48,40,160,140);
+    var gr=g.createLinearGradient(x+56,48,x+200,172);gr.addColorStop(0,st.sign[b%st.sign.length]);
+    gr.addColorStop(1,'#f2ead8');g.fillStyle=gr;g.fillRect(x+56,48,144,124);}}
+  g.fillStyle='#2e9e5e';g.fillRect(0,206,1024,8);g.fillStyle='#3a7bd5';g.fillRect(0,214,1024,8);
+  g.fillStyle='#a8a39a';g.fillRect(0,236,1024,20);});}
+// Namboku Line Sapporo station concourse, laid out from the official
+// station map (Sapporo City Transportation Bureau, sent by the owner
+// 2026-12-10). Map pixels -> this map: z=-760+(y-770)*0.209 (exit 2 at
+// the north end, exit 11 = start of Chi-ka-ho at the south end),
+// x=100+(x-320)*0.209. Exits 4/5 are closed since 2024-08-03 (map note).
+var STN_EXITS=[
+ {n:3,y:935,side:-1,ja:'北4条西4丁目 伊藤・加藤共同ビル',zh:'北4條西4丁目'},
+ {n:6,y:990,side:-1,ja:'北4条西4丁目 伊藤ビル',zh:'北4條西4丁目 伊藤大樓'},
+ {n:8,y:1095,side:-1,ja:'札幌国際ビル・北海道林業会館',zh:'札幌國際大樓'},
+ {n:4,y:930,side:1,ja:'閉鎖中（2024年8月3日から）',zh:'封閉中（2024年8月3日起）',closed:1},
+ {n:5,y:1000,side:1,ja:'閉鎖中（2024年8月3日から）',zh:'封閉中（2024年8月3日起）',closed:1},
+ {n:9,y:1320,side:1,ja:'ヒューリックスクエア札幌',zh:'Hulic Square札幌'},
+ {n:10,y:1335,side:-1,ja:'北海道庁・D-LIFEPLACE札幌ビル',zh:'北海道廳・D-LIFEPLACE'}];
+function stnZ(y){return -760+(y-770)*0.209;}
+function buildSapporoConcourse(grp,pts,tags,halfW){
+ var on=false;for(var i=0;i<pts.length;i++)if(tags[i]==='sapporoConc')on=true;
+ if(!on)return;
+ var ja=CFG.lang==='ja';
+ function halfAt(z){var best=null,bd=1e9;
+  for(var i=0;i<pts.length;i++){if(tags[i]!=='sapporoConc'&&tags[i]!=='chikaho')continue;
+   var d=Math.abs(pts[i][1]-z)+Math.abs(pts[i][0]-100);if(d<bd){bd=d;best=i;}}
+  return best===null||bd>16?15:halfW[best];}
+ function M(c,o,add){return cMat(new THREE.MeshBasicMaterial({color:c,depthWrite:false,side:THREE.DoubleSide,
+  blending:add?THREE.AdditiveBlending:THREE.NormalBlending}),o===undefined?0.95:o);}
+ function box(w,h,d,x,y,z,mat,ord){var m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat);
+  m.position.set(x,y,z);m.renderOrder=ord||9;grp.add(m);return m;}
+ function plate(w,h,x,y,z,ry,tex){var m=new THREE.Mesh(new THREE.PlaneGeometry(w,h),
+  cMat(new THREE.MeshBasicMaterial({map:tex,depthWrite:false,side:THREE.DoubleSide}),0.98));
+  m.position.set(x,y,z);m.rotation.y=ry;m.renderOrder=11;grp.add(m);return m;}
+ function blackSign(main,sub,num){return canvasTex(1024,128,function(g){
+  g.fillStyle='#14161a';g.fillRect(0,0,1024,128);
+  if(num){g.fillStyle='#d9e05a';g.font='800 44px sans-serif';g.textAlign='left';g.fillText('出口',24,66);
+   g.font='600 20px sans-serif';g.fillText('Exit',26,100);g.font='800 92px sans-serif';g.fillText(String(num),120,100);}
+  g.fillStyle='#ffffff';g.textAlign='left';g.font='800 50px sans-serif';g.fillText(main,num?250:40,70,num?740:940);
+  if(sub){g.font='600 26px sans-serif';g.fillStyle='#c8ccd2';g.fillText(sub,num?252:42,108,num?740:940);}});}
+ var grey=M(0x9a9894),dark=M(0x3a3a3c),step=M(0xcfc9bc),glass=M(0xbfd8e6,0.35);
+ // ticket gates: north gate (east side) and south gate (west side)
+ [[stnZ(848),1,ja?'南北線 北改札口':'南北線 北剪票口'],[stnZ(1215),-1,ja?'南北線 南改札口':'南北線 南剪票口']].forEach(function(gt){
+  var z=gt[0],sd=gt[1],x0=100+sd*7.5;
+  for(var k=0;k<6;k++){var gx=x0+sd*k*1.05;
+   box(0.28,1.0,1.6,gx,DEPTH+0.5,z,grey);
+   var lt=box(0.3,0.08,0.3,gx,DEPTH+1.02,z-0.6,M(k%2?0x3fd27a:0xff5a4a,0.95,true));}
+  box(6.6,0.5,0.2,x0+sd*2.6,DEPTH+2.9,z,dark);
+  plate(6.4,0.6,x0+sd*2.6,DEPTH+2.9,z-0.12,0,blackSign(gt[2],'Namboku Line ticket gate'));
+  plate(6.4,0.6,x0+sd*2.6,DEPTH+2.9,z+0.12,Math.PI,blackSign(gt[2],'Namboku Line ticket gate'));});
+ // exits along the concourse walls
+ STN_EXITS.forEach(function(ex){
+  var z=stnZ(ex.y),hw=halfAt(z),wx=100+ex.side*(hw+0.3),ry=ex.side>0?-Math.PI/2:Math.PI/2;
+  box(0.2,4.2,5.2,wx+ex.side*0.15,DEPTH+2.1,z,dark,8);
+  if(ex.closed){box(0.3,3.6,4.8,wx-ex.side*0.1,DEPTH+1.8,z,M(0xd8d4cc),9);}
+  else for(var k=0;k<7;k++)box(1.0,0.28,4.4,wx+ex.side*(0.6+k*0.9),DEPTH+0.2+k*0.55,z,step,9);
+  plate(5.2,1.3,wx-ex.side*0.05,DEPTH+4.6,z,ry,blackSign(ja?ex.ja:ex.zh,'',ex.n));});
+ // exit 2 at the north end: stairs up to Apia / JR Sapporo
+ var e2=blackSign(ja?'アピア・JR札幌駅・中央郵便局':'APIA・JR札幌站・中央郵局','',2);
+ [0,Math.PI].forEach(function(r){var pm=plate(9,1.1,100,DEPTH+4.4,stnZ(770)+0.5+(r?-0.05:0.05),r,e2);
+  pm.material.side=THREE.FrontSide;});
+ // Ainu culture space (purple on the map) on the west side
+ var az0=stnZ(1000),az1=stnZ(1130),ax=100-11.5;
+ box(0.2,3.4,az1-az0,ax-2.2,DEPTH+1.7,(az0+az1)/2,M(0x6e3f8e,0.9),8);
+ box(4.4,0.1,az1-az0,ax,DEPTH+0.22,(az0+az1)/2,M(0x8a5aa8,0.35,true),8);
+ plate(5,0.9,ax+2.3,DEPTH+3.6,(az0+az1)/2,Math.PI/2,canvasTex(512,96,function(g){
+  g.fillStyle='#4a2a66';g.fillRect(0,0,512,96);g.fillStyle='#ffffff';g.font='800 44px sans-serif';
+  g.textAlign='center';g.fillText(ja?'アイヌ空間':'愛奴文化空間',256,62);}));
+ // passage east to the Toho Line (map: from beside the south gate)
+ var tz=stnZ(1248),thw=halfAt(tz),tx=100+thw;
+ box(30,0.2,6,tx+15,DEPTH+0.12,tz,M(0xcfc6b2),7);
+ box(30,0.2,6,tx+15,DEPTH+4.2,tz,M(0xe2ded6),7);
+ box(30,4.2,0.2,tx+15,DEPTH+2.1,tz-3,M(0xece8df),7);box(30,4.2,0.2,tx+15,DEPTH+2.1,tz+3,M(0xece8df),7);
+ plate(6,0.7,tx+0.2,DEPTH+4.5,tz,-Math.PI/2,blackSign(ja?'東豊線 370m先':'東豐線 370m','Toho Line'));
+ // wooden columns with blue light at their feet and seats, between the
+ // south gate and exit 11 (owner's photo), west side
+ var wood=cMat(new THREE.MeshBasicMaterial({map:canvasTex(64,128,function(g){
+   g.fillStyle='#b9894f';g.fillRect(0,0,64,128);
+   for(var v=0;v<64;v+=8){g.fillStyle=v%16?'#a8763f':'#c99a5f';g.fillRect(v,0,4,128);}
+   g.fillStyle='rgba(60,40,20,0.4)';for(var h=0;h<128;h+=32)g.fillRect(0,h,64,2);}),depthWrite:false}),0.97);
+ for(var c=0;c<3;c++){var cz=stnZ(1270)+c*5,cx=100-9;
+  var col=new THREE.Mesh(new THREE.CylinderGeometry(0.75,0.75,4.2,14),wood);
+  col.position.set(cx,DEPTH+2.1,cz);col.renderOrder=9;grp.add(col);
+  var glow=new THREE.Mesh(new THREE.CylinderGeometry(0.85,0.85,0.18,14),M(0x3a6cff,0.9,true));
+  glow.position.set(cx,DEPTH+0.12,cz);glow.renderOrder=9;grp.add(glow);
+  box(1.8,0.45,0.6,cx-2.2,DEPTH+0.45,cz,M(0xb08a5e));}
+ // exit 11 glass doors across the passage = start of Chi-ka-ho
+ var gz=stnZ(1345),ghw=10;
+ for(var d=-4;d<=4;d++){var gx2=100+d*2.3;
+  if(Math.abs(d)<=1)continue; // doors held open in the middle
+  var gp=new THREE.Mesh(new THREE.PlaneGeometry(2.2,2.9),glass);gp.position.set(gx2,DEPTH+1.45,gz);gp.renderOrder=10;grp.add(gp);
+  box(0.12,3.0,0.12,gx2+1.15,DEPTH+1.5,gz,grey,10);}
+ plate(ghw*2-2,0.9,100,DEPTH+3.4,gz-0.1,Math.PI,blackSign(ja?'札幌駅前通地下歩行空間 大通・すすきの方面':'札幌站前通地下步行空間 大通・薄野方向','Sapporo Ekimae-dori Underground Walkway',11));
+}
 function chikahoWallTex(st){
  // light wall panels with lit poster boxes, digital signage and the
  // glass doors of the buildings that connect along the passage
@@ -5587,6 +5691,7 @@ function chikahoWallTex(st){
   g.fillStyle='#9c968a';g.fillRect(0,236,1024,20);   // skirting
  });}
 function shopWallTex(st){
+ if(st.stn)return stationWallTex(st);
  if(st.chikaho)return chikahoWallTex(st);
  return canvasTex(1024,256,function(g){
   g.fillStyle=st.wall;g.fillRect(0,0,1024,256);
@@ -6599,8 +6704,9 @@ function buildCorridor(dense,segTags){
     if(chk){ // round pale column; bench in the rest space every other bay
      var cp=new THREE.Mesh(new THREE.CylinderGeometry(0.6,0.6,pilH,14),chkPillar);
      cp.position.set(px+nx*off,DEPTH+pilH/2,pz+nz*off);cp.renderOrder=9;grp.add(cp);
+     if(!m.st.stn){
      var rb=new THREE.Mesh(new THREE.CylinderGeometry(0.615,0.615,0.22,14),chkRed);
-     rb.position.set(px+nx*off,DEPTH+pilH*0.72,pz+nz*off);rb.renderOrder=9;grp.add(rb);
+     rb.position.set(px+nx*off,DEPTH+pilH*0.72,pz+nz*off);rb.renderOrder=9;grp.add(rb);}
      var ring=new THREE.Mesh(new THREE.CylinderGeometry(0.66,0.66,0.32,14),chkRing);
      ring.position.set(px+nx*off,DEPTH+0.16,pz+nz*off);ring.renderOrder=9;grp.add(ring);
      if((j*3+(side>0?1:0))%4===0){ // poster wrap, as on many columns in the photos
@@ -6663,6 +6769,7 @@ function buildCorridor(dense,segTags){
   }});
  buildChikahoPlazas(grp,pts,tags);
  buildChikahoExits(grp,pts,tags,halfW);
+ buildSapporoConcourse(grp,pts,tags,halfW);
  buildEntrances(grp,pts);
  buildGates(grp,pts);
  buildDeptEntrances(grp,pts);
