@@ -1700,6 +1700,45 @@ fetch('/sky/city2.json').then(function(r){return r.json();}).then(function(city)
    if(best&&bd<80){
     adj[best[0]].push([best[1],bd]);adj[best[1]].push([best[0],bd]);
     segs.push(best);}});
+  // OSM centrelines also cross WITHOUT a shared node at real junctions
+  // (divided avenues, the Sosei river bridges). Without splitting, the
+  // east-side hotels routed 2 km around through buildings. Split every
+  // segment at its crossings and rebuild adjacency (135-hotel audit).
+  (function splitCrossings(){
+   var grid={},splits={};
+   segs.forEach(function(sg,si){
+    var A=nodes[sg[0]],B=nodes[sg[1]];
+    for(var gx=Math.floor(Math.min(A[0],B[0])/60);gx<=Math.floor(Math.max(A[0],B[0])/60);gx++)
+     for(var gz=Math.floor(Math.min(A[1],B[1])/60);gz<=Math.floor(Math.max(A[1],B[1])/60);gz++){
+      var k=gx+','+gz;(grid[k]=grid[k]||[]).push(si);}});
+   var seenPair={};
+   Object.keys(grid).forEach(function(k){
+    var lst=grid[k];
+    for(var i=0;i<lst.length;i++)for(var j=i+1;j<lst.length;j++){
+     var a=Math.min(lst[i],lst[j]),b=Math.max(lst[i],lst[j]),pk=a+'_'+b;
+     if(seenPair[pk])continue;seenPair[pk]=1;
+     var A=nodes[segs[a][0]],B=nodes[segs[a][1]];
+     var C=nodes[segs[b][0]],D=nodes[segs[b][1]];
+     var vx=B[0]-A[0],vz=B[1]-A[1],wx=D[0]-C[0],wz=D[1]-C[1];
+     var den=vx*wz-vz*wx;if(Math.abs(den)<1e-9)return;
+     var t=((C[0]-A[0])*wz-(C[1]-A[1])*wx)/den;
+     var u=((C[0]-A[0])*vz-(C[1]-A[1])*vx)/den;
+     if(t>0.001&&t<0.999&&u>0.001&&u<0.999){
+      var p=[A[0]+vx*t,A[1]+vz*t];
+      (splits[a]=splits[a]||[]).push([t,p]);
+      (splits[b]=splits[b]||[]).push([u,p]);}}});
+   adj=nodes.map(function(){return[];});
+   segs.forEach(function(sg,si){
+    var mid=(splits[si]||[]).sort(function(x,y){return x[0]-y[0];});
+    var ids=[sg[0]];
+    mid.forEach(function(m){ids.push(nodeId(m[1]));});
+    ids.push(sg[1]);
+    for(var i=1;i<ids.length;i++){
+     var x=ids[i-1],y=ids[i];
+     if(x===y)continue;
+     var d=Math.hypot(nodes[y][0]-nodes[x][0],nodes[y][1]-nodes[x][1]);
+     adj[x].push([y,d]);adj[y].push([x,d]);}});
+  })();
   roadGraph={nodes:nodes,adj:adj,segs:segs};
  })();
  // Roads must read at a glance: near-black asphalt, bright snow sidewalks,
@@ -5856,7 +5895,7 @@ flushBatches(); // trees, median, lamps, park furniture -> instanced
 var routeGroup=new THREE.Group();scene.add(routeGroup);
 var pulse=null,pulsePts=[],pulseLen=0,routeActive=false;
 var revealMeshes=[],surfaceParts=[],tour=null,fadingRoutes=[];
-var shaftPart=null,surfLine=null,surfLineCount=41,surfCase=null,surfCaseCount=0,surfChev=null,surfChevCount=0,ugChev=null,ugChevCount=0,destPinParts=[],destPinMark=[],exitRing=null,bigExitLabel=null,routeHalo=null,routeLine=null;
+var shaftPart=null,surfLine=null,surfLineCount=41,surfCase=null,surfCaseCount=0,surfChev=null,surfChevCount=0,surfGhost=null,surfGhostCount=0,ugChev=null,ugChevCount=0,destPinParts=[],destPinMark=[],exitRing=null,bigExitLabel=null,routeHalo=null,routeLine=null;
 var corridorMats=[],corridorFade=0,corridorTarget=0,labelDim=1;
 function smooth01(x){x=Math.max(0,Math.min(1,x));return x*x*x*(x*(x*6-15)+10);}
 // No cuts: the old route fades out while the camera keeps moving.
@@ -5870,7 +5909,7 @@ function clearRoute(){
   fadingRoutes.push({group:old,t:0});
   routeGroup=new THREE.Group();scene.add(routeGroup);}
  pulse=null;pulsePts=[];routeActive=false;revealMeshes=[];surfaceParts=[];tour=null;
- shaftPart=null;surfLine=null;surfCase=null;surfChev=null;ugChev=null;destPinParts=[];destPinMark=[];exitRing=null;routeHalo=null;routeLine=null;corridorMats=[];corridorTarget=0;}
+ shaftPart=null;surfLine=null;surfCase=null;surfChev=null;surfGhost=null;ugChev=null;destPinParts=[];destPinMark=[];exitRing=null;routeHalo=null;routeLine=null;corridorMats=[];corridorTarget=0;}
 function subdivide(pts,step){
  var out=[pts[0]];
  for(var i=1;i<pts.length;i++){
@@ -5890,6 +5929,8 @@ function setReveal(frac,surfFrac){
   surfCase.geometry.setDrawRange(0,Math.floor(surfCaseCount*Math.max(0,Math.min(1,sf))/3)*3);}
  if(surfChev){surfChev.visible=sf>0.01;
   surfChev.geometry.setDrawRange(0,Math.floor(surfChevCount*Math.max(0,Math.min(1,sf))/3)*3);}
+ if(surfGhost){surfGhost.visible=sf>0.01;
+  surfGhost.geometry.setDrawRange(0,Math.floor(surfGhostCount*Math.max(0,Math.min(1,sf))/3)*3);}
  if(ugChev){var uf=Math.max(0,Math.min(1,frac));ugChev.visible=uf>0.01;
   ugChev.geometry.setDrawRange(0,Math.floor(ugChevCount*uf/3)*3);}
  var pinF=smooth01((sf-0.65)/0.35);
@@ -5967,13 +6008,19 @@ function surfaceRoute(a,b){
  if(endNode<0)return[a,[a[0],b[1]],b];
  var pts=[],c=endNode;
  while(c>=0){pts.unshift(nodes[c]);c=prev[c];}
- var out=[a,sa.point];
+ // Stubs stop at the building edge, never run to the centre through
+ // the building (hotel centre can be 30-130 m from the street).
+ function stubEnd(from,to,dist){
+  if(dist<=16)return to;
+  var f=Math.min(dist-14,30)/dist;
+  return [from[0]+(to[0]-from[0])*f,from[1]+(to[1]-from[1])*f];}
+ var out=[stubEnd(sa.point,a,sa.dist),sa.point];
  pts.forEach(function(p){
   var last=out[out.length-1];
   if(Math.hypot(p[0]-last[0],p[1]-last[1])>2)out.push(p);});
  if(Math.hypot(sb.point[0]-out[out.length-1][0],
     sb.point[1]-out[out.length-1][1])>2)out.push(sb.point);
- out.push(b);
+ out.push(stubEnd(sb.point,b,sb.dist));
  // drop near-collinear points so corners read as street turns, but
  // keep the deviation under ~1m so the band never leaves the road
  var simp=[out[0]];
@@ -7608,7 +7655,7 @@ function buildTohoOdori(grp,pts,tags){
   tex(ja?'東西線 バスセンター前方面':'東西線 往巴士中心前','Tozai Line · B2','#e8862e',' ↓'));}
 // White direction triangles laid on the red route band, in travel order
 // (index order = arc order, so setReveal can uncover them progressively).
-function routeChevrons(dense,step,y,w,len){
+function routeChevrons(dense,step,y,w,len,depthTest){
  var pos=[],idx=[],acc=0,next=step*0.6;
  for(var i=1;i<dense.length;i++){
   var a=dense[i-1],b=dense[i],d=Math.hypot(b[0]-a[0],b[1]-a[1]);
@@ -7626,7 +7673,7 @@ function routeChevrons(dense,step,y,w,len){
  g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));
  g.setIndex(idx);
  var m=new THREE.Mesh(g,new THREE.MeshBasicMaterial({color:0xffffff,
-  transparent:true,opacity:0.95,depthWrite:false,depthTest:false,side:THREE.DoubleSide}));
+  transparent:true,opacity:0.95,depthWrite:false,depthTest:depthTest!==false,side:THREE.DoubleSide}));
  m.material.userData.baseOpacity=0.95;
  return m;}
 function drawRoute(startKey,dest){
@@ -7675,7 +7722,7 @@ function drawRoute(startKey,dest){
  var line=ribbon(dense,2.8,DEPTH+0.28,new THREE.MeshBasicMaterial({color:0xe60012,transparent:true,depthWrite:false,depthTest:false,side:THREE.DoubleSide}));
  line.material.userData.baseOpacity=1;
  line.renderOrder=10;ugg.add(line);routeLine=line;
- ugChev=routeChevrons(dense,55,DEPTH+0.38,1.9,3.0);
+ ugChev=routeChevrons(dense,55,DEPTH+0.38,1.9,3.0,false);
  ugChevCount=ugChev.geometry.index?ugChev.geometry.index.count:0;
  ugChev.renderOrder=11;ugg.add(ugChev);
  revealMeshes=[halo,line].map(function(m){
@@ -7692,13 +7739,20 @@ function drawRoute(startKey,dest){
  var surfDense=subdivide(surfRoute,6);
  // surface route: solid thick dark-red band with white casing and white
  // direction triangles (the old 1.1m dashed line was unreadable).
+ // faint ghost so the route still reads behind buildings, while the
+ // solid band is occluded by them (never painted over roofs)
+ surfGhost=ribbon(surfDense,5.6,2.1,new THREE.MeshBasicMaterial({color:0xe60012,
+  transparent:true,opacity:0.28,depthWrite:false,depthTest:false,side:THREE.DoubleSide}));
+ surfGhost.material.userData.baseOpacity=0.28;
+ surfGhostCount=surfGhost.geometry.index.count;
+ surfGhost.renderOrder=12;routeGroup.add(surfGhost);
  surfCase=ribbon(surfDense,7.6,2.0,new THREE.MeshBasicMaterial({color:0xffffff,
-  transparent:true,opacity:0.95,depthWrite:false,depthTest:false,side:THREE.DoubleSide}));
+  transparent:true,opacity:0.95,depthWrite:false,side:THREE.DoubleSide}));
  surfCase.material.userData.baseOpacity=0.95;
  surfCaseCount=surfCase.geometry.index.count;
  surfCase.renderOrder=13;routeGroup.add(surfCase);
  var surf=ribbon(surfDense,5.6,2.2,new THREE.MeshBasicMaterial({color:0xe60012,
-  transparent:true,depthWrite:false,depthTest:false,side:THREE.DoubleSide}));
+  transparent:true,depthWrite:false,side:THREE.DoubleSide}));
  surf.material.userData.baseOpacity=1;
  surfLineCount=surf.geometry.index.count;
  surf.renderOrder=14;routeGroup.add(surf);surfLine=surf;
@@ -8270,7 +8324,7 @@ function showRoute(){
  var elE=document.createElement('div');elE.className='lab bigexit';
  elE.textContent=exitText;
  elE.style.opacity='0';labelLayer.appendChild(elE);bigExitLabel.el=elE;labels.push(bigExitLabel);
- destLabel={el:null,x:curDest.pos[0],y:Math.max(12,Math.min(34,(curDest._h||36)*0.5)),z:curDest.pos[1]};
+ destLabel={el:null,x:curDest.pos[0],y:Math.max(20,Math.min(64,(curDest._h||36)+4)),z:curDest.pos[1]};
  var el2=document.createElement('div');el2.className='lab dest';
  el2.textContent=(CFG.destNames||{})[curDest.id]||curDest.id;
  el2.style.opacity=animateTour?'0':'1';
