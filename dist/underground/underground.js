@@ -2255,8 +2255,67 @@ function gridP(cx,cz,lx,lz){
   var towerTop=bay(64,48,4,4.5,function(g,w,h){g.fillStyle='#3c566e';g.fillRect(0,0,w,h);
    g.fillStyle='#c9d3dc';g.fillRect(0,0,3,h);g.fillRect(0,0,w,3);});
   var deck={color:0x7c8794};
-  // Daimaru (west wing)
-  block(-120,-30,-1415,-1342,0,51,stone,stone,stone,0xdfe5ea);
+  // Daimaru (west wing), from the owner's photos: warm brown stone with
+  // tall paired windows, cream arcade of arches on the two lower floors,
+  // cream top band, a round glass tower on the south-east corner (a bit
+  // higher, DAIMARU in teal at the top, cream cap), the green round logo
+  // on cream panels either side of it, and long banners beside it.
+  (function daimaru(){
+   var ja=CFG.lang==='ja';
+   var wall=bay(96,96,6,4.5,function(g,w,h){g.fillStyle='#9c8672';g.fillRect(0,0,w,h);
+    g.fillStyle='#b19b86';g.fillRect(0,0,6,h);g.fillRect(w-6,0,6,h);       // pilaster edges
+    [[22,0],[52,1]].forEach(function(o,i){var x=o[0];
+     g.fillStyle='#e6dccd';g.fillRect(x-3,10,26,74);                       // light frame
+     g.fillStyle=i?'#3e4f5e':'#2f4050';g.fillRect(x,13,9,68);g.fillRect(x+11,13,9,68);
+     g.fillStyle='rgba(255,214,150,0.55)';g.fillRect(x,13,9,68);});
+    g.fillStyle='#8c7764';g.fillRect(0,88,w,8);});
+   var arch=bay(128,96,8,10,function(g,w,h){g.fillStyle='#e9e1d3';g.fillRect(0,0,w,h);
+    g.fillStyle='#53636f';g.beginPath();g.moveTo(16,h);g.lineTo(16,44);g.arc(64,44,48,Math.PI,0);g.lineTo(112,h);g.fill();
+    g.fillStyle='rgba(255,224,170,0.8)';g.fillRect(24,52,80,h-52);
+    g.fillStyle='#cfc4b2';g.fillRect(0,0,w,8);g.fillRect(0,0,10,h);g.fillRect(w-10,0,10,h);});
+   var top=bay(64,48,6,4,function(g,w,h){g.fillStyle='#ece6da';g.fillRect(0,0,w,h);
+    g.fillStyle='#6f7e8a';g.fillRect(14,14,36,18);});
+   var round=bay(64,48,3,4.5,function(g,w,h){g.fillStyle='#e8e0d0';g.fillRect(0,0,w,h);  // cream spandrel
+    var gr=g.createLinearGradient(0,0,0,h);gr.addColorStop(0,'#cfe0e6');gr.addColorStop(1,'#7f9fb0');
+    g.fillStyle=gr;g.fillRect(4,8,w-8,h-14);g.fillStyle='#e8e0d0';g.fillRect(w/2-1,8,2,h-14);});
+   // body with the south-east corner cut for the round tower (r 14)
+   block(-120,-44,-1415,-1342,10,37,wall,wall,wall,0xd9d2c4);
+   block(-44,-30,-1415,-1356,10,37,wall,wall,wall,0xd9d2c4);
+   block(-120,-44,-1415,-1342,47,4,top,top,top,0xe8e2d6);
+   block(-44,-30,-1415,-1356,47,4,top,top,top,0xe8e2d6);
+   block(-121,-44,-1416,-1341,0,10,arch,arch,arch,0xd9d2c4);
+   block(-44,-29,-1416,-1356,0,10,arch,arch,arch,0xd9d2c4);
+   // round glass corner tower
+   var cc=W(-44,-1356),R=14,H=56,rt=round.tex.clone();rt.needsUpdate=true;
+   rt.wrapS=rt.wrapT=THREE.RepeatWrapping;rt.repeat.set(Math.round(2*Math.PI*R/3),Math.round((H-10)/4.5));
+   var cyl=new THREE.Mesh(new THREE.CylinderGeometry(R,R,H-10,40,1,true),new THREE.MeshLambertMaterial({map:rt}));
+   cyl.position.set(cc[0],10+(H-10)/2,cc[1]);cyl.renderOrder=7;scene.add(cyl);
+   var cbase=new THREE.Mesh(new THREE.CylinderGeometry(R+0.6,R+0.6,10,40),new THREE.MeshLambertMaterial({color:0xe9e1d3}));
+   cbase.position.set(cc[0],5,cc[1]);cbase.renderOrder=7;scene.add(cbase);
+   var cap=new THREE.Mesh(new THREE.CylinderGeometry(R+0.8,R+0.8,2.4,40),new THREE.MeshLambertMaterial({color:0xefe6d2}));
+   cap.position.set(cc[0],H+1.2,cc[1]);cap.renderOrder=7;scene.add(cap);
+   // DAIMARU on the top of the round tower, facing the plaza (south-east)
+   function txt(t,col,bg){return canvasTex(512,96,function(g,w,h){if(bg){g.fillStyle=bg;g.fillRect(0,0,w,h);}
+    g.fillStyle=col;g.textAlign='center';g.textBaseline='middle';g.font='800 64px sans-serif';g.fillText(t,w/2,h/2+3,w-20);});}
+   function face(tex,w,h,a,s2,y,ry,basic){var c=W(a,s2);
+    var m=new THREE.Mesh(new THREE.PlaneGeometry(w,h),basic?new THREE.MeshBasicMaterial({map:tex,transparent:true,depthWrite:false}):
+     new THREE.MeshLambertMaterial({map:tex,transparent:true}));
+    m.position.set(c[0],y,c[1]);m.rotation.y=0.184+ry;m.renderOrder=9;scene.add(m);return m;}
+   var dir=Math.PI/4,da=Math.sin(dir)*(R+0.3),ds=Math.cos(dir)*(R+0.3);
+   face(txt('DAIMARU','#2fa39a'),18,3.2,-44+da,-1356+ds,H-3,dir,true);
+   face(txt('DAIMARU','#2fa39a'),12,2.2,-44+da,-1356+ds,12.2,dir,true);
+   // green round logo on cream panels, south face and east face
+   var logo=canvasTex(128,160,function(g){g.fillStyle='#efe9dd';g.fillRect(0,0,128,160);
+    g.fillStyle='#1f8f6a';g.beginPath();g.arc(64,64,44,0,Math.PI*2);g.fill();
+    g.strokeStyle='#efe9dd';g.lineWidth=5;for(var k=0;k<4;k++){g.beginPath();g.arc(64,96,30+k*9,Math.PI*1.15,Math.PI*1.85);g.stroke();}
+    g.fillStyle='#1f8f6a';g.font='700 26px sans-serif';g.textAlign='center';g.fillText('大丸',64,142);});
+   face(logo,7,8.75,-64,-1341.7,46,0);
+   face(logo,7,8.75,-29.7,-1376,46,Math.PI/2);
+   // the long banners in the dark strip beside the tower
+   face(canvasTex(64,512,function(g){g.fillStyle='#2b3138';g.fillRect(0,0,64,512);
+    g.fillStyle='#f0e7c8';g.fillRect(8,10,22,480);g.fillStyle='#3a5a9a';g.fillRect(34,10,22,480);}),5.5,30,-63,-1341.6,27,0);
+   face(txt(ja?'大丸札幌店':'DAIMARU SAPPORO','#2b6f5c','#ece6da'),24,3,-95,-1341.6,49,0);
+  })();
   // station building: glass street floor, grey upper floors
   block(-30,140,-1420,-1376,0,12,glass,lobby,glass,0x8a949e);
   block(-30,140,-1420,-1376,12,38,grey,grey,grey,0xdfe5ea);
@@ -2285,7 +2344,6 @@ function gridP(cx,cz,lx,lz){
     g.moveTo(64+36*Math.cos(an),70+36*Math.sin(an));g.lineTo(64+45*Math.cos(an),70+45*Math.sin(an));g.stroke();}
    g.lineWidth=7;g.beginPath();g.moveTo(64,70);g.lineTo(64,38);g.stroke();g.beginPath();g.moveTo(64,70);g.lineTo(90,82);g.stroke();}),
    10,12.5,112,-1375.6,32);
-  plate(nameTex(ja?'大丸':'DAIMARU','#ffffff','#1c4a34'),22,6,-75,-1341.6,44);
   plate(nameTex(ja?'ステラプレイス':'STELLAR PLACE','#24303c','#ffffff'),40,7,188,-1341.6,32);
   plate(nameTex('JR TOWER','#ece8de','#39434e'),26,6,175,-1384.6,166);
  })();
