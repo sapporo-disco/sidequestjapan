@@ -197,7 +197,7 @@ var DESTS=[
  {id:'nikko',area:'sapporo',node:'jr',pos:[-63,-1002],addr:'北5条西2丁目5',exJa:'JR札幌駅南口・東改札から直結',exZh:'JR札幌站南口・東剪票口直達',wJa:'徒歩約3分',wZh:'步行約3分鐘'},
  {id:'gracery',area:'sapporo',node:'apia',pos:[-165,-754],addr:'北4条西4-1',exJa:'アピアから直結',exZh:'從APIA地下街直達',wJa:'地下街通行は23時頃まで',wZh:'地下街通行至23點左右'},
  {id:'solaria',area:'sapporo',node:'sapporoSta',pos:[-305,-796],addr:'北4条西5丁目1-2',exJa:'さっぽろ駅10番出口',exZh:'札幌站（地鐵）10號出口',wJa:'徒歩約2分',wZh:'步行約2分鐘'},
- {id:'mitsui',area:'sapporo',node:'apia',pos:[-448,-864],addr:'北5条西6-18-3',exJa:'アピア西側の階段から地上へ',exZh:'從APIA西側樓梯上地面',wJa:'駅から徒歩約4分',wZh:'距車站步行約4分鐘'},
+ {id:'mitsui',area:'sapporo',node:'apia',pos:[-406,-836],addr:'北5条西6-18-3',exJa:'アピア西側の階段から地上へ',exZh:'從APIA西側樓梯上地面',wJa:'駅から徒歩約4分',wZh:'距車站步行約4分鐘'},
  {id:'keio',area:'sapporo',node:'jr',pos:[-570,-838],addr:'北5条西7丁目2-1',exJa:'JR札幌駅南口',exZh:'JR札幌站南口',wJa:'西へ徒歩約5分',wZh:'向西步行約5分鐘'},
  {id:'forza',area:'sapporo',node:'sapporoSta',pos:[75,-695],addr:'北3条西2-1-1',exJa:'さっぽろ駅24番出口',exZh:'札幌站（地鐵）24號出口',wJa:'徒歩約2分',wZh:'步行約2分鐘'},
  {id:'richEkimae',area:'sapporo',node:'sapporoSta',pos:[208,-709],addr:'北3条西1-1-7',exJa:'さっぽろ駅22番出口（荷物は23番）',exZh:'札幌站（地鐵）22號出口（行李多用23號）',wJa:'徒歩約1分',wZh:'步行約1分鐘'},
@@ -216,13 +216,13 @@ var DESTS=[
  {id:'wbfChuo',area:'odori',via:'aurora',node:'aurora1',pos:[367,47],addr:'南2条西1丁目2-2',exJa:'オーロラタウン東端・大通駅35番出口',exZh:'Aurora Town東端・大通站35號出口',wJa:'徒歩約2分',wZh:'步行約2分鐘'},
  {id:'hashimoto',area:'odori',via:'aurora',node:'aurora1',pos:[580,-28],addr:'南2条東2丁目4',exJa:'オーロラタウン34番出口',exZh:'Aurora Town 34號出口',wJa:'徒歩約3分',wZh:'步行約3分鐘'},
  {id:'richmond',area:'odori',via:'pole',node:'tanuki',pos:[9,155],addr:'南2条西4丁目4-1',exJa:'ポールタウン狸小路4丁目出口',exZh:'Pole Town狸小路4丁目出口',wJa:'徒歩約1分',wZh:'步行約1分鐘'},
- {id:'tokyuStayOdori',area:'odori',via:'pole',node:'tanuki',pos:[-139,132],addr:'南2条西5-26-2',exJa:'ポールタウン狸小路4丁目出口',exZh:'Pole Town狸小路4丁目出口',wJa:'西へ徒歩約3分',wZh:'向西步行約3分鐘'},
- {id:'lagent',area:'odori',via:'pole',node:'nan2',pos:[-139,132],addr:'南2条西5丁目26-5',exJa:'ポールタウン南2条西4丁目（ピヴォ）出口',exZh:'Pole Town南2條西4丁目（PIVOT）出口',wJa:'交差点を右折して直進',wZh:'路口右轉直走'},
- {id:'dormy',area:'odori',via:'pole',node:'tanuki',pos:[-249,220],addr:'南2条西6丁目4-1',exJa:'ポールタウン狸小路4丁目出口',exZh:'Pole Town狸小路4丁目出口',wJa:'狸小路を西へ徒歩約6分',wZh:'沿狸小路向西步行約6分鐘'},
+ {id:'tokyuStayOdori',area:'odori',via:'pole',node:'tanuki',pos:[-152,118],addr:'南2条西5-26-2',exJa:'ポールタウン狸小路4丁目出口',exZh:'Pole Town狸小路4丁目出口',wJa:'西へ徒歩約3分',wZh:'向西步行約3分鐘'},
+ {id:'lagent',area:'odori',via:'pole',node:'nan2',pos:[-108,138],addr:'南2条西5丁目26-5',exJa:'ポールタウン南2条西4丁目（ピヴォ）出口',exZh:'Pole Town南2條西4丁目（PIVOT）出口',wJa:'交差点を右折して直進',wZh:'路口右轉直走'},
+ {id:'dormy',area:'odori',via:'pole',node:'tanuki',pos:[-252,217],addr:'南2条西6丁目4-1',exJa:'ポールタウン狸小路4丁目出口',exZh:'Pole Town狸小路4丁目出口',wJa:'狸小路を西へ徒歩約6分',wZh:'沿狸小路向西步行約6分鐘'},
  {id:'stream',area:'susukino',node:'susukino',pos:[25,425],addr:'南4条西4丁目1-1',exJa:'すすきの駅5番出口直結（COCONO SUSUKINO）',exZh:'薄野站5號出口直達（COCONO SUSUKINO）',wJa:'館内エレベーターでロビーへ',wZh:'搭館內電梯到大廳'},
  {id:'tokurei',area:'susukino',node:'susukino',pos:[-77,445],addr:'南4条西5-1',exJa:'すすきの駅4番出口',exZh:'薄野站4號出口',wJa:'徒歩約1分',wZh:'步行約1分鐘'},
- {id:'apa',area:'susukino',node:'susukino',pos:[307,373],addr:'南4条西2丁目2-5',exJa:'すすきの駅3番出口',exZh:'薄野站3號出口',wJa:'東へ徒歩約3分',wZh:'向東步行約3分鐘'},
- {id:'daiwa',area:'susukino',node:'susukino',pos:[399,359],addr:'南4条西1丁目2-1',exJa:'すすきの駅3番出口',exZh:'薄野站3號出口',wJa:'右方向へ徒歩約4分',wZh:'向右步行約4分鐘'},
+ {id:'apa',area:'susukino',node:'susukino',pos:[352,372],addr:'南4条西2丁目2-5',exJa:'すすきの駅3番出口',exZh:'薄野站3號出口',wJa:'東へ徒歩約3分',wZh:'向東步行約3分鐘'},
+ {id:'daiwa',area:'susukino',node:'susukino',pos:[407,347],addr:'南4条西1丁目2-1',exJa:'すすきの駅3番出口',exZh:'薄野站3號出口',wJa:'右方向へ徒歩約4分',wZh:'向右步行約4分鐘'},
  {id:'kokoSusukino',area:'susukino',node:'susukino',pos:[-140,710],addr:'南6条西6丁目2-2',exJa:'すすきの駅4番出口',exZh:'薄野站4號出口',wJa:'徒歩約6分',wZh:'步行約6分鐘'},
  {id:'ana',area:'sapporo',node:'sapporoSta',pos:[270,-731],addr:'北3条西1丁目2-9',exJa:'さっぽろ駅21番出口',exZh:'札幌站（地鐵）21號出口',wJa:'徒歩約1分',wZh:'步行約1分鐘'},
  {id:'pearl',area:'sapporo',node:'k3',pos:[73,-665],addr:'北3条西2丁目1-26',exJa:'地下出口13番',exZh:'地下出口13號',wJa:'徒歩約1分',wZh:'步行約1分鐘'},
@@ -235,13 +235,13 @@ var DESTS=[
  {id:'jrinnNorth2',area:'sapporo',node:'k2',pos:[175,-579],addr:'北2条西2丁目8-1',exJa:'地下から24番出口',exZh:'地下24號出口',wJa:'徒歩分は公式記載なし',wZh:'官方未載步行分鐘'},
  {id:'toyokoSouth',area:'sapporo',node:'sapporoSta',pos:[213,-738],addr:'北3条西1丁目1-16',exJa:'さっぽろ駅（東豊線）',exZh:'札幌站（東豐線）',wJa:'徒歩約1分',wZh:'步行約1分鐘'},
  {id:'jrinn',area:'sapporo',node:'jr',pos:[-418,-915],addr:'北5条西6丁目',exJa:'JR札幌駅西改札口',exZh:'JR札幌站西剪票口',wJa:'徒歩約4分',wZh:'步行約4分鐘'},
- {id:'mitsuiWest',area:'sapporo',node:'apia',pos:[-448,-864],addr:'北5条西6丁目2-4',exJa:'さっぽろ駅',exZh:'札幌站（地鐵）',wJa:'徒歩約4分',wZh:'步行約4分鐘'},
+ {id:'mitsuiWest',area:'sapporo',node:'apia',pos:[-435,-832],addr:'北5条西6丁目2-4',exJa:'さっぽろ駅',exZh:'札幌站（地鐵）',wJa:'徒歩約4分',wZh:'步行約4分鐘'},
  {id:'polestar',area:'sapporo',node:'apia',pos:[-419,-707],addr:'北4条西6丁目2',exJa:'JR札幌駅南口',exZh:'JR札幌站南口',wJa:'徒歩約5分',wZh:'步行約5分鐘'},
  {id:'nakatono',area:'odori',node:'odoriW',pos:[-403,32],addr:'南1条西7丁目',exJa:'大通駅1番出口',exZh:'大通站1號出口',wJa:'大通駅より徒歩約3分',wZh:'大通站步行約3分鐘'},
  {id:'abest',area:'odori',via:'pole',node:'tanuki',pos:[-199,209],addr:'南2条西6丁目1-1',exJa:'ポールタウン狸小路4丁目出口',exZh:'Pole Town狸小路4丁目出口',wJa:'徒歩約3分',wZh:'步行約3分鐘'},
  {id:'lamplight',area:'odori',via:'pole',node:'tanuki',pos:[-395,270],addr:'南2条西7丁目5-1',exJa:'ポールタウン狸小路4丁目出口',exZh:'Pole Town狸小路4丁目出口',wJa:'徒歩約5分',wZh:'步行約5分鐘'},
  {id:'viainn',area:'odori',via:'pole',node:'nan3',pos:[265,191],addr:'南3条西2丁目10-1',exJa:'ポールタウン狸小路3丁目出口',exZh:'Pole Town狸小路3丁目出口',wJa:'徒歩約3分',wZh:'步行約3分鐘'},
- {id:'knot',area:'odori',via:'pole',node:'nan3',pos:[146,213],addr:'南3条西3丁目16-2',exJa:'すすきの駅1番出口（ポールタウン直結）',exZh:'薄野站1號出口（Pole Town直達）',wJa:'徒歩約3分',wZh:'步行約3分鐘'},
+ {id:'knot',area:'odori',via:'pole',node:'nan3',pos:[110,222],addr:'南3条西3丁目16-2',exJa:'すすきの駅1番出口（ポールタウン直結）',exZh:'薄野站1號出口（Pole Town直達）',wJa:'徒歩約3分',wZh:'步行約3分鐘'},
  {id:'vista',area:'odori',via:'pole',node:'tanuki',pos:[-85,285],addr:'南3条西5丁目16',exJa:'ポールタウン経由（狸小路4丁目方面）',exZh:'經Pole Town（狸小路4丁目方向）',wJa:'すすきの駅から徒歩約4分',wZh:'薄野站步行約4分鐘'},
  {id:'theb',area:'susukino',via:'pole',node:'nan3',pos:[233,214],addr:'南3条西2丁目17-17',exJa:'すすきの駅1番出口',exZh:'薄野站1號出口',wJa:'徒歩約3分',wZh:'步行約3分鐘'},
  {id:'karaksa',area:'susukino',via:'pole',node:'nan3',pos:[-140,279],addr:'南3条西5丁目24',exJa:'すすきの駅4番出口方向',exZh:'薄野站4號出口方向',wJa:'徒歩約5分',wZh:'步行約5分鐘'},
@@ -250,11 +250,11 @@ var DESTS=[
  {id:'mercure',area:'susukino',node:'susukino',pos:[285,385],addr:'南4条西2丁目2-4',exJa:'すすきの駅3番出口',exZh:'薄野站3號出口',wJa:'徒歩約3分',wZh:'步行約3分鐘'},
  {id:'toyokoSusukino',area:'susukino',node:'susukino',pos:[203,317],addr:'南4条西3丁目4-1',exJa:'すすきの駅3番出口',exZh:'薄野站3號出口',wJa:'徒歩約1分',wZh:'步行約1分鐘'},
  {id:'apaWest',area:'susukino',node:'susukino',pos:[-293,481],addr:'南4条西7丁目1-1',exJa:'すすきの駅4番出口',exZh:'薄野站4號出口',wJa:'徒歩約5分',wZh:'步行約5分鐘'},
- {id:'comfort',area:'susukino',node:'susukino',pos:[418,421],addr:'南5条西1丁目2-10',exJa:'すすきの駅3番出口',exZh:'薄野站3號出口',wJa:'徒歩約4分',wZh:'步行約4分鐘'},
+ {id:'comfort',area:'susukino',node:'susukino',pos:[408,396],addr:'南5条西1丁目2-10',exJa:'すすきの駅3番出口',exZh:'薄野站3號出口',wJa:'徒歩約4分',wZh:'步行約4分鐘'},
  {id:'granbell',area:'susukino',node:'susukino',pos:[318,443],addr:'南5条西2丁目6-2',exJa:'すすきの駅4番出口',exZh:'薄野站4號出口',wJa:'徒歩約3分',wZh:'步行約3分鐘'},
  {id:'sotetsu',area:'susukino',node:'susukino',pos:[295,465],addr:'南5条西2丁目6-1',exJa:'すすきの駅3番出口',exZh:'薄野站3號出口',wJa:'徒歩約4分',wZh:'步行約4分鐘'},
  {id:'anaHoliday',area:'susukino',node:'susukino',pos:[190,475],addr:'南5条西3丁目7',exJa:'すすきの駅3番出口',exZh:'薄野站3號出口',wJa:'徒歩約2分',wZh:'步行約2分鐘'},
- {id:'routeinn',area:'susukino',node:'susukino',pos:[-63,514],addr:'南5条西5丁目13-1',exJa:'すすきの駅4番出口',exZh:'薄野站4號出口',wJa:'徒歩約3分',wZh:'步行約3分鐘'},
+ {id:'routeinn',area:'susukino',node:'susukino',pos:[-58,507],addr:'南5条西5丁目13-1',exJa:'すすきの駅4番出口',exZh:'薄野站4號出口',wJa:'徒歩約3分',wZh:'步行約3分鐘'},
  {id:'vessel',area:'susukino',node:'susukino',pos:[-191,538],addr:'南5条西6丁目16-1',exJa:'すすきの駅4番出口',exZh:'薄野站4號出口',wJa:'徒歩約4分',wZh:'步行約4分鐘'},
  {id:'holidayExpress',area:'susukino',node:'susukino',pos:[-232,535],addr:'南5条西6丁目14-1',exJa:'すすきの駅4番出口方向',exZh:'薄野站4號出口方向',wJa:'徒歩約5分',wZh:'步行約5分鐘'},
  {id:'frame',area:'susukino',node:'susukino',pos:[-302,533],addr:'南5条西7丁目8-1',exJa:'すすきの駅4番出口方向',exZh:'薄野站4號出口方向',wJa:'徒歩約5分',wZh:'步行約5分鐘'},
@@ -271,25 +271,25 @@ var DESTS=[
  {id:'androoms',area:'susukino',node:'hosui',pos:[543,646],addr:'南7条西1丁目1-9',exJa:'豊水すすきの駅6番出口',exZh:'豐水薄野站6號出口',wJa:'徒歩約2分',wZh:'步行約2分鐘'},
  {id:'apaSouth',area:'susukino',node:'hosui',pos:[463,731],addr:'南7条西1丁目19-1',exJa:'豊水すすきの駅6番出口',exZh:'豐水薄野站6號出口',wJa:'徒歩約2分',wZh:'步行約2分鐘'},
  {id:'smileSouth',area:'susukino',node:'hosui',pos:[563,779],addr:'南7条西1丁目13-7',exJa:'豊水すすきの駅6番出口',exZh:'豐水薄野站6號出口',wJa:'徒歩約3分',wZh:'步行約3分鐘'},
- {id:'jasmac',area:'nakajima',node:'hosui',pos:[244,755],addr:'南7条西3丁目425',exJa:'豊水すすきの駅6・7番出口',exZh:'豐水薄野站6・7號出口',wJa:'徒歩約4分',wZh:'步行約4分鐘'},
- {id:'jalcity',area:'nakajima',node:'nakajima',pos:[156,1010],addr:'南8条西3丁目1-25',exJa:'中島公園駅',exZh:'中島公園站',wJa:'徒歩約3分',wZh:'步行約3分鐘'},
+ {id:'jasmac',area:'nakajima',node:'hosui',pos:[279,804],addr:'南7条西3丁目425',exJa:'豊水すすきの駅6・7番出口',exZh:'豐水薄野站6・7號出口',wJa:'徒歩約4分',wZh:'步行約4分鐘'},
+ {id:'jalcity',area:'nakajima',node:'nakajima',pos:[305,961],addr:'南8条西3丁目1-25',exJa:'中島公園駅',exZh:'中島公園站',wJa:'徒歩約3分',wZh:'步行約3分鐘'},
  {id:'ibis',area:'nakajima',node:'nakajima',pos:[252,959],addr:'南8条西3丁目10-10',exJa:'中島公園駅1番出口',exZh:'中島公園站1號出口',wJa:'徒歩約2分',wZh:'步行約2分鐘'},
  {id:'relief',area:'nakajima',node:'nakajima',pos:[282,904],addr:'南8条西3丁目1-4',exJa:'中島公園駅',exZh:'中島公園站',wJa:'徒歩約3分',wZh:'步行約3分鐘'},
- {id:'tiara',area:'nakajima',node:'nakajima',pos:[208,825],addr:'南8条西3丁目7-19',exJa:'中島公園駅',exZh:'中島公園站',wJa:'徒歩約4分',wZh:'步行約4分鐘'},
+ {id:'tiara',area:'nakajima',node:'nakajima',pos:[212,820],addr:'南8条西3丁目7-19',exJa:'中島公園駅',exZh:'中島公園站',wJa:'徒歩約4分',wZh:'步行約4分鐘'},
  {id:'oriental',area:'nakajima',node:'nakajima',pos:[157,976],addr:'南8条西4丁目422-41',exJa:'中島公園駅2番出口',exZh:'中島公園站2號出口',wJa:'徒歩約3分',wZh:'步行約3分鐘'},
- {id:'excel',area:'nakajima',node:'nakajima',pos:[21,1093],addr:'南8条西5丁目420',exJa:'中島公園駅2番出口',exZh:'中島公園站2號出口',wJa:'徒歩約3分',wZh:'步行約3分鐘'},
+ {id:'excel',area:'nakajima',node:'nakajima',pos:[8,1072],addr:'南8条西5丁目420',exJa:'中島公園駅2番出口',exZh:'中島公園站2號出口',wJa:'徒歩約3分',wZh:'步行約3分鐘'},
  {id:'quintessaNakajima',area:'nakajima',node:'nakajima',pos:[-29,998],addr:'南8条西5丁目289-103',exJa:'中島公園駅',exZh:'中島公園站',wJa:'徒歩約4分',wZh:'步行約4分鐘'},
  {id:'unwind',area:'nakajima',node:'nakajima',pos:[32,1026],addr:'南8条西5丁目289-111',exJa:'中島公園駅',exZh:'中島公園站',wJa:'徒歩約4分',wZh:'步行約4分鐘'},
  {id:'classe',area:'nakajima',node:'nakajima',pos:[359,919],addr:'南8条西2丁目5-90',exJa:'中島公園駅',exZh:'中島公園站',wJa:'徒歩約2分',wZh:'步行約2分鐘'},
  {id:'northcity',area:'nakajima',node:'nakajima',pos:[456,1050],addr:'南9条西1丁目',exJa:'中島公園駅1番出口',exZh:'中島公園站1號出口',wJa:'徒歩約3分',wZh:'步行約3分鐘'},
  {id:'mystaysPremier',area:'nakajima',node:'nakajima',pos:[407,1047],addr:'南9条西2丁目2-10',exJa:'中島公園駅',exZh:'中島公園站',wJa:'徒歩約2分',wZh:'步行約2分鐘'},
  {id:'livemax',area:'nakajima',node:'nakajima',pos:[288,1018],addr:'南9条西3丁目1-26',exJa:'中島公園駅1番出口',exZh:'中島公園站1號出口',wJa:'徒歩約2分',wZh:'步行約2分鐘'},
- {id:'vesselInn',area:'nakajima',node:'nakajima',pos:[208,1036],addr:'南9条西4丁目1-2',exJa:'中島公園駅2番出口',exZh:'中島公園站2號出口',wJa:'徒歩約1分',wZh:'步行約1分鐘'},
+ {id:'vesselInn',area:'nakajima',node:'nakajima',pos:[206,1036],addr:'南9条西4丁目1-2',exJa:'中島公園駅2番出口',exZh:'中島公園站2號出口',wJa:'徒歩約1分',wZh:'步行約1分鐘'},
  {id:'resolNakajima',area:'nakajima',node:'nakajima',pos:[89,1125],addr:'南9条西4丁目4-10',exJa:'中島公園駅2番出口',exZh:'中島公園站2號出口',wJa:'徒歩約1分',wZh:'步行約1分鐘'},
  {id:'vistaNakajima',area:'nakajima',node:'nakajima',pos:[63,1168],addr:'南9条西4丁目5',exJa:'中島公園駅1番出口',exZh:'中島公園站1號出口',wJa:'徒歩約3分',wZh:'步行約3分鐘'},
  {id:'daiwaNakajima',area:'nakajima',node:'nakajima',pos:[6,1168],addr:'南9条西5丁目1-1',exJa:'中島公園駅1番出口',exZh:'中島公園站1號出口',wJa:'徒歩約3分',wZh:'步行約3分鐘'},
  {id:'lifort',area:'nakajima',node:'nakajima',pos:[410,1324],addr:'南10条西1丁目',exJa:'中島公園駅3番出口',exZh:'中島公園站3號出口',wJa:'徒歩約3分',wZh:'步行約3分鐘'},
- {id:'courtyard',area:'nakajima',node:'nakajima',pos:[411,1140],addr:'南10条西1丁目1-57',exJa:'中島公園駅',exZh:'中島公園站',wJa:'徒歩約3分',wZh:'步行約3分鐘'},
+ {id:'courtyard',area:'nakajima',node:'nakajima',pos:[419,1157],addr:'南10条西1丁目1-57',exJa:'中島公園駅',exZh:'中島公園站',wJa:'徒歩約3分',wZh:'步行約3分鐘'},
  {id:'parkHotel',area:'nakajima',node:'nakajima',pos:[345,1235],addr:'南10条西3丁目1-1',exJa:'中島公園駅1番出口',exZh:'中島公園站1號出口',wJa:'徒歩約1分',wZh:'步行約1分鐘'},
  {id:'premierNakajima',area:'nakajima',node:'nakajima',pos:[-7,1255],addr:'南10条西6丁目1-21',exJa:'中島公園駅3番出口',exZh:'中島公園站3號出口',wJa:'徒歩約3〜4分',wZh:'步行約3〜4分鐘'},
  {id:'keikyu',area:'sapporo',node:'jr',pos:[-260,-1073],addr:'北6条西4丁目2-6',exJa:'JR札幌駅北口（西改札）',exZh:'JR札幌站北口（西剪票口）',wJa:'徒歩約1分',wZh:'步行約1分鐘'},
@@ -615,7 +615,7 @@ var HOTEL_PERM=[
  ['swanky',-203,716,22,20,32,'grid','#e3ddd2','#c0392b','SWANKY HOTEL','#d94f6a','#ffffff',4],
  ['ronshan',578,383,28,22,30,'grid','#e6e8e6','#8a6a3a','Hotel Ronshan','#e8e0cc','#7a3b2e',7],
  ['smileSouth',563,779,20,24,27,'fins','#e6e2d8','#d9232e','Smile Hotel','#222222','#ffffff',9],
- ['tiara',208,825,20,22,32,'grid','#ddd3c0','#6b3a44','ティアラホテル','#6b3a44','#ffffff',4],
+ ['tiara',212,820,20,16,32,'grid','#ddd3c0','#6b3a44','ティアラホテル','#6b3a44','#ffffff',4],
  ['unwind',32,1026,30,24,32,'dark','#4a3b30','#d94f30','Unwind','#3a2a20','#ff6a4a',4],
  ['mystaysPremier',407,1047,42,30,85,'grid','#c9b18c','#333333','MYSTAYS PREMIER','#333333','#ffffff',8],
  ['resolNakajima',89,1125,36,24,40,'grid','#d8d2c4','#8a4a3a','HOTEL RESOL','#5a3428','#4a90ff',11],
@@ -644,7 +644,7 @@ var HOTEL_PERM=[
  ['axia',-77,718,26,30,32,'grid','#c9b8a2','#c0392b','アクシアイン','#c0392b','#ffffff',6],
  ['nets',117,758,32,28,34,'balc','#e3d5c0','#b07a4a','NETS','#ffffff','#b03a3a',0],
  ['androoms',543,646,30,34,46,'dark','#3d4249','#a67c52','androoms','#22262c','#e8dcc8',5],
- ['ibis',252,959,52,36,54,'grid','#eef0ee','#7ab648','ibis styles','#7ab648','#ffffff',8],
+ ['ibis',252,959,44,36,54,'grid','#eef0ee','#7ab648','ibis styles','#7ab648','#ffffff',8],
  ['oriental',157,976,44,30,34,'grid','#dcdad2','#1f6fb2','オリエンタル','#1f6fb2','#ffffff',5],
  ['classe',359,919,24,30,34,'grid','#9a9da0','#c8a87a','CLASSE STAY','#eceae6','#555555',5],
  ['livemax',288,1018,30,34,32,'glass','#a8bcc8','#2456a6','LIVEMAX','#2456a6','#ffffff',6],
@@ -676,7 +676,7 @@ var HOTEL_PERM=[
  ['relief',282,904,26,24,30,'stripes','#c9bda6','#c0272d','HOTEL RELIEF','#3a3d40','#ffffff',5],
  ['quintessaNakajima',-29,998,52,34,36,'grid','#d8cfba','#4a382c','QUINTESSA','#3a2e26','#ffffff',9],
  ['northcity',456,1050,30,26,30,'grid','#d6c6a8','#4a3a2a','HOTEL NORTH CITY','#3a332c','#ffffff',5],
- ['vesselInn',208,1036,28,26,42,'balc','#d9d9d6','#009444','VESSEL INN','#e8e8e6','#009444',4],
+ ['vesselInn',206,1036,26,26,42,'balc','#d9d9d6','#009444','VESSEL INN','#e8e8e6','#009444',4],
  ['daiwaNakajima',6,1168,34,28,36,'grid','#eceae4','#2a3a5a','Daiwa Roynet','#3a3d40','#ffffff',6],
  ['keikyu',-260,-1073,34,28,42,'brick','#b99b78','#5a4632','KEIKYU EX HOTEL','#5a4632','#ffffff',5],
  ['washingtonPlaza',152,-1152,18,30,45,'grid','#e9e7e1','#3a3d40','WASHINGTON HOTEL PLAZA','#e9e7e1','#333333',5],
@@ -698,6 +698,16 @@ function inHotelPerm(x,z){
   if(Math.abs(dx)>70||Math.abs(dz)>70)continue;
   var lx=CS*dx-SN*dz,lz=SN*dx+CS*dz;
   if(Math.abs(lx)<p[3]/2+3&&Math.abs(lz)<p[4]/2+3)return true;}
+ // Batch / landmark hotels too: generic PLATEAU/fill buildings left
+ // inside them spilled over the street and hid the real building
+ // (user photos 2026-12-10, Susukino / Nakajima Park).
+ if(typeof LANDMARK_HOTEL!=='undefined'){
+  for(var j=0;j<DESTS.length;j++){var d=DESTS[j],lm=LANDMARK_HOTEL[d.id];
+   if(!lm)continue;
+   var dx2=x-d.pos[0],dz2=z-d.pos[1];
+   if(Math.abs(dx2)>80||Math.abs(dz2)>80)continue;
+   var lx2=CS*dx2-SN*dz2,lz2=SN*dx2+CS*dz2;
+   if(Math.abs(lx2)<lm.w/2+2&&Math.abs(lz2)<lm.d/2+2)return true;}}
  return false;}
 // Hotels that are already drawn as detailed landmarks: no second body,
 // the pin sits on the landmark. h = height, w/d = landmark footprint.
@@ -705,7 +715,7 @@ var LANDMARK_HOTEL={stream:{h:79,w:66,d:54},parkHotel:{h:42,w:84,d:96},
  intercontinental:{h:60,w:72,d:44},grand:{h:58,w:44,d:40},
  monterey:{h:94,w:58,d:52},newotani:{h:46,w:50,d:70},fairfield:{h:46,w:56,d:44},tokurei:{h:50,w:112,d:48},nikko:{h:173,w:60,d:60},cross:{h:72,w:44,d:40},resol:{h:46,w:46,d:34},mercure:{h:52,w:52,d:40},granbell:{h:44,w:48,d:38},gracery:{h:69,w:52,d:47},mitsui:{h:46,w:28,d:36},mitsuiWest:{h:44,w:28,d:36},keio:{h:85,w:64,d:48},forza:{h:62,w:34,d:34},ana:{h:86,w:44,d:40},
  richEkimae:{h:48,w:38,d:34},gate:{h:72,w:52,d:44},tokyuStaySapporo:{h:48,w:36,d:34},royalCanvas:{h:40,w:44,d:36},richmond:{h:40,w:42,d:34},tokyuStayOdori:{h:46,w:38,d:34},gardenpalace:{h:50,w:48,d:38},sotetsu:{h:46,w:42,d:36},anaHoliday:{h:34,w:46,d:36},super:{h:52,w:24,d:30},vessel:{h:48,w:42,d:36},polestar:{h:46,w:64,d:58},prince:{h:107,w:72,d:72},solaria:{h:50,w:44,d:36},
- dormy:{h:30,w:42,d:34},lagent:{h:48,w:44,d:36},viainn:{h:48,w:40,d:34},knot:{h:45,w:42,d:36},vista:{h:44,w:34,d:32},apa:{h:34,w:46,d:36},daiwa:{h:44,w:44,d:36},comfort:{h:42,w:40,d:34},routeinn:{h:48,w:46,d:38},quintessa:{h:47,w:40,d:34},jasmac:{h:38,w:56,d:44},jalcity:{h:44,w:42,d:36},excel:{h:82,w:48,d:40},courtyard:{h:44,w:52,d:40}};
+ dormy:{h:30,w:42,d:34},lagent:{h:48,w:44,d:36},viainn:{h:48,w:40,d:34},knot:{h:45,w:26,d:34},vista:{h:44,w:34,d:32},apa:{h:34,w:46,d:36},daiwa:{h:44,w:44,d:36},comfort:{h:42,w:40,d:34},routeinn:{h:48,w:46,d:38},quintessa:{h:47,w:40,d:34},jasmac:{h:38,w:56,d:44},jalcity:{h:44,w:42,d:36},excel:{h:82,w:48,d:40},courtyard:{h:44,w:52,d:40}};
 HOTEL_PERM.forEach(function(p){LANDMARK_HOTEL[p[0]]={h:p[5],w:p[3],d:p[4]};});
 function makeHotelBuilding(dest){
  // Drawn permanently as part of a landmark: no second body.
@@ -1696,8 +1706,8 @@ fetch('/sky/city2.json').then(function(r){return r.json();}).then(function(city)
  // white edge / centre / lane markings and zebra crossings on the avenues.
  // The underground stays the lead: markings sit under the buildings and
  // under the gold route, and the palette is flat, not glowing.
- var ASPHALT_SCALE={trunk:1.30,primary:1.28,secondary:1.26,tertiary:1.24,
-  residential:1.48,unclassified:1.48,pedestrian:1.15};
+ var ASPHALT_SCALE={trunk:1.05,primary:1.05,secondary:1.05,tertiary:1.05,
+  residential:1.15,unclassified:1.15,pedestrian:1.05};
  function roadW(r,scale,add){
   var base=Math.max(4,Math.min(30,r.w||8));
   var sc=typeof scale==='object'?(scale[r.c]||1):scale;
@@ -1723,11 +1733,11 @@ fetch('/sky/city2.json').then(function(r){return r.json();}).then(function(city)
  // ground, and the asphalt is near-black: at overview distance the old
  // pale residential roads vanished into the snow ("ここに道路が見えない").
  var shoulder=new THREE.Mesh(roadGeo(
-   {trunk:1.44,primary:1.42,secondary:1.40,tertiary:1.40,residential:1.66,unclassified:1.66,pedestrian:1.30},0.25,{
-   trunk:[0.70,0.76,0.85],primary:[0.70,0.76,0.85],secondary:[0.69,0.75,0.84],
-   tertiary:[0.68,0.74,0.83],residential:[0.65,0.71,0.81],unclassified:[0.65,0.71,0.81],
-   pedestrian:[0.72,0.77,0.85]},
-   {trunk:7,primary:6.5,secondary:6,tertiary:6,residential:6,unclassified:6,pedestrian:4}),
+   {trunk:1.18,primary:1.18,secondary:1.18,tertiary:1.18,residential:1.30,unclassified:1.30,pedestrian:1.15},0.25,{
+   trunk:[0.50,0.57,0.68],primary:[0.50,0.57,0.68],secondary:[0.49,0.56,0.67],
+   tertiary:[0.48,0.55,0.66],residential:[0.46,0.53,0.64],unclassified:[0.46,0.53,0.64],
+   pedestrian:[0.54,0.60,0.70]},
+   {trunk:3,primary:3,secondary:3,tertiary:3,residential:3,unclassified:3,pedestrian:2}),
   new THREE.MeshBasicMaterial({vertexColors:true,transparent:true,opacity:0.98,depthWrite:false}));
  shoulder.renderOrder=3;scene.add(shoulder);
  var asphalt=new THREE.Mesh(roadGeo(ASPHALT_SCALE,0.45,{
@@ -4133,8 +4143,8 @@ function gridP(cx,cz,lx,lz){
      g.fillStyle=(c%3===0)?'rgba(255,232,190,0.97)':'rgba(150,190,205,0.88)';
      g.fillRect(c*64+8,44,48,190);}
     g.fillStyle=accent;g.fillRect(0,0,1024,22);}));
-   faceBox(w+6,podH,d+6,cx,podH/2,cz,podTex,podTex,podTex,podTex,0x6a7a84);
-   lmBox(w+8,1.1,d+8,cx,podH+0.6,cz,0xdfe7ef,0.88);}
+   faceBox(w+2,podH,d+2,cx,podH/2,cz,podTex,podTex,podTex,podTex,0x6a7a84);
+   lmBox(w+3,1.1,d+3,cx,podH+0.6,cz,0xdfe7ef,0.88);}
   var y0=podH||0;
   faceBox(w,h-y0,d,cx,y0+(h-y0)/2,cz,tex,tex,tex,tex,0x8a959e);
   lmBox(w+2,1.3,d+2,cx,h+0.7,cz,0xdfe7ef,0.9);
@@ -4252,7 +4262,7 @@ function gridP(cx,cz,lx,lz){
   'VIA INN PRIME','#4a3a30','#ffffff',8);
  // The Knot Sapporo (Minami 3 Nishi 3, 13F, 45.44m): off-white
  // panels, slit windows, glass corner, red-brick low-rise.
- hotelBlock(103,217,42,36,45,'vfin','#e3e0da','#2b2b2b',
+ hotelBlock(110,222,26,34,45,'vfin','#e3e0da','#2b2b2b',
   'THE KNOT SAPPORO','#2b2b2b','#ffffff',8);
  // Hotel Vista Sapporo Odori (Minami 3 Nishi 5, 13F): slim white
  // tower, vertical glass strip and stacked white balconies.
@@ -7625,8 +7635,11 @@ FACILITY_LABELS.forEach(function(a){
  addLabel(a[0],Math.min(a[1],14+a[1]*0.38),a[2],a[3],'facility');});
 // Nakajima Park hotels: name labels appear only when zoomed in
 DESTS.forEach(function(d){if(d.area==='nakajima'&&d.id!=='nakajimapark'){
- var lk=HOTEL_LOOK[d.id]||{},lh=Math.max(9,Math.min(140,(lk.floors||10)*3.3+2));
- addLabel(d.pos[0],Math.max(10,lh*0.55),d.pos[1],
+ // d.pos is the permanent building centre; anchor mid-body so the
+ // label projects onto the building, not the street behind it
+ var lm2=LANDMARK_HOTEL[d.id],lk=HOTEL_LOOK[d.id]||{};
+ var lh=lm2?lm2.h:Math.max(9,Math.min(140,(lk.floors||10)*3.3+2));
+ addLabel(d.pos[0],Math.max(9,lh*0.5),d.pos[1],
   (CFG.destNames||{})[d.id]||d.id,'facility');}});
 EXITS.forEach(function(ex){var w=ugW(ex);addLabel(w[0],7,w[1],S[ex[2]]||ex[2],'exit');});
 var destLabel=null;
@@ -8141,7 +8154,7 @@ function showRoute(){
  var elE=document.createElement('div');elE.className='lab bigexit';
  elE.textContent=exitText;
  elE.style.opacity='0';labelLayer.appendChild(elE);bigExitLabel.el=elE;labels.push(bigExitLabel);
- destLabel={el:null,x:curDest.pos[0],y:16,z:curDest.pos[1]};
+ destLabel={el:null,x:curDest.pos[0],y:Math.max(12,Math.min(34,(curDest._h||36)*0.5)),z:curDest.pos[1]};
  var el2=document.createElement('div');el2.className='lab dest';
  el2.textContent=(CFG.destNames||{})[curDest.id]||curDest.id;
  el2.style.opacity=animateTour?'0':'1';
