@@ -139,7 +139,7 @@ var EXITS=[
  [138,-500,'C1','k3'],[62,-478,'C2','k3'],[138,-370,'C3','k2'],[62,-348,'C4','k2'],
  [138,-262,'C5','k1'],[138,-240,'C7','k1'],[62,-240,'C8','k1'],[138,-218,'C9','k1'],[62,-196,'C11','k1'],
  [138,-140,'C13','odori'],[62,-128,'C14','odori'],
- [-170,-45,'O2','odoriW'],[70,-95,'O5','odori'], // 5: Odori Park 4-chome, by the Namboku concourse
+ [-170,-45,'O2','odoriW'],[86,-171,'O5','odori'], // 5: Odori Park 4-chome, NW stairs past the station office
  [210,-88,'park3','aurora3'],[300,-104,'park2','aurora2'],
  [138,65,'parco','nan1'],[62,88,'plaza4','nan1'],[62,205,'tanuki4','tanuki'],
  [138,285,'moyuk','nan3'],[142,340,'S1','susukino'],[142,388,'S3','susukino'],[66,388,'S4','susukino'],[104,402,'S5','susukino'],
@@ -6869,6 +6869,85 @@ function buildGates(grp,routePts){
     tp2.geometry.rotateX(-Math.PI/2);});
    // people in the concourse, kept quiet
    [[-8,-14],[4,8],[18,-6],[-6,20],[22,16]].forEach(function(pp){
+    plane(g,0.55,1.7,pp[0],DEPTH+0.85,pp[1],personMat,Math.PI,9);});
+   grp.add(g);return;
+  }
+  if(gt.node==='odori'){
+   // Odori Station B1, per the official station map (city.sapporo.jp):
+   // the Namboku Line has a north gate (north-west of the crossing,
+   // beside the station office and exit 5) and a south gate (south-west,
+   // where Pole Town starts). The Tozai Line is one floor down (B2
+   // concourse, B3 platform) under the east-west passage; the Toho Line
+   // gates are about 300 m east, past Aurora Town (B3, platform B4).
+   // The east side stays open: that is the Aurora Town passage.
+   var ja=CFG.lang==='ja';
+   g.position.set(p[0],0,p[1]);
+   function sm(c,o){return cMat(new THREE.MeshBasicMaterial({color:c,depthWrite:false,side:THREE.DoubleSide}),o||0.95);}
+   function stTex(main,sub,col,arrow){return canvasTex(1024,160,function(c,w,h){
+    c.fillStyle='#16202c';c.fillRect(0,0,w,h);c.fillStyle=col;c.fillRect(0,0,22,h);
+    c.fillStyle='#ffffff';c.textBaseline='middle';c.font='800 62px sans-serif';
+    var x=50;if(arrow==='l'){c.fillText('←',x,64);x+=80;}
+    c.fillText(main,x,64,arrow==='r'?820:900);
+    if(arrow==='r'){c.textAlign='right';c.fillText('→',w-30,64);c.textAlign='left';}
+    if(sub){c.font='600 30px sans-serif';c.fillStyle='#c7d0da';c.fillText(sub,arrow==='l'?130:50,124,880);}});}
+   function sign2(w,h,x,y,z,ry,texA,texB){
+    var off=[Math.sin(ry)*0.12,Math.cos(ry)*0.12];
+    plane(g,w,h,x-off[0],y,z-off[1],cMat(new THREE.MeshBasicMaterial({map:texA,depthWrite:false,side:THREE.FrontSide}),0.98),ry+Math.PI,11);
+    plane(g,w,h,x+off[0],y,z+off[1],cMat(new THREE.MeshBasicMaterial({map:texB||texA,depthWrite:false,side:THREE.FrontSide}),0.98),ry,11);}
+   var grey=sm(0xb4bec6),dark=sm(0x232e3a),green=sm(0x2e9e5e),blue=sm(0x3a7bd5),paid=sm(0x9fd9b4,0.5),
+       brown=sm(0x6b4a32),glass=sm(0xbfd8e6,0.4),step=sm(0xcfc9bc);
+   // gate row standing in front of the west wall, facing the passage
+   function gateRow(xw,z0,n,label){
+    plane(g,n*1.15+2,3.0,xw-0.25,DEPTH+1.5,z0+n*0.575,paid,Math.PI/2,8);
+    for(var k=0;k<n;k++){var gz=z0+k*1.15+0.6;
+     box(g,1.6,1.0,0.26,xw+0.8,DEPTH+0.5,gz,grey,9);
+     box(g,0.3,0.08,0.3,xw+1.5,DEPTH+1.03,gz,sm(k%2?0x3fd27a:0xff5a4a,0.95),10);}
+    box(g,0.2,0.5,n*1.15+1,xw+0.1,DEPTH+3.0,z0+n*0.575,green,10);
+    plane(g,n*1.15+1,0.62,xw+0.25,DEPTH+3.0,z0+n*0.575,
+     cMat(new THREE.MeshBasicMaterial({map:stTex(label,'Namboku Line',  '#2e9e5e'),depthWrite:false,side:THREE.FrontSide}),0.98),Math.PI/2,11);}
+   function machines(xw,z0,n){for(var k=0;k<n;k++){
+    box(g,0.7,1.7,1.0,xw+0.35,DEPTH+0.85,z0+k*1.1,blue,9);
+    box(g,0.05,0.5,0.7,xw+0.72,DEPTH+1.25,z0+k*1.1,sm(0xe8f4ff,0.9),10);}}
+   // north gate + ticket machines + station office + exit 5 (west wall)
+   gateRow(-9.8,-24,6,ja?'南北線 北改札口':'南北線 北剪票口');
+   machines(-9.8,-31,4);
+   box(g,0.3,2.6,6,-9.85,DEPTH+1.3,-38,brown,9);
+   box(g,0.06,1.0,3.6,-9.65,DEPTH+1.6,-38,glass,10);
+   plane(g,5.6,0.6,-9.6,DEPTH+2.95,-38,cMat(new THREE.MeshBasicMaterial({map:stTex(ja?'駅事務室':'站務室','Station Office','#2e9e5e'),depthWrite:false,side:THREE.FrontSide}),0.98),Math.PI/2,11);
+   box(g,0.2,4.2,5.2,-10.05,DEPTH+2.1,-46,dark,8);
+   for(var k=0;k<7;k++)box(g,1.0,0.28,4.4,-10.6-k*0.9,DEPTH+0.2+k*0.55,-46,step,9);
+   plane(g,5.2,0.8,-9.9,DEPTH+4.4,-46,cMat(new THREE.MeshBasicMaterial({map:stTex(ja?'出口5 大通公園（西4丁目）':'5號出口 大通公園（西4丁目）','Exit 5','#d9e05a'),depthWrite:false,side:THREE.FrontSide}),0.98),Math.PI/2,11);
+   // south gate where Pole Town starts (west wall of the narrower passage)
+   gateRow(-5.3,10,5,ja?'南北線 南改札口':'南北線 南剪票口');
+   machines(-5.3,17,2);
+   // Tozai Line: stairs down to the B2 concourse on the west arm
+   for(var k=0;k<8;k++)box(g,1.0,0.2,5,-24-k*0.9,DEPTH+0.1-k*0.42,-5.5,step,9);
+   box(g,8.5,0.9,0.2,-27.5,DEPTH+0.45,-8.1,sm(0x8a8f96),9);
+   box(g,8.5,0.9,0.2,-27.5,DEPTH+0.45,-2.9,sm(0x8a8f96),9);
+   sign2(8,0.8,-27.5,DEPTH+3.5,-5.5,Math.PI/2,stTex(ja?'東西線のりば（地下2階）':'東西線月台（地下2樓）','Tozai Line ↓','#e8862e'));
+   // hanging signs at the crossing, readable from every arm
+   var tN=stTex(ja?'大通駅 南北線のりば':'大通站 南北線月台',ja?'札幌駅・すすきの方面':'往札幌站・薄野','#2e9e5e');
+   // two-way sign: walking south, east (Toho) is on the left and west
+   // (Tozai) on the right; walking north it is the other way round
+   function pairTex(l,lc,r,rc){return canvasTex(1536,160,function(c,w,h){
+    c.fillStyle='#16202c';c.fillRect(0,0,w,h);c.textBaseline='middle';
+    c.fillStyle=lc;c.fillRect(0,0,18,h);c.fillStyle=rc;c.fillRect(w-18,0,18,h);
+    c.fillStyle='#3a4654';c.fillRect(w/2-2,20,4,h-40);
+    c.fillStyle='#ffffff';c.font='800 58px sans-serif';
+    c.textAlign='left';c.fillText('← '+l[0],44,62,w/2-70);
+    c.textAlign='right';c.fillText(r[0]+' →',w-44,62,w/2-70);
+    c.font='600 28px sans-serif';c.fillStyle='#c7d0da';
+    c.textAlign='left';c.fillText(l[1],104,124,w/2-130);
+    c.textAlign='right';c.fillText(r[1],w-104,124,w/2-130);});}
+   var TZ=[ja?'東西線のりば':'東西線月台','Tozai Line · B2'],
+       TH=[ja?'東豊線のりば 約300m':'東豐線月台 約300m','Toho Line · Aurora Town'],
+       southView=pairTex(TH,'#3a7bd5',TZ,'#e8862e'),northView=pairTex(TZ,'#e8862e',TH,'#3a7bd5');
+   box(g,0.25,1.5,0.25,0,DEPTH+4.2,-11,dark,9);
+   sign2(13,0.95,0,DEPTH+3.4,-11,0,southView,tN);
+   sign2(13,0.95,0,DEPTH+3.4,11,0,
+    stTex(ja?'すすきの方面 ポールタウン':'往薄野 POLE TOWN','Pole Town','#2e9e5e'),northView);
+   sign2(9,0.9,-11,DEPTH+3.4,0,Math.PI/2,tN);
+   [[-3,-16],[4,-6],[-2,6],[6,14],[-4,-30]].forEach(function(pp){
     plane(g,0.55,1.7,pp[0],DEPTH+0.85,pp[1],personMat,Math.PI,9);});
    grp.add(g);return;
   }
