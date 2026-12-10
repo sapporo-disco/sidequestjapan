@@ -7908,8 +7908,65 @@ function buildCorridor(dense,segTags){
  buildEntrances(grp,pts);
  buildGates(grp,pts);
  buildTohoOdori(grp,pts,tags);
+ buildTohoSapporo(grp,pts,tags);
  buildDeptEntrances(grp,pts);
  return grp;}
+// Toho Line Sapporo, per the official station map (city.sapporo.jp): the
+// passage east under Kita-4-jo-dori from the Namboku concourse, and the
+// Toho concourse running north-south under the street between Nishi 1 and
+// Nishi 2. Platforms and ticket machines are to the north; exits 21/22 to
+// the south. Exit plates carry the addresses printed on the map.
+function buildTohoSapporo(grp,pts,tags){
+ var tj=N.toho;
+ if(!pts.some(function(q){return Math.hypot(q[0]-tj[0],q[1]-tj[1])<40;}))return;
+ var ja=CFG.lang==='ja',g=new THREE.Group();grp.add(g);
+ function M(c,o){return cMat(new THREE.MeshBasicMaterial({color:c,depthWrite:false,side:THREE.DoubleSide}),o||0.95);}
+ function box(w,h,d,x,y,z,mat,ord){var m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat);
+  m.position.set(x,y,z);m.renderOrder=ord||9;g.add(m);return m;}
+ function plate(w,h,x,y,z,ry,tex){var m=new THREE.Mesh(new THREE.PlaneGeometry(w,h),
+  cMat(new THREE.MeshBasicMaterial({map:tex,depthWrite:false,side:THREE.FrontSide}),0.98));
+  m.position.set(x,y,z);m.rotation.y=ry;m.renderOrder=11;g.add(m);return m;}
+ function exitTex(no,addr,bld){return canvasTex(768,200,function(c,w,h){
+  c.fillStyle='#16202c';c.fillRect(0,0,w,h);c.fillStyle='#e8d23a';c.fillRect(24,30,140,140);
+  c.fillStyle='#16202c';c.textAlign='center';c.textBaseline='middle';c.font='900 84px sans-serif';c.fillText(no,94,104);
+  c.textAlign='left';c.fillStyle='#ffffff';c.font='800 50px sans-serif';c.fillText(addr,190,76,560);
+  c.fillStyle='#c7d0da';c.font='600 34px sans-serif';c.fillText(bld,190,140,560);});}
+ function pairTex(l,lc,r,rc){return canvasTex(1536,160,function(c,w,h){
+  c.fillStyle='#16202c';c.fillRect(0,0,w,h);c.textBaseline='middle';
+  c.fillStyle=lc;c.fillRect(0,0,18,h);c.fillStyle=rc;c.fillRect(w-18,0,18,h);
+  c.fillStyle='#3a4654';c.fillRect(w/2-2,20,4,h-40);
+  c.fillStyle='#ffffff';c.font='800 58px sans-serif';
+  c.textAlign='left';c.fillText('← '+l[0],44,62,w/2-70);
+  c.textAlign='right';c.fillText(r[0]+' →',w-44,62,w/2-70);
+  c.font='600 28px sans-serif';c.fillStyle='#c7d0da';
+  c.textAlign='left';c.fillText(l[1],104,124,w/2-130);
+  c.textAlign='right';c.fillText(r[1],w-104,124,w/2-130);});}
+ var dark=M(0x232e3a),blue=M(0x3a7bd5),tvm=M(0x3a7bd5),scr=M(0xe8f4ff,0.9);
+ var A=ja?'北':'北',J=function(a,b){return ja?a:b;};
+ // passage walls: north z = -750.3, south z = -739.7 (half 5 around -745);
+ // Toho concourse walls: x = 354.7 / 365.3
+ var E=[
+  [J('出口13','13號出口'),J('北4条西2丁目','北4條西2丁目'),J('東急','東急'),233,-750.2,0],
+  [J('出口24','24號出口'),J('北3条西2丁目','北3條西2丁目'),J('NX札幌ビル','NX札幌大樓'),313,-741.6,Math.PI],
+  [J('出口21','21號出口'),J('北3条西1丁目','北3條西1丁目'),J('JR札幌病院','JR札幌醫院'),365.1,-719.5,-Math.PI/2],
+  [J('出口22','22號出口'),J('北3条西1丁目','北3條西1丁目'),J('サンメモリアビル','Sun Memorial大樓'),365.1,-645,-Math.PI/2],
+  [J('出口23','23號出口'),J('北4条西1丁目','北4條西1丁目'),J('北農ビル','北農大樓'),365.1,-768,-Math.PI/2]];
+ E.forEach(function(e){plate(5.4,1.4,e[3],DEPTH+3.2,e[4],e[5],exitTex(e[0].replace(/[^0-9]/g,''),e[1],e[2]));});
+ // ticket machines on the east wall just north of the crossing
+ for(var k=0;k<4;k++){box(0.9,1.7,1.0,364.6,DEPTH+0.85,-756-k*1.15,tvm,9);box(0.05,0.5,0.7,364.1,DEPTH+1.25,-756-k*1.15,scr,10);}
+ // blue Toho band along the concourse
+ [354.75,365.25].forEach(function(x){box(0.08,0.3,120,x,DEPTH+2.6,-700,blue,9);});
+ // hanging sign at the crossing for walkers coming from the Namboku side
+ // (heading east: north is on the left, the exits are on the right)
+ box(0.2,1.2,9,343,DEPTH+3.6,-746.5,dark,9);
+ plate(13,0.95,342.88,DEPTH+3.6,-746.5,-Math.PI/2,
+  pairTex([J('東豊線のりば','東豐線月台'),'Toho Line'],'#3a7bd5',[J('出口21・22','21・22號出口'),J('北3条西1丁目','北3條西1丁目')],'#e8d23a'));
+ // and one in the concourse for walkers heading south to exit 22
+ plate(9,0.95,360,DEPTH+3.6,-733,Math.PI,canvasTex(1024,160,function(c,w,h){
+  c.fillStyle='#16202c';c.fillRect(0,0,w,h);c.fillStyle='#e8d23a';c.fillRect(0,0,22,h);
+  c.fillStyle='#ffffff';c.textBaseline='middle';c.font='800 60px sans-serif';
+  c.fillText(J('出口22 サンメモリアビル ↓','22號出口 Sun Memorial ↓'),52,62,930);
+  c.font='600 30px sans-serif';c.fillStyle='#c7d0da';c.fillText(J('北3条西1丁目・北2条方面','北3條西1丁目・往北2條'),52,124,930);}));}
 // Toho Line Odori station, per the official Odori station map: from the
 // east part of Aurora Town (B1) stairs and an escalator go down past the
 // Tozai B2 passage to the Toho gates on B3 (platform B4).
