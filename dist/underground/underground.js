@@ -813,11 +813,110 @@ function osmPolygon(pts,color,op,y,order){
    batchAdd('sph86',lampMat,6,gm,cx+lx,9.6,-7,1.4,1.4,1.4);
    box(6,1,2,cx+lx+10,2.6,7,trunkMat,5);}              // bench
   if(b===11){ // W12 rose garden + canal (82m x 2.1m, official)
-   box(82,0.8,3.2,cx,2.3,-18,
-    new THREE.MeshBasicMaterial({color:0x9fc4de,transparent:true,opacity:0.95,depthWrite:false}),5);
-   for(var rx=-36;rx<=36;rx+=12)for(var rz=12;rz<=26;rz+=7)
-    batchAdd('sph86',roseMat,5,gm,cx+rx,3.4,rz,2.6,2.6,2.6);}
+   // sunken garden: canal on the east-west axis (82m x 2.1m official),
+   // rose beds on both sides, frozen in winter
+   box(82,0.8,2.1,cx,2.3,0,
+    new THREE.MeshBasicMaterial({color:0xbdd3e8,transparent:true,opacity:0.95,depthWrite:false}),5);
+   box(86,0.5,5,cx,2.05,0,pathMat,4);
+   [-1,1].forEach(function(sd){
+    box(84,1.1,20,cx,2.2,sd*15,roseMat,4);
+    for(var rx=-38;rx<=38;rx+=6.5)for(var rz=8;rz<=22;rz+=5)
+     batchAdd('ico',roseMat,5,gm,cx+rx,3.1,sd*rz,2.0,1.1,2.0);});}
  }
+ // --- Per-block landmarks, from the park association's official guide
+ // (odori-park.jp/guide): W2 wall fountain 33m x 1.8m, W4 fountain,
+ // W5 Seionhi 16.34m in its pond, W6 outdoor stage + sundial +
+ // Kaitaku monument 2.7m, W7 fountain + information centre, W8 Black
+ // Slide Mantra, W9 play slope + waterway, W10 Kuroda/Kepuron statues,
+ // W11 fountain pond 15.0m with central dome + Maibaum 23m + Olympic
+ // symbol. Winter: fountains frozen/drained, play equipment closed.
+ var stoneMat=new THREE.MeshLambertMaterial({color:0x9aa4ac,transparent:true,opacity:0.97,depthWrite:false});
+ var darkStone=new THREE.MeshLambertMaterial({color:0x2c2e33,transparent:true,opacity:0.97,depthWrite:false});
+ var bronzeMat=new THREE.MeshLambertMaterial({color:0x4a5a50,transparent:true,opacity:0.97,depthWrite:false});
+ var iceMat=new THREE.MeshBasicMaterial({color:0xcfe0ee,transparent:true,opacity:0.95,depthWrite:false});
+ var hedgeMat=new THREE.MeshLambertMaterial({color:0x3d5c46,transparent:true,opacity:0.95,depthWrite:false});
+ function cxOf(chome){return 299-(chome-1)*129;}
+ function cyl(r,h,x,y,z,mat){batchAdd('trunk',mat,6,gm,x,y,z,r,h,r);}
+ function statue(x,z,h,mat){
+  box(4.5,2.2,4.5,x,3.1,z,stoneMat,6);
+  cyl(0.85,h*0.62,x,4.2+h*0.31,z,mat||bronzeMat);
+  batchAdd('sph86',mat||bronzeMat,6,gm,x,4.6+h*0.68,z,1.0,1.25,1.0);
+  box(3.2,0.7,1.4,x,4.2+h*0.52,z,mat||bronzeMat,6);}
+ function frozenFountain(cx,r,dome){
+  cyl(r,1.5,cx,2.6,0,stoneMat);
+  cyl(r-1.1,0.35,cx,3.45,0,iceMat);
+  if(dome){batchAdd('sph108',stoneMat,6,gm,cx,3.6,0,r*0.42,r*0.30,r*0.42);
+   cyl(0.5,2.4,cx,3.6+r*0.30,0,stoneMat);}
+  else{cyl(r*0.24,1.6,cx,4.1,0,stoneMat);cyl(0.55,3.6,cx,6.2,0,stoneMat);
+   batchAdd('cone8',stoneMat,6,gm,cx,8.6,0,2.2,1.8,2.2);}}
+ // border flower beds + low hedges along both edges, every block
+ for(var b2=0;b2<12;b2++){var bx=cxOf(b2+1);
+  [-1,1].forEach(function(sd){
+   box(100,0.9,3.2,bx,2.35,sd*21.5,hedgeMat,5);
+   for(var fx2=-46;fx2<=46;fx2+=7.5)
+    batchAdd('ico',hedgeMat,5,gm,bx+fx2,3.0,sd*21.5,2.3,1.0,1.7);});
+  // snow drifts piled along the paths, cleared centre
+  for(var dx=-42;dx<=42;dx+=21)[-1,1].forEach(function(sd){
+   batchAdd('ico',snowMat,5,gm,bx+dx+((b2*7)%5),2.5,sd*8.5,7.5,1.5,2.6);});}
+ // W2: wall fountain (33m long, 1.8m high) + border beds
+ box(33,1.8,1.6,cxOf(2),3.0,-12,stoneMat,6);
+ box(33,0.5,3.4,cxOf(2),2.25,-9.5,iceMat,5);
+ statue(cxOf(2)+30,14,4.2);            // Kaitaku no haha / mother statue area
+ // W4 fountain, W5 Seionhi in its pond
+ frozenFountain(cxOf(4),10.5,false);
+ cyl(17,1.2,cxOf(5),2.5,0,stoneMat);cyl(15.8,0.35,cxOf(5),3.2,0,iceMat);
+ box(7,13.5,7,cxOf(5),9.8,0,stoneMat,6);
+ batchAdd('cone8',darkStone,6,gm,cxOf(5),18.2,0,5.2,3.4,5.2); // top ~16.3m + cap
+ // W6: outdoor stage (west end), seating lawn, sundial, monument
+ box(20,2.0,34,cxOf(6)-38,3.0,0,stoneMat,6);
+ box(3,10,36,cxOf(6)-49,7.0,0,darkStone,6);
+ for(var sr=0;sr<5;sr++)box(4,0.8+sr*0.55,40,cxOf(6)-22+sr*6,2.4+sr*0.28,0,pathMat,5);
+ cyl(4.2,0.8,cxOf(6)+28,2.6,14,stoneMat);
+ box(0.5,3.4,2.6,cxOf(6)+28,4.4,14,bronzeMat,6);       // sundial gnomon
+ box(3.4,2.7,1.6,cxOf(6)+38,3.6,-14,stoneMat,6);       // Kaitaku monument
+ statue(cxOf(6)+18,-16,4.6);                            // Houshi no michi
+ // W7: fountain + information centre / official shop (north side)
+ frozenFountain(cxOf(7)+8,11.5,false);
+ box(24,6.5,11,cxOf(7)-30,5.2,-24,
+  new THREE.MeshLambertMaterial({color:0xe8e0d0,transparent:true,opacity:0.97,depthWrite:false}),6);
+ box(26,0.8,13,cxOf(7)-30,8.9,-24,darkStone,6);
+ box(20,2.6,0.5,cxOf(7)-30,4.6,-18.2,lampMat,7);
+ statue(cxOf(7)+34,16,4.4);                             // Gyomin statue
+ // W8: Black Slide Mantra (dark stone slide sculpture)
+ batchAdd('ico',darkStone,6,gm,cxOf(8),5.2,0,11,5.2,7.5);
+ box(15,1.4,4.2,cxOf(8)+13,3.4,0,darkStone,6);
+ batchAdd('ico',snowMat,6,gm,cxOf(8)-2,9.6,0,6.5,1.4,4.5);
+ // W9: play slope (white whale-like mound) + frozen waterway
+ batchAdd('ico',new THREE.MeshLambertMaterial({color:0xe4e8ea,transparent:true,opacity:0.97,depthWrite:false}),
+  6,gm,cxOf(9)-12,4.6,6,17,4.6,8.5);
+ box(46,0.6,4.5,cxOf(9)+22,2.35,-10,iceMat,5);
+ box(46,0.9,1.2,cxOf(9)+22,2.5,-13,stoneMat,5);
+ box(46,0.9,1.2,cxOf(9)+22,2.5,-7,stoneMat,5);
+ // W10: Kuroda (north) and Kepuron (south) statues, centre
+ statue(cxOf(10),-11,6.2);statue(cxOf(10),11,6.2);
+ // W11: fountain dome pond 15m, corner mini-fountains, Maibaum 23m,
+ // Olympic symbol on the west lawn
+ frozenFountain(cxOf(11)+14,7.5,true);
+ [[-30,-22],[-30,22],[44,-22],[44,22]].forEach(function(off){
+  cyl(3.0,1.1,cxOf(11)+off[0]+14,2.5,off[1],stoneMat);
+  cyl(2.3,0.3,cxOf(11)+off[0]+14,3.1,off[1],iceMat);});
+ var maiX=cxOf(11)-34;
+ cyl(0.55,23,maiX,13.5,-13,new THREE.MeshLambertMaterial({color:0x7a4a30,transparent:true,opacity:0.97,depthWrite:false}));
+ for(var ml=0;ml<5;ml++){
+  box(7.5-ml*0.9,0.55,0.55,maiX,9+ml*3.4,-13,bronzeMat,6);
+  batchAdd('sph86',lampMat,7,gm,maiX-(3.6-ml*0.45),9+ml*3.4,-13,0.8,0.8,0.8);
+  batchAdd('sph86',lampMat,7,gm,maiX+(3.6-ml*0.45),9+ml*3.4,-13,0.8,0.8,0.8);}
+ batchAdd('cone8',hedgeMat,6,gm,maiX,26.6,-13,2.0,3.2,2.0);
+ // Olympic rings: five torus rings on posts, west lawn
+ var ringCols=[0x2a6ab0,0x222222,0xc0392b,0xe8b400,0x2e8e4e];
+ ringCols.forEach(function(rc,ri){
+  var ring=new THREE.Mesh(new THREE.TorusGeometry(2.6,0.42,8,24),
+   new THREE.MeshBasicMaterial({color:rc,transparent:true,opacity:0.97,depthWrite:false}));
+  ring.position.set(0,0,0);
+  var holder=new THREE.Group();holder.add(ring);
+  ring.position.set(maiX-6+ri*5.4,7.2-(ri%2)*2.6,15);
+  g.add(ring);ring.renderOrder=7;
+  box(0.45,4.6,0.45,maiX-6+ri*5.4,4.3,15,darkStone,6);});
  scene.add(g);
 })();
 
@@ -870,6 +969,79 @@ function osmPolygon(pts,color,op,y,order){
    var z=pts[i][1]+(pts[i+1][1]-pts[i][1])*t;
    [-13,13].forEach(function(off){
     winterTree(scene,x+off,z,13+((i*7+t*40)%4),x+z+off,off>0&&i%3===0);});}}
+ // --- Soseigawa Park (official: Minami 4 to Kita 1, 820m, 18,000m2,
+ // both banks; sapporo-park.or.jp/sousei). Paved promenades, stone
+ // embankment walls, railings, lilac shrubs, benches, lamps and the
+ // block sculptures named in the official park map. Outside this
+ // range the river stays a plain channel between the avenues.
+ var paveMat=new THREE.MeshLambertMaterial({color:0xcbbfa8,transparent:true,opacity:0.96,depthWrite:false});
+ var wallMat=new THREE.MeshLambertMaterial({color:0x8a929a,transparent:true,opacity:0.97,depthWrite:false});
+ var railMat=new THREE.MeshLambertMaterial({color:0x3a444e,transparent:true,opacity:0.97,depthWrite:false});
+ var lilacMat=new THREE.MeshLambertMaterial({color:0x4e6b52,transparent:true,opacity:0.95,depthWrite:false});
+ var benchMat=new THREE.MeshLambertMaterial({color:0x7a5c42,transparent:true,opacity:0.97,depthWrite:false});
+ var lampMat2=new THREE.MeshBasicMaterial({color:0xffe2b0,transparent:true,opacity:0.95,depthWrite:false});
+ function riverAt(z){
+  for(var i=0;i<pts.length-1;i++){
+   if(z>=pts[i][1]&&z<=pts[i+1][1]){
+    var t=(z-pts[i][1])/(pts[i+1][1]-pts[i][1]);
+    return [pts[i][0]+(pts[i+1][0]-pts[i][0])*t,
+            Math.atan2(pts[i+1][0]-pts[i][0],pts[i+1][1]-pts[i][1])];}}
+  return [pts[pts.length-1][0],0.18];}
+ for(var pz=-405;pz<=305;pz+=14){
+  var rp=riverAt(pz),rx=rp[0],ra=rp[1];
+  var nx=Math.cos(ra),nz=-Math.sin(ra);
+  [-1,1].forEach(function(sd){
+   // promenade paving + stone wall down to the water + railing
+   batchAdd('box',paveMat,4,null,rx+nx*sd*11,1.15,pz+nz*sd*11,11,0.7,14.5,0,ra,0);
+   batchAdd('box',wallMat,5,null,rx+nx*sd*6.2,0.9,pz+nz*sd*6.2,1.6,2.6,14.5,0,ra,0);
+   batchAdd('box',railMat,6,null,rx+nx*sd*7.4,2.9,pz+nz*sd*7.4,0.35,0.35,14.5,0,ra,0);
+   if(((pz+405)/14)%2===0)
+    batchAdd('box',railMat,6,null,rx+nx*sd*7.4,2.2,pz+nz*sd*7.4,0.4,1.6,0.4,0,ra,0);
+   // lilac shrubs + snow caps along the outer edge
+   if(((pz+405)/14)%3===0){
+    batchAdd('ico',lilacMat,5,null,rx+nx*sd*15.5,2.2,pz+nz*sd*15.5,2.6,1.7,2.6);
+    batchAdd('ico',_snowCapMat,6,null,rx+nx*sd*15.5,3.4,pz+nz*sd*15.5,1.9,0.8,1.9);}
+   // benches facing the water, lamps between them
+   if(((pz+405)/14)%6===2)
+    batchAdd('box',benchMat,6,null,rx+nx*sd*12.5,1.9,pz+nz*sd*12.5,1.8,0.7,5.5,0,ra,0);
+   if(((pz+405)/14)%6===5){
+    batchAdd('box',railMat,6,null,rx+nx*sd*14,5.2,pz+nz*sd*14,0.45,7.5,0.45);
+    batchAdd('sph86',lampMat2,7,null,rx+nx*sd*14,9.4,pz+nz*sd*14,1.15,1.15,1.15);}});}
+ // block sculptures / monuments (official park map, by block):
+ // abstract stone forms, no invented detail
+ function sculpture(z,sd,h,mat){
+  var rp=riverAt(z),nx=Math.cos(rp[1]),nz=-Math.sin(rp[1]);
+  var x=rp[0]+nx*sd*12.5,zz=z+nz*sd*12.5;
+  batchAdd('box',wallMat,6,null,x,1.7,zz,4.5,1.0,4.5,0,rp[1],0);
+  batchAdd('ico',mat||wallMat,6,null,x,2.2+h/2,zz,2.2,h/2,2.2);}
+ sculpture(250,-1,4.5);          // SASABUNE / invisible bridge, Minami 3-4
+ sculpture(250,1,4.5);
+ sculpture(120,1,5.5);           // Seitan, Minami 2-3
+ sculpture(-15,-1,6.5);          // Tenpi A, Minami 1-2
+ sculpture(-60,1,6.5);           // Tenpi B
+ sculpture(-140,1,5.0);          // Otomo Kametaro statue / Kaitaku plaza
+ sculpture(-245,-1,4.0);         // Odori block artwork
+ sculpture(-350,1,4.5);          // Kita 1 block artwork
+ // Tanuki Nijo plaza: paved event square on the east bank, Minami 2-3
+ (function(){
+  var rp=riverAt(115);
+  batchAdd('box',paveMat,4,null,rp[0]+30,1.2,115,34,0.8,86,0,rp[1],0);
+  for(var i=0;i<6;i++)
+   batchAdd('ico',lilacMat,5,null,rp[0]+44,2.4,80+i*14,2.8,1.8,2.8);})();
+ // Sosei Bridge (Minami 1): stone arch form restored to the 1910 look,
+ // red-brick Kaitaku plaza on the east bank
+ (function(){
+  var rp=riverAt(-75),bx=rp[0];
+  batchAdd('box',new THREE.MeshLambertMaterial({color:0xb8a898,transparent:true,opacity:0.97,depthWrite:false}),
+   7,null,bx,2.9,-75,34,1.8,12.5,0,0.184,0);
+  [-1,1].forEach(function(sd){
+   batchAdd('box',wallMat,7,null,bx+Math.sin(0.184)*sd*6,4.6,-75+Math.cos(0.184)*sd*6,
+    34,1.7,1.1,0,0.184,0);
+   for(var i=0;i<7;i++)
+    batchAdd('box',railMat,7,null,bx-15+i*5+Math.sin(0.184)*sd*6,5.9,
+     -75+Math.cos(0.184)*sd*6-(i-3)*0.9,0.5,1.6,0.5);});
+  batchAdd('box',new THREE.MeshLambertMaterial({color:0xa85a44,transparent:true,opacity:0.96,depthWrite:false}),
+   4,null,bx+27,1.25,-75,30,0.8,64,0,rp[1],0);})();
 })();
 
 function ribbon(pts,width,y,mat){
@@ -3040,6 +3212,76 @@ function signPlane(text,w,h,x,y,z,ry,bg,fg){
   var tp=P(108,100);
   signPlane(CFG.lang==='ja'?'タクシー乗り場':'TAXI',26,4,
    tp[0],7,tp[1],Math.PI+0.184,'#24303c','#ffd76a');
+ })();
+ // --- Sapporo Station north exit plaza ---
+ // Official (Sapporo City): plaza about 19,500m2, bus bays 15, taxi
+ // bays 7 + waiting 40, car bays 10, bicycle parking about 700,
+ // underground walkway linking north and south. North side buildings:
+ // Yodobashi Camera Multimedia Sapporo (Kita 6 Nishi 5, west),
+ // Sapporo North Building (14F, vertical-fin facade, facing the
+ // plaza), Sapporo El Plaza (Kita 8 Nishi 3). Same station-local
+ // coordinates as the south plaza; negative lz is north of the tracks.
+ (function northPlaza(){
+  var CS=Math.cos(0.184),SN=Math.sin(0.184);
+  function P(lx,lz){return[-90+CS*lx+SN*lz,-1010-SN*lx+CS*lz];}
+  function box(w,h,d,lx,y,lz,color,op){var p=P(lx,lz);
+   return lmBox(w,h,d,p[0],y,p[1],color,op);}
+  box(360,0.5,70,0,0.25,-168,0xe8eef4,0.95);              // snowy plaza
+  box(300,0.62,16,0,0.32,-150,0x8fae94,0.9);              // green strip
+  box(360,0.55,14,0,0.28,-196,0x39424e,0.95);             // Kita 7-jo road
+  for(var bx=-140;bx<=140;bx+=28){                        // bus bays
+   box(22,0.62,3,bx,0.36,-186,0xf2f2f2,0.85);
+   box(20,3.2,3.4,bx,1.9,-180,0xc9d2da,0.95);
+   box(20,1.1,3.55,bx,2.5,-180,0x2c3e50,0.95);}
+  for(var tx=-150;tx<=-70;tx+=16)                         // taxis, west side
+   box(7,2,3,tx,1.25,-158,0x2e3944,0.95);
+  for(var sh=-126;sh<=126;sh+=42){                        // shelters
+   box(26,0.7,5,sh,5.2,-172,0x2e3944,0.97);
+   box(26.4,0.5,5.4,sh,5.8,-172,0xdfe7ef,0.9);
+   box(24,4.6,0.4,sh,2.5,-174.2,0xa8c8dc,0.5);
+   box(0.5,5,0.5,sh-12,2.5,-170,0x5a6672,0.95);
+   box(0.5,5,0.5,sh+12,2.5,-170,0x5a6672,0.95);}
+  // plaza trees + lamps + benches in grid rows
+  for(var gx=-160;gx<=160;gx+=32){
+   var tp=P(gx,-150);winterTree(scene,tp[0],tp[1],13+(Math.abs(gx)%3)*2,gx*3,gx%64===0);
+   box(7,1,2.2,gx+14,0.9,-156,0x6b5a48,0.95);}
+  for(var lx=-150;lx<=150;lx+=50){
+   box(0.4,9,0.4,lx,4.5,-162,0x39424e,0.95);
+   var lp=P(lx,-162);
+   var lamp=new THREE.Mesh(new THREE.SphereGeometry(1.1,8,6),
+    new THREE.MeshBasicMaterial({color:0xffd9a0,transparent:true,opacity:0.95,depthWrite:false}));
+   lamp.position.set(lp[0],9.3,lp[1]);lamp.renderOrder=9;scene.add(lamp);}
+  // underground walkway entrances (glass pavilions, as south side)
+  [-90,0,90].forEach(function(ax){
+   var gp=P(ax,-140);
+   var glass=new THREE.Mesh(new THREE.CylinderGeometry(4.2,4.2,4.6,14),
+    new THREE.MeshBasicMaterial({color:0xa8c8dc,transparent:true,opacity:0.55,depthWrite:false}));
+   glass.position.set(gp[0],2.3,gp[1]);glass.renderOrder=8;scene.add(glass);
+   var cap=new THREE.Mesh(new THREE.CylinderGeometry(4.6,4.6,0.7,14),
+    new THREE.MeshLambertMaterial({color:0x2e3944,transparent:true,opacity:0.97,depthWrite:false}));
+   cap.position.set(gp[0],4.9,gp[1]);cap.renderOrder=8;scene.add(cap);});
+  var np=P(0,-168);
+  signPlane(CFG.lang==='ja'?'札幌駅北口':'SAPPORO STATION NORTH EXIT',64,7,
+   np[0],12,np[1],0.184,'#24303c','#ffffff');
+  // Yodobashi Camera (west, Kita 6 Nishi 5): big red sign on the
+  // station-facing side; building body is in the measured data.
+  var yp=P(-285,-105);
+  signPlane(CFG.lang==='ja'?'ヨドバシカメラ':'YODOBASHI CAMERA',74,11,
+   yp[0],26,yp[1],0.184,'#c0272d','#ffffff');
+  // Sapporo North Building (east, facing plaza): 14F vertical fins
+  var nbTex=facadeTex(58,52,'#9fb2c0','rgba(34,52,70,0.92)',18,14,0.4);
+  var nb=P(235,-190);
+  texBox(58,52,44,nb[0],26,nb[1],nbTex,0x39434e);
+  for(var fx=-26;fx<=26;fx+=6.5){
+   var fp=P(235+fx,-167.5);lmBox(0.9,50,0.9,fp[0],26,fp[1],0xd8e0e8,0.9);}
+  signPlane(CFG.lang==='ja'?'札幌北ビル':'SAPPORO NORTH BUILDING',52,7,
+   nb[0],46,nb[1]+23,0.184,'#24303c','#ffffff');
+  // Sapporo El Plaza (north-east, Kita 8 Nishi 3): public hall block
+  var el=P(120,-285);
+  var elTex=facadeTex(72,30,'#c8b8a4','rgba(52,64,78,0.9)',16,7,0.4);
+  texBox(72,30,40,el[0],15,el[1],elTex,0x5a4a3c);
+  signPlane(CFG.lang==='ja'?'札幌エルプラザ':'SAPPORO EL PLAZA',54,7,
+   el[0],25,el[1]+21,0.184,'#5a4a3c','#ffffff');
  })();
  // --- Susukino detail: neon sign rows along the crossing streets,
  // tram stop platform, taxi stand. Generic boards only, no invented
