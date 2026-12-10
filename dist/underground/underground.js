@@ -89,7 +89,7 @@ var FACILITY_LABELS=[ // [x,y,z,text] shown only when zoomed in; real positions
  [124,120,152,'moyuk SAPPORO'],[-40,22,145,'狸小路商店街'],
  [132,26,-394,'時計台'],[10,42,-978,'ステラプレイス'],[-170,42,-978,'大丸'],[25,88,425,'COCONO SUSUKINO'],
  [15,46,240,'MEGAドン・キホーテ狸小路本店'],[190,46,470,'ドン・キホーテすすきの店'],
- [-327,42,-546,'赤れんが庁舎'],[-419,62,-586,'北海道庁'],[65,18,-224,'大通公園 噴水'],[435,16,-176,'創成川'],[-1080,16,-380,'大通公園西12丁目 バラ園'],
+ [-327,42,-546,'赤れんが庁舎'],[-419,62,-586,'北海道庁'],[65,18,-224,'大通公園 噴水'],[435,16,-176,'創成川公園'],[-1080,16,-380,'大通公園西12丁目 バラ園'],
  [162,16,393,'薄野交番'],[346,16,-255,'大通交番'],[-173,16,-863,'札幌駅前交番'],[-307,16,343,'南三条交番'],
  [46,32,1411,'豊平館'],[24,34,1628,'Kitara'],[36,22,1520,'札幌市天文台'],[196,16,1433,'菖蒲池'],
  [293,40,115,'ベガスベガス'],[36,38,160,'ベガスベガス狸小路店'],[244,44,-885,'ベガスベガス札幌店'],
@@ -501,42 +501,15 @@ function hotelDims(look){
  if(f==='podium'||f==='complex')return{w:30,d:26,pw:44,pd:34};
  return{w:34,d:24};
 }
-// Several hotels in one block shared a single address point, so their
-// bodies stood inside each other. Push footprints apart (landmarks
-// fixed) until every hotel stands clear of its neighbours.
+// Hotel positions stay at their address point. Only the selected
+// hotel body is drawn, so pushing neighbours apart only shifted the
+// pin, label and route away from the real building (46 hotels moved
+// up to 44m). Do not move dest.pos.
 // Hotels that are already drawn as detailed landmarks: no second body,
 // the pin sits on the landmark. h = height, w/d = landmark footprint.
 var LANDMARK_HOTEL={stream:{h:79,w:66,d:54},parkHotel:{h:42,w:84,d:96},
  intercontinental:{h:60,w:72,d:44},grand:{h:58,w:44,d:40},
  monterey:{h:94,w:58,d:52},newotani:{h:46,w:50,d:70},fairfield:{h:46,w:56,d:44}};
-(function separateHotels(){
- var fixed={},special={};
- Object.keys(LANDMARK_HOTEL).forEach(function(k){var L=LANDMARK_HOTEL[k];
-  fixed[k]=1;special[k]=[L.w,L.d];});
- var items=[];
- DESTS.forEach(function(d){if(d.area==='spot')return;
-  var dim=special[d.id]?{w:special[d.id][0],d:special[d.id][1]}
-   :hotelDims(HOTEL_LOOK[d.id]||{});
-  items.push({d:d,w:dim.pw||dim.w,dp:dim.pd||dim.d});});
- function ext(it){return[it.w*0.983+it.dp*0.183,it.w*0.183+it.dp*0.983];}
- for(var iter=0;iter<300;iter++){var moved=0;
-  for(var i=0;i<items.length;i++)for(var j=i+1;j<items.length;j++){
-   var a=items[i],b=items[j],ea=ext(a),eb=ext(b);
-   var dx=b.d.pos[0]-a.d.pos[0],dz=b.d.pos[1]-a.d.pos[1];
-   var ox=(ea[0]+eb[0])/2+6-Math.abs(dx),oz=(ea[1]+eb[1])/2+6-Math.abs(dz);
-   if(ox<=0||oz<=0)continue;
-   if(fixed[a.d.id]&&fixed[b.d.id])continue;
-   if(ox<oz){var sx=dx>=0?1:-1;
-    if(fixed[a.d.id])b.d.pos[0]+=sx*ox;
-    else if(fixed[b.d.id])a.d.pos[0]-=sx*ox;
-    else{a.d.pos[0]-=sx*ox/2;b.d.pos[0]+=sx*ox/2;}}
-   else{var sz=dz>=0?1:-1;
-    if(fixed[a.d.id])b.d.pos[1]+=sz*oz;
-    else if(fixed[b.d.id])a.d.pos[1]-=sz*oz;
-    else{a.d.pos[1]-=sz*oz/2;b.d.pos[1]+=sz*oz/2;}}
-   moved++;}
-  if(!moved)break;}
-})();
 function makeHotelBuilding(dest){
  // Drawn permanently as part of a landmark: no second body.
  if(LANDMARK_HOTEL[dest.id]){dest._h=LANDMARK_HOTEL[dest.id].h;return new THREE.Group();}
@@ -974,10 +947,10 @@ function osmPolygon(pts,color,op,y,order){
  // embankment walls, railings, lilac shrubs, benches, lamps and the
  // block sculptures named in the official park map. Outside this
  // range the river stays a plain channel between the avenues.
- var paveMat=new THREE.MeshLambertMaterial({color:0xcbbfa8,transparent:true,opacity:0.96,depthWrite:false});
- var wallMat=new THREE.MeshLambertMaterial({color:0x8a929a,transparent:true,opacity:0.97,depthWrite:false});
+ var paveMat=new THREE.MeshLambertMaterial({color:0xb08d5f,transparent:true,opacity:0.96,depthWrite:false});
+ var wallMat=new THREE.MeshLambertMaterial({color:0x5d666e,transparent:true,opacity:0.97,depthWrite:false});
  var railMat=new THREE.MeshLambertMaterial({color:0x3a444e,transparent:true,opacity:0.97,depthWrite:false});
- var lilacMat=new THREE.MeshLambertMaterial({color:0x4e6b52,transparent:true,opacity:0.95,depthWrite:false});
+ var lilacMat=new THREE.MeshLambertMaterial({color:0x35543c,transparent:true,opacity:0.95,depthWrite:false});
  var benchMat=new THREE.MeshLambertMaterial({color:0x7a5c42,transparent:true,opacity:0.97,depthWrite:false});
  var lampMat2=new THREE.MeshBasicMaterial({color:0xffe2b0,transparent:true,opacity:0.95,depthWrite:false});
  function riverAt(z){
@@ -992,28 +965,29 @@ function osmPolygon(pts,color,op,y,order){
   var nx=Math.cos(ra),nz=-Math.sin(ra);
   [-1,1].forEach(function(sd){
    // promenade paving + stone wall down to the water + railing
-   batchAdd('box',paveMat,4,null,rx+nx*sd*11,1.15,pz+nz*sd*11,11,0.7,14.5,0,ra,0);
+   batchAdd('box',paveMat,4,null,rx+nx*sd*11,1.3,pz+nz*sd*11,12.5,0.9,14.5,0,ra,0);
    batchAdd('box',wallMat,5,null,rx+nx*sd*6.2,0.9,pz+nz*sd*6.2,1.6,2.6,14.5,0,ra,0);
-   batchAdd('box',railMat,6,null,rx+nx*sd*7.4,2.9,pz+nz*sd*7.4,0.35,0.35,14.5,0,ra,0);
+   batchAdd('box',railMat,6,null,rx+nx*sd*7.4,3.1,pz+nz*sd*7.4,0.55,0.55,14.5,0,ra,0);
+   batchAdd('box',lilacMat,5,null,rx+nx*sd*17.6,2.0,pz+nz*sd*17.6,2.2,2.6,14.5,0,ra,0);
    if(((pz+405)/14)%2===0)
     batchAdd('box',railMat,6,null,rx+nx*sd*7.4,2.2,pz+nz*sd*7.4,0.4,1.6,0.4,0,ra,0);
    // lilac shrubs + snow caps along the outer edge
    if(((pz+405)/14)%3===0){
-    batchAdd('ico',lilacMat,5,null,rx+nx*sd*15.5,2.2,pz+nz*sd*15.5,2.6,1.7,2.6);
-    batchAdd('ico',_snowCapMat,6,null,rx+nx*sd*15.5,3.4,pz+nz*sd*15.5,1.9,0.8,1.9);}
+    batchAdd('ico',lilacMat,5,null,rx+nx*sd*15.5,2.8,pz+nz*sd*15.5,3.6,2.4,3.6);
+    batchAdd('ico',_snowCapMat,6,null,rx+nx*sd*15.5,4.4,pz+nz*sd*15.5,2.6,1.0,2.6);}
    // benches facing the water, lamps between them
    if(((pz+405)/14)%6===2)
-    batchAdd('box',benchMat,6,null,rx+nx*sd*12.5,1.9,pz+nz*sd*12.5,1.8,0.7,5.5,0,ra,0);
+    batchAdd('box',benchMat,6,null,rx+nx*sd*12.5,2.1,pz+nz*sd*12.5,2.4,1.0,7.0,0,ra,0);
    if(((pz+405)/14)%6===5){
     batchAdd('box',railMat,6,null,rx+nx*sd*14,5.2,pz+nz*sd*14,0.45,7.5,0.45);
-    batchAdd('sph86',lampMat2,7,null,rx+nx*sd*14,9.4,pz+nz*sd*14,1.15,1.15,1.15);}});}
+    batchAdd('sph86',lampMat2,7,null,rx+nx*sd*14,9.4,pz+nz*sd*14,1.9,1.9,1.9);}});}
  // block sculptures / monuments (official park map, by block):
  // abstract stone forms, no invented detail
  function sculpture(z,sd,h,mat){
   var rp=riverAt(z),nx=Math.cos(rp[1]),nz=-Math.sin(rp[1]);
   var x=rp[0]+nx*sd*12.5,zz=z+nz*sd*12.5;
   batchAdd('box',wallMat,6,null,x,1.7,zz,4.5,1.0,4.5,0,rp[1],0);
-  batchAdd('ico',mat||wallMat,6,null,x,2.2+h/2,zz,2.2,h/2,2.2);}
+  batchAdd('ico',mat||wallMat,6,null,x,2.2+h/2,zz,3.4,h/2,3.4);}
  sculpture(250,-1,4.5);          // SASABUNE / invisible bridge, Minami 3-4
  sculpture(250,1,4.5);
  sculpture(120,1,5.5);           // Seitan, Minami 2-3
@@ -1025,7 +999,8 @@ function osmPolygon(pts,color,op,y,order){
  // Tanuki Nijo plaza: paved event square on the east bank, Minami 2-3
  (function(){
   var rp=riverAt(115);
-  batchAdd('box',paveMat,4,null,rp[0]+30,1.2,115,34,0.8,86,0,rp[1],0);
+  batchAdd('box',new THREE.MeshLambertMaterial({color:0x9a4a38,transparent:true,opacity:0.97,depthWrite:false}),
+   4,null,rp[0]+30,1.35,115,34,0.9,86,0,rp[1],0);
   for(var i=0;i<6;i++)
    batchAdd('ico',lilacMat,5,null,rp[0]+44,2.4,80+i*14,2.8,1.8,2.8);})();
  // Sosei Bridge (Minami 1): stone arch form restored to the 1910 look,
@@ -5526,10 +5501,16 @@ STATIONS.forEach(function(st){var p=N[st[0]];
  var elS=addLabel(lx,ly,lz,S[st[1]]||st[1],'station');
  elS.style.fontSize=st[0]==='jr'?'17px':'14px';elS.style.fontWeight='700';});
 AREA_LABELS.forEach(function(a){addLabel(a[0],DEPTH-6,a[1],S[a[2]]||a[2],'area');});
-FACILITY_LABELS.forEach(function(a){addLabel(a[0],a[1],a[2],a[3],'facility');});
+FACILITY_LABELS.forEach(function(a){
+ // anchor on the building body: a label floating above the roof
+ // projects onto the building behind it at an oblique angle and
+ // reads as shifted (Monterey / New Otani, 2026-12-10 photo)
+ addLabel(a[0],Math.min(a[1],14+a[1]*0.38),a[2],a[3],'facility');});
 // Nakajima Park hotels: name labels appear only when zoomed in
-DESTS.forEach(function(d){if(d.area==='nakajima'&&d.id!=='nakajimapark')
- addLabel(d.pos[0],36,d.pos[1],(CFG.destNames||{})[d.id]||d.id,'facility');});
+DESTS.forEach(function(d){if(d.area==='nakajima'&&d.id!=='nakajimapark'){
+ var lk=HOTEL_LOOK[d.id]||{},lh=Math.max(9,Math.min(140,(lk.floors||10)*3.3+2));
+ addLabel(d.pos[0],Math.max(10,lh*0.55),d.pos[1],
+  (CFG.destNames||{})[d.id]||d.id,'facility');}});
 EXITS.forEach(function(ex){addLabel(ex[0],7,ex[1],S[ex[2]]||ex[2],'exit');});
 var destLabel=null;
 var V=new THREE.Vector3();
