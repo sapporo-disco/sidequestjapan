@@ -3352,6 +3352,98 @@ function signPlane(text,w,h,x,y,z,ry,bg,fg){
   lmBox(44,5.5,1.2,cx,2.8,cz-6.4,0xffd9a0,0.8);
   signPlane('ZERO GATE',34,5.5,cx,14,cz-6.4,Math.PI,'#2c2e33','#ffffff');
  })();
+ // --- Kita 1 Nishi 3 block (east side of Ekimae-dori) ---
+ // Verified buildings: Sapporo MN Building (12F, 1987, renewed 2011),
+ // Barato Kita-ichijo Building (10F, 1997), Keiwa Kita-ichijo Building
+ // (11F slim tower, 2016, 43.5 tsubo/floor), Sapporo Kita-ichijo
+ // Ekimae-dori Building (9F, Lawson on 1F, Chi-ka-ho exit 7 in front).
+ (function kita1nishi3(){
+  function tower(cx,cz,w,d,floors,base,win,name,signBg){
+   var h=floors*3.6,tex=facadeTex(w,h,base,win,Math.max(4,Math.round(w/6)),floors,0.42);
+   texBox(w,h,d,cx,h/2,cz,tex,0x39434e);
+   lmBox(w+2,1.2,d+2,cx,h+0.6,cz,0x39434e,0.97);
+   lmBox(w+2,0.6,d+2,cx,h+1.5,cz,0xdfe7ef,0.9);
+   lmBox(w*0.72,4.6,1.2,cx,2.3,cz+d/2+0.6,0xffd9a0,0.82);
+   lmBox(w*0.5,1.0,4,cx,5.4,cz+d/2+2,0x2e3944,0.97);
+   signPlane(name,Math.min(w*0.92,44),5.5,cx,h-4,cz+d/2+0.7,Math.PI,signBg,'#ffffff');}
+  tower(58,-452,46,38,12,'#b8c0c8','rgba(38,56,74,0.92)',
+   CFG.lang==='ja'?'札幌MNビル':'SAPPORO MN BUILDING','#24303c');
+  tower(2,-452,40,36,10,'#cbbfa8','rgba(52,64,78,0.9)',
+   CFG.lang==='ja'?'ばらと北一条ビル':'BARATO KITA-ICHIJO BLDG','#5a4a3c');
+  tower(-38,-448,20,24,11,'#9fb2c0','rgba(30,52,74,0.94)',
+   CFG.lang==='ja'?'桂和北1条ビル':'KEIWA KITA-ICHIJO BLDG','#24303c');
+  tower(34,-408,36,30,9,'#d8d2c4','rgba(52,64,78,0.9)',
+   CFG.lang==='ja'?'札幌北1条駅前通りビル':'KITA-ICHIJO EKIMAE-DORI BLDG','#3a4a5c');
+  // Lawson on the 1F of the Ekimae-dori building (tenant confirmed)
+  signPlane('LAWSON',22,4.5,34,6.8,-392.4,Math.PI,'#1a4a8a','#ffffff');
+ })();
+ // --- Minami 5 Nishi 5 block (Susukino tenant buildings) ---
+ // Verified: Susukino 5-5 Building, Maple-dori Building (9F),
+ // Sun Deux Building (9F, 1988), Japan Land Building (7F),
+ // Dai-2 Asahi Kanko Building (6F), Social Keiwa Building.
+ // Snack/tenant sign rows are generic boards, no invented shop names.
+ (function minami5nishi5(){
+  var neon=['#ff5a7a','#ffd76a','#54c8ff','#7affa0','#c89aff','#ff9a5a'];
+  function tenant(cx,cz,w,d,floors,base,name){
+   var h=floors*3.4,tex=facadeTex(w,h,base,'rgba(255,214,150,0.9)',
+    Math.max(4,Math.round(w/5)),floors,0.55);
+   texBox(w,h,d,cx,h/2,cz,tex,0x2c2e33);
+   lmBox(w+2,1.2,d+2,cx,h+0.6,cz,0x2c2e33,0.97);
+   lmBox(w+2,0.6,d+2,cx,h+1.5,cz,0xdfe7ef,0.9);
+   signPlane(name,Math.min(w*0.95,40),5,cx,h-3.5,cz-d/2-0.7,0,'#2c2e33','#ffd76a');
+   // vertical tenant sign blades on the street face
+   for(var i=0;i<Math.min(floors,7);i++){
+    var m=new THREE.Mesh(new THREE.PlaneGeometry(2.0,4.6),
+     new THREE.MeshBasicMaterial({color:new THREE.Color(neon[(i+Math.abs(cx))%neon.length]),
+      transparent:true,opacity:0.92,depthWrite:false,side:THREE.DoubleSide}));
+    m.position.set(cx-w/2-1.2,4+i*3.4,cz-d/2-1.5);m.rotation.y=Math.PI/2;
+    m.renderOrder=9;scene.add(m);}}
+  tenant(-58,492,44,36,9,'#8a7a68',CFG.lang==='ja'?'すすきの5・5ビル':'SUSUKINO 5-5 BLDG');
+  tenant(-8,492,38,34,9,'#a89880',CFG.lang==='ja'?'メイプル通りビル':'MAPLE-DORI BLDG');
+  tenant(38,494,36,32,9,'#7a6a5c',CFG.lang==='ja'?'サン・ドゥビル':'SUN DEUX BLDG');
+  tenant(-58,542,40,34,7,'#96887a',CFG.lang==='ja'?'ジャパンランドビル':'JAPAN LAND BLDG');
+  tenant(-10,544,38,32,6,'#a08a76',CFG.lang==='ja'?'第2旭観光ビル':'ASAHI KANKO BLDG 2');
+  tenant(36,542,36,32,8,'#88786a',CFG.lang==='ja'?'ソシアル桂和ビル':'SOCIAL KEIWA BLDG');
+ })();
+ // --- Sapporo Sosei Square (Kita 1 Nishi 1) ---
+ // Visual form: 27F / 124m high-rise (HTB 1-7F, offices above) beside
+ // the 9F / about 66m low-rise citizens plaza facing Soseigawa-dori,
+ // whose south face is full-height glass (hitaru 4-9F, library/SCARTS
+ // 1-2F). on-chan terrace at the HTB entrance: yellow sphere monument.
+ (function soseiSquare(){
+  var cx=318,cz=-438;
+  var towerTex=facadeTex(64,124,'#aebfc9','rgba(34,54,72,0.94)',16,27,0.5);
+  texBox(64,124,58,cx-28,62,cz,towerTex,0x39434e);
+  for(var i=0;i<9;i++)lmBox(1.4,124,1.4,cx-58+i*7.5,62,cz+29.6,0xd8e2ea,0.95);
+  lmBox(68,3,62,cx-28,125.5,cz,0x39434e,0.97);
+  lmBox(68,0.8,62,cx-28,127.4,cz,0xdfe7ef,0.9);
+  signPlane('HTB',30,10,cx-28,112,cz+30.4,Math.PI,'#ffffff','#e8384f');
+  signPlane(CFG.lang==='ja'?'さっぽろ創世スクエア':'SAPPORO SOSEI SQUARE',
+   56,7,cx-28,18,cz+30.4,Math.PI,'#24303c','#ffffff');
+  // low-rise plaza: full glass south face, warm interior glow
+  var plazaTex=facadeTex(58,66,'#7d97a8','rgba(255,220,170,0.95)',14,9,0.72);
+  texBox(58,66,54,cx+34,33,cz+2,plazaTex,0x4a5a66);
+  for(var j=0;j<8;j++)lmBox(1.6,66,1.6,cx+7+j*7.8,33,cz+29.6,0xe8eef4,0.95);
+  lmBox(62,2.6,58,cx+34,67.3,cz+2,0x4a5a66,0.97);
+  lmBox(62,0.8,58,cx+34,69,cz+2,0xdfe7ef,0.9);
+  signPlane('hitaru',34,9,cx+34,54,cz+30.4,Math.PI,'#1c2c3c','#ffffff');
+  signPlane(CFG.lang==='ja'?'札幌市図書・情報館 / SCARTS':'LIBRARY / SCARTS',
+   52,6.5,cx+34,12,cz+30.4,Math.PI,'#ffffff','#24303c');
+  // entrance canopy + on-chan terrace yellow sphere (generic form)
+  lmBox(70,1.4,10,cx,7.5,cz+34,0x2e3944,0.97);
+  lmBox(52,6.4,1.4,cx-28,3.2,cz+30.2,0xffd9a0,0.85);
+  var ball=new THREE.Mesh(new THREE.SphereGeometry(3.2,18,14),
+   new THREE.MeshLambertMaterial({color:0xffd23c}));
+  ball.position.set(cx-52,3.4,cz+38);scene.add(ball);
+  lmBox(7,0.8,7,cx-52,0.4,cz+38,0x8a949e,0.95);
+  // plaza paving, trees, lamps in front
+  lmBox(150,0.25,16,cx,0.13,cz+42,0xc9cfd6,0.95);
+  for(var k=0;k<7;k++){var tx=cx-66+k*22;
+   lmBox(0.5,5,0.5,tx,2.5,cz+44,0x5a4a3c,0.95);
+   var crown=new THREE.Mesh(new THREE.SphereGeometry(2.6,10,8),
+    new THREE.MeshLambertMaterial({color:0xe8eef4}));
+   crown.position.set(tx,6.4,cz+44);scene.add(crown);}
+ })();
  // --- Susukino detail: neon sign rows along the crossing streets,
  // tram stop platform, taxi stand. Generic boards only, no invented
  // shop names; known landmarks (Nikka, Norbesa, COCONO) are above.
