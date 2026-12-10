@@ -7875,7 +7875,12 @@ function updateLabels(){
   seenText.push(txt);
   placed.push(c);
   c.l.el.style.display='block';
-  c.l.el.style.transform='translate(-50%,-50%) translate('+c.sx+'px,'+c.sy+'px)';});
+  var stem=(c.l.el.className.indexOf('facility')>=0||
+   c.l.el.className.indexOf('dest')>=0||
+   c.l.el.className.indexOf('station')>=0);
+  c.l.el.style.transform=stem?
+   'translate(-50%,-100%) translate('+c.sx+'px,'+(c.sy-16)+'px)':
+   'translate(-50%,-50%) translate('+c.sx+'px,'+c.sy+'px)';});
 }
 
 // ---------- camera controls (from sky.js, with inertia) ----------
@@ -8324,7 +8329,7 @@ function showRoute(){
  var elE=document.createElement('div');elE.className='lab bigexit';
  elE.textContent=exitText;
  elE.style.opacity='0';labelLayer.appendChild(elE);bigExitLabel.el=elE;labels.push(bigExitLabel);
- destLabel={el:null,x:curDest.pos[0],y:Math.max(20,Math.min(64,(curDest._h||36)+4)),z:curDest.pos[1]};
+ destLabel={el:null,x:curDest.pos[0],y:Math.max(12,Math.min(64,(curDest._h||36)*0.62)),z:curDest.pos[1]};
  var el2=document.createElement('div');el2.className='lab dest';
  el2.textContent=(CFG.destNames||{})[curDest.id]||curDest.id;
  el2.style.opacity=animateTour?'0':'1';
