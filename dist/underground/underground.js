@@ -1827,12 +1827,69 @@ function signPlane(text,w,h,x,y,z,ry,bg,fg){
    new THREE.MeshBasicMaterial({map:tex,transparent:true,depthWrite:false,side:THREE.FrontSide}));
   m.position.set(x,y,z);m.rotation.y=r;m.renderOrder=9;scene.add(m);});
  return m;}
+// Canvas texture from a draw callback (landmark facades/signs).
+function canvasTex(w,h,draw){
+ var cv=document.createElement('canvas');cv.width=w;cv.height=h;
+ draw(cv.getContext('2d'),w,h);
+ var tex=new THREE.CanvasTexture(cv);tex.anisotropy=4;return tex;}
+// Single textured plane (facade-attached signs, glass corners).
+function texPlane(tex,w,h,x,y,z,ry){
+ var m=new THREE.Mesh(new THREE.PlaneGeometry(w,h),
+  new THREE.MeshBasicMaterial({map:tex,transparent:true,depthWrite:false}));
+ m.position.set(x,y,z);m.rotation.y=ry;m.renderOrder=9;scene.add(m);return m;}
+// Box with a different texture per face: [east,west,roof,roof,south,north]
+function faceBox(w,h,d,x,y,z,texE,texW,texS,texN,roofColor){
+ function mat(t){return new THREE.MeshBasicMaterial({map:t,color:0xe8edf2,
+  transparent:true,opacity:0.98,depthWrite:true});}
+ var top=new THREE.MeshLambertMaterial({color:roofColor,transparent:true,
+  opacity:0.98,depthWrite:true});
+ var m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),
+  [mat(texE),mat(texW),top,top,mat(texS),mat(texN)]);
+ m.position.set(x,y,z);m.rotation.y=0.184;m.renderOrder=7;scene.add(m);return m;}
+// Local (grid) offset -> world, for a building centred at cx,cz.
+function gridP(cx,cz,lx,lz){
+ var CS=Math.cos(0.184),SN=Math.sin(0.184);
+ return[cx+CS*lx+SN*lz,cz-SN*lx+CS*lz];}
 (function landmarks(){
  // --- Sapporo Station: station shed, elevated platforms + trains to the
  // north, JR Tower (173m) at the east end, Stellar Place / Daimaru podium.
  // South facade: glass curtain wall, entrance canopy, station sign.
- var staTex=facadeTex(470,20,'#8fa0ae','rgba(38,54,72,0.92)',56,3,0.35);
- texBox(420,28,54,-90,14,-1010,staTex,0x39434e);
+ // South facade from photos: white walls, vertical slits above, a
+ // row of windows, brown panels below, and the big blue clock panel.
+ function staTexFn(clock){
+  return canvasTex(2048,256,function(g){
+   g.fillStyle='#e9e6dd';g.fillRect(0,0,2048,256);
+   for(var i=0;i<90;i++){g.fillStyle='rgba(70,80,92,0.85)';
+    g.fillRect(20+i*22.4,18,7,52);}
+   for(var w2=0;w2<46;w2++){
+    g.fillStyle=(w2%4===1)?'rgba(255,220,165,0.97)':'rgba(96,130,158,0.92)';
+    g.fillRect(24+w2*44,86,32,44);}
+   for(var b=0;b<14;b++){
+    g.fillStyle=(b%3===0)?'#a98a68':'#b59a76';
+    g.fillRect(18+b*146,148,128,92);
+    g.fillStyle='rgba(255,232,190,0.9)';
+    g.fillRect(18+b*146,214,128,26);}
+   if(clock){
+    g.fillStyle='#1d4a7a';g.fillRect(1180,60,150,180);
+    g.fillStyle='#10283f';g.beginPath();g.arc(1255,140,56,0,Math.PI*2);g.fill();
+    g.strokeStyle='#ffffff';g.lineWidth=7;
+    for(var t=0;t<12;t++){var a=t*Math.PI/6;
+     g.beginPath();
+     g.moveTo(1255+40*Math.cos(a),140+40*Math.sin(a));
+     g.lineTo(1255+52*Math.cos(a),140+52*Math.sin(a));g.stroke();}
+    g.lineWidth=9;g.beginPath();g.moveTo(1255,140);g.lineTo(1255,102);g.stroke();
+    g.beginPath();g.moveTo(1255,140);g.lineTo(1288,156);g.stroke();
+    g.fillStyle='#d22630';g.textAlign='center';
+    g.font='700 30px sans-serif';g.fillText('JR 札幌駅',1255,228);}});}
+ faceBox(420,28,54,-90,14,-1010,staTexFn(false),staTexFn(false),
+  staTexFn(true),staTexFn(false),0x9aa4ac);
+ // glass pyramid in the south plaza, as in the photos
+ (function(){
+  var pyr=new THREE.Mesh(new THREE.ConeGeometry(17,15,4),
+   new THREE.MeshBasicMaterial({color:0x7fb6c9,transparent:true,opacity:0.55,depthWrite:false}));
+  pyr.position.set(-30,7.5,-946);pyr.rotation.y=Math.PI/4+0.184;
+  pyr.renderOrder=8;scene.add(pyr);
+  lmBox(26,1.2,26,-30,0.6,-946,0x5a6672,0.95);})();
  lmBox(424,3,58,-90,29.5,-1010,0x39434e);                 // roof slab
  lmBox(424,1.2,58,-90,31.4,-1010,0xb9c8d6,0.9);           // snow on roof
  // south entrance canopy + glowing concourse glass
@@ -1887,16 +1944,32 @@ function signPlane(text,w,h,x,y,z,ry,bg,fg){
   roof.position.y=13;roof.renderOrder=8;g.add(roof);
   g.position.set(x,0,z);scene.add(g);}
  train(-200,-1055,190);train(60,-1073,150);train(-120,-1091,220);
- // JR Tower: glass tower with window grid, T38 top, signs on both faces
- var jrTex=facadeTex(54,168,'#7e97ac','rgba(30,48,68,0.94)',10,34,0.30);
- texBox(54,164,54,35,82,-1015,jrTex,0x2e3944);
- lmBox(58,9,58,35,168.5,-1015,0x39434e);                // crown / T38, top 173m
- lmBox(58,1.2,58,35,173.4,-1015,0xdfe7ef,0.9);
- for(var fx=-24;fx<=24;fx+=8)
-  lmBox(1.1,160,1.1,35+Math.cos(0.184)*fx+Math.sin(0.184)*27.6,82,
-   -1015-Math.sin(0.184)*fx+Math.cos(0.184)*27.6,0xd8e0e8,0.85);
- signPlane('JR TOWER',50,15,35,150,-987.4,Math.PI,'#1d2733','#ffffff');
- signPlane('JR TOWER',50,15,35,150,-1042.6,0,'#1d2733','#ffffff');
+ // JR Tower (173m), from photos: a white tower in two tiers, the
+ // lower wider than the upper, small square windows in a grid,
+ // dark glass strips at the corners, larger glass panels near
+ // the top. No big sign board on the shaft.
+ (function jrTower(){
+  function jrTex(cols,rows,topGlass){
+   return canvasTex(512,1024,function(g){
+    g.fillStyle='#ece8de';g.fillRect(0,0,512,1024);
+    var cw=512/cols,ch=1024/rows;
+    for(var r=0;r<rows;r++)for(var c=0;c<cols;c++){
+     var lit=((r*17+c*11)%9)<3;
+     g.fillStyle=lit?'rgba(255,222,170,0.97)':'rgba(66,88,110,0.92)';
+     if(topGlass&&r<3)g.fillRect(c*cw+6,r*ch+6,cw-12,ch*2.6);
+     else g.fillRect(c*cw+cw*0.3,r*ch+ch*0.28,cw*0.4,ch*0.44);}
+    g.fillStyle='rgba(38,58,80,0.95)';                    // corner glass
+    g.fillRect(0,0,26,1024);g.fillRect(486,0,26,1024);
+    g.fillStyle='rgba(255,255,255,0.35)';
+    for(var s2=0;s2<rows;s2++){g.fillRect(0,s2*ch,26,4);g.fillRect(486,s2*ch,26,4);}});}
+  var low=jrTex(11,20,false),up=jrTex(10,18,true);
+  faceBox(62,92,62,35,46,-1015,low,low,low,low,0xb9c2ca);   // lower tier
+  lmBox(64,2,64,35,93,-1015,0xdfe7ef,0.85);                 // tier ledge snow
+  faceBox(48,78,48,35,92+39,-1015,up,up,up,up,0x9aa4ac);    // upper tier
+  lmBox(50,4,50,35,172,-1015,0x39434e,0.97);                // crown, top 174m
+  lmBox(50,1,50,35,174.5,-1015,0xdfe7ef,0.9);
+  signPlane('JR TOWER',30,7,35,162,-990.6,Math.PI+0.184,'#ece8de','#39434e');
+ })();
  // Stellar Place / Daimaru podium along the south side, east of the shed
  var podTex=facadeTex(210,34,'#a8b2ba','rgba(40,56,72,0.92)',30,5,0.45);
  // Stellar Place / Daimaru signs sit on the station shed south face;
@@ -2757,14 +2830,229 @@ function signPlane(text,w,h,x,y,z,ry,bg,fg){
   if(sign){
    signPlane(sign,Math.min(w*0.55,42),7,x-0.183*(d/2+0.4),h-5,z-0.983*(d/2+0.4),Math.PI+0.184,signBg,signFg);
    signPlane(sign,Math.min(d*0.5,32),7,x-0.983*(w/2+0.4),h-5,z+0.183*(w/2+0.4),-Math.PI/2+0.184,signBg,signFg);}}
- // Sapporo PARCO (Minami 1 Nishi 3, 8F, directly connected to Odori Sta.)
- shopBuilding(58,36,43,94,27,'#9aa4ac','rgba(36,52,70,0.92)',16,8,'PARCO','#f2f2f2','#22262c');
- // Sapporo Mitsukoshi (Minami 1 Nishi 3, 10F, B2 subway entrance)
- shopBuilding(62,42,43,83,-44,'#b0a89c','rgba(44,58,72,0.92)',16,9,
-  CFG.lang==='ja'?'三越':'MITSUKOSHI','#5a4632','#f4ead8');
- // Marui Imai Sapporo (Minami 1 Nishi 2, Odori-kan 10F, Aurora Town B2)
- shopBuilding(61,44,41,245,-74,'#a89c8c','rgba(44,58,72,0.92)',22,9,
-  CFG.lang==='ja'?'丸井今井':'MARUI IMAI','#3c3430','#f4ead8');
+ // Sapporo PARCO (Minami 1 Nishi 3, 8F, directly connected to Odori
+ // Sta.). From photos: white dotted-tile walls, a stepped glass
+ // corner at the north-west, and PARCO letters (only the A red)
+ // on the white rooftop block and mid-facade.
+ (function parco(){
+  var cx=94,cz=27,w=58,h=36,d=43;
+  function P(lx,lz){return gridP(cx,cz,lx,lz);}
+  function parcoTex(){
+   return canvasTex(1024,640,function(g){
+    g.fillStyle='#e7e2d6';g.fillRect(0,0,1024,640);
+    for(var y=36;y<500;y+=42)for(var x=30;x<1000;x+=42){
+     g.fillStyle=((x+y)%5===0)?'rgba(255,240,205,0.98)':'rgba(150,145,132,0.75)';
+     g.beginPath();g.arc(x,y,7,0,Math.PI*2);g.fill();}
+    g.fillStyle='#2e3944';g.fillRect(0,0,1024,34);        // top dark band
+    g.fillStyle='#4a3c34';g.fillRect(0,520,1024,120);     // ground floor
+    for(var e=0;e<9;e++){g.fillStyle='rgba(255,232,190,0.97)';
+     g.fillRect(e*114+14,540,86,84);}});}
+  var glassTex=canvasTex(256,640,function(g){
+   for(var r=0;r<6;r++){
+    g.fillStyle=(r%2)?'#7fa8b8':'#5d8698';g.fillRect(0,r*104,256,88);
+    g.fillStyle='rgba(255,240,210,0.85)';g.fillRect(0,r*104+30,256,26);
+    g.fillStyle='#2e3944';g.fillRect(0,r*104+88,256,16);}});
+  faceBox(w,h,d,cx,h/2,cz,parcoTex(),parcoTex(),parcoTex(),parcoTex(),0x8a929a);
+  lmBox(w-6,0.8,d-6,cx,h+0.4,cz,0xdfe7ef,0.75);
+  // stepped glass corner, north-west
+  var gn=P(-w/2+11,-d/2-0.35);
+  texPlane(glassTex,22,30,gn[0],19,gn[1],Math.PI+0.184);
+  var gw=P(-w/2-0.35,-d/2+11);
+  texPlane(glassTex,22,30,gw[0],19,gw[1],-Math.PI/2+0.184);
+  function parcoSignTex(bg){
+   return canvasTex(1024,256,function(g){
+    g.fillStyle=bg;g.fillRect(0,0,1024,256);
+    g.textAlign='left';g.font='300 190px sans-serif';
+    var word='PARCO',x=90;
+    for(var i=0;i<word.length;i++){
+     g.fillStyle=(word[i]==='A')?'#d22630':'#8a8d90';
+     g.fillText(word[i],x,192);x+=g.measureText(word[i]).width+8;}});}
+  // mid-facade letters, north and west
+  var sn=P(8,-d/2-0.4);
+  texPlane(parcoSignTex('#e7e2d6'),26,6.5,sn[0],13,sn[1],Math.PI+0.184);
+  var sw=P(-w/2-0.4,8);
+  texPlane(parcoSignTex('#e7e2d6'),26,6.5,sw[0],13,sw[1],-Math.PI/2+0.184);
+  // pink welcome banner, north face
+  var bannerTex=canvasTex(384,256,function(g){
+   g.fillStyle='#e7549a';g.fillRect(0,0,384,256);
+   g.fillStyle='#ffffff';g.textAlign='center';
+   g.font='700 52px sans-serif';g.fillText('Welcome',192,84);
+   g.fillText('to PARCO',192,150);
+   g.fillRect(52,182,280,12);g.fillRect(82,212,220,12);});
+  var bn=P(20,-d/2-0.4);
+  texPlane(bannerTex,13,8.5,bn[0],15,bn[1],Math.PI+0.184);
+  // white rooftop block with the big letters
+  var rp=P(6,2);
+  faceBox(36,11,30,rp[0],h+5.5,rp[1],
+   parcoSignTex('#f2f0ea'),parcoSignTex('#2e2a28'),
+   parcoSignTex('#f2f0ea'),parcoSignTex('#f2f0ea'),0xb9c2ca);
+  lmBox(37,0.8,31,rp[0],h+11.4,rp[1],0xdfe7ef,0.85);
+ })();
+ // North Pacific Bank head office (Odori Nishi 3). From photos:
+ // a tall slab of horizontal bands with dark vertical joints,
+ // over a stone podium with vertical pleats.
+ (function hokuyo(){
+  var cx=26,cz=-54;
+  var podTex=canvasTex(1024,256,function(g){
+   g.fillStyle='#d8d2c4';g.fillRect(0,0,1024,256);
+   for(var c=0;c<28;c++){
+    var gr=g.createLinearGradient(c*37,0,c*37+37,0);
+    gr.addColorStop(0,'#b0a894');gr.addColorStop(0.5,'#e6e0d0');
+    gr.addColorStop(1,'#98907c');
+    g.fillStyle=gr;g.fillRect(c*37,30,37,226);}
+   g.fillStyle='#3a4a56';g.fillRect(60,150,300,106);
+   g.fillStyle='rgba(255,232,190,0.95)';g.fillRect(80,170,260,70);
+   g.fillStyle='#39434e';g.textAlign='left';
+   g.font='700 34px sans-serif';g.fillText('北洋銀行',36,34);});
+  faceBox(58,14,44,cx,7,cz,podTex,podTex,podTex,podTex,0xb9c2ca);
+  lmBox(60,1.2,46,cx,14.6,cz,0xdfe7ef,0.85);
+  var towerTex=canvasTex(768,1024,function(g){
+   g.fillStyle='#cfd4d2';g.fillRect(0,0,768,1024);
+   for(var r=0;r<18;r++){
+    g.fillStyle=(r%4===1)?'rgba(255,240,210,0.95)':'rgba(110,150,165,0.92)';
+    g.fillRect(18,r*56+16,732,30);
+    g.fillStyle='#eef0ee';g.fillRect(0,r*56+46,768,10);}
+   g.fillStyle='#2e3438';
+   for(var f=0;f<=4;f++)g.fillRect(f*188-4,0,9,1024);});
+  faceBox(52,58,40,cx,14+29,cz,towerTex,towerTex,towerTex,towerTex,0x9aa4ac);
+  lmBox(54,1.4,42,cx,72.7,cz,0xdfe7ef,0.9);
+ })();
+ // Sapporo Mitsukoshi (Minami 1 Nishi 3, 10F, B2 subway entrance).
+ // From photos: beige pleated walls, a glass corner, red vertical
+ // banners, and the white rooftop tower with the red round mark.
+ (function mitsukoshi(){
+  var cx=83,cz=-44,w=62,h=42,d=43;
+  function P(lx,lz){return gridP(cx,cz,lx,lz);}
+  function pleatTex(cols){
+   return canvasTex(1024,640,function(g){
+    g.fillStyle='#d9c8ae';g.fillRect(0,0,1024,640);
+    var cw=1024/cols;
+    for(var c=0;c<cols;c++){
+     var x=c*cw;
+     var gr=g.createLinearGradient(x,0,x+cw,0);
+     gr.addColorStop(0,'#b8a482');gr.addColorStop(0.4,'#e8dcc2');
+     gr.addColorStop(1,'#a8946e');
+     g.fillStyle=gr;g.fillRect(x,40,cw,500);
+     g.fillStyle='rgba(60,52,40,0.85)';
+     g.fillRect(x+cw*0.45,60,cw*0.1,460);}
+    g.fillStyle='#c4b090';g.fillRect(0,0,1024,40);
+    for(var a=0;a<cols;a++){g.fillStyle='rgba(60,52,40,0.9)';
+     g.beginPath();g.arc(a*cw+cw/2,40,cw*0.3,Math.PI,0);g.fill();}
+    g.fillStyle='#5a4632';g.fillRect(0,540,1024,100);
+    for(var e=0;e<10;e++){g.fillStyle='rgba(255,232,190,0.97)';
+     g.fillRect(e*102+14,560,74,64);}});}
+  var glassTex=canvasTex(256,640,function(g){
+   g.fillStyle='#4a6a80';g.fillRect(0,0,256,640);
+   for(var r=0;r<12;r++)for(var c=0;c<4;c++){
+    g.fillStyle=((r+c)%4===0)?'rgba(255,240,210,0.95)':'rgba(170,205,225,0.8)';
+    g.fillRect(c*64+5,r*52+5,54,42);}});
+  faceBox(w,h,d,cx,h/2,cz,pleatTex(16),pleatTex(12),pleatTex(16),pleatTex(16),0x9a8870);
+  lmBox(w-5,0.8,d-5,cx,h+0.4,cz,0xdfe7ef,0.75);
+  var gn=P(-w/2+8,-d/2-0.35);
+  texPlane(glassTex,16,36,gn[0],20,gn[1],Math.PI+0.184);
+  var gw=P(-w/2-0.35,-d/2+8);
+  texPlane(glassTex,16,36,gw[0],20,gw[1],-Math.PI/2+0.184);
+  // red vertical banners
+  var bannerTex=canvasTex(128,768,function(g){
+   g.fillStyle='#c0272d';g.fillRect(0,0,128,768);
+   g.fillStyle='#ffffff';g.textAlign='center';
+   g.font='900 72px sans-serif';
+   var word='札幌三越';
+   for(var k=0;k<word.length;k++)g.fillText(word[k],64,140+k*150);});
+  var bn=P(w/2-6,-d/2-0.4);
+  texPlane(bannerTex,4.5,27,bn[0],20,bn[1],Math.PI+0.184);
+  var bw=P(-w/2-0.4,d/2-6);
+  texPlane(bannerTex,4.5,27,bw[0],20,bw[1],-Math.PI/2+0.184);
+  // rooftop tower: beige pillar + white cube, red round mark
+  var markTex=canvasTex(384,384,function(g){
+   g.fillStyle='#f6f4ee';g.fillRect(0,0,384,384);
+   g.fillStyle='#c0272d';
+   g.beginPath();g.arc(192,192,128,0,Math.PI*2);g.fill();
+   g.fillStyle='#f6f4ee';g.textAlign='center';
+   g.font='900 150px sans-serif';g.fillText('越',192,248);});
+  var tp=P(-w/2+12,-d/2+12);
+  lmBox(11,12,11,tp[0],h+6,tp[1],0xd9c8ae,0.98);
+  faceBox(15,13,15,tp[0],h+18.5,tp[1],markTex,markTex,markTex,markTex,0xb9c2ca);
+  lmBox(15.6,0.8,15.6,tp[0],h+25.4,tp[1],0xdfe7ef,0.85);
+ })();
+ // Marui Imai Sapporo (Minami 1 Nishi 2, Odori-kan 10F, Aurora Town B2).
+ // From photos: white pleated walls (vertical ribs, narrow dark slits),
+ // a dark glass band under the roof, a glass corner at the north-west,
+ // and the white rooftop tower with the red wave mark.
+ (function maruiImai(){
+  var cx=245,cz=-74,w=61,h=44,d=41;
+  function P(lx,lz){return gridP(cx,cz,lx,lz);}
+  function pleatTex(cols){
+   return canvasTex(1024,640,function(g){
+    g.fillStyle='#e9e7e0';g.fillRect(0,0,1024,640);
+    var cw=1024/cols;
+    for(var c=0;c<cols;c++){
+     var x=c*cw;
+     var gr=g.createLinearGradient(x,0,x+cw,0);
+     gr.addColorStop(0,'#cfccc2');gr.addColorStop(0.35,'#f2f0e9');
+     gr.addColorStop(0.8,'#e2dfd5');gr.addColorStop(1,'#b9b5a9');
+     g.fillStyle=gr;g.fillRect(x,64,cw,486);
+     g.fillStyle='rgba(40,48,58,0.92)';
+     g.fillRect(x+cw*0.44,84,cw*0.13,446);}
+    g.fillStyle='#2c3540';g.fillRect(0,0,1024,64);       // top glass band
+    for(var m=0;m<32;m++){g.fillStyle=(m%5===2)?'rgba(255,214,150,0.95)':'rgba(120,150,175,0.55)';
+     g.fillRect(m*32+3,8,26,48);}
+    g.fillStyle='#3a3f45';g.fillRect(0,550,1024,90);     // ground floor
+    for(var e=0;e<cols;e++){g.fillStyle=(e%3===1)?'rgba(255,224,170,0.97)':'rgba(90,105,120,0.9)';
+     g.fillRect(e*cw+cw*0.15,566,cw*0.7,64);}
+    g.fillStyle='rgba(0,0,0,0.28)';g.fillRect(0,628,1024,12);});}
+  var glassTex=canvasTex(256,640,function(g){
+   g.fillStyle='#33424f';g.fillRect(0,0,256,640);
+   for(var r=0;r<10;r++)for(var c=0;c<4;c++){
+    var lit=((r*7+c*3)%5)<2;
+    g.fillStyle=lit?'rgba(255,216,155,0.97)':'rgba(105,135,160,0.75)';
+    g.fillRect(c*64+4,r*64+4,56,56);}
+   g.fillStyle='rgba(255,240,210,0.98)';g.fillRect(20,560,216,70);});
+  faceBox(w,h,d,cx,h/2,cz,pleatTex(13),pleatTex(10),pleatTex(13),pleatTex(14),0x5c665e);
+  lmBox(w-4,0.8,d-4,cx,h+0.4,cz,0xdfe7ef,0.75);          // snow on roof
+  var ph=P(14,8);lmBox(22,6,16,ph[0],h+3,ph[1],0xe4e1d8,0.97); // penthouse
+  var lat=P(2,-4);lmBox(26,5,14,lat[0],h+2.5,lat[1],0x8a6f4d,0.97); // lattice box
+  // glass corner, north-west (Odori / Nishi 2 side)
+  var gn=P(-w/2+7,-d/2-0.35);
+  texPlane(glassTex,14,37,gn[0],20.5,gn[1],Math.PI+0.184);
+  var gw=P(-w/2-0.35,-d/2+7);
+  texPlane(glassTex,14,37,gw[0],20.5,gw[1],-Math.PI/2+0.184);
+  // orange-red banner on the north face, as in the photo
+  var bannerTex=canvasTex(128,640,function(g){
+   var gr=g.createLinearGradient(0,0,0,640);
+   gr.addColorStop(0,'#e8a33d');gr.addColorStop(0.65,'#d96a2e');
+   gr.addColorStop(1,'#c0272d');g.fillStyle=gr;g.fillRect(0,0,128,640);
+   g.fillStyle='#ffffff';g.fillRect(24,540,80,64);});
+  var bn=P(4,-d/2-0.35);
+  texPlane(bannerTex,5,25,bn[0],21,bn[1],Math.PI+0.184);
+  // vertical white sign, west face
+  var vertTex=canvasTex(128,1024,function(g){
+   g.fillStyle='#f4f2ec';g.fillRect(0,0,128,1024);
+   g.fillStyle='#c0272d';g.textAlign='center';
+   g.font='700 44px sans-serif';
+   g.save();g.translate(64,512);g.rotate(Math.PI/2);
+   g.fillText('marui imai  marui imai',0,16);g.restore();
+   g.fillRect(34,18,60,14);g.fillRect(34,48,60,14);});
+  var vs=P(-w/2-0.4,10);
+  texPlane(vertTex,4.5,31,vs[0],20,vs[1],-Math.PI/2+0.184);
+  // rooftop tower: white pillar + cube with the red wave mark
+  function logoTex(label){
+   return canvasTex(512,420,function(g){
+    g.fillStyle='#f6f5f1';g.fillRect(0,0,512,420);
+    g.strokeStyle='#d22630';g.lineWidth=42;g.lineCap='round';
+    g.beginPath();
+    for(var i=0;i<3;i++){var x=110+i*105;
+     g.moveTo(x,250);g.quadraticCurveTo(x+52,60,x+104,250);}
+    g.stroke();
+    g.fillStyle='#d22630';g.textAlign='center';
+    g.font='700 74px sans-serif';g.fillText(label,256,360);});}
+  var tp=P(-w/2+11,-d/2+11);
+  lmBox(9,11,9,tp[0],h+5.5,tp[1],0xf0eee8,0.98);
+  faceBox(17,14,17,tp[0],h+18,tp[1],
+   logoTex('marui imai'),logoTex('marui imai'),
+   logoTex('丸井今井'),logoTex('丸井今井'),0x9aa4ac);
+  lmBox(17.6,0.8,17.6,tp[0],h+25.4,tp[1],0xdfe7ef,0.85);
+ })();
  // moyuk SAPPORO (Minami 2 Nishi 3, 28F/111.55m, Pole Town B2 direct):
  // commercial podium to 7F, residential tower above
  shopBuilding(70,30,44,124,152,'#8e9aa4','rgba(34,50,68,0.94)',16,6,'moyuk','#24303c','#ffffff');
@@ -2812,8 +3100,110 @@ function signPlane(text,w,h,x,y,z,ry,bg,fg){
    new THREE.MeshBasicMaterial({color:0xffe9b0,transparent:true,opacity:0.9,depthWrite:false}));
   ent.position.set(x,2.9,z-d/2-0.4);ent.rotation.y=Math.PI;ent.renderOrder=9;scene.add(ent);}
  // MEGA Tanukikoji Honten: store fills B2-4F of the 8F Arshe Building,
- // facing Tanukikoji (north) and Ekimae-dori (east)
- donkiBuilding(58,36,40,15,240,0.5,CFG.lang==='ja'?'MEGAドン・キホーテ':'MEGA DON QUIJOTE');
+ // facing Tanukikoji (north) and Ekimae-dori (east). From photos: a
+ // brown brick block with arched windows, a black corner band with
+ // yellow vertical letters and a round window, the round Donpen sign,
+ // and the big black rooftop board. Not a yellow box.
+ (function megaDonki(){
+  var cx=15,cz=240,w=58,h=36,d=40;
+  function P(lx,lz){return gridP(cx,cz,lx,lz);}
+  function brickTex(cols){
+   return canvasTex(1024,640,function(g){
+    var gr=g.createLinearGradient(0,0,0,640);
+    gr.addColorStop(0,'#7d5a46');gr.addColorStop(1,'#5f4234');
+    g.fillStyle=gr;g.fillRect(0,0,1024,640);
+    g.strokeStyle='rgba(0,0,0,0.16)';g.lineWidth=2;
+    for(var by=0;by<640;by+=26){g.beginPath();g.moveTo(0,by);g.lineTo(1024,by);g.stroke();}
+    var cw=1024/cols;
+    for(var r=0;r<7;r++)for(var c=0;c<cols;c++){
+     var x=c*cw+cw*0.22,y=26+r*68,ww=cw*0.56,hh=52;
+     g.fillStyle='#d8cfc0';                                  // stone frame
+     g.beginPath();g.moveTo(x,y+hh);g.lineTo(x,y+ww/2);
+     g.arc(x+ww/2,y+ww/2,ww/2,Math.PI,0);g.lineTo(x+ww,y+hh);g.closePath();g.fill();
+     var lit=((r*11+c*7)%6)<2;
+     g.fillStyle=lit?'rgba(255,216,155,0.97)':'rgba(52,66,80,0.95)';
+     g.beginPath();g.moveTo(x+5,y+hh);g.lineTo(x+5,y+ww/2);
+     g.arc(x+ww/2,y+ww/2,ww/2-5,Math.PI,0);g.lineTo(x+ww-5,y+hh);g.closePath();g.fill();}
+    g.fillStyle='#2e2a28';g.fillRect(0,512,1024,128);        // ground floor
+    for(var e=0;e<cols;e++){
+     var ex=e*cw+cw*0.14,ew=cw*0.72;
+     g.fillStyle=(e%3===0)?'#c0272d':'rgba(255,226,175,0.97)';
+     g.beginPath();g.moveTo(ex,640);g.lineTo(ex,566);
+     g.arc(ex+ew/2,566,ew/2,Math.PI,0);g.lineTo(ex+ew,640);g.closePath();g.fill();}
+    g.fillStyle='#f5c400';g.fillRect(0,504,1024,8);});}
+  faceBox(w,h,d,cx,h/2,cz,brickTex(7),brickTex(7),brickTex(10),brickTex(10),0x4a3a32);
+  lmBox(w-8,0.8,d-8,cx-3,h+0.4,cz,0xdfe7ef,0.7);            // snow on roof
+  var ph=P(-16,6);lmBox(18,6,16,ph[0],h+3,ph[1],0xe8e4da,0.97); // penthouse
+  // black corner band with round window + yellow vertical letters,
+  // on the east face at the north (Tanukikoji) end, wrapping the corner
+  var bandTex=canvasTex(256,1024,function(g){
+   g.fillStyle='#1d1d20';g.fillRect(0,0,256,1024);
+   g.strokeStyle='#d8cfc0';g.lineWidth=10;
+   g.beginPath();g.arc(128,120,74,0,Math.PI*2);g.stroke();
+   g.lineWidth=6;
+   for(var i=0;i<6;i++){var a=i*Math.PI/3;
+    g.beginPath();g.moveTo(128,120);
+    g.lineTo(128+70*Math.cos(a),120+70*Math.sin(a));g.stroke();}
+   g.fillStyle='#f5c400';g.textAlign='center';
+   g.font='900 96px sans-serif';
+   var word='MEGAドンキ';
+   for(var k=0;k<word.length;k++)g.fillText(word[k],128,320+k*104);});
+  var be=P(w/2+0.35,-d/2+5.5);
+  texPlane(bandTex,11,32,be[0],18,be[1],Math.PI/2+0.184);
+  var bn=P(w/2-4.5,-d/2-0.35);
+  texPlane(bandTex,9,32,bn[0],18,bn[1],Math.PI+0.184);
+  // round Donpen sign under the corner band, east face
+  var donpenTex=canvasTex(384,384,function(g){
+   g.fillStyle='#1d1d20';g.beginPath();g.arc(192,192,188,0,Math.PI*2);g.fill();
+   g.fillStyle='#f5c400';g.beginPath();g.arc(192,192,158,0,Math.PI*2);g.fill();
+   g.fillStyle='#2a5fa8';                                    // penguin body
+   g.beginPath();g.ellipse(192,225,72,92,0,0,Math.PI*2);g.fill();
+   g.fillStyle='#ffffff';
+   g.beginPath();g.ellipse(192,248,46,64,0,0,Math.PI*2);g.fill();
+   g.beginPath();g.ellipse(192,158,52,46,0,0,Math.PI*2);g.fill();
+   g.fillStyle='#1d1d20';
+   g.beginPath();g.arc(172,150,8,0,Math.PI*2);g.fill();
+   g.beginPath();g.arc(212,150,8,0,Math.PI*2);g.fill();
+   g.fillStyle='#e8862e';                                    // beak
+   g.beginPath();g.moveTo(178,168);g.lineTo(206,168);g.lineTo(192,186);g.closePath();g.fill();
+   g.fillStyle='#c0272d';                                    // cap
+   g.beginPath();g.arc(192,138,54,Math.PI,0);g.fill();
+   g.fillRect(128,132,128,14);});
+  var dp=P(w/2+0.55,-d/2+5.5);
+  var disc=new THREE.Mesh(new THREE.CircleGeometry(4.6,28),
+   new THREE.MeshBasicMaterial({map:donpenTex,transparent:true,depthWrite:false}));
+  disc.position.set(dp[0],6.8,dp[1]);disc.rotation.y=Math.PI/2+0.184;
+  disc.renderOrder=10;scene.add(disc);
+  // Tanukikoji entrance, north face: lit glass + small yellow sign
+  var ent=P(-10,-d/2-0.4);
+  var entM=new THREE.Mesh(new THREE.PlaneGeometry(26,5.6),
+   new THREE.MeshBasicMaterial({color:0xffe9b0,transparent:true,opacity:0.92,depthWrite:false}));
+  entM.position.set(ent[0],2.9,ent[1]);entM.rotation.y=Math.PI+0.184;
+  entM.renderOrder=9;scene.add(entM);
+  var es=P(-10,-d/2-0.45);
+  signPlane(CFG.lang==='ja'?'MEGAドンキ':'MEGA DONKI',24,4.5,es[0],8.6,es[1],
+   Math.PI+0.184,'#1d1d20','#f5c400');
+  // rooftop board: black, Donpen disc + yellow letters, facing Ekimae-dori
+  var roofTex=canvasTex(1024,384,function(g){
+   g.fillStyle='#17171a';g.fillRect(0,0,1024,384);
+   g.fillStyle='#f5c400';g.beginPath();g.arc(150,150,104,0,Math.PI*2);g.fill();
+   g.fillStyle='#2a5fa8';
+   g.beginPath();g.ellipse(150,175,48,62,0,0,Math.PI*2);g.fill();
+   g.fillStyle='#ffffff';
+   g.beginPath();g.ellipse(150,192,30,42,0,0,Math.PI*2);g.fill();
+   g.beginPath();g.ellipse(150,128,36,32,0,0,Math.PI*2);g.fill();
+   g.fillStyle='#c0272d';
+   g.beginPath();g.arc(150,112,38,Math.PI,0);g.fill();g.fillRect(104,106,92,10);
+   g.textAlign='left';g.fillStyle='#f5c400';
+   g.font='700 64px sans-serif';g.fillText('驚安の殿堂',300,130);
+   g.font='900 118px sans-serif';g.fillText('MEGAドンキ',292,268);
+   g.fillRect(292,300,660,10);});
+  var rb=P(10,-6);
+  texPlane(roofTex,32,12,rb[0],h+8.5,rb[1],Math.PI/2+0.184);
+  texPlane(roofTex,32,12,rb[0],h+8.5,rb[1],-Math.PI/2+0.184);
+  [-18,6].forEach(function(lz){
+   var sp=P(10,lz);lmBox(0.8,7,0.8,sp[0],h+3.2,sp[1],0x3a3f45,0.97);});
+ })();
  // Susukino store: B1+1F only, under the 8F Mimatsu Building,
  // facing Ekimae-dori (west)
  donkiBuilding(48,34,40,190,468,0.24,CFG.lang==='ja'?'ドン・キホーテ':'DON QUIJOTE');
@@ -2964,15 +3354,39 @@ function signPlane(text,w,h,x,y,z,ry,bg,fg){
  // 2025-04-25 on the old 4-chome Plaza site; 13 storeys, retail
  // B1-3F, offices above. West side of Ekimae-dori.
  (function fourPla(){
+  // From photos: blue glass tower with white vertical fins, a
+  // black glass podium with a warm light band, small 4PLA letters.
   var cx=2,cz=34;
-  var podTex=facadeTex(64,14,'#3c4652','rgba(255,214,150,0.92)',16,3,0.75);
-  texBox(52,14,44,cx,7,cz,podTex,0x39434e);
-  var offTex=facadeTex(58,34,'#9fb0bc','rgba(34,50,68,0.94)',16,9,0.4);
-  texBox(46,34,38,cx,31,cz,offTex,0x39434e);
+  function P(lx,lz){return gridP(cx,cz,lx,lz);}
+  var podTex=canvasTex(1024,320,function(g){
+   g.fillStyle='#161c22';g.fillRect(0,0,1024,320);
+   for(var c=0;c<12;c++){
+    g.fillStyle=(c%3===0)?'rgba(255,224,170,0.97)':'rgba(90,120,140,0.85)';
+    g.fillRect(c*86+10,90,66,210);}
+   g.fillStyle='#e8b45a';g.fillRect(0,64,1024,14);       // warm light band
+   g.fillStyle='rgba(255,240,210,0.95)';g.fillRect(0,40,1024,10);});
+  faceBox(52,14,44,cx,7,cz,podTex,podTex,podTex,podTex,0x39434e);
+  var offTex=canvasTex(1024,768,function(g){
+   var gr=g.createLinearGradient(0,0,0,768);
+   gr.addColorStop(0,'#8fb8cc');gr.addColorStop(1,'#4a7a9c');
+   g.fillStyle=gr;g.fillRect(0,0,1024,768);
+   for(var r=0;r<10;r++)for(var c=0;c<14;c++){
+    g.fillStyle=((r+c)%5===0)?'rgba(255,240,210,0.9)':'rgba(220,238,248,0.35)';
+    g.fillRect(c*74+16,r*76+14,42,50);}
+   g.fillStyle='#f4f6f8';                                // white fins
+   for(var f=0;f<=14;f++)g.fillRect(f*74-7,0,14,768);
+   g.fillStyle='rgba(255,255,255,0.85)';g.fillRect(0,0,1024,16);});
+  faceBox(46,34,38,cx,31,cz,offTex,offTex,offTex,offTex,0x6a8a9c);
   lmBox(48,1.4,40,cx,48.7,cz,0xdfe7ef,0.9);
-  signPlane('4PLA',34,9,cx+24,11,cz,Math.PI/2+0.184,'#1d2733','#ffffff');
-  signPlane(CFG.lang==='ja'?'札幌4丁目プレイス':'SAPPORO 4-CHOME PLACE',40,7,
-   cx,43,cz+20.4,Math.PI+0.184,'#24303c','#ffd76a');
+  // small white 4PLA letters at the podium corner, east and north
+  var signTex=canvasTex(512,160,function(g){
+   g.fillStyle='#161c22';g.fillRect(0,0,512,160);
+   g.fillStyle='#ffffff';g.textAlign='center';
+   g.font='300 104px sans-serif';g.fillText('4PLA',256,118);});
+  var se=P(26.4,-10);
+  texPlane(signTex,16,5,se[0],6,se[1],Math.PI/2+0.184);
+  var sn=P(10,-22.4);
+  texPlane(signTex,16,5,sn[0],6,sn[1],Math.PI+0.184);
  })();
  // --- Sapporo Daibiru site (Minami 2 Nishi 4): PIVOT closed
  // 2023-05 and was demolished; the 19-storey, 98.3m replacement
@@ -3014,31 +3428,229 @@ function signPlane(text,w,h,x,y,z,ry,bg,fg){
  // (Kita 4 Nishi 1). Neon red/yellow pachinko signage.
  lmBuilding(42,30,50,293,115,'#3a3f4a','rgba(255,214,120,0.95)',12,7,'ベガスベガス','#7a0d18','#ffd76a');
  lmBuilding(32,28,48,36,160,'#454b58','rgba(255,214,120,0.95)',10,7,'ベガスベガス','#7a0d18','#ffd76a');
- lmBuilding(56,34,52,232,-885,'#3a3f4a','rgba(255,214,120,0.95)',14,8,'ベガスベガス','#7a0d18','#ffd76a');
- // Himawari Tower (Kita 4 Nishi 2, pachinko Himawari, 2004)
- lmBuilding(24,52,40,32,-859,'#e8e2d4','rgba(52,66,84,0.92)',6,13,ja?'ひまわりタワー':'HIMAWARI','#f5c400','#5a3a08');
- lmBox(10,10,2,32,57,-859,0xf5c400,0.97);
- // Tokyu Department Store Sapporo (Kita 4 Nishi 2, 10F, 1973),
- // clock tower on the roof, glass inner garden at north entrance.
- lmBuilding(96,42,92,95,-845,'#c9c2b4','rgba(44,58,72,0.92)',20,10,ja?'東急百貨店':'TOKYU','#ffffff','#c8102e');
- lmBox(8,12,8,95,49,-870,0xd8d2c4,0.97);
- signPlane('◷',7,7,95,52,-874.5,Math.PI+0.184,'#ffffff','#24303c');
+ // Vegas Vegas Sapporo store, from photos: a white block with
+ // horizontal slit windows, red and gold vertical bands, a corner
+ // tower signed VEGAS vertically, red vertical name sign.
+ (function vegasSapporo(){
+  var cx=232,cz=-885,w=56,h=34,d=52;
+  function P(lx,lz){return gridP(cx,cz,lx,lz);}
+  function vegasTex(bands){
+   return canvasTex(1024,640,function(g){
+    g.fillStyle='#e6e2d8';g.fillRect(0,0,1024,640);
+    for(var r=0;r<8;r++)for(var c=0;c<6;c++){
+     g.fillStyle=((r+c)%4===0)?'rgba(255,220,165,0.95)':'rgba(52,60,70,0.92)';
+     g.fillRect(40+c*160,36+r*66,118,30);}
+    if(bands){
+     var cols=['#b01e28','#c9a13b','#b01e28','#c9a13b','#b01e28'];
+     for(var b=0;b<5;b++){g.fillStyle=cols[b];
+      g.fillRect(560+b*88,0,64,560);
+      g.fillStyle='rgba(255,255,255,0.35)';
+      for(var dot=0;dot<14;dot++)g.fillRect(584+b*88,24+dot*38,16,16);}}
+    g.fillStyle='#4a1420';g.fillRect(0,560,1024,80);
+    for(var e=0;e<8;e++){g.fillStyle='rgba(255,230,185,0.97)';
+     g.fillRect(e*128+16,576,96,52);}});}
+  faceBox(w,h,d,cx,h/2,cz,vegasTex(true),vegasTex(false),
+   vegasTex(false),vegasTex(false),0x8a929a);
+  lmBox(w-6,0.8,d-6,cx,h+0.4,cz,0xdfe7ef,0.8);
+  // corner tower, north-west, taller than the block
+  var tp=P(-w/2+8,-d/2+8);
+  var towerTex=canvasTex(256,1024,function(g){
+   g.fillStyle='#ece8de';g.fillRect(0,0,256,1024);
+   g.fillStyle='#3a3f4a';g.textAlign='center';
+   g.font='900 92px sans-serif';
+   var word='VEGAS';
+   for(var k=0;k<word.length;k++)g.fillText(word[k],128,150+k*108);
+   g.fillStyle='#b01e28';g.fillRect(88,720,80,240);});
+  faceBox(16,44,16,tp[0],22,tp[1],towerTex,towerTex,towerTex,towerTex,0x8a929a);
+  // red vertical name sign on the north face
+  var signTex=canvasTex(160,1024,function(g){
+   g.fillStyle='#c8102e';g.fillRect(0,0,160,1024);
+   g.fillStyle='#ffffff';g.textAlign='center';
+   g.font='900 76px sans-serif';
+   var word='ベガスベガス札幌店';
+   for(var k=0;k<word.length;k++)g.fillText(word[k],80,110+k*92);});
+  var sp=P(-6,-d/2-0.4);
+  texPlane(signTex,5,26,sp[0],18,sp[1],Math.PI+0.184);
+  var sp2=P(w/2+0.4,-8);
+  texPlane(signTex,5,26,sp2[0],18,sp2[1],Math.PI/2+0.184);
+ })();
+ // Himawari Tower (Kita 4 Nishi 2, pachinko Himawari, 2004).
+ // From photos: a glass block with staggered white horizontal
+ // bands, a chamfered corner carrying the black screen and
+ // 'Himawari Tower', vertical teal letters on the west glass.
+ (function himawari(){
+  var cx=32,cz=-859,w=24,h=52,d=40;
+  function P(lx,lz){return gridP(cx,cz,lx,lz);}
+  var glassTex=canvasTex(512,1024,function(g){
+   var gr=g.createLinearGradient(0,0,512,1024);
+   gr.addColorStop(0,'#7d9db0');gr.addColorStop(1,'#3d5a70');
+   g.fillStyle=gr;g.fillRect(0,0,512,1024);
+   for(var r=0;r<14;r++)for(var c=0;c<6;c++){
+    g.fillStyle=((r+c)%4===0)?'rgba(255,240,210,0.9)':'rgba(210,232,245,0.4)';
+    g.fillRect(c*86+10,r*72+12,66,48);}
+   g.fillStyle='#f2f4f6';                                // staggered white bands
+   for(var b=0;b<16;b++){
+    var bx=(b%3)*150-40;
+    g.fillRect(bx,30+b*62,240,20);}
+   g.fillStyle='#1d242c';g.fillRect(0,940,512,84);});
+  faceBox(w,h,d,cx,h/2,cz,glassTex,glassTex,glassTex,glassTex,0x5a6a76);
+  lmBox(w-3,0.8,d-3,cx,h+0.4,cz,0xdfe7ef,0.8);
+  // chamfered north-west corner with the black screen
+  var screenTex=canvasTex(384,1024,function(g){
+   g.fillStyle='#4a5a68';g.fillRect(0,0,384,1024);
+   g.fillStyle='#f2f4f6';
+   for(var b=0;b<7;b++)g.fillRect((b%2)*120-30,26+b*62,230,20);
+   g.fillStyle='#101418';g.fillRect(32,470,320,470);
+   g.fillStyle='#ffffff';g.textAlign='center';
+   g.font='700 44px sans-serif';g.fillText('Himawari Tower',192,540);
+   g.font='900 84px sans-serif';g.fillText('ひまわり',192,660);
+   g.fillStyle='#f5c400';g.fillRect(32,720,320,90);
+   g.fillStyle='#101418';g.font='900 56px sans-serif';
+   g.fillText('パチンコ',192,784);
+   g.fillStyle='#ffffff';g.font='700 40px sans-serif';
+   g.fillText('札幌駅前タワー店',192,880);});
+  var cp=P(-w/2+1,-d/2+1);
+  texPlane(screenTex,17,50,cp[0],26,cp[1],-Math.PI*0.75+0.184);
+  // vertical teal letters on the west glass
+  var vertTex=canvasTex(160,1024,function(g){
+   g.clearRect(0,0,160,1024);
+   g.fillStyle='#2ec4b6';g.textAlign='center';
+   g.font='900 110px sans-serif';
+   var word='ひまわり';
+   for(var k=0;k<word.length;k++)g.fillText(word[k],80,190+k*190);});
+  var vp=P(-w/2-0.4,4);
+  texPlane(vertTex,7,42,vp[0],28,vp[1],-Math.PI/2+0.184);
+ })();
+ // Tokyu Department Store Sapporo (Kita 4 Nishi 2, 10F, 1973).
+ // From photos: vertical pleated fins, a set-back glass top floor,
+ // a slim west tower with blue glass strips and the silver clock
+ // needle, and the big blue vertical TOKYU sign.
+ (function tokyu(){
+  var cx=95,cz=-845,w=96,h=42,d=92;
+  function P(lx,lz){return gridP(cx,cz,lx,lz);}
+  function finTex(cols){
+   return canvasTex(1024,640,function(g){
+    g.fillStyle='#d9d4c8';g.fillRect(0,0,1024,640);
+    var cw=1024/cols;
+    for(var c=0;c<cols;c++){
+     var x=c*cw;
+     var gr=g.createLinearGradient(x,0,x+cw,0);
+     gr.addColorStop(0,'#a9a294');gr.addColorStop(0.4,'#e6e1d4');
+     gr.addColorStop(1,'#8f897c');
+     g.fillStyle=gr;g.fillRect(x,96,cw,444);
+     g.fillStyle=((c%4)===1)?'rgba(255,220,165,0.95)':'rgba(70,96,120,0.9)';
+     g.fillRect(x+cw*0.34,110,cw*0.32,416);}
+    g.fillStyle='#4a4238';g.fillRect(0,84,1024,14);       // shadow gap
+    g.fillStyle='#cac3b4';g.fillRect(0,0,1024,84);        // top floor
+    for(var t=0;t<cols;t++){g.fillStyle=(t%3===0)?'rgba(255,220,165,0.95)':'rgba(80,110,140,0.92)';
+     g.fillRect(t*cw+cw*0.14,12,cw*0.72,60);}
+    g.fillStyle='#e8e4da';g.fillRect(0,540,1024,100);     // ground floor
+    for(var e=0;e<10;e++){g.fillStyle='rgba(255,232,190,0.97)';
+     g.fillRect(e*102+14,560,74,68);}});}
+  faceBox(w,h,d,cx,h/2,cz,finTex(18),finTex(18),finTex(20),finTex(20),0x8a8478);
+  lmBox(w-8,0.8,d-8,cx,h+0.4,cz,0xdfe7ef,0.75);
+  var ph=P(24,10);lmBox(20,6,18,ph[0],h+3,ph[1],0xd8d2c4,0.97);
+  // slim west tower, taller than the block, blue glass strips
+  var towerTex=canvasTex(256,1024,function(g){
+   g.fillStyle='#d5cfc0';g.fillRect(0,0,256,1024);
+   g.fillStyle='#2a5f9e';g.fillRect(28,60,64,900);
+   g.fillStyle='#3a74b8';g.fillRect(164,60,64,900);
+   g.fillStyle='rgba(255,255,255,0.5)';
+   for(var r=0;r<16;r++){g.fillRect(28,60+r*56,64,5);g.fillRect(164,60+r*56,64,5);}});
+  var tp=P(-w/2+9,-d/2+14);
+  faceBox(18,58,20,tp[0],29,tp[1],towerTex,towerTex,towerTex,towerTex,0x8a8478);
+  // silver clock needle above the tower, with the round clock face
+  lmBox(2.2,26,2.2,tp[0],58+13,tp[1],0xc9d2da,0.98);
+  var needle=new THREE.Mesh(new THREE.ConeGeometry(2.6,12,10),
+   new THREE.MeshLambertMaterial({color:0xd8e0e8,transparent:true,opacity:0.98}));
+  needle.position.set(tp[0],58+26+5,tp[1]);needle.renderOrder=8;scene.add(needle);
+  var clockTex=canvasTex(256,256,function(g){
+   g.fillStyle='#1d2733';g.beginPath();g.arc(128,128,122,0,Math.PI*2);g.fill();
+   g.strokeStyle='#ffffff';g.lineWidth=10;
+   for(var i=0;i<12;i++){var a=i*Math.PI/6;
+    g.beginPath();
+    g.moveTo(128+88*Math.cos(a),128+88*Math.sin(a));
+    g.lineTo(128+112*Math.cos(a),128+112*Math.sin(a));g.stroke();}
+   g.lineWidth=14;g.beginPath();g.moveTo(128,128);g.lineTo(128,52);g.stroke();
+   g.beginPath();g.moveTo(128,128);g.lineTo(182,150);g.stroke();});
+  var ck=P(-w/2+9,-d/2+3.6);
+  var clock=new THREE.Mesh(new THREE.CircleGeometry(5.5,28),
+   new THREE.MeshBasicMaterial({map:clockTex,transparent:true,depthWrite:false}));
+  clock.position.set(ck[0],54,ck[1]);clock.rotation.y=Math.PI+0.184;
+  clock.renderOrder=10;scene.add(clock);
+  // big blue vertical TOKYU sign, east end of the north face
+  var signTex=canvasTex(256,1024,function(g){
+   g.fillStyle='#1448c8';g.fillRect(0,0,256,1024);
+   g.fillStyle='#ffffff';g.textAlign='center';
+   g.font='900 150px sans-serif';
+   var word='TOKYU';
+   for(var k=0;k<word.length;k++)g.fillText(word[k],150,190+k*168);
+   g.font='900 62px sans-serif';
+   var jp='さっぽろ東急百貨店';
+   for(var j=0;j<jp.length;j++)g.fillText(jp[j],52,120+j*96);});
+  var sp=P(w/2-10,-d/2-1.2);
+  texPlane(signTex,11,36,sp[0],23,sp[1],Math.PI+0.184);
+  var sp2=P(w/2+0.4,-d/2+10);
+  texPlane(signTex,11,36,sp2[0],23,sp2[1],Math.PI/2+0.184);
+ })();
  // New Otani Inn Sapporo (Kita 2 Nishi 1, 13F, 1982)
  lmBuilding(50,46,70,240,-600,'#b8a894','rgba(44,58,72,0.92)',12,13,ja?'ニューオータニイン札幌':'NEW OTANI INN','#24303c','#f4ead8');
  // Akarenga Terrace / Sapporo Mitsui JP Building (Kita 2 Nishi 4,
  // 20F, 99.95m): brick-red commercial podium, office tower above.
- lmBuilding(92,16,58,-136,-545,'#8a4a38','rgba(255,226,180,0.95)',18,4,ja?'赤れんがテラス':'AKARENGA TERRACE','#5a2a1c','#f4ead8');
- var akTex=facadeTex(70,84,'#a8b2ba','rgba(36,54,74,0.94)',16,18,0.45);
- texBox(70,84,48,-146,16+42,-545,akTex,0x39434e);
- lmBox(72,1.4,50,-146,100.7,-545,0xdfe7ef,0.9);
- signPlane(ja?'札幌三井JPビルディング':'SAPPORO MITSUI JP',46,7,-146,94,-570,Math.PI+0.184,'#24303c','#ffffff');
+ // From photos: blue glass tower over a glass podium signed
+ // 'Akarenga TERRACE' in red-orange letters.
+ (function akarengaTerrace(){
+  var podTex=canvasTex(1024,256,function(g){
+   g.fillStyle='#2c3e4a';g.fillRect(0,0,1024,256);
+   for(var c=0;c<20;c++){
+    g.fillStyle=(c%3===0)?'rgba(255,232,190,0.97)':'rgba(150,190,205,0.85)';
+    g.fillRect(c*52+7,58,38,180);}
+   g.fillStyle='#e8e4da';g.fillRect(0,0,1024,40);
+   g.fillStyle='#d84a2a';g.textAlign='left';
+   g.font='700 44px sans-serif';g.fillText('Akarenga',36,34);
+   g.font='700 26px sans-serif';g.fillText('T E R R A C E',330,34);});
+  faceBox(92,16,58,-136,8,-545,podTex,podTex,podTex,podTex,0x6a7a84);
+  lmBox(94,1.2,60,-136,16.6,-545,0xdfe7ef,0.85);
+  var towerTex=canvasTex(640,1024,function(g){
+   var gr=g.createLinearGradient(0,0,0,1024);
+   gr.addColorStop(0,'#7fa8c4');gr.addColorStop(1,'#3d6484');
+   g.fillStyle=gr;g.fillRect(0,0,640,1024);
+   for(var r=0;r<20;r++)for(var c=0;c<14;c++){
+    g.fillStyle=((r*5+c*7)%6<2)?'rgba(255,240,210,0.95)':'rgba(215,238,250,0.45)';
+    g.fillRect(c*46+9,r*50+12,28,30);}
+   g.fillStyle='rgba(40,70,100,0.9)';g.fillRect(288,0,64,1024);
+   g.fillStyle='#4a90d8';g.fillRect(0,0,640,12);});
+  faceBox(70,84,48,-146,16+42,-545,towerTex,towerTex,towerTex,towerTex,0x5a7a94);
+  lmBox(72,1.4,50,-146,100.7,-545,0xdfe7ef,0.9);
+ })();
  // Nissei Sapporo Building (Kita 3 Nishi 4, 23F, 99.879m):
  // office tower west, 4F commercial podium east to Ekimae-dori.
- lmBuilding(96,16,54,-165,-640,'#6d9a94','rgba(220,245,240,0.95)',18,4,'noasis 3.4','#24303c','#ffffff');
- var nsTex=facadeTex(64,84,'#5f8f8a','rgba(205,238,232,0.94)',14,19,0.45);
- texBox(64,84,72,-185,16+42,-666,nsTex,0x39434e);
- lmBox(66,1.4,74,-185,100.7,-666,0xdfe7ef,0.9);
- signPlane(ja?'日本生命札幌ビル':'NISSEI SAPPORO',44,7,-185,94,-703,Math.PI+0.184,'#7a0d18','#ffffff');
+ // From photos: a white square tower, small windows between
+ // vertical ribs, a teal glass strip at the corner, and a low
+ // glass podium glowing warm.
+ (function nissei(){
+  var podTex=canvasTex(1024,256,function(g){
+   g.fillStyle='#e8e2d4';g.fillRect(0,0,1024,256);
+   for(var r=0;r<3;r++)for(var c=0;c<22;c++){
+    g.fillStyle=((r+c)%4===0)?'rgba(255,240,210,0.98)':'rgba(190,220,215,0.92)';
+    g.fillRect(c*47+6,r*78+16,35,58);}
+   g.fillStyle='#f4f2ec';g.fillRect(0,0,1024,14);});
+  faceBox(96,16,54,-165,8,-640,podTex,podTex,podTex,podTex,0xb9c2ca);
+  lmBox(98,1.2,56,-165,16.6,-640,0xdfe7ef,0.85);
+  var towerTex=canvasTex(640,1024,function(g){
+   g.fillStyle='#eceae4';g.fillRect(0,0,640,1024);
+   for(var r=0;r<20;r++)for(var c=0;c<13;c++){
+    g.fillStyle=((r*7+c*3)%5<2)?'rgba(255,238,205,0.97)':'rgba(80,110,128,0.92)';
+    g.fillRect(c*49+16,r*50+14,20,26);}
+   g.fillStyle='#c9c6bc';
+   for(var f=0;f<=13;f++)g.fillRect(f*49-3,0,7,1024);
+   g.fillStyle='rgba(70,140,140,0.92)';g.fillRect(0,0,52,1024);
+   g.fillStyle='rgba(255,255,255,0.5)';
+   for(var s2=0;s2<20;s2++)g.fillRect(0,s2*50,52,5);});
+  faceBox(64,84,72,-185,16+42,-666,towerTex,towerTex,towerTex,towerTex,0xb9c2ca);
+  lmBox(66,1.4,74,-185,100.7,-666,0xdfe7ef,0.9);
+  signPlane(ja?'日本生命札幌ビル':'NISSEI SAPPORO',36,6,-185,94,-703,Math.PI+0.184,'#eceae4','#39434e');
+ })();
  // Daimaru Sapporo (west block of JR Tower, store B1-8F): detailed
  // facade panel on the station podium south face, no second box.
  var dmTex=facadeTex(100,38,'#cfc8ba','rgba(44,58,72,0.92)',20,9,0.55);
@@ -3048,7 +3660,55 @@ function signPlane(text,w,h,x,y,z,ry,bg,fg){
  lmBuilding(100,36,42,-455,-951,'#a89c8c','rgba(44,58,72,0.92)',20,9,ja?'紀伊國屋書店':'KINOKUNIYA','#24303c','#ffffff');
  signPlane('sapporo55',30,6,-455,10,-929,0.184,'#f4ead8','#24303c');
  // Asti 45 (Kita 4 Nishi 5, 16F, 70m, 1988)
- lmBuilding(100,70,52,-306,-784,'#b0a89c','rgba(40,56,74,0.92)',20,16,ja?'アスティ45':'AΣTY45','#24303c','#ffd76a');
+ // ASTY45, from photos: a blue glass tower beside a white
+ // horizontal-band tower, over a brown podium signed ASTY45
+ // with only the 45 in red.
+ (function asty45(){
+  var cx=-306,cz=-784;
+  function P(lx,lz){return gridP(cx,cz,lx,lz);}
+  var podTex=canvasTex(1024,256,function(g){
+   g.fillStyle='#b59a84';g.fillRect(0,0,1024,256);
+   g.strokeStyle='rgba(90,70,55,0.55)';g.lineWidth=3;
+   for(var x=0;x<1024;x+=86){g.beginPath();g.moveTo(x,0);g.lineTo(x,256);g.stroke();}
+   for(var y=0;y<256;y+=64){g.beginPath();g.moveTo(0,y);g.lineTo(1024,y);g.stroke();}
+   g.fillStyle='#3a2e26';g.fillRect(0,196,1024,60);
+   for(var e=0;e<10;e++){g.fillStyle='rgba(255,232,190,0.95)';
+    g.fillRect(e*102+14,208,74,40);}});
+  faceBox(100,14,52,cx,7,cz,podTex,podTex,podTex,podTex,0x9a8878);
+  lmBox(102,1.2,54,cx,14.6,cz,0xdfe7ef,0.85);
+  var glassTex=canvasTex(640,1024,function(g){
+   var gr=g.createLinearGradient(0,0,640,1024);
+   gr.addColorStop(0,'#8fb8cc');gr.addColorStop(0.5,'#4a7a9c');
+   gr.addColorStop(1,'#2e546e');
+   g.fillStyle=gr;g.fillRect(0,0,640,1024);
+   g.strokeStyle='rgba(230,245,252,0.55)';g.lineWidth=3;
+   for(var x=0;x<=640;x+=46){g.beginPath();g.moveTo(x,0);g.lineTo(x,1024);g.stroke();}
+   for(var y=0;y<=1024;y+=52){g.beginPath();g.moveTo(0,y);g.lineTo(640,y);g.stroke();}
+   for(var r=0;r<19;r++)for(var c=0;c<13;c++)
+    if((r+c)%6===0){g.fillStyle='rgba(255,240,210,0.9)';
+     g.fillRect(c*46+8,r*52+10,30,32);}});
+  var gp=P(-22,0);
+  faceBox(54,70,46,gp[0],14+35,gp[1],glassTex,glassTex,glassTex,glassTex,0x5a7a94);
+  lmBox(56,1.4,48,gp[0],84.7,gp[1],0xdfe7ef,0.9);
+  var bandTex=canvasTex(640,1024,function(g){
+   g.fillStyle='#eceae4';g.fillRect(0,0,640,1024);
+   for(var r=0;r<16;r++){
+    g.fillStyle=(r%4===1)?'rgba(255,240,210,0.95)':'rgba(100,140,160,0.92)';
+    g.fillRect(16,r*64+14,608,34);
+    g.fillStyle='#f6f4ee';g.fillRect(0,r*64+48,640,16);}});
+  var bp=P(28,2);
+  faceBox(42,62,44,bp[0],14+31,bp[1],bandTex,bandTex,bandTex,bandTex,0xb9c2ca);
+  lmBox(44,1.4,46,bp[0],76.7,bp[1],0xdfe7ef,0.9);
+  var signTex=canvasTex(768,192,function(g){
+   g.fillStyle='#b59a84';g.fillRect(0,0,768,192);
+   g.textAlign='left';g.font='700 128px sans-serif';
+   g.fillStyle='#2a3a8c';g.fillText('ASTY',120,140);
+   g.fillStyle='#d22630';g.fillText('45',470,140);});
+  var sp=P(0,26.4);
+  texPlane(signTex,34,8.5,sp[0],11,sp[1],0.184);
+  var sp2=P(0,-26.4);
+  texPlane(signTex,34,8.5,sp2[0],11,sp2[1],Math.PI+0.184);
+ })();
  // Sapporo Grand Hotel (Kita 1 Nishi 4, 1934): east tower 17F,
  // main building 8F brown tile, 1934 tapestry at the entrance.
  lmBuilding(44,58,40,-78,-372,'#c4b8a4','rgba(44,58,72,0.92)',10,17,ja?'札幌グランドホテル':'SAPPORO GRAND HOTEL','#3c3430','#f4ead8');
@@ -3315,13 +3975,48 @@ function signPlane(text,w,h,x,y,z,ry,bg,fg){
    return lmBox(w,h,d,p[0],y,p[1],color,op);}
   box(360,0.5,70,0,0.25,-168,0xe8eef4,0.95);              // snowy plaza
   box(300,0.62,16,0,0.32,-150,0x8fae94,0.9);              // green strip
-  box(360,0.55,14,0,0.28,-196,0x39424e,0.95);             // Kita 7-jo road
-  for(var bx=-140;bx<=140;bx+=28){                        // bus bays
-   box(22,0.62,3,bx,0.36,-186,0xf2f2f2,0.85);
-   box(20,3.2,3.4,bx,1.9,-180,0xc9d2da,0.95);
-   box(20,1.1,3.55,bx,2.5,-180,0x2c3e50,0.95);}
-  for(var tx=-150;tx<=-70;tx+=16)                         // taxis, west side
-   box(7,2,3,tx,1.25,-158,0x2e3944,0.95);
+  box(360,0.55,14,0,0.28,-196,0x39424e,0.95);             // Kita 8-jo road
+  // Aerial photo shape: semicircular bus loop west of centre, a
+  // red-brown strip down the middle, taxi circle to the east.
+  function flatRing(lx,lz,rIn,rOut,color,op,thetaStart,thetaLen){
+   var rp=P(lx,lz);
+   var ring=new THREE.Mesh(
+    new THREE.RingGeometry(rIn,rOut,40,1,thetaStart,thetaLen),
+    new THREE.MeshBasicMaterial({color:color,transparent:true,
+     opacity:op,depthWrite:false,side:THREE.DoubleSide}));
+   ring.rotation.x=-Math.PI/2;ring.rotation.z=0.184;
+   ring.position.set(rp[0],0.62,rp[1]);ring.renderOrder=4;scene.add(ring);}
+  flatRing(-55,-168,34,52,0x4a525c,0.95,0,Math.PI);       // bus loop road
+  flatRing(-55,-168,52,55,0xf2f2f2,0.9,0,Math.PI);        // loop kerb
+  flatRing(-55,-168,0.1,34,0xdfe7ef,0.95,0,Math.PI);      // loop island
+  box(16,0.66,64,12,0.36,-168,0x9a5a48,0.95);             // red-brown strip
+  flatRing(92,-168,20,32,0x4a525c,0.95,0,Math.PI*2);      // taxi circle road
+  flatRing(92,-168,0.1,20,0xdfe7ef,0.95,0,Math.PI*2);     // taxi island
+  for(var ba=0;ba<6;ba++){                                // buses on the loop
+   var ang=Math.PI*(0.12+ba*0.15);
+   var blx=-55+Math.cos(ang)*43,blz=-168-Math.sin(ang)*43;
+   var bp2=P(blx,blz);
+   var bus=new THREE.Mesh(new THREE.BoxGeometry(20,3.4,3.6),
+    new THREE.MeshLambertMaterial({color:0xc9d2da,transparent:true,opacity:0.97}));
+   bus.position.set(bp2[0],2,bp2[1]);
+   bus.rotation.y=0.184-ang;bus.renderOrder=7;scene.add(bus);
+   var band=new THREE.Mesh(new THREE.BoxGeometry(20,1.2,3.75),
+    new THREE.MeshBasicMaterial({color:0x2c3e50,transparent:true,opacity:0.95}));
+   band.position.set(bp2[0],2.7,bp2[1]);
+   band.rotation.y=0.184-ang;band.renderOrder=8;scene.add(band);}
+  for(var tx2=0;tx2<6;tx2++){                             // taxis on the circle
+   var tang=tx2*Math.PI/3;
+   var tp2=P(92+Math.cos(tang)*26,-168+Math.sin(tang)*26);
+   var taxi=new THREE.Mesh(new THREE.BoxGeometry(7,2,3),
+    new THREE.MeshLambertMaterial({color:0x2e3944,transparent:true,opacity:0.97}));
+   taxi.position.set(tp2[0],1.25,tp2[1]);
+   taxi.rotation.y=0.184-tang;taxi.renderOrder=7;scene.add(taxi);}
+  // subway exit numbers around the plaza, as on the aerial photo
+  [[-150,-196,'2'],[-150,-140,'3'],[150,-196,'9'],[70,-200,'10'],[-30,-202,'11']]
+  .forEach(function(ex){
+   var ep=P(ex[0],ex[1]);
+   signPlane(ex[2],7,7,ep[0],6,ep[1],Math.PI+0.184,'#f5c400','#1d2733');
+   lmBox(0.5,6,0.5,ep[0],3,ep[1],0x39424e,0.95);});
   for(var sh=-126;sh<=126;sh+=42){                        // shelters
    box(26,0.7,5,sh,5.2,-172,0x2e3944,0.97);
    box(26.4,0.5,5.4,sh,5.8,-172,0xdfe7ef,0.9);
@@ -3350,16 +4045,71 @@ function signPlane(text,w,h,x,y,z,ry,bg,fg){
   var np=P(0,-168);
   signPlane(CFG.lang==='ja'?'札幌駅北口':'SAPPORO STATION NORTH EXIT',64,7,
    np[0],12,np[1],0.184,'#24303c','#ffffff');
-  // Yodobashi Camera (west, Kita 6 Nishi 5): red sign flush on the
-  // north facade. Measured building (PLATEAU roof data): north face
-  // at local lz=-108, roof about 30m, facade span lx -340..-220.
-  // The old 74x11 sign at lz=-105, y=26 sat inside the footprint,
-  // poked above the roof and overhung the buildings in front.
-  // Now 52x8 at lz=-109 (just off the wall), y=21, well inside
-  // the facade span and below the roofline, as in photos.
-  var yp=P(-285,-109);
-  signPlane(CFG.lang==='ja'?'ヨドバシカメラ':'YODOBASHI CAMERA',52,8,
-   yp[0],21,yp[1],0.184,'#c0272d','#ffffff');
+  // Yodobashi Camera (west, Kita 6 Nishi 5). Measured building
+  // (PLATEAU roof data): north face at local lz=-108, roof about
+  // 30m, facade span lx -340..-220. From photos it is an exposed
+  // steel frame covered in maker billboards and vertical sign
+  // columns, with the red name board on the roof. The old drawing
+  // was a plain grey block with one red sign; draw the building.
+  (function yodobashi(){
+   function yodoTex(cols,boards){
+    return canvasTex(1024,320,function(g){
+     g.fillStyle='#565e66';g.fillRect(0,0,1024,320);
+     var cw=1024/cols;
+     for(var r=0;r<4;r++)for(var c=0;c<cols;c++){
+      var lit=((r*13+c*7)%5)<2;
+      g.fillStyle=lit?'rgba(255,220,165,0.95)':'rgba(70,88,104,0.95)';
+      g.fillRect(c*cw+5,r*64+6,cw-10,52);}
+     boards.forEach(function(b){
+      g.fillStyle=b[4];g.fillRect(b[0],b[1],b[2],b[3]);
+      if(b[5]){g.fillStyle=b[6]||'#ffffff';g.textAlign='center';
+       g.font='900 '+Math.min(44,b[3]*0.42)+'px sans-serif';
+       g.fillText(b[5],b[0]+b[2]/2,b[1]+b[3]*0.62);}});
+     // vertical sign columns, as in the photos
+     var vcols=['#c0272d','#f4f2ec','#1e7a4c','#c0272d','#f4f2ec','#2456a8'];
+     for(var v=0;v<6;v++){
+      var vx=70+v*160;
+      g.fillStyle=vcols[v];g.fillRect(vx,10,34,238);
+      g.fillStyle=(v%2)?'#c0272d':'#ffffff';g.textAlign='center';
+      g.font='900 27px sans-serif';
+      var word='ヨドバシカメラ';
+      for(var k=0;k<word.length;k++)g.fillText(word[k],vx+17,44+k*30);}
+     g.fillStyle='#2e2a28';g.fillRect(0,256,1024,64);       // ground floor
+     for(var e=0;e<14;e++){g.fillStyle=(e%3===0)?'#c0272d':'rgba(255,230,185,0.97)';
+      g.fillRect(e*74+8,268,58,44);}
+     g.strokeStyle='#c9d2da';g.lineWidth=7;                  // steel frame
+     for(var fx=0;fx<=1024;fx+=1024/cols){
+      g.beginPath();g.moveTo(fx,0);g.lineTo(fx,320);g.stroke();}
+     [4,68,132,196,254].forEach(function(fy){
+      g.beginPath();g.moveTo(0,fy);g.lineTo(1024,fy);g.stroke();});});}
+   var north=yodoTex(12,[
+    [24,14,300,54,'#1e7a4c','FUJIFILM'],[700,14,300,54,'#f2c400','Nikon','#1d1d20'],
+    [40,84,210,92,'#c0272d','PENTAX'],[290,84,190,92,'#e8e4da','MINOLTA','#333333'],
+    [540,84,200,92,'#2456a8',''],[780,84,210,92,'#7a4a8c',''],
+    [120,188,260,58,'#e8862e','au'],[620,188,280,58,'#e8e4da','','#333333']]);
+   var side=yodoTex(6,[
+    [40,20,420,70,'#c0272d','ヨドバシ'],[560,20,420,70,'#2456a8',''],
+    [80,120,360,110,'#e8e4da','','#333333'],[560,120,360,110,'#1e7a4c','']]);
+   var yc=P(-285,-82);
+   faceBox(116,30,52,yc[0],15,yc[1],side,side,north,north,0x6a727a);
+   // steel columns standing proud of the north face
+   for(var lx=-340;lx<=-230;lx+=13.75){
+    var cp=P(lx,-108.7);lmBox(1.1,30,1.1,cp[0],15,cp[1],0xc9d2da,0.97);}
+   [8,16,24,29.6].forEach(function(by){
+    var bp=P(-285,-108.7);lmBox(116,1.1,1.1,bp[0],by,bp[1],0xc9d2da,0.97);});
+   lmBox(110,0.8,46,yc[0],30.4,yc[1],0xdfe7ef,0.7);         // snow on roof
+   // red name board on the roof, inside the facade span
+   var boardTex=canvasTex(1024,192,function(g){
+    g.fillStyle='#f6f5f1';g.fillRect(0,0,1024,192);
+    g.fillStyle='#c0272d';g.textAlign='center';
+    g.font='900 118px sans-serif';
+    g.fillText(CFG.lang==='ja'?'ヨドバシカメラ':'YODOBASHI CAMERA',512,138);});
+   var rp=P(-292,-98);
+   texPlane(boardTex,64,12,rp[0],37,rp[1],Math.PI+0.184);
+   texPlane(boardTex,64,12,rp[0],37,rp[1],0.184);
+   [-318,-266].forEach(function(sx){
+    var sp=P(sx,-98);lmBox(0.9,6,0.9,sp[0],33,sp[1],0x5a6672,0.97);});
+  })();
   // Sapporo North Building (east, facing plaza): 14F vertical fins
   var nbTex=facadeTex(58,52,'#9fb2c0','rgba(34,52,70,0.92)',18,14,0.4);
   var nb=P(235,-190);
@@ -3687,7 +4437,20 @@ function signPlane(text,w,h,x,y,z,ry,bg,fg){
  // Dome copper is reddish-brown after the 2024-25 renewal.
  (function akarenga(){
   var cx=-328,cz=-546;
-  var brickTex=facadeTex(36,15,'#c14a30','rgba(240,236,226,0.95)',10,2,0.3);
+  // brickwork with paired arched windows, as in the photos
+  var brickTex=canvasTex(1024,384,function(g){
+   g.fillStyle='#a83e28';g.fillRect(0,0,1024,384);
+   g.strokeStyle='rgba(0,0,0,0.18)';g.lineWidth=2;
+   for(var by=0;by<384;by+=18){g.beginPath();g.moveTo(0,by);g.lineTo(1024,by);g.stroke();}
+   for(var r=0;r<2;r++)for(var c=0;c<9;c++){
+    var x=44+c*108,y=44+r*168;
+    g.strokeStyle='rgba(120,40,24,0.9)';g.lineWidth=10;
+    g.beginPath();g.arc(x+34,y+34,44,Math.PI,0);g.stroke();
+    for(var k=0;k<2;k++){
+     g.fillStyle='#e8e2d4';g.fillRect(x+k*38,y,30,104);
+     g.fillStyle=((r+c+k)%4===0)?'rgba(255,220,165,0.97)':'rgba(70,96,120,0.92)';
+     g.fillRect(x+k*38+4,y+6,22,92);}}
+   g.fillStyle='#8a7a68';g.fillRect(0,352,1024,32);});
   texBox(34,15,54,cx,7.5,cz,brickTex,0x2e2a28);
   lmBox(36,1.6,56,cx,15.8,cz,0xd8d2c4,0.95);          // stone cornice
   // mansard roof slabs
@@ -3710,11 +4473,42 @@ function signPlane(text,w,h,x,y,z,ry,bg,fg){
    new THREE.MeshLambertMaterial({color:0x4e7d6b,transparent:true,opacity:0.97,depthWrite:false}));
   dome.position.set(cx,27.5,cz);dome.renderOrder=8;scene.add(dome);
   lmBox(0.8,3,0.8,cx,34.5,cz,0x4a3a30,0.95);
-  // entrance porch, east face
-  lmBox(8,7,16,cx+21,3.5,cz,0xd8d2c4,0.95);
-  var ent=new THREE.Mesh(new THREE.PlaneGeometry(10,5.5),
-   new THREE.MeshBasicMaterial({color:0xffd9a0,transparent:true,opacity:0.85,depthWrite:false}));
-  ent.position.set(cx+25.2,2.8,cz);ent.rotation.y=Math.PI/2;ent.renderOrder=9;scene.add(ent);
+  // stone arch entrance, east face centre, as in the photos
+  var archTex=canvasTex(256,384,function(g){
+   g.clearRect(0,0,256,384);
+   g.fillStyle='#9a8a76';
+   g.beginPath();g.moveTo(18,384);g.lineTo(18,128);
+   g.arc(128,128,110,Math.PI,0);g.lineTo(238,384);g.closePath();g.fill();
+   g.fillStyle='#241a14';
+   g.beginPath();g.moveTo(48,384);g.lineTo(48,140);
+   g.arc(128,140,80,Math.PI,0);g.lineTo(208,384);g.closePath();g.fill();
+   g.fillStyle='rgba(255,220,165,0.9)';g.fillRect(112,300,32,84);
+   g.strokeStyle='rgba(0,0,0,0.35)';g.lineWidth=5;
+   for(var i=0;i<9;i++){var a=Math.PI+i*Math.PI/8;
+    g.beginPath();
+    g.moveTo(128+82*Math.cos(a),140+82*Math.sin(a));
+    g.lineTo(128+108*Math.cos(a),140+108*Math.sin(a));g.stroke();}});
+  var arch=new THREE.Mesh(new THREE.PlaneGeometry(11,16.5),
+   new THREE.MeshBasicMaterial({map:archTex,transparent:true,depthWrite:false}));
+  arch.position.set(cx+18.4,8.2,cz);arch.rotation.y=Math.PI/2;
+  arch.renderOrder=10;scene.add(arch);
+  // brick chimneys on the roof, and the flag over the dome
+  [[-10,-18],[10,-18],[-10,18],[10,18],[-10,0],[10,0]].forEach(function(off){
+   lmBox(3,7,3,cx+off[0],21,cz+off[1],0xa83e28,0.97);
+   lmBox(3.6,1,3.6,cx+off[0],24.8,cz+off[1],0xdfe7ef,0.9);});
+  lmBox(0.35,9,0.35,cx,40,cz,0x3a3430,0.97);
+  var flagTex=canvasTex(256,160,function(g){
+   g.fillStyle='#1d2a5a';g.fillRect(0,0,256,160);
+   g.fillStyle='#ffffff';
+   g.beginPath();
+   for(var i=0;i<14;i++){var a=-Math.PI/2+i*Math.PI/7;
+    var rad=(i%2)?26:58;
+    var fx=128+rad*Math.cos(a),fy=80+rad*Math.sin(a);
+    if(i===0)g.moveTo(fx,fy);else g.lineTo(fx,fy);}
+   g.closePath();g.fill();
+   g.fillStyle='#c0272d';g.beginPath();g.arc(128,80,17,0,Math.PI*2);g.fill();});
+  texPlane(flagTex,7,4.4,cx+3.6,42.4,cz,0);
+  texPlane(flagTex,7,4.4,cx+3.6,42.4,cz,Math.PI);
   // white stone bands + arched window rows on east/west faces
   [4.5,10.5].forEach(function(by){lmBox(35.5,0.9,55.5,cx,by,cz,0xe8e2d4,0.95);});
   var winMat=new THREE.MeshBasicMaterial({color:0xf2ead8,transparent:true,opacity:0.95,depthWrite:false});
@@ -3828,7 +4622,7 @@ function signPlane(text,w,h,x,y,z,ry,bg,fg){
    var dcap=new THREE.Mesh(new THREE.ConeGeometry(3.6,2.4,4),
     new THREE.MeshLambertMaterial({color:0x33302e,transparent:true,opacity:0.97,depthWrite:false}));
    dcap.position.set(cx+11,24.2,cz+dz);dcap.rotation.y=Math.PI/4;dcap.renderOrder=8;scene.add(dcap);});
-  signPlane(CFG.lang==='ja'?'赤れんが庁舎':'AKARENGA',34,7,cx+18.4,12.5,cz,Math.PI/2,'#5a2e22','#ffffff');
+  // no sign board on the facade in the photos
  })();
  // --- Hokkaido government office (Kita 3 Nishi 6): 12 storeys,
  // about 53m (unofficial figure), modern slab west of Akarenga.
