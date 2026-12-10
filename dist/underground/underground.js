@@ -233,6 +233,7 @@ var DESTS=[
  {id:'royalCanvas',area:'odori',via:'aurora',node:'aurora1',pos:[314,-148],addr:'大通西1-12',exJa:'オーロラタウン東端・大通駅23番出口',exZh:'Aurora Town東端・大通站23號出口',wJa:'徒歩約1分',wZh:'步行約1分鐘'},
  {id:'wbfChuo',area:'odori',via:'aurora',node:'aurora1',pos:[364,48],addr:'南2条西1丁目2-2',exJa:'オーロラタウン東端・大通駅35番出口',exZh:'Aurora Town東端・大通站35號出口',wJa:'徒歩約2分',wZh:'步行約2分鐘'},
  {id:'hashimoto',area:'odori',via:'aurora',node:'aurora1',pos:[568,-22],addr:'南2条東2丁目4',exJa:'オーロラタウン34番出口',exZh:'Aurora Town 34號出口',wJa:'徒歩約3分',wZh:'步行約3分鐘'},
+ {id:'sosei',area:'odori',via:'aurora',node:'bcSta',pos:[702,-667],entrance:[683,-661],addr:'北2条東3丁目 サッポロファクトリー西館',exJa:'バスセンター前駅8番出口',exZh:'巴士中心前站8號出口',wJa:'徒歩約5分',wZh:'步行約5分鐘'},
  {id:'richmond',area:'odori',via:'pole',node:'tanuki',pos:[17,171],addr:'南2条西4丁目4-1',exJa:'ポールタウン狸小路4丁目出口',exZh:'Pole Town狸小路4丁目出口',wJa:'徒歩約1分',wZh:'步行約1分鐘'},
  {id:'tokyuStayOdori',area:'odori',via:'pole',node:'tanuki',pos:[-139,122],addr:'南2条西5-26-2',exJa:'ポールタウン狸小路4丁目出口',exZh:'Pole Town狸小路4丁目出口',wJa:'西へ徒歩約3分',wZh:'向西步行約3分鐘'},
  {id:'lagent',area:'odori',via:'pole',node:'nan2',pos:[-101,122],addr:'南2条西5丁目26-5',exJa:'ポールタウン南2条西4丁目（ピヴォ）出口',exZh:'Pole Town南2條西4丁目（PIVOT）出口',wJa:'交差点を右折して直進',wZh:'路口右轉直走'},
@@ -384,6 +385,7 @@ var HOTEL_LOOK={
  royalCanvas:{color:'#9a7b5a',accent:'#5a4632',floors:11,form:'tower',style:'fin',sign:'entrance'},
  wbfChuo:{color:'#6e6259',accent:'#c8b48a',floors:9,form:'slab',style:'plain',sign:'wall'},
  hashimoto:{color:'#cbb99a',accent:'#6b4a2f',floors:7,form:'slab',style:'plain',sign:'vertical'},
+ sosei:{color:'#8f8b7d',accent:'#4a2c24',floors:6,form:'low',style:'brick',sign:'wall'},
  richmond:{color:'#b8a48c',accent:'#2e4a3a',floors:11,form:'slab',style:'tile',sign:'wall'},
  tokyuStayOdori:{color:'#eceae6',accent:'#005bac',floors:13,form:'tower',style:'plain',sign:'roof'},
  lagent:{color:'#8b8d90',accent:'#2f4a3a',floors:14,form:'tower',style:'plain',sign:'entrance'},
@@ -734,7 +736,7 @@ var LANDMARK_HOTEL={stream:{h:79,w:66,d:54},parkHotel:{h:42,w:84,d:96},
  intercontinental:{h:60,w:72,d:44},grand:{h:58,w:44,d:40},
  monterey:{h:94,w:58,d:52},newotani:{h:46,w:50,d:70},fairfield:{h:46,w:56,d:44},tokurei:{h:50,w:112,d:48},nikko:{h:173,w:60,d:60},cross:{h:72,w:44,d:40},resol:{h:46,w:46,d:34},mercure:{h:52,w:52,d:40},granbell:{h:44,w:48,d:38},gracery:{h:69,w:52,d:47},mitsui:{h:46,w:28,d:36},mitsuiWest:{h:44,w:28,d:36},keio:{h:85,w:64,d:48},forza:{h:62,w:34,d:34},ana:{h:86,w:44,d:40},
  richEkimae:{h:48,w:38,d:34},gate:{h:72,w:52,d:44},tokyuStaySapporo:{h:48,w:36,d:34},royalCanvas:{h:40,w:44,d:36},richmond:{h:40,w:42,d:34},tokyuStayOdori:{h:46,w:38,d:34},gardenpalace:{h:50,w:48,d:38},sotetsu:{h:46,w:42,d:36},anaHoliday:{h:34,w:46,d:36},super:{h:52,w:24,d:30},vessel:{h:48,w:42,d:36},polestar:{h:46,w:64,d:58},prince:{h:107,w:72,d:72},solaria:{h:50,w:44,d:36},
- dormy:{h:30,w:42,d:34},lagent:{h:48,w:44,d:36},viainn:{h:48,w:40,d:34},knot:{h:45,w:26,d:34},vista:{h:44,w:34,d:32},apa:{h:34,w:46,d:36},daiwa:{h:44,w:44,d:36},comfort:{h:42,w:40,d:34},routeinn:{h:48,w:46,d:38},quintessa:{h:47,w:40,d:34},jasmac:{h:38,w:56,d:44},jalcity:{h:44,w:42,d:36},excel:{h:82,w:48,d:40},courtyard:{h:44,w:52,d:40}};
+ dormy:{h:30,w:42,d:34},lagent:{h:48,w:44,d:36},viainn:{h:48,w:40,d:34},knot:{h:45,w:26,d:34},vista:{h:44,w:34,d:32},apa:{h:34,w:46,d:36},daiwa:{h:44,w:44,d:36},comfort:{h:42,w:40,d:34},routeinn:{h:48,w:46,d:38},quintessa:{h:47,w:40,d:34},jasmac:{h:38,w:56,d:44},jalcity:{h:44,w:42,d:36},excel:{h:82,w:48,d:40},courtyard:{h:44,w:52,d:40},sosei:{h:20,w:29,d:104}};
 HOTEL_PERM.forEach(function(p){LANDMARK_HOTEL[p[0]]={h:p[5],w:p[3],d:p[4]};});
 function makeHotelBuilding(dest){
  // Drawn permanently as part of a landmark: no second body.
@@ -1349,7 +1351,7 @@ function buildingMaterial(isRoof){
     [297,119,30,34],[38,167,28,32],[244,-885,42,38],[32,-859,26,56],
     [90,-842,62,46],[231,-598,42,50],[-136,-545,58,104],[-151,-669,62,104],
     [-313,-924,54,34],[-297,-854,50,95],[-77,445,64,52],[119,-552,33,74],[-168,-60,38,48],[279,388,10,54],[322,450,14,46],[-420,-834,52,52],[-571,-823,51,87],[68,-694,17,64],[270,-731,38,88],[-306,-784,58,74],[-100,-355,52,62],[-195,-349,34,30],
-    [-75,-65,48,30],[165,530,32,36],[253,305,34,36],[548,201,32,50],[290,-470,72,135],[288,-351,45,24],[244,-812,21,32],[292,-595,45,98],[157,-438,46,89],
+    [697,-692,32,24],[707,-642,32,24],[-75,-65,48,30],[165,530,32,36],[253,305,34,36],[548,201,32,50],[290,-470,72,135],[288,-351,45,24],[244,-812,21,32],[292,-595,45,98],[157,-438,46,89],
     [-37,-633,34,62],[-25,-564,36,61],[-132,-692,34,62],[-201,-801,38,71],[0,-805,82,70],
     [206,-702,29,50],[-48,-696,35,74],[411,-25,13,50],[314,-148,33,42],[17,171,26,42],[-139,122,18,48],[-350,-339,19,52],[303,378,30,48],[190,475,27,36],[343,571,32,54],[-191,539,19,50],[-419,-707,40,48],[-897,308,40,109],[-289,-730,32,52],
     [-250,220,26,34],[-101,122,32,52],[269,200,11,52],[103,217,36,49],[-90,257,21,48],[347,372,27,38],[406,347,26,48],[409,396,18,46],[-56,507,32,52],[96,681,26,48],[286,803,36,42],[305,967,22,48],[8,1072,40,86],[539,1020,21,48],[42,-270,48,100],[-371,275,56,24]].map(function(z){return new THREE.Vector4(z[0],z[1],z[2],z[3]);})},
@@ -1363,7 +1365,7 @@ function buildingMaterial(isRoof){
    ' gl_Position=projectionMatrix*mv;}'].join('\n'),
   fragmentShader:[
    'precision highp float;',
-   'uniform float uOpacity;uniform float uRoof;uniform float uDetail;uniform float uFogNear;uniform float uFogFar;uniform vec4 uHotel;uniform vec4 uZones[83];',
+   'uniform float uOpacity;uniform float uRoof;uniform float uDetail;uniform float uFogNear;uniform float uFogFar;uniform vec4 uHotel;uniform vec4 uZones[85];',
    'varying vec3 vW;varying vec3 vC;varying float vDepth;',
    'float hash(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}',
    'void main(){',
@@ -1371,7 +1373,7 @@ function buildingMaterial(isRoof){
    ' float plx=0.9831*vW.x-0.1830*(vW.z+176.0);',
    ' float plz=0.1830*vW.x+0.9831*(vW.z+176.0);',
    ' if(plx>-1190.0&&plx<322.0&&abs(plz)<37.0)discard;', // Odori Park: no buildings in the park (TV Tower at plx~360 kept)
-   ' for(int zi=0;zi<83;zi++){vec4 zn=uZones[zi];',
+   ' for(int zi=0;zi<85;zi++){vec4 zn=uZones[zi];',
    '  if(vW.y<zn.w+2.0&&distance(vW.xz,zn.xy)<zn.z)discard;}',
    ' vec3 n=normalize(cross(dFdx(vW),dFdy(vW)));',
    ' if(dot(n,cameraPosition-vW)<0.0)n=-n;',
@@ -4404,6 +4406,60 @@ function gridP(cx,cz,lx,lz){
  // permanent buildings; none is a generic selected-only body.
  HOTEL_PERM.forEach(function(p){
   hotelBlock(p[1],p[2],p[3],p[4],p[5],p[6],p[7],p[8],p[9],p[10],p[11],p[12]);});
+ // Hotel Sosei Sapporo MGallery (Kita 2 Higashi 3, Sapporo Factory
+ // West Hall), from exterior photos: a long low block running
+ // north-south (map footprint 29x104m, 19.2m), grey-beige upper
+ // floors with white-framed square windows over a dark red-brown
+ // brick base, a slightly taller centre signed HOTEL SOSEI, and a
+ // black entrance canopy on columns on the west face.
+ (function sosei(){
+  var cx=702,cz=-667;
+  function P(lx,lz){return gridP(cx,cz,lx,lz);}
+  function facade(cols,centre){
+   return canvasTex(1024,256,function(g){
+    g.fillStyle='#8f8b7d';g.fillRect(0,0,1024,256);
+    g.fillStyle='#7d786a';g.fillRect(0,0,1024,18);
+    // upper floors: white-framed square windows
+    for(var r=0;r<3;r++)for(var c=0;c<cols;c++){
+     var x=28+c*(968/cols),y=34+r*38;
+     g.fillStyle='#e8e6de';g.fillRect(x,y,30,30);
+     g.fillStyle=((r*7+c)%6===0)?'rgba(255,226,170,0.97)':'rgba(62,82,98,0.95)';
+     g.fillRect(x+5,y+5,20,20);}
+    // dark brick base (lower two floors in the photos)
+    g.fillStyle='#4a2c24';g.fillRect(0,150,1024,106);
+    g.strokeStyle='rgba(0,0,0,0.28)';g.lineWidth=2;
+    for(var by=162;by<256;by+=12){g.beginPath();g.moveTo(0,by);g.lineTo(1024,by);g.stroke();}
+    for(var c2=0;c2<cols;c2++){
+     var x2=34+c2*(968/cols);
+     g.fillStyle=((c2%5)===0)?'rgba(255,232,190,0.95)':'rgba(96,124,140,0.9)';
+     g.fillRect(x2,166,22,30);g.fillRect(x2,212,22,28);}
+    if(centre){ // glass entrance doors under the canopy
+     g.fillStyle='#20262c';g.fillRect(412,178,200,78);
+     g.fillStyle='rgba(255,232,190,0.9)';
+     for(var d=0;d<4;d++)g.fillRect(424+d*48,190,36,66);}});}
+  var longTex=facade(18,false),centreTex=facade(6,true);
+  var endTex=canvasTex(256,256,function(g){
+   g.fillStyle='#8f8b7d';g.fillRect(0,0,256,256);
+   for(var r=0;r<3;r++)for(var c=0;c<3;c++){
+    g.fillStyle='#e8e6de';g.fillRect(34+c*72,34+r*38,30,30);
+    g.fillStyle='rgba(62,82,98,0.95)';g.fillRect(39+c*72,39+r*38,20,20);}
+   g.fillStyle='#4a2c24';g.fillRect(0,150,256,106);});
+  // main north-south strip (west part of the map footprint)
+  var mp=P(-8,0);
+  faceBox(13,17,104,mp[0],8.5,mp[1],longTex,longTex,endTex,endTex,0x8a959e);
+  lmBox(14,1.1,105,mp[0],17.6,mp[1],0xdfe7ef,0.9);
+  // taller centre, full footprint width
+  var cp=P(0,2);
+  faceBox(29,20,30,cp[0],10,cp[1],centreTex,centreTex,endTex,endTex,0x8a959e);
+  lmBox(30,1.2,31,cp[0],20.6,cp[1],0xdfe7ef,0.9);
+  var sp=P(-14.8,2);
+  signPlane('HOTEL SOSEI',24,3.4,sp[0],18.2,sp[1],-Math.PI/2+0.184,'#8f8b7d','#2e2a24');
+  // black entrance canopy on two columns, west face
+  var kp=P(-17.5,2);
+  lmBox(6,0.8,19,kp[0],5.4,kp[1],0x1c1e22,0.98);
+  [-6,10].forEach(function(lz){
+   var q=P(-19.8,lz);lmBox(1.1,5.2,1.1,q[0],2.6,q[1],0x24262a,0.98);});
+ })();
  // Hotel Polestar Sapporo (Kita 4 Nishi 6, 13F): white slab
  // tower behind a windowless red-brown low-rise, with the
  // green glass pyramid of the atrium on its roof.
@@ -6116,7 +6172,7 @@ function startTour(dense,dest,meters){
  if(nrp&&nrp.dist>8){eDx=nrp.point[0]-dest.pos[0];
   eDz=nrp.point[1]-dest.pos[1];eLn=Math.hypot(eDx,eDz)||1;
   eDist=Math.min(36,nrp.dist);}
- var entrance=[dest.pos[0]+eDx/eLn*eDist,dest.pos[1]+eDz/eLn*eDist];
+ var entrance=dest.entrance||[dest.pos[0]+eDx/eLn*eDist,dest.pos[1]+eDz/eLn*eDist];
  var surf=surfaceRoute(np,entrance);
  for(var si=1;si<surf.length;si++)
   path.push(new THREE.Vector3(surf[si][0],0.3,surf[si][1]));
@@ -7795,7 +7851,7 @@ function drawRoute(startKey,dest){
  // exit shaft at destination node + surface dashed walk to hotel
  var np=ugW(exitPointOf(dest));
  shaftPart=null; // no gold pillar at the exit: ring + label only
- var surfRoute=surfaceRoute(np,dest.pos);
+ var surfRoute=surfaceRoute(np,dest.entrance||dest.pos);
  r.surfMeters=0;
  for(var smi=1;smi<surfRoute.length;smi++)
   r.surfMeters+=Math.hypot(surfRoute[smi][0]-surfRoute[smi-1][0],
