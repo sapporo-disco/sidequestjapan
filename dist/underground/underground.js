@@ -602,7 +602,7 @@ function hotelDims(look){
 var LANDMARK_HOTEL={stream:{h:79,w:66,d:54},parkHotel:{h:42,w:84,d:96},
  intercontinental:{h:60,w:72,d:44},grand:{h:58,w:44,d:40},
  monterey:{h:94,w:58,d:52},newotani:{h:46,w:50,d:70},fairfield:{h:46,w:56,d:44},tokurei:{h:50,w:112,d:48},nikko:{h:173,w:60,d:60},cross:{h:72,w:44,d:40},resol:{h:46,w:46,d:34},mercure:{h:52,w:52,d:40},granbell:{h:44,w:48,d:38},gracery:{h:69,w:52,d:47},mitsui:{h:46,w:44,d:36},keio:{h:85,w:64,d:48},forza:{h:62,w:34,d:34},ana:{h:86,w:44,d:40},
- richEkimae:{h:48,w:38,d:34},gate:{h:72,w:52,d:44},tokyuStaySapporo:{h:48,w:36,d:34},royalCanvas:{h:40,w:44,d:36},richmond:{h:40,w:42,d:34},tokyuStayOdori:{h:46,w:38,d:34},gardenpalace:{h:50,w:48,d:38},sotetsu:{h:46,w:42,d:36},anaHoliday:{h:34,w:46,d:36},super:{h:52,w:38,d:34},vessel:{h:48,w:42,d:36},polestar:{h:46,w:64,d:58},prince:{h:107,w:72,d:72},solaria:{h:84,w:100,d:52}};
+ richEkimae:{h:48,w:38,d:34},gate:{h:72,w:52,d:44},tokyuStaySapporo:{h:48,w:36,d:34},royalCanvas:{h:40,w:44,d:36},richmond:{h:40,w:42,d:34},tokyuStayOdori:{h:46,w:38,d:34},gardenpalace:{h:50,w:48,d:38},sotetsu:{h:46,w:42,d:36},anaHoliday:{h:34,w:46,d:36},super:{h:52,w:24,d:30},vessel:{h:48,w:42,d:36},polestar:{h:46,w:64,d:58},prince:{h:107,w:72,d:72},solaria:{h:50,w:44,d:36}};
 function makeHotelBuilding(dest){
  // Drawn permanently as part of a landmark: no second body.
  if(LANDMARK_HOTEL[dest.id]){dest._h=LANDMARK_HOTEL[dest.id].h;return new THREE.Group();}
@@ -1218,7 +1218,7 @@ function buildingMaterial(isRoof){
     [-309,-925,54,34],[-297,-854,50,95],[-77,445,64,52],[58,-562,36,74],[-168,-60,38,48],[285,385,42,54],[318,443,40,46],[-448,-864,38,48],[-570,-838,52,87],[75,-695,30,64],[270,-731,38,88],[-306,-784,58,74],[-100,-355,52,62],[-185,-350,40,30],
     [-75,-65,48,30],[165,530,32,36],[254,311,34,36],[561,197,42,50],[282,-461,72,135],[288,-363,50,24],[244,-812,36,32],[290,-603,42,98],[244,-419,48,89],
     [-37,-633,34,62],[-25,-564,36,61],[-132,-692,34,62],[-201,-801,38,71],[0,-805,82,70],
-    [208,-709,32,50],[-26,-710,42,74],[400,-28,32,50],[312,-148,36,42],[9,155,34,42],[-152,118,32,48],[-352,-344,38,52],[295,465,34,48],[190,475,36,36],[343,571,32,54],[-191,538,34,50],[-419,-707,40,48],[-897,308,40,109]].map(function(z){return new THREE.Vector4(z[0],z[1],z[2],z[3]);})},
+    [208,-709,32,50],[-26,-710,42,74],[400,-28,32,50],[312,-148,36,42],[9,155,34,42],[-152,118,32,48],[-352,-344,38,52],[295,465,34,48],[190,475,36,36],[343,571,32,54],[-191,538,34,50],[-419,-707,40,48],[-897,308,40,109],[-372,-796,34,52]].map(function(z){return new THREE.Vector4(z[0],z[1],z[2],z[3]);})},
    uFogNear:{value:2200},uFogFar:{value:5600}},
   vertexShader:[
    'attribute vec3 aCol;',
@@ -1229,7 +1229,7 @@ function buildingMaterial(isRoof){
    ' gl_Position=projectionMatrix*mv;}'].join('\n'),
   fragmentShader:[
    'precision highp float;',
-   'uniform float uOpacity;uniform float uRoof;uniform float uDetail;uniform float uFogNear;uniform float uFogFar;uniform vec4 uHotel;uniform vec4 uZones[66];',
+   'uniform float uOpacity;uniform float uRoof;uniform float uDetail;uniform float uFogNear;uniform float uFogFar;uniform vec4 uHotel;uniform vec4 uZones[67];',
    'varying vec3 vW;varying vec3 vC;varying float vDepth;',
    'float hash(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}',
    'void main(){',
@@ -1237,7 +1237,7 @@ function buildingMaterial(isRoof){
    ' float plx=0.9831*vW.x-0.1830*(vW.z+176.0);',
    ' float plz=0.1830*vW.x+0.9831*(vW.z+176.0);',
    ' if(plx>-1190.0&&plx<322.0&&abs(plz)<37.0)discard;', // Odori Park: no buildings in the park (TV Tower at plx~360 kept)
-   ' for(int zi=0;zi<66;zi++){vec4 zn=uZones[zi];',
+   ' for(int zi=0;zi<67;zi++){vec4 zn=uZones[zi];',
    '  if(vW.y<zn.w+2.0&&distance(vW.xz,zn.xy)<zn.z)discard;}',
    ' vec3 n=normalize(cross(dFdx(vW),dFdy(vW)));',
    ' if(dot(n,cameraPosition-vW)<0.0)n=-n;',
@@ -4083,8 +4083,8 @@ function gridP(cx,cz,lx,lz){
   'THE GATE HOTEL','#2c3438','#ffffff',14);
  // Tokyu Stay Sapporo (Minami 1 Nishi 1, 14F): silver-grey
  // metal panel tower, fine vertical fins, slit windows.
- hotelBlock(400,-28,36,34,48,'vfin','#c9ced2','#005bac',
-  'TOKYU STAY','#005bac','#ffffff',7);
+ hotelBlock(400,-28,36,34,48,'vfin','#c9ced2','#8a6d4f',
+  'TOKYU STAY','#c9ced2','#3a4248',7);
  // The Royal Park Canvas Sapporo Odori Park (Odori Nishi 1,
  // 11F): light grey facade, wooden slat screens between the
  // window rows, facing Odori Park.
@@ -4101,7 +4101,11 @@ function gridP(cx,cz,lx,lz){
  // Hotel Sapporo Garden Palace (Kita 1 Nishi 6, 14F): beige
  // upper facade, small square windows, curved roofline.
  hotelBlock(-352,-344,48,38,50,'grid','#c9b797','#5a4632',
-  ja?'札幌ガーデンパレス':'SAPPORO GARDEN PALACE','#5a4632','#ffffff',9);
+  ja?'札幌ガーデンパレス':'SAPPORO GARDEN PALACE','#5a4632','#ffffff',16);
+ (function gardenCyl(){
+  var cyl=new THREE.Mesh(new THREE.CylinderGeometry(9,9,20,20),
+   new THREE.MeshBasicMaterial({color:0x7a5a44,transparent:true,opacity:0.97,depthWrite:true}));
+  cyl.position.set(-378,10,-330);cyl.renderOrder=7;scene.add(cyl);})();
  // Sotetsu Fresa Inn Sapporo Susukino (Minami 5 Nishi 2, 13F):
  // grey panels in varying shades, geometric block pattern.
  hotelBlock(295,465,42,36,46,'dark','#8b9298','#7fb3d5',
@@ -4111,9 +4115,10 @@ function gridP(cx,cz,lx,lz){
  hotelBlock(190,475,46,36,34,'grid','#e0c8b8','#5aa13c',
   'Holiday Inn','#1e6b34','#ffffff',7);
  // Super Hotel Sapporo Susukino (Minami 6 Nishi 2, 15F):
- // white tower with grey vertical stripes, orange sign.
- hotelBlock(343,571,38,34,52,'vfin','#f0eee8','#e67e22',
-  'SUPER HOTEL','#ffffff','#e67e22',7);
+ // a narrow dark pencil tower, white balconies stacked in a
+ // single column, blue-and-yellow sign (official photo).
+ hotelBlock(343,571,24,30,52,'balc','#33373c','#2456a6',
+  'SUPER HOTEL','#1f4e79','#ffd76a',6);
  // Vessel Hotel Campana Susukino (Minami 5 Nishi 6, 13F):
  // light grey-white facade over dark lower floors.
  hotelBlock(-191,538,42,36,48,'balc','#d9d9d6','#3f4448',
@@ -4223,11 +4228,12 @@ function gridP(cx,cz,lx,lz){
   texPlane(signTex,34,8.5,sp[0],11,sp[1],0.184);
   var sp2=P(0,-26.4);
   texPlane(signTex,34,8.5,sp2[0],11,sp2[1],Math.PI+0.184);
-  // Solaria Nishitetsu Hotel Sapporo is inside Asty 45: the
-  // building is already drawn, only its entrance sign is added.
-  var sp3=P(28,24.6);
-  signPlane('SOLARIA HOTEL',30,4.5,sp3[0],6,sp3[1],0.184,'#2c2622','#ffffff');
  })();
+ // Solaria Nishitetsu Hotel Sapporo (Kita 4 Nishi 5, 14F):
+ // a separate building beside Asty 45, red-brick tile with
+ // cream vertical fins, SOLARIA HOTEL in white at the top.
+ hotelBlock(-372,-796,44,36,50,'brick','#9a5a44','#e8dcc8',
+  'SOLARIA HOTEL','#3a2e26','#ffffff',7);
  // Sapporo Grand Hotel (Kita 1 Nishi 4, 1934): east tower 17F,
  // main building 8F brown tile, 1934 tapestry at the entrance.
  lmBuilding(44,58,40,-78,-372,'#c4b8a4','rgba(44,58,72,0.92)',10,17,ja?'札幌グランドホテル':'SAPPORO GRAND HOTEL','#3c3430','#f4ead8');
