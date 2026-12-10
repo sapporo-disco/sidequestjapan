@@ -88,7 +88,7 @@ var FACILITY_LABELS=[ // [x,y,z,text] shown only when zoomed in; real positions
  [94,44,27,'PARCO'],[83,50,-44,'三越'],[245,52,-74,'丸井今井'],
  [124,120,152,'moyuk SAPPORO'],[-40,22,145,'狸小路商店街'],
  [132,26,-394,'時計台'],[10,42,-978,'ステラプレイス'],[-170,42,-978,'大丸'],[25,88,425,'COCONO SUSUKINO'],
- [15,46,240,'MEGAドン・キホーテ狸小路本店'],[190,46,470,'ドン・キホーテすすきの店'],
+ [34,46,236,'MEGAドン・キホーテ狸小路本店'],[190,46,470,'ドン・キホーテすすきの店'],
  [-327,42,-546,'赤れんが庁舎'],[-419,62,-586,'北海道庁'],[65,18,-224,'大通公園 噴水'],[412,16,-176,'創成川公園'],[-1080,16,-380,'大通公園西12丁目 バラ園'],
  [162,16,393,'薄野交番'],[346,16,-255,'大通交番'],[-173,16,-863,'札幌駅前交番'],[-307,16,343,'南三条交番'],
  [46,32,1411,'豊平館'],[24,34,1628,'Kitara'],[36,22,1520,'札幌市天文台'],[196,16,1433,'菖蒲池'],
@@ -96,7 +96,7 @@ var FACILITY_LABELS=[ // [x,y,z,text] shown only when zoomed in; real positions
  [32,60,-859,'ひまわりタワー'],[95,52,-845,'東急百貨店'],[240,56,-600,'ニューオータニイン札幌'],
  [-136,110,-545,'赤れんがテラス'],[-165,110,-666,'日本生命札幌ビル'],[-185,24,-597,'北3条広場'],[-455,46,-951,'紀伊國屋書店'],
  [-306,80,-784,'アスティ45'],[-100,68,-355,'札幌グランドホテル'],[-185,36,-350,'中央警察署'],
- [-75,24,-65,'道銀ビル跡地（再開発中）'],[165,42,530,'ラウンドワンすすきの'],[561,56,197,'フェアフィールド・バイ・マリオット札幌'],[282,140,-461,'さっぽろ創世スクエア・hitaru'],[288,30,-363,'カナモトホール'],[428,70,1232,'インターコンチネンタル札幌'],[244,38,-812,'共済ホール'],[290,104,-603,'ホテルモントレエーデルホフ札幌'],[244,95,-419,'札幌市役所']];
+ [-75,24,-65,'道銀ビル跡地（再開発中）'],[165,42,530,'ラウンドワンすすきの'],[254,48,311,'かに将軍 札幌本店'],[561,56,197,'フェアフィールド・バイ・マリオット札幌'],[282,140,-461,'さっぽろ創世スクエア・hitaru'],[288,30,-363,'カナモトホール'],[428,70,1232,'インターコンチネンタル札幌'],[244,38,-812,'共済ホール'],[290,104,-603,'ホテルモントレエーデルホフ札幌'],[244,95,-419,'札幌市役所']];
 var AREA_LABELS=[ // [x,z,key]
  [-45,-770,'apia'],[205,-435,'chikaho'],[195,125,'pole'],[295,-105,'aurora'],
  [-170,-970,'daimaru'],[358,-230,'tower'],[-15,245,'tanukiA']];
@@ -1114,7 +1114,7 @@ function buildingMaterial(isRoof){
  return new THREE.ShaderMaterial({
   transparent:true,depthWrite:false,extensions:{derivatives:true},
   uniforms:{uOpacity:{value:buildOpacity},uRoof:{value:isRoof?1:0},uDetail:{value:1},uHotel:{value:new THREE.Vector4(0,0,0,0)},uZones:{value:[
-    [52,433,58,82],[156,414,33,34],[15,240,42,40],[190,468,34,38],
+    [52,433,58,82],[156,414,33,34],[34,236,42,40],[190,468,34,38],
     [94,27,40,40],[83,-44,42,46],[245,-74,42,48],[124,152,46,115],
     [-90,-1010,125,34],[35,-1015,44,176],[358,-230,30,160],
     [-327,-546,40,38],[-419,-586,58,58],[-95,340,40,82],
@@ -1122,7 +1122,7 @@ function buildingMaterial(isRoof){
     [293,115,34,34],[36,160,32,32],[244,-885,42,38],[32,-859,26,56],
     [95,-845,62,46],[240,-600,44,50],[-136,-545,58,104],[-165,-666,62,104],
     [-455,-951,58,40],[-306,-784,58,74],[-100,-355,52,62],[-185,-350,40,30],
-    [-75,-65,48,30],[165,530,32,36],[561,197,42,50],[282,-461,72,135],[288,-363,50,24],[244,-812,36,32],[290,-603,42,98],[244,-419,48,89],
+    [-75,-65,48,30],[165,530,32,36],[254,311,34,36],[561,197,42,50],[282,-461,72,135],[288,-363,50,24],[244,-812,36,32],[290,-603,42,98],[244,-419,48,89],
     [-37,-633,34,62],[-25,-564,36,61],[-132,-692,34,62],[-201,-801,38,71],[0,-805,82,70]].map(function(z){return new THREE.Vector4(z[0],z[1],z[2],z[3]);})},
    uFogNear:{value:2200},uFogFar:{value:5600}},
   vertexShader:[
@@ -1134,7 +1134,7 @@ function buildingMaterial(isRoof){
    ' gl_Position=projectionMatrix*mv;}'].join('\n'),
   fragmentShader:[
    'precision highp float;',
-   'uniform float uOpacity;uniform float uRoof;uniform float uDetail;uniform float uFogNear;uniform float uFogFar;uniform vec4 uHotel;uniform vec4 uZones[42];',
+   'uniform float uOpacity;uniform float uRoof;uniform float uDetail;uniform float uFogNear;uniform float uFogFar;uniform vec4 uHotel;uniform vec4 uZones[43];',
    'varying vec3 vW;varying vec3 vC;varying float vDepth;',
    'float hash(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}',
    'void main(){',
@@ -1142,7 +1142,7 @@ function buildingMaterial(isRoof){
    ' float plx=0.9831*vW.x-0.1830*(vW.z+176.0);',
    ' float plz=0.1830*vW.x+0.9831*(vW.z+176.0);',
    ' if(plx>-1190.0&&plx<322.0&&abs(plz)<37.0)discard;', // Odori Park: no buildings in the park (TV Tower at plx~360 kept)
-   ' for(int zi=0;zi<42;zi++){vec4 zn=uZones[zi];',
+   ' for(int zi=0;zi<43;zi++){vec4 zn=uZones[zi];',
    '  if(vW.y<zn.w+2.0&&distance(vW.xz,zn.xy)<zn.z)discard;}',
    ' vec3 n=normalize(cross(dFdx(vW),dFdy(vW)));',
    ' if(dot(n,cameraPosition-vW)<0.0)n=-n;',
@@ -2344,11 +2344,11 @@ function gridP(cx,cz,lx,lz){
  var hub=new THREE.Mesh(new THREE.CylinderGeometry(2.2,2.2,3.4,14),
   new THREE.MeshLambertMaterial({color:0x8a94a2,transparent:true,opacity:0.98,depthWrite:false}));
  hub.rotation.x=Math.PI/2;hub.renderOrder=10;wheel.add(hub);
- var spokePos=[],cabCols=[0xd84a3a,0xf2f4f6,0x3a6ea8,0xf2c230];
+ var spokePos=[],cabCols=[0xd81f26,0xf2f4f6]; // nORIA cabins are red and white
  for(var wi=0;wi<16;wi++){var wa=wi*Math.PI/8;
   spokePos.push(0,0,0,Math.cos(wa)*22.25,Math.sin(wa)*22.25,0);
   var cab=new THREE.Mesh(new THREE.BoxGeometry(3.6,3.1,3.0),
-   new THREE.MeshLambertMaterial({color:cabCols[wi%4],transparent:true,opacity:0.98,depthWrite:false}));
+   new THREE.MeshLambertMaterial({color:cabCols[wi%2],transparent:true,opacity:0.98,depthWrite:false}));
   cab.position.set(Math.cos(wa)*22.25,Math.sin(wa)*22.25-1.6,0);cab.renderOrder=10;cab.material.depthWrite=true;wheel.add(cab);
   var cabRoof=new THREE.Mesh(new THREE.BoxGeometry(3.9,0.5,3.3),
    new THREE.MeshLambertMaterial({color:0xe8edf2,transparent:true,opacity:0.98,depthWrite:false}));
@@ -2359,10 +2359,52 @@ function gridP(cx,cz,lx,lz){
   {color:0xd8dee6,transparent:true,opacity:0.9,depthWrite:false})));
  scene.add(wheel);
  lmBox(3.4,34,3.4,-108.8,17,342.6,0x8a94a2);lmBox(3.4,34,3.4,-81.2,17,337.4,0x8a94a2);
- texBox(48,30,32,-98,15,338,facadeTex(48,30,'#a8b2bc','rgba(40,56,72,0.92)',12,7,0.55),0x4c5864);
- lmBox(50,1.2,34,-98,30.6,338,0xdfe7ef,0.9);
- signPlane('nORIA',30,8,-95,26,321.4,Math.PI+0.184,'#24303c','#ffd76a');
- signPlane(CFG.lang==='ja'?'ノルベサ':'NORBESA',30,8,-95,17,321.4,Math.PI+0.184,'#24303c','#ffffff');
+ // Norbesa (Minami 4 Nishi 3): from the photos, pink/white vertical
+ // stripe panels, a curved blue-glass north-east corner, a dark navy
+ // roof tower with red NORBESA letters, the red/white nORIA wheel
+ // behind it. It was a plain grey box with two flat signs.
+ (function norbesa(){
+  var cx=-98,cz=338,w=48,h=30,d=32;
+  function P(lx,lz){return gridP(cx,cz,lx,lz);}
+  function stripeTex(){
+   return canvasTex(640,512,function(g){
+    var cols=['#e8d8dc','#d9a7b4','#f2ecec','#c98a9c','#e2cdd2','#f6f2f0'];
+    for(var i=0;i<16;i++){g.fillStyle=cols[i%6];g.fillRect(i*40,0,40,512);}
+    for(var r=0;r<6;r++)for(var c=0;c<10;c++){
+     var lit=((r*13+c*7)%5)<2;
+     g.fillStyle=lit?'rgba(255,220,165,0.95)':'rgba(46,70,96,0.92)';
+     g.fillRect(18+c*62,36+r*66,40,44);}
+    g.fillStyle='#2a2028';g.fillRect(0,452,640,60);
+    for(var e=0;e<6;e++){
+     g.fillStyle=(e%2)?'#c8102e':'rgba(255,232,190,0.97)';
+     g.fillRect(24+e*104,466,80,46);}});}
+  faceBox(w,h,d,cx,h/2,cz,stripeTex(),stripeTex(),stripeTex(),stripeTex(),0x8a7a82);
+  var glassTex=canvasTex(512,512,function(g){
+   var gr=g.createLinearGradient(0,0,0,512);
+   gr.addColorStop(0,'#7fb8dc');gr.addColorStop(0.5,'#3a7ab0');gr.addColorStop(1,'#274a6e');
+   g.fillStyle=gr;g.fillRect(0,0,512,512);
+   for(var r=0;r<7;r++)for(var c=0;c<8;c++){
+    var lit=((r*11+c*5)%6)<2;
+    g.fillStyle=lit?'rgba(255,226,175,0.95)':'rgba(190,222,244,0.75)';
+    g.fillRect(10+c*64,14+r*64,52,50);}
+   g.fillStyle='#8a1f2e';g.fillRect(0,452,512,60);
+   g.fillStyle='#ffd76a';g.font='900 44px sans-serif';g.textAlign='center';
+   g.fillText('TOY',256,496);});
+  var gc=P(13,-5);
+  var curve=new THREE.Mesh(new THREE.CylinderGeometry(13.5,13.5,h,24,1,false),
+   new THREE.MeshBasicMaterial({map:glassTex,color:0xe8edf2,transparent:true,
+    opacity:0.98,depthWrite:true}));
+  curve.position.set(gc[0],h/2,gc[1]);curve.rotation.y=0.184;
+  curve.renderOrder=7;scene.add(curve);
+  lmBox(w-10,0.8,d-8,cx-4,h+0.4,cz,0xdfe7ef,0.7);
+  var tw=P(-6,-4);
+  lmBox(30,13,24,tw[0],h+6.5,tw[1],0x14263e,0.98);
+  var tn=P(-6,-16.5);
+  signPlane('NORBESA',28,6,tn[0],h+9.5,tn[1],Math.PI+0.184,'#14263e','#e0232a');
+  var te=P(9.5,-4);
+  signPlane('NORBESA',22,6,te[0],h+9.5,te[1],Math.PI/2+0.184,'#14263e','#e0232a');
+  signPlane('nORIA',20,5.5,-95,24,321.2,Math.PI+0.184,'#14263e','#ffffff');
+ })();
  // --- COCONO SUSUKINO (Minami 4 Nishi 4, SW of the Susukino crossing):
  // 18 storeys, ~79m. Commercial B2-4F, TOHO Cinemas 5-7F, SAPPORO STREAM
  // HOTEL 7-18F (lobby 7F, rooftop terrace 18F). Hokkaido's largest
@@ -3105,7 +3147,12 @@ function gridP(cx,cz,lx,lz){
  // yellow vertical letters and a round window, the round Donpen sign,
  // and the big black rooftop board. Not a yellow box.
  (function megaDonki(){
-  var cx=15,cz=240,w=58,h=36,d=40;
+  // Corner lot: east face on Ekimae-dori, north face on Tanukikoji,
+  // south face on Minami-3 (OSM centrelines z~205 / z~267, Ekimae west
+  // carriageway x~75). Centre 34,236 = 43.0569,141.3524, the store's
+  // mapped position; the old centre (15,240) sat mid-block, ~20m west
+  // of the avenue with fill buildings in front of it.
+  var cx=34,cz=236,w=48,h=36,d=52;
   function P(lx,lz){return gridP(cx,cz,lx,lz);}
   function brickTex(cols){
    return canvasTex(1024,640,function(g){
@@ -3131,7 +3178,7 @@ function gridP(cx,cz,lx,lz){
      g.beginPath();g.moveTo(ex,640);g.lineTo(ex,566);
      g.arc(ex+ew/2,566,ew/2,Math.PI,0);g.lineTo(ex+ew,640);g.closePath();g.fill();}
     g.fillStyle='#f5c400';g.fillRect(0,504,1024,8);});}
-  faceBox(w,h,d,cx,h/2,cz,brickTex(7),brickTex(7),brickTex(10),brickTex(10),0x4a3a32);
+  faceBox(w,h,d,cx,h/2,cz,brickTex(7),brickTex(7),brickTex(8),brickTex(8),0x4a3a32);
   lmBox(w-8,0.8,d-8,cx-3,h+0.4,cz,0xdfe7ef,0.7);            // snow on roof
   var ph=P(-16,6);lmBox(18,6,16,ph[0],h+3,ph[1],0xe8e4da,0.97); // penthouse
   // black corner band with round window + yellow vertical letters,
@@ -3754,9 +3801,164 @@ function gridP(cx,cz,lx,lz){
   lmBox(56,1.6,1.6,cx+2,63,cz-16,0xf2c230,0.97);
   lmBox(0.4,22,0.4,cx-20,52,cz-16,0x39424e,0.95);
  })();
- // Round One Sapporo Susukino (Minami 5 Nishi 3, Toho Koraku Bldg 9F)
- lmBuilding(34,32,44,165,530,'#e8e2d4','rgba(52,66,84,0.92)',8,9,ja?'ラウンドワン':'ROUND1','#c8102e','#ffffff');
- signPlane('ROUND1',26,7,165,20,506,Math.PI+0.184,'#1c4a8a','#ffffff');
+ // Round One Sapporo Susukino (Minami 5 Nishi 3-6-1, 9F). From the
+ // photos: a near-windowless grey block with staggered red/white
+ // horizontal bands, a huge screen on the Minami-5 (south) face, a
+ // blue ROUND1 board at the top of that face, a tall red vertical
+ // ROUND1 sign wrapping the south-east corner, tenant boards below
+ // it, a dark ground floor, and a bowling pin on the roof corner.
+ (function roundOne(){
+  var cx=165,cz=530,w=34,h=32,d=44;
+  function P(lx,lz){return gridP(cx,cz,lx,lz);}
+  function bandTex(screen){
+   return canvasTex(640,640,function(g){
+    g.fillStyle='#565b63';g.fillRect(0,0,640,640);
+    var bands=['#6d727b','#9aa0a8','#c8102e','#7d838d','#e8eaed','#5d626b',
+     '#a8adb5','#c8102e','#767c86','#dfe2e6','#62676f','#8f959e'];
+    for(var i=0;i<12;i++){
+     g.fillStyle=bands[i];
+     var y=18+i*44,off=(i%3)*150-120;
+     g.fillRect(off,y,640,20);
+     g.fillRect(off+640,y,640,20);}
+    g.fillStyle='#26282d';g.fillRect(0,556,640,84);   // dark ground floor
+    g.fillStyle='rgba(255,232,190,0.95)';
+    for(var e=0;e<6;e++)g.fillRect(36+e*102,586,72,54);
+    if(screen){                                       // big south screen
+     var gr=g.createLinearGradient(150,90,490,520);
+     gr.addColorStop(0,'#7fc4e8');gr.addColorStop(0.45,'#f4f7fa');
+     gr.addColorStop(1,'#e86a92');
+     g.fillStyle='#101216';g.fillRect(138,78,364,452);
+     g.fillStyle=gr;g.fillRect(150,90,340,400);
+     g.fillStyle='#1c4a8a';g.font='900 92px sans-serif';g.textAlign='center';
+     g.fillText('ROUND1',320,250);
+     g.fillStyle='#c8102e';g.font='900 54px sans-serif';
+     g.fillText(ja?'ラウンドワン':'BOWLING',320,330);
+     g.fillStyle='#ffd76a';g.beginPath();g.arc(320,420,44,0,Math.PI*2);g.fill();
+     g.fillStyle='#101216';g.fillRect(150,490,340,40);
+     g.fillStyle='#ffffff';g.font='700 30px sans-serif';
+     g.fillText('SPORTS ENTERTAINMENT',320,520);}});}
+  faceBox(w,h,d,cx,h/2,cz,bandTex(false),bandTex(false),
+   bandTex(true),bandTex(false),0x4c5158);
+  lmBox(w-6,0.8,d-6,cx,h+0.4,cz,0xdfe7ef,0.7);        // snow on roof
+  // blue board at the top of the south face
+  var bb=P(6,d/2+0.4);
+  signPlane('ROUND1',17,6,bb[0],h-3.4,bb[1],0.184,'#1c6ab8','#ffffff');
+  // tall red vertical sign on the east face at the south corner
+  var vTex=canvasTex(192,768,function(g){
+   g.fillStyle='#c8102e';g.fillRect(0,0,192,768);
+   g.fillStyle='#ffffff';g.textAlign='center';
+   g.save();g.translate(96,384);g.rotate(Math.PI/2);
+   g.font='900 118px sans-serif';g.fillText('ROUND1',0,42);g.restore();
+   g.font='700 30px sans-serif';g.fillText('SPORTS',96,52);});
+  var vs=P(w/2+0.4,d/2-4);
+  texPlane(vTex,7.5,21,vs[0],h-11,vs[1],Math.PI/2+0.184);
+  var vs2=P(w/2-3.4,d/2+0.4);
+  texPlane(vTex,6.5,21,vs2[0],h-11,vs2[1],0.184);
+  // tenant boards under the vertical sign, east face
+  ['#3a2a4a','#f5c400','#7a1f2b'].forEach(function(col,i){
+   var tb=P(w/2+0.4,d/2-4);
+   lmBox(0.5,3.4,6.4,tb[0],8.6-i*3.8,tb[1],new THREE.Color(col).getHex(),0.97);});
+  // bowling pin on the roof's south-east corner
+  var pp=P(w/2-3,d/2-3);
+  var pin=new THREE.Mesh(new THREE.SphereGeometry(1.7,14,12),
+   new THREE.MeshBasicMaterial({color:0xf4f6f8}));
+  pin.position.set(pp[0],h+3.4,pp[1]);pin.scale.y=1.7;pin.renderOrder=9;scene.add(pin);
+  lmBox(2.6,0.8,2.6,pp[0],h+0.8,pp[1],0xc8102e,0.97);
+ })();
+ // Kani Shogun Sapporo Honten (Minami 4 Nishi 2-14-6; mapped
+ // 43.0562,141.3551 = 254,311, south face on Minami-4). From the
+ // photos: a black Japanese-style block, white lattice windows under
+ // little tiled eaves, a huge blue rooftop board with a red crab,
+ // a white vertical sign, a tiled-roof ground floor and a red crab
+ // over the entrance. It was not drawn at all before.
+ (function kaniShogun(){
+  var cx=254,cz=311,w=34,h=30,d=38;
+  function P(lx,lz){return gridP(cx,cz,lx,lz);}
+  function kaniTex(){
+   return canvasTex(640,640,function(g){
+    g.fillStyle='#1d1f24';g.fillRect(0,0,640,640);
+    for(var r=0;r<6;r++){
+     var y=34+r*82;
+     g.fillStyle='#111317';g.fillRect(28,y-14,584,16);  // tiled eave
+     for(var c=0;c<4;c++){
+      var x=52+c*148;
+      g.fillStyle='#e9e6da';g.fillRect(x,y,104,58);    // shoji lattice
+      g.fillStyle='rgba(255,214,150,0.95)';g.fillRect(x+6,y+6,92,46);
+      g.strokeStyle='#2a2c30';g.lineWidth=5;
+      for(var v=1;v<4;v++){g.beginPath();g.moveTo(x+v*26,y);g.lineTo(x+v*26,y+58);g.stroke();}
+      g.beginPath();g.moveTo(x,y+29);g.lineTo(x+104,y+29);g.stroke();}}
+    g.fillStyle='#141519';g.fillRect(0,540,640,100);   // ground floor
+    g.fillStyle='#c8a86a';g.fillRect(0,532,640,10);
+    for(var e=0;e<5;e++){
+     g.fillStyle=(e%2)?'#7a2430':'rgba(255,230,190,0.97)';
+     g.fillRect(30+e*124,566,92,74);}});}
+  faceBox(w,h,d,cx,h/2,cz,kaniTex(),kaniTex(),kaniTex(),kaniTex(),0x2a2c30);
+  // tiled ground-floor roof skirt, south side
+  var skirt=P(0,d/2+2.2);
+  lmBox(w+5,1.1,5.5,skirt[0],6.4,skirt[1],0x23252a,0.98);
+  // huge blue rooftop board, south and east faces, red crab
+  function boardTex(){
+   return canvasTex(1024,512,function(g){
+    g.fillStyle='#0d4aa8';g.fillRect(0,0,1024,512);
+    g.strokeStyle='rgba(255,255,255,0.55)';g.lineWidth=3;
+    for(var i=-10;i<26;i++){
+     g.beginPath();g.moveTo(i*64,0);g.lineTo(i*64+256,512);g.stroke();
+     g.beginPath();g.moveTo(i*64,0);g.lineTo(i*64-256,512);g.stroke();}
+    // red crab: body, claws, legs
+    g.strokeStyle='#d81f26';g.lineCap='round';
+    for(var l=0;l<4;l++){
+     g.lineWidth=30;
+     g.beginPath();g.moveTo(330,250+l*34);
+     g.quadraticCurveTo(190,220+l*58,120,300+l*52);g.stroke();
+     g.beginPath();g.moveTo(560,250+l*34);
+     g.quadraticCurveTo(700,220+l*58,770,300+l*52);g.stroke();}
+    g.fillStyle='#e0232a';
+    g.beginPath();g.ellipse(445,275,155,105,0,0,Math.PI*2);g.fill();
+    g.beginPath();g.ellipse(255,150,88,58,-0.7,0,Math.PI*2);g.fill();
+    g.beginPath();g.ellipse(640,150,88,58,0.7,0,Math.PI*2);g.fill();
+    g.fillStyle='#ffffff';g.textAlign='center';
+    g.font='900 96px sans-serif';
+    g.fillText(ja?'かに将軍':'KANI SHOGUN',512,478);
+    g.font='700 44px sans-serif';
+    g.fillText(ja?'北海道':'Crab Restaurant',512,70);});}
+  var bt=boardTex();
+  var bs=P(0,d/2-4);
+  texPlane(bt,w+8,15,bs[0],h+8.6,bs[1],0.184);
+  texPlane(bt,w+8,15,bs[0],h+8.6,bs[1],Math.PI+0.184);
+  var be=P(w/2-4,0);
+  texPlane(bt,d+4,15,be[0],h+8.6,be[1],Math.PI/2+0.184);
+  [-12,0,12].forEach(function(lx){
+   var sp=P(lx,d/2-4);lmBox(0.8,4,0.8,sp[0],h+1.6,sp[1],0x3a3f45,0.97);});
+  // white vertical sign, east face at the south end
+  var vTex=canvasTex(160,900,function(g){
+   g.fillStyle='#f4f1e8';g.fillRect(0,0,160,900);
+   g.fillStyle='#c8102e';g.textAlign='center';g.font='900 92px sans-serif';
+   var word=ja?'かに将軍':'KANI';
+   for(var k=0;k<word.length;k++)g.fillText(word[k],80,150+k*150);
+   g.fillStyle='#1d1f24';g.font='700 44px sans-serif';
+   g.fillText(ja?'本店':'',80,830);});
+  var vs=P(w/2+0.5,d/2-5);
+  texPlane(vTex,5.5,24,vs[0],15,vs[1],Math.PI/2+0.184);
+  // red crab over the entrance, south-east
+  var crabTex=canvasTex(512,320,function(g){
+   g.clearRect(0,0,512,320);
+   g.strokeStyle='#d81f26';g.lineCap='round';
+   for(var l=0;l<4;l++){
+    g.lineWidth=24;
+    g.beginPath();g.moveTo(190,150+l*26);
+    g.quadraticCurveTo(90,130+l*40,40,190+l*34);g.stroke();
+    g.beginPath();g.moveTo(322,150+l*26);
+    g.quadraticCurveTo(422,130+l*40,472,190+l*34);g.stroke();}
+   g.fillStyle='#e0232a';
+   g.beginPath();g.ellipse(256,165,105,72,0,0,Math.PI*2);g.fill();
+   g.beginPath();g.ellipse(140,82,62,40,-0.7,0,Math.PI*2);g.fill();
+   g.beginPath();g.ellipse(372,82,62,40,0.7,0,Math.PI*2);g.fill();
+   g.fillStyle='#1d1f24';
+   g.beginPath();g.arc(228,120,10,0,Math.PI*2);g.fill();
+   g.beginPath();g.arc(284,120,10,0,Math.PI*2);g.fill();});
+  var cp=P(w/2-8,d/2+1.2);
+  texPlane(crabTex,15,9.4,cp[0],10.5,cp[1],0.184);
+ })();
  // Mitsukoshi lion statue at the central entrance (Minami 1 Nishi 3)
  lmBox(4,2,7,83,1,-69,0x8a7a5c,0.97);
  lmBox(2.4,2.6,5,83,3.2,-69,0xa8905c,0.97);
@@ -7494,9 +7696,9 @@ function animate(){
  else if(buildMode==='hide')buildTarget=0;
  else{ // auto
   var f=(orbit.dist-750)/(1900-750);f=Math.max(0,Math.min(1,f));
-  buildTarget=0.52+f*0.42;               // far:0.94 near:0.52 (real city, underground still reads)
-  if(orbit.dist<320&&!tour)buildTarget=0.52+(320-orbit.dist)/250*0.38; // street level: solid walls
-  if(routeActive&&orbit.dist>=320)buildTarget=Math.max(Math.min(buildTarget,0.66),0.52);
+  buildTarget=0.88+f*0.08;               // solid city at every zoom (0.52 read as overlapping ghosts)
+  if(orbit.dist<320&&!tour)buildTarget=0.97; // street level: solid walls
+  if(routeActive&&orbit.dist>=320)buildTarget=Math.max(Math.min(buildTarget,0.82),0.78);
   buildTarget=buildTarget*(1-0.62*corridorFade)+0.05*corridorFade; // cross-section: buildings ghost overhead
   if(tour&&(tour.phase==='surface'||tour.phase==='arrival'))
    buildTarget=Math.max(buildTarget,0.94); // solid city above ground: nothing floats
