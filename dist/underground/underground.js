@@ -603,7 +603,7 @@ var LANDMARK_HOTEL={stream:{h:79,w:66,d:54},parkHotel:{h:42,w:84,d:96},
  intercontinental:{h:60,w:72,d:44},grand:{h:58,w:44,d:40},
  monterey:{h:94,w:58,d:52},newotani:{h:46,w:50,d:70},fairfield:{h:46,w:56,d:44},tokurei:{h:50,w:112,d:48},nikko:{h:173,w:60,d:60},cross:{h:72,w:44,d:40},resol:{h:46,w:46,d:34},mercure:{h:52,w:52,d:40},granbell:{h:44,w:48,d:38},gracery:{h:69,w:52,d:47},mitsui:{h:46,w:28,d:36},mitsuiWest:{h:44,w:28,d:36},keio:{h:85,w:64,d:48},forza:{h:62,w:34,d:34},ana:{h:86,w:44,d:40},
  richEkimae:{h:48,w:38,d:34},gate:{h:72,w:52,d:44},tokyuStaySapporo:{h:48,w:36,d:34},royalCanvas:{h:40,w:44,d:36},richmond:{h:40,w:42,d:34},tokyuStayOdori:{h:46,w:38,d:34},gardenpalace:{h:50,w:48,d:38},sotetsu:{h:46,w:42,d:36},anaHoliday:{h:34,w:46,d:36},super:{h:52,w:24,d:30},vessel:{h:48,w:42,d:36},polestar:{h:46,w:64,d:58},prince:{h:107,w:72,d:72},solaria:{h:50,w:44,d:36},
- dormy:{h:30,w:42,d:34},lagent:{h:48,w:44,d:36},viainn:{h:48,w:40,d:34},knot:{h:45,w:42,d:36},vista:{h:44,w:34,d:32},apa:{h:34,w:46,d:36},daiwa:{h:44,w:44,d:36},comfort:{h:42,w:40,d:34},routeinn:{h:48,w:46,d:38},quintessa:{h:44,w:40,d:34},jasmac:{h:38,w:56,d:44},jalcity:{h:44,w:42,d:36},excel:{h:66,w:48,d:40},courtyard:{h:44,w:52,d:40}};
+ dormy:{h:30,w:42,d:34},lagent:{h:48,w:44,d:36},viainn:{h:48,w:40,d:34},knot:{h:45,w:42,d:36},vista:{h:44,w:34,d:32},apa:{h:34,w:46,d:36},daiwa:{h:44,w:44,d:36},comfort:{h:42,w:40,d:34},routeinn:{h:48,w:46,d:38},quintessa:{h:47,w:40,d:34},jasmac:{h:38,w:56,d:44},jalcity:{h:44,w:42,d:36},excel:{h:82,w:48,d:40},courtyard:{h:44,w:52,d:40}};
 function makeHotelBuilding(dest){
  // Drawn permanently as part of a landmark: no second body.
  if(LANDMARK_HOTEL[dest.id]){dest._h=LANDMARK_HOTEL[dest.id].h;return new THREE.Group();}
@@ -1220,7 +1220,7 @@ function buildingMaterial(isRoof){
     [-75,-65,48,30],[165,530,32,36],[254,311,34,36],[561,197,42,50],[282,-461,72,135],[288,-363,50,24],[244,-812,36,32],[290,-603,42,98],[244,-419,48,89],
     [-37,-633,34,62],[-25,-564,36,61],[-132,-692,34,62],[-201,-801,38,71],[0,-805,82,70],
     [208,-709,32,50],[-26,-710,42,74],[400,-28,32,50],[312,-148,36,42],[9,155,34,42],[-152,118,32,48],[-352,-344,38,52],[295,465,34,48],[190,475,36,36],[343,571,32,54],[-191,538,34,50],[-419,-707,40,48],[-897,308,40,109],[-372,-796,34,52],
-    [-252,217,34,34],[-108,138,36,52],[265,191,34,52],[103,217,36,49],[-85,285,30,48],[352,372,38,38],[407,347,36,48],[408,396,34,46],[-58,507,38,52],[101,681,34,48],[279,804,46,42],[305,961,36,48],[8,1072,40,70],[419,1157,44,48]].map(function(z){return new THREE.Vector4(z[0],z[1],z[2],z[3]);})},
+    [-252,217,34,34],[-108,138,36,52],[265,191,34,52],[103,217,36,49],[-85,285,30,48],[352,372,38,38],[407,347,36,48],[408,396,34,46],[-58,507,38,52],[101,681,34,48],[279,804,46,42],[305,961,36,48],[8,1072,40,86],[419,1157,44,48]].map(function(z){return new THREE.Vector4(z[0],z[1],z[2],z[3]);})},
    uFogNear:{value:2200},uFogFar:{value:5600}},
   vertexShader:[
    'attribute vec3 aCol;',
@@ -4064,7 +4064,7 @@ function gridP(cx,cz,lx,lz){
  // buildings, so it looked enclosed (user check 2026-12-10).
  hotelBlock(-406,-836,28,36,46,'grid','#ece8e0','#7a5a44',
   ja?'三井ガーデンホテル札幌':'MITSUI GARDEN HOTEL','#5c4632','#ffffff',8);
- hotelBlock(-435,-832,28,36,44,'brick','#9a8f88','#9a4a38',
+ hotelBlock(-435,-832,28,36,44,'vfin','#dcdcd8','#9a4a38',
   ja?'三井ガーデンホテル札幌ウエスト':'MITSUI GARDEN HOTEL WEST','#5c4632','#ffffff',8);
  // Keio Plaza Hotel Sapporo (Kita 5 Nishi 7, 22F): white slab
  // tower with a small square-window grid behind a wide beige
@@ -4154,36 +4154,36 @@ function gridP(cx,cz,lx,lz){
  hotelBlock(-85,285,34,32,44,'balc','#eceae6','#222222',
   'HOTEL VISTA','#222222','#ffffff',6);
  // APA Hotel Sapporo Susukino Ekimae (Minami 4 Nishi 2, 10F):
- // beige tile slab, orange APA sign.
- hotelBlock(352,372,46,36,34,'grid','#e6e0d4','#ff7a00',
-  'APA HOTEL','#ff7a00','#ffffff',6);
+ // brown brick-tile upper floors over an orange low-rise.
+ hotelBlock(352,372,46,36,34,'brick','#8a6a58','#ff7a00',
+  'APA HOTEL','#ff7a00','#ffffff',7);
  // Daiwa Roynet Hotel Sapporo Susukino (Minami 4 Nishi 1, 13F):
- // pale tile slab, navy sign band.
- hotelBlock(407,347,44,36,44,'grid','#dcd8d0','#24365e',
-  'DAIWA ROYNET HOTEL','#24365e','#ffffff',7);
+ // cream panel slab, purple Daiwa Roynet logo.
+ hotelBlock(407,347,44,36,44,'grid','#e2dccf','#6a3a8a',
+  'Daiwa Roynet Hotel','#f2f0ea','#5a2e7a',7);
  // Comfort Hotel Sapporo Susukino (Minami 5 Nishi 1, 12F):
- // beige slab, teal Comfort sign.
- hotelBlock(408,396,40,34,42,'grid','#ddd6c4','#1f6f8b',
-  'COMFORT HOTEL','#1f6f8b','#ffffff',6);
+ // white-grey panel tower, black Comfort Hotel letters.
+ hotelBlock(408,396,40,34,42,'vfin','#e8e8e6','#2c3438',
+  'Comfort Hotel','#f2f2f0','#2c3438',6);
  // Hotel Route Inn Sapporo Chuo (Minami 5 Nishi 5, 14F): beige
  // tile complex, blue Route Inn sign.
- hotelBlock(-58,507,46,38,48,'grid','#c8b490','#1f4e79',
-  'HOTEL ROUTE INN','#1f4e79','#ffffff',8);
+ hotelBlock(-58,507,46,38,48,'grid','#d8c8a8','#2c3438',
+  'ASIL SAPPORO','#1e2226','#ffffff',12);
  // Quintessa Hotel Sapporo Susukino (Minami 6 Nishi 4, 13F):
- // dark finned tower, gold Quintessa letters.
- hotelBlock(101,681,40,34,44,'dark','#343a40','#b9975b',
-  'QUINTESSA HOTEL','#22262c','#d9c08a',7);
+ // white panel tower with black vertical stripes, 46.57m.
+ hotelBlock(101,681,40,34,47,'vfin','#e8e8e6','#22262c',
+  'QUINTESSA','#f2f2f0','#22262c',7);
  // Jasmac Plaza Hotel (Minami 7 Nishi 3, 11F): white complex,
  // curved corner tower with band windows, wide podium.
  hotelBlock(279,804,56,44,38,'balc','#f0ece4','#b08d4a',
-  'JASMAC PLAZA HOTEL','#4a3a28','#ffffff',9);
+  'JASMAC PLAZA','#f2f0ea','#1f4e9c',9);
  // Hotel JAL City Sapporo Nakajima Park (Minami 8 Nishi 3, 13F):
  // white slab tower, red JAL City sign, east of the park street.
  hotelBlock(305,961,42,36,44,'grid','#e9e9e7','#c8102e',
-  'HOTEL JAL CITY','#f2f2f0','#c8102e',7);
+  'HOTEL JAL CITY','#e8e2d6','#22262c',7);
  // Sapporo Excel Hotel Tokyu (Minami 8 Nishi 5, 20F): beige
  // stone tower facing Nakajima Park, dark red sign.
- hotelBlock(8,1072,48,40,66,'grid','#cbbfa8','#7a2e2e',
+ hotelBlock(8,1072,48,40,82,'grid','#d8c8ac','#4a3430',
   'EXCEL HOTEL TOKYU','#4a3430','#ffffff',9);
  // Courtyard by Marriott Sapporo (Minami 10 Nishi 1, 13F):
  // white wide slab over a podium, brown Courtyard sign.
