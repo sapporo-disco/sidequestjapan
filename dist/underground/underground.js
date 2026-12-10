@@ -2203,13 +2203,14 @@ function gridP(cx,cz,lx,lz){
     g.beginPath();g.moveTo(1255,140);g.lineTo(1288,156);g.stroke();
     g.fillStyle='#d22630';g.textAlign='center';
     g.font='700 30px sans-serif';g.fillText('JR 札幌駅',1255,228);}});}
- // glass pyramid in the south plaza, as in the photos
- (function(){
-  var pyr=new THREE.Mesh(new THREE.ConeGeometry(17,15,4),
-   new THREE.MeshBasicMaterial({color:0x7fb6c9,transparent:true,opacity:0.55,depthWrite:false}));
-  pyr.position.set(-30,7.5,-946);pyr.rotation.y=Math.PI/4+0.184;
-  pyr.renderOrder=8;scene.add(pyr);
-  lmBox(26,1.2,26,-30,0.6,-946,0x5a6672,0.95);})();
+ // leaning glass cone in the south plaza in front of Daimaru (owner's photos)
+ (function(){var CS=Math.cos(0.184),SN=Math.sin(0.184),a=-8,s2=-1318;
+  var x=110.5+CS*a+SN*s2,z=380.5-SN*a+CS*s2;
+  var cone=new THREE.Mesh(new THREE.CylinderGeometry(9,13,12,32,1,false),
+   new THREE.MeshLambertMaterial({color:0x6fa7c0,transparent:true,opacity:0.7,depthWrite:false}));
+  cone.position.set(x,6,z);cone.rotation.set(0.22,0.184,0);cone.renderOrder=8;scene.add(cone);
+  var rim=new THREE.Mesh(new THREE.TorusGeometry(9.2,0.35,6,32),new THREE.MeshLambertMaterial({color:0xe8edf2}));
+  rim.position.set(x,12,z);rim.rotation.set(Math.PI/2+0.22,0,0);rim.renderOrder=8;scene.add(rim);})();
  // Station complex rebuilt 2026-12-11 from the PLATEAU massing (heights
  // per 10 m cell, street-grid metres a = east of Ekimae-dori, s = south of
  // the Susukino crossing): Daimaru west wing a -120..-30 to 51 m reaching
@@ -2316,36 +2317,72 @@ function gridP(cx,cz,lx,lz){
     g.fillStyle='#f0e7c8';g.fillRect(8,10,22,480);g.fillStyle='#3a5a9a';g.fillRect(34,10,22,480);}),5.5,30,-63,-1341.6,27,0);
    face(txt(ja?'大丸札幌店':'DAIMARU SAPPORO','#2b6f5c','#ece6da'),24,3,-95,-1341.6,49,0);
   })();
-  // station building: glass street floor, grey upper floors
-  block(-30,140,-1420,-1376,0,12,glass,lobby,glass,0x8a949e);
-  block(-30,140,-1420,-1376,12,38,grey,grey,grey,0xdfe5ea);
-  // south entrance: low glass roof on columns over the plaza side
-  (function(){var c=W(55,-1358);
-   var roof=new THREE.Mesh(new THREE.BoxGeometry(130,0.8,30),
-    new THREE.MeshLambertMaterial({color:0x9fc3d4,transparent:true,opacity:0.6,depthWrite:false}));
-   roof.position.set(c[0],7.2,c[1]);roof.rotation.y=0.184;roof.renderOrder=8;scene.add(roof);
-   for(var ca=-5;ca<=115;ca+=20)[-1370,-1346].forEach(function(cs){var q=W(ca,cs);
-    lmBox(0.8,7,0.8,q[0],3.5,q[1],0x5a6672,0.95);});})();
-  // Stellar Place podium (east), JR Tower lower tier and shaft
-  block(140,235,-1420,-1342,0,40,grey,glass,grey,0xdfe5ea);
-  block(142,202,-1422,-1376,40,64,tower,tower,tower,0xdfe5ea);
-  block(150,200,-1420,-1385,104,56,tower,tower,tower,0xdfe5ea);
-  block(150,200,-1420,-1385,160,12,towerTop,towerTop,towerTop,0x39434e);
-  var crown=W(175,-1402.5);lmBox(50,2.4,35,crown[0],173.2,crown[1],0x39434e,0.97);
+  // Station building and Stellar Place podium, south faces from the
+  // owner's photos, in bands from the street up: lit shop glass; big tan
+  // panels between white pilasters; a row of square windows; white with
+  // thin vertical slits; a green glass band at the top. The blue glass
+  // panel with the star clock is on the west part, the glass atrium of
+  // the main entrance (JR TOWER / STELLAR PLACE) on the east part.
+  var plain=bay(64,48,6,4.5,function(g,w,h){g.fillStyle='#e9e5dc';g.fillRect(0,0,w,h);
+   g.fillStyle='#55697c';g.fillRect(18,16,28,18);});
+  var shop=bay(64,64,6,10,function(g,w,h){g.fillStyle='#f2c983';g.fillRect(0,0,w,h);
+   g.fillStyle='#e9e5dc';g.fillRect(0,0,4,h);g.fillRect(0,0,w,6);
+   g.fillStyle='rgba(120,90,60,0.35)';g.fillRect(8,38,48,26);g.fillStyle='#d9d3c6';g.fillRect(0,22,w,3);});
+  var panel=bay(112,128,14,16,function(g,w,h){g.fillStyle='#ece8df';g.fillRect(0,0,w,h);
+   g.fillStyle='#b59a78';g.fillRect(12,8,88,112);g.fillStyle='rgba(255,255,255,0.08)';
+   for(var y=12;y<120;y+=6)g.fillRect(12,y,88,1);});
+  var winRow=bay(48,40,6,5,function(g,w,h){g.fillStyle='#ece8df';g.fillRect(0,0,w,h);
+   g.fillStyle='#f4cf86';g.fillRect(9,7,30,26);g.fillStyle='#d6d0c3';g.fillRect(0,36,w,4);});
+  var slits=bay(24,96,3,12,function(g,w,h){g.fillStyle='#ece8df';g.fillRect(0,0,w,h);
+   g.fillStyle='#8d97a0';g.fillRect(10,6,4,84);});
+  var green=bay(48,32,6,4,function(g,w,h){g.fillStyle='#7fa79a';g.fillRect(0,0,w,h);
+   g.fillStyle='#d8e0dc';g.fillRect(0,0,3,h);g.fillRect(0,0,w,3);g.fillStyle='#5f7f78';g.fillRect(0,h-6,w,6);});
+  function front(a0,a1,sf,bands){bands.forEach(function(b){       // thin facade layers
+   block(a0,a1,sf-0.2,sf+(b[3]||0.6),b[0],b[1]-b[0],plain,b[2],plain,0xe4e0d6);});}
+  block(-30,140,-1420,-1376,0,47,plain,plain,plain,0xdfe5ea);
+  block(-26,136,-1416,-1380,47,4,green,green,green,0x8a949e);          // top glass band (set back)
+  front(-30,140,-1376,[[0,10,shop],[10,26,panel],[26,31,winRow],[31,43,slits],[43,47,green,0.2]]);
+  block(140,235,-1420,-1342,0,40,plain,plain,plain,0xdfe5ea);
+  front(140,235,-1342,[[0,10,shop],[10,22,panel],[22,27,winRow],[27,37,slits],[37,40,green,0.2]]);
+  // blue glass panel with the star clock (west part of the station)
+  var blueGrid=bay(48,48,3,3,function(g,w,h){g.fillStyle='#1c3f7a';g.fillRect(0,0,w,h);
+   g.fillStyle='#4a6ea6';g.fillRect(0,0,2,h);g.fillRect(0,0,w,2);});
+  block(12,34,-1376,-1374.4,8,40,blueGrid,blueGrid,blueGrid,0x1c3f7a);
+  plate(canvasTex(160,160,function(g){g.fillStyle='#f4f1ea';g.fillRect(0,0,160,160);
+   g.fillStyle='#16305e';g.beginPath();g.arc(80,80,66,0,Math.PI*2);g.fill();
+   g.fillStyle='#ffffff';for(var t2=0;t2<12;t2++){var an=t2*Math.PI/6,x=80+54*Math.cos(an),y=80+54*Math.sin(an);
+    g.beginPath();for(var k=0;k<10;k++){var r=k%2?3:7,aa=an+k*Math.PI/5;g.lineTo(x+r*Math.cos(aa),y+r*Math.sin(aa));}g.fill();}
+   g.strokeStyle='#ffffff';g.lineCap='round';g.lineWidth=7;g.beginPath();g.moveTo(80,80);g.lineTo(80,34);g.stroke();
+   g.lineWidth=9;g.beginPath();g.moveTo(80,80);g.lineTo(104,94);g.stroke();}),13,13,23,-1374.2,38);
+  // glass atrium of the main entrance, with its vertical signs
+  var truss=bay(64,64,4,4,function(g,w,h){g.fillStyle='rgba(150,190,205,0.9)';g.fillRect(0,0,w,h);
+   g.fillStyle='rgba(255,230,180,0.5)';g.fillRect(6,6,52,52);g.strokeStyle='#f0f0ec';g.lineWidth=4;
+   g.strokeRect(0,0,w,h);g.beginPath();g.moveTo(0,0);g.lineTo(w,h);g.stroke();});
+  block(110,138,-1377,-1373.5,0,26,truss,truss,truss,0xe4e0d6);
+  function vsign(t,a,y,bg,fg){plate(canvasTex(96,384,function(g,w,h){g.fillStyle=bg;g.fillRect(0,0,w,h);
+   g.fillStyle=fg;g.font='800 54px sans-serif';g.textAlign='center';
+   for(var c=0;c<t.length;c++)g.fillText(t[c],w/2,58+c*(320/Math.max(t.length,1)));}),2.4,9.6,a,-1376.1,y);}
+  vsign('JRTOWER',106,17,'#2a3440','#ffffff');vsign('STELLAR',142,17,'#2a3440','#ffffff');
+  // JR Tower: beige grid with a dark blue glass strip down the middle of
+  // each face, lower tier to 104 m, shaft to 174 m, lit crown
+  var tw=bay(32,40,3.2,3.6,function(g,w,h){g.fillStyle='#e7dfcf';g.fillRect(0,0,w,h);
+   g.fillStyle='#55697c';g.fillRect(8,10,16,20);g.fillStyle='rgba(255,216,150,0.5)';g.fillRect(8,10,16,20);});
+  var strip=bay(48,48,3,3.6,function(g,w,h){g.fillStyle='#1f3a66';g.fillRect(0,0,w,h);
+   g.fillStyle='#3e5f92';g.fillRect(0,0,w,3);g.fillRect(0,0,2,h);});
+  block(142,202,-1422,-1376,40,64,tw,tw,tw,0xdfe5ea);
+  block(150,200,-1420,-1385,104,58,tw,tw,tw,0xdfe5ea);
+  [[167,185,-1376.8,-1375.6,40,64],[167,183,-1385.8,-1384.6,104,58],[142.6+0,143.8,-1406,-1392,40,64],
+   [149.4,150.6,-1410,-1396,104,58],[199.4,200.6,-1410,-1396,104,58],[201.4,202.6,-1406,-1392,40,64]].forEach(function(q){
+   block(q[0],q[1],q[2],q[3],q[4],q[5],strip,strip,strip,0x1f3a66);});
+  block(150,200,-1420,-1385,162,10,towerTop,towerTop,towerTop,0x39434e);
+  var crown=W(175,-1402.5);lmBox(50,2.4,35,crown[0],173.2,crown[1],0xf2e6c8,0.97);
   // names on the south faces (lit panels, readable from the plaza)
   var ja=CFG.lang==='ja';
   function nameTex(t,bg,fg){return canvasTex(512,128,function(g,w,h){g.fillStyle=bg;g.fillRect(0,0,w,h);
    g.fillStyle=fg;g.textAlign='center';g.textBaseline='middle';g.font='800 64px sans-serif';g.fillText(t,w/2,h/2+4,w-40);});}
-  plate(nameTex(ja?'JR 札幌駅':'JR SAPPORO STATION','#1d2733','#ffffff'),48,12,55,-1375.6,20);
-  // the blue clock on the station front, as in the photos
-  plate(canvasTex(128,160,function(g){g.fillStyle='#1d4a7a';g.fillRect(0,0,128,160);
-   g.fillStyle='#10283f';g.beginPath();g.arc(64,70,48,0,Math.PI*2);g.fill();
-   g.strokeStyle='#fff';g.lineWidth=5;for(var t2=0;t2<12;t2++){var an=t2*Math.PI/6;g.beginPath();
-    g.moveTo(64+36*Math.cos(an),70+36*Math.sin(an));g.lineTo(64+45*Math.cos(an),70+45*Math.sin(an));g.stroke();}
-   g.lineWidth=7;g.beginPath();g.moveTo(64,70);g.lineTo(64,38);g.stroke();g.beginPath();g.moveTo(64,70);g.lineTo(90,82);g.stroke();}),
-   10,12.5,112,-1375.6,32);
+  plate(nameTex(ja?'JR 札幌駅':'JR SAPPORO STATION','#1d2733','#ffffff'),30,7.5,60,-1375.1,6.5);
   plate(nameTex(ja?'ステラプレイス':'STELLAR PLACE','#24303c','#ffffff'),40,7,188,-1341.6,32);
-  plate(nameTex('JR TOWER','#ece8de','#39434e'),26,6,175,-1384.6,166);
+  plate(nameTex('JR TOWER','#ece8de','#39434e'),26,6,175,-1384.4,166);
  })();
  // elevated platforms, canopies, tracks and trains (north side)
  var platZ=[-1046,-1064,-1082,-1100];
