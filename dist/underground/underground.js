@@ -3207,11 +3207,28 @@ function gridP(cx,cz,lx,lz){
  // Susukino store: B1+1F only, under the 8F Mimatsu Building,
  // facing Ekimae-dori (west)
  donkiBuilding(48,34,40,190,468,0.24,CFG.lang==='ja'?'ドン・キホーテ':'DON QUIJOTE');
- // Tanukikoji arcade: long translucent roof over the shopping street
- var arcade=new THREE.Mesh(new THREE.BoxGeometry(860,3,26),
-  new THREE.MeshLambertMaterial({color:0xc8d4de,transparent:true,opacity:0.55,depthWrite:false}));
- arcade.position.set(20,14,145);arcade.rotation.y=0.184;arcade.renderOrder=8;scene.add(arcade);
- lmBox(860,1,27,20,15.8,145,0xd4dee8,0.5);            // snow on arcade roof
+ // Tanukikoji arcade: rounded translucent roof over the shopping
+ // street, as in the photos (barrel vault, warm light inside)
+ var arcade=new THREE.Mesh(
+  new THREE.CylinderGeometry(13,13,860,20,1,true,0,Math.PI),
+  new THREE.MeshLambertMaterial({color:0xd8e2ea,transparent:true,opacity:0.5,
+   depthWrite:false,side:THREE.DoubleSide}));
+ arcade.scale.y=1;arcade.scale.z=0.42;
+ arcade.rotation.z=Math.PI/2;arcade.rotation.y=0.184;
+ arcade.position.set(20,13,145);arcade.renderOrder=8;scene.add(arcade);
+ lmBox(860,1,10,20,18.6,145,0xd4dee8,0.55);           // snow on arcade ridge
+ // rows of small shop signs under the arcade, both sides
+ (function(){
+  var cols=['#c0272d','#2456a8','#f5c400','#1e7a4c','#e7549a','#ffffff'];
+  for(var sx=-400;sx<=440;sx+=28){
+   [-1,1].forEach(function(sd,si){
+    var sz=145-0.186*(sx-20)+sd*12.4;
+    var sign=new THREE.Mesh(new THREE.PlaneGeometry(9,3.4),
+     new THREE.MeshBasicMaterial({color:new THREE.Color(cols[Math.abs(sx/28+si*3)%6]),
+      transparent:true,opacity:0.92,depthWrite:false,side:THREE.DoubleSide}));
+    sign.position.set(sx,7.5,sz);sign.rotation.y=0.184;
+    sign.renderOrder=9;scene.add(sign);});}
+ })();
  // warm shop light strip under the arcade, both sides
  [-1,1].forEach(function(sd){
   var strip=new THREE.Mesh(new THREE.PlaneGeometry(880,5),
@@ -3221,17 +3238,23 @@ function gridP(cx,cz,lx,lz){
  // gates at each chome boundary (1-chome east end to 7-chome west end)
  var tanukiGates=[[465,'1'],[332,'2'],[198,'3'],[55,'4'],[-66,'5'],[-198,'6'],[-329,'7']];
  tanukiGates.forEach(function(gt){
-  var gx=gt[0],gz=145-0.186*(gx-20),gcol=gt[1]==='1'?0xb03a2a:(gt[1]==='7'?0xd8732a:0x7e3b22);
-  lmBox(3,17,3,gx+2.7,8.5,gz-14.7,gcol,0.95);
-  lmBox(3,17,3,gx-2.7,8.5,gz+14.7,gcol,0.95);
-  lmBox(3.4,3.4,32,gx,17.5,gz,gcol,0.95);
-  var arch=new THREE.Mesh(new THREE.TorusGeometry(15,0.9,6,20,Math.PI),
-   new THREE.MeshLambertMaterial({color:gcol,transparent:true,opacity:0.9,depthWrite:false}));
-  arch.position.set(gx,14,gz);arch.rotation.y=Math.PI/2+0.184;arch.renderOrder=8;scene.add(arch);
-  lmBox(4,1,33,gx,19.6,gz,0xdfe7ef,0.9);
-  var gname=(CFG.lang==='ja'?'狸小路':'TANUKIKOJI ')+gt[1]+(CFG.lang==='ja'?'丁目':'');
-  signPlane(gname,28,7,gx+2,17.5,gz,Math.PI/2+0.184,'#7e3b22','#fff3d6');
-  signPlane(gname,28,7,gx-2,17.5,gz,-Math.PI/2+0.184,'#7e3b22','#fff3d6');});
+  // From photos: a glowing blue-white double arch, purple inside,
+  // blue letters over a dark news board, stone-clad pillars.
+  var gx=gt[0],gz=145-0.186*(gx-20);
+  lmBox(3.4,17,3.4,gx+2.7,8.5,gz-14.7,0x8a7a68,0.97);
+  lmBox(3.4,17,3.4,gx-2.7,8.5,gz+14.7,0x8a7a68,0.97);
+  [[15.5,1.5,0xbfe0f2],[12.6,1.2,0xe8f4fc],[14,0.8,0x7a5aa8]].forEach(function(ar){
+   var arch=new THREE.Mesh(new THREE.TorusGeometry(ar[0],ar[1],8,28,Math.PI),
+    new THREE.MeshBasicMaterial({color:ar[2],transparent:true,opacity:0.97,depthWrite:false}));
+   arch.position.set(gx,13.5,gz);arch.rotation.y=Math.PI/2+0.184;
+   arch.renderOrder=9;scene.add(arch);});
+  var gname=(CFG.lang==='ja'?'狸小路':'TANUKIKOJI ')+gt[1];
+  signPlane(gname,24,6,gx+1.8,19,gz,Math.PI/2+0.184,'#241a3a','#7ab8ff');
+  signPlane(gname,24,6,gx-1.8,19,gz,-Math.PI/2+0.184,'#241a3a','#7ab8ff');
+  signPlane(CFG.lang==='ja'?'狸小路商店街':'TANUKIKOJI',22,3.6,gx+1.8,14.6,gz,
+   Math.PI/2+0.184,'#101216','#ffd76a');
+  signPlane(CFG.lang==='ja'?'狸小路商店街':'TANUKIKOJI',22,3.6,gx-1.8,14.6,gz,
+   -Math.PI/2+0.184,'#101216','#ffd76a');});
 
  // --- Sapporo Park Hotel (Nakajima Park, Minami 10 Nishi 3): Junzo
  // Sakakura, 1964. The slab is turned diagonally to the street grid,
