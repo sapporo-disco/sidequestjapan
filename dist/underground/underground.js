@@ -1344,9 +1344,8 @@ EXITS.forEach(function(ex){
  spur.renderOrder=5;ugStatic(spur);
 });
 
-// ---------- buildings (PLATEAU, translucent, toggleable) ----------
+// ---------- buildings (PLATEAU, translucent, fully automatic) ----------
 var buildingMats=[],buildingGroup=new THREE.Group();scene.add(buildingGroup);
-var buildMode='auto'; // auto | show | ghost | hide
 var buildOpacity=0.85,buildTarget=0.85;
 // Realistic facade shader: procedural window grid (lit at dusk, dark glass
 // reflecting the sky), per-building colour variation, snow roofs. Alpha is
@@ -8659,15 +8658,7 @@ function showRoute(){
  if(animateTour){destLabel.hidden=true;startTour(r.dense,curDest,r.meters);}
  else setReveal(1);
 }
-// building mode button: auto -> show -> ghost -> hide
-var buildBtn=document.getElementById('buildBtn');
-function setBuildMode(m){buildMode=m;
- buildBtn.textContent=(S.build||'🏢')+' '+(S['build_'+m]||m);
- buildBtn.classList.toggle('on',m!=='auto');}
-buildBtn.addEventListener('click',function(){
- var order=['auto','show','ghost','hide'];
- setBuildMode(order[(order.indexOf(buildMode)+1)%order.length]);});
-setBuildMode(qp.get('build')||'auto');
+// buildings are fully automatic (no manual show/ghost/hide mode)
 var panelEl=document.getElementById('panel');
 var panelBtn=document.getElementById('panelBtn');
 var panelBtnLabel=panelBtn?panelBtn.textContent:'';
@@ -9017,11 +9008,8 @@ function animate(){
  // Above ground, never let the camera pass through a building.
  resolveCameraCollision(dt);
  camera.lookAt(target);
- // buildings: auto fades when zooming in or when a route is shown
- if(buildMode==='show')buildTarget=0.97;
- else if(buildMode==='ghost')buildTarget=0.30;
- else if(buildMode==='hide')buildTarget=0;
- else{ // auto
+ // buildings: fully automatic - fades when zooming in or when a route is shown
+ {
   var f=(orbit.dist-750)/(1900-750);f=Math.max(0,Math.min(1,f));
   buildTarget=0.88+f*0.08;               // solid city at every zoom (0.52 read as overlapping ghosts)
   if(orbit.dist<320&&!tour)buildTarget=0.97; // street level: solid walls
