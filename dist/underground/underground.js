@@ -3283,6 +3283,75 @@ function signPlane(text,w,h,x,y,z,ry,bg,fg){
   signPlane(CFG.lang==='ja'?'札幌エルプラザ':'SAPPORO EL PLAZA',54,7,
    el[0],25,el[1]+21,0.184,'#5a4a3c','#ffffff');
  })();
+ // --- Shiseikan Elementary School (Minami 3 Nishi 7) ---
+ // Official (Sapporo City education data / city pages): site 9,138m2,
+ // 5 storeys above ground, complex with nursery / child-support centre
+ // / mini children's hall; natural-grass ground (no dust), pool with
+ // solar panels on its roof, old Japanese maple (>100 years) at the
+ // front garden on the Nishi 7-jo side. North of the tram stop.
+ (function shiseikan(){
+  var cx=-214,cz=322;
+  // grass ground (snow-covered in winter) with running track oval
+  lmBox(118,0.7,74,cx,0.35,cz+38,0xe8eef4,0.95);
+  lmBox(104,0.85,60,cx,0.45,cz+38,0x9db8a4,0.85);
+  var track=new THREE.Mesh(new THREE.TorusGeometry(30,2.2,6,40),
+   new THREE.MeshBasicMaterial({color:0xb87a5a,transparent:true,opacity:0.9,depthWrite:false}));
+  track.rotation.x=Math.PI/2;track.scale.set(1.5,1,0.35);
+  track.position.set(cx,1.0,cz+38);track.renderOrder=5;scene.add(track);
+  // main school block: 5 storeys, classroom windows south, gym volume
+  var schTex=facadeTex(96,19,'#d8cbb4','rgba(52,72,92,0.92)',20,5,0.5);
+  texBox(96,19,30,cx,9.5,cz-18,schTex,0x6b5a48);
+  lmBox(98,1.2,32,cx,19.6,cz-18,0x5a6672,0.97);
+  lmBox(98,0.7,32,cx,20.5,cz-18,0xdfe7ef,0.9);
+  var gymTex=facadeTex(44,13,'#c4b49c','rgba(52,72,92,0.85)',8,2,0.35);
+  texBox(44,13,34,cx-62,6.5,cz-14,gymTex,0x6b5a48);
+  lmBox(46,1.0,36,cx-62,13.5,cz-14,0x5a6672,0.97);
+  // pool block with solar panels on the roof (official)
+  texBox(36,9,24,cx+62,4.5,cz-16,gymTex,0x6b5a48);
+  for(var px=0;px<4;px++)
+   lmBox(7.5,0.5,18,cx+50+px*8.5,9.6,cz-16,0x2a4a6e,0.95);
+  // entrance canopy + sign, front garden with the old maple
+  lmBox(26,1.2,7,cx,5.2,cz+1,0x2e3944,0.97);
+  signPlane(CFG.lang==='ja'?'資生館小学校':'SHISEIKAN ELEMENTARY SCHOOL',
+   46,6,cx,15.5,cz-2.6,Math.PI,'#3a4a3c','#ffffff');
+  winterTree(scene,cx+34,cz+12,17,7.7,false);
+  winterTree(scene,cx-40,cz+14,14,3.1,false);
+  winterTree(scene,cx+52,cz+30,13,5.3,true);
+  // fence around the ground
+  [[0,76,120,1],[0,0,120,1]].forEach(function(f){
+   lmBox(f[2],2.2,0.5,cx+f[0],1.6,cz+f[1],0x8a949e,0.8);});
+  [-60,60].forEach(function(fx){
+   lmBox(0.5,2.2,76,cx+fx,1.6,cz+38,0x8a949e,0.8);});
+ })();
+ // --- Hokkaido Shinkin Bank head office (Minami 2 Nishi 3) ---
+ // Official / architect (Kume Sekkei): twin buildings, bank block on
+ // the south side 10 storeys (1-2 banking hall, 3-4 meeting, 5-8
+ // offices, 9-10 executive), commercial block north (Zero Gate,
+ // B2 + 1-4F retail, white large-tile monolithic volume). Bank facade
+ // is an open curtain wall with green terraces and accent openings.
+ (function shinkin(){
+  var cx=152,cz=148;
+  var bankTex=facadeTex(52,38,'#a8bcc8','rgba(30,52,74,0.94)',12,10,0.45);
+  texBox(52,38,40,cx,19,cz+16,bankTex,0x39434e);
+  lmBox(54,1.4,42,cx,38.7,cz+16,0x39434e,0.97);
+  lmBox(54,0.7,42,cx,39.7,cz+16,0xdfe7ef,0.9);
+  // green terraces / accent openings on the south face
+  [12,20,28].forEach(function(ty,i){
+   lmBox(16,1.0,3,cx-12+i*12,ty,cz+37.5,0x4e7a52,0.95);});
+  // banking hall glass at street level + entrance canopy
+  lmBox(44,7,1.2,cx,3.5,cz+36.6,0xffd9a0,0.85);
+  lmBox(30,1.2,6,cx,8.2,cz+39,0x2e3944,0.97);
+  signPlane(CFG.lang==='ja'?'北海道信用金庫':'HOKKAIDO SHINKIN BANK',
+   48,6.5,cx,33,cz+36.6,Math.PI,'#1d3a5c','#ffffff');
+  signPlane(CFG.lang==='ja'?'北海道信用金庫':'HOKKAIDO SHINKIN BANK',
+   48,6.5,cx,33,cz-4.6,0,'#1d3a5c','#ffffff');
+  // commercial block (Zero Gate) north side: white tile, display openings
+  var comTex=facadeTex(52,17,'#eceae4','rgba(40,56,72,0.9)',10,4,0.35);
+  texBox(52,17,30,cx,8.5,cz-22,comTex,0x8a929a);
+  lmBox(54,1.2,32,cx,17.6,cz-22,0x5a6672,0.97);
+  lmBox(44,5.5,1.2,cx,2.8,cz-6.4,0xffd9a0,0.8);
+  signPlane('ZERO GATE',34,5.5,cx,14,cz-6.4,Math.PI,'#2c2e33','#ffffff');
+ })();
  // --- Susukino detail: neon sign rows along the crossing streets,
  // tram stop platform, taxi stand. Generic boards only, no invented
  // shop names; known landmarks (Nikka, Norbesa, COCONO) are above.
