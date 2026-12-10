@@ -5254,37 +5254,47 @@ function buildChikahoPlazas(grp,pts,tags){
   for(var e=0;e<3;e++)[-1,1].forEach(function(side){
    box(3.4,0.45,0.7,x0+side*7.5,DEPTH+0.45,z0-14+e*14,wood);});
  });}
-// Chi-ka-ho exits and the buildings connected directly underground,
-// from a walk-through guide (johnny88.jp, 2020) and building addresses.
-// Only exits whose corner is known are drawn: Kita-3 crossing 1 (NE,
-// Daido Seimei Bldg / miredo), 3 (SE, sitatte side), 4 (SW, beside
-// Akarenga Terrace); Kita-2 crossing 7 (SE, Kita-1 Nishi-3 side),
-// 8 (SW, Grand Hotel); Kita-1 crossing 9 (NE, Clock Tower / City Hall),
-// 10 (NW, North Plaza). side -1 = west wall, +1 = east wall.
+// Chi-ka-ho layout from the official floor map (sapporo-chikamichi.jp,
+// sent by the owner 2026-12-10): exits 1-14 with their side, building
+// connections, rest spaces and the skylights down the middle. Map rows
+// (pixels, north = top) are turned into this map's z with the three
+// intersection plazas as anchors. side -1 = west wall, +1 = east wall.
+function chikahoZ(y){
+ var A=[[320,-625],[785,-500],[1350,-370],[2420,-168]];
+ for(var i=1;i<A.length;i++)if(y<=A[i][0]||i===A.length-1){
+  var a=A[i-1],b=A[i];return a[1]+(b[1]-a[1])*(y-a[0])/(b[0]-a[0]);}}
 var CHIKAHO_EXITS=[
- {n:1,z:-514,side:1,ja:'大同生命ビル miredo',zh:'大同生命大樓 miredo'},
- {n:3,z:-486,side:1,ja:'sitatte sapporo方面',zh:'sitatte sapporo方向'},
- {n:4,z:-486,side:-1,ja:'北3条広場・赤れんが庁舎',zh:'北3條廣場・紅磚廳舍'},
- {n:7,z:-356,side:1,ja:'北1条西3丁目',zh:'北1條西3丁目'},
- {n:8,z:-356,side:-1,ja:'札幌グランドホテル',zh:'札幌格蘭大飯店'},
- {n:9,z:-254,side:1,ja:'時計台・市役所',zh:'鐘樓・市政府'},
- {n:10,z:-254,side:-1,ja:'札幌ノースプラザ',zh:'札幌North Plaza'}];
-var CHIKAHO_DOORS=[ // building entrances off the passage (direct links)
- {z:-540,side:-1,ja:'日本生命札幌ビル',zh:'日本生命札幌大樓'},
- {z:-530,side:1,ja:'大同生命札幌ビル miredo',zh:'大同生命札幌大樓 miredo'},
- {z:-462,side:1,ja:'sitatte sapporo',zh:'sitatte sapporo'},
- {z:-462,side:-1,ja:'赤れんがテラス',zh:'紅磚露台'},
- {z:-340,side:-1,ja:'札幌グランドホテル',zh:'札幌格蘭大飯店'},
- {z:-270,side:-1,ja:'札幌ノースプラザ',zh:'札幌North Plaza'}];
-// Skylights (owner's photos): rectangular light wells in the middle of
-// the ceiling, long side with the passage, set at equal intervals along
-// the walkway (owner, 2026-12-10). The interval is not published:
-// 43m here (every fourth column bay), skipping the intersection plazas.
-var CHIKAHO_SKY=(function(){var a=[];
- for(var z=-615;z<=-120;z+=43){
-  if(CHIKAHO_PLAZAS.some(function(pl){return Math.abs(pl.z-z)<18;}))continue;
-  a.push(z);}
- return a;})();
+ {n:1,y:590,side:1,ja:'大同生命ビル miredo',zh:'大同生命大樓 miredo'},
+ {n:2,y:690,side:-1,ja:'北3条広場・道庁',zh:'北3條廣場・道廳'},
+ {n:4,y:888,side:-1,ja:'北3条広場・赤れんが庁舎',zh:'北3條廣場・紅磚廳舍'},
+ {n:3,y:952,side:1,ja:'sitatte sapporo方面',zh:'sitatte sapporo方向'},
+ {n:6,y:1250,side:-1,ja:'北海道ビル',zh:'北海道大樓'},
+ {n:5,y:1265,side:1,ja:'朝日生命ビル・敷島ビル',zh:'朝日生命大樓・敷島大樓'},
+ {n:8,y:1430,side:-1,ja:'札幌グランドホテル',zh:'札幌格蘭大飯店'},
+ {n:7,y:1460,side:1,ja:'北1条西3丁目',zh:'北1條西3丁目'},
+ {n:10,y:1748,side:-1,ja:'札幌ノースプラザ',zh:'札幌North Plaza'},
+ {n:9,y:1768,side:1,ja:'時計台・市役所',zh:'鐘樓・市政府'},
+ {n:12,y:2015,side:-1,ja:'りそな銀行',zh:'理索那銀行'},
+ {n:11,y:2040,side:1,ja:'井門札幌ビル',zh:'井門札幌大樓'},
+ {n:14,y:2250,side:-1,ja:'大通西4ビル',zh:'大通西4大樓'},
+ {n:13,y:2360,side:1,ja:'大通ビッセ・大通公園',zh:'大通BISSE・大通公園'}];
+var CHIKAHO_DOORS=[ // yellow "building connection" areas on the map
+ {y:560,side:-1,ja:'日本生命札幌ビル',zh:'日本生命札幌大樓'},
+ {y:680,side:1,ja:'大同生命札幌ビル miredo',zh:'大同生命札幌大樓 miredo'},
+ {y:910,side:1,ja:'sitatte sapporo',zh:'sitatte sapporo'},
+ {y:980,side:-1,ja:'赤れんがテラス',zh:'紅磚露台'},
+ {y:1165,side:1,ja:'敷島ビル',zh:'敷島大樓'},
+ {y:1492,side:-1,ja:'札幌グランドホテル',zh:'札幌格蘭大飯店'},
+ {y:1690,side:-1,ja:'札幌ノースプラザ',zh:'札幌North Plaza'},
+ {y:1855,side:-1,ja:'北一条地下駐車場',zh:'北一條地下停車場'},
+ {y:2275,side:1,ja:'大通ビッセ',zh:'大通BISSE'},
+ {y:2330,side:-1,ja:'大通西4ビル',zh:'大通西4大樓'}];
+// orange "rest space" bands on the map: benches only there
+var CHIKAHO_REST=[{y0:985,y1:1012,side:1},{y0:1080,y1:1205,side:-1},{y0:1490,y1:1710,side:1}];
+// small grey rectangles down the centre of the map: the skylights
+var CHIKAHO_SKY=[620,945,1072,1198,1527,1700,2083,2290].map(chikahoZ);
+function chikahoRestAt(z,side){
+ return CHIKAHO_REST.some(function(r){return r.side===side&&z>=chikahoZ(r.y0)-2&&z<=chikahoZ(r.y1)+2;});}
 function buildChikahoExits(grp,pts,tags,halfW){
  var ja=CFG.lang==='ja';
  var skyMat=cMat(new THREE.MeshBasicMaterial({map:canvasTex(128,256,function(g){
@@ -5320,7 +5330,7 @@ function buildChikahoExits(grp,pts,tags,halfW){
    depthWrite:false,side:THREE.FrontSide}),0.98));
   m.position.set(x,y,z);m.rotation.y=ry;m.renderOrder=11;grp.add(m);return m;}
  CHIKAHO_EXITS.forEach(function(ex){
-  var hw=halfAt(ex.z);if(hw===null)return;
+  ex.z=chikahoZ(ex.y);var hw=halfAt(ex.z);if(hw===null)return;
   var wx=100+ex.side*(hw+0.3),ry=ex.side>0?-Math.PI/2:Math.PI/2;
   // opening in the wall with stairs rising away from the passage
   box(0.2,4.2,5.2,wx+ex.side*0.15,DEPTH+2.1,ex.z,dark,8);
@@ -5337,7 +5347,7 @@ function buildChikahoExits(grp,pts,tags,halfW){
    g.font='700 32px sans-serif';g.fillStyle='#ffffff';g.fillText(ja?ex.ja:ex.zh,224,76,280);});
   plate(5.2,1.3,wx-ex.side*0.05,DEPTH+4.6,ex.z,ry,t);});
  CHIKAHO_DOORS.forEach(function(dr){
-  var hw=halfAt(dr.z);if(hw===null)return;
+  dr.z=chikahoZ(dr.y);var hw=halfAt(dr.z);if(hw===null)return;
   var wx=100+dr.side*(hw+0.3),ry=dr.side>0?-Math.PI/2:Math.PI/2;
   // lit lobby behind a row of glass doors
   box(0.1,3.2,7.2,wx+dr.side*2.4,DEPTH+1.6,dr.z,lobby,8);
@@ -5482,7 +5492,8 @@ function buildCorridor(dense,segTags){
      if((j*3+(side>0?1:0))%4===0){ // poster wrap, as on many columns in the photos
       var wrap=new THREE.Mesh(new THREE.CylinderGeometry(0.62,0.62,2.6,14),chkWraps[(j+(side>0?1:0))%chkWraps.length]);
       wrap.position.set(px+nx*off,DEPTH+1.9,pz+nz*off);wrap.renderOrder=9;grp.add(wrap);}
-     if((j+(side>0?1:0))%2===0&&hw<11){
+     var bxw=px+nx*side*8.3;
+     if(hw<11&&chikahoRestAt(pz,bxw>100?1:-1)){
       var bo=side*8.3,bn=new THREE.Mesh(new THREE.BoxGeometry(0.7,0.45,3.4),chkBench);
       bn.position.set(px+nx*bo,DEPTH+0.45,pz+nz*bo);bn.rotation.y=ang;bn.renderOrder=9;grp.add(bn);}
      return;}
