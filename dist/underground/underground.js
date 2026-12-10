@@ -3935,18 +3935,19 @@ function gridP(cx,cz,lx,lz){
  // tile with brown accents, gate-like brick entrance.
  hotelBlock(-448,-864,44,36,46,'grid','#ece8e0','#7a5a44',
   ja?'三井ガーデンホテル札幌':'MITSUI GARDEN HOTEL','#5c4632','#ffffff',8);
- // Keio Plaza Hotel Sapporo (Kita 5 Nishi 7, 23F, 85m): brown
- // tower over a wide podium, porte-cochere entrance.
- hotelBlock(-570,-838,64,48,85,'grid','#8a6a52','#2e4a6b',
-  ja?'京王プラザホテル札幌':'KEIO PLAZA HOTEL','#2e4a6b','#ffffff',12);
+ // Keio Plaza Hotel Sapporo (Kita 5 Nishi 7, 22F): white slab
+ // tower with a small square-window grid behind a wide beige
+ // podium signed KEIO PLAZA HOTEL.
+ hotelBlock(-570,-838,64,48,85,'grid','#eceae6','#2e4a6b',
+  'KEIO PLAZA HOTEL','#e8e2d4','#2e3438',12);
  // Hotel Forza Sapporo Ekimae (Kita 3 Nishi 2, 19F): white
  // finned tower on Ekimae-dori.
  hotelBlock(75,-695,34,34,62,'fins','#f2f2ee','#2b2b2b',
   ja?'ホテルフォルツァ札幌駅前':'HOTEL FORZA','#2b2b2b','#ffffff',8);
- // ANA Crowne Plaza Sapporo (Kita 3 Nishi 1, 26F): dark glass
- // tower, red ANA sign.
- hotelBlock(270,-731,44,40,86,'darkgrid','#3d4a57','#c8102e',
-  'ANA CROWNE PLAZA','#26303a','#ffffff',10);
+ // ANA Crowne Plaza Sapporo (Kita 3 Nishi 1, 26F): white panel
+ // slab, small square windows, red-brick podium, ANA sign.
+ hotelBlock(270,-731,44,40,86,'grid','#e8e8e6','#c8102e',
+  'ANA CROWNE PLAZA','#f2f2f0','#26303a',10);
  // Asti 45 (Kita 4 Nishi 5, 16F, 70m, 1988)
  // ASTY45, from photos: a blue glass tower beside a white
  // horizontal-band tower, over a brown podium signed ASTY45
