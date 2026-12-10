@@ -5581,7 +5581,7 @@ function animate(){
    (camera.position.y-target.y)/orbit.dist)));
   orbit.az=Math.atan2(camera.position.x-target.x,
    camera.position.z-target.z);
-  tour.camAz=orbit.az;}
+  if(tour)tour.camAz=orbit.az;} // the skip glide can end the tour this frame
  camOverrideActive=!!camOverride;
  // Above ground, never let the camera pass through a building.
  resolveCameraCollision(dt);
