@@ -4414,7 +4414,8 @@ function wallRibbon(pts,offset,y0,y1,mat){
  g.computeVertexNormals();return new THREE.Mesh(g,mat);}
 var SEG_STYLE={
  apia:{half:7,wall:'#4a3b2c',floorA:'#8a7a63',floorB:'#6e5f4c',ceil:'#2c2620',shop:1,sign:['#c8552e','#2e6e8e','#c8a028','#5e8e4e','#8e4e7a']},
- chikaho:{half:6,wall:'#5a6068',floorA:'#9aa0a6',floorB:'#7e858c',ceil:'#33383e',shop:0,sign:['#3e6e9e','#7a8a96','#4e7a6e']},
+ // Chi-ka-ho: 20m wide = 12m walkway + 4m rest space each side (official)
+ chikaho:{half:10,wall:'#d6d2c8',floorA:'#bdb9b0',floorB:'#aeaaa1',ceil:'#e6e3dc',shop:0,chikaho:1,sign:['#2f6f9e','#c8553a','#3e8a6a','#c89a2a','#7a5a9e']},
  aurora:{half:6.5,wall:'#54483a',floorA:'#97836a',floorB:'#7a6852',ceil:'#2e2a24',shop:1,sign:['#b85a30','#386e7a','#c09a30','#6e8a4e']},
  pole:{half:5.5,wall:'#4c4238',floorA:'#8f7c62',floorB:'#71614c',ceil:'#2a2622',shop:1,sign:['#c04a3a','#2e7a8e','#c8a028','#5e8e5e','#7a5a9e']},
  odoriSta:{half:8,wall:'#46505a',floorA:'#8a929a',floorB:'#6e767e',ceil:'#2c3238',shop:0,sign:['#3e6e9e']},
@@ -4422,7 +4423,39 @@ var SEG_STYLE={
 function canvasTex(w,h,draw){var cv=document.createElement('canvas');cv.width=w;cv.height=h;
  draw(cv.getContext('2d'),w,h);var t=new THREE.CanvasTexture(cv);
  t.wrapS=t.wrapT=THREE.RepeatWrapping;t.anisotropy=4;return t;}
+function chikahoWallTex(st){
+ // light wall panels with lit poster boxes, digital signage and the
+ // glass doors of the buildings that connect along the passage
+ return canvasTex(1024,256,function(g){
+  g.fillStyle=st.wall;g.fillRect(0,0,1024,256);
+  for(var p=0;p<16;p++){g.fillStyle=p%2?'rgba(255,255,255,0.10)':'rgba(0,0,0,0.04)';g.fillRect(p*64,0,64,256);}
+  g.fillStyle='rgba(0,0,0,0.18)';for(var q=0;q<=16;q++)g.fillRect(q*64,0,2,256);
+  for(var b=0;b<4;b++){var x=b*256,k=b%4;
+   if(k===0){ // lit poster box (colour field only, no invented ads)
+    g.fillStyle='#f6f3ea';g.fillRect(x+40,40,176,150);
+    var gr=g.createLinearGradient(x+48,48,x+208,182);
+    gr.addColorStop(0,st.sign[b%st.sign.length]);gr.addColorStop(1,'#f2e9d6');
+    g.fillStyle=gr;g.fillRect(x+48,48,160,134);
+    g.fillStyle='rgba(255,255,255,0.75)';g.fillRect(x+64,150,96,10);g.fillRect(x+64,166,64,8);}
+   else if(k===1){ // digital signage screen
+    g.fillStyle='#1a1d22';g.fillRect(x+70,30,116,176);
+    var sg=g.createLinearGradient(0,38,0,198);sg.addColorStop(0,'#8fd3ff');sg.addColorStop(1,'#2f6f9e');
+    g.fillStyle=sg;g.fillRect(x+76,38,104,160);
+    g.fillStyle='rgba(255,255,255,0.8)';g.fillRect(x+88,150,70,8);g.fillRect(x+88,164,50,6);}
+   else if(k===2){ // building entrance: glass doors, lit lobby behind
+    g.fillStyle='#8c8a84';g.fillRect(x+20,24,216,8);
+    var lg=g.createLinearGradient(0,40,0,250);lg.addColorStop(0,'#fff3dc');lg.addColorStop(1,'#e3cfa8');
+    g.fillStyle=lg;g.fillRect(x+28,40,200,216);
+    g.fillStyle='rgba(60,58,54,0.9)';for(var m=0;m<=4;m++)g.fillRect(x+28+m*50,40,4,216);
+    g.fillStyle='rgba(255,255,255,0.25)';g.beginPath();g.moveTo(x+40,256);g.lineTo(x+120,40);
+    g.lineTo(x+150,40);g.lineTo(x+70,256);g.closePath();g.fill();}
+   else{ // plain panels with a hand rail
+    g.fillStyle='rgba(120,112,100,0.55)';g.fillRect(x,150,256,6);}
+  }
+  g.fillStyle='#9c968a';g.fillRect(0,236,1024,20);   // skirting
+ });}
 function shopWallTex(st){
+ if(st.chikaho)return chikahoWallTex(st);
  return canvasTex(1024,256,function(g){
   g.fillStyle=st.wall;g.fillRect(0,0,1024,256);
   for(var b=0;b<4;b++){var x=b*256;
@@ -4477,6 +4510,13 @@ function floorTex(st){
    rg.addColorStop(1,'rgba(255,240,205,0)');
    g.fillStyle=rg;g.fillRect(x-34,0,68,512);});});}
 function ceilTex(st){
+ if(st.chikaho)return canvasTex(512,512,function(g){
+  // pale ceiling, long light lines running with the passage
+  g.fillStyle=st.ceil;g.fillRect(0,0,512,512);
+  g.fillStyle='rgba(0,0,0,0.06)';for(var i=0;i<8;i++)g.fillRect(0,i*64,512,2);
+  [64,192,320,448].forEach(function(y){
+   g.fillStyle='rgba(255,236,190,0.45)';g.fillRect(0,y-14,512,28);
+   g.fillStyle='#fffaf0';g.fillRect(0,y-6,512,12);});});
  return canvasTex(512,512,function(g){
   g.fillStyle=st.ceil;g.fillRect(0,0,512,512);
   for(var i=0;i<4;i++)for(var j=0;j<4;j++){
@@ -5103,6 +5143,83 @@ function buildDeptEntrances(grp,routePts){
  entrance(252,-102,-Math.PI/2,ja?'丸井今井 札幌本店':'丸井今井 札幌本店',
   ja?'大通館B2・小鳥のひろば側玄関':'大通館B2・小鳥廣場側玄關');
 }
+// Chi-ka-ho intersection plazas (official: three, at Kita-3, Kita-2 and
+// Kita-Odori, wider than the rest spaces). Nicknames from the city
+// (2012): Kita-3 = キタサンHIROBA, Kita-Odori = ドオリHIROBA. Kita-2 has
+// the 12-screen (60-inch x 12) interactive signage wall.
+// z = position on the passage in this map (Kita-3 / Kita-2 nodes, and
+// the Kita-Odori crossing just north of the Odori concourse).
+var CHIKAHO_PLAZAS=[
+ {z:-500,ja:'北3条交差点広場',zh:'北3條交叉口廣場',nick:'キタサン HIROBA',kind:'event'},
+ {z:-370,ja:'北2条交差点広場',zh:'北2條交叉口廣場',nick:'Sapporo*north2',kind:'screen'},
+ {z:-168,ja:'北大通交差点広場',zh:'北大通交叉口廣場',nick:'ドオリ HIROBA',kind:'event'}];
+function plazaWeight(p){var w=0;
+ CHIKAHO_PLAZAS.forEach(function(pl){var d=Math.abs(p[1]-pl.z);
+  if(Math.abs(p[0]-100)<30&&d<34){var t=1-d/34;t=t*t*(3-2*t);if(t>w)w=t;}});
+ return w;}
+function buildChikahoPlazas(grp,pts,tags){
+ var ja=CFG.lang==='ja';
+ var wood=cMat(new THREE.MeshBasicMaterial({color:0xb08a5e,depthWrite:false}),0.95);
+ var white=cMat(new THREE.MeshBasicMaterial({color:0xf4f2ec,depthWrite:false,side:THREE.DoubleSide}),0.95);
+ var warm=cMat(new THREE.MeshBasicMaterial({color:0xffe2b0,blending:THREE.AdditiveBlending,
+  depthWrite:false,side:THREE.DoubleSide}),0.5);
+ var personMat=cMat(new THREE.MeshBasicMaterial({map:PERSON_TEX,transparent:true,
+  depthWrite:false,side:THREE.DoubleSide}),0.6);
+ function box(w,h,d,x,y,z,mat){var m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat);
+  m.position.set(x,y,z);m.renderOrder=9;grp.add(m);return m;}
+ CHIKAHO_PLAZAS.forEach(function(pl){
+  var on=false;
+  for(var i=0;i<pts.length;i++)if(tags[i]==='chikaho'&&Math.abs(pts[i][0]-100)<20&&Math.abs(pts[i][1]-pl.z)<14)on=true;
+  if(!on)return;
+  var x0=100,z0=pl.z;
+  // floor: a large pale square set into the passage floor
+  var fl=new THREE.Mesh(new THREE.PlaneGeometry(30,40),cMat(new THREE.MeshBasicMaterial({
+   map:canvasTex(256,256,function(g){g.fillStyle='#d8d3c6';g.fillRect(0,0,256,256);
+    g.strokeStyle='rgba(120,110,90,0.35)';g.lineWidth=2;
+    for(var k=0;k<=8;k++){g.beginPath();g.moveTo(k*32,0);g.lineTo(k*32,256);g.stroke();
+     g.beginPath();g.moveTo(0,k*32);g.lineTo(256,k*32);g.stroke();}
+    g.strokeStyle='rgba(176,138,94,0.55)';g.lineWidth=6;g.strokeRect(12,12,232,232);}),
+   depthWrite:false,side:THREE.DoubleSide}),0.9));
+  fl.rotation.x=-Math.PI/2;fl.position.set(x0,DEPTH+0.2,z0);fl.renderOrder=8;grp.add(fl);
+  // hanging name board over the walkway, readable both ways
+  var nt=canvasTex(1024,256,function(g){g.fillStyle='#f6f4ee';g.fillRect(0,0,1024,256);
+   g.fillStyle='#2f6f9e';g.fillRect(0,0,1024,18);
+   g.fillStyle='#1d2a3a';g.textAlign='center';g.font='800 96px sans-serif';g.fillText(pl.nick,512,128);
+   g.font='700 52px sans-serif';g.fillStyle='#4a5a6a';g.fillText(ja?pl.ja:pl.zh,512,212);});
+  [0,Math.PI].forEach(function(r){
+   var sg=new THREE.Mesh(new THREE.PlaneGeometry(9,2.25),cMat(new THREE.MeshBasicMaterial({map:nt,
+    depthWrite:false,side:THREE.FrontSide}),0.97));
+   sg.position.set(x0,DEPTH+3.9,z0+(r?0.05:-0.05));sg.rotation.y=r;sg.renderOrder=11;grp.add(sg);});
+  if(pl.kind==='screen'){
+   // 12 screens (4 x 3) on the west wall of the plaza
+   for(var c=0;c<4;c++)for(var r2=0;r2<3;r2++){
+    var hue=['#7fd0ff','#ffd27a','#9cf0c0','#ff9ab0'][(c+r2)%4];
+    var sc=new THREE.Mesh(new THREE.PlaneGeometry(1.32,0.76),cMat(new THREE.MeshBasicMaterial({
+     map:canvasTex(128,74,function(g){var gr=g.createLinearGradient(0,0,128,74);
+      gr.addColorStop(0,hue);gr.addColorStop(1,'#1d3a5a');g.fillStyle=gr;g.fillRect(0,0,128,74);
+      g.fillStyle='rgba(255,255,255,0.7)';g.fillRect(14,50,60,6);}),depthWrite:false,side:THREE.DoubleSide}),0.98));
+    sc.position.set(x0-16.6,DEPTH+1.3+r2*0.8,z0-2.1+c*1.36);sc.rotation.y=Math.PI/2;sc.renderOrder=10;grp.add(sc);}
+   box(0.2,2.7,5.8,x0-16.8,DEPTH+2.1,z0,cMat(new THREE.MeshBasicMaterial({color:0x1a1d22,depthWrite:false}),0.95));
+   // people stopping in front of it
+   for(var q=0;q<5;q++){var pm=new THREE.Mesh(new THREE.PlaneGeometry(0.55,1.7),personMat);
+    pm.position.set(x0-12+((q*3)%4),DEPTH+0.85,z0-3+q*1.5);pm.rotation.y=Math.PI/2;pm.renderOrder=9;grp.add(pm);}
+  }else{
+   // event booths: white tents with lit counters on both sides
+   [-1,1].forEach(function(side){
+    for(var b=0;b<2;b++){
+     var bx=x0+side*10.2,bz=z0-7+b*14;
+     box(3.6,0.08,3.6,bx,DEPTH+2.6,bz,white);
+     [[-1.7,-1.7],[1.7,-1.7],[-1.7,1.7],[1.7,1.7]].forEach(function(o){
+      box(0.08,2.6,0.08,bx+o[0],DEPTH+1.3,bz+o[1],white);});
+     box(3.2,0.9,0.7,bx-side*1.3,DEPTH+0.45,bz,wood);
+     box(3.0,0.12,0.6,bx-side*1.3,DEPTH+0.95,bz,warm);
+     var pm2=new THREE.Mesh(new THREE.PlaneGeometry(0.55,1.7),personMat);
+     pm2.position.set(bx-side*2.6,DEPTH+0.85,bz+0.6);pm2.rotation.y=Math.PI/2;pm2.renderOrder=9;grp.add(pm2);}});
+  }
+  // benches round the edges of the plaza
+  for(var e=0;e<3;e++)[-1,1].forEach(function(side){
+   box(3.4,0.45,0.7,x0+side*7.5,DEPTH+0.45,z0-14+e*14,wood);});
+ });}
 function buildCorridor(dense,segTags){
  var grp=new THREE.Group();
  var ceilY=DEPTH+4.6; // real passage ceiling height, below street level
@@ -5125,6 +5242,7 @@ function buildCorridor(dense,segTags){
  var total=arc[arc.length-1]||1;
  var halfW=pts.map(function(p,i){
   var st=SEG_STYLE[tags[i]]||SEG_STYLE.chikaho,w=st.half||8.8;
+  if(tags[i]==='chikaho'){var pw=plazaWeight(p);if(pw>0)w=w+(17-w)*pw;}
   GATES.forEach(function(gt){var gp=N[gt.node];
    var d=Math.hypot(p[0]-gp[0],p[1]-gp[1]);
    if(d<85){var t=1-d/85;t=t*t*(3-2*t);w=Math.max(w,7+3*t);}});
@@ -5164,6 +5282,8 @@ function buildCorridor(dense,segTags){
  var lightMat=cMat(new THREE.MeshBasicMaterial({color:0xffe9c0,
   blending:THREE.AdditiveBlending,depthWrite:false,side:THREE.DoubleSide}),0.32);
  var pillarMat=cMat(new THREE.MeshBasicMaterial({color:0x9a8c74,depthWrite:false}),0.92);
+ var chkPillar=cMat(new THREE.MeshBasicMaterial({color:0xe2ddd2,depthWrite:false}),0.94);
+ var chkBench=cMat(new THREE.MeshBasicMaterial({color:0xb08a5e,depthWrite:false}),0.94);
  var pillarDark=cMat(new THREE.MeshBasicMaterial({color:0x3a352c,depthWrite:false}),0.92);
  var pillarBand=cMat(new THREE.MeshBasicMaterial({color:0xe8c25a,
   blending:THREE.AdditiveBlending,depthWrite:false}),0.5);
@@ -5209,9 +5329,17 @@ function buildCorridor(dense,segTags){
    var gi2=idx[j],a=pts[idx[j-1]],b=pts[idx[j+1]];
    var dx=b[0]-a[0],dz=b[1]-a[1],ln=Math.hypot(dx,dz)||1,nx=-dz/ln,nz=dx/ln;
    var px=pts[gi2][0],pz=pts[gi2][1],ang=Math.atan2(dx,dz),hw=halfW[gi2];
+   var chk=!!m.st.chikaho;
    [-1,1].forEach(function(side){
-    var off=side*(hw-1.15);
+    var off=side*(chk?6.4:hw-1.15);
     var pilH=ceilYs[gi2]-DEPTH;
+    if(chk){ // round pale column; bench in the rest space every other bay
+     var cp=new THREE.Mesh(new THREE.CylinderGeometry(0.55,0.55,pilH,12),chkPillar);
+     cp.position.set(px+nx*off,DEPTH+pilH/2,pz+nz*off);cp.renderOrder=9;grp.add(cp);
+     if((j+(side>0?1:0))%2===0&&hw<11){
+      var bo=side*8.3,bn=new THREE.Mesh(new THREE.BoxGeometry(0.7,0.45,3.4),chkBench);
+      bn.position.set(px+nx*bo,DEPTH+0.45,pz+nz*bo);bn.rotation.y=ang;bn.renderOrder=9;grp.add(bn);}
+     return;}
     var pil=new THREE.Mesh(new THREE.BoxGeometry(1.6,pilH,1.6),pillarMat);
     pil.position.set(px+nx*off,DEPTH+pilH/2,pz+nz*off);pil.renderOrder=9;grp.add(pil);
     var base=new THREE.Mesh(new THREE.BoxGeometry(1.85,0.9,1.85),pillarDark);
@@ -5258,6 +5386,7 @@ function buildCorridor(dense,segTags){
      var rod=new THREE.Mesh(new THREE.BoxGeometry(0.09,rodH,0.09),pillarMat);
      rod.position.set(px+nx*off,DEPTH+3.68+rodH/2,pz+nz*off);rod.renderOrder=9;grp.add(rod);});}
   }});
+ buildChikahoPlazas(grp,pts,tags);
  buildEntrances(grp,pts);
  buildGates(grp,pts);
  buildDeptEntrances(grp,pts);
