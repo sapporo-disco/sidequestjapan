@@ -1122,7 +1122,8 @@ function buildingMaterial(isRoof){
     [293,115,34,34],[36,160,32,32],[244,-885,42,38],[32,-859,26,56],
     [95,-845,62,46],[240,-600,44,50],[-136,-545,58,104],[-165,-666,62,104],
     [-455,-951,58,40],[-306,-784,58,74],[-100,-355,52,62],[-185,-350,40,30],
-    [-75,-65,48,30],[165,530,32,36],[561,197,42,50],[282,-461,72,135],[288,-363,50,24],[244,-812,36,32],[290,-603,42,98],[244,-419,48,89]].map(function(z){return new THREE.Vector4(z[0],z[1],z[2],z[3]);})},
+    [-75,-65,48,30],[165,530,32,36],[561,197,42,50],[282,-461,72,135],[288,-363,50,24],[244,-812,36,32],[290,-603,42,98],[244,-419,48,89],
+    [-37,-633,34,62],[-25,-564,36,61],[-132,-692,34,62],[-201,-801,38,71],[0,-805,82,70]].map(function(z){return new THREE.Vector4(z[0],z[1],z[2],z[3]);})},
    uFogNear:{value:2200},uFogFar:{value:5600}},
   vertexShader:[
    'attribute vec3 aCol;',
@@ -1133,7 +1134,7 @@ function buildingMaterial(isRoof){
    ' gl_Position=projectionMatrix*mv;}'].join('\n'),
   fragmentShader:[
    'precision highp float;',
-   'uniform float uOpacity;uniform float uRoof;uniform float uDetail;uniform float uFogNear;uniform float uFogFar;uniform vec4 uHotel;uniform vec4 uZones[37];',
+   'uniform float uOpacity;uniform float uRoof;uniform float uDetail;uniform float uFogNear;uniform float uFogFar;uniform vec4 uHotel;uniform vec4 uZones[42];',
    'varying vec3 vW;varying vec3 vC;varying float vDepth;',
    'float hash(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}',
    'void main(){',
@@ -1141,7 +1142,7 @@ function buildingMaterial(isRoof){
    ' float plx=0.9831*vW.x-0.1830*(vW.z+176.0);',
    ' float plz=0.1830*vW.x+0.9831*(vW.z+176.0);',
    ' if(plx>-1190.0&&plx<322.0&&abs(plz)<37.0)discard;', // Odori Park: no buildings in the park (TV Tower at plx~360 kept)
-   ' for(int zi=0;zi<37;zi++){vec4 zn=uZones[zi];',
+   ' for(int zi=0;zi<42;zi++){vec4 zn=uZones[zi];',
    '  if(vW.y<zn.w+2.0&&distance(vW.xz,zn.xy)<zn.z)discard;}',
    ' vec3 n=normalize(cross(dFdx(vW),dFdy(vW)));',
    ' if(dot(n,cameraPosition-vW)<0.0)n=-n;',
@@ -3033,7 +3034,7 @@ function signPlane(text,w,h,x,y,z,ry,bg,fg){
  signPlane(ja?'札幌三井JPビルディング':'SAPPORO MITSUI JP',46,7,-146,94,-570,Math.PI+0.184,'#24303c','#ffffff');
  // Nissei Sapporo Building (Kita 3 Nishi 4, 23F, 99.879m):
  // office tower west, 4F commercial podium east to Ekimae-dori.
- lmBuilding(96,16,92,-165,-666,'#6d9a94','rgba(220,245,240,0.95)',18,4,'noasis 3.4','#24303c','#ffffff');
+ lmBuilding(96,16,54,-165,-640,'#6d9a94','rgba(220,245,240,0.95)',18,4,'noasis 3.4','#24303c','#ffffff');
  var nsTex=facadeTex(64,84,'#5f8f8a','rgba(205,238,232,0.94)',14,19,0.45);
  texBox(64,84,72,-185,16+42,-666,nsTex,0x39434e);
  lmBox(66,1.4,74,-185,100.7,-666,0xdfe7ef,0.9);
@@ -3162,6 +3163,95 @@ function signPlane(text,w,h,x,y,z,ry,bg,fg){
    signPlane(CFG.lang==='ja'?e[2]:(e[2]==='チ・カ・ホ'?'Chi-Ka-Ho':'Pole Town'),
     11,2.2,e[0],5.6,e[1],Math.PI,'#24303c','#ffd76a');});
  })();
+ // --- Ekimae-dori frontage buildings, Sapporo Station to Odori ---
+ // Positions/footprints from OSM building outlines, heights/floors
+ // and facade character from official/reference pages and photos.
+ // Signs sit on the avenue-facing wall, inside the facade span.
+ (function ekimaeBuildings(){
+  function tex(kind){
+   var cv=document.createElement('canvas');cv.width=512;cv.height=512;
+   var g=cv.getContext('2d'),r,c;
+   if(kind==='checker'){ // Yomiuri: glass + white PC panel checker
+    g.fillStyle='#dfe5ea';g.fillRect(0,0,512,512);
+    for(r=0;r<16;r++)for(c=0;c<10;c++){
+     g.fillStyle=((r+c)%2)?'rgba(38,62,84,0.95)':'#eef2f5';
+     g.fillRect(c*51.2+2,r*32+2,47,28);}}
+   else if(kind==='slit'){ // D-LIFEPLACE: narrow vertical slit windows
+    g.fillStyle='#b8a894';g.fillRect(0,0,512,512);
+    for(r=0;r<13;r++)for(c=0;c<18;c++){
+     var lit=((r*29+c*13)%100)<38;
+     g.fillStyle=lit?'rgba(255,205,130,0.95)':'rgba(40,54,70,0.94)';
+     g.fillRect(c*28.4+9,r*39.4+5,10,29);}}
+   else if(kind==='snowwin'){ // Fukoku/sitatte: snow-white large windows
+    g.fillStyle='#eceae4';g.fillRect(0,0,512,512);
+    for(r=0;r<13;r++)for(c=0;c<8;c++){
+     var lit2=((r*31+c*17)%100)<42;
+     g.fillStyle=lit2?'rgba(255,214,150,0.95)':'rgba(44,66,88,0.94)';
+     g.fillRect(c*64+7,r*39.4+6,50,27);}}
+   else{ // miredo: dark bronze horizontal bands
+    g.fillStyle='#5a524c';g.fillRect(0,0,512,512);
+    for(r=0;r<14;r++){
+     g.fillStyle='rgba(30,40,52,0.95)';g.fillRect(0,r*36.6+8,512,20);
+     for(c=0;c<12;c++)if(((r*23+c*19)%100)<40){
+      g.fillStyle='rgba(255,205,130,0.9)';g.fillRect(c*42.7+5,r*36.6+10,32,16);}}}
+   var t=new THREE.CanvasTexture(cv);t.anisotropy=4;return t;}
+  // side: -1 building east of avenue (sign faces west),
+  //       +1 building west of avenue (sign faces east)
+  function front(cx,cz,w,d,h,kind,side,name,signBg,signFg){
+   texBox(w,h,d,cx,h/2,cz,tex(kind),0x4c5864);
+   lmBox(w+2,1.4,d+2,cx,h+0.7,cz,0x39434e,0.97);
+   lmBox(w+2,0.6,d+2,cx,h+1.6,cz,0xdfe7ef,0.9);       // snow roof
+   lmBox(w*0.4,3.2,d*0.4,cx,h+3,cz,0x8a949e,0.95);    // rooftop plant
+   var fx=cx+side*(w/2+0.6);                          // avenue face
+   // lit ground-floor frontage + entrance canopy on the avenue
+   lmBox(1.2,6.5,d*0.86,fx,3.25,cz,0xffd9a0,0.85);
+   lmBox(5,1.1,d*0.5,cx+side*(w/2+2.2),7.4,cz,0x2e3944,0.97);
+   lmBox(1.4,6.5,10,fx+side*0.4,3.25,cz,0x24303c,0.95);
+   signPlane(name,Math.min(d*0.82,46),6.5,fx,h-5,cz,
+    side>0?Math.PI/2+0.184:-Math.PI/2+0.184,signBg,signFg);}
+  // Yomiuri Hokkaido Building / Hotel Gracery Sapporo
+  // (Kita 4 Nishi 4, 16F, 69.4m, 2006): checker glass/PC facade.
+  front(-201,-801,52,47,69,'checker',1,
+   ja?'読売北海道ビル':'YOMIURI HOKKAIDO BLDG','#24303c','#ffffff');
+  // D-LIFEPLACE Sapporo (Kita 3 Nishi 4, 13F, about 60m, 2023):
+  // vertical slit windows, warm open space at the avenue base.
+  front(-132,-692,48,33,60,'slit',1,'D-LIFEPLACE '+ (ja?'札幌':'SAPPORO'),
+   '#5a4632','#f4ead8');
+  lmBox(1.6,11,26,-107.4,5.5,-692,0xc8a878,0.9);      // timber open space
+  // Daido Seimei Sapporo Building / miredo (Kita 3 Nishi 3,
+  // 14F, 60m, 2020): icoi Lounge large glass on the 2nd floor.
+  front(-37,-633,49,40,60,'bands',-1,
+   ja?'大同生命札幌ビル miredo':'miredo','#3a3430','#f4ead8');
+  lmBox(1.6,7,30,-62.1,9.5,-633,0xa8c8dc,0.75);       // icoi Lounge glass
+  // Sapporo Fukoku Seimei Koshiyama Building / sitatte sapporo
+  // (Kita 2 Nishi 3, 13F, 59m, 2017): snow-white large windows,
+  // step garden stair rising from the avenue into the building.
+  front(-25,-564,50,44,59,'snowwin',-1,
+   ja?'札幌フコク生命越山ビル':'FUKOKU SEIMEI BLDG','#24303c','#ffffff');
+  signPlane('sitatte sapporo',30,5,-50.8,12,-564,-Math.PI/2+0.184,
+   '#7a5c44','#ffffff');
+  for(var st=0;st<5;st++)
+   lmBox(3.2,1.1+st*1.5,16,-52.5-st*0.2,0.6+st*0.75,-552,0xc8a878,0.95);
+  // Kita 4 Nishi 3 redevelopment site (ex-Seibu): under
+  // construction since 2025-03, due 2028-07. Hoarding, concrete
+  // frame and cranes, not the finished towers.
+  (function kita4nishi3(){
+   var cx=0,cz=-805;
+   lmBox(150,0.6,104,cx,0.3,cz,0x9aa2a8,0.95);
+   [[0,-52,150,1],[0,52,150,1],[-75,0,1,104],[75,0,1,104]].forEach(function(f){
+    lmBox(f[2],4.5,f[3],cx+f[0],2.25,cz+f[1],0xd8dee6,0.97);});
+   signPlane(ja?'北4西3再開発（工事中）':'KITA 4 NISHI 3 (UNDER CONSTRUCTION)',
+    62,7,cx-75.8,8,cz,-Math.PI/2+0.184,'#24303c','#ffd76a');
+   for(var fl=0;fl<3;fl++)lmBox(96,1.6,64,cx+8,5+fl*6.5,cz,0x8a949e,0.97);
+   for(var gx=-40;gx<=56;gx+=16)for(var gz=-28;gz<=28;gz+=18)
+    lmBox(1.6,19,1.6,cx+gx,9.5,cz+gz,0x7c8794,0.95);
+   [[-34,-26],[44,24]].forEach(function(cr){
+    lmBox(2.2,72,2.2,cx+cr[0],36,cz+cr[1],0xf2c230,0.97);
+    lmBox(58,1.8,1.8,cx+cr[0]+16,71,cz+cr[1],0xf2c230,0.97);
+    lmBox(0.4,30,0.4,cx+cr[0]+38,55,cz+cr[1],0x39424e,0.95);
+    lmBox(6,4,6,cx+cr[0]+38,38,cz+cr[1],0x8a949e,0.95);});
+  })();
+ })();
  // --- Sapporo Station south plaza: bus/taxi forecourt detail ---
  // South plaza ~19,000m2 (Sapporo City), taxi stand on the east side.
  // Everything is placed in station-local coordinates (centre -90,-1010,
@@ -3260,11 +3350,16 @@ function signPlane(text,w,h,x,y,z,ry,bg,fg){
   var np=P(0,-168);
   signPlane(CFG.lang==='ja'?'札幌駅北口':'SAPPORO STATION NORTH EXIT',64,7,
    np[0],12,np[1],0.184,'#24303c','#ffffff');
-  // Yodobashi Camera (west, Kita 6 Nishi 5): big red sign on the
-  // station-facing side; building body is in the measured data.
-  var yp=P(-285,-105);
-  signPlane(CFG.lang==='ja'?'ヨドバシカメラ':'YODOBASHI CAMERA',74,11,
-   yp[0],26,yp[1],0.184,'#c0272d','#ffffff');
+  // Yodobashi Camera (west, Kita 6 Nishi 5): red sign flush on the
+  // north facade. Measured building (PLATEAU roof data): north face
+  // at local lz=-108, roof about 30m, facade span lx -340..-220.
+  // The old 74x11 sign at lz=-105, y=26 sat inside the footprint,
+  // poked above the roof and overhung the buildings in front.
+  // Now 52x8 at lz=-109 (just off the wall), y=21, well inside
+  // the facade span and below the roofline, as in photos.
+  var yp=P(-285,-109);
+  signPlane(CFG.lang==='ja'?'ヨドバシカメラ':'YODOBASHI CAMERA',52,8,
+   yp[0],21,yp[1],0.184,'#c0272d','#ffffff');
   // Sapporo North Building (east, facing plaza): 14F vertical fins
   var nbTex=facadeTex(58,52,'#9fb2c0','rgba(34,52,70,0.92)',18,14,0.4);
   var nb=P(235,-190);
