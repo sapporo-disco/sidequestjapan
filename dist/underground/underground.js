@@ -4416,7 +4416,7 @@ function wallRibbon(pts,offset,y0,y1,mat){
 var SEG_STYLE={
  apia:{half:7,wall:'#4a3b2c',floorA:'#8a7a63',floorB:'#6e5f4c',ceil:'#2c2620',shop:1,sign:['#c8552e','#2e6e8e','#c8a028','#5e8e4e','#8e4e7a']},
  // Chi-ka-ho: 20m wide = 12m walkway + 4m rest space each side (official)
- chikaho:{half:10,wall:'#d6d2c8',floorA:'#bdb9b0',floorB:'#aeaaa1',ceil:'#e6e3dc',shop:0,chikaho:1,sign:['#2f6f9e','#c8553a','#3e8a6a','#c89a2a','#7a5a9e']},
+ chikaho:{half:10,wall:'#ebe3d4',floorA:'#c9bfae',floorB:'#c1b6a4',ceil:'#ddd5c6',shop:0,chikaho:1,sign:['#2f6f9e','#c8553a','#3e8a6a','#c89a2a','#7a5a9e']},
  aurora:{half:6.5,wall:'#54483a',floorA:'#97836a',floorB:'#7a6852',ceil:'#2e2a24',shop:1,sign:['#b85a30','#386e7a','#c09a30','#6e8a4e']},
  pole:{half:5.5,wall:'#4c4238',floorA:'#8f7c62',floorB:'#71614c',ceil:'#2a2622',shop:1,sign:['#c04a3a','#2e7a8e','#c8a028','#5e8e5e','#7a5a9e']},
  odoriSta:{half:8,wall:'#46505a',floorA:'#8a929a',floorB:'#6e767e',ceil:'#2c3238',shop:0,sign:['#3e6e9e']},
@@ -4424,12 +4424,29 @@ var SEG_STYLE={
 function canvasTex(w,h,draw){var cv=document.createElement('canvas');cv.width=w;cv.height=h;
  draw(cv.getContext('2d'),w,h);var t=new THREE.CanvasTexture(cv);
  t.wrapS=t.wrapT=THREE.RepeatWrapping;t.anisotropy=4;return t;}
+// Chi-ka-ho hanging sign (owner's photos): black band the full width
+// of the passage, white direction text with an arrow, station pictogram.
+function chikahoSignTex(st,ex){
+ var ja=CFG.lang==='ja';
+ return canvasTex(2048,128,function(g){
+  g.fillStyle='#14161a';g.fillRect(0,0,2048,128);
+  g.fillStyle='#2a2d33';g.fillRect(0,0,2048,6);g.fillRect(0,122,2048,6);
+  g.fillStyle='#ffffff';g.beginPath();
+  g.moveTo(820,26);g.lineTo(850,62);g.lineTo(832,62);g.lineTo(832,104);g.lineTo(808,104);g.lineTo(808,62);g.lineTo(790,62);g.closePath();g.fill();
+  g.textAlign='left';g.font='800 60px sans-serif';g.fillText(st+(ja?'方面':'方向'),880,80);
+  g.font='600 22px sans-serif';g.fillStyle='#c8ccd2';g.fillText('Sapporo Ekimae-dori Underground Walkway',882,110);
+  g.fillStyle='#2e9e5e';g.fillRect(300,30,64,64);g.fillStyle='#2f6fd0';g.fillRect(372,30,64,64);
+  g.fillStyle='#ffffff';g.font='700 34px sans-serif';g.fillText(ja?'地下鉄':'地鐵',456,74);
+  if(ex){g.fillStyle='#d9e05a';g.font='800 50px sans-serif';g.fillText(ex,1420,80);}});}
 function chikahoWallTex(st){
  // light wall panels with lit poster boxes, digital signage and the
  // glass doors of the buildings that connect along the passage
  return canvasTex(1024,256,function(g){
   g.fillStyle=st.wall;g.fillRect(0,0,1024,256);
   for(var p=0;p<16;p++){g.fillStyle=p%2?'rgba(255,255,255,0.10)':'rgba(0,0,0,0.04)';g.fillRect(p*64,0,64,256);}
+  for(var wsh=0;wsh<8;wsh++){var wg=g.createRadialGradient(wsh*128+64,0,4,wsh*128+64,0,120);
+   wg.addColorStop(0,'rgba(255,226,170,0.55)');wg.addColorStop(1,'rgba(255,226,170,0)');
+   g.fillStyle=wg;g.fillRect(wsh*128,0,128,130);}
   g.fillStyle='rgba(0,0,0,0.18)';for(var q=0;q<=16;q++)g.fillRect(q*64,0,2,256);
   for(var b=0;b<4;b++){var x=b*256,k=b%4;
    if(k===0){ // lit poster box (colour field only, no invented ads)
@@ -4512,12 +4529,15 @@ function floorTex(st){
    g.fillStyle=rg;g.fillRect(x-34,0,68,512);});});}
 function ceilTex(st){
  if(st.chikaho)return canvasTex(512,512,function(g){
-  // pale ceiling, long light lines running with the passage
+  // owner's photos: dark grey slatted ceiling, slats running across
+  // the passage, with small round downlights in rows
   g.fillStyle=st.ceil;g.fillRect(0,0,512,512);
-  g.fillStyle='rgba(0,0,0,0.06)';for(var i=0;i<8;i++)g.fillRect(0,i*64,512,2);
-  [64,192,320,448].forEach(function(y){
-   g.fillStyle='rgba(255,236,190,0.45)';g.fillRect(0,y-14,512,28);
-   g.fillStyle='#fffaf0';g.fillRect(0,y-6,512,12);});});
+  for(var x=0;x<512;x+=8){g.fillStyle='#b4ab9b';g.fillRect(x,0,3,512);
+   g.fillStyle='rgba(255,255,255,0.35)';g.fillRect(x+3,0,1,512);}
+  [96,256,416].forEach(function(y){for(var x2=64;x2<512;x2+=128){
+   var rg=g.createRadialGradient(x2,y,0,x2,y,22);
+   rg.addColorStop(0,'#fffaf0');rg.addColorStop(0.45,'rgba(255,240,210,0.9)');rg.addColorStop(1,'rgba(255,240,210,0)');
+   g.fillStyle=rg;g.fillRect(x2-22,y-22,44,44);}});});
  return canvasTex(512,512,function(g){
   g.fillStyle=st.ceil;g.fillRect(0,0,512,512);
   for(var i=0;i<4;i++)for(var j=0;j<4;j++){
@@ -5182,6 +5202,19 @@ function buildChikahoPlazas(grp,pts,tags){
     g.strokeStyle='rgba(176,138,94,0.55)';g.lineWidth=6;g.strokeRect(12,12,232,232);}),
    depthWrite:false,side:THREE.DoubleSide}),0.9));
   fl.rotation.x=-Math.PI/2;fl.position.set(x0,DEPTH+0.2,z0);fl.renderOrder=8;grp.add(fl);
+  // pools of light from the downlights on the plaza floor (photos)
+  var poolMat=cMat(new THREE.MeshBasicMaterial({map:canvasTex(64,64,function(g){
+   var rg=g.createRadialGradient(32,32,0,32,32,32);rg.addColorStop(0,'rgba(255,246,226,0.9)');
+   rg.addColorStop(1,'rgba(255,246,226,0)');g.fillStyle=rg;g.fillRect(0,0,64,64);}),
+   blending:THREE.AdditiveBlending,depthWrite:false,transparent:true}),0.5);
+  for(var pi=0;pi<3;pi++)for(var pj=0;pj<3;pj++){
+   var pool=new THREE.Mesh(new THREE.PlaneGeometry(6,6),poolMat);pool.rotation.x=-Math.PI/2;
+   pool.position.set(x0-9+pi*9,DEPTH+0.24,z0-12+pj*12);pool.renderOrder=8;grp.add(pool);}
+  // round seats in rows along both sides (Kita-2 plaza photo)
+  var seat=cMat(new THREE.MeshBasicMaterial({color:0xc8a66e,depthWrite:false}),0.95);
+  [-1,1].forEach(function(sd){for(var r3=0;r3<6;r3++){
+   var st3=new THREE.Mesh(new THREE.CylinderGeometry(0.42,0.42,0.45,12),seat);
+   st3.position.set(x0+sd*(12.6+(r3%2)*1.1),DEPTH+0.45,z0-14+r3*5.6);st3.renderOrder=9;grp.add(st3);}});
   // hanging name board over the walkway, readable both ways
   var nt=canvasTex(1024,256,function(g){g.fillStyle='#f6f4ee';g.fillRect(0,0,1024,256);
    g.fillStyle='#2f6f9e';g.fillRect(0,0,1024,18);
@@ -5243,8 +5276,29 @@ var CHIKAHO_DOORS=[ // building entrances off the passage (direct links)
  {z:-462,side:-1,ja:'赤れんがテラス',zh:'紅磚露台'},
  {z:-340,side:-1,ja:'札幌グランドホテル',zh:'札幌格蘭大飯店'},
  {z:-270,side:-1,ja:'札幌ノースプラザ',zh:'札幌North Plaza'}];
+// Skylights (owner's photos): rectangular light wells in the middle of
+// the ceiling, long side with the passage. Their exact places are not
+// published; one is set mid-block between each pair of crossings.
+var CHIKAHO_SKY=[-572,-436,-306,-205];
 function buildChikahoExits(grp,pts,tags,halfW){
  var ja=CFG.lang==='ja';
+ var skyMat=cMat(new THREE.MeshBasicMaterial({map:canvasTex(128,256,function(g){
+   var gr=g.createLinearGradient(0,0,0,256);gr.addColorStop(0,'#ffffff');gr.addColorStop(1,'#e4eef4');
+   g.fillStyle=gr;g.fillRect(0,0,128,256);g.fillStyle='rgba(150,160,170,0.6)';
+   for(var v=200;v<250;v+=6)g.fillRect(14,v,100,3);
+   g.strokeStyle='#cfd6dc';g.lineWidth=6;g.strokeRect(3,3,122,250);}),
+  depthWrite:false,side:THREE.DoubleSide}),0.98);
+ var dayMat=cMat(new THREE.MeshBasicMaterial({map:canvasTex(64,128,function(g){
+   var rg=g.createRadialGradient(32,64,4,32,64,60);rg.addColorStop(0,'rgba(240,248,255,0.85)');
+   rg.addColorStop(1,'rgba(240,248,255,0)');g.fillStyle=rg;g.fillRect(0,0,64,128);}),
+  blending:THREE.AdditiveBlending,depthWrite:false,transparent:true}),0.45);
+ CHIKAHO_SKY.forEach(function(z){
+  var on=false;for(var i=0;i<pts.length;i++)if(tags[i]==='chikaho'&&Math.abs(pts[i][1]-z)<12&&Math.abs(pts[i][0]-100)<20)on=true;
+  if(!on)return;
+  var well=new THREE.Mesh(new THREE.PlaneGeometry(3.4,8),skyMat);
+  well.rotation.x=Math.PI/2;well.position.set(100,DEPTH+4.55,z);well.renderOrder=10;grp.add(well);
+  var fl=new THREE.Mesh(new THREE.PlaneGeometry(6,12),dayMat);
+  fl.rotation.x=-Math.PI/2;fl.position.set(100,DEPTH+0.26,z+1);fl.renderOrder=8;grp.add(fl);});
  function halfAt(z){var best=null,bd=1e9;
   for(var i=0;i<pts.length;i++){if(tags[i]!=='chikaho')continue;
    var d=Math.abs(pts[i][1]-z)+Math.abs(pts[i][0]-100);if(d<bd){bd=d;best=i;}}
@@ -5269,12 +5323,13 @@ function buildChikahoExits(grp,pts,tags,halfW){
   [-2.3,2.3].forEach(function(o){
    var r=box(6.6,0.08,0.08,wx+ex.side*3.2,DEPTH+2.6,ex.z+o,railMat,9);r.rotation.z=-ex.side*0.55;});
   // exit sign over the opening: yellow number, destination
-  var t=canvasTex(512,128,function(g){g.fillStyle='#1c2430';g.fillRect(0,0,512,128);
-   g.fillStyle='#f2c230';g.fillRect(14,14,100,100);
-   g.fillStyle='#1c2430';g.font='800 76px sans-serif';g.textAlign='center';g.fillText(String(ex.n),64,92);
+  var t=canvasTex(512,128,function(g){g.fillStyle='#14161a';g.fillRect(0,0,512,128);
+   g.fillStyle='#d9e05a';g.font='800 44px sans-serif';g.textAlign='left';g.fillText('出口',18,62);
+   g.font='600 20px sans-serif';g.fillText('Exit',20,96);
+   g.font='800 92px sans-serif';g.fillText(String(ex.n),112,98);
    g.fillStyle='#ffffff';g.textAlign='left';g.font='700 40px sans-serif';
-   g.fillText(ja?'出口':'出口',134,58,360);
-   g.font='600 32px sans-serif';g.fillStyle='#d6e2ee';g.fillText(ja?ex.ja:ex.zh,134,104,364);});
+   g.fillText(ja?'出口':'出口',-999,-999);
+   g.font='700 32px sans-serif';g.fillStyle='#ffffff';g.fillText(ja?ex.ja:ex.zh,224,76,280);});
   plate(5.2,1.3,wx-ex.side*0.05,DEPTH+4.6,ex.z,ry,t);});
  CHIKAHO_DOORS.forEach(function(dr){
   var hw=halfAt(dr.z);if(hw===null)return;
@@ -5352,7 +5407,14 @@ function buildCorridor(dense,segTags){
  var lightMat=cMat(new THREE.MeshBasicMaterial({color:0xffe9c0,
   blending:THREE.AdditiveBlending,depthWrite:false,side:THREE.DoubleSide}),0.32);
  var pillarMat=cMat(new THREE.MeshBasicMaterial({color:0x9a8c74,depthWrite:false}),0.92);
- var chkPillar=cMat(new THREE.MeshBasicMaterial({color:0xe2ddd2,depthWrite:false}),0.94);
+ var chkPillar=cMat(new THREE.MeshBasicMaterial({color:0xebe3d1,depthWrite:false}),0.95);
+ var chkRed=cMat(new THREE.MeshBasicMaterial({color:0xc8262e,depthWrite:false}),0.95);
+ var chkRing=cMat(new THREE.MeshBasicMaterial({color:0x9c9a95,depthWrite:false}),0.95);
+ var chkWraps=['#3e7fbf','#d8553e','#e8c64a','#5aa07a'].map(function(c){
+  return cMat(new THREE.MeshBasicMaterial({map:canvasTex(256,128,function(g){
+   g.fillStyle='#f4f2ec';g.fillRect(0,0,256,128);g.fillStyle=c;g.fillRect(0,10,256,84);
+   g.fillStyle='rgba(255,255,255,0.85)';g.fillRect(20,100,120,8);g.fillRect(20,114,80,6);}),
+   depthWrite:false}),0.95);});
  var chkBench=cMat(new THREE.MeshBasicMaterial({color:0xb08a5e,depthWrite:false}),0.94);
  var pillarDark=cMat(new THREE.MeshBasicMaterial({color:0x3a352c,depthWrite:false}),0.92);
  var pillarBand=cMat(new THREE.MeshBasicMaterial({color:0xe8c25a,
@@ -5372,8 +5434,10 @@ function buildCorridor(dense,segTags){
    idx.map(function(i){return ceilYs[i];}),m.ceil,0.45);
   ceil.renderOrder=8;grp.add(ceil);
   // tactile paving line down one side of the passage
-  var tac=offsetRibbon(rp,rw.map(function(w){return -w+2.3;}),0.85,DEPTH+0.32,tactileMat,2.2);
-  tac.renderOrder=9;grp.add(tac);
+  var tacOffs=m.st.chikaho?[-5.1,5.1]:null;
+  (tacOffs||[null]).forEach(function(to){
+   var tac=offsetRibbon(rp,to===null?rw.map(function(w){return -w+2.3;}):to,0.6,DEPTH+0.32,tactileMat,2.2);
+   tac.renderOrder=9;grp.add(tac);});
   [-1,1].forEach(function(side){
    // wall in chunks, leaving an opening where a ticket gate stands
    var chunk=[],chunkOff=[],chunkCeil=[];
@@ -5391,7 +5455,7 @@ function buildCorridor(dense,segTags){
     chunk.push(p);chunkOff.push(off);chunkCeil.push(ceilYs[idx[wi]]);}
    flush();});
   // twin ceiling light strips, following the width
-  [-0.42,0.42].forEach(function(f){
+  (m.st.chikaho?[]:[-0.42,0.42]).forEach(function(f){
    var strip=offsetRibbon(rp,rw.map(function(w){return w*f;}),0.9,
     idx.map(function(i){return ceilYs[i]-0.35;}),lightMat);
    strip.renderOrder=9;grp.add(strip);});
@@ -5404,8 +5468,15 @@ function buildCorridor(dense,segTags){
     var off=side*(chk?6.4:hw-1.15);
     var pilH=ceilYs[gi2]-DEPTH;
     if(chk){ // round pale column; bench in the rest space every other bay
-     var cp=new THREE.Mesh(new THREE.CylinderGeometry(0.55,0.55,pilH,12),chkPillar);
+     var cp=new THREE.Mesh(new THREE.CylinderGeometry(0.6,0.6,pilH,14),chkPillar);
      cp.position.set(px+nx*off,DEPTH+pilH/2,pz+nz*off);cp.renderOrder=9;grp.add(cp);
+     var rb=new THREE.Mesh(new THREE.CylinderGeometry(0.615,0.615,0.22,14),chkRed);
+     rb.position.set(px+nx*off,DEPTH+pilH*0.72,pz+nz*off);rb.renderOrder=9;grp.add(rb);
+     var ring=new THREE.Mesh(new THREE.CylinderGeometry(0.66,0.66,0.32,14),chkRing);
+     ring.position.set(px+nx*off,DEPTH+0.16,pz+nz*off);ring.renderOrder=9;grp.add(ring);
+     if((j*3+(side>0?1:0))%4===0){ // poster wrap, as on many columns in the photos
+      var wrap=new THREE.Mesh(new THREE.CylinderGeometry(0.62,0.62,2.6,14),chkWraps[(j+(side>0?1:0))%chkWraps.length]);
+      wrap.position.set(px+nx*off,DEPTH+1.9,pz+nz*off);wrap.renderOrder=9;grp.add(wrap);}
      if((j+(side>0?1:0))%2===0&&hw<11){
       var bo=side*8.3,bn=new THREE.Mesh(new THREE.BoxGeometry(0.7,0.45,3.4),chkBench);
       bn.position.set(px+nx*bo,DEPTH+0.45,pz+nz*bo);bn.rotation.y=ang;bn.renderOrder=9;grp.add(bn);}
@@ -5416,8 +5487,9 @@ function buildCorridor(dense,segTags){
     base.position.set(px+nx*off,DEPTH+0.45,pz+nz*off);base.renderOrder=9;grp.add(base);
     var band=new THREE.Mesh(new THREE.BoxGeometry(1.8,0.35,1.8),pillarBand);
     band.position.set(px+nx*off,Math.min(ceilYs[gi2]-0.6,DEPTH+3.9),pz+nz*off);band.renderOrder=9;grp.add(band);});
+   if(!chk){
    var bar=new THREE.Mesh(new THREE.BoxGeometry(hw*2-2,0.35,1.1),lightMat);
-   bar.position.set(px,ceilYs[gi2]-0.7,pz);bar.rotation.y=ang;bar.renderOrder=9;grp.add(bar);
+   bar.position.set(px,ceilYs[gi2]-0.7,pz);bar.rotation.y=ang;bar.renderOrder=9;grp.add(bar);}
    if(m.st.shop&&j%2===0){
     var side2=(j%4===0)?1:-1;
     var blade=new THREE.Mesh(new THREE.PlaneGeometry(1.7,1.05),
@@ -5442,13 +5514,16 @@ function buildCorridor(dense,segTags){
     EXITS.forEach(function(ex){var d=Math.hypot(ex[0]-px,ex[1]-pz);
      if(d<nearED){nearED=d;nearEx=S[ex[2]]||ex[2];}});
     var sub=(nearSt||'')+(nearEx?'　'+nearEx:'');
-    var gsW=Math.min(5.6,hw*0.8);
-    var gs=new THREE.Mesh(new THREE.PlaneGeometry(gsW,gsW/6.4),
-     cMat(new THREE.MeshBasicMaterial({map:guideSignTex(segName,sub,'up'),
+    var gsW=chk?hw*2-1.2:Math.min(5.6,hw*0.8);
+    var gs=new THREE.Mesh(new THREE.PlaneGeometry(gsW,chk?1.15:gsW/6.4),
+     cMat(new THREE.MeshBasicMaterial({map:chk?chikahoSignTex(dz>0?(CFG.lang==='ja'?'大通・すすきの':'大通・薄野'):(CFG.lang==='ja'?'札幌駅':'札幌站'),nearEx||''):guideSignTex(segName,sub,'up'),
       depthWrite:false,side:THREE.FrontSide}),0.96));
-    gs.position.set(px,DEPTH+3.05,pz);gs.rotation.y=ang+Math.PI;gs.renderOrder=10;
+    gs.position.set(px,DEPTH+(chk?3.75:3.05),pz);gs.rotation.y=ang+Math.PI;gs.renderOrder=10;
     gs.material.depthTest=true;grp.add(gs);
-    var gs2=new THREE.Mesh(gs.geometry,gs.material);
+    var gs2=new THREE.Mesh(gs.geometry,chk?cMat(new THREE.MeshBasicMaterial({
+      map:chikahoSignTex(dz>0?(CFG.lang==='ja'?'札幌駅':'札幌站'):(CFG.lang==='ja'?'大通・すすきの':'大通・薄野'),nearEx||''),
+      depthWrite:false,side:THREE.FrontSide}),0.96):gs.material);
+    if(chk)gs2.material.depthTest=true;
     gs2.position.copy(gs.position);gs2.rotation.y=ang;gs2.renderOrder=10;
     grp.add(gs2);
     [-1.9,1.9].forEach(function(off){
