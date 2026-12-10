@@ -5205,6 +5205,75 @@ function buildChikahoPlazas(grp,pts,tags){
   for(var e=0;e<3;e++)[-1,1].forEach(function(side){
    box(3.4,0.45,0.7,x0+side*7.5,DEPTH+0.45,z0-14+e*14,wood);});
  });}
+// Chi-ka-ho exits and the buildings connected directly underground,
+// from a walk-through guide (johnny88.jp, 2020) and building addresses.
+// Only exits whose corner is known are drawn: Kita-3 crossing 1 (NE,
+// Daido Seimei Bldg / miredo), 3 (SE, sitatte side), 4 (SW, beside
+// Akarenga Terrace); Kita-2 crossing 7 (SE, Kita-1 Nishi-3 side),
+// 8 (SW, Grand Hotel); Kita-1 crossing 9 (NE, Clock Tower / City Hall),
+// 10 (NW, North Plaza). side -1 = west wall, +1 = east wall.
+var CHIKAHO_EXITS=[
+ {n:1,z:-514,side:1,ja:'大同生命ビル miredo',zh:'大同生命大樓 miredo'},
+ {n:3,z:-486,side:1,ja:'sitatte sapporo方面',zh:'sitatte sapporo方向'},
+ {n:4,z:-486,side:-1,ja:'北3条広場・赤れんが庁舎',zh:'北3條廣場・紅磚廳舍'},
+ {n:7,z:-356,side:1,ja:'北1条西3丁目',zh:'北1條西3丁目'},
+ {n:8,z:-356,side:-1,ja:'札幌グランドホテル',zh:'札幌格蘭大飯店'},
+ {n:9,z:-254,side:1,ja:'時計台・市役所',zh:'鐘樓・市政府'},
+ {n:10,z:-254,side:-1,ja:'札幌ノースプラザ',zh:'札幌North Plaza'}];
+var CHIKAHO_DOORS=[ // building entrances off the passage (direct links)
+ {z:-540,side:-1,ja:'日本生命札幌ビル',zh:'日本生命札幌大樓'},
+ {z:-530,side:1,ja:'大同生命札幌ビル miredo',zh:'大同生命札幌大樓 miredo'},
+ {z:-462,side:1,ja:'sitatte sapporo',zh:'sitatte sapporo'},
+ {z:-462,side:-1,ja:'赤れんがテラス',zh:'紅磚露台'},
+ {z:-340,side:-1,ja:'札幌グランドホテル',zh:'札幌格蘭大飯店'},
+ {z:-270,side:-1,ja:'札幌ノースプラザ',zh:'札幌North Plaza'}];
+function buildChikahoExits(grp,pts,tags,halfW){
+ var ja=CFG.lang==='ja';
+ function halfAt(z){var best=null,bd=1e9;
+  for(var i=0;i<pts.length;i++){if(tags[i]!=='chikaho')continue;
+   var d=Math.abs(pts[i][1]-z)+Math.abs(pts[i][0]-100);if(d<bd){bd=d;best=i;}}
+  return best===null||bd>14?null:halfW[best];}
+ var dark=cMat(new THREE.MeshBasicMaterial({color:0x3a3a3c,depthWrite:false,side:THREE.DoubleSide}),0.95);
+ var stepMat=cMat(new THREE.MeshBasicMaterial({color:0xcfc9bc,depthWrite:false}),0.95);
+ var railMat=cMat(new THREE.MeshBasicMaterial({color:0x8e8c88,depthWrite:false}),0.95);
+ var glass=cMat(new THREE.MeshBasicMaterial({color:0xbfd8e6,depthWrite:false,side:THREE.DoubleSide}),0.45);
+ var lobby=cMat(new THREE.MeshBasicMaterial({color:0xf4e2c0,depthWrite:false,side:THREE.DoubleSide}),0.9);
+ function box(w,h,d,x,y,z,mat,ord){var m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat);
+  m.position.set(x,y,z);m.renderOrder=ord||9;grp.add(m);return m;}
+ function plate(w,h,x,y,z,ry,tex){
+  var m=new THREE.Mesh(new THREE.PlaneGeometry(w,h),cMat(new THREE.MeshBasicMaterial({map:tex,
+   depthWrite:false,side:THREE.FrontSide}),0.98));
+  m.position.set(x,y,z);m.rotation.y=ry;m.renderOrder=11;grp.add(m);return m;}
+ CHIKAHO_EXITS.forEach(function(ex){
+  var hw=halfAt(ex.z);if(hw===null)return;
+  var wx=100+ex.side*(hw+0.3),ry=ex.side>0?-Math.PI/2:Math.PI/2;
+  // opening in the wall with stairs rising away from the passage
+  box(0.2,4.2,5.2,wx+ex.side*0.15,DEPTH+2.1,ex.z,dark,8);
+  for(var k=0;k<7;k++)box(1.0,0.28,4.4,wx+ex.side*(0.6+k*0.9),DEPTH+0.2+k*0.55,ex.z,stepMat,9);
+  [-2.3,2.3].forEach(function(o){
+   var r=box(6.6,0.08,0.08,wx+ex.side*3.2,DEPTH+2.6,ex.z+o,railMat,9);r.rotation.z=-ex.side*0.55;});
+  // exit sign over the opening: yellow number, destination
+  var t=canvasTex(512,128,function(g){g.fillStyle='#1c2430';g.fillRect(0,0,512,128);
+   g.fillStyle='#f2c230';g.fillRect(14,14,100,100);
+   g.fillStyle='#1c2430';g.font='800 76px sans-serif';g.textAlign='center';g.fillText(String(ex.n),64,92);
+   g.fillStyle='#ffffff';g.textAlign='left';g.font='700 40px sans-serif';
+   g.fillText(ja?'出口':'出口',134,58,360);
+   g.font='600 32px sans-serif';g.fillStyle='#d6e2ee';g.fillText(ja?ex.ja:ex.zh,134,104,364);});
+  plate(5.2,1.3,wx-ex.side*0.05,DEPTH+4.6,ex.z,ry,t);});
+ CHIKAHO_DOORS.forEach(function(dr){
+  var hw=halfAt(dr.z);if(hw===null)return;
+  var wx=100+dr.side*(hw+0.3),ry=dr.side>0?-Math.PI/2:Math.PI/2;
+  // lit lobby behind a row of glass doors
+  box(0.1,3.2,7.2,wx+dr.side*2.4,DEPTH+1.6,dr.z,lobby,8);
+  for(var d=-1;d<=1;d++){
+   var gl=new THREE.Mesh(new THREE.PlaneGeometry(2.2,2.9),glass);
+   gl.position.set(wx,DEPTH+1.45,dr.z+d*2.35);gl.rotation.y=ry;gl.renderOrder=10;grp.add(gl);
+   box(0.12,3.0,0.12,wx,DEPTH+1.5,dr.z+d*2.35+1.17,railMat,10);}
+  var t=canvasTex(512,96,function(g){g.fillStyle='#2a2622';g.fillRect(0,0,512,96);
+   g.fillStyle='#f4ecd8';g.font='700 44px sans-serif';g.textAlign='center';
+   g.fillText(ja?dr.ja:dr.zh,256,52,480);
+   g.font='600 24px sans-serif';g.fillStyle='#e8c25a';g.fillText(ja?'地下直結':'地下直通',256,84);});
+  plate(6.4,1.2,wx-dr.side*0.05,DEPTH+3.6,dr.z,ry,t);});}
 function buildCorridor(dense,segTags){
  var grp=new THREE.Group();
  var ceilY=DEPTH+4.6; // real passage ceiling height, below street level
@@ -5372,6 +5441,7 @@ function buildCorridor(dense,segTags){
      rod.position.set(px+nx*off,DEPTH+3.68+rodH/2,pz+nz*off);rod.renderOrder=9;grp.add(rod);});}
   }});
  buildChikahoPlazas(grp,pts,tags);
+ buildChikahoExits(grp,pts,tags,halfW);
  buildEntrances(grp,pts);
  buildGates(grp,pts);
  buildDeptEntrances(grp,pts);
