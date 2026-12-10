@@ -89,7 +89,7 @@ var FACILITY_LABELS=[ // [x,y,z,text] shown only when zoomed in; real positions
  [124,120,152,'moyuk SAPPORO'],[-40,22,145,'狸小路商店街'],
  [132,26,-394,'時計台'],[10,42,-978,'ステラプレイス'],[-170,42,-978,'大丸'],[25,88,425,'COCONO SUSUKINO'],
  [15,46,240,'MEGAドン・キホーテ狸小路本店'],[190,46,470,'ドン・キホーテすすきの店'],
- [-327,42,-546,'赤れんが庁舎'],[-419,62,-586,'北海道庁'],[65,18,-224,'大通公園 噴水'],[435,16,-176,'創成川公園'],[-1080,16,-380,'大通公園西12丁目 バラ園'],
+ [-327,42,-546,'赤れんが庁舎'],[-419,62,-586,'北海道庁'],[65,18,-224,'大通公園 噴水'],[412,16,-176,'創成川公園'],[-1080,16,-380,'大通公園西12丁目 バラ園'],
  [162,16,393,'薄野交番'],[346,16,-255,'大通交番'],[-173,16,-863,'札幌駅前交番'],[-307,16,343,'南三条交番'],
  [46,32,1411,'豊平館'],[24,34,1628,'Kitara'],[36,22,1520,'札幌市天文台'],[196,16,1433,'菖蒲池'],
  [293,40,115,'ベガスベガス'],[36,38,160,'ベガスベガス狸小路店'],[244,44,-885,'ベガスベガス札幌店'],
@@ -916,10 +916,10 @@ function osmPolygon(pts,color,op,y,order){
   var m=new THREE.Mesh(geo,new THREE.MeshBasicMaterial({color:color,
    transparent:true,opacity:op,depthWrite:false,side:THREE.DoubleSide}));
   m.renderOrder=order;scene.add(m);return m;}
- strip(30,0.55,0x9db8a4,0.85,3);      // green banks / promenade ground
- strip(23,0.75,0xe6edf4,0.9,3);       // snow-cleared promenades
- strip(11,0.95,0x4a86b8,0.96,4);      // water (real width about 10-15m)
- strip(8,1.1,0x6aa8d4,0.9,4);         // lighter centre flow
+ strip(30,0.55,0x8a8a6a,0.92,5);       // green banks / promenade ground
+ strip(23,0.75,0xdfe8f0,0.92,5);      // snow-cleared promenades
+ strip(7,0.95,0x23485e,0.97,6);       // water (real width about 10m)
+ strip(3.5,1.1,0x3a6a86,0.9,6);         // lighter centre flow
  // bridges where avenues cross the river
  // real bridges from OSM (北五条橋・北四条橋・北三条橋・北二条橋・
  // 北大通橋・南大通橋・創成橋・南二条橋・南三条橋・月寒通・南五条橋・鴨江橋)
@@ -947,10 +947,10 @@ function osmPolygon(pts,color,op,y,order){
  // embankment walls, railings, lilac shrubs, benches, lamps and the
  // block sculptures named in the official park map. Outside this
  // range the river stays a plain channel between the avenues.
- var paveMat=new THREE.MeshLambertMaterial({color:0xb08d5f,transparent:true,opacity:0.96,depthWrite:false});
- var wallMat=new THREE.MeshLambertMaterial({color:0x5d666e,transparent:true,opacity:0.97,depthWrite:false});
+ var paveMat=new THREE.MeshLambertMaterial({color:0xa89880,transparent:true,opacity:0.96,depthWrite:false});
+ var wallMat=new THREE.MeshLambertMaterial({color:0x6e767e,transparent:true,opacity:0.97,depthWrite:false});
  var railMat=new THREE.MeshLambertMaterial({color:0x3a444e,transparent:true,opacity:0.97,depthWrite:false});
- var lilacMat=new THREE.MeshLambertMaterial({color:0x35543c,transparent:true,opacity:0.95,depthWrite:false});
+ var lilacMat=new THREE.MeshLambertMaterial({color:0x24402c,transparent:true,opacity:0.95,depthWrite:false});
  var benchMat=new THREE.MeshLambertMaterial({color:0x7a5c42,transparent:true,opacity:0.97,depthWrite:false});
  var lampMat2=new THREE.MeshBasicMaterial({color:0xffe2b0,transparent:true,opacity:0.95,depthWrite:false});
  function riverAt(z){
@@ -965,22 +965,29 @@ function osmPolygon(pts,color,op,y,order){
   var nx=Math.cos(ra),nz=-Math.sin(ra);
   [-1,1].forEach(function(sd){
    // promenade paving + stone wall down to the water + railing
-   batchAdd('box',paveMat,4,null,rx+nx*sd*11,1.3,pz+nz*sd*11,12.5,0.9,14.5,0,ra,0);
-   batchAdd('box',wallMat,5,null,rx+nx*sd*6.2,0.9,pz+nz*sd*6.2,1.6,2.6,14.5,0,ra,0);
-   batchAdd('box',railMat,6,null,rx+nx*sd*7.4,3.1,pz+nz*sd*7.4,0.55,0.55,14.5,0,ra,0);
-   batchAdd('box',lilacMat,5,null,rx+nx*sd*17.6,2.0,pz+nz*sd*17.6,2.2,2.6,14.5,0,ra,0);
+   batchAdd('box',paveMat,6,null,rx+nx*sd*11,1.45,pz+nz*sd*11,13.5,1.1,14.5,0,ra,0);
+   batchAdd('box',wallMat,7,null,rx+nx*sd*6.2,1.0,pz+nz*sd*6.2,1.8,3.0,14.5,0,ra,0);
+   batchAdd('box',railMat,7,null,rx+nx*sd*7.4,3.4,pz+nz*sd*7.4,0.6,0.6,14.5,0,ra,0);
+   batchAdd('box',lilacMat,7,null,rx+nx*sd*17.8,2.4,pz+nz*sd*17.8,3.2,3.8,14.5,0,ra,0);
    if(((pz+405)/14)%2===0)
     batchAdd('box',railMat,6,null,rx+nx*sd*7.4,2.2,pz+nz*sd*7.4,0.4,1.6,0.4,0,ra,0);
    // lilac shrubs + snow caps along the outer edge
    if(((pz+405)/14)%3===0){
-    batchAdd('ico',lilacMat,5,null,rx+nx*sd*15.5,2.8,pz+nz*sd*15.5,3.6,2.4,3.6);
+    batchAdd('ico',lilacMat,7,null,rx+nx*sd*15.5,3.2,pz+nz*sd*15.5,4.4,3.0,4.4);
     batchAdd('ico',_snowCapMat,6,null,rx+nx*sd*15.5,4.4,pz+nz*sd*15.5,2.6,1.0,2.6);}
    // benches facing the water, lamps between them
    if(((pz+405)/14)%6===2)
-    batchAdd('box',benchMat,6,null,rx+nx*sd*12.5,2.1,pz+nz*sd*12.5,2.4,1.0,7.0,0,ra,0);
+    batchAdd('box',benchMat,7,null,rx+nx*sd*12.5,2.3,pz+nz*sd*12.5,2.8,1.2,8.0,0,ra,0);
    if(((pz+405)/14)%6===5){
     batchAdd('box',railMat,6,null,rx+nx*sd*14,5.2,pz+nz*sd*14,0.45,7.5,0.45);
-    batchAdd('sph86',lampMat2,7,null,rx+nx*sd*14,9.4,pz+nz*sd*14,1.9,1.9,1.9);}});}
+    batchAdd('sph86',lampMat2,8,null,rx+nx*sd*14,9.4,pz+nz*sd*14,2.4,2.4,2.4);}});}
+ // spruce rows on both banks inside the park: bare winter branches
+ // alone vanish at overview distance, the dark crowns mark the park
+ for(var tz=-392;tz<=292;tz+=28){
+  var tp=riverAt(tz),tnx=Math.cos(tp[1]),tnz=-Math.sin(tp[1]);
+  [-1,1].forEach(function(sd){
+   winterTree(scene,tp[0]+tnx*sd*15,tz+tnz*sd*15,
+    11+((tz/28+sd+40)%4),tz*3+sd*17,true);});}
  // block sculptures / monuments (official park map, by block):
  // abstract stone forms, no invented detail
  function sculpture(z,sd,h,mat){
@@ -990,7 +997,7 @@ function osmPolygon(pts,color,op,y,order){
   batchAdd('ico',mat||wallMat,6,null,x,2.2+h/2,zz,3.4,h/2,3.4);}
  sculpture(250,-1,4.5);          // SASABUNE / invisible bridge, Minami 3-4
  sculpture(250,1,4.5);
- sculpture(120,1,5.5);           // Seitan, Minami 2-3
+ sculpture(120,1,5.5,new THREE.MeshLambertMaterial({color:0xf2eee6,transparent:true,opacity:0.97,depthWrite:false})); // Seitan white marble
  sculpture(-15,-1,6.5);          // Tenpi A, Minami 1-2
  sculpture(-60,1,6.5);           // Tenpi B
  sculpture(-140,1,5.0);          // Otomo Kametaro statue / Kaitaku plaza
@@ -999,10 +1006,11 @@ function osmPolygon(pts,color,op,y,order){
  // Tanuki Nijo plaza: paved event square on the east bank, Minami 2-3
  (function(){
   var rp=riverAt(115);
-  batchAdd('box',new THREE.MeshLambertMaterial({color:0x9a4a38,transparent:true,opacity:0.97,depthWrite:false}),
-   4,null,rp[0]+30,1.35,115,34,0.9,86,0,rp[1],0);
-  for(var i=0;i<6;i++)
-   batchAdd('ico',lilacMat,5,null,rp[0]+44,2.4,80+i*14,2.8,1.8,2.8);})();
+  batchAdd('box',new THREE.MeshLambertMaterial({color:0xc4b096,transparent:true,opacity:0.97,depthWrite:false}),
+   7,null,rp[0],1.7,115,34,1.1,56,0,rp[1],0);
+  for(var i=0;i<6;i++){
+   batchAdd('ico',lilacMat,7,null,rp[0]-14,2.8,92+i*10,3.0,2.0,3.0);
+   batchAdd('ico',lilacMat,7,null,rp[0]+14,2.8,92+i*10,3.0,2.0,3.0);}})();
  // Sosei Bridge (Minami 1): stone arch form restored to the 1910 look,
  // red-brick Kaitaku plaza on the east bank
  (function(){
@@ -2976,13 +2984,14 @@ function signPlane(text,w,h,x,y,z,ry,bg,fg){
  })();
  // --- Landmarks requested 2026-12-10, positions/sizes from OSM
  // footprints, heights/floors from official and reference pages.
- function lmBuilding(w,h,d,x,z,base,win,cols,rows,sign,signBg,signFg){
+ function lmBuilding(w,h,d,x,z,base,win,cols,rows,sign,signBg,signFg,y0){
+  y0=y0||0;
   var tex=facadeTex(w,h,base,win,cols,rows,0.5);
-  texBox(w,h,d,x,h/2,z,tex,0x4c5864);
-  lmBox(w+2,1.4,d+2,x,h+0.7,z,0xdfe7ef,0.9);
+  texBox(w,h,d,x,y0+h/2,z,tex,0x4c5864);
+  lmBox(w+2,1.4,d+2,x,y0+h+0.7,z,0xdfe7ef,0.9);
   if(sign){
-   signPlane(sign,Math.min(w*0.7,52),7.5,x-0.183*(d/2+0.5),h-5,z-0.983*(d/2+0.5),Math.PI+0.184,signBg,signFg);
-   signPlane(sign,Math.min(d*0.6,40),7.5,x+0.983*(w/2+0.5),h-5,z-0.183*(w/2+0.5),Math.PI/2+0.184,signBg,signFg);}}
+   signPlane(sign,Math.min(w*0.7,52),7.5,x-0.183*(d/2+0.5),y0+h-5,z-0.983*(d/2+0.5),Math.PI+0.184,signBg,signFg);
+   signPlane(sign,Math.min(d*0.6,40),7.5,x+0.983*(w/2+0.5),y0+h-5,z-0.183*(w/2+0.5),Math.PI/2+0.184,signBg,signFg);}}
  var ja=CFG.lang==='ja';
  // Vegas Vegas: Tanukikoji 2-chome (Kinshikan 1-4F), Tanukikoji
  // store in Sapporo Nanairo (Minami 2 Nishi 4), Sapporo store
@@ -3072,7 +3081,8 @@ function signPlane(text,w,h,x,y,z,ry,bg,fg){
  lmBuilding(48,28,44,244,-812,'#b0a89c','rgba(44,58,72,0.92)',12,7,ja?'共済ホール':'KYOSAI HALL','#24303c','#ffffff');
  // Hotel Monterey Edelhof Sapporo / Maruito Sapporo Building
  // (Kita 2 Nishi 1, 22F, 93.81m, hotel 12-22F, Vienna theme)
- lmBuilding(58,94,52,290,-603,'#c9bda6','rgba(44,58,72,0.92)',12,22,ja?'ホテルモントレエーデルホフ札幌':'HOTEL MONTEREY EDELHOF','#3c3430','#f4ead8');
+ lmBuilding(58,48,52,290,-603,'#cfc8ba','rgba(44,58,72,0.92)',12,11,null,'#3c3430','#f4ead8');
+ lmBuilding(44,46,40,284,-609,'#d8d0c0','rgba(44,58,72,0.92)',10,11,ja?'ホテルモントレエーデルホフ札幌':'HOTEL MONTEREY EDELHOF','#3c3430','#f4ead8',48);
  // Sapporo City Hall (Kita 1 Nishi 2, 19F, 84.86m, 1971, brown,
  // 19F observation corridor)
  lmBuilding(72,85,58,244,-419,'#8a6a52','rgba(44,58,72,0.92)',16,19,ja?'札幌市役所':'SAPPORO CITY HALL','#3c3430','#f4ead8');
@@ -5541,7 +5551,7 @@ function updateLabels(){
    if(exitFade<=0.01||corridorFade>0.6){l.el.style.display='none';return;}
    l.el.style.opacity=(exitFade*labelDim).toFixed(2);}
   else if(isFac){
-   var facFade=Math.max(0,Math.min(1,(900-orbit.dist)/300));
+   var facFade=Math.max(0,Math.min(1,(760-orbit.dist)/260));
    if(facFade<=0.01||corridorFade>0.6){l.el.style.display='none';return;}
    l.el.style.opacity=(facFade*labelDim).toFixed(2);}
   else if(isArea){
@@ -5570,7 +5580,7 @@ function updateLabels(){
    if(txt===t2||(txt.length>=3&&t2.indexOf(txt)>=0)||(t2.length>=3&&txt.indexOf(t2)>=0)){
     c.l.el.style.display='none';return;}}
   for(var i=0;i<placed.length;i++){var q=placed[i];
-   if(Math.abs(c.sx-q.sx)<(c.w+q.w)/2+22&&Math.abs(c.sy-q.sy)<(c.h+q.h)/2+12){
+   if(Math.abs(c.sx-q.sx)<(c.w+q.w)/2+36&&Math.abs(c.sy-q.sy)<(c.h+q.h)/2+20){
     c.l.el.style.display='none';return;}}
   seenText.push(txt);
   placed.push(c);
