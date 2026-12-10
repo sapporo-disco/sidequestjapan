@@ -524,7 +524,7 @@ function hotelDims(look){
 // the pin sits on the landmark. h = height, w/d = landmark footprint.
 var LANDMARK_HOTEL={stream:{h:79,w:66,d:54},parkHotel:{h:42,w:84,d:96},
  intercontinental:{h:60,w:72,d:44},grand:{h:58,w:44,d:40},
- monterey:{h:94,w:58,d:52},newotani:{h:46,w:50,d:70},fairfield:{h:46,w:56,d:44},tokurei:{h:50,w:112,d:48},nikko:{h:173,w:60,d:60},cross:{h:72,w:44,d:40},resol:{h:46,w:46,d:34},mercure:{h:52,w:52,d:40},granbell:{h:44,w:48,d:38}};
+ monterey:{h:94,w:58,d:52},newotani:{h:46,w:50,d:70},fairfield:{h:46,w:56,d:44},tokurei:{h:50,w:112,d:48},nikko:{h:173,w:60,d:60},cross:{h:72,w:44,d:40},resol:{h:46,w:46,d:34},mercure:{h:52,w:52,d:40},granbell:{h:44,w:48,d:38},gracery:{h:69,w:52,d:47},mitsui:{h:46,w:44,d:36},keio:{h:85,w:64,d:48},forza:{h:62,w:34,d:34},ana:{h:86,w:44,d:40}};
 function makeHotelBuilding(dest){
  // Drawn permanently as part of a landmark: no second body.
  if(LANDMARK_HOTEL[dest.id]){dest._h=LANDMARK_HOTEL[dest.id].h;return new THREE.Group();}
@@ -1136,7 +1136,7 @@ function buildingMaterial(isRoof){
     [345,1235,64,46],[412,1232,54,64],[132,-394,27,26],
     [293,115,34,34],[36,160,32,32],[244,-885,42,38],[32,-859,26,56],
     [95,-845,62,46],[240,-600,44,50],[-136,-545,58,104],[-165,-666,62,104],
-    [-309,-925,54,34],[-297,-854,50,95],[-77,445,64,52],[58,-562,36,74],[-168,-60,38,48],[285,385,42,54],[318,443,40,46],[-306,-784,58,74],[-100,-355,52,62],[-185,-350,40,30],
+    [-309,-925,54,34],[-297,-854,50,95],[-77,445,64,52],[58,-562,36,74],[-168,-60,38,48],[285,385,42,54],[318,443,40,46],[-448,-864,38,48],[-570,-838,52,87],[75,-695,30,64],[270,-731,38,88],[-306,-784,58,74],[-100,-355,52,62],[-185,-350,40,30],
     [-75,-65,48,30],[165,530,32,36],[254,311,34,36],[561,197,42,50],[282,-461,72,135],[288,-363,50,24],[244,-812,36,32],[290,-603,42,98],[244,-419,48,89],
     [-37,-633,34,62],[-25,-564,36,61],[-132,-692,34,62],[-201,-801,38,71],[0,-805,82,70]].map(function(z){return new THREE.Vector4(z[0],z[1],z[2],z[3]);})},
    uFogNear:{value:2200},uFogFar:{value:5600}},
@@ -1149,7 +1149,7 @@ function buildingMaterial(isRoof){
    ' gl_Position=projectionMatrix*mv;}'].join('\n'),
   fragmentShader:[
    'precision highp float;',
-   'uniform float uOpacity;uniform float uRoof;uniform float uDetail;uniform float uFogNear;uniform float uFogFar;uniform vec4 uHotel;uniform vec4 uZones[49];',
+   'uniform float uOpacity;uniform float uRoof;uniform float uDetail;uniform float uFogNear;uniform float uFogFar;uniform vec4 uHotel;uniform vec4 uZones[53];',
    'varying vec3 vW;varying vec3 vC;varying float vDepth;',
    'float hash(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}',
    'void main(){',
@@ -1157,7 +1157,7 @@ function buildingMaterial(isRoof){
    ' float plx=0.9831*vW.x-0.1830*(vW.z+176.0);',
    ' float plz=0.1830*vW.x+0.9831*(vW.z+176.0);',
    ' if(plx>-1190.0&&plx<322.0&&abs(plz)<37.0)discard;', // Odori Park: no buildings in the park (TV Tower at plx~360 kept)
-   ' for(int zi=0;zi<49;zi++){vec4 zn=uZones[zi];',
+   ' for(int zi=0;zi<53;zi++){vec4 zn=uZones[zi];',
    '  if(vW.y<zn.w+2.0&&distance(vW.xz,zn.xy)<zn.z)discard;}',
    ' vec3 n=normalize(cross(dFdx(vW),dFdy(vW)));',
    ' if(dot(n,cameraPosition-vW)<0.0)n=-n;',
@@ -3931,6 +3931,22 @@ function gridP(cx,cz,lx,lz){
  // pale piers and dark window bands over a black podium.
  hotelBlock(318,443,48,38,44,'fins','#d8d2c6','#2e3238',
   'GRANBELL HOTEL','#1e2226','#cfe4ff',8);
+ // Mitsui Garden Hotel Sapporo (Kita 5 Nishi 6, 14F): white
+ // tile with brown accents, gate-like brick entrance.
+ hotelBlock(-448,-864,44,36,46,'grid','#ece8e0','#7a5a44',
+  ja?'三井ガーデンホテル札幌':'MITSUI GARDEN HOTEL','#5c4632','#ffffff',8);
+ // Keio Plaza Hotel Sapporo (Kita 5 Nishi 7, 23F, 85m): brown
+ // tower over a wide podium, porte-cochere entrance.
+ hotelBlock(-570,-838,64,48,85,'grid','#8a6a52','#2e4a6b',
+  ja?'京王プラザホテル札幌':'KEIO PLAZA HOTEL','#2e4a6b','#ffffff',12);
+ // Hotel Forza Sapporo Ekimae (Kita 3 Nishi 2, 19F): white
+ // finned tower on Ekimae-dori.
+ hotelBlock(75,-695,34,34,62,'fins','#f2f2ee','#2b2b2b',
+  ja?'ホテルフォルツァ札幌駅前':'HOTEL FORZA','#2b2b2b','#ffffff',8);
+ // ANA Crowne Plaza Sapporo (Kita 3 Nishi 1, 26F): dark glass
+ // tower, red ANA sign.
+ hotelBlock(270,-731,44,40,86,'darkgrid','#3d4a57','#c8102e',
+  'ANA CROWNE PLAZA','#26303a','#ffffff',10);
  // Asti 45 (Kita 4 Nishi 5, 16F, 70m, 1988)
  // ASTY45, from photos: a blue glass tower beside a white
  // horizontal-band tower, over a brown podium signed ASTY45
