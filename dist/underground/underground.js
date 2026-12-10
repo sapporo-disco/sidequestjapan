@@ -7567,8 +7567,45 @@ function buildCorridor(dense,segTags){
  if(Math.hypot(pts[0][0]-N.jr[0],pts[0][1]-N.jr[1])<3)buildJrConcourse(grp);
  buildEntrances(grp,pts);
  buildGates(grp,pts);
+ buildTohoOdori(grp,pts,tags);
  buildDeptEntrances(grp,pts);
  return grp;}
+// Toho Line Odori station, per the official Odori station map: from the
+// east part of Aurora Town (B1) stairs and an escalator go down past the
+// Tozai B2 passage to the Toho gates on B3 (platform B4).
+function buildTohoOdori(grp,pts,tags){
+ var a1=N.aurora1;
+ if(!pts.some(function(q){return Math.hypot(q[0]-a1[0],q[1]-a1[1])<45;}))return;
+ var ja=CFG.lang==='ja',g=new THREE.Group();g.position.set(a1[0]-22,0,a1[1]);grp.add(g);
+ function M(c,o){return cMat(new THREE.MeshBasicMaterial({color:c,depthWrite:false,side:THREE.DoubleSide}),o||0.95);}
+ function box(w,h,d,x,y,z,mat,ord){var m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat);
+  m.position.set(x,y,z);m.renderOrder=ord||9;g.add(m);return m;}
+ function plate(w,h,x,y,z,ry,tex){var m=new THREE.Mesh(new THREE.PlaneGeometry(w,h),
+  cMat(new THREE.MeshBasicMaterial({map:tex,depthWrite:false,side:THREE.FrontSide}),0.98));
+  m.position.set(x,y,z);m.rotation.y=ry;m.renderOrder=11;g.add(m);return m;}
+ function tex(main,sub,col,arrow){return canvasTex(1024,160,function(c,w,h){
+  c.fillStyle='#16202c';c.fillRect(0,0,w,h);c.fillStyle=col;c.fillRect(0,0,24,h);
+  c.textBaseline='middle';c.fillStyle='#ffffff';c.font='800 60px sans-serif';
+  c.fillText(main+(arrow||''),52,62,930);
+  if(sub){c.font='600 30px sans-serif';c.fillStyle='#c7d0da';c.fillText(sub,52,124,930);}});}
+ var dark=M(0x232e3a),step=M(0xcfc9bc),rail=M(0x8a8f96),blue=M(0x3a7bd5),esc=M(0x9aa3ab);
+ var zw=-6.6; // north wall of the Aurora Town passage
+ // opening in the north wall with a blue Toho band above it
+ box(10,4.2,0.2,0,DEPTH+2.1,zw-0.1,dark,8);
+ box(10.4,0.35,0.22,0,DEPTH+4.35,zw+0.05,blue,10);
+ // stairs (west half) and escalator (east half) going down to the north
+ for(var k=0;k<12;k++)box(4.4,0.2,1.0,-2.6,DEPTH+0.1-k*0.45,zw-0.6-k*0.9,step,9);
+ var e=box(4.0,0.25,12.5,2.6,DEPTH-2.6,zw-6.2,esc,9);e.rotation.x=-0.43;
+ [-4.9,-0.3,0.3,4.9].forEach(function(x){var r=box(0.12,0.9,12.5,x,DEPTH-2.0,zw-6.2,rail,9);r.rotation.x=-0.43;});
+ plate(9.6,1.5,0,DEPTH+3.5,zw+0.16,0,
+  tex(ja?'東豊線 改札口（地下3階）':'東豐線 剪票口（地下3樓）',ja?'Toho Line · さっぽろ・栄町 / 福住 方面':'Toho Line · 往札幌・榮町 / 福住','#3a7bd5',' ↓'));
+ // hanging signs across the passage, one face for each walking direction
+ [[-26,ja?'東豊線のりば この先左':'東豐線月台 前方左側'],[26,ja?'東豊線のりば この先右':'東豐線月台 前方右側']].forEach(function(sg){
+  var x=sg[0],face=x<0?-Math.PI/2:Math.PI/2;
+  box(0.2,1.2,9,x,DEPTH+3.6,0,dark,9);
+  plate(9,1.15,x+(x<0?-0.12:0.12),DEPTH+3.6,0,face,tex(sg[1],'Toho Line · B3','#3a7bd5'));});
+ plate(6,0.95,12,DEPTH+3.6,zw+0.16,0,
+  tex(ja?'東西線 バスセンター前方面':'東西線 往巴士中心前','Tozai Line · B2','#e8862e',' ↓'));}
 // White direction triangles laid on the red route band, in travel order
 // (index order = arc order, so setReveal can uncover them progressively).
 function routeChevrons(dense,step,y,w,len){
