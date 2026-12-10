@@ -1201,6 +1201,20 @@ fetch('/sky/plateau2.bin').then(function(r){return r.arrayBuffer();}).then(funct
 
 // roads (city2): asphalt ribbons with snowy shoulders, streetlights, car lights
 var carSegs=[],carPts=null,carData=[],roadGraph=null;
+var TRAMS=[];
+window.__UG_TRAMS=function(){return TRAMS;}; // for headless checks
+function updateTrams(dt){
+ TRAMS.forEach(function(c){
+  if(c.wait>0){c.wait-=dt;}
+  else{
+   c.s+=c.dir*7*dt;
+   if(c.s<=0||c.s>=c.total){c.s=Math.max(0,Math.min(c.total,c.s));c.dir*=-1;c.wait=12;c.lastStop=-1;}
+   for(var k=0;k<c.stops.length;k++){
+    if(k!==c.lastStop&&Math.abs(c.s-c.stops[k])<0.6){c.wait=15;c.lastStop=k;c.s=c.stops[k];break;}}}
+  var i=1;while(i<c.lens.length-1&&c.lens[i]<c.s)i++;
+  var a=c.pts[i-1],b=c.pts[i],seg=c.lens[i]-c.lens[i-1]||1,f=(c.s-c.lens[i-1])/seg;
+  c.g.position.set(a[0]+(b[0]-a[0])*f,0.15,a[1]+(b[1]-a[1])*f);
+  c.g.rotation.y=Math.atan2((b[0]-a[0])*c.dir,(b[1]-a[1])*c.dir);});}
 fetch('/underground/fill_buildings.json').then(function(r){return r.json();})
  .then(function(extra){fillExtra=extra;buildCollisionGrid();tryFillBuildings();})
  .catch(function(){fillExtra=[];buildCollisionGrid();tryFillBuildings();});
@@ -1378,6 +1392,122 @@ fetch('/sky/city2.json').then(function(r){return r.json();}).then(function(city)
    m.renderOrder=5;scene.add(m);}
   addMark(solid,0.85);addMark(dash,0.88);addMark(lane,0.48);addMark(zebra,0.92);
  })();
+ // --- Sapporo streetcar, laid on the real streets. Facts used
+ // (Sapporo City / Hokkaido Shimbun): Susukino stop at Minami 4 Nishi 4
+ // on Tsukisamu-dori, the line runs west along it (Shiseikan-shogakko-mae
+ // stop, Minami 4 Nishi 7); since 2015-12-20 the loop section runs about
+ // 400m north up Ekimae-dori beside the pavements (side reservation) to
+ // the Nishi 4-chome stop (Minami 1 Nishi 4), with Tanukikoji stop
+ // between; from Nishi 4-chome the line runs west along Minami 1-jo.
+ // Centre lines follow the street grid from the Susukino crossing and
+ // are snapped onto the OSM carriageways, so rails sit on the asphalt.
+ (function buildTram(){
+  var GA=0.184,E=[Math.cos(GA),-Math.sin(GA)],NV=[-Math.sin(GA),-Math.cos(GA)];
+  var Wd=[-E[0],-E[1]],Sd=[-NV[0],-NV[1]];
+  var C=[110.5,380.5],J=[C[0]+NV[0]*419,C[1]+NV[1]*419];
+  var major=[];
+  city.roads.forEach(function(r){
+   if(r.c!=='trunk'&&r.c!=='primary'&&r.c!=='secondary'&&r.c!=='tertiary')return;
+   for(var i=1;i<r.p.length;i++)major.push({a:r.p[i-1],b:r.p[i],w:roadW(r,ASPHALT_SCALE)});});
+  function snap(p,dir){
+   var best=null,bd=28;
+   major.forEach(function(sg){
+    var vx=sg.b[0]-sg.a[0],vz=sg.b[1]-sg.a[1],L=Math.hypot(vx,vz);if(L<1)return;
+    if(Math.abs((vx*dir[0]+vz*dir[1])/L)<0.85)return; // same direction only
+    var t=Math.max(0,Math.min(1,((p[0]-sg.a[0])*vx+(p[1]-sg.a[1])*vz)/(L*L)));
+    var q=[sg.a[0]+vx*t,sg.a[1]+vz*t],d=Math.hypot(p[0]-q[0],p[1]-q[1]);
+    if(d<bd){bd=d;best={q:q,w:sg.w};}});
+   return best;}
+  var path=[];
+  function leg(from,dir,len,side){
+   for(var s=(path.length?4:0);s<=len;s+=4){
+    var p=[from[0]+dir[0]*s,from[1]+dir[1]*s],sn=snap(p,dir);
+    path.push({p:sn?sn.q:p,w:sn?Math.max(14,sn.w):30,side:side});}}
+  leg([J[0]+Wd[0]*700,J[1]+Wd[1]*700],E,700,false); // Minami 1-jo, eastbound
+  leg(J,Sd,419,true);                                // Ekimae-dori, southbound
+  leg(C,Wd,760,false);                               // Tsukisamu-dori, westbound
+  // round the corners, then blend the track spacing
+  for(var it=0;it<4;it++){
+   path=path.map(function(o,i){
+    if(i<2||i>path.length-3)return o;
+    var sx=0,sz=0;for(var k=-2;k<=2;k++){sx+=path[i+k].p[0];sz+=path[i+k].p[1];}
+    return{p:[sx/5,sz/5],w:o.w,side:o.side};});}
+  var off=path.map(function(o){return o.side?Math.max(2.6,o.w/2-3.0):2.6;});
+  for(var it2=0;it2<6;it2++)off=off.map(function(v,i){
+   var a=off[Math.max(0,i-1)],b=off[Math.min(off.length-1,i+1)];return (a+v*2+b)/4;});
+  function normalAt(pts,i){
+   var a=pts[Math.max(0,i-1)],b=pts[Math.min(pts.length-1,i+1)];
+   var dx=b[0]-a[0],dz=b[1]-a[1],L=Math.hypot(dx,dz)||1;return[-dz/L,dx/L];}
+  var centre=path.map(function(o){return o.p;});
+  function offsetLine(pts,d){return pts.map(function(p,i){var n=normalAt(pts,i);
+   var dd=Array.isArray(d)?d[i]:d;return[p[0]+n[0]*dd,p[1]+n[1]*dd];});}
+  var tracks=[offsetLine(centre,off),offsetLine(centre,off.map(function(v){return -v;}))];
+  var bedMat=new THREE.MeshBasicMaterial({color:0x2b3038,transparent:true,opacity:0.85,depthWrite:false,side:THREE.DoubleSide});
+  var railMat=new THREE.MeshBasicMaterial({color:0xc3ccd5,transparent:true,opacity:0.9,depthWrite:false,side:THREE.DoubleSide});
+  var wireMat=new THREE.LineBasicMaterial({color:0x3a434e,transparent:true,opacity:0.8,depthWrite:false});
+  var poleMat=bMat(0x5a6470,0.95,true);
+  tracks.forEach(function(tr){
+   var bed=ribbon(tr,2.0,0.56,bedMat);bed.renderOrder=5;scene.add(bed);
+   [-0.54,0.54].forEach(function(d){
+    var rl=ribbon(offsetLine(tr,d),0.16,0.68,railMat);rl.renderOrder=6;scene.add(rl);});
+   var wg=new THREE.BufferGeometry().setFromPoints(tr.map(function(p){return new THREE.Vector3(p[0],6.2,p[1]);}));
+   var wl=new THREE.Line(wg,wireMat);wl.renderOrder=6;wl.frustumCulled=false;scene.add(wl);});
+  // catenary poles every ~40m: beside the pavement on the side-running
+  // section, between the tracks where the line runs in the road centre
+  for(var pi=0;pi<centre.length;pi+=10){
+   var n=normalAt(centre,pi),c0=centre[pi];
+   if(path[pi].side)[1,-1].forEach(function(sd){var d=(off[pi]+2.4)*sd;
+    batchAdd('box',poleMat,7,null,c0[0]+n[0]*d,3.6,c0[1]+n[1]*d,0.4,7.2,0.4);});
+   else batchAdd('box',poleMat,7,null,c0[0],3.6,c0[1],0.45,7.2,0.45);}
+  // stops (names and blocks from the City): shelters on both sides
+  var shelterRoof=bMat(0x2e3944,0.97,true),shelterGlass=bMat(0xa8c8dc,0.5,false);
+  var STOPS=[[C[0]+Wd[0]*55,C[1]+Wd[1]*55,'すすきの','SUSUKINO'],
+   [C[0]+Wd[0]*330,C[1]+Wd[1]*330,'資生館小学校前','SHISEIKAN SHOGAKKO-MAE'],
+   [C[0]+NV[0]*235,C[1]+NV[1]*235,'狸小路','TANUKIKOJI'],
+   [J[0]+Wd[0]*40,J[1]+Wd[1]*40,'西4丁目','NISHI 4-CHOME']];
+  var stopArcs=[];
+  STOPS.forEach(function(st){
+   var bi=0,bd=1e9;centre.forEach(function(p,i){var d=Math.hypot(p[0]-st[0],p[1]-st[1]);if(d<bd){bd=d;bi=i;}});
+   stopArcs.push(bi);
+   var n=normalAt(centre,bi),c0=centre[bi],a=Math.atan2(n[0],n[1]);
+   [1,-1].forEach(function(sd){var d=(off[bi]+2.3)*sd,x=c0[0]+n[0]*d,z=c0[1]+n[1]*d;
+    batchAdd('box',bMat(0x9aa2a8,0.97,true),7,null,x,0.45,z,2.2,0.3,18,0,a+Math.PI/2,0);
+    batchAdd('box',shelterRoof,7,null,x+n[0]*sd*0.6,3.3,z+n[1]*sd*0.6,2.0,0.25,9,0,a+Math.PI/2,0);
+    batchAdd('box',shelterGlass,8,null,x+n[0]*sd*1.4,1.7,z+n[1]*sd*1.4,0.1,2.8,8,0,a+Math.PI/2,0);});
+   signPlane(CFG.lang==='ja'?st[2]:st[3],CFG.lang==='ja'?8:12,1.6,c0[0],4.6,c0[1],a,'#1e7a4c','#ffffff');});
+  flushBatches();
+  // the cars: low-floor body, white with a green band, one per track,
+  // running opposite ways and stopping at each stop
+  function makeTram(){
+   var g=new THREE.Group();
+   function part(w,h,d,y,z,color,op,basic){
+    var m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),basic?
+     new THREE.MeshBasicMaterial({color:color,transparent:op<1,opacity:op}):
+     new THREE.MeshLambertMaterial({color:color,transparent:op<1,opacity:op}));
+    m.position.set(0,y,z||0);m.renderOrder=8;g.add(m);return m;}
+   part(2.4,1.3,16,1.05,0,0xe9edf0,1);          // lower body
+   part(2.42,0.38,16.05,1.45,0,0x2e8b57,1);      // green band
+   part(2.42,1.0,15.4,2.35,0,0x1c2631,0.95,true);// window band
+   for(var w=-6;w<=6;w+=2.4)part(2.44,0.95,0.18,2.35,w,0xe9edf0,1); // pillars
+   part(2.3,0.45,15.6,3.1,0,0xdfe4e8,1);         // roof
+   part(1.4,0.35,3.2,3.5,0,0x9aa3ab,1);          // roof equipment
+   var pan=part(0.08,1.1,1.6,4.1,0,0x2b2f36,1);pan.rotation.x=0.5; // pantograph
+   [-8.05,8.05].forEach(function(z){
+    part(2.3,1.9,0.1,1.9,z,0x2a3440,0.9,true);   // windscreens
+    part(1.6,0.3,0.12,3.0,z*1.002,0xffb020,1,true); // destination board
+    [-0.8,0.8].forEach(function(x){
+     var l=new THREE.Mesh(new THREE.SphereGeometry(0.16,8,6),
+      new THREE.MeshBasicMaterial({color:z>0?0xfff1c8:0xff4030}));
+     l.position.set(x,0.9,z*1.004);g.add(l);});});
+   scene.add(g);return g;}
+  tracks.forEach(function(tr,ti){
+   var lens=[0];for(var i=1;i<tr.length;i++)lens.push(lens[i-1]+Math.hypot(tr[i][0]-tr[i-1][0],tr[i][1]-tr[i-1][1]));
+   var car={g:makeTram(),pts:tr,lens:lens,total:lens[lens.length-1],
+    s:ti?lens[lens.length-1]*0.35:lens[lens.length-1]*0.7,dir:ti?-1:1,wait:0,lastStop:-1,
+    stops:stopArcs.map(function(i){return lens[i];})};
+   TRAMS.push(car);});
+ })();
+
  // streetlights + moving car lights along major roads
  var lampPos=[];
  city.roads.forEach(function(r){
@@ -1940,40 +2070,168 @@ function signPlane(text,w,h,x,y,z,ry,bg,fg){
  // billboards on the north/east upper walls and a tall digital sign on
  // the lower wall (official Tokyu Land / Takenaka releases).
  (function cocono(){
+  // COCONO SUSUKINO (Minami 4 Nishi 4-1-1, SW corner of the crossing).
+  // Official: 18 storeys above ground, 2 below, about 79m; building area
+  // about 4,725m2; SAPPORO STREAM HOTEL on 7-18F; billboards of about
+  // 400m2 and 250m2 high on the outer wall and a 230m2 digital screen
+  // lower down (Tokyu Land / press, 2023). Massing and finishes follow the
+  // owner's photos (2026-12): rust-brown stone corner tower at the
+  // crossing carrying the USEN boards (north face: tall LED screen under a
+  // black "USEN" board; east face: black text board, glass bays below
+  // with CASINO / HUB / DAISO THREEPPY); dark gridded hotel slab with
+  // staggered bronze panels along Tsukisamu-dori; beige box with light
+  // horizontal bands along Ekimae-dori, tenant tiles and the dark tenant
+  // list; tall shop glass at street level; glass atrium with the grand
+  // stair beside the tower on the crossing side.
   var cx=52,cz=433;
-  function coconoTex(kind){
-   var cv=document.createElement('canvas');cv.width=512;cv.height=384;
-   var g=cv.getContext('2d');
-   if(kind==='podium'){
-    g.fillStyle='#39434e';g.fillRect(0,0,512,384);
-    // cinema band (5-7F): dark glass with a warm strip
-    g.fillStyle='#232d38';g.fillRect(0,0,512,120);
-    for(var i=0;i<18;i++){g.fillStyle=i%3?'rgba(120,155,190,0.55)':'rgba(255,205,130,0.8)';
-     g.fillRect(10+i*28,18,20,84);}
-    g.fillStyle='#c8a24a';g.fillRect(0,120,512,7);
-    // commercial floors (1-4F): shop glass, floor slabs
-    for(var r=0;r<4;r++){
-     g.fillStyle='#4a5560';g.fillRect(0,127+r*64,512,9);
-     for(var c=0;c<14;c++){
-      var lit=((r*11+c*7)%4)!==0;
-      g.fillStyle=lit?'rgba(255,214,150,0.92)':'rgba(52,72,94,0.95)';
-      g.fillRect(8+c*36,142+r*64,29,44);}}
-   }else{ // hotel tower (7-18F): pale fins, window grid
-    g.fillStyle='#c9cfd4';g.fillRect(0,0,512,384);
-    for(var c2=0;c2<16;c2++){
-     g.fillStyle='rgba(255,255,255,0.55)';g.fillRect(c2*32,0,5,384);
-     g.fillStyle='rgba(90,105,120,0.35)';g.fillRect(c2*32+27,0,5,384);}
-    for(var r2=0;r2<11;r2++)for(var c3=0;c3<16;c3++){
-     var lit2=((r2*13+c3*7)%5)<3;
-     g.fillStyle=lit2?'rgba(255,208,138,0.95)':'rgba(38,56,76,0.92)';
-     g.fillRect(9+c3*32,14+r2*34,19,23);}
-    g.fillStyle='rgba(0,0,0,0.28)';g.fillRect(0,374,512,10);
-   }
-   var tex=new THREE.CanvasTexture(cv);tex.anisotropy=4;return tex;}
-  // Whole building in one grid-aligned group, so walls, roof and signs
-  // share the street tilt and every sign sits flush on its wall.
   var grp=new THREE.Group();grp.position.set(cx,0,cz);grp.rotation.y=0.184;
   scene.add(grp);
+  // canvas helpers: k = pixels per metre, y measured up from the ground
+  function tex(wm,hm,draw){
+   var W=Math.min(2048,Math.max(64,Math.round(wm*12))),H=Math.min(2048,Math.max(64,Math.round(hm*12)));
+   var cv=document.createElement('canvas');cv.width=W;cv.height=H;
+   var g=cv.getContext('2d'),kx=W/wm,ky=H/hm;
+   var api={g:g,W:W,H:H,
+    rect:function(x,y,w,h,c){g.fillStyle=c;g.fillRect(x*kx,H-(y+h)*ky,w*kx,h*ky);},
+    text:function(t,x,y,size,c,font,align,maxW){g.fillStyle=c;g.textAlign=align||'center';
+     g.textBaseline='middle';g.font=(font||'700')+' '+Math.round(size*ky)+'px sans-serif';
+     if(maxW)g.fillText(t,x*kx,H-y*ky,maxW*kx);else g.fillText(t,x*kx,H-y*ky);},
+    vtext:function(t,x,y0,step,size,c){var ch=t.split('');
+     for(var i=0;i<ch.length;i++)api.text(ch[i],x,y0-i*step,size,c);},
+    kx:kx,ky:ky};
+   draw(api,wm,hm);
+   var t=new THREE.CanvasTexture(cv);t.anisotropy=4;return t;}
+  // tall shop glass at street level: lit interiors, mullions, shop bands
+  function storefront(a,x0,x1,top){
+   a.rect(x0,0,x1-x0,top,'#2a2420');
+   for(var x=x0+0.4;x<x1-0.4;x+=3.2){
+    var w=Math.min(2.8,x1-0.4-x);
+    var gr=a.g.createLinearGradient(0,a.H-top*a.ky,0,a.H);
+    gr.addColorStop(0,'#fff0d2');gr.addColorStop(0.55,'#ffe1ad');gr.addColorStop(1,'#d9b07a');
+    a.g.fillStyle=gr;a.g.fillRect(x*a.kx,a.H-(top-0.6)*a.ky,w*a.kx,(top-1.0)*a.ky);
+    // shelves / goods inside
+    for(var s=1;s<4;s++)a.rect(x+0.2,s*top/4.6,w-0.4,0.12,'rgba(90,64,40,0.45)');
+    a.rect(x+w*0.15,1.0,w*0.12,top*0.45,'rgba(120,150,170,0.35)');}
+   a.rect(x0,top-0.6,x1-x0,0.6,'#1c1a18');}
+  function stone(a,wm,hm,base){ // rust-brown stone with joints
+   a.rect(0,0,wm,hm,base);
+   for(var y=0;y<hm;y+=3.3)a.rect(0,y,wm,0.08,'rgba(0,0,0,0.25)');
+   for(var x=0;x<wm;x+=1.6)a.rect(x,0,0.05,hm,'rgba(0,0,0,0.12)');
+   var gr=a.g.createLinearGradient(0,0,0,a.H);
+   gr.addColorStop(0,'rgba(255,220,190,0.10)');gr.addColorStop(1,'rgba(0,0,0,0.18)');
+   a.g.fillStyle=gr;a.g.fillRect(0,0,a.W,a.H);}
+  function beige(a,wm,hm,y0){ // beige panels, light horizontal bands
+   a.rect(0,y0,wm,hm-y0,'#a8967c');
+   var y=y0+1.2,i=0;
+   while(y<hm-0.8){var bh=[0.5,0.9,0.6,1.3,0.7][i%5];
+    a.rect(0,y,wm,bh,'#cdbd9f');y+=bh+[2.4,1.6,3.1,2.0,1.4,2.7][i%6];i++;}
+   for(var x=0;x<wm;x+=4.5)a.rect(x,y0,0.06,hm-y0,'rgba(0,0,0,0.10)');
+   a.rect(0,hm-0.8,wm,0.8,'#8f7f68');}
+  function hotelGrid(a,wm,y0,y1,seed){ // dark frame, staggered 2-storey bays
+   a.rect(0,y0,wm,y1-y0,'#1c1c1f');
+   var fl=3.35,col=3.0,r=0;
+   for(var y=y0;y<y1-0.5;y+=fl,r++){
+    for(var c=0,x=0.15;x<wm-0.15;x+=col,c++){
+     var w=Math.min(col-0.35,wm-0.15-x),h=((r*7+c*13+seed*3)%23),lit=h<5,dim=h>=5&&h<8;
+     a.rect(x+0.1,y+0.35,w,fl-0.7,lit?'#e6bf86':(dim?'#5d5446':'#232a33'));
+     if(lit)a.rect(x+0.1,y+fl-1.0,w,0.35,'rgba(255,240,210,0.55)');}
+    a.rect(0,y,wm,0.3,'#141416');}
+   for(var x2=0;x2<wm;x2+=col)a.rect(x2,y0,0.15,y1-y0,'#141416');
+   // staggered vertical bays outlined in pale bronze (two storeys, offset)
+   a.g.strokeStyle='rgba(176,150,120,0.85)';a.g.lineWidth=Math.max(1,0.22*a.kx);
+   for(var rr=0,yy=y0;yy<y1-fl*2;yy+=fl*2,rr++)
+    for(var cc=(rr%2),xx=cc*col*2;xx<wm-col*2;xx+=col*4)
+     a.g.strokeRect((xx+0.05)*a.kx,a.H-(yy+fl*2)*a.ky,col*2*a.kx,fl*2*a.ky);}
+  function dots(a,x,y,s){ // two-dot mark beside the name
+   a.g.fillStyle='#f2c230';a.g.beginPath();a.g.arc(x*a.kx,a.H-y*a.ky,s*a.ky,0,6.29);a.g.fill();
+   a.g.fillStyle='#2f6fd0';a.g.beginPath();a.g.arc((x+s*1.9)*a.kx,a.H-y*a.ky,s*a.ky,0,6.29);a.g.fill();}
+  function tenantList(a,x,y,w,h){ // dark tenant list panel (names only)
+   a.rect(x,y,w,h,'#17181c');
+   var items=[['COCONO SUSUKINO','#ffffff',1.25],['-STREAM HOTEL-','#e8e8e8',0.95],
+    ['TOHO CINEMAS','#ffffff',1.05],['アインズ&トルペ','#ffffff',1.05],['ダイイチ','#ff3b30',1.15],['GiGO','#3f8cff',1.25]];
+   var step=h/(items.length+0.6);
+   items.forEach(function(it,i){a.text(it[0],x+w/2+(i?0:0.6),y+h-step*(i+0.8),it[2],it[1],'700','center',w-(i?1.2:2.6));});
+   dots(a,x+0.9,y+h-step*0.8,0.35);}
+  function tiles(a,x,y,tw,cols,rows){ // tenant logo tiles: colour + plain mark
+   var cs=['#ffffff','#f2c230','#ffffff','#ffffff','#ffffff','#ffffff','#e8457a','#2a6fd6','#ffffff','#ff8a1e'];
+   for(var r=0;r<rows;r++)for(var c=0;c<cols;c++){
+    var i=r*cols+c,xx=x+c*(tw+0.25),yy=y+(rows-1-r)*(tw+0.25);
+    a.rect(xx,yy,tw,tw,'#f6f4ef');a.rect(xx+0.25,yy+0.25,tw-0.5,tw-0.5,cs[i%cs.length]);
+    a.rect(xx+tw*0.3,yy+tw*0.35,tw*0.4,tw*0.3,['#1f6b4f','#5a3a20','#c8102e','#3b3b3b','#e86a2a'][i%5]);}}
+  // ---- faces ----
+  var T={w:14,h:82,x:45,z:-15.5};           // corner tower at the crossing
+  var Hs={w:90,h:79,x:-7,z:-12.25,d:20.5};  // hotel slab along Tsukisamu-dori
+  var C={w:58,h:44,x:23,z:7,d:31};          // beige box along Ekimae-dori
+  var P={w:46,h:26,x:-29,z:10.25,d:24.5};   // lower block, south-west
+  var towerN=tex(T.w,T.h,function(a,w,h){stone(a,w,h,'#74503f');
+   storefront(a,0,w,9);
+   // ~230m2 digital screen (bright, changing content)
+   a.rect(1.4,13,11.2,27,'#0d0f14');
+   var gr=a.g.createLinearGradient(0,a.H-39.6*a.ky,0,a.H-13.4*a.ky);
+   gr.addColorStop(0,'#cfe9ff');gr.addColorStop(0.45,'#ffffff');gr.addColorStop(1,'#eaf3ff');
+   a.g.fillStyle=gr;a.g.fillRect(1.8*a.kx,a.H-39.6*a.ky,10.4*a.kx,26.2*a.ky);
+   a.rect(4.6,18,4.8,16,'rgba(40,80,140,0.30)');
+   // ~400m2 black board with white frame
+   a.rect(0.5,42,13,31,'#f4f4f4');a.rect(0.9,42.4,12.2,30.2,'#0c0d10');
+   a.text('USEN',7,66,3.4,'#ffffff');a.text('USEN-NEXT GROUP',7,62.6,0.9,'#d8d8d8');
+   a.g.strokeStyle='#ffffff';a.g.lineWidth=1.5*a.kx;a.g.beginPath();
+   a.g.moveTo(4.6*a.kx,a.H-58*a.ky);a.g.lineTo(4.6*a.kx,a.H-50*a.ky);
+   a.g.quadraticCurveTo(7*a.kx,a.H-46*a.ky,9.4*a.kx,a.H-50*a.ky);
+   a.g.lineTo(9.4*a.kx,a.H-58*a.ky);a.g.stroke();
+   // name on the crown
+   dots(a,3.2,79.2,0.45);a.text('cocono',8.2,79.6,1.5,'#ffffff','800');
+   a.text('SUSUKINO',8.2,78.0,0.8,'#ffffff');});
+  var towerE=tex(T.w,T.h,function(a,w,h){stone(a,w,h,'#7a5444');
+   // glass bays with neon behind (CASINO / HUB / DAISO THREEPPY)
+   a.rect(1.2,0,11.6,35,'#1d1a18');
+   [[10,8.5,'DAISO','#ff6fa8'],[19.5,8.5,'HUB','#ff4040'],[29,5,'CASINO','#fff4dc']].forEach(function(b){
+    a.rect(1.8,b[0]-0.2,10.4,b[1],'#3b3530');
+    for(var x=2;x<12;x+=2.6)a.rect(x,b[0],2.3,b[1]-0.6,'rgba(255,214,160,0.55)');
+    a.text(b[2],7,b[0]+b[1]/2,b[2]==='CASINO'?1.6:2.2,b[3],'800');});
+   a.text('BRITISH PUB',7,21.2,0.8,'#ffd0c0');a.text('THREEPPY',7,12.2,0.9,'#ff9ccc');
+   a.rect(5,38,3,6,'#141418'); // narrow window slot
+   // ~250m2 black text board
+   a.rect(1.2,46,11.6,30,'#f4f4f4');a.rect(1.6,46.4,10.8,29.2,'#0c0d10');
+   a.vtext('お店の未来を創造する。',4.4,73,2.0,1.6,'#ffffff');
+   a.rect(6.6,48,0.12,26,'#ffffff');
+   [['USEN レジ',57],['USEN PAY',53],['USEN MUSIC',49]].forEach(function(l){
+    a.text(l[0],9.6,l[1],0.9,'#ffffff','700');});});
+  var towerSW=tex(T.w,T.h,function(a,w,h){stone(a,w,h,'#704c3d');});
+  var hotelN=tex(Hs.w,Hs.h,function(a,w,h){
+   a.rect(0,0,w,h,'#1f1f22');
+   hotelGrid(a,w,25,h-2.5,3);
+   a.rect(0,h-2.5,w,2.5,'#2c2b2e');
+   a.text('— STREAM HOTEL —',13,h-1.3,1.5,'#f4efe4','600');
+   // commercial floors: dark band with narrow lit slots
+   a.rect(0,9,w,16,'#1b1b1e');
+   for(var x=24;x<w-1;x+=6)a.rect(x,12,4.6,9,'rgba(255,214,160,0.28)');
+   // glass atrium with the grand stair, beside the tower (east end = left)
+   a.rect(0,0,22,19,'#2a2622');
+   var at=a.g.createLinearGradient(0,a.H-19*a.ky,0,a.H);
+   at.addColorStop(0,'#f6e6c6');at.addColorStop(1,'#e9c88f');a.g.fillStyle=at;
+   a.g.fillRect(0.5*a.kx,a.H-18.4*a.ky,21*a.kx,18*a.ky);
+   for(var s=0;s<14;s++)a.rect(4+s*1.0,1+s*0.9,6,0.25,'rgba(90,70,50,0.65)'); // stair treads
+   for(var m=0.5;m<22;m+=2.2)a.rect(m,0,0.18,19,'#3a332c');
+   for(var tt=0;tt<19;tt+=3.2)a.rect(0,tt,22,0.12,'#3a332c');
+   a.rect(0,19,22,3,'#16171a');dots(a,4,20.5,0.55);
+   a.text('COCONO SUSUKINO',13,20.5,1.6,'#ffffff');
+   // street-level shops along Tsukisamu-dori
+   storefront(a,22,w,9);
+   tenantList(a,24,10,9,13);});
+  var hotelS=tex(Hs.w,Hs.h,function(a,w,h){a.rect(0,0,w,h,'#1f1f22');hotelGrid(a,w,25,h-2.5,7);});
+  var hotelW=tex(Hs.d,Hs.h,function(a,w,h){a.rect(0,0,w,h,'#1f1f22');hotelGrid(a,w,25,h-2.5,11);
+   a.rect(0,0,w,25,'#6e5a4a');for(var y=3;y<25;y+=3.3)a.rect(0,y,w,0.1,'rgba(0,0,0,0.25)');});
+  var beigeE=tex(C.d,C.h,function(a,w,h){beige(a,w,h,9);
+   storefront(a,0,w,9);
+   tenantList(a,1.2,10,10,19);
+   tiles(a,13.5,15,3.0,5,2);});
+  var beigeS=tex(C.w,C.h,function(a,w,h){beige(a,w,h,9);storefront(a,0,w,9);});
+  var beigeW=tex(C.d,C.h,function(a,w,h){beige(a,w,h,0);});
+  var lowS=tex(P.w,P.h,function(a,w,h){a.rect(0,0,w,h,'#6e5a4a');
+   for(var y=9;y<h;y+=3.3)a.rect(0,y,w,0.1,'rgba(0,0,0,0.25)');storefront(a,0,w,9);});
+  var lowW=tex(P.d,P.h,function(a,w,h){a.rect(0,0,w,h,'#6e5a4a');
+   for(var y=3;y<h;y+=3.3)a.rect(0,y,w,0.1,'rgba(0,0,0,0.25)');
+   for(var x=2;x<w-2;x+=5)a.rect(x,2,3,4,'rgba(255,214,160,0.35)');});
   function snowRoofTex(){
    var cv=document.createElement('canvas');cv.width=256;cv.height=256;
    var g=cv.getContext('2d');g.fillStyle='#a9bccd';g.fillRect(0,0,256,256);
@@ -1982,80 +2240,45 @@ function signPlane(text,w,h,x,y,z,ry,bg,fg){
     g.fillRect((i*53)%256,(i*97)%256,3,3);}
    g.fillStyle='rgba(70,88,106,0.55)';
    g.fillRect(18,30,52,34);g.fillRect(170,150,64,42);g.fillRect(60,190,40,26);
-   g.strokeStyle='rgba(60,76,94,0.8)';g.lineWidth=6;g.strokeRect(3,3,250,250);
-   var tex=new THREE.CanvasTexture(cv);tex.anisotropy=4;return tex;}
+   var t=new THREE.CanvasTexture(cv);t.anisotropy=4;return t;}
   var roofTex=snowRoofTex();
+  function fMat(t){return new THREE.MeshBasicMaterial({map:t,color:0xdfe5ec,
+   transparent:true,opacity:0.98,depthWrite:true});}
+  var roofMat=new THREE.MeshLambertMaterial({map:roofTex,transparent:true,opacity:0.97,depthWrite:true});
+  // faces: [+x east, -x west, top, bottom, +z south, -z north]
+  function faceBox(w,h,d,x,z,f){
+   var m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),
+    [fMat(f.e),fMat(f.w),roofMat,roofMat,fMat(f.s),fMat(f.n)]);
+   m.position.set(x,h/2,z);m.renderOrder=7;grp.add(m);return m;}
+  faceBox(T.w,T.h,T.w,T.x,T.z,{e:towerE,w:towerSW,s:towerSW,n:towerN});
+  faceBox(Hs.w,Hs.h,Hs.d,Hs.x,Hs.z,{e:hotelW,w:hotelW,s:hotelS,n:hotelN});
+  faceBox(C.w,C.h,C.d,C.x,C.z,{e:beigeE,w:beigeW,s:beigeS,n:beigeW});
+  faceBox(P.w,P.h,P.d,P.x,P.z,{e:lowW,w:lowW,s:lowS,n:lowW});
+  // parapets / crown edges
   function lBox(w,h,d,x,y,z,color,op){
    var m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),
-    new THREE.MeshLambertMaterial({color:color,transparent:true,
-     opacity:op===undefined?0.97:op,depthWrite:true}));
+    new THREE.MeshLambertMaterial({color:color,transparent:true,opacity:op===undefined?0.97:op,depthWrite:true}));
    m.position.set(x,y,z);m.renderOrder=7;grp.add(m);return m;}
-  function lTexBox(w,h,d,x,y,z,tex){
-   var side=new THREE.MeshBasicMaterial({map:tex,color:0xd8e0e8,
-    transparent:true,opacity:0.97,depthWrite:true});
-   var top=new THREE.MeshLambertMaterial({map:roofTex,
-    transparent:true,opacity:0.97,depthWrite:true});
-   var m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),
-    [side,side,top,top,side,side]);
-   m.position.set(x,y,z);m.renderOrder=7;grp.add(m);return m;}
-  function lSign(text,w,h,x,y,z,ry,bg,fg){
-   var tex=signTexture(text,bg,fg);
-   [ry,ry+Math.PI].forEach(function(r){
-    var m=new THREE.Mesh(new THREE.PlaneGeometry(w,h),
-     new THREE.MeshBasicMaterial({map:tex,transparent:true,
-      depthWrite:false,side:THREE.FrontSide}));
-    m.position.set(x,y,z);m.rotation.y=r;m.renderOrder=9;grp.add(m);});}
-  // podium (commercial B2-4F + TOHO Cinemas 5-7F) to 31m, hotel tower
-  // (7-18F) set back above it, top at 79m. North faces z=-22.5 (podium)
-  // and z=-17 (tower); east faces x=52 (podium) and x=29 (tower).
-  lTexBox(104,31,45,0,15.5,0,coconoTex('podium'));
-  lBox(102,0.9,43,0,31.4,0,0x9fb4c6,0.95);        // snow roof, inset
-  lBox(104,1.6,1.2,0,31.8,-21.9,0x39434e,0.95);   // parapet
-  lBox(104,1.6,1.2,0,31.8,21.9,0x39434e,0.95);
-  lBox(1.2,1.6,45,-51.4,31.8,0,0x39434e,0.95);
-  lBox(1.2,1.6,45,51.4,31.8,0,0x39434e,0.95);
-  lTexBox(66,48,44,-4,55,5,coconoTex('tower'));
-  // rooftop terrace (18F): snow roof flush with the tower, parapet,
-  // small pavilion -- no oversized white slab
-  lBox(64,0.9,42,-4,79.4,5,0x9fb4c6,0.95);
-  lBox(66,1.8,1.2,-4,80.2,-16.4,0x5a6672,0.95);
-  lBox(66,1.8,1.2,-4,80.2,26.4,0x5a6672,0.95);
-  lBox(1.2,1.8,44,-36.4,80.2,5,0x5a6672,0.95);
-  lBox(1.2,1.8,44,28.4,80.2,5,0x5a6672,0.95);
-  lBox(20,3,14,-14,80.8,12,0x4a5560,0.97);
-  lBox(21,0.8,15,-14,82.6,12,0x9fb4c6,0.95);
-  // large billboards flush on the tower north/east walls (~32m tall)
-  function billboard(w,h,x,y,z,ry,bg,fg,label){
-   var cv=document.createElement('canvas');cv.width=256;cv.height=512;
-   var g=cv.getContext('2d');g.fillStyle=bg;g.fillRect(0,0,256,512);
-   g.fillStyle=fg;g.strokeStyle=fg;g.lineWidth=10;g.strokeRect(14,14,228,484);g.beginPath();g.arc(128,140,52,0,6.29);g.fill();
-   g.fillStyle=bg;g.beginPath();g.arc(152,124,44,0,6.29);g.fill();
-   g.fillStyle=fg;g.textAlign='center';g.font='700 34px sans-serif';
-   label.split(' ').forEach(function(word,i){g.fillText(word,128,300+i*44);});
-   var m=new THREE.Mesh(new THREE.PlaneGeometry(w,h),
-    new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(cv),
-     transparent:true,opacity:0.97,depthWrite:false}));
-   m.position.set(x,y,z);m.rotation.y=ry;m.renderOrder=9;grp.add(m);}
-  billboard(13,32,-27,55,-17.3,Math.PI,'#16264e','#f2c230','COCONO');
-  billboard(13,32,-4,55,-17.3,Math.PI,'#f2c230','#16264e','COCONO SUSUKINO');
-  billboard(13,32,19,55,-17.3,Math.PI,'#eef1f4','#16264e','SUSUKINO');
-  billboard(8,32,29.3,55,-6,Math.PI/2,'#16264e','#f2c230','COCONO');
-  billboard(8,32,29.3,55,5,Math.PI/2,'#f2c230','#16264e','COCONO SUSUKINO');
-  billboard(8,32,29.3,55,16,Math.PI/2,'#eef1f4','#16264e','SUSUKINO');
-  // tall digital sign flush on the podium north wall, NE corner
-  billboard(9,26,42,15,-22.8,Math.PI,'#101c34','#ffd76a','COCONO SUSUKINO');
-  // facility + hotel signs, cinema sign: all on their walls
-  lSign('COCONO SUSUKINO',58,6.5,-10,27.8,-22.8,Math.PI,'#16264e','#ffffff');
-  lSign('COCONO SUSUKINO',42,6,52.3,27.8,0,Math.PI/2,'#16264e','#ffffff');
-  lSign('SAPPORO STREAM HOTEL',54,6,-4,75,-17.3,Math.PI,'#1d2733','#ffffff');
-  lSign(CFG.lang==='ja'?'TOHOシネマズ すすきの':'TOHO CINEMAS SUSUKINO',
-   42,5.5,-16,21.5,-22.8,Math.PI,'#20262e','#ffd76a');
-  // entrance canopy + glowing glass at the crossing (NE) corner
-  lBox(30,1.8,7,24,7.5,-25,0x2e3944);
-  var ent=new THREE.Mesh(new THREE.PlaneGeometry(30,7),
-   new THREE.MeshBasicMaterial({color:0xffd9a0,transparent:true,opacity:0.85,depthWrite:false}));
-  ent.position.set(24,3.6,-22.8);ent.rotation.y=Math.PI;ent.renderOrder=9;grp.add(ent);
-  for(var px=12;px<=36;px+=8)lBox(1.2,7.5,1.2,px,3.75,-27.8,0x5a6672,0.95);
+  lBox(Hs.w+0.6,1.2,Hs.d+0.6,Hs.x,Hs.h+0.6,Hs.z,0x2c2b2e);
+  lBox(Hs.w-2,0.6,Hs.d-2,Hs.x,Hs.h+1.4,Hs.z,0xc7d3de,0.95);      // snow
+  lBox(18,3.2,10,Hs.x-20,Hs.h+2.8,Hs.z,0x4a5058);                 // rooftop plant
+  lBox(T.w+0.4,1.0,T.w+0.4,T.x,T.h+0.5,T.z,0x5e3e32);
+  lBox(C.w+0.4,1.0,C.d+0.4,C.x,C.h+0.5,C.z,0x8f7f68);
+  lBox(C.w-1,0.5,C.d-1,C.x,C.h+1.2,C.z,0xc7d3de,0.95);
+  lBox(P.w+0.4,1.0,P.d+0.4,P.x,P.h+0.5,P.z,0x5a4a3e);
+  // warm light spilling from the shop glass onto the pavement
+  var spill=new THREE.MeshBasicMaterial({color:0xffd9a0,transparent:true,opacity:0.22,
+   blending:THREE.AdditiveBlending,depthWrite:false});
+  [[52+3.2,0,6,45,Math.PI/2],[0,-22.5-3.2,104,6,0]].forEach(function(s){
+   var pl=new THREE.Mesh(new THREE.PlaneGeometry(s[2],s[3]),spill);
+   pl.rotation.x=-Math.PI/2;pl.position.set(s[0],0.25,s[1]);pl.renderOrder=6;grp.add(pl);});
+  // street lamps with the curved arm along Ekimae-dori (from the photos)
+  [-14,2,18].forEach(function(z){
+   lBox(0.45,9,0.45,57.5,4.5,z,0x6b5a48);
+   var arm=lBox(0.3,0.3,2.6,57.5,9.2,z-1.1,0x6b5a48);arm.rotation.x=0.35;
+   var lamp=new THREE.Mesh(new THREE.SphereGeometry(0.75,10,8),
+    new THREE.MeshBasicMaterial({color:0xffe2b0,transparent:true,opacity:0.95,depthWrite:false}));
+   lamp.position.set(57.5,8.8,z-2.2);lamp.renderOrder=9;grp.add(lamp);});
  })();
  // --- large commercial facilities reachable from the underground ---
  // Direct connections confirmed on official pages: PARCO (Odori Sta.),
@@ -2538,19 +2761,15 @@ function signPlane(text,w,h,x,y,z,ry,bg,fg){
     new THREE.MeshBasicMaterial({color:new THREE.Color(c),transparent:true,
      opacity:0.92,depthWrite:false,side:THREE.DoubleSide}));
    m.position.set(x,y,z);m.rotation.y=ry;m.renderOrder=9;scene.add(m);}
-  // vertical neon blades on both sides of Ekimae-dori, Minami 4-6
-  for(var i=0;i<16;i++){
-   var z=300+i*17,c=neon[i%neon.length];
-   board(18,13+(i%4)*4,z,2.2,11,-Math.PI/2,c);
-   board(96,12+((i+2)%4)*4,z+8,2.2,10,Math.PI/2,neon[(i+3)%neon.length]);}
-  // horizontal sign bands facing the crossing (south side, Minami 4)
-  for(var j=0;j<7;j++)
-   board(-30+j*26,17+(j%3)*5,318,20,4.5,Math.PI,neon[(j+1)%neon.length]);
-  // tram stop: platform, shelter, sign (Susukino stop, Minami 4)
-  lmBox(46,0.9,4.5,10,0.45,356,0x8a929a,0.97);
-  lmBox(20,0.6,4,10,4.6,356,0x2e3944,0.97);
-  [-8,0,8].forEach(function(dx){lmBox(0.4,4.6,0.4,10+dx,2.3,356,0x5a6672,0.95);});
-  signPlane(CFG.lang==='ja'?'すすきの停留場':'SUSUKINO TRAM STOP',26,3.6,10,7.4,356,Math.PI,'#1e7a4c','#ffffff');
+  // vertical neon blades on the building fronts along Ekimae-dori south
+  // of the crossing (Minami 4-6), set on the kerb line of the avenue,
+  // not in the road. The avenue runs from the crossing centre
+  // (110.5,380.5) along the street grid (0.184 rad).
+  function aveX(z){var t=(380.5-z)/0.983;return 110.5-0.183*t;}
+  for(var i=0;i<14;i++){
+   var zE=448+i*12,zW=478+i*11;
+   board(aveX(zE)+21,12+(i%4)*3.5,zE,2.0,10,-Math.PI/2+0.184,neon[i%neon.length]);
+   board(aveX(zW)-21,11+((i+2)%4)*3.5,zW,2.0,9,Math.PI/2+0.184,neon[(i+3)%neon.length]);}
   // taxi stand row east of the crossing
   for(var tx=0;tx<5;tx++)lmBox(7,2,3,150+tx*11,1.25,404,0x2e3944,0.95);
   signPlane(CFG.lang==='ja'?'タクシー乗り場':'TAXI',18,3.4,172,6.4,404,Math.PI,'#24303c','#ffd76a');
@@ -3178,28 +3397,7 @@ function signPlane(text,w,h,x,y,z,ry,bg,fg){
   hill.renderOrder=4;scene.add(hill);
   lmBox(2.2,5,6,36,10.5,1517,0x39424e,0.95);
  })();
- // --- Sapporo streetcar street: rails and overhead wire only.
- // The vehicle itself was removed at the owner's request.
- (function tram(){
-  var tz=348;
-  var railMat=new THREE.LineBasicMaterial({color:0x9aa6b2,transparent:true,opacity:0.45,depthWrite:false});
-  [-4.2,-2.8,2.8,4.2].forEach(function(off){
-   var g=new THREE.BufferGeometry().setFromPoints([
-    new THREE.Vector3(-620,0.7,tz+off),new THREE.Vector3(620,0.7,tz+off)]);
-   var line=new THREE.Line(g,railMat);line.renderOrder=4;scene.add(line);});
-  var wireMat=new THREE.LineBasicMaterial({color:0x7c8894,transparent:true,opacity:0.35,depthWrite:false});
-  [-3.5,3.5].forEach(function(off){
-   var g=new THREE.BufferGeometry().setFromPoints([
-    new THREE.Vector3(-620,13,tz+off),new THREE.Vector3(620,13,tz+off)]);
-   var line=new THREE.Line(g,wireMat);line.renderOrder=4;scene.add(line);});
-  for(var px=-560;px<=560;px+=112){
-   lmBox(0.7,13,0.7,px,6.5,tz-9,0x6a7682,0.75);
-   var arm=new THREE.BufferGeometry().setFromPoints([
-    new THREE.Vector3(px,12.6,tz-9),new THREE.Vector3(px,12.6,tz+5)]);
-   var al=new THREE.Line(arm,wireMat);al.renderOrder=4;scene.add(al);}
-  // (streetcar vehicle removed at the owner's request; rails,
-  // overhead wire and poles stay)
- })();
+ // (streetcar: built from the road data once it loads -- buildTram)
 
 })();
 flushBatches(); // trees, median, lamps, park furniture -> instanced
@@ -5383,7 +5581,7 @@ function animate(){
    (camera.position.y-target.y)/orbit.dist)));
   orbit.az=Math.atan2(camera.position.x-target.x,
    camera.position.z-target.z);
-  if(tour)tour.camAz=orbit.az;}
+  tour.camAz=orbit.az;}
  camOverrideActive=!!camOverride;
  // Above ground, never let the camera pass through a building.
  resolveCameraCollision(dt);
@@ -5453,6 +5651,7 @@ function animate(){
    mats.forEach(function(m){m.opacity=(m.userData.baseOpacity===undefined?1:
     m.userData.baseOpacity)*fo;});});
   if(fr.t>=1){scene.remove(fr.group);fadingRoutes.splice(fi,1);}}
+ if(TRAMS.length)updateTrams(dt);
  // car lights
  if(carPts){var cpos=carPts.geometry.attributes.position.array;
   for(var ci2=0;ci2<carData.length;ci2++){var cd=carData[ci2];
