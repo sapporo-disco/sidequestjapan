@@ -1531,6 +1531,32 @@ function inSusuFoot(x,z,pad){var p=susuAB(x,z);pad=pad||0;
  for(var i=0;i<SUSU_FOOT.length;i++){var f=SUSU_FOOT[i];
   if(p[0]>f.a0-pad&&p[0]<f.a1+pad&&p[1]>f.b0-pad&&p[1]<f.b1+pad)return true;}
  return false;}
+// Road clearance: metres from a point to the edge of the drawn asphalt
+// (negative = inside the road). Built from city2 roads at the same
+// widths the asphalt ribbons use, so generic data buildings that sit
+// on a road can be dropped instead of drawn over it.
+var roadFilter=null;
+function buildRoadFilter(roads){
+ var scale={trunk:1.05,primary:1.05,secondary:1.05,tertiary:1.05,
+  residential:1.15,unclassified:1.15,pedestrian:1.05};
+ var segs=[],grid={};
+ (roads||[]).forEach(function(r){
+  var hw=Math.max(4,Math.min(30,r.w||8))*(scale[r.c]||1)/2;
+  for(var i=1;i<r.p.length;i++){
+   var a=r.p[i-1],b=r.p[i],si=segs.length;segs.push([a,b,hw]);
+   for(var gx=Math.floor(Math.min(a[0],b[0])/50)-1;gx<=Math.floor(Math.max(a[0],b[0])/50)+1;gx++)
+    for(var gz=Math.floor(Math.min(a[1],b[1])/50)-1;gz<=Math.floor(Math.max(a[1],b[1])/50)+1;gz++){
+     var k=gx+','+gz;(grid[k]=grid[k]||[]).push(si);}}});
+ roadFilter={segs:segs,grid:grid};}
+function roadClearance(x,z){
+ if(!roadFilter)return 99;
+ var lst=roadFilter.grid[Math.floor(x/50)+','+Math.floor(z/50)]||[],best=99;
+ for(var i=0;i<lst.length;i++){var sg=roadFilter.segs[lst[i]],a=sg[0],b=sg[1];
+  var vx=b[0]-a[0],vz=b[1]-a[1],L2=vx*vx+vz*vz||1;
+  var t=Math.max(0,Math.min(1,((x-a[0])*vx+(z-a[1])*vz)/L2));
+  var d=Math.hypot(x-(a[0]+vx*t),z-(a[1]+vz*t))-sg[2];
+  if(d<best)best=d;}
+ return best;}
 // Remove whole data buildings (connected vertex groups) whose middle is
 // inside a hand-built corner, so no half walls are left behind.
 function dropSusuBlocks(pos,idx){
@@ -1544,7 +1570,7 @@ function dropSusuBlocks(pos,idx){
   if(x<mnx[r])mnx[r]=x;if(x>mxx[r])mxx[r]=x;if(z<mnz[r])mnz[r]=z;if(z>mxz[r])mxz[r]=z;}
  var drop={},any=false;
  for(var k in n){var cx=(mnx[k]+mxx[k])/2,cz=(mnz[k]+mxz[k])/2;
-  if(mxx[k]-mnx[k]<90&&mxz[k]-mnz[k]<90&&(inSusuFoot(cx,cz,0)||inHotelPerm(cx,cz))){drop[k]=1;any=true;}}
+  if(mxx[k]-mnx[k]<90&&mxz[k]-mnz[k]<90&&(inSusuFoot(cx,cz,0)||inHotelPerm(cx,cz)||roadClearance(cx,cz)<-2)){drop[k]=1;any=true;}}
  if(!any)return idx;
  var out=[];
  for(var t2=0;t2<idx.length;t2+=3)if(!drop[f(idx[t2])])out.push(idx[t2],idx[t2+1],idx[t2+2]);
@@ -1565,6 +1591,9 @@ function tryFillBuildings(){
   if(cx>-520&&cx<-160&&cz>-720&&cz<-400)return;          // Akarenga garden
   if(inSusuFoot(cx,cz,2))return;                          // hand-built corners
   if(inHotelPerm(cx,cz))return;                           // permanent hotels
+  if(roadClearance(cx,cz)<-1.5)return;                    // centred on a road
+  for(var vi=0;vi<poly.length;vi++)
+   if(roadClearance(poly[vi][0],poly[vi][1])<-5)return;  // corner deep in a road
   var gx=Math.floor((cx+1500)/25),gz=Math.floor((cz+1500)/25);
   if(gx>=0&&gx<120&&gz>=0&&gz<120&&plateauOcc[gz*120+gx]>60)return; // PLATEAU here
   var h=Math.max(4,Math.min(90,b.h||12));
@@ -1599,7 +1628,10 @@ function loadBuildings(){
   if(useGz&&r.body)return new Response(r.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();
   return r.arrayBuffer();});
 }
-loadBuildings().then(function(buf){
+Promise.all([loadBuildings(),
+ fetch('/sky/city2.json').then(function(r){return r.json();})
+  .then(function(city){buildRoadFilter(city.roads);}).catch(function(){})]
+).then(function(res){var buf=res[0];
  var dv=new DataView(buf),magic=String.fromCharCode(dv.getUint8(0),dv.getUint8(1),dv.getUint8(2),dv.getUint8(3)),
      wv=dv.getUint32(4,true),wi=dv.getUint32(8,true),
      rv=dv.getUint32(12,true),ri=dv.getUint32(16,true),scale=dv.getFloat32(24,true),off=28;
@@ -1656,7 +1688,8 @@ fetch('/underground/fill_buildings.json').then(function(r){return r.json();})
  .then(function(extra){fillExtra=extra;buildCollisionGrid();tryFillBuildings();})
  .catch(function(){fillExtra=[];buildCollisionGrid();tryFillBuildings();});
 fetch('/sky/city2.json').then(function(r){return r.json();}).then(function(city){
- cityBuildings=city.buildings||[];buildCollisionGrid();tryFillBuildings();
+ cityBuildings=city.buildings||[];if(!roadFilter)buildRoadFilter(city.roads);
+ buildCollisionGrid();tryFillBuildings();
  // Road graph for the surface walk: exit -> hotel follows real streets
  // (OSM centrelines), never a straight line through buildings.
  (function buildRoadGraph(){
@@ -1777,13 +1810,13 @@ fetch('/sky/city2.json').then(function(r){return r.json();}).then(function(city)
    tertiary:[0.48,0.55,0.66],residential:[0.46,0.53,0.64],unclassified:[0.46,0.53,0.64],
    pedestrian:[0.54,0.60,0.70]},
    {trunk:3,primary:3,secondary:3,tertiary:3,residential:3,unclassified:3,pedestrian:2}),
-  new THREE.MeshBasicMaterial({vertexColors:true,transparent:true,opacity:0.98,depthWrite:false}));
+  new THREE.MeshBasicMaterial({vertexColors:true,transparent:true,opacity:0.98,depthWrite:false,side:THREE.DoubleSide})); // roadGeo winding faces down on southbound polylines: without DoubleSide the asphalt vanished and buildings looked like they stood on the pale snow band (user photo 2026-12-10)
  shoulder.renderOrder=3;scene.add(shoulder);
  var asphalt=new THREE.Mesh(roadGeo(ASPHALT_SCALE,0.45,{
    trunk:[0.028,0.036,0.050],primary:[0.038,0.046,0.062],secondary:[0.050,0.058,0.076],
    tertiary:[0.064,0.072,0.090],residential:[0.080,0.090,0.110],unclassified:[0.080,0.090,0.110],
    pedestrian:[0.240,0.260,0.290]}),
-  new THREE.MeshBasicMaterial({vertexColors:true,transparent:true,opacity:0.99,depthWrite:false}));
+  new THREE.MeshBasicMaterial({vertexColors:true,transparent:true,opacity:0.99,depthWrite:false,side:THREE.DoubleSide}));
  asphalt.renderOrder=4;scene.add(asphalt);
  // --- road markings: edge lines, dashed centre / lane lines, zebras ---
  (function markings(){
