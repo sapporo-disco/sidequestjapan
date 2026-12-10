@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>日本支線任務 Side Quest Japan（試作）</title>
+<link rel="icon" href="/favicon.svg">
+<link rel="stylesheet" href="/assets/fonts.css">
+<style>
+:root{
+  --paper:#efe9df; --ink:#24211d; --rust:#9a3b25; --brass:#b08a4e;
+  --door:#ddd2bd;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{
+  font-family:"Noto Serif TC",serif; background:var(--paper); color:var(--ink);
+  min-height:100dvh; overflow-x:hidden; position:relative;
+}
+.bgphotos{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none}
+.bgphotos img{
+  position:absolute;width:120%;max-width:none;object-fit:cover;
+  filter:sepia(.55) saturate(.6) contrast(.95);opacity:.13;
+}
+.bgphotos .b1{top:-6%;left:-10%;height:52%;animation:drift1 46s ease-in-out infinite alternate}
+.bgphotos .b2{bottom:-8%;right:-14%;left:auto;width:110%;height:50%;animation:drift2 54s ease-in-out infinite alternate}
+@keyframes drift1{from{transform:translateX(0) scale(1)}to{transform:translateX(-4%) scale(1.07)}}
+@keyframes drift2{from{transform:translateX(0) scale(1.06)}to{transform:translateX(4%) scale(1)}}
+.bgfade{position:fixed;inset:0;z-index:1;pointer-events:none;
+  background:linear-gradient(180deg,rgba(239,233,223,.55),rgba(239,233,223,.15) 34%,rgba(239,233,223,.2) 68%,rgba(239,233,223,.72));}
+.wrap{position:relative;z-index:2;max-width:980px;margin:0 auto;padding:22px 18px 34px}
+.topbar{display:flex;justify-content:space-between;align-items:center;font-size:13px;letter-spacing:.14em}
+.brand{font-weight:700}
+.brand small{display:block;font-size:10px;letter-spacing:.34em;color:var(--rust);margin-top:2px}
+.langs a{color:var(--ink);text-decoration:none;margin-left:14px;opacity:.75}
+.langs a:hover{opacity:1;color:var(--rust)}
+.hero{position:relative;padding:44px 0 8px}
+.kicker{font-size:11px;letter-spacing:.5em;color:var(--rust);font-weight:700;
+  opacity:0;animation:rise .8s .1s ease forwards}
+h1{font-size:clamp(32px,8.8vw,68px);line-height:1.22;font-weight:900;letter-spacing:0;margin-top:14px}
+h1 .ch{display:inline-block;opacity:0;transform:translateY(26px) rotate(2deg);
+  animation:chin .7s cubic-bezier(.2,.9,.25,1.2) forwards;animation-delay:calc(.18s + var(--i)*.055s)}
+h1 .rust{color:var(--rust)}
+@keyframes chin{to{opacity:1;transform:none}}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.vertical{
+  position:absolute;right:-4px;top:6px;writing-mode:vertical-rl;
+  font-size:clamp(44px,13vw,92px);font-weight:900;letter-spacing:.18em;line-height:1;
+  color:transparent;-webkit-text-stroke:1.5px rgba(154,59,37,.32);
+  opacity:0;animation:rise 1.2s .7s ease forwards;pointer-events:none;user-select:none;
+}
+.sub{margin-top:16px;font-size:15px;line-height:1.9;max-width:30em;
+  opacity:0;animation:rise .9s 1s ease forwards}
+.band{margin:30px -18px 0;background:var(--rust);color:var(--paper);overflow:hidden;
+  transform:rotate(-1.1deg) scale(1.03);box-shadow:0 6px 18px rgba(36,33,29,.22)}
+.band .track{display:flex;width:max-content;animation:scroll 30s linear infinite;padding:9px 0}
+.band span{white-space:nowrap;font-size:14px;letter-spacing:.16em;padding-right:8px}
+.band b{color:#f3d9a4;font-weight:900}
+@keyframes scroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.lockers{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-top:38px}
+@media(min-width:760px){.lockers{grid-template-columns:repeat(3,1fr);gap:20px}}
+.locker{
+  position:relative;display:block;text-decoration:none;color:var(--ink);
+  aspect-ratio:3/4.1;
+  animation:rise .8s cubic-bezier(.2,.9,.3,1.15) backwards;animation-delay:calc(1.05s + var(--i)*.13s);
+  transition:transform .35s ease;
+  -webkit-tap-highlight-color:transparent;
+}
+@media (hover:hover){.locker:hover{transform:translateY(-5px)}}
+.locker .frame{
+  position:absolute;inset:0;overflow:hidden;border-radius:6px;
+  perspective:900px;perspective-origin:0 50%;
+}
+.locker .inside{
+  position:absolute;inset:0;border:2px solid var(--ink);border-radius:6px;overflow:hidden;
+  background:#2b2620;box-shadow:inset 0 0 0 4px rgba(0,0,0,.35),inset 0 -34px 44px rgba(0,0,0,.55);
+}
+.locker .inside img{width:100%;height:100%;object-fit:cover;filter:sepia(.35) saturate(.85) brightness(.92)}
+.locker .inside .enter{
+  position:absolute;left:0;right:0;bottom:12px;text-align:center;color:#f6ecd8;
+  font-size:13px;letter-spacing:.42em;font-weight:700;text-shadow:0 1px 6px rgba(0,0,0,.8)}
+.locker .door{
+  position:absolute;inset:0;
+  transform-origin:left center;transform-style:preserve-3d;
+  transition:transform .62s cubic-bezier(.55,-0.1,.25,1.05);
+}
+.locker.open .door{transform:rotateY(-102deg)}
+.locker .doorfront,.locker .doorback{
+  position:absolute;inset:0;border:2px solid var(--ink);border-radius:6px;
+  backface-visibility:hidden;-webkit-backface-visibility:hidden;
+}
+.locker .doorfront{
+  background:linear-gradient(155deg,#e6dcc6 0%,var(--door) 46%,#d2c4a6 100%);
+  box-shadow:inset 0 0 0 5px rgba(255,255,255,.18);
+  padding:14px 14px 12px;display:flex;flex-direction:column;
+}
+.locker .doorback{
+  background:linear-gradient(155deg,#c9b995,#b7a37e);
+  box-shadow:inset 0 0 0 5px rgba(36,33,29,.12);
+  transform:rotateY(180deg);
+}
+.locker .plate{
+  align-self:flex-start;background:var(--ink);color:#f3d9a4;font-size:12px;font-weight:700;
+  letter-spacing:.22em;padding:3px 9px;border-radius:3px}
+.locker .vents{margin-top:14px;display:grid;gap:5px;width:52%}
+.locker .vents i{display:block;height:4px;border-radius:2px;background:rgba(36,33,29,.32);
+  box-shadow:inset 0 1px 1px rgba(0,0,0,.4)}
+.locker h2{font-size:clamp(16px,4.6vw,24px);font-weight:900;line-height:1.35;margin-top:auto}
+.locker p{font-size:12.5px;line-height:1.75;opacity:.78;margin-top:6px}
+.locker .count{margin-top:10px;font-size:13px;font-weight:700;color:var(--rust);letter-spacing:.1em}
+.locker .handle{
+  position:absolute;right:12px;top:44%;width:9px;height:44px;border-radius:5px;
+  background:linear-gradient(90deg,#8a6d3c,var(--brass),#8a6d3c);
+  box-shadow:0 2px 5px rgba(0,0,0,.35)}
+.locker .lamp{position:absolute;right:12px;top:12px;width:10px;height:10px;border-radius:50%;
+  background:#7fae6d;box-shadow:0 0 8px rgba(127,174,109,.9)}
+.inside .listgfx{position:absolute;inset:0;background:linear-gradient(160deg,#3a332a,#241f19);
+  display:flex;flex-direction:column;justify-content:center;gap:14px;padding:0 20%}
+.inside .listgfx i{display:block;height:3px;background:rgba(243,217,164,.55);border-radius:2px}
+.inside .listgfx i:nth-child(2){width:72%}.inside .listgfx i:nth-child(3){width:86%}
+.inside .listgfx .star{color:#f3d9a4;font-size:34px;text-align:center;line-height:1}
+footer{margin-top:40px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;
+  font-size:12px;letter-spacing:.12em;opacity:.75}
+footer a{color:var(--ink);text-decoration:none;margin-right:16px}
+.proto-tag{position:fixed;left:10px;bottom:10px;z-index:5;background:var(--ink);color:#f3d9a4;
+  font-size:11px;letter-spacing:.3em;padding:4px 10px;border-radius:3px;opacity:.85}
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .kicker,.sub,.vertical,.locker,h1 .ch{opacity:1!important;transform:none!important}
+}
+</style>
+</head>
+<body>
+<div class="bgphotos" aria-hidden="true">
+  <img class="b1" src="/assets/retro/sapporo1909.webp" alt="">
+  <img class="b2" src="/assets/retro/odori1936.webp" alt="">
+</div>
+<div class="bgfade" aria-hidden="true"></div>
+
+<div class="wrap">
+  <header class="topbar">
+    <div class="brand">日本支線任務<small>SIDE QUEST JAPAN</small></div>
+    <nav class="langs">
+      <a href="/en/">EN</a><a href="/ko/">한국어</a><a href="/ja/">日本語</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <div class="vertical" aria-hidden="true">北海道</div>
+    <div class="kicker">HOKKAIDO, ON A BUDGET</div>
+    <h1 id="headline">北海道隱藏版攻略。在地人才知道の省錢走法。</h1>
+    <p class="sub">二手店、平價住宿、溫泉、老照片、聖地巡禮。六個櫃子，全部打開給你看。</p>
+  </section>
+
+  <div class="band" aria-hidden="true"><div class="track" id="bandtrack"></div></div>
+
+  <main class="lockers" id="lockers"></main>
+
+  <footer>
+    <div><a href="/about/">關於</a><a href="/contact/">聯絡</a><a href="/privacy/">隱私</a></div>
+    <div>© Side Quest Japan</div>
+  </footer>
+</div>
+<div class="proto-tag">試作</div>
+
+<script>
+var LOCKERS=[
+ {no:'N°01',title:'北海道挖寶地圖',desc:'137 家二手店，一張地圖。',count:'116 個地點',href:'/hokkaido/',img:'/assets/og-hokkaido.jpg'},
+ {no:'N°02',title:'平價住宿地圖',desc:'飯店太貴的那晚。摩鐵、網咖、溫泉過夜。',count:'120 間住宿',href:'/stay/',img:'/assets/og-stay.jpg'},
+ {no:'N°03',title:'溫泉・冒險地圖',desc:'不用住宿也能泡的溫泉，加上觀賽、太田神社、沉沒的橋與小鎮。',count:'80 個地點',href:'/onsen/',img:'/assets/og-onsen.jpg'},
+ {no:'N°04',title:'北海道回顧照片地圖',desc:'明治・大正・昭和的札幌老照片，和現在並排看。',count:'86 個地點',href:'/retro/',img:'/assets/retro/sapporo1909.webp'},
+ {no:'N°05',title:'聖地巡禮地圖',desc:'動畫・電影・日劇・漫畫・音樂的聖地，280 個地點。',count:'280 個地點',href:'/seichi/',img:'/assets/og-seichi.jpg'},
+ {no:'N°06',title:'我的清單',desc:'收藏的地點，全部在這裡。',count:'',href:'/list/',img:''}
+];
+var reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+(function(){
+  var h=document.getElementById('headline'),text=h.textContent;h.textContent='';
+  var rustFrom=text.indexOf('在地人');
+  text.split('').forEach(function(c,i){
+    var s=document.createElement('span');
+    s.className='ch'+(i>=rustFrom?' rust':'');
+    s.style.setProperty('--i',i);s.textContent=c;h.appendChild(s);
+    if(c==='。'&&i<text.length-1) h.appendChild(document.createElement('br'));
+  });
+})();
+
+(function(){
+  var items='挖寶地圖 <b>116</b> 間 ・ 平價住宿 <b>120</b> 間 ・ 溫泉・冒險 <b>80</b> 處 ・ 回顧照片 <b>86</b> 地點 ・ 聖地巡禮 <b>280</b> 處 ・ ';
+  var html='';
+  for(var i=0;i<4;i++) html+='<span>'+items+'</span>';
+  document.getElementById('bandtrack').innerHTML=html;
+})();
+
+(function(){
+  var box=document.getElementById('lockers');
+  LOCKERS.forEach(function(l,i){
+    var a=document.createElement('a');
+    a.className='locker';a.href=l.href;a.style.setProperty('--i',i);
+    a.setAttribute('aria-label',l.title);
+    var inside=l.img
+      ? '<img src="'+l.img+'" alt="" loading="lazy">'
+      : '<div class="listgfx"><div class="star">★</div><i></i><i></i><i></i></div>';
+    a.innerHTML=
+      '<div class="frame">'+
+      '<div class="inside">'+inside+'<div class="enter">開 櫃</div></div>'+
+      '<div class="door"><div class="doorfront">'+
+        '<span class="plate">'+l.no+'</span><span class="lamp"></span>'+
+        '<div class="vents"><i></i><i></i><i></i></div>'+
+        '<h2>'+l.title+'</h2><p>'+l.desc+'</p>'+
+        (l.count?'<div class="count">'+l.count+'</div>':'')+
+        '<span class="handle"></span>'+
+      '</div><div class="doorback"></div></div>'+
+      '</div>';
+    a.addEventListener('click',function(ev){
+      if(reduced) return;
+      ev.preventDefault();
+      if(a.dataset.opening) return;
+      a.dataset.opening='1';
+      a.classList.add('open');
+      setTimeout(function(){window.location.href=l.href;},660);
+    });
+    box.appendChild(a);
+  });
+  window.addEventListener('pageshow',function(){
+    document.querySelectorAll('.locker.open').forEach(function(el){
+      el.classList.remove('open');delete el.dataset.opening;
+    });
+  });
+})();
+</script>
+</body>
+</html>

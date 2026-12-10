@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="robots" content="noindex">
+<title>上から眺める札幌｜Side Quest Japan</title>
+<link rel="stylesheet" href="/assets/fonts.css">
+<style>
+html,body{margin:0;padding:0;height:100%;overflow:hidden;background:#1a2338;font-family:"Noto Serif JP","Noto Serif TC",serif}
+#scene{position:fixed;inset:0;touch-action:none}
+.hud{position:fixed;left:10px;top:10px;z-index:10;color:#efe9df;background:rgba(20,24,36,.55);
+ padding:7px 8px 7px 13px;border-radius:999px;backdrop-filter:blur(4px);max-width:calc(100vw - 20px);
+ display:flex;align-items:center;gap:8px;box-sizing:border-box}
+.hud h1{font-size:13px;margin:0;letter-spacing:.05em;white-space:nowrap;font-weight:600}
+#wxInfo{min-width:0;font-size:11.5px;color:#ffd9a0;letter-spacing:.03em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.langlink{color:#efe9df;font-size:11.5px;opacity:.85;text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
+#helpBtn{flex:none;width:26px;height:26px;border-radius:50%;border:1px solid rgba(239,233,223,.5);
+ background:transparent;color:#efe9df;font-family:inherit;font-size:13px;cursor:pointer;padding:0}
+#help{display:none;position:fixed;left:10px;top:56px;z-index:11;max-width:min(320px,84vw);color:#efe9df;
+ background:rgba(20,24,36,.78);padding:10px 13px;border-radius:12px;backdrop-filter:blur(4px);
+ font-size:12px;line-height:1.65}
+#controls{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);z-index:10;
+ display:flex;flex-direction:column;gap:8px;align-items:center;max-width:96vw}
+.seg{display:flex;background:rgba(20,24,36,.62);border:1px solid rgba(239,233,223,.35);
+ border-radius:999px;padding:3px;backdrop-filter:blur(4px)}
+.seg button{white-space:nowrap;border:0;background:transparent;color:#efe9df;font-family:inherit;font-size:14.5px;
+ padding:11px 17px;border-radius:999px;cursor:pointer;letter-spacing:.06em;min-height:46px}
+.seg button.on{background:#9a3b25;color:#fff7ea}
+#wxSeg button{padding:9px 14px;min-height:42px;font-size:13.5px}
+#wxSeg button.on{background:#3d5a74}
+#card{position:fixed;left:50%;bottom:118px;transform:translate(-50%,calc(100% + 150px));z-index:20;width:min(430px,92vw);
+ background:#efe9df;border-radius:14px;overflow:hidden;box-shadow:0 14px 44px rgba(0,0,0,.55);
+ transition:transform .45s cubic-bezier(.22,1,.36,1)}
+#card.open{transform:translate(-50%,0)}
+#cmp{position:relative;touch-action:none;user-select:none;-webkit-user-select:none;background:#d8d2c4}
+#cmp img{width:100%;display:block;height:min(42vh,340px);object-fit:cover;pointer-events:none}
+#cardNowImg{position:absolute;inset:0;height:100%;clip-path:inset(0 0 0 50%)}
+#cmp:not(.has-now) #cardNowImg,#cmp:not(.has-now) #cmpHandle,
+#cmp:not(.has-now) .cmpLab{display:none}
+#cmpHandle{position:absolute;top:0;bottom:0;left:50%;width:3px;margin-left:-1.5px;background:#efe9df;
+ box-shadow:0 0 8px rgba(0,0,0,.55);cursor:ew-resize}
+#cmpHandle:after{content:'⇔';position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);
+ width:44px;height:44px;border-radius:50%;background:#9a3b25;color:#efe9df;
+ display:flex;align-items:center;justify-content:center;font-size:19px;
+ box-shadow:0 4px 14px rgba(0,0,0,.45)}
+.cmpLab{position:absolute;top:10px;z-index:2;color:#efe9df;font-size:12px;letter-spacing:.1em;
+ background:rgba(36,33,29,.55);padding:2px 9px;border-radius:999px;pointer-events:none}
+#labOld{left:10px}#labNow{right:10px}
+#cardCap{font-size:12px;color:#6d5f45;line-height:1.65;margin-top:8px}
+#cardCap .cred{color:#8a7a5c}
+#cardCap a{color:#9a3b25}
+#card .body{padding:12px 16px 14px;color:#24211d}
+#card h2{font-size:19px;margin:0 0 2px}
+#card .yr{display:inline-block;font-size:12px;color:#efe9df;background:#9a3b25;border-radius:999px;padding:2px 10px;margin-top:4px}
+#card .close{position:absolute;right:8px;top:8px;width:46px;height:46px;border-radius:50%;border:0;
+ background:rgba(36,33,29,.65);color:#efe9df;font-size:18px;cursor:pointer}
+#attr{position:fixed;right:10px;bottom:116px;z-index:10;color:rgba(239,233,223,.75);font-size:10px;max-width:62vw;text-align:right;line-height:1.5;text-shadow:0 1px 4px rgba(10,14,24,.8)}
+.lm{position:fixed;z-index:5;transform:translate(-50%,-100%);pointer-events:none;
+ color:#efe9df;font-size:13px;letter-spacing:.14em;white-space:nowrap;
+ text-shadow:0 1px 6px rgba(10,14,24,.9),0 0 2px rgba(10,14,24,.9)}
+.lm:after{content:'';position:absolute;left:50%;top:100%;width:1px;height:16px;
+ background:linear-gradient(rgba(239,233,223,.85),rgba(239,233,223,0))}
+.lm:before{content:'';position:absolute;left:calc(50% - 2.5px);top:calc(100% + 15px);
+ width:5px;height:5px;border-radius:50%;background:#efe9df;box-shadow:0 0 5px rgba(0,0,0,.6)}
+#loading{position:fixed;inset:0;z-index:30;display:flex;align-items:center;justify-content:center;
+ color:#efe9df;background:#1a2338;font-size:15px;letter-spacing:.1em}
+</style>
+</head>
+<body>
+<div id="scene"></div>
+<div id="loading">札幌を建造中…</div>
+<div class="hud">
+ <h1>上から眺める札幌</h1>
+ <div id="wxInfo"></div>
+ <a class="langlink" href="/sky/">繁中</a>
+ <button id="helpBtn" aria-label="?">?</button>
+</div>
+<div id="help">1本指ドラッグで回転、2本指でズームと移動。赤い「懐」ピンをタップすると、昔の写真が出ます。天気は札幌の今と連動しています。</div>
+ <a class="langlink" href="/sky/">繁中</a>
+</div>
+<div id="controls">
+ <div class="seg" id="timeSeg">
+  <button data-mode="auto" class="on">実況</button>
+  <button data-mode="dusk">夕方</button>
+  <button data-mode="night">夜</button>
+ </div>
+ <div class="seg" id="wxSeg">
+  <button data-wx="auto" class="on">実況</button>
+  <button data-wx="clear">晴れ</button>
+  <button data-wx="cloudy">曇り</button>
+  <button data-wx="rain">雨</button>
+  <button data-wx="snow">雪</button>
+ </div>
+</div>
+<div id="card">
+ <button class="close" id="cardClose" aria-label="閉じる">×</button>
+ <div id="cmp"><img id="cardImg" alt=""><img id="cardNowImg" alt=""><span class="cmpLab" id="labOld">昔</span><span class="cmpLab" id="labNow">現在</span><div id="cmpHandle"></div></div>
+ <div class="body"><h2 id="cardName"></h2><span class="yr" id="cardYear"></span><div id="cardCap"></div></div>
+</div>
+<div id="attr">3D都市モデル（Project PLATEAU）札幌市（国土交通省）／道路・河川 © OpenStreetMap contributors／天気 Open-Meteo</div>
+<script src="/walk/three.min.js"></script>
+<script src="/walk/earcut.min.js"></script>
+<script>
+window.SKY_CFG={
+ places:[{"id": "kaitakushi", "name": "開拓使本庁舎", "year": "撮影年不明（1873年竣工）", "x": -412.9, "z": -553.6, "y": 71.1,"now":{"cap": "現在の北海道庁旧本庁舎（赤れんが庁舎、2021年撮影）", "credit": "撮影：ノボホショコロトソ／CC BY 4.0（Wikimedia Commons）", "url": "https://commons.wikimedia.org/wiki/File:Former_Hokkaid%C5%8D_Government_Office_%E5%8C%97%E6%B5%B7%E9%81%93%E5%BA%81%E6%97%A7%E6%9C%AC%E5%BA%81%E8%88%8E_02.jpg"}}, {"id": "sapporo1872", "name": "明治五年の札幌東部", "year": "1872年", "x": 469.6, "z": -330.9, "y": 86.3,"now":{"cap": "現在の創成川（市中心部、2021年撮影。撮影位置は古写真と異なる）", "credit": "撮影：ノボホショコロトソ／CC BY 4.0（Wikimedia Commons）", "url": "https://commons.wikimedia.org/wiki/File:Sosei_River_%E5%89%B5%E6%88%90%E5%B7%9D.jpg"}}, {"id": "sapporo1909", "name": "現在の札幌（1909年）", "year": "1909年", "x": 150.6, "z": -387.5, "y": 48.0,"now":{"cap": "現在の札幌市街（2023年撮影。撮影位置は古写真と異なる）", "credit": "撮影：Nryate／CC BY-SA 4.0（Wikimedia Commons）", "url": "https://commons.wikimedia.org/wiki/File:Sapporo_City_Skyline_Views_from_Norbesa20230312.jpg"}}, {"id": "honjin", "name": "札幌本陣", "year": "1872年撮影", "x": 464.6, "z": -148.7, "y": 56.6,"now":{"cap": "現在の創成川公園（2018年撮影）", "credit": "撮影：Braveheart／CC BY-SA 4.0（Wikimedia Commons）", "url": "https://commons.wikimedia.org/wiki/File:Soseigawa_Park,_April_2018.jpg"}}, {"id": "honjinsw", "name": "札幌本陣より西南を望む", "year": "撮影年不明（開拓初期）", "x": 489.4, "z": -17.1, "y": 55.8}, {"id": "sw1872", "name": "明治五年の札幌西南部", "year": "1872年", "x": 444.7, "z": -476.9, "y": 55.4}, {"id": "nw1872", "name": "明治五年の札幌西北部", "year": "1872年", "x": 130.7, "z": -565.0, "y": 83.5}, {"id": "south1873", "name": "明治六年の札幌南部", "year": "1873年", "x": -401.7, "z": -601.3, "y": 71.1,"now":{"cap": "現在の大通公園（2012年撮影。撮影位置は古写真と異なる）", "credit": "撮影：redlegsfan21／CC BY-SA 2.0（Wikimedia Commons）", "url": "https://commons.wikimedia.org/wiki/File:Odori_Park_(15982613668).jpg"}}, {"id": "kokaido", "name": "札幌市公会堂", "year": "1936年刊行（撮影年不明）", "x": 355.4, "z": -222.9, "y": 36.4,"now":{"cap": "現在の跡地の札幌市民会堂（2009年撮影）", "credit": "撮影：Mugu-shisai／CC BY-SA 3.0（Wikimedia Commons）", "url": "https://commons.wikimedia.org/wiki/File:Sapporo_Citizens_Hall_01.jpg"}}, {"id": "takugin", "name": "北海道拓殖銀行", "year": "1936年刊行（撮影年不明）", "x": 53.8, "z": -283.3, "y": 112.7,"now":{"cap": "現在の跡地の北洋大通中心（2011年撮影）", "credit": "撮影：Sengoku40／CC BY-SA 3.0（Wikimedia Commons）", "url": "https://commons.wikimedia.org/wiki/File:Hokuyouodori_center.jpg"}}, {"id": "minami1jo", "name": "南一条通", "year": "1936年刊行（撮影年不明）", "x": 230.0, "z": -33.9, "y": 71.5,"now":{"cap": "現在の丸井今井札幌本店（2007年撮影）", "credit": "撮影：J o／CC BY-SA 3.0（Wikimedia Commons）", "url": "https://commons.wikimedia.org/wiki/File:Marui_Imai_Sapporo_20070603-001.jpg"}}, {"id": "odori1936", "name": "大通逍遥地", "year": "1936年刊行（撮影年不明）", "x": -436.4, "z": -82.0, "y": 30,"now":{"cap": "現在の大通公園（2013年撮影。撮影位置は古写真と異なる）", "credit": "撮影：t-konno／CC BY-SA 3.0（Wikimedia Commons）", "url": "https://commons.wikimedia.org/wiki/File:%E5%A4%A7%E9%80%9A%E5%85%AC%E5%9C%92%EF%BC%88Odori_Park%EF%BC%89_-_panoramio.jpg"}}, {"id": "toshokan", "name": "行啓記念北海道庁立図書館", "year": "1936年刊行（撮影年不明）", "x": -220.5, "z": -330.1, "y": 53.4}, {"id": "shiyakusho_new", "name": "新築工事中の札幌市役所", "year": "1936年刊行（新庁舎建設中）", "x": -96.4, "z": -354.5, "y": 69.5}, {"id": "shiyakusho_old", "name": "札幌市役所", "year": "1936年刊行（撮影年不明）", "x": 150.6, "z": -387.5, "y": 48.0,"now":{"cap": "現在の跡地の札幌市役所本庁舎（2005年撮影）", "credit": "撮影：Kuriki／Public domain（Wikimedia Commons）", "url": "https://commons.wikimedia.org/wiki/File:Sapporo_City_Hall.jpg"}}, {"id": "hokkaidocho1918", "name": "北海道庁（赤れんが庁舎）", "year": "1918年刊行（撮影年不明）", "x": -401.7, "z": -601.3, "y": 71.1,"now":{"cap": "現在の北海道庁旧本庁舎（赤れんが庁舎、2021年撮影）", "credit": "撮影：ノボホショコロトソ／CC BY 4.0（Wikimedia Commons）", "url": "https://commons.wikimedia.org/wiki/File:Former_Hokkaid%C5%8D_Government_Office_%E5%8C%97%E6%B5%B7%E9%81%93%E5%BA%81%E6%97%A7%E6%9C%AC%E5%BA%81%E8%88%8E_02.jpg"}}, {"id": "takugin1918", "name": "北海道拓殖銀行（1918年）", "year": "1918年刊行（撮影年不明）", "x": 53.8, "z": -283.3, "y": 112.7,"now":{"cap": "現在の跡地の北洋大通中心（2011年撮影）", "credit": "撮影：Sengoku40／CC BY-SA 3.0（Wikimedia Commons）", "url": "https://commons.wikimedia.org/wiki/File:Hokuyouodori_center.jpg"}}, {"id": "imai1918", "name": "今井呉服店", "year": "1918年刊行（撮影年不明）", "x": 114.6, "z": -46.2, "y": 76.3,"now":{"cap": "現在の丸井今井札幌本店（2007年撮影）", "credit": "撮影：J o／CC BY-SA 3.0（Wikimedia Commons）", "url": "https://commons.wikimedia.org/wiki/File:Marui_Imai_Sapporo_20070603-001.jpg"}}, {"id": "nishihonganji1918", "name": "本派本願寺札幌別院", "year": "1918年刊行（撮影年不明）", "x": -82.7, "z": 417.4, "y": 34}, {"id": "kuyakusho1918", "name": "札幌区役所", "year": "1918年刊行（撮影年不明）", "x": 150.6, "z": -387.5, "y": 48.0,"now":{"cap": "現在の札幌市役所本庁舎（同じ場所）", "credit": "撮影：J o／CC BY-SA 3.0（Wikimedia Commons）", "url": "https://commons.wikimedia.org/wiki/File:Sapporo-City-Hall-01.jpg"}}, {"id": "rinya1918", "name": "帝室林野管理局札幌支局", "year": "1918年刊行（撮影年不明）", "x": 269.7, "z": -589.9, "y": 110.9}, {"id": "teishin1918", "name": "札幌逓信局", "year": "1918年刊行（撮影年不明）", "x": 198.9, "z": -198.9, "y": 34}, {"id": "zeimu1918", "name": "札幌税務監督局", "year": "1918年刊行（撮影年不明）", "x": -436.4, "z": -82.0, "y": 30}, {"id": "dainihon_bakushu", "name": "大日本麦酒札幌支店", "year": "1918年刊行（撮影年不明）", "x": 807.1, "z": -691.5, "y": 32.7,"now":{"cap": "現在の札幌ビール博物館（同じ場所の赤れんが建築）", "credit": "撮影：Adam Jones／CC BY-SA 2.0（Wikimedia Commons）", "url": "https://commons.wikimedia.org/wiki/File:Facade_of_Old_Sapporo_Factory_-_Now_Sapporo_Beer_Museum_-_Sapporo_-_Hokkaido_-_Japan_-_01_(47971117886).jpg"}}, {"id": "seiko1918", "name": "札幌製綱所", "year": "1918年刊行（撮影年不明）", "x": 700.4, "z": -536.0, "y": 61.9}, {"id": "takushoku_chokin", "name": "拓殖貯金銀行", "year": "1918年刊行（撮影年不明）", "x": -41.8, "z": -82.9, "y": 69.2,"now":{"cap": "同じ場所にある現在の北海道銀行本店ビル", "credit": "撮影：Ozizo／Public domain（Wikimedia Commons）", "url": "https://commons.wikimedia.org/wiki/File:Hokkaido_Bank_Main_Office.jpg"}}, {"id": "akita_bussan", "name": "秋田物産館", "year": "1918年刊行（撮影年不明）", "x": 98.4, "z": -10.0, "y": 76.3}, {"id": "keisatsu1918", "name": "札幌警察署", "year": "1918年刊行（撮影年不明）", "x": -225.5, "z": -365.4, "y": 55.9,"now":{"cap": "現在の中央警察署（北1条西5丁目）", "credit": "撮影：J o／CC BY-SA 3.0（Wikimedia Commons）", "url": "https://commons.wikimedia.org/wiki/File:Sapporo-Chuo-Police-St-01.jpg"}}, {"id": "suiryoku1918", "name": "札幌水力電気", "year": "1918年刊行（撮影年不明）", "x": 606.0, "z": -345.7, "y": 120}, {"id": "shogyo_kaigisho", "name": "札幌商業会議所", "year": "1918年刊行（撮影年不明）", "x": 150.6, "z": -420.6, "y": 70.2,"now":{"cap": "現在の北海道経済センター（札幌商工会議所が入る、同じ街区）", "credit": "撮影：RJD／CC BY 3.0（Wikimedia Commons）", "url": "https://commons.wikimedia.org/wiki/File:Hokkaido-Keizai-Center01.JPG"}}, {"id": "arai_byoin", "name": "札幌荒井病院", "year": "1918年刊行（撮影年不明）", "x": 370.2, "z": -58.8, "y": 53.4}, {"id": "taniguchi_ganka", "name": "谷口眼科病院", "year": "1918年刊行（撮影年不明）", "x": 300.8, "z": -423.7, "y": 120}, {"id": "chuoji1918", "name": "札幌中央寺", "year": "1918年刊行（撮影年不明）", "x": 354.1, "z": 629.9, "y": 32.9,"now":{"cap": "現在の中央寺（同じ場所）", "credit": "撮影：かもめ艦長／CC BY-SA 4.0（Wikimedia Commons）", "url": "https://commons.wikimedia.org/wiki/File:Chuoji.jpg"}}, {"id": "mita_kayaku", "name": "札幌三田火薬販売店", "year": "1918年刊行（撮影年不明）", "x": -28.1, "z": 13.3, "y": 102.1}, {"id": "kanaiwa1918", "name": "金岩商店", "year": "1918年刊行（撮影年不明）", "x": 701.6, "z": -194.3, "y": 61.3}, {"id": "kogyo_bunseki", "name": "札幌鉱業分析事務所", "year": "1918年刊行（撮影年不明）", "x": 105.9, "z": -697.5, "y": 83.5}, {"id": "hokuto_shika", "name": "北斗歯科医院", "year": "1918年刊行（撮影年不明）", "x": 68.6, "z": 514.4, "y": 53.9}, {"id": "okuda_byoin", "name": "奥田病院", "year": "1918年刊行（撮影年不明）", "x": 489.4, "z": -17.1, "y": 55.8}, {"id": "kumin_byoin", "name": "区立札幌病院", "year": "1918年刊行（撮影年不明）", "x": -609.0, "z": -255.0, "y": 40.6,"now":{"cap": "後身の市立札幌病院（北11条西13丁目、2014年撮影）", "credit": "撮影：禁樹なずな／CC BY-SA 4.0（Wikimedia Commons）", "url": "https://commons.wikimedia.org/wiki/File:Sapporo_City_General_Hospital.JPG"}}, {"id": "kano_shashin", "name": "鹿野写真館", "year": "1918年刊行（撮影年不明）", "x": 287.1, "z": 249.5, "y": 48.0}, {"id": "hokkai_kotojo", "name": "私立北海高等女学校", "year": "1918年刊行（撮影年不明）", "x": -290.0, "z": 716.4, "y": 50.6}, {"id": "sekijuji1918", "name": "日本赤十字社北海道支部", "year": "1918年刊行（撮影年不明）", "x": -220.5, "z": -330.1, "y": 53.4}, {"id": "hayashi_shika", "name": "林歯科医院", "year": "1918年刊行（撮影年不明）", "x": 442.2, "z": 316.1, "y": 64.4}, {"id": "teikoku_seimei", "name": "帝国生命保険札幌支店", "year": "1918年刊行（撮影年不明）", "x": -436.4, "z": -48.9, "y": 47.4}, {"id": "honda_shoten", "name": "本多商店札幌支店", "year": "1918年刊行（撮影年不明）", "x": 105.9, "z": -730.7, "y": 81.4}],
+ labels:{"tower": "テレビ塔", "odori": "大通公園", "station": "札幌駅", "tanuki": "狸小路", "susukino": "すすきの", "clock": "時計台", "akarenga": "赤れんが庁舎", "sosei": "創成川", "toyohira": "豊平川"},
+ strings:{"loadFail": "読み込み失敗：", "wxNow": "札幌の今：", "wxClear": "晴れ", "wxCloudy": "曇り", "wxRain": "雨", "wxSnow": "雪", "wxManual": "（手動）", "cmpSrc": "出典", "wxFail": "天気を取得できませんでした"},
+ pinGlyph:'懐',
+ pinFont:'"Noto Serif JP",serif'
+};
+</script>
+<script src="/sky/sky.js?v=10"></script>
+</body>
+</html>

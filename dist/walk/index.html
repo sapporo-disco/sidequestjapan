@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="robots" content="noindex">
+<title>散步的札幌3D（試作）｜北海道回顧照片地圖</title>
+<link rel="stylesheet" href="/assets/fonts.css">
+<style>
+html,body{margin:0;padding:0;height:100%;overflow:hidden;background:#141b29;font-family:"Noto Serif TC",serif}
+#scene{position:fixed;inset:0;touch-action:none}
+.hud{position:fixed;left:12px;top:12px;z-index:10;color:#efe9df;background:rgba(20,24,36,.55);
+ padding:10px 14px;border-radius:12px;backdrop-filter:blur(4px);max-width:78vw}
+.hud h1{font-size:17px;margin:0 0 4px;letter-spacing:.06em}
+.hud p{font-size:12px;margin:0;line-height:1.6;opacity:.92}
+#stick{position:fixed;left:22px;bottom:26px;width:118px;height:118px;border-radius:50%;z-index:10;
+ background:rgba(239,233,223,.10);border:1px solid rgba(239,233,223,.35);touch-action:none}
+#nub{position:absolute;left:50%;top:50%;width:50px;height:50px;border-radius:50%;
+ background:rgba(239,233,223,.35);transform:translate(-50%,-50%)}
+#card{position:fixed;left:50%;bottom:18px;transform:translate(-50%,140%);z-index:20;width:min(430px,92vw);
+ background:#efe9df;border-radius:14px;overflow:hidden;box-shadow:0 14px 44px rgba(0,0,0,.55);
+ transition:transform .45s cubic-bezier(.22,1,.36,1)}
+#card.open{transform:translate(-50%,0)}
+#card img{width:100%;display:block;max-height:46vh;object-fit:cover}
+#card .body{padding:12px 16px 14px;color:#24211d}
+#card h2{font-size:19px;margin:0 0 2px}
+#card .yr{display:inline-block;font-size:12px;color:#efe9df;background:#9a3b25;border-radius:999px;padding:2px 10px;margin-top:4px}
+#card .close{position:absolute;right:10px;top:10px;width:34px;height:34px;border-radius:50%;border:0;
+ background:rgba(36,33,29,.65);color:#efe9df;font-size:18px;cursor:pointer}
+#attr{position:fixed;right:10px;bottom:8px;z-index:10;color:rgba(239,233,223,.65);font-size:10px}
+#loading{position:fixed;inset:0;z-index:30;display:flex;align-items:center;justify-content:center;
+ color:#efe9df;background:#141b29;font-size:15px;letter-spacing:.1em}
+</style>
+</head>
+<body>
+<div id="scene"></div>
+<div id="loading">正在建造札幌…</div>
+<div class="hud">
+ <h1>散步的札幌3D（試作）</h1>
+ <p>左下搖桿移動、拖動畫面轉頭。走近紅色「寫」標記，昔日的照片會出現。</p>
+</div>
+<div id="stick"><div id="nub"></div></div>
+<div id="card">
+ <button class="close" id="cardClose" aria-label="關閉">×</button>
+ <img id="cardImg" alt="">
+ <div class="body"><h2 id="cardName"></h2><span class="yr" id="cardYear"></span></div>
+</div>
+<div id="attr">建物資料 © OpenStreetMap contributors</div>
+<script src="three.min.js"></script>
+<script src="earcut.min.js"></script>
+<script>
+var PLACES = [{"id": "kaitakushi", "name": "開拓使本廳舍", "year": "拍攝年不明（1873年竣工）", "x": -412.9, "z": -553.6}, {"id": "sapporo1872", "name": "明治五年的札幌東部", "year": "1872年", "x": 469.6, "z": -330.9}, {"id": "sapporo1909", "name": "現在的札幌（1909年）", "year": "1909年", "x": 150.6, "z": -387.5}, {"id": "honjin", "name": "札幌本陣", "year": "1872年拍攝", "x": 464.6, "z": -148.7}, {"id": "honjinsw", "name": "從札幌本陣望向西南", "year": "拍攝年不明（開拓初期）", "x": 489.4, "z": -17.1}, {"id": "sw1872", "name": "明治五年的札幌西南部", "year": "1872年", "x": 444.7, "z": -476.9}, {"id": "nw1872", "name": "明治五年的札幌西北部", "year": "1872年", "x": 130.7, "z": -565.0}, {"id": "south1873", "name": "明治六年的札幌南部", "year": "1873年", "x": -401.7, "z": -601.3}, {"id": "kokaido", "name": "札幌市公會堂", "year": "1936年刊行（拍攝年不明）", "x": 355.4, "z": -222.9}, {"id": "takugin", "name": "北海道拓殖銀行", "year": "1936年刊行（拍攝年不明）", "x": 53.8, "z": -283.3}, {"id": "minami1jo", "name": "南一條通", "year": "1936年刊行（拍攝年不明）", "x": 230.0, "z": -33.9}, {"id": "odori1936", "name": "大通逍遙地", "year": "1936年刊行（拍攝年不明）", "x": -436.4, "z": -82.0}, {"id": "toshokan", "name": "行啓紀念北海道廳立圖書館", "year": "1936年刊行（拍攝年不明）", "x": -220.5, "z": -330.1}, {"id": "shiyakusho_new", "name": "興建中的札幌市役所新廳舍", "year": "1936年刊行（新廳舍興建中）", "x": -96.4, "z": -354.5}, {"id": "shiyakusho_old", "name": "札幌市役所", "year": "1936年刊行（拍攝年不明）", "x": 150.6, "z": -387.5}, {"id": "hokkaidocho1918", "name": "北海道廳（紅磚廳舍）", "year": "1918年刊行（拍攝年不明）", "x": -401.7, "z": -601.3}, {"id": "takugin1918", "name": "北海道拓殖銀行（1918年）", "year": "1918年刊行（拍攝年不明）", "x": 53.8, "z": -283.3}, {"id": "imai1918", "name": "今井吳服店", "year": "1918年刊行（拍攝年不明）", "x": 114.6, "z": -46.2}, {"id": "nishihonganji1918", "name": "本派本願寺札幌別院", "year": "1918年刊行（拍攝年不明）", "x": -82.7, "z": 417.4}, {"id": "kuyakusho1918", "name": "札幌區役所", "year": "1918年刊行（拍攝年不明）", "x": 150.6, "z": -387.5}, {"id": "rinya1918", "name": "帝室林野管理局札幌支局", "year": "1918年刊行（拍攝年不明）", "x": 269.7, "z": -589.9}, {"id": "teishin1918", "name": "札幌遞信局", "year": "1918年刊行（拍攝年不明）", "x": 198.9, "z": -198.9}, {"id": "zeimu1918", "name": "札幌稅務監督局", "year": "1918年刊行（拍攝年不明）", "x": -436.4, "z": -82.0}, {"id": "dainihon_bakushu", "name": "大日本麥酒札幌支店", "year": "1918年刊行（拍攝年不明）", "x": 807.1, "z": -691.5}, {"id": "seiko1918", "name": "札幌製繩所", "year": "1918年刊行（拍攝年不明）", "x": 700.4, "z": -536.0}, {"id": "takushoku_chokin", "name": "拓殖貯金銀行", "year": "1918年刊行（拍攝年不明）", "x": -41.8, "z": -82.9}, {"id": "akita_bussan", "name": "秋田物產館", "year": "1918年刊行（拍攝年不明）", "x": 98.4, "z": -10.0}, {"id": "keisatsu1918", "name": "札幌警察署", "year": "1918年刊行（拍攝年不明）", "x": -225.5, "z": -365.4}, {"id": "suiryoku1918", "name": "札幌水力電氣", "year": "1918年刊行（拍攝年不明）", "x": 606.0, "z": -345.7}, {"id": "shogyo_kaigisho", "name": "札幌商業會議所", "year": "1918年刊行（拍攝年不明）", "x": 150.6, "z": -420.6}, {"id": "arai_byoin", "name": "札幌荒井醫院", "year": "1918年刊行（拍攝年不明）", "x": 370.2, "z": -58.8}, {"id": "taniguchi_ganka", "name": "谷口眼科醫院", "year": "1918年刊行（拍攝年不明）", "x": 300.8, "z": -423.7}, {"id": "chuoji1918", "name": "札幌中央寺", "year": "1918年刊行（拍攝年不明）", "x": 354.1, "z": 629.9}, {"id": "mita_kayaku", "name": "札幌三田火藥販賣店", "year": "1918年刊行（拍攝年不明）", "x": -28.1, "z": 13.3}, {"id": "kanaiwa1918", "name": "金岩商店", "year": "1918年刊行（拍攝年不明）", "x": 701.6, "z": -194.3}, {"id": "kogyo_bunseki", "name": "札幌礦業分析事務所", "year": "1918年刊行（拍攝年不明）", "x": 105.9, "z": -697.5}, {"id": "hokuto_shika", "name": "北斗齒科醫院", "year": "1918年刊行（拍攝年不明）", "x": 68.6, "z": 514.4}, {"id": "okuda_byoin", "name": "奧田醫院", "year": "1918年刊行（拍攝年不明）", "x": 489.4, "z": -17.1}, {"id": "kumin_byoin", "name": "區立札幌醫院", "year": "1918年刊行（拍攝年不明）", "x": -609.0, "z": -255.0}, {"id": "kano_shashin", "name": "鹿野寫真館", "year": "1918年刊行（拍攝年不明）", "x": 287.1, "z": 249.5}, {"id": "hokkai_kotojo", "name": "私立北海高等女學校", "year": "1918年刊行（拍攝年不明）", "x": -290.0, "z": 716.4}, {"id": "sekijuji1918", "name": "日本赤十字社北海道支部", "year": "1918年刊行（拍攝年不明）", "x": -220.5, "z": -330.1}, {"id": "hayashi_shika", "name": "林齒科醫院", "year": "1918年刊行（拍攝年不明）", "x": 442.2, "z": 316.1}, {"id": "teikoku_seimei", "name": "帝國生命保險札幌支店", "year": "1918年刊行（拍攝年不明）", "x": -436.4, "z": -48.9}, {"id": "honda_shoten", "name": "本多商店札幌支店", "year": "1918年刊行（拍攝年不明）", "x": 105.9, "z": -730.7}];
+var scene = new THREE.Scene();
+scene.background = new THREE.Color(0x1a2338);
+scene.fog = new THREE.Fog(0x1a2338, 90, 700);
+var camera = new THREE.PerspectiveCamera(68, innerWidth/innerHeight, 0.1, 2000);
+var renderer = new THREE.WebGLRenderer({antialias:true});
+renderer.setPixelRatio(Math.min(devicePixelRatio, 1.8));
+renderer.setSize(innerWidth, innerHeight);
+document.getElementById('scene').appendChild(renderer.domElement);
+
+scene.add(new THREE.HemisphereLight(0x9db1d4, 0x333a48, 1.05));
+var moon = new THREE.DirectionalLight(0xbfd0ee, 0.55);
+moon.position.set(-300, 420, -200);
+scene.add(moon);
+var dusk = new THREE.DirectionalLight(0xff9a5c, 0.35);
+dusk.position.set(-500, 90, 260);
+scene.add(dusk);
+
+// sky gradient dome
+var skyGeo = new THREE.SphereGeometry(1500, 24, 12);
+var skyMat = new THREE.ShaderMaterial({
+  side: THREE.BackSide, depthWrite:false, fog:false,
+  vertexShader:'varying vec3 vP; void main(){ vP=position; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0); }',
+  fragmentShader:'varying vec3 vP; void main(){ float h=normalize(vP).y;'+
+   ' vec3 top=vec3(0.07,0.10,0.20); vec3 mid=vec3(0.16,0.20,0.34); vec3 low=vec3(0.55,0.34,0.28);'+
+   ' vec3 c = h>0.18 ? mix(mid,top,smoothstep(0.18,0.65,h)) : mix(low,mid,smoothstep(-0.04,0.18,h));'+
+   ' gl_FragColor=vec4(c,1.0); }'
+});
+scene.add(new THREE.Mesh(skyGeo, skyMat));
+
+// ground (snow)
+var ground = new THREE.Mesh(new THREE.PlaneGeometry(2400,2400),
+  new THREE.MeshLambertMaterial({color:0x46536e}));
+ground.rotation.x = -Math.PI/2; ground.position.y = -0.05;
+scene.add(ground);
+
+var buildings = [];   // footprints for collision
+var grid = {};        // spatial grid 60m
+function gridKey(x,z){ return Math.floor(x/60)+','+Math.floor(z/60); }
+
+fetch('city.json').then(function(r){return r.json();}).then(function(city){
+  buildCity(city);
+  document.getElementById('loading').style.display='none';
+}).catch(function(e){
+  document.getElementById('loading').textContent='讀取失敗：'+e;
+});
+
+function buildCity(city){
+  // ---- roads as flat ribbons
+  var rp=[], ri=[], rv=0;
+  city.roads.forEach(function(rd){
+    var pts = rd.p, hw = rd.w/2;
+    for(var i=0;i<pts.length-1;i++){
+      var a=pts[i], b=pts[i+1];
+      var dx=b[0]-a[0], dz=b[1]-a[1], len=Math.hypot(dx,dz)||1;
+      var nx=-dz/len*hw, nz=dx/len*hw;
+      rp.push(a[0]+nx,0.02,a[1]+nz, a[0]-nx,0.02,a[1]-nz, b[0]+nx,0.02,b[1]+nz, b[0]-nx,0.02,b[1]-nz);
+      ri.push(rv,rv+1,rv+2, rv+1,rv+3,rv+2); rv+=4;
+    }
+  });
+  var rg=new THREE.BufferGeometry();
+  rg.setAttribute('position', new THREE.Float32BufferAttribute(rp,3));
+  rg.setIndex(ri); rg.computeVertexNormals();
+  scene.add(new THREE.Mesh(rg, new THREE.MeshLambertMaterial({color:0x454e63})));
+
+  // ---- parks
+  var gp=[], gi=[], gv=0;
+  city.green.forEach(function(poly){
+    var flat=[]; poly.forEach(function(p){flat.push(p[0],p[1]);});
+    var tris = earcut(flat);
+    poly.forEach(function(p){ gp.push(p[0],0.04,p[1]); });
+    tris.forEach(function(t){ gi.push(gv+t); });
+    gv += poly.length;
+  });
+  var gg=new THREE.BufferGeometry();
+  gg.setAttribute('position', new THREE.Float32BufferAttribute(gp,3));
+  gg.setIndex(gi); gg.computeVertexNormals();
+  scene.add(new THREE.Mesh(gg, new THREE.MeshLambertMaterial({color:0x707d92})));
+
+  // ---- buildings merged, vertex colors
+  var pos=[], col=[], idx=[], v=0;
+  var winPos=[], winCol=[];
+  var wallPalette = [0x6a5c4c,0x756452,0x5c5464,0x7a6450,0x646e80,0x726052,0x5a544e];
+  var cTmp = new THREE.Color();
+  city.buildings.forEach(function(b, bi){
+    var pts = b.p, h = b.h;
+    if(pts.length>1 && pts[0][0]===pts[pts.length-1][0] && pts[0][1]===pts[pts.length-1][1]) pts = pts.slice(0,-1);
+    if(pts.length<3) return;
+    var cx=0,cz=0; pts.forEach(function(p){cx+=p[0];cz+=p[1];}); cx/=pts.length; cz/=pts.length;
+    if(h>90){ pts=pts.map(function(p){return [cx+(p[0]-cx)*0.42, cz+(p[1]-cz)*0.42];}); }
+    buildings.push(pts);
+    var key = gridKey(cx,cz);
+    (grid[key] = grid[key]||[]).push(buildings.length-1);
+    cTmp.setHex(wallPalette[bi % wallPalette.length]);
+    var shade = 0.85 + ((bi*37)%30)/100;
+    var wr=cTmp.r*shade, wg=cTmp.g*shade, wb=cTmp.b*shade;
+    // walls
+    for(var i=0;i<pts.length;i++){
+      var a=pts[i], c=pts[(i+1)%pts.length];
+      pos.push(a[0],0,a[1], c[0],0,c[1], c[0],h,c[1], a[0],h,a[1]);
+      for(var k=0;k<4;k++) col.push(wr,wg,wb);
+      idx.push(v,v+1,v+2, v,v+2,v+3); v+=4;
+      // windows on this wall
+      var dx=c[0]-a[0], dz=c[1]-a[1], len=Math.hypot(dx,dz);
+      if(len>7 && h>7){
+        var nx=-dz/len, nz=dx/len;
+        if((cx-a[0])*nx+(cz-a[1])*nz > 0){ nx=-nx; nz=-nz; }
+        var cols=Math.floor(len/3.4), rows=Math.floor((h-3)/3.2);
+        for(var ci=0;ci<cols;ci++) for(var ri2=0;ri2<rows;ri2++){
+          if(Math.random()>0.42) continue;
+          var t=(ci+0.5)/cols;
+          winPos.push(a[0]+dx*t+nx*0.15, 2.6+ri2*3.2, a[1]+dz*t+nz*0.15);
+          var warm = Math.random();
+          if(warm<0.75) winCol.push(1.0,0.72,0.38); else winCol.push(0.75,0.85,1.0);
+        }
+      }
+    }
+    // roof (snowy)
+    var flat=[]; pts.forEach(function(p){flat.push(p[0],p[1]);});
+    var tris = earcut(flat);
+    var base=v;
+    pts.forEach(function(p){ pos.push(p[0],h,p[1]); col.push(0.62,0.68,0.80); v++; });
+    tris.forEach(function(t){ idx.push(base+t); });
+  });
+  var bg=new THREE.BufferGeometry();
+  bg.setAttribute('position', new THREE.Float32BufferAttribute(pos,3));
+  bg.setAttribute('color', new THREE.Float32BufferAttribute(col,3));
+  bg.setIndex(idx); bg.computeVertexNormals();
+  scene.add(new THREE.Mesh(bg, new THREE.MeshLambertMaterial({vertexColors:true})));
+
+  // window lights
+  var wg2=new THREE.BufferGeometry();
+  wg2.setAttribute('position', new THREE.Float32BufferAttribute(winPos,3));
+  wg2.setAttribute('color', new THREE.Float32BufferAttribute(winCol,3));
+  var wins=new THREE.Points(wg2, new THREE.PointsMaterial({
+    size:0.85, vertexColors:true, transparent:true, opacity:0.95,
+    blending:THREE.AdditiveBlending, depthWrite:false, sizeAttenuation:true}));
+  scene.add(wins);
+
+  // street lights along roads
+  var lp=[];
+  city.roads.forEach(function(rd){
+    for(var i=0;i<rd.p.length;i++){
+      if(Math.random()<0.35) lp.push(rd.p[i][0], 5.2, rd.p[i][1]);
+    }
+  });
+  var lg=new THREE.BufferGeometry();
+  lg.setAttribute('position', new THREE.Float32BufferAttribute(lp,3));
+  scene.add(new THREE.Points(lg, new THREE.PointsMaterial({
+    color:0xffb45e, size:2.2, transparent:true, opacity:0.9,
+    blending:THREE.AdditiveBlending, depthWrite:false})));
+}
+
+// ---- retro pins
+function pinTexture(){
+  var c=document.createElement('canvas'); c.width=c.height=128;
+  var g=c.getContext('2d');
+  g.beginPath(); g.arc(64,64,54,0,Math.PI*2);
+  g.fillStyle='#9a3b25'; g.fill();
+  g.lineWidth=6; g.strokeStyle='#efe9df'; g.stroke();
+  g.fillStyle='#efe9df'; g.font='bold 58px "Noto Serif TC",serif';
+  g.textAlign='center'; g.textBaseline='middle';
+  g.fillText('寫',64,68);
+  return new THREE.CanvasTexture(c);
+}
+var pinTex = pinTexture();
+var pinSprites = PLACES.map(function(p){
+  var sp = new THREE.Sprite(new THREE.SpriteMaterial({map:pinTex, depthTest:true, transparent:true}));
+  sp.scale.set(7,7,1);
+  sp.position.set(p.x, 8, p.z);
+  scene.add(sp);
+  return sp;
+});
+
+// ---- snow
+var SNOW=2600, snowPos=new Float32Array(SNOW*3);
+for(var i=0;i<SNOW;i++){
+  snowPos[i*3]=(Math.random()-0.5)*260;
+  snowPos[i*3+1]=Math.random()*70;
+  snowPos[i*3+2]=(Math.random()-0.5)*260;
+}
+var snowGeo=new THREE.BufferGeometry();
+snowGeo.setAttribute('position', new THREE.BufferAttribute(snowPos,3));
+var snowCanvas=document.createElement('canvas'); snowCanvas.width=snowCanvas.height=32;
+var sg=snowCanvas.getContext('2d');
+var grad=sg.createRadialGradient(16,16,0,16,16,16);
+grad.addColorStop(0,'rgba(255,255,255,1)'); grad.addColorStop(1,'rgba(255,255,255,0)');
+sg.fillStyle=grad; sg.fillRect(0,0,32,32);
+var snow=new THREE.Points(snowGeo, new THREE.PointsMaterial({
+  color:0xffffff, size:0.55, map:new THREE.CanvasTexture(snowCanvas),
+  transparent:true, opacity:0.75, depthWrite:false}));
+scene.add(snow);
+
+// ---- player
+var player = { x: 0, z: -212, yaw: -Math.PI/2, pitch: 0.03 }; // 大通西4丁目付近から南（すすきの方向）
+// local coords: x east, z south. yaw=PI faces +z (south)
+function insideBuilding(x,z){
+  var gx=Math.floor(x/60), gz=Math.floor(z/60);
+  for(var a=-1;a<=1;a++) for(var b=-1;b<=1;b++){
+    var list = grid[(gx+a)+','+(gz+b)]; if(!list) continue;
+    for(var i=0;i<list.length;i++){
+      var pts=buildings[list[i]], inside=false;
+      for(var j=0,k=pts.length-1;j<pts.length;k=j++){
+        var xi=pts[j][0],zi=pts[j][1],xk=pts[k][0],zk=pts[k][1];
+        if(((zi>z)!==(zk>z)) && (x < (xk-xi)*(z-zi)/(zk-zi)+xi)) inside=!inside;
+      }
+      if(inside) return true;
+    }
+  }
+  return false;
+}
+
+// input
+var keys={}, joy={x:0,y:0,active:false};
+addEventListener('keydown',function(e){keys[e.key.toLowerCase()]=true;});
+addEventListener('keyup',function(e){keys[e.key.toLowerCase()]=false;});
+var dragging=false,lastX=0,lastY=0;
+var el=renderer.domElement;
+el.addEventListener('pointerdown',function(e){dragging=true;lastX=e.clientX;lastY=e.clientY;});
+addEventListener('pointermove',function(e){
+  if(!dragging) return;
+  player.yaw -= (e.clientX-lastX)*0.0042;
+  player.pitch -= (e.clientY-lastY)*0.0032;
+  player.pitch = Math.max(-1.1, Math.min(1.1, player.pitch));
+  lastX=e.clientX; lastY=e.clientY;
+});
+addEventListener('pointerup',function(){dragging=false;});
+var stick=document.getElementById('stick'), nub=document.getElementById('nub');
+function stickMove(e){
+  var r=stick.getBoundingClientRect();
+  var dx=e.clientX-(r.left+r.width/2), dy=e.clientY-(r.top+r.height/2);
+  var len=Math.hypot(dx,dy), max=r.width/2-8;
+  if(len>max){dx*=max/len;dy*=max/len;}
+  nub.style.transform='translate(calc(-50% + '+dx+'px), calc(-50% + '+dy+'px))';
+  joy.x=dx/max; joy.y=dy/max;
+}
+stick.addEventListener('pointerdown',function(e){joy.active=true;stick.setPointerCapture(e.pointerId);stickMove(e);e.preventDefault();});
+stick.addEventListener('pointermove',function(e){if(joy.active)stickMove(e);});
+function stickEnd(){joy.active=false;joy.x=0;joy.y=0;nub.style.transform='translate(-50%,-50%)';}
+stick.addEventListener('pointerup',stickEnd);
+stick.addEventListener('pointercancel',stickEnd);
+
+// proximity card
+var card=document.getElementById('card'), currentId=null, dismissedId=null;
+document.getElementById('cardClose').addEventListener('click',function(){
+  dismissedId=currentId; currentId=null; card.classList.remove('open');
+});
+function checkPlaces(){
+  var best=null,bd=1e9;
+  PLACES.forEach(function(p){
+    var d=Math.hypot(p.x-player.x,p.z-player.z);
+    if(d<bd){bd=d;best=p;}
+  });
+  if(best && bd<30){
+    if(dismissedId===best.id) return;
+    if(currentId!==best.id){
+      currentId=best.id;
+      document.getElementById('cardImg').src='/assets/retro/'+best.id+'.webp';
+      document.getElementById('cardName').textContent=best.name;
+      document.getElementById('cardYear').textContent=best.year;
+      card.classList.add('open');
+    }
+  } else {
+    if(bd>48){ dismissedId=null; }
+    if(currentId){ currentId=null; card.classList.remove('open'); }
+  }
+}
+
+var qp=new URLSearchParams(location.search);
+if(qp.get('cam')){var cp=qp.get('cam').split(',').map(Number);
+ player.x=cp[0];player.z=cp[1];player.yaw=cp[2];player.pitch=cp[3]||0;player.eye=cp[4]||1.7;}
+var clock=new THREE.Clock();
+function animate(){
+  requestAnimationFrame(animate);
+  var dt=Math.min(clock.getDelta(),0.05), t=clock.elapsedTime;
+  var f=0,s=0;
+  if(keys['w']||keys['arrowup'])f+=1;
+  if(keys['s']||keys['arrowdown'])f-=1;
+  if(keys['a']||keys['arrowleft'])s-=1;
+  if(keys['d']||keys['arrowright'])s+=1;
+  f+=-joy.y; s+=joy.x;
+  var speed=(keys['shift']?26:11)*dt;
+  var sin=Math.sin(player.yaw), cos=Math.cos(player.yaw);
+  // forward vector: yaw=0 -> -z (north); yaw=PI -> +z (south)
+  var fx=-sin, fz=-cos, rx=cos, rz=-sin;
+  var mx=(fx*f+rx*s), mz=(fz*f+rz*s);
+  var ml=Math.hypot(mx,mz);
+  if(ml>0.01){
+    mx=mx/ml*speed*Math.min(ml,1); mz=mz/ml*speed*Math.min(ml,1);
+    if(!insideBuilding(player.x+mx,player.z)) player.x+=mx;
+    if(!insideBuilding(player.x,player.z+mz)) player.z+=mz;
+    player.x=Math.max(-820,Math.min(820,player.x));
+    player.z=Math.max(-820,Math.min(820,player.z));
+  }
+  camera.position.set(player.x,player.eye||1.7,player.z);
+  camera.rotation.order='YXZ';
+  camera.rotation.y=player.yaw;
+  camera.rotation.x=player.pitch;
+  // snow fall around camera
+  var arr=snowGeo.attributes.position.array;
+  for(var i=0;i<SNOW;i++){
+    arr[i*3+1]-=dt*(2.2+(i%5)*0.5);
+    arr[i*3]+=Math.sin(t*0.7+i)*dt*0.6;
+    if(arr[i*3+1]<0) arr[i*3+1]=70;
+  }
+  snow.position.set(player.x,0,player.z);
+  snowGeo.attributes.position.needsUpdate=true;
+  pinSprites.forEach(function(sp,i){ sp.position.y=8+Math.sin(t*1.6+i)*0.7; });
+  checkPlaces();
+  renderer.render(scene,camera);
+}
+animate();
+addEventListener('resize',function(){
+  camera.aspect=innerWidth/innerHeight;
+  camera.updateProjectionMatrix();
+  renderer.setSize(innerWidth,innerHeight);
+});
+</script>
+</body>
+</html>

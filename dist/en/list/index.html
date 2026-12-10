@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My List | Side Quest Japan</title>
+<meta name="description" content="Your saved places from the Side Quest Japan maps.">
+<link href="/assets/fonts.css" rel="stylesheet" />
+<style>
+:root{--paper:#efe9df;--ink:#2e2a23;--ink2:#5a5348;--line:#d8d0bd;--accent:#9a3b25;--brass:#b08a4e;--card:#f7f3ea;--serif:'Noto Serif TC','Hiragino Mincho ProN',serif}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--serif);line-height:1.8}
+.wrap{max-width:760px;margin:0 auto;padding:28px 20px 48px}
+.langlinks{display:flex;gap:14px;justify-content:flex-end;font-size:13px}
+.langlinks a{color:var(--ink2);text-decoration:none}.langlinks b{text-decoration:underline}
+.homelink{display:inline-block;font-size:13px;color:var(--ink2);text-decoration:none;font-weight:600;margin-top:6px}
+h1{font-size:30px;margin:18px 0 4px;letter-spacing:.06em}
+.kicker{font-size:12px;letter-spacing:.3em;color:var(--brass);margin:0}
+.lead{font-size:15px;margin:14px 0 6px}
+.note{font-size:13px;color:var(--ink2)}
+h2{font-size:18px;margin:26px 0 8px;border-bottom:1px solid var(--line);padding-bottom:6px}
+.item{border:1px solid var(--line);background:var(--card);padding:12px 16px;margin:0 0 10px}
+.item .nm{font-weight:700;font-size:16px}
+.item .sub{font-size:13px;color:var(--ink2)}
+.item .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.btn{display:inline-block;border:1px solid var(--accent);color:var(--accent);background:none;font:inherit;font-size:13px;padding:6px 14px;border-radius:999px;text-decoration:none;cursor:pointer}
+.btn.solid{background:var(--accent);color:#fff}
+.btn.gray{border-color:var(--line);color:var(--ink2)}
+.banner{border:1px solid var(--brass);background:#fbf7ec;padding:12px 16px;margin:16px 0}
+.sharebox{display:flex;gap:8px;margin:14px 0;flex-wrap:wrap}
+.sharebox input{flex:1 1 260px;padding:9px;border:1px solid var(--line);background:#fff;font:inherit;font-size:13px}
+footer{margin-top:36px;border-top:1px solid var(--line);padding-top:14px;font-size:13px;color:var(--ink2)}
+footer a{color:var(--ink2)}
+</style>
+<link rel="canonical" href="https://sidequestjapan.com/en/list/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+</head>
+<body>
+<div class="wrap">
+<nav class="langlinks"><a href="/list/">繁中</a><b>EN</b><a href="/ja/">日本語</a></nav>
+<a class="homelink" href="/en/">← Back to home</a>
+<p class="kicker">MY LIST</p>
+<h1>My List</h1>
+<p class="lead">Every place you saved with "☆ Save" on the map cards, in one list.</p>
+<div class="sharebox"><button class="btn solid" id="shareBtn" type="button">Share with your travel buddies</button><input id="shareUrl" readonly style="display:none"></div>
+<div id="list"></div>
+<p class="note">Your list is stored in this phone's browser. It will disappear if you change phones or clear your browsing data.</p>
+<footer><p><a href="/en/">Back to home</a> ・ <a href="/en/contact/">Contact</a> ・ <a href="/en/privacy/">Privacy Policy</a></p><p>Side Quest Japan</p></footer>
+</div>
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "68a3a05930d44c83bd40076a25f5d807"}'></script>
+<script>
+var LANG = 'en';
+var PATHS = { thrift: 'hokkaido/', stay: 'stay/', onsen: 'onsen/', seichi: 'seichi/' };
+var GROUPS = [['thrift', 'Thrift Stores'], ['stay', 'Budget Stays'], ['onsen', 'Onsen & Adventure'], ['seichi', 'Pilgrimage Spots']];
+var LS = 'sqj-favs';
+function loadFavs() { try { var v = JSON.parse(localStorage.getItem(LS) || '[]'); return Array.isArray(v) ? v : []; } catch (e) { return []; } }
+function saveFavs(f) { try { localStorage.setItem(LS, JSON.stringify(f)); } catch (e) {} }
+var params = new URLSearchParams(location.search);
+var shared = params.get('s') ? params.get('s').split(',').filter(Boolean) : null;
+var own = loadFavs();
+var keys = shared || own;
+fetch('/assets/places.json').then(function (r) { return r.json(); }).then(function (j) {
+  var byKey = {}; j.places.forEach(function (p) { byKey[p.k] = p; });
+  var root = document.getElementById('list');
+  var html = '';
+  if (shared) html += '<div class="banner"><b>This list was shared with you.</b><div class="row" style="display:flex;gap:8px;margin-top:8px"><button class="btn solid" id="importBtn" type="button">Save to my list</button></div></div>';
+  var any = false;
+  GROUPS.forEach(function (g) {
+    var items = keys.map(function (k) { return byKey[k]; }).filter(function (p) { return p && p.c === g[0]; });
+    if (!items.length) return;
+    any = true;
+    html += '<h2>' + g[1] + '</h2>';
+    items.forEach(function (p) {
+      var nm = LANG === 'en' ? p.nameEn : p.name;
+      var sub = LANG === 'en' ? p.subEn : p.sub;
+      var page = (LANG === 'en' ? '/en/' : '/') + PATHS[p.c] + '#' + p.k;
+      var gm = 'https://www.google.com/maps/search/?api=1&query=' + p.lat + ',' + p.lng;
+      html += '<div class="item"><div class="nm">' + nm + '</div><div class="sub">' + sub + '</div>' +
+        '<div class="row"><a class="btn" href="' + page + '">Open in map</a>' +
+        '<a class="btn" href="' + gm + '" target="_blank" rel="noopener">Open in Google Maps</a>' +
+        (shared ? '' : '<button class="btn gray" type="button" data-rm="' + p.k + '">Remove</button>') + '</div></div>';
+    });
+  });
+  if (!any) html += '<p class="lead">No saved places yet. Tap "☆ Save" on any map card and it will appear here.</p>';
+  root.innerHTML = html;
+  var ib = document.getElementById('importBtn');
+  if (ib) ib.addEventListener('click', function () {
+    var f = loadFavs();
+    keys.forEach(function (k) { if (byKey[k] && f.indexOf(k) < 0) f.push(k); });
+    saveFavs(f); location.replace(location.pathname);
+  });
+  root.querySelectorAll('[data-rm]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var f = loadFavs().filter(function (k) { return k !== b.getAttribute('data-rm'); });
+      saveFavs(f); location.reload();
+    });
+  });
+});
+document.getElementById('shareBtn').addEventListener('click', function () {
+  var f = loadFavs();
+  var url = location.origin + location.pathname + (f.length ? '?s=' + f.join(',') : '');
+  if (navigator.share) {
+    navigator.share({ title: 'My List | Side Quest Japan', text: 'My Hokkaido list', url: url }).catch(function () {});
+    return;
+  }
+  var inp = document.getElementById('shareUrl'); inp.value = url; inp.style.display = 'block'; inp.select();
+  if (navigator.clipboard) navigator.clipboard.writeText(url).catch(function () {});
+  this.textContent = 'Link copied';
+});
+</script>
+</body>
+</html>

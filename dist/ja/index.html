@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>日本支線任務 Side Quest Japan｜北海道の隠れ攻略</title>
+<meta name="description" content="札幌在住の日本人が書く、北海道の隠れガイド。スリフトマップ（中古店地図）、お手頃宿地図、日帰り温泉地図、聖地巡礼地図。地元の人だけが知る安く回る方法。確認した情報だけを載せています。">
+<link rel="canonical" href="https://sidequestjapan.com/ja/">
+<link rel="alternate" hreflang="zh-Hant" href="https://sidequestjapan.com/">
+<link rel="alternate" hreflang="en" href="https://sidequestjapan.com/en/">
+<link rel="alternate" hreflang="ko" href="https://sidequestjapan.com/ko/">
+<link rel="alternate" hreflang="ja" href="https://sidequestjapan.com/ja/">
+<link rel="alternate" hreflang="x-default" href="https://sidequestjapan.com/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="日本支線任務 Side Quest Japan">
+<meta property="og:title" content="北海道の隠れ攻略｜日本支線任務">
+<meta property="og:description" content="地元の人だけが知っている、安く回る方法。スリフトマップ、お手頃宿地図、日帰り温泉地図、聖地巡礼地図。確認した情報だけを載せています。">
+<meta property="og:url" content="https://sidequestjapan.com/ja/">
+<meta property="og:image" content="https://sidequestjapan.com/assets/og-top.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="北海道の隠れ攻略｜日本支線任務">
+<meta name="twitter:description" content="地元の人だけが知っている、安く回る方法。スリフトマップ、お手頃宿地図、日帰り温泉地図、聖地巡礼地図。確認した情報だけを載せています。">
+<meta name="twitter:image" content="https://sidequestjapan.com/assets/og-top.jpg">
+<link href="/assets/fonts.css" rel="stylesheet" />
+<style>
+body{margin:0;background:#efe9df}
+a{color:#24211d}a:hover{color:#9a3b25}
+.cell{perspective:1400px;overflow:hidden;min-height:240px}
+@media (min-width:641px){.cell:nth-child(n+4){min-height:300px}}
+.door{transform-origin:0 50%;transition:transform .55s cubic-bezier(.3,.8,.25,1),opacity .2s .35s,visibility 0s .55s}
+.cell[data-open="true"] .door{transform:rotateY(-90deg);opacity:0;visibility:hidden;pointer-events:none}
+.cell[data-open="true"]>div{position:relative !important}
+.door:hover{background:linear-gradient(160deg,#f4f5f6 0%,#dcdfe3 55%,#cacdd2 100%) !important}
+.door:focus-visible{outline:2px solid #9a3b25;outline-offset:3px}
+@keyframes sway{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(5deg)}}
+.tag{transform-origin:50% 0;animation:sway 3.2s ease-in-out infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.45}}
+.lamp{animation:blink 2.4s ease-in-out infinite}
+@media (max-width:640px){.lockers{grid-template-columns:repeat(2,minmax(0,1fr)) !important}.lt{font-size:15px !important}.dt{font-size:13.5px !important}.fee{display:none}}
+@media (prefers-reduced-motion:reduce){.door{transition:none}.tag,.lamp{animation:none}}
+
+*{box-sizing:border-box}
+.hidden{display:none !important}
+
+/* 夜景と雪（日本時間で判定する。判定ロジックは末尾のスクリプト） */
+#snow{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:60}
+.flake{position:absolute;top:-3vh;border-radius:50%;background:#fff;opacity:0;animation:sqjfall linear infinite}
+@keyframes sqjfall{0%{transform:translate3d(0,-3vh,0);opacity:0}7%{opacity:.95}92%{opacity:.9}100%{transform:translate3d(var(--dx,0px),103vh,0);opacity:.7}}
+html.night body{background:#12172a}
+html.night body>div:not(#snow){background:#12172a !important;color:#ece4d0 !important}
+html.night header{border-bottom-color:#4b5468 !important}
+html.night header div p{color:#a79d88 !important}
+html.night header nav a{color:#b9b09c !important}
+html.night header nav a[aria-current="page"]{color:#fff !important;border-bottom-color:#e9a13b !important}
+html.night header nav span{color:#6d7688 !important}
+html.night section>div>p:first-child{color:#e0784f !important}
+html.night section>div>p:last-child{color:#ddd5c0 !important}
+html.night section>p{color:#b3ab99 !important;border-left-color:#e9a13b !important}
+html.night .panel{background:#39404f !important;box-shadow:inset 0 0 0 2px #596275,0 14px 30px rgba(0,0,0,.45) !important}
+html.night .panel>div p{color:#cfc9ba !important}
+html.night .cell{background:#20242f !important}
+html.night .door{background:linear-gradient(160deg,#454e63 0%,#313947 55%,#272e3d 100%) !important;box-shadow:inset 0 0 0 1px #5b6579,inset 2px 2px 0 rgba(255,255,255,.14) !important}
+html.night .door:hover{background:linear-gradient(160deg,#4d5870 0%,#394254 55%,#2f3647 100%) !important}
+html.night .door>span:first-child{background:repeating-linear-gradient(90deg,rgba(233,161,59,.95) 0 2px,transparent 2px 9px) !important;opacity:.55}
+html.night .door>span:nth-of-type(2){background:#ffd98f !important;border-color:#a97e2f !important;color:#3a2c07 !important}
+html.night .dt{color:#ece4d0 !important}
+html.night .dt>span+span{color:#a79d88 !important}
+html.night .door span:has(>.lamp){color:#ff8d80 !important}
+html.night footer{color:#a79d88 !important}
+html.night a{color:#ece4d0}
+html.night a:hover{color:#e9a13b}
+@media (prefers-reduced-motion:reduce){.flake{animation:none}}
+</style>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+</head>
+<body>
+<div style="min-height: 100vh; background: #efe9df; font-family: 'Noto Sans JP','Noto Sans TC', system-ui, sans-serif; color: #24211d; padding: 28px 0 48px">
+<div style="max-width: 1200px; margin: 0 auto; padding: 0 24px">
+
+<header style="display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px 24px; padding-bottom: 14px; border-bottom: 1px solid #24211d">
+<p style="margin: 0; font-family: 'Noto Serif JP','Noto Serif TC', serif; font-weight: 700; font-size: 20px; letter-spacing: 0.28em">日本支線任務</p>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 4px 20px"><p style="margin: 0; font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 18px; letter-spacing: 0.08em; color: #6b645a">Side Quest Japan — est. 2026, Sapporo</p><nav aria-label="Language" style="display:flex;align-items:center"><a href="/" lang="zh-Hant" hreflang="zh-Hant" style="display:inline-flex;align-items:center;min-height:44px;padding:0 10px;font-size:13px;letter-spacing:.08em;text-decoration:none;color:#6b645a">繁中</a><span aria-hidden="true" style="color:#b9a77f">/</span><a href="/en/" lang="en" hreflang="en" style="display:inline-flex;align-items:center;min-height:44px;padding:0 10px;font-size:13px;letter-spacing:.08em;text-decoration:none;color:#6b645a">EN</a><span aria-hidden="true" style="color:#b9a77f">/</span><a href="/ko/" lang="ko" hreflang="ko" style="display:inline-flex;align-items:center;min-height:44px;padding:0 10px;font-size:13px;letter-spacing:.08em;text-decoration:none;color:#6b645a">한국어</a><span aria-hidden="true" style="color:#b9a77f">/</span><a href="/ja/" lang="ja" hreflang="ja" aria-current="page" style="display:inline-flex;align-items:center;min-height:44px;padding:0 10px;font-size:13px;letter-spacing:.08em;text-decoration:none;color:#24211d;font-weight:700;border-bottom:1px solid #24211d">日本語</a></nav></div>
+</header>
+
+<section style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 24px; padding: 52px 0 8px">
+<div style="flex: 999 1 520px; min-width: 0">
+<p style="margin: 0 0 18px; font-family: 'Cormorant Garamond', serif; font-size: 15px; letter-spacing: 0.42em; color: #9a3b25">HOKKAIDO, ON A BUDGET</p>
+<h1 style="margin: 0; font-family: 'Noto Serif JP','Noto Serif TC', serif; font-weight: 900; font-size: clamp(40px, 6.6vw, 82px); line-height: 1.1; letter-spacing: 0.02em">北海道の<br>隠れ攻略。</h1>
+<p style="margin: 14px 0 0; font-family: 'Noto Serif JP','Noto Serif TC', serif; font-weight: 700; font-size: clamp(18px, 2.4vw, 26px); color: #3a352e">地元の人だけが知っている、安く回る方法。</p>
+</div>
+<p style="flex: 1 1 260px; margin: 0; max-width: 320px; font-size: 15px; line-height: 2; color: #6b645a; border-left: 1px solid #24211d; padding-left: 18px">鍵が刺さっているロッカーは開けられます。<br>赤ランプのロッカーはまだ準備中です。</p>
+</section>
+
+<div class="panel" style="margin-top: 36px; background: #b9bcc1; padding: 14px; border-radius: 4px; box-shadow: inset 0 0 0 2px #8f9399, 0 14px 30px rgba(36,33,29,.18)">
+<div style="display: flex; justify-content: space-between; align-items: center; padding: 2px 6px 12px">
+<p style="margin: 0; font-weight: 700; font-size: 12px; letter-spacing: 0.16em; color: #3b3e44">COIN LOCKERS · コインロッカー</p>
+<p class="fee" style="margin: 0; font-size: 12px; color: #3b3e44">¥0 / 無料</p>
+</div>
+<nav id="lockers" class="lockers" aria-label="コンテンツ" style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px"><div class="cell" data-open="false" style="position: relative; background: rgb(43, 46, 51); border-radius: 2px;"><div style="position:absolute;inset:0;padding:16px 14px 14px;display:flex;flex-direction:column;gap:6px;color:#efe9df"><p style="margin:0;padding-right:40px;min-height:30px;font-family:'Cormorant Garamond',serif;font-style:italic;font-size:18px;color:#e9a13b">N°01</p><p class="lt" style="margin:0;font-family:'Noto Serif TC',serif;font-weight:700;font-size:18px;line-height:1.35">北海道スリフトマップ</p><p style="margin:0;font-size:12.5px;line-height:1.7;color:#c9ccd2">中古ショップ137店を1枚の地図に。</p><a href="/ja/hokkaido/" tabindex="-1" style="margin-top:auto;align-self:flex-start;display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 16px;background:#efe9df;color:#24211d;font-family:'Noto Serif TC',serif;font-weight:700;font-size:14px;letter-spacing:.12em;text-decoration:none">開く →</a><button type="button" class="close" tabindex="-1" aria-label="ロッカーの扉を閉じる" style="position:absolute;right:8px;top:8px;width:32px;height:32px;border:1px solid #5a5f67;background:transparent;color:#c9ccd2;font-size:16px;cursor:pointer">×</button></div><button type="button" class="door" aria-expanded="false" aria-label="北海道スリフトマップ ロッカーを開く" style="position:absolute;inset:0;border:0;padding:0;cursor:pointer;border-radius:2px;background:linear-gradient(160deg,#eef0f2 0%,#d6d9dd 55%,#c4c8cd 100%);box-shadow:inset 0 0 0 1px #a3a8af,inset 2px 2px 0 rgba(255,255,255,.8);font:inherit;color:inherit;text-align:left"><span aria-hidden="true" style="position:absolute;left:14px;right:14px;top:12px;height:18px;background:repeating-linear-gradient(90deg,#9fa4ab 0 2px,transparent 2px 9px);opacity:.7"></span><span style="position:absolute;left:14px;top:40px;padding:2px 8px;background:#fbfbf8;border:1px solid #8f9399;font-weight:700;font-size:14px;letter-spacing:.06em;color:#24211d">No.01</span><span class="dt" style="position:absolute;left:14px;right:14px;bottom:14px;color:#2b2e33"><span style="display:block;font-family:'Noto Serif TC',serif;font-weight:700;font-size:15px;line-height:1.35;">北海道スリフトマップ</span><span style="display:block;margin-top:2px;font-size:11px;font-weight:600;letter-spacing:.08em;color:#6b645a">116か所</span></span><span aria-hidden="true" style="position:absolute;right:16px;top:50%;margin-top:-26px;width:30px;height:52px;border-radius:4px;background:linear-gradient(#f6f6f4,#c9ccd2);box-shadow:inset 0 0 0 1px #8f9399"></span><span aria-hidden="true" style="position:absolute;right:25px;top:50%;margin-top:-8px;width:12px;height:12px;border-radius:50%;background:#4a4e55;box-shadow:inset 0 0 0 2px #7d828a"></span><span aria-hidden="true" class="tag" style="position:absolute;right:22px;top:50%;margin-top:-2px;display:flex;flex-direction:column;align-items:center"><span style="width:6px;height:16px;background:linear-gradient(90deg,#8a8f97,#e6e8eb,#8a8f97);border-radius:1px"></span><span style="width:18px;height:28px;margin-top:-2px;border-radius:4px;background:#e8762c;color:#fff;font-weight:700;font-size:9px;display:flex;align-items:center;justify-content:center">01</span></span></button></div><div class="cell" data-open="false" style="position: relative; background: rgb(43, 46, 51); border-radius: 2px;"><div style="position:absolute;inset:0;padding:16px 14px 14px;display:flex;flex-direction:column;gap:6px;color:#efe9df"><p style="margin:0;padding-right:40px;min-height:30px;font-family:'Cormorant Garamond',serif;font-style:italic;font-size:18px;color:#e9a13b">N°02</p><p class="lt" style="margin:0;font-family:'Noto Serif TC',serif;font-weight:700;font-size:18px;line-height:1.35">お手頃宿地図</p><p style="margin:0;font-size:12.5px;line-height:1.7;color:#c9ccd2">ホテルが高い夜に。ラブホテル、ネットカフェ、温泉宿泊。</p><a href="/ja/stay/" tabindex="-1" style="margin-top:auto;align-self:flex-start;display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 16px;background:#efe9df;color:#24211d;font-family:'Noto Serif TC',serif;font-weight:700;font-size:14px;letter-spacing:.12em;text-decoration:none">開く →</a><button type="button" class="close" tabindex="-1" aria-label="ロッカーの扉を閉じる" style="position:absolute;right:8px;top:8px;width:32px;height:32px;border:1px solid #5a5f67;background:transparent;color:#c9ccd2;font-size:16px;cursor:pointer">×</button></div><button type="button" class="door" aria-expanded="false" aria-label="お手頃宿地図 ロッカーを開く" style="position:absolute;inset:0;border:0;padding:0;cursor:pointer;border-radius:2px;background:linear-gradient(160deg,#eef0f2 0%,#d6d9dd 55%,#c4c8cd 100%);box-shadow:inset 0 0 0 1px #a3a8af,inset 2px 2px 0 rgba(255,255,255,.8);font:inherit;color:inherit;text-align:left"><span aria-hidden="true" style="position:absolute;left:14px;right:14px;top:12px;height:18px;background:repeating-linear-gradient(90deg,#9fa4ab 0 2px,transparent 2px 9px);opacity:.7"></span><span style="position:absolute;left:14px;top:40px;padding:2px 8px;background:#fbfbf8;border:1px solid #8f9399;font-weight:700;font-size:14px;letter-spacing:.06em;color:#24211d">No.02</span><span class="dt" style="position:absolute;left:14px;right:14px;bottom:14px;color:#2b2e33"><span style="display:block;font-family:'Noto Serif TC',serif;font-weight:700;font-size:15px;line-height:1.35;">お手頃宿地図</span><span style="display:block;margin-top:2px;font-size:11px;font-weight:600;letter-spacing:.08em;color:#6b645a">120軒</span></span><span aria-hidden="true" style="position:absolute;right:16px;top:50%;margin-top:-26px;width:30px;height:52px;border-radius:4px;background:linear-gradient(#f6f6f4,#c9ccd2);box-shadow:inset 0 0 0 1px #8f9399"></span><span aria-hidden="true" style="position:absolute;right:25px;top:50%;margin-top:-8px;width:12px;height:12px;border-radius:50%;background:#4a4e55;box-shadow:inset 0 0 0 2px #7d828a"></span><span aria-hidden="true" class="tag" style="position:absolute;right:22px;top:50%;margin-top:-2px;display:flex;flex-direction:column;align-items:center"><span style="width:6px;height:16px;background:linear-gradient(90deg,#8a8f97,#e6e8eb,#8a8f97);border-radius:1px"></span><span style="width:18px;height:28px;margin-top:-2px;border-radius:4px;background:#e8762c;color:#fff;font-weight:700;font-size:9px;display:flex;align-items:center;justify-content:center">02</span></span></button></div><div class="cell" data-open="false" style="position: relative; background: rgb(43, 46, 51); border-radius: 2px;"><div style="position:absolute;inset:0;padding:16px 14px 14px;display:flex;flex-direction:column;gap:6px;color:#efe9df"><p style="margin:0;padding-right:40px;min-height:30px;font-family:'Cormorant Garamond',serif;font-style:italic;font-size:18px;color:#e9a13b">N°03</p><p class="lt" style="margin:0;font-family:'Noto Serif TC',serif;font-weight:700;font-size:18px;line-height:1.35">温泉・冒険地図</p><p style="margin:0;font-size:12.5px;line-height:1.7;color:#c9ccd2">泊まらなくても入れる温泉、観戦、太田神社、沈んだ橋と町。</p><a href="/ja/onsen/" tabindex="-1" style="margin-top:auto;align-self:flex-start;display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 16px;background:#efe9df;color:#24211d;font-family:'Noto Serif TC',serif;font-weight:700;font-size:14px;letter-spacing:.12em;text-decoration:none">開く →</a><button type="button" class="close" tabindex="-1" aria-label="ロッカーの扉を閉じる" style="position:absolute;right:8px;top:8px;width:32px;height:32px;border:1px solid #5a5f67;background:transparent;color:#c9ccd2;font-size:16px;cursor:pointer">×</button></div><button type="button" class="door" aria-expanded="false" aria-label="温泉・冒険地図 ロッカーを開く" style="position:absolute;inset:0;border:0;padding:0;cursor:pointer;border-radius:2px;background:linear-gradient(160deg,#eef0f2 0%,#d6d9dd 55%,#c4c8cd 100%);box-shadow:inset 0 0 0 1px #a3a8af,inset 2px 2px 0 rgba(255,255,255,.8);font:inherit;color:inherit;text-align:left"><span aria-hidden="true" style="position:absolute;left:14px;right:14px;top:12px;height:18px;background:repeating-linear-gradient(90deg,#9fa4ab 0 2px,transparent 2px 9px);opacity:.7"></span><span style="position:absolute;left:14px;top:40px;padding:2px 8px;background:#fbfbf8;border:1px solid #8f9399;font-weight:700;font-size:14px;letter-spacing:.06em;color:#24211d">No.03</span><span class="dt" style="position:absolute;left:14px;right:14px;bottom:14px;color:#2b2e33"><span style="display:block;font-family:'Noto Serif TC',serif;font-weight:700;font-size:15px;line-height:1.35;">温泉・冒険地図</span><span style="display:block;margin-top:2px;font-size:11px;font-weight:600;letter-spacing:.08em;color:#6b645a">80か所</span></span><span aria-hidden="true" style="position:absolute;right:16px;top:50%;margin-top:-26px;width:30px;height:52px;border-radius:4px;background:linear-gradient(#f6f6f4,#c9ccd2);box-shadow:inset 0 0 0 1px #8f9399"></span><span aria-hidden="true" style="position:absolute;right:25px;top:50%;margin-top:-8px;width:12px;height:12px;border-radius:50%;background:#4a4e55;box-shadow:inset 0 0 0 2px #7d828a"></span><span aria-hidden="true" class="tag" style="position:absolute;right:22px;top:50%;margin-top:-2px;display:flex;flex-direction:column;align-items:center"><span style="width:6px;height:16px;background:linear-gradient(90deg,#8a8f97,#e6e8eb,#8a8f97);border-radius:1px"></span><span style="width:18px;height:28px;margin-top:-2px;border-radius:4px;background:#e8762c;color:#fff;font-weight:700;font-size:9px;display:flex;align-items:center;justify-content:center">03</span></span></button></div><div class="cell" data-open="false" style="position: relative; background: rgb(43, 46, 51); border-radius: 2px;"><div style="position:absolute;inset:0;padding:16px 14px 14px;display:flex;flex-direction:column;gap:6px;color:#efe9df"><p style="margin:0;padding-right:40px;min-height:30px;font-family:'Cormorant Garamond',serif;font-style:italic;font-size:18px;color:#e9a13b">N°04</p><p class="lt" style="margin:0;font-family:'Noto Serif TC',serif;font-weight:700;font-size:18px;line-height:1.35">北海道回顧写真マップ</p><p style="margin:0;font-size:12.5px;line-height:1.7;color:#c9ccd2">明治・大正・昭和の札幌の昔写真を、今と並べて見る。</p><a href="/ja/retro/" tabindex="-1" style="margin-top:auto;align-self:flex-start;display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 16px;background:#efe9df;color:#24211d;font-family:'Noto Serif TC',serif;font-weight:700;font-size:14px;letter-spacing:.12em;text-decoration:none">開く →</a><button type="button" class="close" tabindex="-1" aria-label="ロッカーの扉を閉じる" style="position:absolute;right:8px;top:8px;width:32px;height:32px;border:1px solid #5a5f67;background:transparent;color:#c9ccd2;font-size:16px;cursor:pointer">×</button></div><button type="button" class="door" aria-expanded="false" aria-label="北海道回顧写真マップ ロッカーを開く" style="position:absolute;inset:0;border:0;padding:0;cursor:pointer;border-radius:2px;background:linear-gradient(160deg,#eef0f2 0%,#d6d9dd 55%,#c4c8cd 100%);box-shadow:inset 0 0 0 1px #a3a8af,inset 2px 2px 0 rgba(255,255,255,.8);font:inherit;color:inherit;text-align:left"><span aria-hidden="true" style="position:absolute;left:14px;right:14px;top:12px;height:18px;background:repeating-linear-gradient(90deg,#9fa4ab 0 2px,transparent 2px 9px);opacity:.7"></span><span style="position:absolute;left:14px;top:40px;padding:2px 8px;background:#fbfbf8;border:1px solid #8f9399;font-weight:700;font-size:14px;letter-spacing:.06em;color:#24211d">No.04</span><span class="dt" style="position:absolute;left:14px;right:14px;bottom:14px;color:#2b2e33"><span style="display:block;font-family:'Noto Serif TC',serif;font-weight:700;font-size:15px;line-height:1.35;">北海道回顧写真マップ</span><span style="display:block;margin-top:2px;font-size:11px;font-weight:600;letter-spacing:.08em;color:#6b645a">86か所</span></span><span aria-hidden="true" style="position:absolute;right:16px;top:50%;margin-top:-26px;width:30px;height:52px;border-radius:4px;background:linear-gradient(#f6f6f4,#c9ccd2);box-shadow:inset 0 0 0 1px #8f9399"></span><span aria-hidden="true" style="position:absolute;right:25px;top:50%;margin-top:-8px;width:12px;height:12px;border-radius:50%;background:#4a4e55;box-shadow:inset 0 0 0 2px #7d828a"></span><span aria-hidden="true" class="tag" style="position:absolute;right:22px;top:50%;margin-top:-2px;display:flex;flex-direction:column;align-items:center"><span style="width:6px;height:16px;background:linear-gradient(90deg,#8a8f97,#e6e8eb,#8a8f97);border-radius:1px"></span><span style="width:18px;height:28px;margin-top:-2px;border-radius:4px;background:#e8762c;color:#fff;font-weight:700;font-size:9px;display:flex;align-items:center;justify-content:center">04</span></span></button></div><div class="cell" data-open="false" style="position: relative; background: rgb(43, 46, 51); border-radius: 2px;"><div style="position:absolute;inset:0;padding:16px 14px 14px;display:flex;flex-direction:column;gap:6px;color:#efe9df"><p style="margin:0;padding-right:40px;min-height:30px;font-family:'Cormorant Garamond',serif;font-style:italic;font-size:18px;color:#e9a13b">N°05</p><p class="lt" style="margin:0;font-family:'Noto Serif TC',serif;font-weight:700;font-size:18px;line-height:1.35">聖地巡礼地図</p><p style="margin:0;font-size:12.5px;line-height:1.7;color:#c9ccd2">アニメ・映画・ドラマ・漫画・音楽の聖地280か所。</p><a href="/ja/seichi/" tabindex="-1" style="margin-top:auto;align-self:flex-start;display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 16px;background:#efe9df;color:#24211d;font-family:'Noto Serif TC',serif;font-weight:700;font-size:14px;letter-spacing:.12em;text-decoration:none">開く →</a><button type="button" class="close" tabindex="-1" aria-label="ロッカーの扉を閉じる" style="position:absolute;right:8px;top:8px;width:32px;height:32px;border:1px solid #5a5f67;background:transparent;color:#c9ccd2;font-size:16px;cursor:pointer">×</button></div><button type="button" class="door" aria-expanded="false" aria-label="聖地巡礼地図 ロッカーを開く" style="position:absolute;inset:0;border:0;padding:0;cursor:pointer;border-radius:2px;background:linear-gradient(160deg,#eef0f2 0%,#d6d9dd 55%,#c4c8cd 100%);box-shadow:inset 0 0 0 1px #a3a8af,inset 2px 2px 0 rgba(255,255,255,.8);font:inherit;color:inherit;text-align:left"><span aria-hidden="true" style="position:absolute;left:14px;right:14px;top:12px;height:18px;background:repeating-linear-gradient(90deg,#9fa4ab 0 2px,transparent 2px 9px);opacity:.7"></span><span style="position:absolute;left:14px;top:40px;padding:2px 8px;background:#fbfbf8;border:1px solid #8f9399;font-weight:700;font-size:14px;letter-spacing:.06em;color:#24211d">No.05</span><span class="dt" style="position:absolute;left:14px;right:14px;bottom:14px;color:#2b2e33"><span style="display:block;font-family:'Noto Serif TC',serif;font-weight:700;font-size:15px;line-height:1.35;">聖地巡礼地図</span><span style="display:block;margin-top:2px;font-size:11px;font-weight:600;letter-spacing:.08em;color:#6b645a">280か所</span></span><span aria-hidden="true" style="position:absolute;right:16px;top:50%;margin-top:-26px;width:30px;height:52px;border-radius:4px;background:linear-gradient(#f6f6f4,#c9ccd2);box-shadow:inset 0 0 0 1px #8f9399"></span><span aria-hidden="true" style="position:absolute;right:25px;top:50%;margin-top:-8px;width:12px;height:12px;border-radius:50%;background:#4a4e55;box-shadow:inset 0 0 0 2px #7d828a"></span><span aria-hidden="true" class="tag" style="position:absolute;right:22px;top:50%;margin-top:-2px;display:flex;flex-direction:column;align-items:center"><span style="width:6px;height:16px;background:linear-gradient(90deg,#8a8f97,#e6e8eb,#8a8f97);border-radius:1px"></span><span style="width:18px;height:28px;margin-top:-2px;border-radius:4px;background:#e8762c;color:#fff;font-weight:700;font-size:9px;display:flex;align-items:center;justify-content:center">05</span></span></button></div><div class="cell" data-open="false" style="position: relative; background: rgb(43, 46, 51); border-radius: 2px;"><div style="position:absolute;inset:0;padding:16px 14px 14px;display:flex;flex-direction:column;gap:6px;color:#efe9df"><p style="margin:0;padding-right:40px;min-height:30px;font-family:'Cormorant Garamond',serif;font-style:italic;font-size:18px;color:#e9a13b">N°06</p><p class="lt" style="margin:0;font-family:'Noto Serif TC',serif;font-weight:700;font-size:18px;line-height:1.35">マイリスト</p><p style="margin:0;font-size:12.5px;line-height:1.7;color:#c9ccd2">保存した場所は全部ここにあります。</p><a href="/list/" tabindex="-1" style="margin-top:auto;align-self:flex-start;display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 16px;background:#efe9df;color:#24211d;font-family:'Noto Serif TC',serif;font-weight:700;font-size:14px;letter-spacing:.12em;text-decoration:none">開く →</a><button type="button" class="close" tabindex="-1" aria-label="ロッカーの扉を閉じる" style="position:absolute;right:8px;top:8px;width:32px;height:32px;border:1px solid #5a5f67;background:transparent;color:#c9ccd2;font-size:16px;cursor:pointer">×</button></div><button type="button" class="door" aria-expanded="false" aria-label="マイリスト ロッカーを開く" style="position:absolute;inset:0;border:0;padding:0;cursor:pointer;border-radius:2px;background:linear-gradient(160deg,#eef0f2 0%,#d6d9dd 55%,#c4c8cd 100%);box-shadow:inset 0 0 0 1px #a3a8af,inset 2px 2px 0 rgba(255,255,255,.8);font:inherit;color:inherit;text-align:left"><span aria-hidden="true" style="position:absolute;left:14px;right:14px;top:12px;height:18px;background:repeating-linear-gradient(90deg,#9fa4ab 0 2px,transparent 2px 9px);opacity:.7"></span><span style="position:absolute;left:14px;top:40px;padding:2px 8px;background:#fbfbf8;border:1px solid #8f9399;font-weight:700;font-size:14px;letter-spacing:.06em;color:#24211d">No.06</span><span class="dt" style="position:absolute;left:14px;right:14px;bottom:14px;color:#2b2e33"><span style="display:block;font-family:'Noto Serif TC',serif;font-weight:700;font-size:15px;line-height:1.35;">マイリスト</span></span><span aria-hidden="true" style="position:absolute;right:16px;top:50%;margin-top:-26px;width:30px;height:52px;border-radius:4px;background:linear-gradient(#f6f6f4,#c9ccd2);box-shadow:inset 0 0 0 1px #8f9399"></span><span aria-hidden="true" style="position:absolute;right:25px;top:50%;margin-top:-8px;width:12px;height:12px;border-radius:50%;background:#4a4e55;box-shadow:inset 0 0 0 2px #7d828a"></span><span aria-hidden="true" class="tag" style="position:absolute;right:22px;top:50%;margin-top:-2px;display:flex;flex-direction:column;align-items:center"><span style="width:6px;height:16px;background:linear-gradient(90deg,#8a8f97,#e6e8eb,#8a8f97);border-radius:1px"></span><span style="width:18px;height:28px;margin-top:-2px;border-radius:4px;background:#e8762c;color:#fff;font-weight:700;font-size:9px;display:flex;align-items:center;justify-content:center">06</span></span></button></div></nav>
+</div>
+
+
+<footer style="margin-top: 40px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; font-size: 13px; color: #5a5348">
+<a id="threads" class="hidden" href="https://www.threads.net/" style="display: inline-flex; align-items: center; min-height: 44px; letter-spacing: 0.08em"></a>
+<p style="margin: 0; font-family: 'Cormorant Garamond', serif; font-size: 16px; letter-spacing: 0.2em">SIDEQUESTJAPAN.COM</p>
+<p style="margin:0 0 6px"><a href="/ja/rings/">札幌駅から車で何分？</a></p>
+<p style="margin:0"><a href="/contact/">お問い合わせ</a> ・ <a href="/privacy/">プライバシーポリシー</a> ・ <a href="/ja/about/">このサイトについて</a></p>
+</footer>
+</div>
+</div>
+<script>
+(function () {
+  // Threadsのアカウント名が決まったら、@なしでここに入れる。空のままだとリンクは出ない
+  var THREADS = '';
+
+  // ロッカーの中身。ready: true で鍵が刺さり、開けると href へのボタンが出る。false は赤ランプ「準備中」。blank は空きロッカー
+  var LOCKERS = [
+  // 件数（2026-11-29 実数：挖寶116地点=places.json t*、住宿120=55+14+16+35、溫泉・冒險76=温泉71+冒險7、聖地280。清單は自分の保存分なので件数なし）
+    { no: 'N°01', title: '北海道スリフトマップ', desc: '中古ショップ137店を1枚の地図に。', count: '116か所', ready: true, href: '/ja/hokkaido/' },
+    { no: 'N°02', title: 'お手頃宿地図', desc: 'ホテルが高い夜に。ラブホテル、ネットカフェ、温泉宿泊。', count: '120軒', ready: true, href: '/ja/stay/' },
+    { no: 'N°03', title: '温泉・冒険地図', desc: '泊まらなくても入れる温泉、観戦、太田神社、沈んだ橋と町。', count: '80か所', ready: true, href: '/ja/onsen/' },
+    { no: 'N°04', title: '北海道回顧写真マップ', desc: '明治・大正・昭和の札幌の昔写真を、今と並べて見る。', count: '86か所', ready: true, href: '/ja/retro/' },
+    { no: 'N°05', title: '聖地巡礼地図', desc: 'アニメ・映画・ドラマ・漫画・音楽の聖地280か所。', count: '280か所', ready: true, href: '/ja/seichi/' },
+    { no: 'N°06', title: 'マイリスト', desc: '保存した場所は全部ここにあります。', ready: true, href: '/list/' }
+  ];
+
+  var wrap = document.getElementById('lockers');
+  wrap.innerHTML = ''; /* static fallback cells (for no-JS readers) are replaced by the built cells */
+  var cells = [];
+  function esc(t) { return String(t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+
+  LOCKERS.forEach(function (l, i) {
+    var n = String(i + 1).padStart(2, '0');
+    var tagN = l.no ? l.no.replace('N°', '') : n;
+    var cell = document.createElement('div');
+    cell.className = 'cell';
+    cell.setAttribute('data-open', 'false');
+    cell.style.cssText = 'position:relative;background:#2b2e33;border-radius:2px';
+    var inner = '';
+    if (!l.blank) {
+      inner = '<div style="position:absolute;inset:0;padding:16px 14px 14px;display:flex;flex-direction:column;gap:6px;color:#efe9df">' +
+        '<p style="margin:0;padding-right:40px;min-height:30px;font-family:\'Cormorant Garamond\',serif;font-style:italic;font-size:18px;color:#e9a13b">' + esc(l.no) + '</p>' +
+        '<p class="lt" style="margin:0;font-family:\'Noto Serif TC\',serif;font-weight:700;font-size:18px;line-height:1.35">' + esc(l.title) + '</p>' +
+        '<p style="margin:0;font-size:12.5px;line-height:1.7;color:#c9ccd2">' + esc(l.desc) + '</p>' +
+        (l.ready
+          ? '<a href="' + esc(l.href) + '" tabindex="-1" style="margin-top:auto;align-self:flex-start;display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 16px;background:#efe9df;color:#24211d;font-family:\'Noto Serif TC\',serif;font-weight:700;font-size:14px;letter-spacing:.12em;text-decoration:none">開く →</a>'
+          : '<p style="margin:auto 0 0;font-family:\'Cormorant Garamond\',serif;font-style:italic;font-size:16px;color:#9aa0a8">Coming soon — 準備中</p>') +
+        '<button type="button" class="close" tabindex="-1" aria-label="ロッカーの扉を閉じる" style="position:absolute;right:8px;top:8px;width:32px;height:32px;border:1px solid #5a5f67;background:transparent;color:#c9ccd2;font-size:16px;cursor:pointer">×</button>' +
+        '</div>';
+    }
+    var door = '<button type="button" class="door" aria-expanded="false" aria-label="' + (l.blank ? '空きロッカー' : esc(l.title) + ' ロッカーを開く') + '"' + (l.blank ? ' disabled' : '') +
+      ' style="position:absolute;inset:0;border:0;padding:0;cursor:' + (l.blank ? 'default' : 'pointer') + ';border-radius:2px;background:linear-gradient(160deg,#eef0f2 0%,#d6d9dd 55%,#c4c8cd 100%);box-shadow:inset 0 0 0 1px #a3a8af,inset 2px 2px 0 rgba(255,255,255,.8);font:inherit;color:inherit;text-align:left">' +
+      '<span aria-hidden="true" style="position:absolute;left:14px;right:14px;top:12px;height:18px;background:repeating-linear-gradient(90deg,#9fa4ab 0 2px,transparent 2px 9px);opacity:.7"></span>' +
+      '<span style="position:absolute;left:14px;top:40px;padding:2px 8px;background:#fbfbf8;border:1px solid #8f9399;font-weight:700;font-size:14px;letter-spacing:.06em;color:#24211d">' + (l.blank ? n : esc(l.no.replace('N°', 'No.'))) + '</span>' +
+      (l.blank ? '' : '<span class="dt" style="position:absolute;left:14px;right:14px;bottom:14px;color:#2b2e33">' + '<span style="display:block;font-family:\'Noto Serif TC\',serif;font-weight:700;font-size:15px;line-height:1.35;">' + esc(l.title) + '</span>' + (l.count ? '<span style="display:block;margin-top:2px;font-size:11px;font-weight:600;letter-spacing:.08em;color:#6b645a">' + esc(l.count) + '</span>' : '') + '</span>') +
+      '<span aria-hidden="true" style="position:absolute;right:16px;top:50%;margin-top:-26px;width:30px;height:52px;border-radius:4px;background:linear-gradient(#f6f6f4,#c9ccd2);box-shadow:inset 0 0 0 1px #8f9399"></span>' +
+      '<span aria-hidden="true" style="position:absolute;right:25px;top:50%;margin-top:-8px;width:12px;height:12px;border-radius:50%;background:#4a4e55;box-shadow:inset 0 0 0 2px #7d828a"></span>' +
+      (l.ready ? '<span aria-hidden="true" class="tag" style="position:absolute;right:22px;top:50%;margin-top:-2px;display:flex;flex-direction:column;align-items:center"><span style="width:6px;height:16px;background:linear-gradient(90deg,#8a8f97,#e6e8eb,#8a8f97);border-radius:1px"></span><span style="width:18px;height:28px;margin-top:-2px;border-radius:4px;background:#e8762c;color:#fff;font-weight:700;font-size:9px;display:flex;align-items:center;justify-content:center">' + tagN + '</span></span>' : '') +
+      (!l.ready && !l.blank ? '<span style="position:absolute;right:12px;top:18px;display:flex;align-items:center;gap:5px;font-size:10px;font-weight:700;color:#a3241a"><span class="lamp" aria-hidden="true" style="width:8px;height:8px;border-radius:50%;background:#e0342a;box-shadow:0 0 8px #e0342a"></span>準備中</span>' : '') +
+      '</button>';
+    cell.innerHTML = inner + door;
+    wrap.appendChild(cell);
+    cells.push(cell);
+    if (!l.blank) {
+      cell.querySelector('.door').addEventListener('click', function () { setOpen(i); });
+      cell.querySelector('.close').addEventListener('click', function () { setOpen(-1); });
+    }
+  });
+
+  function setOpen(k) {
+    cells.forEach(function (c, j) {
+      var on = j === k;
+      c.setAttribute('data-open', on ? 'true' : 'false');
+      var d = c.querySelector('.door'); if (d) d.setAttribute('aria-expanded', on ? 'true' : 'false');
+      c.querySelectorAll('a, .close').forEach(function (el) { el.tabIndex = on ? 0 : -1; });
+    });
+    if (k >= 0) { var a = cells[k].querySelector('a, .close'); if (a) a.focus({ preventScroll: true }); }
+  }
+
+  if (THREADS) {
+    var t = document.getElementById('threads');
+    t.href = 'https://www.threads.net/@' + THREADS;
+    t.textContent = 'Threads — @' + THREADS;
+    t.classList.remove('hidden');
+  }
+})();
+</script>
+<script>
+(function () {
+  // 時刻はいつも日本時間（Asia/Tokyo）で判定する。外部データは使わない
+  function jstNow(date) {
+    try {
+      var parts = new Intl.DateTimeFormat('en-US', { timeZone: 'Asia/Tokyo', hour: 'numeric', month: 'numeric', hour12: false }).formatToParts(date);
+      var h = 0, mo = 0;
+      for (var i = 0; i < parts.length; i++) {
+        if (parts[i].type === 'hour') h = parseInt(parts[i].value, 10) % 24;
+        if (parts[i].type === 'month') mo = parseInt(parts[i].value, 10);
+      }
+      return { h: h, mo: mo };
+    } catch (e) {
+      var j = new Date(date.getTime() + date.getTimezoneOffset() * 60000 + 9 * 3600000);
+      return { h: j.getHours(), mo: j.getMonth() + 1 };
+    }
+  }
+  var q = new URLSearchParams(location.search);
+  var t = jstNow(new Date());
+  var modeQ = q.get('mode'), seasonQ = q.get('season');
+  var night = modeQ === 'night' ? true : modeQ === 'day' ? false : (t.h >= 18 || t.h < 6);
+  var winter = seasonQ === 'winter' ? true : seasonQ === 'none' ? false : (t.mo === 12 || t.mo <= 3);
+  var root = document.documentElement;
+  if (night) root.classList.add('night');
+  if (winter) {
+    root.classList.add('winter');
+    var reduce = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+    var box = document.createElement('div');
+    box.id = 'snow';
+    box.setAttribute('aria-hidden', 'true');
+    var w = window.innerWidth || 390;
+    var n = w <= 640 ? 36 : 58;
+    for (var i = 0; i < n; i++) {
+      var f = document.createElement('span');
+      f.className = 'flake';
+      var s = 2 + Math.random() * 3.5;
+      f.style.width = f.style.height = s.toFixed(1) + 'px';
+      f.style.left = (Math.random() * 100).toFixed(2) + '%';
+      f.style.setProperty('--dx', Math.round(Math.random() * 70 - 35) + 'px');
+      if (reduce) {
+        f.style.top = (Math.random() * 96).toFixed(1) + '%';
+        f.style.opacity = (0.35 + Math.random() * 0.4).toFixed(2);
+      } else {
+        f.style.animationDuration = (7 + Math.random() * 8).toFixed(1) + 's';
+        f.style.animationDelay = (-Math.random() * 15).toFixed(1) + 's';
+      }
+      box.appendChild(f);
+    }
+    document.body.appendChild(box);
+  }
+  window.__sqjScene = { night: night, winter: winter, jstHour: t.h, jstMonth: t.mo };
+})();
+</script>
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "68a3a05930d44c83bd40076a25f5d807"}'></script>
+</body>
+</html>

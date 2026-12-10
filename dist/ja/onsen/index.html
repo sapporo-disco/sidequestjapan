@@ -1,0 +1,1719 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>日本支線任務 Side Quest Japan｜温泉・冒険地図 — 北海道の日帰り温泉</title>
+    <meta name="description" content="泊まらなくても入れる北海道の温泉と日帰り温泉 — 日帰り施設38軒、日帰り入浴できるホテル・旅館33軒 — に、地元の人だけが知る冒険を添えて：ばんえい競馬とJRA競馬の観戦、崖の上の太田神社、ダム湖に眠る橋と町。公式情報のみ。" />
+    <link rel="canonical" href="https://sidequestjapan.com/ja/onsen/" />
+    <link rel="alternate" hreflang="zh-Hant" href="https://sidequestjapan.com/onsen/" />
+    <link rel="alternate" hreflang="en" href="https://sidequestjapan.com/en/onsen/" />
+    <link rel="alternate" hreflang="ja" href="https://sidequestjapan.com/ja/onsen/" />
+    <link rel="alternate" hreflang="x-default" href="https://sidequestjapan.com/onsen/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="日本支線任務 Side Quest Japan" />
+    <meta property="og:title" content="温泉・冒険地図｜日本支線任務" />
+    <meta property="og:description" content="泊まらなくても入れる北海道の温泉と日帰り温泉 — 日帰り施設38軒、日帰り入浴できるホテル・旅館33軒 — に、地元の人だけが知る冒険を添えて：ばんえい競馬とJRA競馬の観戦、崖の上の太田神社、ダム湖に眠る橋と町。公式情報のみ。" />
+    <meta property="og:url" content="https://sidequestjapan.com/ja/onsen/" />
+    <meta property="og:image" content="https://sidequestjapan.com/assets/og-top.jpg" />
+    <meta property="og:locale" content="ja_JP" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="温泉・冒険地図｜日本支線任務" />
+    <meta name="twitter:description" content="泊まらなくても入れる北海道の温泉と日帰り温泉 — 日帰り施設38軒、日帰り入浴できるホテル・旅館33軒 — に、地元の人だけが知る冒険を添えて：ばんえい競馬とJRA競馬の観戦、崖の上の太田神社、ダム湖に眠る橋と町。公式情報のみ。" />
+    <meta name="twitter:image" content="https://sidequestjapan.com/assets/og-top.jpg" />
+    <link href="https://cdn.jsdelivr.net/npm/maplibre-gl@4.7.1/dist/maplibre-gl.css" rel="stylesheet" />
+    <link href="/assets/fonts.css" rel="stylesheet" />
+    <style>
+      :root{
+        --paper:#efe9df; --paper2:#e6dcc8; --ink:#24211d; --ink2:#5a5348;
+        --line:#c9bda3; --line-strong:#a08c66; --red:#9a3b25; --red-ink:#8a341f;
+        --brass:#b08a4e; --brass-ink:#7d5f30; --teal:#14685e; --card:#f8f3e8; --chip:#f8f3e8;
+        --shadow:0 1px 3px rgba(36,33,29,.08); --select-ring:rgba(154,59,37,.16);
+        --serif:"Noto Serif JP","Noto Serif TC","Songti TC",serif; --latin:"Cormorant Garamond","Noto Serif TC",serif;
+      }
+      @media (prefers-color-scheme: dark){
+        :root{
+          --paper:#211d17; --paper2:#2a251c; --ink:#efe9df; --ink2:#b3a893;
+          --line:#4a4132; --line-strong:#6e604a; --red:#cf7355; --red-ink:#d98a6b;
+          --brass:#b08a4e; --brass-ink:#c9a15f; --teal:#2dd4bf; --card:#282219; --chip:#282219;
+          --shadow:0 1px 3px rgba(0,0,0,.45); --select-ring:rgba(207,115,85,.22);
+        }
+      }
+      *{box-sizing:border-box}
+      html{scroll-behavior:smooth}
+      @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} }
+      body{ margin:0;background:var(--paper);color:var(--ink);
+        font-family:"Noto Sans JP","Noto Sans TC",system-ui,sans-serif; line-height:1.65;font-size:16px; }
+      button,[role="button"],select,summary,input:not([type="checkbox"],[type="radio"]){min-height:2.25rem}
+      a{color:var(--red-ink)}
+      .wrap{max-width:1240px;margin:0 auto;padding:0 16px 56px}
+      .brandbar{ margin-top:20px;color:var(--ink);
+        border-top:1px solid var(--brass);border-bottom:1px solid var(--line-strong);
+        padding:16px 2px 13px;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 18px; }
+      .brandbar .brand-name{font-family:var(--serif);font-size:clamp(27px,5.4vw,38px);font-weight:700;line-height:1.2;letter-spacing:.14em;margin:0}
+      .brandbar .brand-en{ font-family:var(--latin);font-style:italic;font-weight:600;
+        font-size:clamp(16px,2.8vw,22px);letter-spacing:.24em;color:var(--brass-ink);margin:0 0 0 auto; }
+      .brandbar a{color:inherit;text-decoration:none}
+      .brandbar a:hover{color:var(--red-ink)}
+      @media (max-width:560px){ .brandbar .brand-en{margin-left:0} }
+      .topbar{display:flex;align-items:flex-start;gap:12px;padding:16px 0 12px;border-bottom:1px solid var(--line)}
+      .topbar .titles{flex:1 1 auto;min-width:0}
+      .map-name{font-family:var(--serif);font-size:clamp(20px,3.8vw,27px);line-height:1.25;font-weight:700;margin:0;letter-spacing:.04em}
+      .map-name .quest-chip{ display:inline-block;background:transparent;color:var(--red);border:1px solid var(--red);font-family:"Noto Sans TC",sans-serif;font-size:.5em;font-weight:700;
+        letter-spacing:.14em;padding:.22em .55em;margin-right:.5em;vertical-align:.34em;white-space:nowrap; }
+      .map-name .en{display:block;font-family:var(--latin);font-style:italic;font-weight:600;
+        font-size:clamp(14px,2vw,17px);letter-spacing:.22em;color:var(--brass-ink);margin-top:5px}
+      .modetabs{display:flex;border:1px solid var(--line-strong);margin-top:16px;background:var(--card)}
+      .modetabs button{ flex:1 1 0;font-family:var(--serif);font-size:19px;font-weight:700;letter-spacing:.24em;
+        padding:12px 8px;background:transparent;border:0;color:var(--ink2);cursor:pointer;min-height:3rem; }
+      .modetabs button + button{border-left:1px solid var(--line-strong)}
+      .modetabs button[aria-pressed="true"]{color:#fff}
+      .modetabs button#tabFac[aria-pressed="true"]{background:var(--teal)}
+      .modetabs button#tabHotel[aria-pressed="true"]{background:var(--red)}
+      @media (prefers-color-scheme: dark){
+        .modetabs button#tabFac[aria-pressed="true"],.modetabs button#tabHotel[aria-pressed="true"]{color:#211d17}
+      }
+      .modetabs.cattabs{flex-wrap:wrap}
+      .modetabs.cattabs button{ flex:1 1 40%;font-size:16.5px;letter-spacing:.08em;padding:11px 6px; }
+      .modetabs.cattabs button[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+      @media (max-width:759px){
+        .modetabs.cattabs button:nth-child(n+3){border-top:1px solid var(--line-strong)}
+        .modetabs.cattabs button:nth-child(3),.modetabs.cattabs button:nth-child(5){border-left:0}
+      }
+      @media (min-width:760px){ .modetabs.cattabs button{flex:1 1 0} }
+      .modetabs.subtabs{border-top:0}
+      .pin--adv{background:#8a6d3b}
+      .advdesc{font-size:14.5px;margin:8px 0 0}
+      .intro{font-size:15px;margin:14px 0 2px;max-width:62em}
+      .intro.clamped{display:-webkit-box;-webkit-line-clamp:2;line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+      .introtoggle{background:none;border:0;min-height:0;padding:2px 0;margin:0;color:var(--red);font:inherit;font-size:13px;font-weight:700;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+      .introtoggle[hidden]{display:none}
+      .homelink{display:inline-block;font-size:13px;color:var(--ink2);text-decoration:none;margin:2px 0 8px;font-weight:600}
+      .homelink:hover{color:var(--red)}
+      .controls{position:sticky;top:0;z-index:40;background:var(--paper);padding:12px 0 10px;border-bottom:1px solid var(--line)}
+      .filter-toggle{display:none}
+      @media (max-width:700px){
+        .controls{position:static}
+        .filter-toggle{ display:flex;align-items:center;gap:9px;width:100%;min-height:2.75rem;
+          border:1px solid var(--line-strong);background:var(--card);color:var(--ink);
+          font:inherit;font-size:15px;font-weight:700;padding:7px 13px;cursor:pointer;text-align:left; }
+        .filter-toggle .ft-sub{font-size:12px;font-weight:700;color:var(--ink2)}
+        .filter-toggle .ft-arrow{margin-left:auto;font-size:13px}
+        .controls.open .filter-toggle .ft-arrow{transform:rotate(180deg)}
+        .controls:not(.open) .filter-rows{display:none}
+        .controls.open .filter-rows{margin-top:10px}
+      }
+      .controls .row{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+      .controls .row + .row{margin-top:8px}
+      .clabel{font-family:var(--serif);font-size:12.5px;font-weight:700;letter-spacing:.12em;color:var(--ink2);margin-right:2px}
+      .chip{ border:1px solid var(--line-strong);background:var(--chip);color:var(--ink);
+        font:inherit;font-size:13.5px;font-weight:700;padding:5px 13px;border-radius:999px;cursor:pointer;min-height:2.25rem; }
+      .chip[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+      .chip.toggle[aria-pressed="true"]{background:var(--teal);border-color:var(--teal);color:#fff}
+      .sel{ font:inherit;font-size:14px;font-weight:700;padding:7px 10px;min-height:2.25rem;
+        border:1px solid var(--line-strong);background:var(--card);color:var(--ink);border-radius:0; }
+      .searchbox{flex:1 1 170px;display:flex}
+      .searchbox input{ width:100%;font:inherit;font-size:15px;padding:8px 12px;border:1px solid var(--line-strong);
+        background:var(--card);color:var(--ink);border-radius:0; }
+      .count{font-size:13px;color:var(--ink2);font-weight:700;white-space:nowrap}
+      .count b{color:var(--red);font-family:var(--latin);font-weight:600;font-size:19px}
+      .geonote{margin-top:8px;font-size:13px;font-weight:700;color:var(--red-ink)}
+      .mapbox{margin-top:16px}
+      .mapframe{position:relative;border:1px solid var(--line-strong);background:var(--paper2)}
+      #map{height:min(66vh,620px);width:100%}
+      @media (max-width:700px){#map{height:62vh}}
+      #mapEmpty{ position:absolute;inset:0;z-index:5;display:flex;align-items:center;justify-content:center;
+        background:var(--paper2);color:var(--ink2);font-weight:700;font-size:15px;text-align:center;padding:20px; }
+      #mapEmpty[hidden]{display:none}
+      .pin{ width:28px;height:28px;border-radius:50%;color:#fff;
+        border:2px solid #fff;box-shadow:0 1px 5px rgba(0,0,0,.45); cursor:pointer;padding:0;
+        font-family:var(--latin);font-weight:600;font-size:16px;line-height:1;
+        display:flex;align-items:center;justify-content:center; }
+      .pin--fac{background:var(--teal)}
+      .pin--hotel{background:var(--red)}
+      .pin--on{background:var(--ink);transform:scale(1.3)}
+      .card-top{display:flex;gap:12px;align-items:flex-start}
+      .card-main{flex:1 1 auto;min-width:0}
+      .num{ flex:0 0 auto;width:34px;height:34px;border-radius:50%;color:#fff;
+        font-family:var(--latin);font-weight:600;font-size:19px;
+        display:flex;align-items:center;justify-content:center;margin-top:2px; }
+      .num--fac{background:var(--teal)}
+      .num--hotel{background:var(--red)}
+      .num--adv{background:#8a6d3b}
+      .maplibregl-popup-content{ font-family:var(--serif);font-weight:700;font-size:15px;color:#24211d;
+        padding:8px 12px;border-radius:2px; }
+      #list{margin-top:18px}
+      .card{ background:var(--card);border:1px solid var(--line);box-shadow:var(--shadow);
+        padding:14px 16px 12px;margin-bottom:12px;cursor:pointer;scroll-margin-top:180px; }
+      .card:hover{border-color:var(--brass)}
+      .card.map-selected{outline:1px solid var(--red);outline-offset:2px;box-shadow:0 0 0 4px var(--select-ring)}
+      .card h3{font-family:var(--serif);font-size:17.5px;font-weight:700;margin:0;line-height:1.35}
+      .subline{font-size:13.5px;color:var(--ink2);font-weight:700;margin:4px 0 0}
+      .hours{font-size:14.5px;font-weight:700;margin:9px 0 0}
+      .hours .hlabel{font-family:var(--serif);font-size:12.5px;letter-spacing:.12em;color:var(--ink2);margin-right:8px}
+      .icons{display:flex;flex-wrap:wrap;gap:5px;margin-top:9px}
+      .ic-chip{ display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:700;
+        border:1px solid var(--teal);color:var(--teal);padding:1px 8px;border-radius:999px; }
+      .ic-chip.muted{border-color:var(--line);color:var(--ink2)}
+      .ic-chip.dist{border-color:var(--brass);color:var(--brass-ink)}
+      .tagrow{display:flex;flex-wrap:wrap;gap:5px;margin:0 0 8px}
+      .tagchip{ font-size:12px;font-weight:700;border:1px solid var(--red);color:var(--red-ink);
+        padding:1px 8px;border-radius:999px; }
+      .tattooline{ margin-top:9px;font-size:13px;font-weight:700;color:var(--brass-ink);
+        border:1px solid var(--brass);padding:5px 10px; }
+      .note{font-size:13.5px;color:var(--ink2);margin:8px 0 0}
+      .cardaff{display:inline-block;margin-top:10px;font-size:13px;font-weight:700;color:var(--red-ink);text-decoration:none}
+      .cardaff:hover{text-decoration:underline}
+      .jrline{font-size:13.5px;margin:8px 0 0}
+      .jrline .cardaff{margin-top:0}
+      .actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+      .btn{ display:inline-flex;align-items:center;gap:6px;min-height:2.5rem;padding:7px 14px;
+        font-size:14px;font-weight:700;text-decoration:none;border:1px solid var(--line-strong);
+        background:var(--card);color:var(--ink);cursor:pointer;font-family:inherit; }
+      .btn.primary{background:var(--red);border-color:var(--red);color:#fff}
+      @media (prefers-color-scheme: dark){ .btn.primary{color:#211d17} }
+      .btn:hover{filter:brightness(1.06)}
+      .empty{display:none;border:1px dashed var(--line-strong);padding:22px;text-align:center;color:var(--ink2);font-weight:700;margin-top:18px}
+      .maplibregl-ctrl-attrib a{pointer-events:none;text-decoration:none;color:inherit}
+      footer{margin-top:28px;border-top:1px solid var(--line);padding-top:14px;font-size:12.5px;color:var(--ink2)}
+      footer p{margin:0 0 6px}
+      .langbox{margin-left:auto}
+      .langlinks{display:flex;gap:8px;align-items:center;font-size:13.5px;font-weight:700}
+      .langlinks a{color:var(--ink2);text-decoration:none}
+      .langlinks .now{color:var(--red)}
+      .langlinks .sep{color:var(--ink2)}
+      /* 2026-11-29 fix: language switcher gets its own row below the title — squeezed beside the title it wrapped (繁/中) */
+      .topbar{flex-wrap:wrap}
+      .topbar .langbox{flex:1 0 100%;order:3;margin-left:0;display:flex;justify-content:flex-end}
+      .langbtn{white-space:nowrap}
+      .langmenu div{white-space:nowrap}
+      .langlinks{flex-wrap:nowrap;white-space:nowrap}
+      .langlinks a,.langlinks span{white-space:nowrap}
+      /* ===== fixed map + horizontal swipe cards (2026-11-30) ===== */
+      .desc-clamped{display:-webkit-box;-webkit-line-clamp:2;line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+      .desctoggle{display:block;margin-top:2px}
+      @media (min-width:701px){
+        .mapstage{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:18px;align-items:start;margin-top:16px}
+        .mapstage .mapbox{margin-top:0}
+        .mapstage #list{margin-top:0;max-height:min(66vh,620px);overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;padding-right:2px}
+      }
+      @media (max-width:700px){
+        .mapstage{position:sticky;top:0;z-index:30;height:100vh;height:100dvh;display:flex;flex-direction:column;background:var(--paper);margin-top:16px}
+        .mapstage .mapbox{flex:0 0 54%;min-height:0;display:flex;flex-direction:column;margin-top:0}
+        .mapstage .mapframe{flex:1 1 auto;min-height:0}
+        .mapstage #map{height:100%}
+        .mapstage #list{flex:1 1 auto;min-height:0;margin-top:0;display:flex;flex-direction:row;align-items:stretch;gap:12px;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;padding:12px 0 16px;scroll-padding:0 14px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+        .mapstage #list::-webkit-scrollbar{display:none}
+        .mapstage #list>.card{flex:0 0 90%;max-width:90%;margin:0;scroll-snap-align:center;overflow-y:auto;overscroll-behavior:contain}
+        .mapstage #list>.wardhead{display:none}
+        .mapstage~.panel,.mapstage~.empty,.mapstage~.about,.mapstage~footer{position:relative;z-index:31;background:rgba(239,233,223,.85);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+        .mapstage~footer{margin-bottom:40vh}
+      }
+    </style>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+</head>
+  <body>
+    <div class="wrap">
+      <div class="brandbar">
+        <h1 class="brand-name"><a href="/ja/">日本支線任務</a></h1>
+        <p class="brand-en"><a href="/ja/">SIDE QUEST JAPAN</a></p>
+      </div>
+      <a class="homelink" href="/ja/">← トップページへ</a>
+      <header class="topbar">
+        <div class="titles">
+          <h2 class="map-name"><span class="quest-chip">N°03</span>温泉・冒険地図<span class="en">HOKKAIDO ONSEN &amp; ADVENTURE MAP</span></h2>
+        </div>
+        <div class="langbox">
+          <nav class="langlinks" aria-label="Language">
+            <a href="/onsen/">繁中</a><span class="sep">/</span><a href="/en/onsen/">EN</a><span class="sep">/</span><span class="now">日本語</span>
+          </nav>
+        </div>
+      </header>
+
+      <div class="modetabs cattabs" id="catTabs" role="group" aria-label="カテゴリー">
+        <button type="button" data-cat="onsen" aria-pressed="true">温泉</button>
+        <button type="button" data-cat="activity" aria-pressed="false">アクティビティ</button>
+      </div>
+      <div class="modetabs subtabs" id="subTabs" role="group" aria-label="温泉の種類">
+        <button type="button" id="tabFac" aria-pressed="true">日帰り温泉</button>
+        <button type="button" id="tabHotel" aria-pressed="false">ホテル日帰り</button>
+      </div>
+      <p class="intro clamped" id="introText"></p>
+      <button type="button" class="introtoggle" id="introToggle" aria-expanded="false"></button>
+      <p class="jrline"><a class="cardaff" href="https://klook.tpx.lt/CC331YSa" target="_blank" rel="sponsored noopener">北海道は広い。都市間の移動はJRパスが楽です →</a></p>
+
+      <div class="controls" id="controls" role="region" aria-label="絞り込み">
+        <button class="filter-toggle" type="button" id="filterToggle" aria-expanded="false" aria-controls="filterRows">絞り込み<span class="ft-sub">地域・設備・検索</span><span class="ft-arrow" aria-hidden="true">▾</span></button>
+        <div class="filter-rows" id="filterRows">
+          <div class="row">
+            <label class="clabel" for="regionSel">地域</label>
+            <select class="sel" id="regionSel"></select>
+            <div class="searchbox">
+              <input id="q" type="search" placeholder="名前で検索" aria-label="名前で検索" />
+            </div>
+            <label class="clabel" for="sortSel">並び替え</label>
+            <select class="sel" id="sortSel">
+              <option value="default">標準</option>
+              <option value="near">現在地に近い順</option>
+            </select>
+            <span class="count" id="count"></span>
+          </div>
+          <div class="row" id="chipRow">
+            <button class="chip toggle" type="button" id="openAirToggle" aria-pressed="false">露天風呂</button>
+            <button class="chip toggle" type="button" id="privToggle" aria-pressed="false">貸切風呂</button>
+            <button class="chip toggle" type="button" id="tattooToggle" aria-pressed="false">タトゥー可（条件付き）</button>
+          </div>
+          <div class="geonote" id="geoNote" role="status" hidden></div>
+        </div>
+      </div>
+
+      <div class="mapstage">
+      <div class="mapbox">
+        <div class="mapframe">
+          <div id="map" role="application" aria-label="北海道日帰り温泉地図"></div>
+          <div id="mapEmpty" hidden></div>
+        </div>
+      </div>
+
+      <main id="list" aria-label="温泉リスト"></main>
+      </div>
+      <div class="empty" id="empty">条件に合う場所がありません。絞り込みをゆるめてみてください。</div>
+
+      <footer>
+        <p>情報源：各施設・ホテルの公式サイト（2026年11月確認）。営業時間や日帰りの条件は変わることがあります。出発前に再確認してください。</p>
+        <p>このページにはアフィリエイトリンクが含まれます。追加の費用はかからず、当サイトに少額の手数料が入ることがあります。</p>
+        <p><a href="/ja/">トップページへ</a></p>
+        <p><a href="/contact/">お問い合わせ</a> ・ <a href="/privacy/">プライバシーポリシー</a> ・ <a href="/ja/about/">このサイトについて</a></p>
+      </footer>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
+    <script>
+/* SQJ: capture the map instance for the area-sync list */
+(function(){
+  if (!window.maplibregl || !window.maplibregl.Map) return;
+  var Orig = window.maplibregl.Map;
+  var Wrapped = function(opts){ var m = new Orig(opts); window.__sqjMap = m; return m; };
+  Wrapped.prototype = Orig.prototype;
+  window.maplibregl.Map = Wrapped;
+})();
+</script>
+<script>
+
+    var L = {"introFac": "北海道の温泉は、泊まらなくても入れます。日帰り入浴の施設だけを集め、公式サイトで確認できる情報を載せています：営業時間、露天風呂、タトゥーのルール、貸切風呂。料金は公式サイトで確認してください。", "introHotel": "泊まらずに入れる、ホテル・旅館のお風呂。日帰り入浴は昼過ぎの数時間だけのことが多く、繁忙期には止まることもあるので、出発前に確認してください。公式の日帰りページがある施設だけを載せ、タトゥーのルールは各公式サイトに従います。", "introMore": "もっと見る", "introLess": "閉じる", "allRegions": "全地域", "groupOrder": ["札幌", "定山渓", "小樽", "千歳", "苫小牧", "室蘭", "登別", "洞爺湖", "支笏湖", "層雲峡", "旭川", "ニセコ", "函館", "帯広", "北見", "釧路", "稚内", "阿寒湖", "十勝川", "川湯", "知床ウトロ", "湯の川"], "countUnit": "件", "geoFail": "位置情報を取得できませんでした", "distPrefix": "約", "hoursFac": "営業時間", "hoursHotel": "日帰り入浴", "chipOpenAir": "露天風呂", "chipSauna": "サウナ", "chipPriv": "貸切風呂", "chipShuttle": "送迎バス", "towelLabel": "タオル：", "tatNo": "タトゥー：不可（公式サイトに明記）", "tatCond": "タトゥー：条件付きで可（公式サイトに明記）", "tatUnstated": "タトゥー：公式サイトに明記なし。事前に問い合わせてください", "tags": {"meal": "食事セットのみ", "privateOnly": "貸切風呂のみ", "weekend": "週末のみ", "peakStop": "繁忙期は休止の場合あり"}, "busyNote": "混雑する日は、日帰り入浴を休止・制限することがあります。出発前に公式サイトで確認してください。", "pricey": "少し高め。特別な日に。", "officialBtn": "公式サイト", "gmapBtn": "Googleマップ", "affToya": "車がないなら、洞爺湖・登別日帰りツアー →", "seasonLabel": "シーズン", "advCountUnit": "か所", "introAdv": "馬を見る。ただ見る、賭けない。帯広のばんえい競馬は世界でここだけのもので、JRAの札幌開催は夏だけです。太田神社。北海道最古の山岳霊場で、本殿は崖の洞窟の中にあります。観光の散歩ではなく、登山です。装備と判断は自己責任でお願いします。ダム湖の底に眠る橋と、町。水が大きく下がった時にだけ姿を見せます。見られないのが普通です。行く前に季節と水位を確認してください。地元の人だけがする、小さな寄り道。深川の戸外炉峠駐車公園では、農作業車を改造したネコバスが駐車場で待っています。駐車無料、ついでに景色も見られます。"};
+    var DATA = {"facilities": [{"name": "北のたまゆら 桑園", "nameEn": "Kita no Tamayura Soen", "area": "札幌市中央区", "wardEn": "Chuo-ku, Sapporo", "g": "札幌", "address": "札幌市中央区北11条西16丁目1-34", "addrEn": "1-34, Kita 11-jo Nishi 16-chome, Chuo-ku, Sapporo", "url": "https://www.e-u.jp/souen_main.html", "hoursDisp": "7:00–1:00 next day (last entry 24:00)", "openAir": true, "sauna": true, "tattoo": "unstated", "noteDisp": null, "privateBath": null, "towelDisp": null, "shuttle": null, "lat": 43.071556, "lng": 141.328873}, {"name": "北のたまゆら 東苗穂", "nameEn": "Kita no Tamayura Higashi-Naebo", "area": "札幌市東区", "wardEn": "Higashi-ku, Sapporo", "g": "札幌", "address": "札幌市東区東苗穂11条2丁目896-1", "addrEn": "896-1, Higashinaebo 11-jo 2-chome, Higashi-ku, Sapporo", "url": "https://www.e-u.jp/higasi_main.html", "hoursDisp": "8:00–1:00 next day", "openAir": null, "sauna": null, "tattoo": "unstated", "noteDisp": null, "privateBath": null, "towelDisp": null, "shuttle": null, "lat": 43.103951, "lng": 141.417267}, {"name": "北のたまゆら 厚別", "nameEn": "Kita no Tamayura Atsubetsu", "area": "札幌市厚別区", "wardEn": "Atsubetsu-ku, Sapporo", "g": "札幌", "address": "札幌市厚別区大谷地東7丁目990", "addrEn": "990, Oyachi Higashi 7-chome, Atsubetsu-ku, Sapporo", "url": "https://www.e-u.jp/atubetu_main.html", "hoursDisp": "8:00–1:00 next day", "openAir": true, "sauna": true, "tattoo": "unstated", "noteDisp": null, "privateBath": null, "towelDisp": null, "shuttle": null, "lat": 43.028233, "lng": 141.460648}, {"name": "モエレ天然温泉 たまゆらの杜", "nameEn": "Moere Tennen Onsen Tamayura no Mori", "area": "札幌市東区", "wardEn": "Higashi-ku, Sapporo", "g": "札幌", "address": "札幌市東区中沼西1条1丁目11-10", "addrEn": "11-10, Nakanuma Nishi 1-jo 1-chome, Higashi-ku, Sapporo", "url": "https://www.e-u.jp/mori/", "hoursDisp": "Bathing 6:00–1:00 next day (facility open 24 hours)", "openAir": true, "sauna": true, "tattoo": "unstated", "noteDisp": null, "privateBath": null, "towelDisp": null, "shuttle": null, "lat": 43.125607, "lng": 141.4151}, {"name": "ていね温泉ほのか", "nameEn": "Teine Onsen Honoka", "area": "札幌市手稲区", "wardEn": "Teine-ku, Sapporo", "g": "札幌", "address": "札幌市手稲区富丘2条3丁目2-1", "addrEn": "2-1, Tomioka 2-jo 3-chome, Teine-ku, Sapporo", "url": "https://yudokoro-honoka.jp/teine/", "hoursDisp": "24 hours (bathing 6:00–2:00 next day, open-air until 1:00)", "openAir": true, "sauna": true, "tattoo": "no", "noteDisp": null, "privateBath": null, "towelDisp": null, "shuttle": true, "lat": 43.104275, "lng": 141.251877}, {"name": "こみちの湯ほのか", "nameEn": "Komichi no Yu Honoka", "area": "札幌市中央区", "wardEn": "Chuo-ku, Sapporo", "g": "札幌", "address": "札幌市中央区南3条西2丁目15-5", "addrEn": "15-5, Minami 3-jo Nishi 2-chome, Chuo-ku, Sapporo", "url": "https://yudokoro-honoka.jp/komichi/", "hoursDisp": "24 hours (bathing 10:00–8:00 next day)", "openAir": null, "sauna": null, "tattoo": "conditional", "noteDisp": "Fashion tattoos up to 20×20 cm, max 2 (women-only facility)", "privateBath": null, "towelDisp": null, "shuttle": false, "lat": 43.057285, "lng": 141.355255}, {"name": "湯の郷 絢ほのか 札幌清田", "nameEn": "Yu no Sato Aya Honoka Sapporo Kiyota", "area": "札幌市清田区", "wardEn": "Kiyota-ku, Sapporo", "g": "札幌", "address": "札幌市清田区清田2条3丁目2-26", "addrEn": "2-26, Kiyota 2-jo 3-chome, Kiyota-ku, Sapporo", "url": "https://yudokoro-honoka.jp/kiyota/", "hoursDisp": "24 hours (bathing 6:00–3:00 next day)", "openAir": true, "sauna": true, "tattoo": "unstated", "noteDisp": null, "privateBath": null, "towelDisp": null, "shuttle": true, "lat": 43.000763, "lng": 141.435593}, {"name": "ニコーリフレ", "nameEn": "Nico Refre", "area": "札幌市中央区", "wardEn": "Chuo-ku, Sapporo", "g": "札幌", "address": "札幌市中央区南3条西2丁目14", "addrEn": "14, Minami 3-jo Nishi 2-chome, Chuo-ku, Sapporo", "url": "https://www.nikoh.info/", "hoursDisp": "24 hours (course plans)", "openAir": false, "sauna": true, "tattoo": "no", "noteDisp": null, "privateBath": null, "towelDisp": null, "shuttle": false, "lat": 43.057285, "lng": 141.355255}, {"name": "ガーデンズキャビン", "nameEn": "Gardens Cabin", "area": "札幌市中央区", "wardEn": "Chuo-ku, Sapporo", "g": "札幌", "address": "札幌市中央区南1条西4丁目4-1", "addrEn": "4-1, Minami 1-jo Nishi 4-chome, Chuo-ku, Sapporo", "url": "https://www.gardenscabin.com/publicbath/", "hoursDisp": "Day bathing 14:00–22:00", "openAir": false, "sauna": true, "tattoo": "unstated", "noteDisp": null, "privateBath": null, "towelDisp": null, "shuttle": false, "lat": 43.058609, "lng": 141.351791}, {"name": "goodsauna & spa SAPPORO", "nameEn": "goodsauna & spa SAPPORO", "area": "札幌市中央区", "wardEn": "Chuo-ku, Sapporo", "g": "札幌", "address": "札幌市中央区南4条西4丁目1-1", "addrEn": "1-1, Minami 4-jo Nishi 4-chome, Chuo-ku, Sapporo", "url": "https://office.goodrooms.jp/goodsauna/goodsaunaandspa", "hoursDisp": "11:00–10:00 next day (last entry 9:30 next day)", "openAir": false, "sauna": true, "tattoo": "conditional", "noteDisp": "Traditional irezumi on Japanese guests only are refused (per the official English page)", "privateBath": null, "towelDisp": null, "shuttle": false, "lat": 43.055187, "lng": 141.352646}, {"name": "湯処花ゆづき", "nameEn": "Yudokoro Hana Yuzuki", "area": "札幌市西区", "wardEn": "Nishi-ku, Sapporo", "g": "札幌", "address": "札幌市西区二十四軒3条1丁目19", "addrEn": "19, Nijuyonken 3-jo 1-chome, Nishi-ku, Sapporo", "url": "https://www.hanayuzuki.jp/", "hoursDisp": "10:00–24:00 (last entry 23:00)", "openAir": true, "sauna": true, "tattoo": "unstated", "noteDisp": null, "privateBath": null, "towelDisp": null, "shuttle": false, "lat": 43.076958, "lng": 141.314178}, {"name": "すすきの天然温泉 湯香郷", "nameEn": "Susukino Tennen Onsen Yukokyo", "area": "札幌市中央区", "wardEn": "Chuo-ku, Sapporo", "g": "札幌", "address": "札幌市中央区南7条西3丁目425", "addrEn": "425, Minami 7-jo Nishi 3-chome, Chuo-ku, Sapporo", "url": "https://toukakyo.jp/", "hoursDisp": "10:00–24:00 (last entry 23:00)", "openAir": true, "sauna": true, "tattoo": "unstated", "noteDisp": null, "privateBath": null, "towelDisp": null, "shuttle": false, "lat": 43.052193, "lng": 141.354996}, {"name": "苗穂駅前温泉 蔵ノ湯", "nameEn": "Naebo Ekimae Onsen Kura no Yu", "area": "札幌市中央区", "wardEn": "Chuo-ku, Sapporo", "g": "札幌", "address": "札幌市中央区北2条東13丁目25-1", "addrEn": "25-1, Kita 2-jo Higashi 13-chome, Chuo-ku, Sapporo", "url": "https://kuranoyu.com/about/", "hoursDisp": "10:00–24:00", "openAir": true, "sauna": true, "tattoo": "no", "noteDisp": null, "privateBath": null, "towelDisp": null, "shuttle": false, "lat": 43.067352, "lng": 141.377258}, {"name": "湯けむりの丘 つきさむ温泉", "nameEn": "Yukemuri no Oka Tsukisamu Onsen", "area": "札幌市豊平区", "wardEn": "Toyohira-ku, Sapporo", "g": "札幌", "address": "札幌市豊平区月寒東1条20丁目5-40", "addrEn": "5-40, Tsukisamu Higashi 1-jo 20-chome, Toyohira-ku, Sapporo", "url": "https://tsukisamu.jp/", "hoursDisp": "10:00–24:00 + morning bath 6:00–9:00", "openAir": true, "sauna": true, "tattoo": "unstated", "noteDisp": null, "privateBath": null, "towelDisp": null, "shuttle": null, "lat": 43.010857, "lng": 141.422089}, {"name": "森林公園温泉 きよら", "nameEn": "Shinrin Koen Onsen Kiyora", "area": "札幌市厚別区", "wardEn": "Atsubetsu-ku, Sapporo", "g": "札幌", "address": "札幌市厚別区厚別東4条7丁目1-1", "addrEn": "1-1, Atsubetsu Higashi 4-jo 7-chome, Atsubetsu-ku, Sapporo", "url": "https://www.onsen-kiyora.com/", "hoursDisp": "Public bath 11:00–24:00 (last entry 23:30)", "openAir": true, "sauna": true, "tattoo": "no", "noteDisp": null, "privateBath": true, "towelDisp": null, "shuttle": false, "lat": 43.051949, "lng": 141.484924}, {"name": "スパ・アルパ（ホテルエミシア札幌）", "nameEn": "Spa Alpa (Hotel Emisia Sapporo)", "area": "札幌市厚別区", "wardEn": "Atsubetsu-ku, Sapporo", "g": "札幌", "address": "札幌市厚別区（ホテルエミシア札幌内）", "addrEn": "(inside Hotel Emisia Sapporo), Atsubetsu-ku, Sapporo", "url": "https://www.hotel-emisia.com/sapporo/spa/", "hoursDisp": "Day use 12:00–24:00 (last entry 23:00)", "openAir": null, "sauna": true, "tattoo": "unstated", "noteDisp": null, "privateBath": null, "towelDisp": null, "shuttle": false, "lat": 43.036392, "lng": 141.474762}, {"name": "スカイリゾートスパ「プラウブラン」（JRタワーホテル日航札幌）", "nameEn": "Sky Resort Spa Purauburan (JR Tower Hotel Nikko Sapporo)", "area": "札幌市中央区", "wardEn": "Chuo-ku, Sapporo", "g": "札幌", "address": "札幌市中央区北5条西2丁目", "addrEn": "Kita 5-jo Nishi 2-chome, Chuo-ku, Sapporo", "url": "https://www.jrhotels.co.jp/tower/spa/", "hoursDisp": "12:00–23:00 (last entry 22:30)", "openAir": false, "sauna": true, "tattoo": "unstated", "noteDisp": null, "privateBath": null, "towelDisp": null, "shuttle": false, "lat": 43.067902, "lng": 141.352829}, {"name": "新琴似温泉 壱乃湯", "nameEn": "Shinkotoni Onsen Ichi no Yu", "area": "札幌市北区", "wardEn": "Kita-ku, Sapporo", "g": "札幌", "address": "札幌市北区新琴似2条8丁目8-1", "addrEn": "8-1, Shinkotoni 2-jo 8-chome, Kita-ku, Sapporo", "url": "https://onsen-ichinoyu.com/", "hoursDisp": "10:00–24:00 (last entry 23:30)", "openAir": true, "sauna": true, "tattoo": "no", "noteDisp": null, "privateBath": null, "towelDisp": null, "shuttle": false, "lat": 43.108566, "lng": 141.316376}, {"name": "サウナコタンサッポロ", "nameEn": "Sauna Kotan Sapporo", "area": "札幌市豊平区", "wardEn": "Toyohira-ku, Sapporo", "g": "札幌", "address": "札幌市豊平区西岡4条3丁目7-45", "addrEn": "7-45, Nishioka 4-jo 3-chome, Toyohira-ku, Sapporo", "url": "https://sauna-cotan.com/", "hoursDisp": "Mon–Thu 11:00–23:00 / Fri–Sat 11:00–24:00 / Sun 9:00–23:00", "openAir": true, "sauna": true, "tattoo": "unstated", "noteDisp": null, "privateBath": null, "towelDisp": null, "shuttle": false, "lat": 43.017284, "lng": 141.388443}, {"name": "豊平峡温泉", "nameEn": "Hoheikyo Onsen", "area": "定山渓", "wardEn": "Jozankei, Sapporo", "g": "定山渓", "address": "札幌市南区定山渓608-2", "addrEn": "608-2, Jozankei, Minami-ku, Sapporo", "url": "https://hoheikyo.co.jp/", "hoursDisp": "10:00–22:30 (last entry 21:45)", "openAir": true, "sauna": false, "tattoo": "unstated", "noteDisp": null, "privateBath": null, "towelDisp": null, "shuttle": true, "lat": 42.949207, "lng": 141.156693}, {"name": "湯の花 定山渓殿", "nameEn": "Yunohana Jozankeiden", "area": "定山渓", "wardEn": "Jozankei, Sapporo", "g": "定山渓", "address": "札幌市南区定山渓温泉東4丁目330-4", "addrEn": "330-4, Jozankei Onsen Higashi 4-chome, Minami-ku, Sapporo", "url": "https://www.yunohana.org/jyouzankei/", "hoursDisp": "10:00–21:00", "openAir": true, "sauna": true, "tattoo": "unstated", "noteDisp": null, "privateBath": null, "towelDisp": null, "shuttle": true, "lat": 42.9636, "lng": 141.160614}, {"name": "旭川高砂台 万葉の湯", "nameEn": "Asahikawa Takasagodai Manyo no Yu", "area": "旭川", "wardEn": "Asahikawa", "g": "旭川", "address": "旭川市高砂台1-1-51", "addrEn": "1-1-51, Takasagodai, Asahikawa", "url": "https://www.manyo.co.jp/asahikawa/", "hoursDisp": "10:00–9:00 next day (main bath until 8:00 next day)", "openAir": null, "sauna": true, "tattoo": "no", "noteDisp": null, "privateBath": null, "towelDisp": "Included in entry fee", "shuttle": null, "lat": 43.769093, "lng": 142.310944}, {"name": "谷地頭温泉", "nameEn": "Yachigashira Onsen", "area": "函館", "wardEn": "Hakodate", "g": "函館", "address": "函館市谷地頭町20-7", "addrEn": "20-7, Yachigashira-cho, Hakodate", "url": "https://www.hakobura.jp/spots/433", "hoursDisp": "6:00–22:00 (last entry 21:00)", "openAir": true, "sauna": true, "tattoo": "unstated", "noteDisp": null, "privateBath": null, "towelDisp": "Amenity set sold", "shuttle": null, "lat": 41.752247, "lng": 140.714417}, {"name": "函館乃木温泉なごみ", "nameEn": "Hakodate Nogi Onsen Nagomi", "area": "函館", "wardEn": "Hakodate", "g": "函館", "address": "函館市乃木町4-25", "addrEn": "4-25, Nogi-cho, Hakodate", "url": "https://nagomi-onsen.jp/hakodate", "hoursDisp": null, "openAir": true, "sauna": true, "tattoo": "unstated", "noteDisp": null, "privateBath": null, "towelDisp": null, "shuttle": null, "lat": 41.783089, "lng": 140.76442}, {"name": "やよい乃湯", "nameEn": "Yayoi no Yu", "area": "帯広", "wardEn": "Obihiro", "g": "帯広", "address": "帯広市西18条南2丁目5番32", "addrEn": "5-32, Nishi 18-jo Minami 2-chome, Obihiro", "url": "https://yayoinoyu.com", "hoursDisp": "10:00–23:00 (last entry 22:30)", "openAir": true, "sauna": true, "tattoo": "no", "noteDisp": null, "privateBath": null, "towelDisp": "Rental available", "shuttle": null, "lat": 42.921528, "lng": 143.162216}, {"name": "ひまわり温泉 森の郷", "nameEn": "Himawari Onsen Mori no Sato", "area": "帯広", "wardEn": "Obihiro", "g": "帯広", "address": "帯広市西11条南32丁目7-2", "addrEn": "7-2, Nishi 11-jo Minami 32-chome, Obihiro", "url": "https://himawari-morinosato.com", "hoursDisp": "11:00–23:00 (until 23:30 Sat–Sun)", "openAir": null, "sauna": true, "tattoo": "unstated", "noteDisp": null, "privateBath": null, "towelDisp": null, "shuttle": null, "lat": 42.894272, "lng": 143.191132}, {"name": "大喜湯 昭和店", "nameEn": "Daikiyu Showa-ten", "area": "釧路", "wardEn": "Kushiro", "g": "釧路", "address": "釧路市昭和中央5-11-8", "addrEn": "5-11-8, Showa Chuo, Kushiro", "url": "https://taikiyu.com", "hoursDisp": null, "openAir": true, "sauna": true, "tattoo": "unstated", "noteDisp": null, "privateBath": null, "towelDisp": null, "shuttle": null, "lat": 43.027187, "lng": 144.357208}, {"name": "大喜湯 春採店", "nameEn": "Daikiyu Harutori-ten", "area": "釧路", "wardEn": "Kushiro", "g": "釧路", "address": "釧路市春採7-1-45", "addrEn": "7-1-45, Harutori, Kushiro", "url": "https://taikiyu.com", "hoursDisp": null, "openAir": true, "sauna": true, "tattoo": "unstated", "noteDisp": null, "privateBath": null, "towelDisp": null, "shuttle": null, "lat": 42.977085, "lng": 144.4133}, {"name": "のんたの湯", "nameEn": "Nonta no Yu", "area": "北見", "wardEn": "Kitami", "g": "北見", "address": "北見市端野町二区792-1", "addrEn": "792-1, Niku, Tanno-cho, Kitami", "url": "https://inamura-nonta.com", "hoursDisp": "10:00–22:00 (bathing until 21:45)", "openAir": true, "sauna": true, "tattoo": "no", "noteDisp": null, "privateBath": true, "towelDisp": "Paid rental (¥300/set)", "shuttle": null, "lat": 43.874477, "lng": 143.934509}, {"name": "苫小牧温泉ほのか", "nameEn": "Tomakomai Onsen Honoka", "area": "苫小牧", "wardEn": "Tomakomai", "g": "苫小牧", "address": "苫小牧市糸井124-1", "addrEn": "124-1, Itoi, Tomakomai", "url": "https://yudokoro-honoka.jp/tomakomai", "hoursDisp": "9:00–24:00 (last entry 23:30)", "openAir": true, "sauna": true, "tattoo": "no", "noteDisp": null, "privateBath": null, "towelDisp": null, "shuttle": null, "lat": 42.613308, "lng": 141.52652}, {"name": "千歳乃湯えん", "nameEn": "Chitose no Yu En", "area": "千歳", "wardEn": "Chitose", "g": "千歳", "address": "千歳市真々地3丁目1-1", "addrEn": "1-1, Mamachi 3-chome, Chitose", "url": "https://www.e-fujiya.com/html/sensai_top.html", "hoursDisp": "10:00–23:00 (last entry 22:30)", "openAir": true, "sauna": true, "tattoo": "unstated", "noteDisp": null, "privateBath": null, "towelDisp": null, "shuttle": null, "lat": 42.810654, "lng": 141.637207}, {"name": "宮の森 楽々温泉", "nameEn": "Miyanomori Rakuraku Onsen", "area": "室蘭", "wardEn": "Muroran", "g": "室蘭", "address": "室蘭市宮の森町4丁目22-17", "addrEn": "22-17, Miyanomori-cho 4-chome, Muroran", "url": "https://www.rakurakuonsen.com/", "hoursDisp": "Main bath 11:00–24:00", "openAir": true, "sauna": true, "tattoo": "no", "noteDisp": null, "privateBath": true, "towelDisp": "Rental available", "shuttle": null, "lat": 42.351307, "lng": 141.026917}, {"name": "小樽温泉オスパ", "nameEn": "Otaru Onsen Ospa", "area": "小樽", "wardEn": "Otaru", "g": "小樽", "address": "小樽市築港7-12", "addrEn": "7-12, Chikko, Otaru", "url": "https://otaruspa.com", "hoursDisp": "Open 24 hours", "openAir": true, "sauna": true, "tattoo": "unstated", "noteDisp": null, "privateBath": null, "towelDisp": "Towel set included", "shuttle": null, "lat": 43.188156, "lng": 141.015976}, {"name": "稚内温泉童夢", "nameEn": "Wakkanai Onsen Domu", "area": "稚内", "wardEn": "Wakkanai", "g": "稚内", "address": "稚内市富士見4丁目1487番", "addrEn": "1487, Fujimi 4-chome, Wakkanai", "url": "https://onsen-domu.com", "hoursDisp": "9:45–22:00 (last entry 21:30)", "openAir": true, "sauna": true, "tattoo": "unstated", "noteDisp": null, "privateBath": null, "towelDisp": "Paid rental (¥400/set)", "shuttle": null, "lat": 45.421978, "lng": 141.639374}, {"name": "夢元さぎり湯", "nameEn": "Yumemoto Sagiri-yu", "area": "登別", "wardEn": "Noboribetsu", "g": "登別", "address": "登別市登別温泉町60番地", "addrEn": "60, Noboribetsu Onsen-cho, Noboribetsu", "url": "https://sagiriyu-noboribetsu.com", "hoursDisp": "9:00–21:00 (last entry 20:30)", "openAir": null, "sauna": true, "tattoo": "unstated", "noteDisp": null, "privateBath": null, "towelDisp": "Rental (bath towel)", "shuttle": null, "lat": 42.492519, "lng": 141.14267}, {"name": "黒岳の湯", "nameEn": "Kurodake no Yu", "area": "層雲峡", "wardEn": "Sounkyo", "g": "層雲峡", "address": "上川郡上川町字層雲峡", "addrEn": "Sounkyo, Kamikawa-cho", "url": "https://www.town.hokkaido-kamikawa.lg.jp/section/sangyoukeizai/i8u8uo0000000a72.html", "hoursDisp": "May–Oct 10:00–22:00 (last entry 21:30) / Nov–Apr 11:00–21:30 (last entry 21:00)", "openAir": true, "sauna": true, "tattoo": "unstated", "noteDisp": null, "privateBath": null, "towelDisp": null, "shuttle": null, "lat": 43.65868, "lng": 143.035294}, {"name": "町営浴場 洞爺いこいの家", "nameEn": "Toya Ikoi no Ie Municipal Bathhouse", "area": "洞爺", "wardEn": "Toyako", "g": "洞爺湖", "address": "虻田郡洞爺湖町洞爺町199番地", "addrEn": "199, Toya-cho, Toyako", "url": "http://www.town.toyako.hokkaido.jp/town_guide/welfare_and_nursing_care/wec003/", "hoursDisp": "10:00–21:00 (last entry 20:20)", "openAir": null, "sauna": null, "tattoo": "unstated", "noteDisp": null, "privateBath": null, "towelDisp": null, "shuttle": null, "lat": 42.642254, "lng": 140.82637}, {"name": "ユンニの湯", "nameEn": "Yunni no Yu", "area": "由仁", "wardEn": "Yuni", "g": "由仁", "address": "夕張郡由仁町伏見122", "addrEn": "122 Fushimi, Yuni", "url": "https://yunni-spa.com/", "hoursDisp": "Morning bath 6:30-9:00 (last entry 8:30), regular 10:30-21:00 (last entry 20:00)", "openAir": true, "sauna": true, "tattoo": "no", "noteDisp": null, "privateBath": null, "towelDisp": "Rental available", "shuttle": false, "lat": 42.997694, "lng": 141.776639}], "hotels": [{"name": "定山渓万世閣ホテルミリオーネ", "nameEn": "Jozankei Manseikaku Hotel Milione", "area": "定山渓", "wardEn": "Jozankei, Sapporo", "g": "定山渓", "address": "札幌市南区定山渓温泉東3丁目", "addrEn": "Jozankei Onsen Higashi 3-chome, Minami-ku, Sapporo", "url": "https://www.milione.jp/spa/daytrip", "hoursDisp": "12:00–20:00 (last entry 18:00) / morning bath 7:00–10:00", "openAir": true, "sauna": null, "tattoo": "no", "noteDisp": null, "privateBath": null, "towelDisp": "Paid rental (towel set)", "shuttle": null, "lat": 42.965847, "lng": 141.167007, "busyNote": false, "tags": [], "pricey": false}, {"name": "ホテル鹿の湯", "nameEn": "Hotel Shika no Yu", "area": "定山渓", "wardEn": "Jozankei, Sapporo", "g": "定山渓", "address": "札幌市南区定山渓温泉西3丁目32", "addrEn": "32, Jozankei Onsen Nishi 3-chome, Minami-ku, Sapporo", "url": "https://www.shikanoyu.co.jp/shikanoyu/spa/day", "hoursDisp": "Morning bath 6:00–9:30 / regular 13:00–21:00 (reception until 20:00). Mon & Thu regular hours start at 14:00", "openAir": true, "sauna": null, "tattoo": "no", "noteDisp": null, "privateBath": null, "towelDisp": "Free rental", "shuttle": null, "lat": 42.966347, "lng": 141.163589, "busyNote": true, "tags": [], "pricey": false}, {"name": "定山渓ビューホテル", "nameEn": "Jozankei View Hotel", "area": "定山渓", "wardEn": "Jozankei, Sapporo", "g": "定山渓", "address": "札幌市南区定山渓温泉東3丁目", "addrEn": "Jozankei Onsen Higashi 3-chome, Minami-ku, Sapporo", "url": "https://www.jozankeiview.com/dayuse", "hoursDisp": "Main bath: weekdays 14:00–21:00 (last entry 20:00) / Sat, Sun & holidays 11:00–15:00 (last entry 14:00)", "openAir": true, "sauna": null, "tattoo": "unstated", "noteDisp": null, "privateBath": null, "towelDisp": "Bring your own, or paid rental", "shuttle": null, "lat": 42.965847, "lng": 141.167007, "busyNote": true, "tags": [], "pricey": false}, {"name": "定山渓第一寶亭留 翠山亭", "nameEn": "Jozankei Dai-ichi Hotel Suizantei", "area": "定山渓", "wardEn": "Jozankei, Sapporo", "g": "定山渓", "address": "札幌市南区定山渓温泉東3丁目228", "addrEn": "228, Jozankei Onsen Higashi 3-chome, Minami-ku, Sapporo", "url": "https://www.jyozankei-daiichi.co.jp/jyozankei/spa", "hoursDisp": "Private bath “Mori no Yu” only, 12:00–14:00 (reservation only)", "openAir": true, "sauna": null, "tattoo": "unstated", "noteDisp": null, "privateBath": true, "towelDisp": "Bring your own", "shuttle": null, "lat": 42.966454, "lng": 141.165894, "busyNote": false, "tags": ["privateOnly"], "pricey": false}, {"name": "定山渓鶴雅リゾートスパ 森の謳", "nameEn": "Jozankei Tsuruga Resort Spa Mori no Uta", "area": "定山渓", "wardEn": "Jozankei, Sapporo", "g": "定山渓", "address": "札幌市南区定山渓温泉東3丁目192番地", "addrEn": "192, Jozankei Onsen Higashi 3-chome, Minami-ku, Sapporo", "url": "https://www.morino-uta.com/dayplans/lunch", "hoursDisp": "Lunch-buffet set plan only. Bathing 11:30–14:30 (last entry 14:00). Closed Tue & Wed", "openAir": null, "sauna": null, "tattoo": "unstated", "noteDisp": null, "privateBath": null, "towelDisp": "Included in the plan", "shuttle": null, "lat": 42.966019, "lng": 141.168228, "busyNote": false, "tags": ["meal"], "pricey": true}, {"name": "ぬくもりの宿ふる川", "nameEn": "Nukumori no Yado Furukawa", "area": "定山渓", "wardEn": "Jozankei, Sapporo", "g": "定山渓", "address": "札幌市南区定山渓温泉西4-353", "addrEn": "353, Jozankei Onsen Nishi 4-chome, Minami-ku, Sapporo", "url": "https://www.yado-furu.com/spa", "hoursDisp": "Main bath 12:00–15:00 (last entry 14:30)", "openAir": true, "sauna": null, "tattoo": "unstated", "noteDisp": null, "privateBath": false, "towelDisp": "Free rental", "shuttle": null, "lat": 42.965664, "lng": 141.161209, "busyNote": true, "tags": [], "pricey": false}, {"name": "第一滝本館", "nameEn": "Dai-ichi Takimotokan", "area": "登別", "wardEn": "Noboribetsu", "g": "登別", "address": "登別市登別温泉町55番地", "addrEn": "55, Noboribetsu Onsen-cho, Noboribetsu", "url": "https://takimotokan.co.jp/ja/day_spa", "hoursDisp": "Reception 9:00–18:00 (leave by 21:00)", "openAir": true, "sauna": null, "tattoo": "unstated", "noteDisp": null, "privateBath": null, "towelDisp": "Rental included in bathing fee", "shuttle": null, "lat": 42.494759, "lng": 141.145325, "busyNote": false, "tags": [], "pricey": false}, {"name": "登別万世閣", "nameEn": "Noboribetsu Manseikaku", "area": "登別", "wardEn": "Noboribetsu", "g": "登別", "address": "登別市登別温泉町21番地", "addrEn": "21, Noboribetsu Onsen-cho, Noboribetsu", "url": "https://www.noboribetsu-manseikaku.jp/spa/daytrip", "hoursDisp": "7:00–9:30 (last entry 9:00) / 13:30–20:00 (last entry 18:00)", "openAir": null, "sauna": null, "tattoo": "no", "noteDisp": null, "privateBath": null, "towelDisp": "Paid rental (towel set)", "shuttle": null, "lat": 42.481419, "lng": 141.147797, "busyNote": true, "tags": [], "pricey": false}, {"name": "登別石水亭", "nameEn": "Noboribetsu Sekisuitei", "area": "登別", "wardEn": "Noboribetsu", "g": "登別", "address": "登別市登別温泉町203-1", "addrEn": "203-1, Noboribetsu Onsen-cho, Noboribetsu", "url": "https://www.sekisuitei.com/onsen", "hoursDisp": "5:00–9:00 (last entry 8:00) / 11:00–19:00 (last entry 18:00)", "openAir": true, "sauna": null, "tattoo": "unstated", "noteDisp": null, "privateBath": true, "towelDisp": "Paid rental", "shuttle": null, "lat": 42.500763, "lng": 141.140915, "busyNote": true, "tags": [], "pricey": false}, {"name": "登別グランドホテル", "nameEn": "Noboribetsu Grand Hotel", "area": "登別", "wardEn": "Noboribetsu", "g": "登別", "address": "登別市登別温泉町154番地", "addrEn": "154, Noboribetsu Onsen-cho, Noboribetsu", "url": "https://www.nobogura.co.jp/hotspring", "hoursDisp": "12:30–20:00 (Mon & Thu from 14:30; last entry 19:00) / 7:00–10:00 (last entry 9:00). Closed over New Year", "openAir": true, "sauna": null, "tattoo": "unstated", "noteDisp": null, "privateBath": true, "towelDisp": null, "shuttle": null, "lat": 42.492863, "lng": 141.137512, "busyNote": true, "tags": [], "pricey": false}, {"name": "洞爺湖万世閣ホテルレイクサイドテラス", "nameEn": "Toyako Manseikaku Hotel Lakeside Terrace", "area": "洞爺湖", "wardEn": "Lake Toya (Toyako)", "g": "洞爺湖", "address": "洞爺湖町洞爺湖温泉21番地", "addrEn": "21, Toyako Onsen, Toyako", "url": "https://www.toyamanseikaku.jp/day", "hoursDisp": "7:00–10:00 (last entry 9:00) / 13:00–21:00 (last entry 20:00)", "openAir": true, "sauna": null, "tattoo": "no", "noteDisp": null, "privateBath": null, "towelDisp": "Paid rental (towel set)", "shuttle": null, "lat": 42.565933, "lng": 140.824234, "busyNote": true, "tags": [], "pricey": false}, {"name": "洞爺サンパレスリゾート＆スパ", "nameEn": "Toya Sun Palace Resort & Spa", "area": "洞爺湖", "wardEn": "Lake Toya (Toyako)", "g": "洞爺湖", "address": "洞爺湖町洞爺湖温泉7-1", "addrEn": "7-1, Toyako Onsen, Toyako", "url": "https://www.toyasunpalace.co.jp/dayuse", "hoursDisp": "Sat, Sun, holidays & long breaks only, 10:00–15:00 (last entry 14:00)", "openAir": true, "sauna": null, "tattoo": "no", "noteDisp": null, "privateBath": null, "towelDisp": "Paid rental", "shuttle": null, "lat": 42.565918, "lng": 140.82605, "busyNote": true, "tags": ["weekend"], "pricey": false}, {"name": "絶景の湯宿 洞爺湖畔亭", "nameEn": "Toya Kohantei", "area": "洞爺湖", "wardEn": "Lake Toya (Toyako)", "g": "洞爺湖", "address": "洞爺湖町洞爺湖温泉7-8", "addrEn": "7-8, Toyako Onsen, Toyako", "url": "https://www.toya-kohantei.com/onsen", "hoursDisp": "13:00–19:00 (enter by 18:00, leave by 19:00)", "openAir": true, "sauna": null, "tattoo": "unstated", "noteDisp": null, "privateBath": null, "towelDisp": "Paid rental", "shuttle": null, "lat": 42.565918, "lng": 140.82605, "busyNote": true, "tags": [], "pricey": false}, {"name": "ザ・ウィンザーホテル洞爺", "nameEn": "The Windsor Hotel Toya", "area": "洞爺湖", "wardEn": "Lake Toya (Toyako)", "g": "洞爺湖", "address": "洞爺湖町清水336", "addrEn": "336, Shimizu, Toyako", "url": "https://www.windsor-hotels.co.jp/ja/higaeri_onsen", "hoursDisp": "Lunch + onsen + pool set plan only (reservation required). Onsen 11:00–14:45 (last entry 14:15). Onsen closed Wed", "openAir": true, "sauna": null, "tattoo": "unstated", "noteDisp": null, "privateBath": null, "towelDisp": "Included in the plan", "shuttle": null, "lat": 42.574692, "lng": 140.748566, "busyNote": false, "tags": ["meal"], "pricey": true}, {"name": "あかん遊久の里 鶴雅", "nameEn": "Akan Yuku no Sato Tsuruga", "area": "阿寒湖", "wardEn": "Lake Akan (Akanko)", "g": "阿寒湖", "address": "釧路市阿寒町阿寒湖温泉4丁目6-10", "addrEn": "6-10, Akanko Onsen 4-chome, Akan-cho, Kushiro", "url": "https://www.tsuruga.com/dayplan", "hoursDisp": "14:00–18:00 (last entry 15:00). Day use closed in peak periods (Golden Week, Obon, Silver Week, New Year)", "openAir": true, "sauna": null, "tattoo": "unstated", "noteDisp": null, "privateBath": null, "towelDisp": "Rental available", "shuttle": null, "lat": 43.43425, "lng": 144.090576, "busyNote": true, "tags": ["peakStop"], "pricey": false}, {"name": "ニュー阿寒ホテル", "nameEn": "New Akan Hotel", "area": "阿寒湖", "wardEn": "Lake Akan (Akanko)", "g": "阿寒湖", "address": "釧路市阿寒町阿寒湖温泉2丁目8-8", "addrEn": "8-8, Akanko Onsen 2-chome, Akan-cho, Kushiro", "url": "https://www.newakanhotel.co.jp/spa", "hoursDisp": "12:00–17:00", "openAir": true, "sauna": null, "tattoo": "unstated", "noteDisp": null, "privateBath": null, "towelDisp": "Paid rental (towel set)", "shuttle": null, "lat": 43.433132, "lng": 144.096786, "busyNote": false, "tags": [], "pricey": false}, {"name": "十勝川温泉第一ホテル（豊洲亭）", "nameEn": "Tokachigawa Onsen Dai-ichi Hotel Hoshu-tei", "area": "十勝川", "wardEn": "Tokachigawa Onsen", "g": "十勝川", "address": "河東郡音更町十勝川温泉南12丁目1", "addrEn": "1, Tokachigawa Onsen Minami 12-chome, Otofuke", "url": "https://www.daiichihotel.com/hosyutei/onsen", "hoursDisp": "13:00–21:00 (Mon & Thu 13:30–21:00)", "openAir": true, "sauna": null, "tattoo": "no", "noteDisp": null, "privateBath": null, "towelDisp": "Free rental", "shuttle": null, "lat": 42.932438, "lng": 143.295349, "busyNote": true, "tags": [], "pricey": false}, {"name": "十勝川温泉 観月苑", "nameEn": "Tokachigawa Onsen Kangetsuen", "area": "十勝川", "wardEn": "Tokachigawa Onsen", "g": "十勝川", "address": "河東郡音更町十勝川温泉南14-2", "addrEn": "14-2, Tokachigawa Onsen Minami, Otofuke", "url": "https://www.kangetsuen.com/hotspring", "hoursDisp": "Weekdays 5:00–8:00 / 13:00–21:00. Sat & special days 5:00–8:00 / 13:00–15:00 / 18:00–21:00", "openAir": true, "sauna": null, "tattoo": "no", "noteDisp": null, "privateBath": null, "towelDisp": "Free rental", "shuttle": null, "lat": 42.930073, "lng": 143.2995, "busyNote": true, "tags": [], "pricey": false}, {"name": "層雲閣グランドホテル", "nameEn": "Sounkaku Grand Hotel", "area": "層雲峡", "wardEn": "Sounkyo", "g": "層雲峡", "address": "上川郡上川町層雲峡温泉", "addrEn": "Sounkyo Onsen, Kamikawa-cho", "url": "https://sounkaku.co.jp/hot-springs", "hoursDisp": "15:00–20:00", "openAir": true, "sauna": null, "tattoo": "unstated", "noteDisp": null, "privateBath": null, "towelDisp": "Free rental", "shuttle": null, "lat": 43.65868, "lng": 143.035294, "busyNote": true, "tags": [], "pricey": false}, {"name": "層雲峡 朝陽リゾートホテル", "nameEn": "Sounkyo Choyo Resort Hotel", "area": "層雲峡", "wardEn": "Sounkyo", "g": "層雲峡", "address": "上川郡上川町層雲峡温泉", "addrEn": "Sounkyo Onsen, Kamikawa-cho", "url": "https://www.choyo-resort.com/onsen", "hoursDisp": "Reception 13:00–19:00 (bathing until 20:00)", "openAir": true, "sauna": null, "tattoo": "unstated", "noteDisp": null, "privateBath": true, "towelDisp": "Paid rental", "shuttle": null, "lat": 43.65868, "lng": 143.035294, "busyNote": true, "tags": [], "pricey": false}, {"name": "ホテル大雪", "nameEn": "Hotel Taisetsu", "area": "層雲峡", "wardEn": "Sounkyo", "g": "層雲峡", "address": "上川郡上川町字層雲峡", "addrEn": "Sounkyo, Kamikawa-cho", "url": "http://www.hotel-taisetsu.com/spa.php", "hoursDisp": "11:00–17:00", "openAir": true, "sauna": null, "tattoo": "no", "noteDisp": null, "privateBath": true, "towelDisp": "Paid rental", "shuttle": null, "lat": 43.65868, "lng": 143.035294, "busyNote": true, "tags": [], "pricey": false}, {"name": "湯元 啄木亭", "nameEn": "Yumoto Takuboku-tei", "area": "湯の川", "wardEn": "Yunokawa, Hakodate", "g": "湯の川", "address": "函館市湯川町1丁目18番15号", "addrEn": "18-15, Yukawa-cho 1-chome, Hakodate", "url": "https://www.takubokutei.com/higaeri-onsen", "hoursDisp": "6:00–9:00 (last entry 8:00) / 13:00–21:00 (last entry 20:00)", "openAir": true, "sauna": null, "tattoo": "unstated", "noteDisp": null, "privateBath": null, "towelDisp": "Paid rental", "shuttle": null, "lat": 41.779045, "lng": 140.78273, "busyNote": true, "tags": [], "pricey": false}, {"name": "函館・湯の川温泉 ホテル万惣", "nameEn": "Hotel Banso", "area": "湯の川", "wardEn": "Yunokawa, Hakodate", "g": "湯の川", "address": "函館市湯川町1丁目15-3", "addrEn": "15-3, Yukawa-cho 1-chome, Hakodate", "url": "https://banso.orixhotelsandresorts.com/news/7069/", "hoursDisp": "Weekdays 15:00–21:00 (leave by 22:00) / Sat & Sun 12:30–21:00", "openAir": null, "sauna": null, "tattoo": "no", "noteDisp": null, "privateBath": null, "towelDisp": "Free rental", "shuttle": null, "lat": 41.777187, "lng": 140.783752, "busyNote": true, "tags": [], "pricey": false}, {"name": "ニセコグランドホテル", "nameEn": "Niseko Grand Hotel", "area": "ニセコ", "wardEn": "Niseko", "g": "ニセコ", "address": "虻田郡ニセコ町ニセコ412", "addrEn": "412, Niseko, Niseko-cho", "url": "https://niseko-grand.com/onsen", "hoursDisp": "11:30–22:00 (last entry 21:00)", "openAir": true, "sauna": null, "tattoo": "conditional", "noteDisp": "Traditional irezumi not allowed; regular tattoos allowed", "privateBath": null, "towelDisp": "Rental available", "shuttle": null, "lat": 42.829296, "lng": 140.638992, "busyNote": false, "tags": [], "pricey": false}, {"name": "いこいの湯宿 いろは", "nameEn": "Ikoi no Yuyado Iroha", "area": "ニセコ", "wardEn": "Niseko", "g": "ニセコ", "address": "虻田郡ニセコ町ニセコ477", "addrEn": "477, Niseko, Niseko-cho", "url": "https://www.niseko-iroha.com/spa/index.html", "hoursDisp": "12:30–21:00 (last entry 20:00)", "openAir": true, "sauna": null, "tattoo": "unstated", "noteDisp": null, "privateBath": null, "towelDisp": "Paid rental (towel set)", "shuttle": null, "lat": 42.829296, "lng": 140.638992, "busyNote": false, "tags": [], "pricey": false}, {"name": "湯元ニセコプリンスホテルひらふ亭", "nameEn": "Yumoto Niseko Prince Hotel Hirafu-tei", "area": "ニセコ", "wardEn": "Niseko", "g": "ニセコ", "address": "虻田郡倶知安町ニセコひらふ1条4丁目5番43号", "addrEn": "5-43, Niseko Hirafu 1-jo 4-chome, Kutchan", "url": "http://hirafutei.info/hotspring", "hoursDisp": "7:00–10:30 / 13:30–23:00 (last entry 22:00)", "openAir": true, "sauna": null, "tattoo": "unstated", "noteDisp": null, "privateBath": null, "towelDisp": "Paid rental", "shuttle": null, "lat": 42.860302, "lng": 140.701569, "busyNote": true, "tags": [], "pricey": false}, {"name": "丸駒温泉旅館", "nameEn": "Marukoma Onsen Ryokan", "area": "支笏湖", "wardEn": "Lake Shikotsu (Shikotsuko)", "g": "支笏湖", "address": "千歳市幌美内7番地", "addrEn": "7, Horobinai, Chitose", "url": "https://www.marukoma.co.jp/hotspring", "hoursDisp": "Fri, Sat & Sun only, 10:00–14:00 (leave by 15:00)", "openAir": true, "sauna": null, "tattoo": "unstated", "noteDisp": null, "privateBath": true, "towelDisp": null, "shuttle": null, "lat": 42.796162, "lng": 141.321381, "busyNote": false, "tags": ["weekend"], "pricey": false}, {"name": "しこつ湖鶴雅リゾートスパ 水の謌", "nameEn": "Lake Shikotsu Tsuruga Resort Spa Mizu no Uta", "area": "支笏湖", "wardEn": "Lake Shikotsu (Shikotsuko)", "g": "支笏湖", "address": "千歳市支笏湖温泉", "addrEn": "Shikotsuko Onsen, Chitose", "url": "https://www.mizunouta.com/daytrip", "hoursDisp": "Lunch-buffet set only. Bathing 11:30–15:00 (lunch served Sat, Sun & holidays only; closed Mon–Fri)", "openAir": null, "sauna": null, "tattoo": "unstated", "noteDisp": null, "privateBath": null, "towelDisp": "Included in the plan", "shuttle": null, "lat": 42.778595, "lng": 141.397797, "busyNote": false, "tags": ["meal"], "pricey": true}, {"name": "休暇村支笏湖", "nameEn": "Kyukamura Shikotsuko", "area": "支笏湖", "wardEn": "Lake Shikotsu (Shikotsuko)", "g": "支笏湖", "address": "千歳市支笏湖温泉", "addrEn": "Shikotsuko Onsen, Chitose", "url": "https://www.qkamura.or.jp/shikotsu/oneday", "hoursDisp": "Reception 11:00–14:30 (until 15:00). Closed every Tue & Wed", "openAir": null, "sauna": null, "tattoo": "unstated", "noteDisp": null, "privateBath": null, "towelDisp": "Bring your own", "shuttle": null, "lat": 42.778595, "lng": 141.397797, "busyNote": true, "tags": [], "pricey": false}, {"name": "お宿欣喜湯", "nameEn": "Oyado Kinkiyu", "area": "川湯", "wardEn": "Kawayu Onsen", "g": "川湯", "address": "川上郡弟子屈町川湯温泉1-5-10", "addrEn": "1-5-10, Kawayu Onsen, Teshikaga", "url": "https://www.kinkiyu.com/spa", "hoursDisp": "13:00–20:00", "openAir": null, "sauna": null, "tattoo": "unstated", "noteDisp": null, "privateBath": null, "towelDisp": "Paid rental", "shuttle": null, "lat": 43.637737, "lng": 144.43605, "busyNote": true, "tags": [], "pricey": false}, {"name": "知床第一ホテル", "nameEn": "Shiretoko Dai-ichi Hotel", "area": "知床ウトロ", "wardEn": "Utoro, Shiretoko", "g": "知床ウトロ", "address": "斜里郡斜里町ウトロ香川306", "addrEn": "306, Utoro Kagawa, Shari", "url": "https://shiretoko-1.com/spa", "hoursDisp": "15:00–17:00 (2 hours max)", "openAir": true, "sauna": null, "tattoo": "no", "noteDisp": null, "privateBath": null, "towelDisp": "Paid rental", "shuttle": null, "lat": 44.06469, "lng": 145.009079, "busyNote": false, "tags": [], "pricey": false}, {"name": "ホテル知床", "nameEn": "Hotel Shiretoko", "area": "知床ウトロ", "wardEn": "Utoro, Shiretoko", "g": "知床ウトロ", "address": "斜里郡斜里町ウトロ香川37番地", "addrEn": "37, Utoro Kagawa, Shari", "url": "https://www.hotel-shiretoko.com/spa", "hoursDisp": "15:00–20:00 last entry (leave by 20:30). Season: Apr 25–Oct 30 (2026)", "openAir": true, "sauna": null, "tattoo": "unstated", "noteDisp": null, "privateBath": null, "towelDisp": "Paid rental", "shuttle": null, "lat": 44.06469, "lng": 145.009079, "busyNote": true, "tags": [], "pricey": false}, {"name": "たびのホテル石狩", "nameEn": "Tabino Hotel Ishikari", "area": "石狩", "wardEn": "Ishikari", "g": "石狩", "address": "石狩市花川北3条1丁目7", "addrEn": "1-7, Hanakawa Kita 3-jo 1-chome, Ishikari", "url": "https://ishikari.tabino-hotel.jp/onsen", "hoursDisp": "Tue-Sun 5:00-11:00 (last entry 10:00), 12:00-24:00 (last entry 22:00) / Mon 5:00-9:00 (last entry 8:00), 14:00-24:00 (last entry 22:00)", "openAir": false, "sauna": true, "tattoo": "unstated", "noteDisp": null, "privateBath": null, "towelDisp": "Rental available", "shuttle": null, "lat": 43.165726, "lng": 141.307968, "busyNote": false, "tags": [], "pricey": false}], "adventure": [{"cat": "watch", "name": "Obihiro Racecourse（帯広競馬場）", "nameJp": "帯広競馬場", "city": "Obihiro", "cityJp": "帯広市", "address": "帯広市西13条南9丁目", "url": "https://www.banei-keiba.or.jp/", "season": "2026 season: Apr 1, 2026 – Mar 31, 2027 (25 meetings, 149 race days)", "desc": "The only ban'ei horse racing track in the world. Draft horses of about a ton pull iron sleds of up to a ton down a 200 m straight course with two obstacle hills — and you watch from right beside the track.", "lat": 42.920609, "lng": 143.184006}, {"cat": "watch", "name": "Sapporo Racecourse（札幌競馬場）", "nameJp": "札幌競馬場", "city": "Sapporo", "cityJp": "札幌市", "address": "札幌市中央区北16条西16-1-1", "url": "https://www.jra.go.jp/facilities/race/sapporo/", "season": "2026 Sapporo meeting: Jul 25 – Sep 6 (2 meetings, 14 days)", "desc": "A JRA racecourse that hosts the Sapporo meeting only in summer, including graded races such as the Sapporo Kinen (GII).", "lat": 43.078702, "lng": 141.326897}, {"cat": "challenge", "name": "Ota Jinja（太田神社）", "nameJp": "太田神社", "city": "Setana", "cityJp": "せたな町", "address": "せたな町大成区太田17", "url": "http://setanavi.jp/search/sightseeing/38.html", "season": null, "desc": "Hokkaido's oldest mountain sacred site. Its main hall sits in a cave near the summit of Mt. Ota (485 m), on a sheer cliff. Getting there means steep stairs, a narrow trail along ropes, a 16 m iron bridge, and a final descent of about 7 m down chains fixed to the cliff. The route is not made safe: bring full mountain gear and go at your own risk. A worship hall built in 1867 stands at the foot of the mountain. The pin is at the worship hall.", "lat": 42.267616, "lng": 139.780965}, {"cat": "sunken", "name": "Taushubetsu River Bridge（タウシュベツ川橋梁）", "nameJp": "タウシュベツ川橋梁", "city": "Kamishihoro", "cityJp": "上士幌町", "address": "上士幌町字ぬかびら源泉郷（タウシュベツ展望台）", "url": "https://www.kamishihoro.jp/place/00000072", "season": "Appears from around January as the water level drops, starts sinking from June, and lies under the lake from August to October (timing varies with rainfall)", "desc": "A concrete arch bridge of the former JNR Shihoro Line over Lake Nukabira, slowly crumbling away. The standard view is from the observatory beside Route 273, about 750 m from the bridge — the pin is at the observatory. To get close, you must join a paid guided tour with the Higashi Taisetsu Nature Guide Centre, or reserve the forest-road gate key online and collect it at the Kamishihoro roadside station (the road is closed in winter). When the water is high, the bridge is completely submerged and invisible.", "lat": 43.414238, "lng": 143.17979}, {"cat": "sunken", "name": "Sangenkyo Bridge（三弦橋）", "nameJp": "三弦橋", "city": "Yubari", "cityJp": "夕張市", "address": "夕張市南部青葉町573（夕張川ダム総合管理事務所駐車場）", "url": "https://www.city.yubari.lg.jp/site/kanko/1179.html", "season": "Appears only in low-water years that come once every few years — normally it is under the lake", "desc": "A forest-railway bridge built in 1958 to carry timber across the old Oyubari Dam lake: 381.8 m long, with a triangular truss structure that is rare anywhere in the world. It sank beneath Lake Shuparo in March 2015 when the new dam was completed. Even when it does resurface, it can only be viewed from the parking lot of the Yubari River Dam Office — in most years it cannot be seen at all. The pin is at that parking lot.", "lat": 43.023687, "lng": 142.103848}, {"cat": "sunken", "name": "Yubari Shuparo Dam & Lake Shuparo（夕張シューパロダム・シューパロ湖）", "nameJp": "夕張シューパロダム・シューパロ湖", "city": "Yubari", "cityJp": "夕張市", "address": "夕張市南部青葉町573（夕張川ダム総合管理事務所）", "url": "https://www.city.yubari.lg.jp/site/kanko/1179.html", "season": "Dam office (dam cards): 9:00–17:00 (open weekends and holidays; closed over New Year)", "desc": "A multipurpose dam 110.6 m high, completed in 2015 — described by Yubari City as the largest multipurpose dam in Japan. Under Lake Shuparo lie the old Oyubari Dam and the streets of Kashima, a coal-mining district that once housed up to 20,000 people around the Mitsubishi Oyubari mine. Dam cards are handed out at the Yubari River Dam Office. The pin is at the office.", "lat": 43.023687, "lng": 142.103848}, {"cat": "activity", "name": "Totoro Pass Catbus（戸外炉峠のねこバス）", "nameJp": "戸外炉峠のねこバス", "city": "Fukagawa", "cityJp": "深川市", "address": "深川市音江町字国見（戸外炉峠駐車公園）", "url": "https://www.city.fukagawa.lg.jp/kankou/pages2/ne5dau00000009fm.html", "season": "Park open mid-April to mid-November (closed mid-November to mid-April)", "desc": "A farm vehicle remodeled to look like the Catbus from the film My Neighbor Totoro, parked at the Totoro Pass parking park in Fukagawa. The park is listed on Fukagawa City’s official site, with parking (16 spaces, free), toilets and a gazebo, and views over the Fukagawa countryside — the city likens its lit-up night view to a giant planetarium. The pin is at the park.", "lat": 43.692108, "lng": 142.098615}, {"cat": "activity", "name": "Tomamae Town Museum（苫前町郷土資料館）", "nameJp": "苫前町郷土資料館", "city": "Tomamae", "cityJp": "苫前町", "address": "苫前郡苫前町字苫前393番地", "url": "http://www.town.tomamae.lg.jp/section/kyoiku/shakaikyoiku/lg6iib0000000lu6.html", "season": "Open May 1 – Oct 31, 10:00–17:00 (closed Mondays; if Monday is a holiday the museum opens and closes the next weekday instead; open daily during the summer holidays)", "desc": "The town museum centred on the Sankebetsu (Sankei) bear incident of December 1915, in which a single brown bear attacked settlers and killed seven people. The exhibits include a partial reproduction of the house as it was at the time of the incident, explained with photographs and charts, and the TV film 'Kuma Arashi', based on the incident, is screened. Visit here first to learn what happened, then drive on to the reconstruction site. The museum stands in Tomamae town on the Ororon Line driving route. Admission: ¥310 for high-school students and adults from outside the town.", "lat": 44.307652, "lng": 141.658977}, {"cat": "activity", "name": "Sankebetsu Bear Incident Reconstruction Site（三毛別羆事件復元地）", "nameJp": "三毛別羆事件復元地", "city": "Tomamae", "cityJp": "苫前町", "address": "苫前郡苫前町字三渓", "url": "http://www.town.tomamae.lg.jp/section/shokouroudou/lg6iib0000000ls1.html", "season": "Open only from early May to the end of October (closed in winter, when Prefectural Road 1049 is also closed to traffic and the site cannot be reached)", "desc": "A historical site near where, on December 9–10, 1915, a brown bear attacked a settler community and killed seven people — the Sankebetsu bear incident. Residents of the Sankei district rebuilt the settler's house and a statue of the bear here so that the pioneers' story would be passed on. The site lies about 16 km (roughly 20 minutes by car) south of central Kotanbetsu on Prefectural Road 1049, the 'Bear Road', and has parking. It is unstaffed, in mountains where brown bears still live, and mobile phones have no signal: a car is essential, carry a bear bell or something that makes noise, and avoid dusk. It can be visited as a detour via Kotanbetsu from an Ororon Line drive.", "lat": 44.133811, "lng": 141.797875}]};    var FACS = DATA.facilities.map(function (e, i) { e._id = "f" + i; e._num = i + 1; e._el = null; return e; });
+    var HOTS = DATA.hotels.map(function (e, i) { e._id = "h" + i; e._num = i + 1; e._el = null; return e; });
+    var ADV = DATA.adventure.map(function (e, i) { e._id = "a" + i; e._el = null; e._adv = true; return e; });
+    ADV.forEach(function (e, i) { e._num = i + 1; });
+
+    function assignDisplayCoords(items) {
+      var seen = {};
+      items.forEach(function (it) {
+        var key = it.lng.toFixed(6) + "," + it.lat.toFixed(6);
+        var n = seen[key] || 0;
+        seen[key] = n + 1;
+        var ang = n * 2.39996;
+        var r = 0.00055 * Math.sqrt(n);
+        it._dlng = it.lng + (n === 0 ? 0 : r * Math.cos(ang) * 1.35);
+        it._dlat = it.lat + (n === 0 ? 0 : r * Math.sin(ang));
+      });
+    }
+    assignDisplayCoords(FACS); assignDisplayCoords(HOTS); assignDisplayCoords(ADV);
+
+    var state = { cat: "onsen", mode: "fac", region: "", q: "", openAir: false, priv: false, tattoo: false, sort: "default" };
+    var selectedId = null;
+    var userPos = null;
+
+    function $(id) { return document.getElementById(id); }
+    var listEl = $("list"), countEl = $("count"), emptyEl = $("empty"), mapEmptyEl = $("mapEmpty");
+    var regionSel = $("regionSel"), qInput = $("q"), sortSel = $("sortSel");
+    var introEl = $("introText");
+    var introToggle = $("introToggle");
+    function refreshIntro() {
+      if (!introEl || !introToggle) return;
+      introEl.classList.add("clamped");
+      introToggle.setAttribute("aria-expanded", "false");
+      introToggle.textContent = L.introMore;
+      introToggle.hidden = !(introEl.scrollHeight > introEl.clientHeight + 2);
+    }
+    if (introToggle) introToggle.addEventListener("click", function () {
+      var clamped = introEl.classList.toggle("clamped");
+      introToggle.setAttribute("aria-expanded", clamped ? "false" : "true");
+      introToggle.textContent = clamped ? L.introMore : L.introLess;
+    });
+
+    function esc(s) {
+      return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
+        return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+      });
+    }
+    function gmapURL(it) {
+      return "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(it.name + " " + it.address);
+    }
+    function currentItems() {
+      if (state.cat !== "onsen") return ADV;
+      return state.mode === "fac" ? FACS : HOTS;
+    }
+    function allItems() { return FACS.concat(HOTS).concat(ADV); }
+    function byId(id) {
+      var arr = allItems();
+      for (var i = 0; i < arr.length; i++) if (arr[i]._id === id) return arr[i];
+      return null;
+    }
+    function haversineKm(lat1, lng1, lat2, lng2) {
+      var R = 6371, rad = Math.PI / 180;
+      var dLat = (lat2 - lat1) * rad, dLng = (lng2 - lng1) * rad;
+      var a = Math.sin(dLat / 2) * Math.sin(dLat / 2) +
+        Math.cos(lat1 * rad) * Math.cos(lat2 * rad) * Math.sin(dLng / 2) * Math.sin(dLng / 2);
+      return 2 * R * Math.asin(Math.sqrt(a));
+    }
+    function fmtDist(km) {
+      if (km < 1) return L.distPrefix + " " + Math.round(km * 1000) + " m";
+      return L.distPrefix + " " + (Math.round(km * 10) / 10) + " km";
+    }
+    var geoNoteEl = $("geoNote"), geoNoteTimer = null;
+    function showGeoNote(msg) {
+      geoNoteEl.textContent = msg || L.geoFail;
+      geoNoteEl.hidden = false;
+      if (geoNoteTimer) clearTimeout(geoNoteTimer);
+      geoNoteTimer = setTimeout(function () { geoNoteEl.hidden = true; geoNoteTimer = null; }, 4500);
+    }
+
+    /* ---------- current-location blue dot (MapLibre GeolocateControl) ---------- */
+    var geoCtl = null, geoFollow = false;
+    function geoCtlActive() {
+      if (!geoCtl) return false;
+      var st = geoCtl._watchState;
+      return geoFollow || (st && st !== "OFF");
+    }
+    function stopGeoFollow() {
+      if (!geoCtl) return;
+      if (geoCtlActive()) { try { geoCtl.trigger(); } catch (e) {} }
+      geoFollow = false;
+    }
+    function startGeoDot() {
+      if (!geoCtl || geoCtlActive()) return;
+      try { geoCtl.trigger(); } catch (e) {}
+    }
+    function initGeoCtl() {
+      if (!map || !maplibregl.GeolocateControl) return;
+      geoCtl = new maplibregl.GeolocateControl({
+        positionOptions: { enableHighAccuracy: true },
+        trackUserLocation: false,
+        showAccuracyCircle: true,
+        showUserHeading: true
+      });
+      map.addControl(geoCtl, "top-right");
+      geoCtl.on("trackuserlocationstart", function () { geoFollow = true; });
+      geoCtl.on("trackuserlocationend", function () { geoFollow = false; });
+      geoCtl.on("error", function () { showGeoNote("現在位置を取得できませんでした"); });
+      geoCtl.on("geolocate", function (e) {
+        if (!e || !e.coords) return;
+        userPos = { lat: e.coords.latitude, lng: e.coords.longitude };
+        computeDistances();
+      });
+    }
+    function computeDistances() {
+      [FACS, HOTS, ADV].forEach(function (arr) {
+        arr.forEach(function (it) { it._dist = haversineKm(userPos.lat, userPos.lng, it._dlat, it._dlng); });
+      });
+    }
+
+    function buildRegions() {
+      if (state.cat !== "onsen") {
+        var seen = {}, order = [];
+        currentItems().forEach(function (it) {
+          if (!seen[it.cityJp]) { seen[it.cityJp] = it.city; order.push(it.cityJp); }
+        });
+        var hAdv = '<option value="">' + esc(L.allRegions) + "</option>";
+        order.forEach(function (cj) { hAdv += '<option value="' + esc(cj) + '">' + esc(seen[cj]) + "</option>"; });
+        regionSel.innerHTML = hAdv;
+        regionSel.value = state.region;
+        return;
+      }
+      var present = {};
+      currentItems().forEach(function (it) { present[it.g] = true; });
+      var html = '<option value="">' + esc(L.allRegions) + "</option>";
+      L.groupOrder.forEach(function (g) {
+        if (present[g]) html += '<option value="' + esc(g) + '">' + esc(g) + "</option>";
+      });
+      regionSel.innerHTML = html;
+      regionSel.value = state.region;
+    }
+
+    function passFilters(it) {
+      if (it._adv) {
+        if (state.region && it.cityJp !== state.region) return false;
+        if (state.q && it.name.indexOf(state.q) === -1 && it.nameJp.indexOf(state.q) === -1 && (it.desc || "").indexOf(state.q) === -1) return false;
+        return true;
+      }
+      if (state.region && it.g !== state.region) return false;
+      if (state.q && it.name.indexOf(state.q) === -1) return false;
+      if (state.openAir && it.openAir !== true) return false;
+      if (state.priv && it.privateBath !== true) return false;
+      if (state.tattoo && it.tattoo !== "conditional") return false;
+      return true;
+    }
+    function visibleItems() {
+      var arr = currentItems().filter(passFilters);
+      if (state.sort === "near" && userPos) {
+        arr = arr.slice().sort(function (a, b) { return a._dist - b._dist; });
+      }
+      return arr;
+    }
+
+    function tattooHTML(it) {
+      var t;
+      if (it.tattoo === "no") t = L.tatNo;
+      else if (it.tattoo === "conditional") t = L.tatCond + (it.noteDisp ? "（" + it.noteDisp + "）" : "");
+      else t = L.tatUnstated;
+      return '<p class="tattooline">' + esc(t) + "</p>";
+    }
+    function advCardHTML(it) {
+      var h = '<article class="card" data-id="' + it._id + '" data-sqj="onsen:' + it._id + '">';
+      h += '<div class="card-top"><div class="num num--adv">' + it._num + '</div><div class="card-main">';
+      h += "<h3>" + esc(it.name) + "</h3>";
+      h += '<p class="subline">' + esc(it.city) + " ・ " + esc(it.address) + "</p>";
+      if (it.season) {
+        h += '<p class="hours"><span class="hlabel">' + esc(L.seasonLabel) + "</span>" + esc(it.season) + "</p>";
+      }
+      h += "</div></div>";
+      if (it.desc) h += '<p class="advdesc descx">' + esc(it.desc) + "</p>";
+      if (userPos && typeof it._dist === "number") {
+        h += '<div class="icons"><span class="ic-chip dist">' + esc(fmtDist(it._dist)) + "</span></div>";
+      }
+      h += '<div class="actions"><a class="btn primary" href="' + esc(it.url) + '" target="_blank" rel="noopener">' + esc(L.officialBtn) + '</a>' +
+        '<a class="btn" href="' + esc(gmapURL(it)) + '" target="_blank" rel="noopener">' + esc(L.gmapBtn) + "</a></div>";
+      h += "</article>";
+      return h;
+    }
+    function cardHTML(it) {
+      if (it._adv) return advCardHTML(it);
+      var h = '<article class="card" data-id="' + it._id + '" data-sqj="onsen:' + it._id + '">';
+      h += '<div class="card-top"><div class="num num--' + (state.mode === "fac" ? "fac" : "hotel") + '">' + it._num + '</div><div class="card-main">';
+      if (state.mode === "hotel" && it.tags && it.tags.length) {
+        h += '<div class="tagrow">' + it.tags.map(function (tg) {
+          return '<span class="tagchip">' + esc(L.tags[tg] || tg) + "</span>";
+        }).join("") + "</div>";
+      }
+      h += "<h3>" + esc((it.nameEn && it.nameEn !== it.name) ? it.nameEn + "（" + it.name + "）" : it.name) + "</h3>";
+      h += '<p class="subline">' + esc(it.wardEn || it.area) + " ・ " + esc(it.addrEn || it.address) + "</p>";
+      if (it.hoursDisp) {
+        h += '<p class="hours"><span class="hlabel">' + esc(state.mode === "fac" ? L.hoursFac : L.hoursHotel) + "</span>" + esc(it.hoursDisp) + "</p>";
+      }
+      h += "</div></div>";
+      var chips = "";
+      if (userPos && typeof it._dist === "number") chips += '<span class="ic-chip dist">' + esc(fmtDist(it._dist)) + "</span>";
+      if (it.openAir === true) chips += '<span class="ic-chip">' + esc(L.chipOpenAir) + "</span>";
+      if (it.sauna === true) chips += '<span class="ic-chip">' + esc(L.chipSauna) + "</span>";
+      if (it.privateBath === true) chips += '<span class="ic-chip">' + esc(L.chipPriv) + "</span>";
+      if (it.shuttle === true) chips += '<span class="ic-chip">' + esc(L.chipShuttle) + "</span>";
+      if (it.towelDisp) chips += '<span class="ic-chip muted">' + esc(L.towelLabel) + esc(it.towelDisp) + "</span>";
+      if (chips) h += '<div class="icons">' + chips + "</div>";
+      h += tattooHTML(it);
+      if (state.mode === "hotel" && it.busyNote) h += '<p class="note">' + esc(L.busyNote) + "</p>";
+      if (state.mode === "hotel" && it.pricey) h += '<p class="note">' + esc(L.pricey) + "</p>";
+      h += '<div class="actions"><a class="btn primary" href="' + esc(it.url) + '" target="_blank" rel="noopener">' + esc(L.officialBtn) + '</a>' +
+        '<a class="btn" href="' + esc(gmapURL(it)) + '" target="_blank" rel="noopener">' + esc(L.gmapBtn) + "</a></div>";
+      if (it.area === "登別" || it.area === "洞爺" || it.area === "洞爺湖") {
+        h += '<a class="cardaff" href="https://klook.tpx.lt/lkSBUEYk" target="_blank" rel="sponsored noopener">' + esc(L.affToya) + "</a>";
+      }
+      h += "</article>";
+      return h;
+    }
+
+    var map = null, markers = {}, popup = null;
+    function initMap() {
+      map = new maplibregl.Map({
+        container: "map",
+        style: {
+          version: 8,
+          sources: { osm: { type: "raster", tiles: ["https://tile.openstreetmap.org/{z}/{x}/{y}.png"], tileSize: 256, attribution: "© OpenStreetMap contributors" } },
+          layers: [{ id: "osm", type: "raster", source: "osm" }]
+        },
+        center: [141.347, 43.064], zoom: 8
+      });
+      map.addControl(new maplibregl.NavigationControl(), "top-right");
+      initGeoCtl();
+      popup = new maplibregl.Popup({ closeButton: false, offset: 14 });
+    }
+    function syncMarkers(items) {
+      var want = {};
+      items.forEach(function (it) { want[it._id] = it; });
+      Object.keys(markers).forEach(function (id) {
+        if (!want[id]) { markers[id].remove(); delete markers[id]; }
+      });
+      items.forEach(function (it) {
+        if (markers[it._id]) return;
+        var el = document.createElement("button");
+        el.type = "button";
+        el.className = "pin " + (it._adv ? "pin--adv" : (state.mode === "fac" ? "pin--fac" : "pin--hotel"));
+        el.textContent = it._num;
+        el.setAttribute("aria-label", it.name);
+        el.addEventListener("click", function (ev) {
+          ev.stopPropagation();
+          selectItem(it._id, true);
+        });
+        it._el = el;
+        markers[it._id] = new maplibregl.Marker({ element: el }).setLngLat([it._dlng, it._dlat]).addTo(map);
+      });
+      refreshPinStates();
+    }
+    function refreshPinStates() {
+      currentItems().forEach(function (it) {
+        if (it._el) it._el.classList.toggle("pin--on", it._id === selectedId);
+      });
+      document.querySelectorAll(".card").forEach(function (c) {
+        c.classList.toggle("map-selected", c.getAttribute("data-id") === selectedId);
+      });
+    }
+    function selectItem(id, fromMap) {
+      stopGeoFollow();
+      selectedId = id;
+      var it = byId(id);
+      refreshPinStates();
+      if (!it || !map) return;
+      if (fromMap === "swipe") {
+        if (window.SQJ_ROW && SQJ_ROW.reduced()) map.jumpTo({ center: [it._dlng, it._dlat], zoom: Math.max(map.getZoom(), 11) });
+        else map.flyTo({ center: [it._dlng, it._dlat], zoom: Math.max(map.getZoom(), 11), essential: true });
+      } else if (fromMap) {
+        var card = document.querySelector('.card[data-id="' + id + '"]');
+        if (card && !(window.SQJ_ROW && SQJ_ROW.scrollToCard(card))) card.scrollIntoView({ behavior: "smooth", block: "center" });
+      } else {
+        map.flyTo({ center: [it._dlng, it._dlat], zoom: Math.max(map.getZoom(), 11), essential: true });
+      }
+      popup.setLngLat([it._dlng, it._dlat]).setText(it.name).addTo(map);
+    }
+    function fitToFiltered() {
+      var items = visibleItems();
+      if (!map || !items.length) return;
+      if (items.length === 1) {
+        map.flyTo({ center: [items[0]._dlng, items[0]._dlat], zoom: 12, essential: true });
+        return;
+      }
+      var b = new maplibregl.LngLatBounds([items[0]._dlng, items[0]._dlat], [items[0]._dlng, items[0]._dlat]);
+      items.forEach(function (it) { b.extend([it._dlng, it._dlat]); });
+      map.fitBounds(b, { padding: 60, maxZoom: 11, essential: true });
+    }
+
+    function render() {
+      var items = visibleItems();
+      countEl.innerHTML = "<b>" + items.length + "</b> " + esc(state.cat === "onsen" ? L.countUnit : L.advCountUnit);
+      listEl.innerHTML = items.map(cardHTML).join("");
+      emptyEl.style.display = items.length ? "none" : "block";
+      mapEmptyEl.hidden = items.length > 0;
+      mapEmptyEl.textContent = "";
+      if (map) syncMarkers(items);
+      listEl.querySelectorAll(".card").forEach(function (c) {
+        c.addEventListener("click", function (ev) {
+          if (ev.target.closest("a")) return;
+          selectItem(c.getAttribute("data-id"), false);
+        });
+      });
+      refreshPinStates();
+    }
+
+    function setMode(mode) {
+      state.mode = mode;
+      state.region = "";
+      selectedId = null;
+      if (popup) popup.remove();
+      Object.keys(markers).forEach(function (id) { markers[id].remove(); delete markers[id]; });
+      $("tabFac").setAttribute("aria-pressed", mode === "fac" ? "true" : "false");
+      $("tabHotel").setAttribute("aria-pressed", mode === "hotel" ? "true" : "false");
+      introEl.textContent = mode === "fac" ? L.introFac : L.introHotel;
+      refreshIntro();
+      buildRegions();
+      render();
+    }
+
+    $("tabFac").addEventListener("click", function () { setMode("fac"); });
+    $("tabHotel").addEventListener("click", function () { setMode("hotel"); });
+    function setCat(cat) {
+      if (state.cat === cat) return;
+      state.cat = cat;
+      state.region = "";
+      selectedId = null;
+      if (popup) popup.remove();
+      Object.keys(markers).forEach(function (id) { markers[id].remove(); delete markers[id]; });
+      document.querySelectorAll("#catTabs button").forEach(function (b) {
+        b.setAttribute("aria-pressed", b.getAttribute("data-cat") === cat ? "true" : "false");
+      });
+      $("subTabs").style.display = cat === "onsen" ? "" : "none";
+      $("chipRow").style.display = cat === "onsen" ? "" : "none";
+      introEl.textContent = cat === "onsen" ? (state.mode === "fac" ? L.introFac : L.introHotel) : L.introAdv;
+      refreshIntro();
+      buildRegions();
+      render();
+    }
+    document.querySelectorAll("#catTabs button").forEach(function (b) {
+      b.addEventListener("click", function () { setCat(b.getAttribute("data-cat")); });
+    });
+    regionSel.addEventListener("change", function () {
+      state.region = regionSel.value;
+      render();
+      fitToFiltered();
+    });
+    qInput.addEventListener("input", function () { state.q = qInput.value.trim(); render(); });
+    function bindChip(id, key) {
+      $(id).addEventListener("click", function () {
+        state[key] = !state[key];
+        $(id).setAttribute("aria-pressed", state[key] ? "true" : "false");
+        render();
+      });
+    }
+    bindChip("openAirToggle", "openAir");
+    bindChip("privToggle", "priv");
+    bindChip("tattooToggle", "tattoo");
+    sortSel.addEventListener("change", function () {
+      var v = sortSel.value;
+      if (v === "near" && !userPos) {
+        if (!navigator.geolocation) { showGeoNote(); sortSel.value = state.sort; return; }
+        navigator.geolocation.getCurrentPosition(function (pos) {
+          userPos = { lat: pos.coords.latitude, lng: pos.coords.longitude };
+          computeDistances();
+          startGeoDot();
+          state.sort = "near";
+          render();
+        }, function () {
+          showGeoNote();
+          sortSel.value = state.sort;
+        }, { timeout: 10000 });
+        return;
+      }
+      state.sort = v;
+      render();
+    });
+    $("filterToggle").addEventListener("click", function () {
+      var c = $("controls");
+      var open = c.classList.toggle("open");
+      $("filterToggle").setAttribute("aria-expanded", open ? "true" : "false");
+    });
+
+    introEl.textContent = L.introFac;
+    refreshIntro();
+    buildRegions();
+    initMap();
+    map.on("load", function () { render(); });
+    render();
+
+    </script>
+  <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "68a3a05930d44c83bd40076a25f5d807"}'></script>
+    <script src="/assets/sqj.js?v=5"></script>
+    <script>
+    window.SQJ_OPEN_HOOK = function (id) {
+      if (!id) return;
+      var p = id.charAt(0);
+      if (p === "f" || p === "h") {
+        var mode = p === "f" ? "fac" : "hotel";
+        if (state.cat !== "onsen") setCat("onsen");
+        if (state.mode !== mode) setMode(mode);
+      } else if (p === "a") {
+        var it = byId(id);
+        if (!it) return;
+        if (state.cat !== "activity") setCat("activity");
+      } else return;
+      if (byId(id)) selectItem(id, false);
+    };
+    SQJ.init({corner: "onsen", lang: "ja", links: [{to: "stay", label: "近くの宿"}, {to: "seichi", label: "近くの聖地"}, {to: "onsen", label: "近くの温泉"}]});
+    </script>
+    <script>
+    window.SQJ_SWIPE_CFG = {
+      more: L.introMore, less: L.introLess,
+      cardSelector: ".card[data-id]",
+      keyOf: function (c) { return c.getAttribute("data-id"); },
+      select: function (c) { selectItem(c.getAttribute("data-id"), "swipe"); }
+    };
+    </script>
+  <script>
+  /* ===== SQJ swipe-cards glue: row scroll -> selection + description collapse ===== */
+  (function () {
+    var list = document.getElementById("list");
+    if (!list) return;
+    var cfg = window.SQJ_SWIPE_CFG || {};
+    var MORE = cfg.more || "看更多", LESS = cfg.less || "收起";
+    var mq = window.matchMedia("(max-width: 700px)");
+    var rmq = window.matchMedia("(prefers-reduced-motion: reduce)");
+    window.SQJ_ROW = {
+      active: function () { return mq.matches; },
+      reduced: function () { return rmq.matches; },
+      scrollToCard: function (card) {
+        if (!mq.matches || !card || !list.contains(card)) return false;
+        var lr = list.getBoundingClientRect(), cr = card.getBoundingClientRect();
+        if (!cr.width) return false;
+        var target = list.scrollLeft + (cr.left - lr.left) - (list.clientWidth - cr.width) / 2;
+        list.scrollTo({ left: Math.max(0, target), behavior: rmq.matches ? "auto" : "smooth" });
+        return true;
+      }
+    };
+    /* long descriptions collapse behind a toggle, same pattern as the intro clamp */
+    function enhanceOne(p) {
+      var btn = p._sqjToggle || null;
+      if (btn && !p.classList.contains("desc-clamped")) return; /* expanded by the reader */
+      if (!p.classList.contains("desc-clamped")) p.classList.add("desc-clamped");
+      var over = p.scrollHeight > p.clientHeight + 2;
+      if (over && !btn) {
+        btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "introtoggle desctoggle";
+        btn.textContent = MORE;
+        btn.setAttribute("aria-expanded", "false");
+        btn.addEventListener("click", function (ev) {
+          ev.stopPropagation();
+          var nowClamped = p.classList.toggle("desc-clamped");
+          btn.textContent = nowClamped ? MORE : LESS;
+          btn.setAttribute("aria-expanded", nowClamped ? "false" : "true");
+        });
+        p.parentNode.insertBefore(btn, p.nextSibling);
+        p._sqjToggle = btn;
+      } else if (!over && btn) {
+        btn.remove();
+        p._sqjToggle = null;
+      }
+    }
+    function enhance() {
+      var nodes = list.querySelectorAll(".descx");
+      for (var i = 0; i < nodes.length; i++) {
+        try { enhanceOne(nodes[i]); } catch (e) {}
+      }
+    }
+    /* swiping: when the row settles, select the centred card */
+    var settleTimer = null, suppressUntil = 0, lastKey = null;
+    function centeredCard() {
+      var cards = list.querySelectorAll(cfg.cardSelector || ".card[data-id]");
+      var lr = list.getBoundingClientRect();
+      var center = lr.left + lr.width / 2, best = null, bd = Infinity;
+      for (var i = 0; i < cards.length; i++) {
+        var r = cards[i].getBoundingClientRect();
+        if (!r.width) continue;
+        var d = Math.abs(r.left + r.width / 2 - center);
+        if (d < bd) { bd = d; best = cards[i]; }
+      }
+      return best;
+    }
+    list.addEventListener("scroll", function () {
+      if (!mq.matches || !cfg.select) return;
+      if (settleTimer) clearTimeout(settleTimer);
+      settleTimer = setTimeout(function () {
+        if (Date.now() < suppressUntil) return;
+        var card = centeredCard();
+        if (!card) return;
+        var key = cfg.keyOf ? cfg.keyOf(card) : null;
+        if (key === null || key === undefined || key === lastKey) return;
+        lastKey = key;
+        cfg.select(card);
+      }, 140);
+    }, { passive: true });
+    var moTimer = null;
+    var mo = new MutationObserver(function () {
+      suppressUntil = Date.now() + 700;
+      if (moTimer) clearTimeout(moTimer);
+      moTimer = setTimeout(enhance, 120);
+    });
+    mo.observe(list, { childList: true, subtree: true });
+    var rzTimer = null;
+    window.addEventListener("resize", function () {
+      if (rzTimer) clearTimeout(rzTimer);
+      rzTimer = setTimeout(enhance, 200);
+    });
+    enhance();
+  })();
+  </script>
+<style>
+.mapex{display:none}
+@media (max-width:700px){
+.mapstage .mapbox{position:relative}
+.mapex{display:block;position:absolute;top:10px;left:10px;z-index:6;background:var(--paper);border:1px solid #b08a4e;color:#3a3128;font-size:13px;font-weight:600;letter-spacing:.04em;padding:8px 14px;border-radius:999px;box-shadow:0 1px 6px rgba(60,45,20,.25);cursor:pointer}
+.mapstage.sqj-big{position:relative;height:auto}
+.mapstage.sqj-big .mapbox{flex:none;height:60dvh}
+.mapstage.sqj-big #list{flex:none;height:auto;align-items:flex-start}
+.mapstage.sqj-big #list>.card{height:auto;max-height:58dvh}
+.mapstage.sqj-big .mapbox>*:not(.mapframe):not(.mapex){display:none}
+}
+</style>
+<script>
+(function(){
+  var stage=document.querySelector('.mapstage'); if(!stage) return;
+  var box=stage.querySelector('.mapbox'); if(!box) return;
+  var b=document.createElement('button');
+  b.type='button'; b.className='mapex'; b.textContent='拡大';
+  box.appendChild(b);
+  b.addEventListener('click',function(){
+    var big=stage.classList.toggle('sqj-big');
+    b.textContent=big?'縮小':'拡大';
+    setTimeout(function(){
+      window.dispatchEvent(new Event('resize'));
+      if(window.__sqjRemount){ try{ window.__sqjRemount(); }catch(e){} }
+    },80);
+  });
+})();
+</script>
+<style>
+.sheetgrip{display:none}
+@media (max-width:700px){
+#panel{display:none}
+.sheetgrip{display:flex;align-items:center;justify-content:center;height:36px;position:sticky;top:0;z-index:2;touch-action:none;cursor:grab}
+.sheetgrip::before{content:'';width:46px;height:5px;border-radius:3px;background:#b08a4e;opacity:.8}
+.mapstage~.sqj-sheet,.about.sqj-sheet{position:fixed;left:0;right:0;bottom:0;z-index:40;max-height:36px;overflow:hidden;margin-bottom:0;transform:translateY(calc(100% - 36px));transition:transform .28s ease,max-height .28s ease;box-shadow:0 -4px 18px rgba(60,45,20,.18);border-top:1px solid #d8cdb4}
+.mapstage~.sqj-sheet.sheet-open,.about.sqj-sheet.sheet-open{transform:translateY(0);max-height:82dvh;overflow-y:auto}
+.mapstage~.sqj-sheet.sheet-drag,.about.sqj-sheet.sheet-drag{transition:none;max-height:82dvh;overflow-y:auto}
+}
+</style>
+<script>
+(function(){
+  var about=document.querySelector('.about') || document.querySelector('footer');
+  if(!about) return;
+  about.classList.add('sqj-sheet');
+  if(about.tagName!=='FOOTER'){
+    var ftr=document.querySelector('footer');
+    if(ftr && !about.contains(ftr)) about.appendChild(ftr);
+  }
+  var grip=document.createElement('div');
+  grip.className='sheetgrip';
+  about.insertBefore(grip, about.firstChild);
+  var open=false, dragging=false, moved=false, startY=0, dy=0;
+  function setOpen(v){ open=v; about.classList.toggle('sheet-open', v); about.style.transform=''; }
+  grip.addEventListener('pointerdown', function(e){
+    if(!window.matchMedia('(max-width: 700px)').matches) return;
+    dragging=true; moved=false; startY=e.clientY; dy=0;
+    about.classList.add('sheet-drag');
+    try{ grip.setPointerCapture(e.pointerId); }catch(err){}
+  });
+  grip.addEventListener('pointermove', function(e){
+    if(!dragging) return;
+    dy=e.clientY-startY;
+    if(Math.abs(dy)>4) moved=true;
+    var h=about.offsetHeight, max=h-36;
+    var y=(open?0:max)+dy;
+    if(y<0) y=0; if(y>max) y=max;
+    about.style.transform='translateY('+y+'px)';
+  });
+  function end(){
+    if(!dragging) return;
+    dragging=false;
+    about.classList.remove('sheet-drag');
+    if(!moved){ setOpen(!open); return; }
+    if(dy<-50) setOpen(true);
+    else if(dy>50) setOpen(false);
+    else setOpen(open);
+  }
+  grip.addEventListener('pointerup', end);
+  grip.addEventListener('pointercancel', end);
+})();
+</script>
+<style>
+/* ===== PROTO v19: Tabelog-style (mobile only, JA onsen prototype) ===== */
+@media (max-width:700px){
+  .mapstage{display:block; position:relative; height:calc(100svh - 132px); min-height:500px; overflow:hidden}
+  .mapstage .mapbox{position:absolute; inset:0; height:auto; flex:none}
+  .mapstage .mapframe{height:100%}
+  .mapstage #map{height:100%}
+  .mapstage #list{position:absolute; left:0; right:0; top:124px; bottom:0; z-index:8; height:auto; display:flex; flex-direction:column; flex-wrap:nowrap; overflow-y:hidden; overflow-x:hidden; scroll-snap-type:none; gap:0; padding:8px 0 18px; margin:0; background:#efe9df; border-top:0; border-radius:0; box-shadow:none; transition:transform .34s cubic-bezier(.3,.7,.2,1); overscroll-behavior:contain; touch-action:none; -webkit-overflow-scrolling:touch}
+  .mapstage.proto-full #list{overflow-y:auto; touch-action:pan-y}
+  .mapstage.proto-drag #list, .mapstage.proto-drag .proto-head{transition:none}
+  .mapstage #list>.card{flex:0 0 auto; width:auto; max-width:none; height:auto; max-height:none; margin:0 12px 10px; padding:12px 14px; overflow:visible; scroll-snap-align:none; cursor:pointer}
+  .mapstage #list>.card:not(.proto-open) .subline,
+  .mapstage #list>.card:not(.proto-open) .note,
+  .mapstage #list>.card:not(.proto-open) .actions,
+  .mapstage #list>.card:not(.proto-open) .bearwarn,
+  .mapstage #list>.card:not(.proto-open) .seasonline,
+  .mapstage #list>.card:not(.proto-open) .tattooline,
+  .mapstage #list>.card:not(.proto-open) .sqj-fav,
+  .mapstage #list>.card:not(.proto-open) .sqj-share,
+  .mapstage #list>.card:not(.proto-open) .sqj-near,
+  .mapstage #list>.card:not(.proto-open) .hours ~ .hours,
+  .mapstage #list>.card:not(.proto-open) .icons .ic-chip:nth-child(n+4){display:none}
+  .mapstage #list>.card{position:relative; padding-right:66px}
+  .mapstage #list>.card:not(.proto-open) .icons{display:flex; flex-wrap:nowrap; gap:4px; overflow:hidden; margin:3px 0 0; max-height:21px}
+  #list>.card:not(.proto-open) .icons .ic-chip{font-size:10.5px; line-height:1.6; padding:0 6px; white-space:nowrap; flex:0 0 auto}
+  .mapstage #list>.card{padding:10px 66px 10px 78px; min-height:76px}
+  .mapstage #list>.card .num{position:absolute; left:11px; top:50%; transform:translateY(-50%); width:56px; height:56px; border-radius:11px; font-size:0; display:flex; align-items:center; justify-content:center; box-shadow:0 1px 5px rgba(60,45,20,.25)}
+  .mapstage #list>.card .num::after{font-size:24px; color:#fff; font-weight:700; line-height:1}
+  .mapstage #list>.card .num--fac::after, .mapstage #list>.card .num--hotel::after{content:'♨'}
+  .mapstage #list>.card .num--adv::after{content:'★'}
+  .mapstage #list>.card[data-id="a0"] .num::after, .mapstage #list>.card[data-id="a1"] .num::after{content:'馬'}
+  .mapstage #list>.card[data-id="a2"] .num::after{content:'宮'}
+  .mapstage #list>.card[data-id="a3"] .num::after, .mapstage #list>.card[data-id="a4"] .num::after{content:'橋'}
+  .mapstage #list>.card[data-id="a5"] .num::after{content:'湖'}
+  .mapstage #list>.card[data-id="a6"] .num::after{content:'猫'}
+  .mapstage #list>.card[data-id="a7"] .num::after{content:'館'}
+  .mapstage #list>.card[data-id="a8"] .num::after{content:'熊'}
+  .mapstage #list>.card h3{display:-webkit-box; -webkit-line-clamp:1; -webkit-box-orient:vertical; overflow:hidden}
+  .mapstage #list>.card .hours{white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+  .proto-detail{position:absolute; top:0; right:0; bottom:0; width:52px; border:0; border-left:1px solid #d8cbb2; background:rgba(176,138,78,.14); color:#9a3b25; font-size:13.5px; font-weight:700; letter-spacing:.14em; writing-mode:vertical-rl; display:flex; align-items:center; justify-content:center; gap:4px; cursor:pointer}
+  .proto-detail .pd-arw{writing-mode:horizontal-tb; font-size:15px}
+  .proto-placeimg{margin:0 0 10px}
+.proto-placeimg img{width:100%;height:auto;display:block;border:1px solid rgba(36,33,29,.25)}
+.proto-placeimg figcaption{font-size:11px;color:#8a7a5c;margin-top:4px}
+.proto-detailview{position:fixed; inset:0; z-index:120; background:#efe9df; overflow-y:auto; padding:12px 12px 34px; display:none; transform:translateX(100%); transition:transform .28s ease; -webkit-overflow-scrolling:touch}
+  .proto-detailview.show{display:block}
+  .proto-detailview.on{transform:none}
+  .proto-empty{display:none; margin:0 12px 10px; padding:14px; text-align:center; font-size:13.5px; color:#6d6152; border:1px dashed #b08a4e; border-radius:10px}
+  .proto-empty.on{display:block}
+  .proto-openow{color:#9a3b25; font-weight:700; white-space:nowrap}
+  .proto-price{margin:3px 0 0; font-size:14.5px; font-weight:700; color:#9a3b25}
+  .proto-price small{display:block; margin-top:1px; font-size:11px; font-weight:400; color:#8a8175}
+  .proto-towel{margin:2px 0 0; font-size:13px; line-height:1.55; color:#5c5344}
+  .proto-park{margin:2px 0 0; font-size:13px; line-height:1.55; color:#5c5344}
+  .proto-dine{margin:2px 0 0; font-size:13px; line-height:1.55; color:#5c5344}
+  .proto-back{position:sticky; top:0; z-index:2; display:inline-block; margin-bottom:10px; background:#24211d; color:#efe9df; border:0; border-radius:999px; padding:9px 16px; font-size:13.5px; font-weight:700; cursor:pointer; box-shadow:0 2px 8px rgba(60,45,20,.3)}
+  .proto-detailview .card{margin:0}
+  .proto-head{position:absolute; left:0; right:0; top:72px; height:52px; box-sizing:border-box; z-index:9; display:flex; align-items:center; gap:10px; padding:18px 14px 7px; background:#efe9df; border-top:1px solid #b08a4e; border-radius:16px 16px 0 0; box-shadow:0 -6px 24px rgba(60,45,20,.18); touch-action:none; cursor:grab; transition:transform .34s cubic-bezier(.3,.7,.2,1)}
+  .proto-head::before{content:''; position:absolute; top:7px; left:50%; transform:translateX(-50%); width:44px; height:5px; border-radius:3px; background:#c9b48c}
+  .proto-count{font-weight:700; font-size:14.5px; color:#3a3128}
+  #list>#controls.proto-in-sheet{flex:0 0 auto; margin:0 0 6px; background:#f8f3e8; border-bottom:1px solid #b08a4e; padding:10px 12px}
+  .proto-filter{margin-left:auto; font-size:13px; font-weight:600; color:#9a3b25; background:none; border:1px solid #b08a4e; border-radius:999px; padding:5px 12px; cursor:pointer}
+  .proto-mini{position:absolute; left:10px; right:10px; z-index:10; display:none; gap:10px; overflow-x:auto; overflow-y:hidden; scroll-snap-type:x mandatory; padding:2px; scrollbar-width:none; -webkit-overflow-scrolling:touch; transition:bottom .34s cubic-bezier(.3,.7,.2,1)}
+  .mapstage.proto-drag .proto-mini{transition:none}
+  .proto-mini.on{display:flex}
+  .mapstage.proto-full .proto-mini{display:none}
+  .proto-minicard{flex:0 0 86%; min-width:0; box-sizing:border-box; scroll-snap-align:center; background:rgba(239,233,223,.97); border:1px solid #b08a4e; border-radius:12px; box-shadow:0 3px 14px rgba(60,45,20,.28); padding:10px 12px; cursor:pointer}
+  .proto-minicard .pm-top{display:flex; align-items:baseline; gap:8px; min-width:0}
+  .proto-minicard .pm-num{font-weight:800; color:#9a3b25; font-size:14px}
+  .proto-minicard .pm-name{min-width:0; font-weight:700; font-size:15.5px; color:#24211d; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+  .proto-minicard .pm-meta{margin-top:3px; font-size:12.5px; color:#6d6152; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+  .proto-mapbtn{position:absolute; right:14px; bottom:18px; z-index:12; display:none; align-items:center; gap:6px; background:#24211d; color:#efe9df; border:1px solid #24211d; border-radius:999px; padding:10px 18px; font-size:14px; font-weight:700; box-shadow:0 4px 16px rgba(30,25,18,.4); cursor:pointer}
+  .mapstage.proto-full .proto-mapbtn{display:inline-flex}
+  .mapstage #catTabs{position:absolute; top:8px; left:136px; right:64px; z-index:7; display:flex; gap:8px; flex-wrap:nowrap; overflow-x:auto; scrollbar-width:none; border:0; margin:0; background:transparent}
+  .mapstage #catTabs button{flex:0 0 auto !important; border:1px solid #b08a4e; border-radius:999px; background:rgba(239,233,223,.94); -webkit-backdrop-filter:blur(8px); backdrop-filter:blur(8px); padding:7px 13px !important; font-size:13.5px !important; letter-spacing:.04em; box-shadow:0 1px 6px rgba(60,45,20,.2)}
+  .mapstage #catTabs button[aria-pressed="true"]{background:var(--ink); color:var(--paper); border-color:var(--ink)}
+  .mapstage #subTabs{position:absolute; top:46px; left:10px; right:64px; z-index:7; display:flex; gap:8px; flex-wrap:nowrap; overflow-x:auto; scrollbar-width:none; border:0; margin:0; background:transparent}
+  .mapstage #subTabs button{flex:0 0 auto !important; border:1px solid #b08a4e; border-radius:999px; background:rgba(239,233,223,.94); -webkit-backdrop-filter:blur(8px); backdrop-filter:blur(8px); padding:6px 11px !important; font-size:12.5px !important; letter-spacing:.03em; box-shadow:0 1px 6px rgba(60,45,20,.2)}
+  .mapstage #subTabs button[aria-pressed="true"]{background:var(--ink); color:var(--paper); border-color:var(--ink)}
+  .pin{width:24px; height:24px; font-size:0; border:2px solid #fff; box-shadow:0 1px 4px rgba(60,45,20,.35)}
+  .pin::before{font-size:12px; line-height:1; font-weight:700}
+  .pin--fac::before, .pin--hotel::before{content:'♨'; font-size:17px}
+  .pin--adv::before{content:'★'}
+  .pin--adv[aria-label*="競馬"]::before{content:'馬'}
+  .pin--adv[aria-label*="太田神社"]::before{content:'宮'}
+  .pin--adv[aria-label*="タウシュベツ"]::before, .pin--adv[aria-label*="三弦橋"]::before{content:'橋'}
+  .pin--adv[aria-label*="シューパロ"]::before{content:'湖'}
+  .pin--adv[aria-label*="ねこバス"]::before{content:'猫'}
+  .pin--adv[aria-label*="郷土資料館"]::before{content:'館'}
+  .pin--adv[aria-label*="三毛別"]::before{content:'熊'}
+  .mapex{display:none !important}
+  .sqj-sheet{position:static !important; transform:none !important; max-height:none !important; overflow:visible !important; box-shadow:none !important}
+  .sqj-sheet .sheetgrip{display:none !important}
+  /* design pass 2026-12-07: slim header, full-bleed paper map */
+  .brandbar{margin-top:0; padding:8px 2px 6px}
+  .brand-name{font-size:19px}
+  .brand-en{display:none}
+  .homelink{margin:0; font-size:12px}
+  .topbar{padding:6px 0 6px; align-items:center}
+  .map-name{font-size:19px}
+  .map-name .en{display:none}
+  .langbtn{min-height:0; padding:5px 10px; font-size:12.5px; border-radius:999px}
+  .controls{display:none}
+  #list>#controls.proto-in-sheet{display:block}
+  .mapstage{margin:6px -16px 0}
+  .mapframe{border:0}
+  #mapFilterNote, .legend{display:none !important}
+  .maplibregl-canvas{filter:saturate(.34) sepia(.26) brightness(1.05) contrast(.96)}
+  #mapFallbackImg{filter:saturate(.34) sepia(.26) brightness(1.05) contrast(.96)}
+  .maplibregl-ctrl-group{border-radius:12px !important; box-shadow:0 2px 10px rgba(60,45,20,.25) !important; overflow:hidden}
+  .maplibregl-ctrl-group button{width:38px; height:38px}
+  .intro, .introtoggle, .jrline{display:none !important}
+  /* floating top bar over full-screen map (2026-12-07) */
+  .brandbar{display:none}
+  .wrap .mapstage{margin-top:0}
+  .proto-topbar{position:absolute; top:8px; left:8px; right:8px; z-index:30; display:flex; align-items:center; gap:8px; background:rgba(239,233,223,.94); border:1px solid #b08a4e; border-radius:999px; padding:6px 8px 6px 12px; box-shadow:0 2px 12px rgba(60,45,20,.22); -webkit-backdrop-filter:blur(8px); backdrop-filter:blur(8px)}
+  .proto-topbar .homelink{font-size:17px; line-height:1; padding:4px 2px; color:var(--ink); text-decoration:none; flex:0 0 auto}
+  .proto-topbar .topbar{flex:1 1 auto; min-width:0; padding:0; border:0; align-items:center}
+  .proto-topbar .map-name{font-size:17px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+  .proto-topbar .titles{min-width:0}
+  .proto-topbar .langlinks{font-size:11px; gap:4px; white-space:nowrap}
+  .mapstage #catTabs{top:64px}
+  .mapstage #subTabs{top:102px}
+  .mapstage .modetabs{top:64px}
+  .mapstage .cam-toggle{top:64px}
+  .maplibregl-ctrl-top-right{top:116px}
+}
+</style>
+<script>
+(function(){
+  var mq = window.matchMedia('(max-width: 700px)');
+  if (!mq.matches) return;
+  var stage = document.querySelector('.mapstage');
+  var list = document.getElementById('list');
+  if (!stage || !list) return;
+  var cat = document.getElementById('catTabs'), sub = document.getElementById('subTabs');
+  if (cat) stage.insertBefore(cat, stage.firstChild);
+  if (sub && cat) stage.insertBefore(sub, cat.nextSibling);
+  if (window.SQJ_SWIPE_CFG) window.SQJ_SWIPE_CFG.select = null;
+
+  var FULL_TOP = 72;
+  function stageH(){ return stage.getBoundingClientRect().height; }
+  function fullSheetH(){ return Math.max(240, stageH() - FULL_TOP); }
+  function peekH(){ return 148; }
+  function halfH(){ return Math.round(stageH() * 0.46); }
+  var snap = 'half';
+  function snapH(s){ return s === 'full' ? fullSheetH() : s === 'peek' ? peekH() : halfH(); }
+  function isFull(){ return snap === 'full'; }
+  var sheetTarget = 0;
+
+  /* sheet header: grip + count + filter shortcut */
+  var head = document.createElement('div');
+  head.className = 'proto-head';
+  head.innerHTML = '<span class="proto-count"></span><button type="button" class="proto-filter">絞り込み</button>';
+  stage.appendChild(head); list.parentNode.insertBefore(head, list);
+  head.style.top = FULL_TOP + 'px';
+  var countEl = head.querySelector('.proto-count');
+  var srcCount = document.getElementById('count');
+  function syncCount(){ if (srcCount) countEl.textContent = srcCount.textContent; }
+  syncCount();
+  var ctlHome = null;
+  function restoreControls(){
+    var ctl = document.getElementById('controls');
+    if (ctl && ctlHome && ctl.parentNode === list) {
+      ctlHome.parent.insertBefore(ctl, ctlHome.next);
+      ctl.classList.remove('proto-in-sheet');
+    }
+    ctlHome = null;
+  }
+  head.querySelector('.proto-filter').addEventListener('click', function(ev){
+    ev.stopPropagation();
+    var ctl = document.getElementById('controls');
+    if (!ctl) return;
+    if (ctl.parentNode === list) { restoreControls(); return; }
+    ctlHome = { parent: ctl.parentNode, next: ctl.nextSibling };
+    list.insertBefore(ctl, list.firstChild);
+    ctl.classList.add('proto-in-sheet');
+    var tog = document.getElementById('filterToggle');
+    if (tog && tog.getAttribute('aria-expanded') !== 'true') tog.click();
+    list.scrollTop = 0;
+    setSnap('full');
+  });
+
+  /* mini cards element (declared early: renderSheet positions it) */
+  var mini = document.createElement('div');
+  mini.className = 'proto-mini';
+  stage.appendChild(mini);
+  var miniCards = [];
+
+  function renderSheet(){
+    var ty = fullSheetH() - sheetTarget;
+    list.style.transform = 'translateY(' + ty + 'px)';
+    head.style.transform = 'translateY(' + ty + 'px)';
+    mini.style.bottom = (sheetTarget + 10) + 'px';
+  }
+  function setSnap(s){
+    snap = s;
+    if (s !== 'full') restoreControls();
+    stage.classList.toggle('proto-full', s === 'full');
+    sheetTarget = snapH(s);
+    if (s === 'full') mini.classList.remove('on');
+    var dv = stage.querySelector('.proto-detailview');
+    if (dv && dv.classList.contains('on')) {
+      var back = dv.querySelector('.proto-back'); if (back) back.click();
+    }
+    renderSheet();
+  }
+
+  /* drag: from the header, or from anywhere on the collapsed sheet */
+  var drag = null, lastDragEnd = 0, lastDragMoved = false;
+  function startDrag(e, origin){
+    drag = { y: e.clientY, start: sheetTarget, moved: false, origin: origin, el: e.currentTarget };
+    try { e.currentTarget.setPointerCapture(e.pointerId); } catch(err){}
+    stage.classList.add('proto-drag');
+  }
+  function moveDrag(e){
+    if (!drag) return;
+    var dy = drag.y - e.clientY;
+    if (Math.abs(dy) > 6) drag.moved = true;
+    if (!drag.moved) return;
+    sheetTarget = Math.max(peekH() - 44, Math.min(fullSheetH(), drag.start + dy));
+    renderSheet();
+  }
+  function endDrag(){
+    if (!drag) return;
+    var d = drag; drag = null;
+    stage.classList.remove('proto-drag');
+    lastDragEnd = Date.now(); lastDragMoved = d.moved;
+    if (!d.moved) {
+      if (d.origin === 'head') setSnap(isFull() ? 'half' : 'full');
+      return;
+    }
+    var pts = [['peek', peekH()], ['half', halfH()], ['full', fullSheetH()]];
+    var best = 'half', bd = Infinity;
+    for (var i = 0; i < pts.length; i++) {
+      var dd = Math.abs(sheetTarget - pts[i][1]);
+      if (dd < bd) { bd = dd; best = pts[i][0]; }
+    }
+    setSnap(best);
+  }
+  function bindDrag(el, origin, onlyPeek){
+    el.addEventListener('pointerdown', function(e){
+      if (onlyPeek && isFull()) return;
+      if (e.target.closest('.proto-filter')) return;
+      startDrag(e, origin);
+    });
+    el.addEventListener('pointermove', moveDrag);
+    el.addEventListener('pointerup', endDrag);
+    el.addEventListener('pointercancel', endDrag);
+  }
+  bindDrag(head, 'head', false);
+  bindDrag(list, 'list', true);
+
+  /* floating map button in list mode */
+  var mapBtn = document.createElement('button');
+  mapBtn.type = 'button';
+  mapBtn.className = 'proto-mapbtn';
+  mapBtn.textContent = '地図';
+  stage.appendChild(mapBtn);
+  mapBtn.addEventListener('click', function(){ setSnap('half'); });
+
+  /* mini cards (pin tap) */
+  function buildMini(){
+    mini.innerHTML = '';
+    miniCards = [];
+    var all = list.querySelectorAll('.card[data-id]');
+    var cards = [];
+    for (var k = 0; k < all.length; k++) if (all[k].style.display !== 'none') cards.push(all[k]);
+    for (var i = 0; i < cards.length; i++) {
+      (function(card){
+        var name = card.querySelector('h3') ? card.querySelector('h3').textContent : '';
+        var num = card.querySelector('.num') ? card.querySelector('.num').textContent : '';
+        var meta = '';
+        var hrs = card.querySelector('.hours');
+        if (hrs) {
+          var hc = hrs.cloneNode(true);
+          var ow = hc.querySelector('.proto-openow'); if (ow) ow.remove();
+          meta = hc.textContent;
+        }
+        var mc = document.createElement('div');
+        mc.className = 'proto-minicard';
+        mc.innerHTML = '<div class="pm-top"><span class="pm-num"></span><span class="pm-name"></span></div><div class="pm-meta"></div>';
+        mc.querySelector('.pm-num').textContent = num;
+        mc.querySelector('.pm-name').textContent = name;
+        if (isOpenNow(HOURS[card.getAttribute('data-id')], new Date())) meta = '\u25cf 営業中 ' + meta;
+        mc.querySelector('.pm-meta').textContent = meta;
+        mc.addEventListener('click', function(){ openDetail(card); });
+        mini.appendChild(mc);
+        miniCards.push({ el: mc, card: card });
+      })(cards[i]);
+    }
+  }
+  var miniSelId = null;
+  function showMini(card){
+    if (!miniCards.length) buildMini();
+    miniSelId = card.getAttribute('data-id');
+    for (var i = 0; i < miniCards.length; i++) {
+      if (miniCards[i].card === card) {
+        mini.classList.add('on');
+        var el = miniCards[i].el;
+        setTimeout(function(){
+          var lr = mini.getBoundingClientRect(), er = el.getBoundingClientRect();
+          if (!er.width) return;
+          if (Math.abs((er.left + er.width / 2) - (lr.left + lr.width / 2)) > 14) {
+            el.scrollIntoView({behavior:'smooth', inline:'center', block:'nearest'});
+          }
+        }, 40);
+        return;
+      }
+    }
+  }
+  var miniTimer = null;
+  mini.addEventListener('scroll', function(){
+    if (miniTimer) clearTimeout(miniTimer);
+    miniTimer = setTimeout(function(){
+      var lr = mini.getBoundingClientRect(), center = lr.left + lr.width / 2, best = null, bd = Infinity;
+      for (var i = 0; i < miniCards.length; i++) {
+        var r = miniCards[i].el.getBoundingClientRect();
+        if (!r.width) continue;
+        var d = Math.abs(r.left + r.width / 2 - center);
+        if (d < bd) { bd = d; best = miniCards[i]; }
+      }
+      if (best && best.card.getAttribute('data-id') !== miniSelId) {
+        miniSelId = best.card.getAttribute('data-id');
+        best.card.click();
+      }
+    }, 150);
+  }, { passive: true });
+
+  /* pin tap fallback: make sure the mini card appears */
+  document.addEventListener('click', function(ev){
+    if (!ev.target.closest || !ev.target.closest('.pin')) return;
+    setTimeout(function(){
+      if (isFull()) return;
+      var sel = list.querySelector('.card.map-selected');
+      if (sel) showMini(sel);
+    }, 90);
+  });
+
+  /* detail view: the real card moves in (keeps fav/share buttons alive) */
+  var dview = document.createElement('div');
+  dview.className = 'proto-detailview';
+  dview.innerHTML = '<button type="button" class="proto-back">← 一覧にもどる</button><div class="proto-dbody"></div>';
+  document.body.appendChild(dview);
+  var dbody = dview.querySelector('.proto-dbody');
+  var detailHome = null;
+    /* zoom-then-detail (2026-12-08): card tap flies to the place first, like the retro map */
+  var zoomReturn = null, zoomToken = 0, pendingReturn = null, pendingAt = 0;
+  list.addEventListener('click', function(ev){
+    if (!window.__sqjMap || !ev.target.closest || !ev.target.closest('.card')) return;
+    try { pendingReturn = { center: window.__sqjMap.getCenter(), zoom: window.__sqjMap.getZoom() }; pendingAt = Date.now(); } catch(e){}
+  }, true);
+  function zoomThenOpen(card){
+    var map = window.__sqjMap;
+    var cid = card.getAttribute('data-id') || (card.getAttribute('data-sqj') || '').split(':')[1];
+    var pl = placesById ? placesById[cid] : null;
+    if (!map || !pl || typeof pl.lat !== 'number' || typeof pl.lng !== 'number') {
+      if (map && !placesById && card.getAttribute('data-sqj')) {
+        var key = card.getAttribute('data-sqj');
+        fetch('/assets/places.json?v=3').then(function(r){ return r.json(); }).then(function(j){
+          var found = null;
+          (j.places || []).forEach(function(p){ if (p.k === key) found = p; });
+          if (found) { if (!placesById) placesById = {}; placesById[cid] = found; zoomThenOpen(card); }
+          else openDetail(card);
+        }).catch(function(){ openDetail(card); });
+        return;
+      }
+      openDetail(card); return;
+    }
+    var token = ++zoomToken;
+    setSnap('peek');
+    if (pendingReturn && Date.now() - pendingAt < 1000) zoomReturn = pendingReturn;
+    else { try { zoomReturn = { center: map.getCenter(), zoom: map.getZoom() }; } catch(e){ zoomReturn = null; } }
+    pendingReturn = null;
+    var done = false, flyStart = Date.now();
+    function finish(){
+      if (done || token !== zoomToken) return;
+      if (Date.now() - flyStart < 1200) { /* ignore moveend from the page's own select flight */
+        try { if (map.once) map.once('moveend', finish); } catch(e){}
+        return;
+      }
+      done = true;
+      try { if (map.off) map.off('moveend', finish); } catch(e){}
+      openDetail(card);
+    }
+    try { if (map.once) map.once('moveend', finish); else if (map.on) map.on('moveend', finish); } catch(e){}
+    setTimeout(finish, 2150);
+    try { map.flyTo({ center: [pl.lng, pl.lat], zoom: 17.5, duration: 1900, essential: true }); }
+    catch(e){ finish(); }
+  }
+  function closeDetail(){
+    var oldFig = dbody.querySelector('.proto-placeimg'); if (oldFig) oldFig.remove();
+    if (detailHome) {
+      var pr = detailHome.card.querySelector('.proto-price'); if (pr) pr.remove();
+      var tw2 = detailHome.card.querySelector('.proto-towel'); if (tw2) tw2.remove();
+      var pk2 = detailHome.card.querySelector('.proto-park'); if (pk2) pk2.remove();
+      var dn2 = detailHome.card.querySelector('.proto-dine'); if (dn2) dn2.remove();
+      detailHome.parent.insertBefore(detailHome.card, detailHome.next);
+      var pb = detailHome.card.querySelector('.proto-detail'); if (pb) pb.style.display = '';
+      detailHome = null;
+    }
+    dview.classList.remove('on');
+    document.body.style.overflow = '';
+    setTimeout(function(){ if (!dview.classList.contains('on')) dview.classList.remove('show'); }, 300);
+    if (zoomReturn && window.__sqjMap) {
+      var zr = zoomReturn; zoomReturn = null;
+      try { window.__sqjMap.flyTo({ center: zr.center, zoom: zr.zoom, duration: 1100, essential: true }); } catch(e){}
+    }
+  }
+  dview.querySelector('.proto-back').addEventListener('click', closeDetail);
+  function openDetail(card){
+    if (detailHome) { var zrKeep = zoomReturn; zoomReturn = null; closeDetail(); zoomReturn = zrKeep; }
+    detailHome = { card: card, parent: card.parentNode, next: card.nextSibling };
+    var pb = card.querySelector('.proto-detail'); if (pb) pb.style.display = 'none';
+    dbody.innerHTML = '';
+    dbody.appendChild(card);
+    var pid = card.getAttribute('data-id');
+    var PLACEIMG = { 'a3': { src: '/assets/places/taushubetsu.webp', cap: '実際の景観をもとにしたイメージ図' } };
+    var pimg = PLACEIMG[pid];
+    if (pimg) {
+      var fig = document.createElement('figure');
+      fig.className = 'proto-placeimg';
+      fig.innerHTML = '<img src="' + pimg.src + '" alt="' + pimg.cap + '" loading="lazy"><figcaption>' + pimg.cap + '</figcaption>';
+      dbody.insertBefore(fig, card);
+    }
+    var hh = card.querySelector('.hours');
+    var anchorEl = hh;
+    if (pid && PRICES[pid] && !card.querySelector('.proto-price')) {
+      var pp = document.createElement('p'); pp.className = 'proto-price';
+      pp.textContent = '入浴料：' + PRICES[pid];
+      var sm = document.createElement('small'); sm.textContent = '公式サイトで確認（2026年11月）';
+      pp.appendChild(sm);
+      if (hh && hh.parentNode) { hh.parentNode.insertBefore(pp, hh.nextSibling); anchorEl = pp; }
+      else { card.appendChild(pp); anchorEl = pp; }
+    }
+    if (pid && TOWELS[pid] && !card.querySelector('.proto-towel')) {
+      var tp = document.createElement('p'); tp.className = 'proto-towel';
+      tp.textContent = TOWELS[pid];
+      if (anchorEl && anchorEl.parentNode) anchorEl.parentNode.insertBefore(tp, anchorEl.nextSibling);
+      else card.appendChild(tp);
+    }
+    if (pid && PARKING[pid] && !card.querySelector('.proto-park')) {
+      var kp = document.createElement('p'); kp.className = 'proto-park';
+      kp.textContent = PARKING[pid];
+      var twEl = card.querySelector('.proto-towel');
+      var a2 = twEl || anchorEl;
+      if (a2 && a2.parentNode) a2.parentNode.insertBefore(kp, a2.nextSibling);
+      else card.appendChild(kp);
+    }
+    if (pid && DINING[pid] && !card.querySelector('.proto-dine')) {
+      var dp = document.createElement('p'); dp.className = 'proto-dine';
+      dp.textContent = DINING[pid];
+      var pkEl = card.querySelector('.proto-park');
+      var a3 = pkEl || card.querySelector('.proto-towel') || anchorEl;
+      if (a3 && a3.parentNode) a3.parentNode.insertBefore(dp, a3.nextSibling);
+      else card.appendChild(dp);
+    }
+    dview.scrollTop = 0;
+    dview.classList.add('show');
+    requestAnimationFrame(function(){ requestAnimationFrame(function(){ dview.classList.add('on'); }); });
+    document.body.style.overflow = 'hidden';
+  }
+  function addDetailBtns(){
+    var cards = list.querySelectorAll('.card[data-id]');
+    for (var i = 0; i < cards.length; i++) {
+      if (cards[i].querySelector('.proto-detail')) continue;
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'proto-detail';
+      b.innerHTML = '詳細<span class="pd-arw">›</span>';
+      cards[i].appendChild(b);
+    }
+  }
+  addDetailBtns();
+
+  /* open-now badge: baked from the verified hours data (badge only when confidently open) */
+  var HOURS = {"f0": [[420, 1500]], "f1": [[480, 1500]], "f2": [[480, 1500]], "f3": [[360, 1500]], "f4": [[360, 1560]], "f5": [[600, 1920]], "f6": [[360, 1620]], "f7": "24H", "f8": [[840, 1320]], "f9": [[660, 2040]], "f10": [[600, 1440]], "f11": [[600, 1440]], "f12": [[600, 1440]], "f13": [[600, 1440], [360, 540]], "f14": [[660, 1440]], "f15": [[720, 1440]], "f16": [[720, 1380]], "f17": [[600, 1440]], "f18": {"dow": [[[1, 2, 3, 4], [[660, 1380]]], [[5, 6], [[660, 1440]]], [[0], [[540, 1380]]]]}, "f19": [[600, 1350]], "f20": [[600, 1260]], "f21": [[600, 1980]], "f22": [[360, 1320]], "f24": [[600, 1380]], "f25": [[660, 1380]], "f28": [[600, 1320]], "f29": [[540, 1440]], "f30": [[600, 1380]], "f31": [[660, 1440]], "f32": "24H", "f33": [[585, 1320]], "f34": [[540, 1260]], "f35": {"mon": [[[5, 6, 7, 8, 9, 10], [[600, 1320]]], [[11, 12, 1, 2, 3, 4], [[660, 1290]]]]}, "f36": [[600, 1260]], "h0": [[720, 1200], [420, 600]], "h1": {"dow": [[[1, 4], [[360, 570], [840, 1260]]], [[0, 2, 3, 5, 6], [[360, 570], [780, 1260]]]]}, "h4": {"dow": [[[0, 1, 4, 5, 6], [[690, 870]]]]}, "h5": [[720, 900]], "h6": [[540, 1080]], "h7": [[420, 570], [810, 1200]], "h8": [[300, 540], [660, 1140]], "h10": [[420, 600], [780, 1260]], "h11": {"dow": [[[0, 6], [[600, 900]]]]}, "h12": [[780, 1140]], "h13": {"dow": [[[0, 1, 2, 4, 5, 6], [[660, 885]]]]}, "h15": [[720, 1020]], "h16": {"dow": [[[1, 4], [[810, 1260]]], [[0, 2, 3, 5, 6], [[780, 1260]]]]}, "h18": [[900, 1200]], "h19": [[780, 1140]], "h20": [[660, 1020]], "h21": [[360, 540], [780, 1260]], "h22": {"dow": [[[1, 2, 3, 4, 5], [[900, 1260]]], [[0, 6], [[750, 1260]]]]}, "h23": [[690, 1320]], "h24": [[750, 1260]], "h25": [[420, 630], [810, 1380]], "h26": {"dow": [[[0, 5, 6], [[600, 840]]]]}, "h27": {"dow": [[[0, 6], [[690, 900]]]]}, "h28": {"dow": [[[0, 1, 4, 5, 6], [[660, 870]]]]}, "h29": [[780, 1200]], "h30": [[900, 1020]], "f37": [[390, 540], [630, 1260]], "h32": {"dow": [[[1], [[300, 540], [840, 1440]]], [[0, 2, 3, 4, 5, 6], [[300, 660], [720, 1440]]]]}};
+  var PRICES = {"f0": "大人 550円", "f1": "大人 550円", "f2": "大人 550円", "f3": "大人 1,500円（岩盤浴料含む）", "f4": "大人 平日1,450円／土日祝・特別日1,650円", "f5": "大人 2,000円（女性専用）", "f6": "大人 平日1,450円／土日祝・特別日1,650円", "f7": "大人 平日4,000円／休日4,200円（24時間コース）", "f8": "大人 1,500円", "f10": "大人 1,000円", "f11": "大人 2,750円", "f12": "大人 550円", "f13": "大人 平日1,600円／土日祝・特別日1,700円", "f15": "大人 2,600円", "f16": "大人 3,300円", "f17": "大人 550円", "f18": "大人 平日900円／休日1,100円（120分）", "f19": "大人 1,300円", "f20": "大人 1,180円", "f22": "大人 490円", "f23": "大人 530円", "f24": "大人 550円", "f25": "セット（入浴＋海鮮丼）1,000円", "f28": "大人 750円", "f29": "大人 平日1,150円／土日祝・特別日1,300円", "f30": "大人 550円", "f31": "大人 550円", "f32": "大人 950円（入館料）", "f33": "大人 600円", "f34": "大人 500円", "f35": "大人 800円", "f36": "大人 500円", "h0": "大人 1,500円", "h1": "大人 通常1,500円／朝風呂1,000円", "h2": "大人 平日1,500円（大浴場のみ）／土日祝はプールセット3,000円", "h3": "貸切風呂のみ（完全予約制）60分 4,400円", "h4": "セットのみ（ランチ＋入浴）大人 3,900円", "h5": "大人 1,500円", "h6": "大人 2,500円", "h7": "大人 1,300円", "h8": "大人 1,200円", "h9": "大人 2,000円", "h10": "大人 平日1,200円／土日祝1,500円", "h11": "大人 2,000円（土日祝・大型連休のみ）", "h12": "大人 1,200円", "h13": "日帰りプラン 10,000円（ランチ＋温泉・完全予約制）", "h14": "大人 2,500円", "h15": "大人 1,300円", "h16": "大人 2,000円", "h17": "大人 2,000円", "h18": "大人 4,000円", "h19": "大人 1,200円", "h20": "大人 1,500円", "h21": "大人 1,200円", "h22": "大人 平日1,800円／土日祝2,200円", "h23": "大人 夏季1,500円／冬季3,000円", "h24": "大人 1,200円（冬期12/2〜3/31は2,000円）", "h25": "大人 1,200円（冬期12/12〜3/14は3,000円）", "h26": "大人 1,200円", "h27": "セットのみ（ランチ＋入浴）大人 4,500円", "h29": "大人 1,000円", "h30": "大人 1,250円（プール利用料含む）", "h31": "大人 1,100円", "f37": "大人 平日800円／土日祝1,000円", "h32": "男性800円／女性600円"};
+  var TOWELS = {"f0": "タオル：フェイス（販売）200円、バスタオル（レンタル）250円／シャンプー・ボディソープ完備", "f1": "タオル：フェイス（販売）200円、バスタオル（レンタル）250円／シャンプー・ボディソープ完備", "f2": "タオル：フェイス（販売）200円、バスタオル（レンタル）250円／シャンプー・ボディソープ完備", "f3": "タオル：フェイスタオル100円、バスタオル（レンタル）100円", "f4": "タオル：入浴料にタオルセット込み（レンタル バス＆フェイスセット250円）／シャンプー・ボディソープ完備", "f5": "タオル：入浴料に込み（レンタル フェイス100円・セット250円）／シャンプー・ボディソープ完備", "f6": "タオル：入浴料にタオルセット込み（レンタル バス＆フェイス250円）／シャンプー・ボディソープ完備", "f7": "タオル：フェイス・バスタオル無料／シャンプー・ボディソープ完備", "f8": "シャンプー・ボディソープ完備", "f9": "タオル：無料（2枚まで）／シャンプー・ボディソープ完備", "f10": "シャンプー・ボディソープ完備", "f11": "タオル：備え付け（フェイス・バス）／シャンプー・ボディソープ完備", "f18": "タオル：フェイス（販売）200円、使い捨てバスタオル（販売）200円", "f20": "タオル：レンタルセット450円（バス・フェイス・館内着）／シャンプー（リンスイン）・ボディソープ完備", "f22": "手ぶらセット（タオル・シャンプー等）販売あり", "f23": "タオル：フェイス（販売）200円、バスタオル（レンタル）160円", "f24": "タオル：フェイス200円、バスタオル（レンタル）150円／シャンプー・ボディソープ備え付けなし", "h0": "タオル：レンタル タオルセット300円（バス・フェイス）／シャンプー・ボディソープ完備", "h1": "タオル：入浴料に含む（バス・フェイス無料貸出）／シャンプー・ボディソープ完備", "h3": "アメニティ：貸切風呂には用意なし", "h4": "タオル：プランに含む（バス・フェイスを用意）／シャンプー・ボディソープ完備", "h5": "タオル：入浴料に含む（ハンド・バスタオルの貸出込み）", "h6": "タオル：入浴料に含む（バス・フェイス代込み）", "h7": "タオル：レンタル タオルセット400円／シャンプー・ボディソープ完備", "h8": "タオル：レンタル バス・フェイス300円", "h10": "タオル：レンタル タオルセット400円（バス・フェイス）", "h11": "タオル：レンタル バスタオル200円・フェイスタオル100円", "h12": "タオル：レンタル バス・フェイス300円／シャンプー・ボディソープ完備", "h13": "タオル：プランに含む／アメニティはロクシタンを用意", "h14": "タオル：貸出あり", "h15": "タオル：レンタル バス＆フェイスセット300円／シャンプー・ボディソープ完備", "h16": "タオル：入浴料に含む（バス・フェイス貸出無料）／シャンプー・ボディソープ完備", "h18": "タオル：入浴料に含む（フェイス・バス無料貸出）", "h19": "タオル：レンタル バス・フェイス300円／シャンプー・ボディソープ完備", "h20": "タオル：レンタルタオル400円／シャンプー・ボディソープ完備", "h22": "タオル：入浴料に含む（バス・フェイス無料貸出）／シャンプー・ボディソープ完備", "h23": "タオル：冬季は入浴料に含む（バス・フェイス付き）／夏季レンタル バス200円・フェイス150円", "h24": "タオル：レンタル タオルセット400円", "h25": "タオル：レンタル フェイス200円・バス200円／シャンプー・ボディソープ完備", "h26": "タオル：フェイス（販売）250円、バスタオル（レンタル）250円／シャンプー・ボディソープ完備", "h27": "タオル：プランに含む（貸出用タオル付き）", "f12": "タオル：フェイス（販売）200円、バスタオル（レンタル）250円／シャンプー（リンスイン）・ボディソープ完備", "f13": "タオル：入浴料に含む（追加レンタル フェイス50円・セット200円）／シャンプー・ボディソープ完備", "f15": "タオル・アメニティ：用意あり（手ぶらで利用可）", "f16": "タオル・アメニティ：スパ内に用意あり", "f17": "タオル：フェイス（販売）200円、バスタオル（レンタル）200円／シャンプー・ボディソープ完備", "f28": "タオル：レンタル タオルセット300円（フェイス・バス）", "f29": "タオル：入浴料にタオルセット込み（レンタル バス＆フェイスセット250円）／シャンプー・ボディソープ完備", "f30": "シャンプー・ボディソープ備え付けなし", "f31": "タオル・シャンプー類：有料販売・レンタルあり", "f33": "タオル：レンタル セット400円（バス・フェイス）、フェイス（販売）300円", "h29": "タオル：レンタル フェイス・バス各100円／シャンプー・ボディソープ完備", "h31": "タオル：レンタル バス・フェイス220円", "f37": "タオル：レンタルセット（フェイス・バス）370円、フェイスタオル（販売）220円／シャンプー・ボディソープ完備", "h32": "タオル：フェイス（レンタル）100円、バスタオル（レンタル）200円／シャンプー・ボディソープ完備"};
+  var PARKING = {"f10": "駐車場：あり（無料）", "f11": "駐車場：あり（有料・提携駐車場。温泉利用は2時間まで優待）", "f12": "駐車場：あり（約200台）", "f17": "駐車場：あり（無料）", "f18": "駐車場：あり（約110台）", "f22": "駐車場：あり（無料・101台）", "f24": "駐車場：あり（132台）", "f3": "駐車場：あり（250台）", "f31": "駐車場：あり（無料・約70台）", "f34": "駐車場：あり（専用駐車場40台分）", "f35": "駐車場：専用なし（無料の公共駐車場が目の前にあり）", "f7": "駐車場：なし（宿泊客向けに特約駐車場の案内あり・有料）", "h0": "駐車場：あり（日帰り客は近くの公共駐車場をご利用ください）", "h14": "駐車場：有料（日帰り客は阿寒湖公園内の有料駐車場をご利用ください）", "h15": "駐車場：あり（無料）", "h16": "駐車場：あり（100台。無料は宿泊のお客様のみ明記）", "h21": "駐車場：あり（無料）", "h27": "駐車場：なし（近隣の駐車場をご利用ください）", "h6": "駐車場：あり（満車時や週末・繁忙期は宿泊客専用となり、日帰りで使えない場合があります）", "h7": "駐車場：あり（満車時は日帰り利用をお断りする場合があります）", "h9": "駐車場：あり（満車時はお断りさせていただく場合があります）", "f37": "駐車場：あり（無料）", "h32": "駐車場：あり（無料・110台）"};
+  var DINING = {"f10": "食事：食事処あり", "f11": "食事：レストランあり（食事セットあり）", "f12": "食事：食事処あり（お食事処「蔵」）", "f13": "食事：レストランあり（レストランとんでん）", "f15": "食事：食事処あり（入浴＆お食事セットあり）", "f17": "食事：軽食あり（軽食・ドリンクコーナー）", "f18": "食事：レストラン・軽食あり", "f19": "食事：レストランあり（インドカレー・和食）", "f21": "食事：食事処あり", "f22": "食事：食事処あり（ラーメン店「豚の花道」）", "f24": "食事：食事処あり（「なごみ亭」）", "f25": "食事：食事処あり（ランチバイキング）", "f26": "食事：食事処あり（ラーメン）", "f28": "食事：軽食あり（軽食コーナー）", "f29": "食事：レストランあり", "f3": "食事：食事処あり（お食事処「四季」）", "f31": "食事：食事処あり（飲食コーナー）", "f32": "食事：レストランあり（食事だけの利用も可）", "f4": "食事：レストランあり", "f5": "食事：食事処あり", "f6": "食事：食事処あり", "f7": "食事：食事処あり（「あっ晴れ」）", "f8": "食事：軽食あり（カフェバー）", "f9": "食事：軽食あり（飲食ラウンジ）", "h0": "食事：食事付き日帰りプランあり（ランチビュッフェ等）", "h1": "食事：なし（公式に明記）", "h10": "食事：食事付き日帰りプランあり（ランチ＋入浴）", "h11": "食事：食事処あり（「味処 どさんこ」・期間限定で現在は営業休止）", "h13": "食事：食事付き日帰りプランあり（ランチ・温泉・プールのセット）", "h18": "食事：軽食あり（日帰りでもラウンジ利用可）", "h22": "食事：食事付き日帰りプランあり（夕食・朝食ビュッフェ）", "h24": "食事：食事処あり（「ニセコ茶屋」・入浴とのセットは夏期のみ）", "h26": "食事：なし（日帰りでのレストラン営業なし・公式に明記）", "h27": "食事：食事付き日帰りプランあり（ランチ＋入浴）", "h4": "食事：食事付き日帰りプランあり（ランチビュッフェ）", "h5": "食事：なし（館内にお食事処なし・公式に明記）", "h6": "食事：レストランあり（日帰り利用可）", "h7": "食事：食事付き日帰りプランあり（ビュッフェ）", "f37": "食事：レストランあり（ランチは外来利用可）", "h32": "食事：レストランあり（日帰り入浴に朝食パック＋1,500円）"};
+  function inRanges(rs, mins){
+    for (var i = 0; i < rs.length; i++) {
+      var o = rs[i][0], c = rs[i][1];
+      if (mins >= o && mins < c) return true;
+      if (c > 1440 && mins + 1440 >= o && mins + 1440 < c) return true;
+    }
+    return false;
+  }
+  function isOpenNow(v, now){
+    if (!v) return false;
+    if (v === '24H') return true;
+    var mins = now.getHours() * 60 + now.getMinutes();
+    if (Array.isArray(v)) return inRanges(v, mins);
+    if (v.dow) {
+      var d = now.getDay();
+      for (var i = 0; i < v.dow.length; i++) if (v.dow[i][0].indexOf(d) >= 0) return inRanges(v.dow[i][1], mins);
+      return false;
+    }
+    if (v.mon) {
+      var mo = now.getMonth() + 1;
+      for (var i = 0; i < v.mon.length; i++) if (v.mon[i][0].indexOf(mo) >= 0) return inRanges(v.mon[i][1], mins);
+      return false;
+    }
+    return false;
+  }
+  function applyOpenBadges(){
+    var now = new Date();
+    var cards = list.querySelectorAll('.card[data-id]');
+    for (var i = 0; i < cards.length; i++) {
+      var hrs = cards[i].querySelector('.hours');
+      if (!hrs) continue;
+      var old = hrs.querySelector('.proto-openow');
+      var open = isOpenNow(HOURS[cards[i].getAttribute('data-id')], now);
+      if (open && !old) {
+        var sp = document.createElement('span');
+        sp.className = 'proto-openow';
+        sp.textContent = '\u25cf 営業中 ';
+        hrs.insertBefore(sp, hrs.firstChild);
+      } else if (!open && old) {
+        old.remove();
+      }
+    }
+  }
+  applyOpenBadges();
+  setInterval(applyOpenBadges, 60000);
+  list.addEventListener('click', function(ev){
+    if (!ev.isTrusted) return;
+    if (lastDragMoved && Date.now() - lastDragEnd < 300) return;
+    var card = ev.target.closest('.card');
+    if (!card) return;
+    if (ev.target.closest('.proto-detail')) { zoomThenOpen(card); return; }
+    if (ev.target.closest('a') || ev.target.closest('button')) return;
+    zoomThenOpen(card);
+  });
+
+  /* pin tap lands here: show the mini card instead of scrolling the sheet */
+  if (window.SQJ_ROW) {
+    SQJ_ROW.scrollToCard = function(card){
+      if (!card || !list.contains(card)) return false;
+      if (!isFull()) showMini(card);
+      return true;
+    };
+  }
+
+  /* area sync: the list always matches what is visible on the map */
+  var placesById = null, boundsTimer = null;
+  fetch('/assets/places.json?v=3').then(function(r){ return r.json(); }).then(function(j){
+    placesById = {};
+    (j.places || []).forEach(function(pl){
+      if (pl.c === 'onsen') placesById[pl.k.split(':')[1]] = pl;
+    });
+    applyBounds();
+  }).catch(function(){});
+  function ensureEmpty(){
+    var e = list.querySelector('.proto-empty');
+    if (!e) {
+      e = document.createElement('div');
+      e.className = 'proto-empty';
+      e.textContent = 'この範囲にはありません。地図を動かすと変わります';
+      var fc = list.querySelector('.card');
+      if (fc) list.insertBefore(e, fc); else list.appendChild(e);
+    }
+    return e;
+  }
+  function applyBounds(){
+    if (!placesById || !window.__sqjMap) return;
+    var b = window.__sqjMap.getBounds();
+    var n = 0;
+    var cards = list.querySelectorAll('.card[data-id]');
+    for (var i = 0; i < cards.length; i++) {
+      var pl = placesById[cards[i].getAttribute('data-id')];
+      var show = !pl || b.contains([pl.lng, pl.lat]);
+      cards[i].style.display = show ? '' : 'none';
+      if (show) n++;
+    }
+    countEl.textContent = n + ' 件';
+    ensureEmpty().classList.toggle('on', n === 0);
+    miniCards = []; mini.innerHTML = ''; mini.classList.remove('on');
+  }
+  var mapPoll = setInterval(function(){
+    if (!window.__sqjMap) return;
+    clearInterval(mapPoll);
+    var moveTick = null;
+    window.__sqjMap.on('move', function(){
+      if (moveTick) return;
+      moveTick = setTimeout(function(){ moveTick = null; applyBounds(); }, 250);
+    });
+    window.__sqjMap.on('moveend', function(){
+      if (boundsTimer) clearTimeout(boundsTimer);
+      boundsTimer = setTimeout(applyBounds, 80);
+    });
+    applyBounds();
+  }, 300);
+
+  /* keep count, detail buttons and mini cards in sync with re-renders */
+  var moTimer = null;
+  var mo = new MutationObserver(function(){
+    if (moTimer) clearTimeout(moTimer);
+    moTimer = setTimeout(function(){
+      syncCount(); addDetailBtns(); applyOpenBadges();
+      miniCards = []; mini.innerHTML = ''; mini.classList.remove('on');
+      applyBounds();
+    }, 150);
+  });
+  mo.observe(list, { childList: true });
+
+  // floating top bar: back + title + language over the map (2026-12-07)
+  (function(){
+    var bar = document.createElement('div');
+    bar.className = 'proto-topbar';
+    var home = document.querySelector('.homelink');
+    var top = document.querySelector('.topbar');
+    if (home) { home.textContent = '\u2190'; bar.appendChild(home); }
+    if (top) bar.appendChild(top);
+    stage.appendChild(bar);
+  })();
+  function fitStage(){
+    var top = stage.getBoundingClientRect().top + window.scrollY;
+    stage.style.height = Math.max(480, window.innerHeight - top) + 'px';
+  }
+  var lastW = window.innerWidth;
+  window.addEventListener('resize', function(){
+    if (window.innerWidth !== lastW) { lastW = window.innerWidth; fitStage(); }
+    sheetTarget = snapH(snap); renderSheet();
+    if (window.__sqjMap) window.__sqjMap.resize();
+  });
+  function refit(){ fitStage(); sheetTarget = snapH(snap); renderSheet(); if (window.__sqjMap) window.__sqjMap.resize(); }
+  refit();
+  setTimeout(refit, 350);
+  window.addEventListener('load', refit);
+  setTimeout(function(){
+    window.dispatchEvent(new Event('resize'));
+    if (window.__sqjRemount) { try { window.__sqjRemount(); } catch(e){} }
+  }, 120);
+})();
+</script>
+
+<script>
+/* zoom-then-select on desktop (2026-12-08): card click flies to the place, then the page's own select handler runs */
+(function(){
+  if (window.matchMedia('(max-width: 700px)').matches) return;
+  var list = document.getElementById('list');
+  if (!list) return;
+  var byKey = null, token = 0, bypass = false;
+  fetch('/assets/places.json?v=3').then(function(r){ return r.json(); }).then(function(j){
+    byKey = {};
+    (j.places || []).forEach(function(p){ byKey[p.k] = p; });
+  }).catch(function(){});
+  list.addEventListener('click', function(ev){
+    if (bypass) return;
+    var card = ev.target.closest ? ev.target.closest('.card') : null;
+    if (!card || !list.contains(card)) return;
+    if (ev.target.closest('a') || ev.target.closest('button')) return;
+    var map = window.__sqjMap;
+    var pl = byKey ? byKey[card.getAttribute('data-sqj')] : null;
+    if (!map || !pl || typeof pl.lat !== 'number' || typeof pl.lng !== 'number') return;
+    ev.stopPropagation();
+    ev.preventDefault();
+    var my = ++token, done = false;
+    function finish(){
+      if (done || my !== token) return;
+      done = true;
+      try { if (map.off) map.off('moveend', finish); } catch(e){}
+      bypass = true;
+      var origFly = map.flyTo, origEase = map.easeTo;
+      map.flyTo = function(){ return map; }; map.easeTo = function(){ return map; };
+      try { card.dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true })); } catch(e){}
+      map.flyTo = origFly; map.easeTo = origEase;
+      bypass = false;
+    }
+    try { if (map.once) map.once('moveend', finish); else if (map.on) map.on('moveend', finish); } catch(e){}
+    setTimeout(finish, 2150);
+    try { map.flyTo({ center: [pl.lng, pl.lat], zoom: 17.5, duration: 1900, essential: true }); }
+    catch(e){ finish(); }
+  }, true);
+})();
+</script>
+
+
+<style>
+/* SQJ compact header (mobile only, 2026-12-01) */
+@media (max-width:700px){
+  .brandbar{margin-top:6px;padding:8px 2px 7px}
+  .brandbar .brand-name{font-size:21px;letter-spacing:.1em}
+  .brandbar .brand-en{font-size:11px;letter-spacing:.2em}
+  .homelink{margin:0 0 2px;font-size:12px}
+  .topbar{padding:8px 0 6px;gap:8px}
+  .topbar .langbox{flex:0 0 auto;order:2;margin-left:auto}
+  .map-name{font-size:19px}
+  .map-name .en{font-size:11px;letter-spacing:.16em}
+  .langlinks{font-size:12px;gap:6px}
+  .intro{margin-top:8px}
+  .introtoggle{margin-top:0}
+  .controls{margin-top:8px}
+  .filter-toggle{padding-top:9px;padding-bottom:9px}
+  .mapstage{margin-top:8px}
+}
+</style>
+<!-- SQJ live camera layer (HBC pass cameras, merged layer, 2026-12-02) -->
+<style>
+.cam-toggle{position:absolute;top:8px;left:8px;z-index:40;display:inline-flex;align-items:center;gap:7px;background:rgba(239,233,223,.92);color:#24211d;border:1px solid rgba(36,33,29,.45);border-radius:999px;padding:7px 12px;font-size:12.5px;letter-spacing:.04em;cursor:pointer;backdrop-filter:blur(6px)}
+.cam-toggle .cam-dot{width:9px;height:9px;border-radius:50%;background:#fff;border:3px solid #9a3b25;box-sizing:content-box;flex:0 0 auto}
+.cam-toggle[aria-pressed="true"]{background:#9a3b25;color:#efe9df;border-color:#9a3b25}
+.cam-toggle[aria-pressed="true"] .cam-dot{border-color:#efe9df;background:#9a3b25}
+.cam-pin{width:24px;height:24px;border-radius:50%;background:#9a3b25;border:2px solid #fff;box-shadow:0 1px 5px rgba(0,0,0,.45);cursor:pointer;padding:0;position:relative}
+.cam-pin::after{content:'';position:absolute;top:50%;left:50%;width:7px;height:7px;margin:-3.5px 0 0 -3.5px;border-radius:50%;background:#fff}
+.cam-card{position:absolute;left:8px;bottom:8px;z-index:60;width:min(342px,calc(100% - 16px));background:#efe9df;border:1px solid rgba(36,33,29,.4);box-shadow:0 6px 24px rgba(0,0,0,.35);color:#24211d}
+.cam-card-head{display:flex;align-items:center;gap:8px;padding:8px 10px 6px}
+.cam-card-name{font-weight:700;font-size:15px;letter-spacing:.03em}
+.cam-card-route{font-size:11px;color:#efe9df;background:#24211d;border-radius:3px;padding:2px 6px;letter-spacing:.05em}
+.cam-card-close{margin-left:auto;background:none;border:none;font-size:17px;line-height:1;color:#24211d;cursor:pointer;padding:2px 4px}
+.cam-card img{display:block;width:100%;height:auto;background:#111}
+.cam-card-foot{display:flex;align-items:center;gap:10px;padding:7px 10px 9px;font-size:11px;color:#6b5f49}
+.cam-card-foot a{margin-left:auto;color:#9a3b25;font-weight:700;text-decoration:none;white-space:nowrap}
+</style>
+<script>
+(function(){
+  var CAMS = [
+    {id:'nakayama', name:'中山峠', r:230, lat:42.85722, lng:141.09778, img:'https://www.hbc.co.jp/weather/roadcamera/current/picture/970000000520.jpg', page:'https://www.hbc.co.jp/info-cam/nakayama.html'},
+    {id:'nissho', name:'日勝峠', r:274, lat:42.97132, lng:142.75258, img:'https://www.hbc.co.jp/weather/roadcamera/current/picture/970000000890.jpg', page:'https://www.hbc.co.jp/info-cam/nissyo.html'},
+    {id:'karikachi', name:'狩勝峠', r:38, lat:43.13502, lng:142.76514, img:'https://www.hbc.co.jp/weather/roadcamera/current/picture/970000000230.jpg', page:'https://www.hbc.co.jp/info-cam/karikachi.html'},
+    {id:'sekihoku', name:'石北峠', r:39, lat:43.65454, lng:143.16425, img:'https://www.hbc.co.jp/weather/roadcamera/current/picture/970000000290.jpg', page:'https://www.hbc.co.jp/info-cam/sekihoku.html'},
+    {id:'bifue', name:'美笛峠', r:276, lat:42.70829, lng:141.18804, img:'https://www.hbc.co.jp/weather/roadcamera/current/picture/970000000920.jpg', page:'https://www.hbc.co.jp/info-cam/bifue.html'},
+    {id:'inaho', name:'稲穂峠', r:5, lat:43.05761, lng:140.68461, img:'https://www.hbc.co.jp/weather/roadcamera/current/picture/970000000030.jpg', page:'https://www.hbc.co.jp/info-cam/inahotoge.html'},
+    {id:'kitami', name:'北見峠', r:333, lat:43.882, lng:143.02129, img:'https://www.hbc.co.jp/weather/roadcamera/current/picture/970000000935.jpg', page:'https://www.hbc.co.jp/info-cam/kitamitoge.html'},
+    {id:'mikuni', name:'三国峠', r:273, lat:43.58694, lng:143.12917, img:'https://www.hbc.co.jp/weather/roadcamera/current/picture/970000000820.jpg', page:'https://www.hbc.co.jp/info-cam/mikuni.html'}
+  ];
+  var L = { btn:'ライブカメラ', route:function(n){ return '国道' + n + '号'; }, src:'映像提供：HBC情報カメラ（日本道路交通情報センター）', official:'公式ページ →' };
+  var stage = document.querySelector('.mapstage') || document.querySelector('.mapframe');
+  if (!stage) return;
+  if (window.getComputedStyle(stage).position === 'static') stage.style.position = 'relative';
+  var btn = document.createElement('button');
+  btn.type = 'button';
+  btn.className = 'cam-toggle';
+  btn.setAttribute('aria-pressed', 'false');
+  btn.innerHTML = '<span class="cam-dot"></span>' + L.btn;
+  stage.appendChild(btn);
+
+  var card = document.createElement('div');
+  card.className = 'cam-card';
+  card.style.display = 'none';
+  card.innerHTML = '<div class="cam-card-head"><span class="cam-card-name"></span><span class="cam-card-route"></span><button type="button" class="cam-card-close" aria-label="close">✕</button></div>' +
+    '<img alt="">' +
+    '<div class="cam-card-foot"><span>' + L.src + '</span><a target="_blank" rel="noopener">' + L.official + '</a></div>';
+  stage.appendChild(card);
+  var cardImg = card.querySelector('img');
+  var refreshTimer = null;
+
+  function closeCard(){
+    card.style.display = 'none';
+    if (refreshTimer) { clearInterval(refreshTimer); refreshTimer = null; }
+  }
+  card.querySelector('.cam-card-close').addEventListener('click', closeCard);
+
+  function openCard(c){
+    card.querySelector('.cam-card-name').textContent = c.name;
+    card.querySelector('.cam-card-route').textContent = L.route(c.r);
+    card.querySelector('.cam-card-foot a').href = c.page;
+    cardImg.alt = c.name;
+    var load = function(){ cardImg.src = c.img + '?t=' + Date.now(); };
+    load();
+    card.style.display = 'block';
+    if (refreshTimer) clearInterval(refreshTimer);
+    refreshTimer = setInterval(load, 120000);
+  }
+
+  var markers = null;
+  function buildMarkers(map){
+    markers = CAMS.map(function(c){
+      var el = document.createElement('button');
+      el.type = 'button';
+      el.className = 'cam-pin';
+      el.setAttribute('aria-label', c.name);
+      el.addEventListener('click', function(ev){ ev.stopPropagation(); openCard(c); });
+      return new maplibregl.Marker({ element: el }).setLngLat([c.lng, c.lat]).addTo(map);
+    });
+  }
+  function pickMap(){
+    if (window.__sqjMap) return window.__sqjMap;
+    if (window.map && typeof window.map.addControl === 'function') return window.map;
+    return null;
+  }
+  function waitMap(cb){
+    var n = 0;
+    var t = setInterval(function(){
+      n++;
+      var m = pickMap();
+      if (m) { clearInterval(t); cb(m); }
+      else if (n > 40) clearInterval(t);
+    }, 300);
+  }
+
+  var on = false;
+  btn.addEventListener('click', function(){
+    on = !on;
+    btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    if (!on) {
+      if (markers) markers.forEach(function(m){ m.remove(); });
+      markers = null;
+      closeCard();
+      return;
+    }
+    waitMap(function(map){
+      if (!on) return;
+      if (!markers) buildMarkers(map);
+    });
+  });
+})();
+</script>
+</body>
+</html>

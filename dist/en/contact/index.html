@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contact | Side Quest Japan</title>
+<meta name="description" content="Contact｜Side Quest Japan">
+<link href="/assets/fonts.css" rel="stylesheet" />
+<style>
+:root{--paper:#efe9df;--ink:#2e2a23;--ink2:#5a5348;--line:#d8d0bd;--accent:#9a3b25;--brass:#b08a4e;--card:#f7f3ea;--serif:'Noto Serif TC','Hiragino Mincho ProN',serif}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--serif);line-height:1.8}
+.wrap{max-width:760px;margin:0 auto;padding:28px 20px 48px}
+.langlinks{display:flex;gap:14px;justify-content:flex-end;font-size:13px}
+.langlinks a{color:var(--ink2);text-decoration:none}.langlinks b{text-decoration:underline}
+.homelink{display:inline-block;font-size:13px;color:var(--ink2);text-decoration:none;font-weight:600;margin-top:6px}
+h1{font-size:30px;margin:18px 0 4px;letter-spacing:.06em}
+.kicker{font-size:12px;letter-spacing:.3em;color:var(--brass);margin:0}
+.lead{font-size:15.5px;margin:14px 0 22px}
+h2{font-size:19px;margin:28px 0 8px;border-bottom:1px solid var(--line);padding-bottom:6px}
+p,li{font-size:15px}
+.mailbox{border:1px solid var(--line);background:var(--card);padding:14px 18px;font-size:16px;margin:16px 0}
+.mailbox a{color:var(--accent);font-weight:700;text-decoration:none}
+form{border:1px solid var(--line);background:var(--card);padding:20px;margin-top:18px}
+label{display:block;font-size:13.5px;font-weight:700;margin:14px 0 5px}
+label:first-child{margin-top:0}
+input,select,textarea{width:100%;padding:10px;border:1px solid var(--line);background:#fff;font:inherit;font-size:15px}
+button{margin-top:18px;background:var(--accent);color:#fff;border:0;padding:12px 34px;font:inherit;font-weight:700;cursor:pointer;letter-spacing:.1em}
+.sent{border:1px solid var(--brass);background:#fbf7ec;padding:12px 16px;font-weight:700}
+footer{margin-top:36px;border-top:1px solid var(--line);padding-top:14px;font-size:13px;color:var(--ink2)}
+footer a{color:var(--ink2)}
+</style>
+<link rel="canonical" href="https://sidequestjapan.com/en/contact/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+</head>
+<body>
+<div class="wrap">
+<nav class="langlinks"><a href="/contact/">繁中</a><b>EN</b><a href="/ja/">日本語</a></nav>
+<a class="homelink" href="/en/">← Back to home</a>
+<p class="kicker">CONTACT</p>
+<h1>Contact</h1>
+
+<p class="lead">Found wrong information on a map, a shop that has closed, or a business proposal? Write to us. We only publish verified information, and your corrections make the maps better.</p>
+<p id="sent" class="sent" hidden>Thank you for your message. We will reply as soon as we can.</p>
+<div class="mailbox">Email: <span id="mailaddr">contact [at] sidequestjapan.com</span></div>
+<form action="https://formsubmit.co/contact@sidequestjapan.com" method="POST">
+<label>Name (optional)</label><input type="text" name="name">
+<label>Email *</label><input type="email" name="email" required>
+<label>Type</label><select name="type"><option>Incorrect information</option><option>Shop closed / Removal request</option><option>Business inquiry</option><option>Other</option></select>
+<label>Message *</label><textarea name="message" rows="7" required></textarea>
+<input type="hidden" name="_subject" value="Side Quest Japan Contact">
+<input type="hidden" name="_template" value="table">
+<input type="hidden" name="_captcha" value="false">
+<input type="hidden" name="_next" value="https://sidequestjapan.com/en/contact/?sent=1">
+<input type="text" name="_honey" style="display:none">
+<button type="submit">Send</button>
+</form>
+<script>
+var a='contact',b='sidequestjapan.com';
+document.getElementById('mailaddr').innerHTML='<a href="mailto:'+a+'@'+b+'">'+a+'@'+b+'</a>';
+if(new URLSearchParams(location.search).get('sent')==='1'){document.getElementById('sent').hidden=false;}
+</script>
+<footer><p><a href="/en/">Back to home</a> ・ <a href="/en/contact/">Contact</a> ・ <a href="/en/privacy/">Privacy Policy</a></p><p>Side Quest Japan</p></footer>
+</div>
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "68a3a05930d44c83bd40076a25f5d807"}'></script>
+</body>
+</html>

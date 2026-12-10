@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>北海道回顧写真マップ｜Side Quest Japan</title>
+<meta name="description" content="明治・大正・昭和の札幌を中心とした北海道の古写真マップ、全86か所。地点をタップすると地図が拡大し、昔の写真が現れます。今の写真と左右にドラッグして比較もできます。写真は国立国会図書館デジタルコレクションなど自由利用できる資料から。">
+<link rel="canonical" href="https://sidequestjapan.com/ja/retro/">
+<link rel="alternate" hreflang="zh-Hant" href="https://sidequestjapan.com/retro/">
+<link rel="alternate" hreflang="ja" href="https://sidequestjapan.com/ja/retro/">
+<link rel="alternate" hreflang="x-default" href="https://sidequestjapan.com/retro/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Side Quest Japan">
+<meta property="og:title" content="北海道回顧写真マップ｜Side Quest Japan">
+<meta property="og:description" content="明治・大正・昭和の北海道古写真マップ、全86か所。昔の写真と今を並べて、左右にドラッグして比較できます。">
+<meta property="og:url" content="https://sidequestjapan.com/ja/retro/">
+<meta property="og:image" content="https://sidequestjapan.com/assets/og-top.jpg">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="北海道回顧写真マップ｜Side Quest Japan">
+<meta name="twitter:description" content="明治・大正・昭和の北海道古写真マップ、全86か所。昔の写真と今を並べて、左右にドラッグして比較できます。">
+<meta name="twitter:image" content="https://sidequestjapan.com/assets/og-top.jpg">
+<link href="https://cdn.jsdelivr.net/npm/maplibre-gl@4.7.1/dist/maplibre-gl.css" rel="stylesheet">
+<link href="/assets/fonts.css" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{font-family:"Noto Serif JP","Noto Serif TC",serif;background:#efe9df;color:#24211d;overflow:hidden}
+#map{position:fixed;inset:0}
+.maplibregl-canvas{filter:saturate(.34) sepia(.26) brightness(1.05) contrast(.96)}
+.maplibregl-ctrl-attrib a{pointer-events:none;text-decoration:none;color:inherit}
+.maplibregl-ctrl-group{border-radius:12px!important;box-shadow:0 2px 10px rgba(60,45,20,.25)!important;overflow:hidden}
+.maplibregl-ctrl-top-right{top:64px}
+.topbar{position:fixed;top:8px;left:8px;right:8px;z-index:10;display:flex;align-items:center;gap:10px;
+ background:rgba(239,233,223,.94);border:1px solid rgba(36,33,29,.18);border-radius:999px;
+ padding:8px 16px 8px 12px;box-shadow:0 2px 10px rgba(60,45,20,.22)}
+.topbar a.back{color:#9a3b25;text-decoration:none;font-size:18px;line-height:1}
+.topbar h1{font-size:16px;font-weight:700;letter-spacing:.04em;white-space:nowrap}
+.topbar .badge{font-size:11px;color:#efe9df;background:#9a3b25;border-radius:999px;padding:2px 8px;white-space:nowrap}
+.topbar .count{margin-left:auto;font-size:12px;color:#8a7a5c;white-space:nowrap}
+.topbar a.lang{font-size:12px;color:#9a3b25;text-decoration:none;border:1px solid rgba(154,59,37,.45);border-radius:999px;padding:3px 10px;white-space:nowrap}
+.erabar{position:fixed;top:56px;left:8px;z-index:10;display:flex;gap:6px}
+.erabar button{font-family:"Noto Serif JP","Noto Serif TC",serif;font-size:13px;padding:5px 12px;border-radius:999px;
+ border:1px solid rgba(36,33,29,.25);background:rgba(239,233,223,.94);color:#24211d;cursor:pointer;
+ box-shadow:0 1px 6px rgba(60,45,20,.2)}
+.erabar button.on{background:#9a3b25;color:#efe9df;border-color:#9a3b25}
+.erabar button .n{font-size:11px;opacity:.75;margin-left:3px}
+.pin{width:24px;height:24px;border-radius:50%;background:#9a3b25;color:#efe9df;border:2px solid #efe9df;
+ box-shadow:0 1px 5px rgba(36,33,29,.45);font-family:"Noto Serif JP","Noto Serif TC",serif;font-size:12px;cursor:pointer;
+ display:flex;align-items:center;justify-content:center;padding:0}
+.sheet{position:fixed;left:0;right:0;bottom:0;z-index:9;height:44dvh;background:#efe9df;
+ border-top:1px solid rgba(36,33,29,.2);border-radius:16px 16px 0 0;box-shadow:0 -4px 18px rgba(60,45,20,.25);
+ display:flex;flex-direction:column}
+.sheethead{padding:10px 16px 6px;text-align:center}
+.sheethead .grip{width:44px;height:4px;border-radius:2px;background:#b08a4e;margin:0 auto 8px}
+.sheethead p{font-size:12px;color:#8a7a5c}
+.list{overflow-y:auto;padding:6px 12px 20px;-webkit-overflow-scrolling:touch}
+.card{display:flex;gap:12px;background:#f6f1e7;border:1px solid rgba(36,33,29,.14);border-radius:12px;
+ padding:10px;margin-bottom:10px;cursor:pointer;align-items:center}
+.card img{width:104px;height:72px;object-fit:cover;border-radius:8px;border:1px solid rgba(36,33,29,.2);flex:none}
+.card .meta{min-width:0}
+.card h2{font-size:15px;line-height:1.35}
+.card .yr{font-size:12px;color:#9a3b25;margin-top:2px}
+.card .src{font-size:11px;color:#8a7a5c;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.detail{position:fixed;inset:0;z-index:20;background:rgba(36,33,29,.55);display:none}
+.detail.open{display:block;animation:detailFade .35s ease}
+@keyframes detailFade{from{opacity:0}to{opacity:1}}
+.detail.open .detailbox{animation:boxUp .45s cubic-bezier(.22,1,.36,1)}
+@keyframes boxUp{from{transform:translateY(46px);opacity:.4}to{transform:translateY(0);opacity:1}}
+.detail.open .detailbox>img:first-of-type,.detail.open .detailbox>.ba{animation:photoIn .8s cubic-bezier(.22,1,.36,1)}
+@keyframes photoIn{from{transform:scale(1.06);opacity:.3}to{transform:scale(1);opacity:1}}
+.detailbox{position:absolute;left:0;right:0;bottom:0;max-height:92dvh;overflow-y:auto;background:#efe9df;
+ border-radius:18px 18px 0 0;padding:14px 16px 28px}
+.detailbox img{width:100%;border-radius:10px;border:1px solid rgba(36,33,29,.25);display:block}
+.detailbox h2{font-size:20px;margin-top:14px}
+.detailbox .ja{font-size:13px;color:#8a7a5c;margin-top:2px}
+.detailbox .yr{display:inline-block;font-size:12px;color:#efe9df;background:#9a3b25;border-radius:999px;
+ padding:2px 10px;margin-top:10px}
+.detailbox p.desc{font-size:15px;line-height:1.75;margin-top:12px}
+.detailbox .src{font-size:12px;color:#8a7a5c;line-height:1.7;margin-top:14px;border-top:1px solid rgba(36,33,29,.15);padding-top:10px}
+.detailbox .src a{color:#9a3b25}
+.detailbox .nowhead{font-size:13px;font-weight:700;color:#9a3b25;letter-spacing:.08em;margin:18px 0 8px}
+.detailbox .nowcap{font-size:12px;color:#8a7a5c;line-height:1.7;margin-top:6px}
+.detailbox .nowcap a{color:#9a3b25}
+.ba{position:relative;aspect-ratio:4/3;overflow:hidden;border-radius:10px;border:1px solid rgba(36,33,29,.25);touch-action:none;cursor:ew-resize;--pos:50%;background:#ddd5c4}
+.ba img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border:none;border-radius:0;pointer-events:none}
+.ba .ba-old{clip-path:inset(0 calc(100% - var(--pos)) 0 0)}
+.ba .ba-line{position:absolute;top:0;bottom:0;left:var(--pos);width:2px;margin-left:-1px;background:#efe9df;box-shadow:0 0 6px rgba(36,33,29,.6);pointer-events:none}
+.ba .ba-knob{position:absolute;top:50%;left:var(--pos);transform:translate(-50%,-50%);width:36px;height:36px;border-radius:50%;background:#9a3b25;color:#efe9df;border:2px solid #efe9df;box-shadow:0 1px 6px rgba(36,33,29,.5);display:flex;align-items:center;justify-content:center;font-size:15px;pointer-events:none}
+.ba .ba-lab{position:absolute;top:8px;font-size:11px;color:#efe9df;background:rgba(36,33,29,.55);border-radius:999px;padding:2px 8px;pointer-events:none}
+.ba .ba-lab-l{left:8px}.ba .ba-lab-r{right:8px}
+.closebtn{position:sticky;top:0;float:right;width:36px;height:36px;border-radius:50%;border:1px solid rgba(36,33,29,.2);
+ background:#f6f1e7;font-size:17px;cursor:pointer;color:#24211d}
+@media(min-width:701px){
+ .sheet{left:auto;width:400px;height:100dvh;border-radius:0;border-top:none;border-left:1px solid rgba(36,33,29,.2)}
+ .detailbox{left:auto;width:480px;top:0;max-height:none;border-radius:0}
+}
+</style>
+</head>
+<body>
+<div id="map"></div>
+<div class="topbar">
+ <a class="back" href="/ja/" aria-label="トップへ戻る">←</a>
+ <h1>北海道回顧写真マップ</h1>
+ <span class="count">86か所</span>
+ <a class="lang" href="/retro/" hreflang="zh-Hant">繁中</a>
+</div>
+<div class="erabar" id="erabar"></div>
+<div class="sheet">
+ <div class="sheethead"><div class="grip"></div><p>明治から昭和初期の北海道の古写真。カードか地図のピンをタップすると大きく見られます</p></div>
+ <div class="list" id="list"></div>
+</div>
+<div class="detail" id="detail"><div class="detailbox" id="detailbox"></div></div>
+<script src="https://cdn.jsdelivr.net/npm/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
+<script>
+var PLACES=[
+{id:"kaitakushi",now:{cap:"現在の北海道庁旧本庁舎（赤れんが庁舎、2021年撮影）",credit:"撮影：ノボホショコロトソ／CC BY 4.0（Wikimedia Commons）",url:"https://commons.wikimedia.org/wiki/File:Former_Hokkaid%C5%8D_Government_Office_%E5%8C%97%E6%B5%B7%E9%81%93%E5%BA%81%E6%97%A7%E6%9C%AC%E5%BA%81%E8%88%8E_02.jpg"},name:"開拓使本庁舎",ja:"開拓使本庁舎",year:"撮影年不明（1873年竣工）",src:"『温故写真帖 第1集（札幌）』1909年",pid:763031,lat:43.064007,lng:141.346924,desc:"現在の北海道庁旧本庁舎（赤れんが庁舎）がある場所。写真のドーム付き洋館はもうなく、今の赤れんがの建物は後に建てられたもの。"},
+{id:"jingu",now:{cap:"現在の北海道神宮（2007年撮影）",credit:"撮影：Daigaku2051／CC BY-SA 3.0（Wikimedia Commons）",url:"https://commons.wikimedia.org/wiki/File:Hokkaido_Jingu.JPG"},name:"札幌神社",ja:"札幌神社",year:"撮影年不明（1871年建立の仮社殿）",src:"『温故写真帖 第1集（札幌）』1909年",pid:763031,lat:43.05611,lng:141.308182,desc:"現在の北海道神宮。1871年に円山に建てられた仮社殿が写真の小さな神社で、周囲はまだ一面の樹林だった。"},
+{id:"toyohira",now:{cap:"現在の豊平橋（2004年撮影）",credit:"撮影：Kinori／Public domain（Wikimedia Commons）",url:"https://commons.wikimedia.org/wiki/File:ToyohiraBashi2004-4-21.jpg"},name:"豊平橋",ja:"豊平橋",year:"1872年撮影",src:"『温故写真帖 第1集（札幌）』1909年",pid:763031,lat:43.0555,lng:141.3636,desc:"豊平川にかかる橋で、位置は現在とほぼ同じ。写真の川幅は今より広く、橋は木造の仮橋。"},
+{id:"nogakko",now:{cap:"現在の北海道大学古河記念講堂（札幌農学校の後身、2016年撮影）",credit:"撮影：Mkuriki／CC BY-SA 4.0（Wikimedia Commons）",url:"https://commons.wikimedia.org/wiki/File:%E5%8C%97%E6%B5%B7%E9%81%93%E5%A4%A7%E5%AD%A6%E5%8F%A4%E6%B2%B3%E8%A8%98%E5%BF%B5%E8%AC%9B%E5%A0%82.jpg"},name:"札幌農学校と葎草園",ja:"札幌農学校及葎草園",year:"撮影年不明（葎草園は1877年開設）",src:"『温故写真帖 第1集（札幌）』1909年",pid:763031,lat:43.066257,lng:141.351395,desc:"写真は北4条西3丁目一帯の葎草園（ホップ園）で、遠くに見えるのが札幌農学校。学校は後に現在の北海道大学の校地へ移り、この一帯は今や札幌駅前のビル街。"},
+{id:"sapporo1872",now:{cap:"現在の創成川（市中心部、2021年撮影。撮影位置は古写真と異なる）",credit:"撮影：ノボホショコロトソ／CC BY 4.0（Wikimedia Commons）",url:"https://commons.wikimedia.org/wiki/File:Sosei_River_%E5%89%B5%E6%88%90%E5%B7%9D.jpg"},name:"明治五年の札幌東部",ja:"明治五年ノ札幌東部",year:"1872年",src:"『温故写真帖 第1集（札幌）』1909年",pid:763031,lat:43.061993,lng:141.357773,approx:true,desc:"1872年の札幌東部の全景で、川は創成川。建築用の木材が一面に積まれ、市街は始まったばかり。撮影位置は推定。"},
+{id:"sapporo1909",now:{cap:"現在の札幌市街（2023年撮影。撮影位置は古写真と異なる）",credit:"撮影：Nryate／CC BY-SA 4.0（Wikimedia Commons）",url:"https://commons.wikimedia.org/wiki/File:Sapporo_City_Skyline_Views_from_Norbesa20230312.jpg"},name:"現在の札幌（1909年）",ja:"現今ノ札幌",year:"1909年",src:"『温故写真帖 第1集（札幌）』1909年",pid:763031,lat:43.062504,lng:141.353851,approx:true,desc:"1909年に高所から見た札幌市街で、左手に時計台が見える。37年の間に木材置き場が街並みに変わった。撮影位置は推定。"},
+{id:"hiragishi",name:"平岸村",ja:"平岸村",year:"撮影年不明（開拓初期）",src:"『温故写真帖 第1集（札幌）』1909年",pid:763031,lat:43.027195,lng:141.36972,approx:true,desc:"現在の平岸一帯。開拓初期に切り倒された木が散らかり、道は真駒内へ向かう道。撮影位置は推定。"},
+{id:"kari",name:"開拓使仮庁舎",ja:"開拓使仮庁舎",year:"1872年撮影",src:"『温故写真帖 第1集（札幌）』1909年",pid:763031,lat:43.066956,lng:141.356522,desc:"現在の北4条東1丁目、札幌駅東側一帯。1871年竣工で、開拓使最初の執務所。門前に官員が立っている。"},
+{id:"honjin",now:{cap:"現在の創成川公園（2018年撮影）",credit:"撮影：Braveheart／CC BY-SA 4.0（Wikimedia Commons）",url:"https://commons.wikimedia.org/wiki/File:Soseigawa_Park,_April_2018.jpg"},name:"札幌本陣",ja:"札幌本陣",year:"1872年撮影",src:"『温故写真帖 第1集（札幌）』1909年",pid:763031,lat:43.060345,lng:141.357712,desc:"現在の南1条東1丁目、創成川東岸。1871年に建てられた官営の旅館で、写真は創成川を挟んで西から見たところ。左手は製札場。"},
+{id:"honjinsw",name:"札幌本陣より西南を望む",ja:"札幌本陣ヨリ西南ヲ望ム",year:"撮影年不明（開拓初期）",src:"『温故写真帖 第1集（札幌）』1909年",pid:763031,lat:43.059155,lng:141.358017,approx:true,desc:"本陣一帯から西南を望む。鴨々川のほとりに木材が積まれ、遠くは藻岩山の方角。今は都心のビル街。撮影位置は推定。"},
+{id:"sw1872",name:"明治五年の札幌西南部",ja:"明治五年ノ札幌西南部",year:"1872年",src:"『温故写真帖 第1集（札幌）』1909年",pid:763031,lat:43.063313,lng:141.357468,approx:true,desc:"北1条東1丁目から西を見た全景。右手の長屋は官邸で、その西はまだ人家がまったくない。撮影位置は推定。"},
+{id:"nw1872",name:"明治五年の札幌西北部",ja:"明治五年ノ札幌西北部",year:"1872年",src:"『温故写真帖 第1集（札幌）』1909年",pid:763031,lat:43.06411,lng:141.353607,approx:true,desc:"創成川のほとりから西を見た札幌西北部。北側は現在の北海道大学用地一帯で、ほかはまだ草原。撮影位置は推定。"},
+{id:"south1873",now:{cap:"現在の大通公園（2012年撮影。撮影位置は古写真と異なる）",credit:"撮影：redlegsfan21／CC BY-SA 2.0（Wikimedia Commons）",url:"https://commons.wikimedia.org/wiki/File:Odori_Park_(15982613668).jpg"},name:"明治六年の札幌南部",ja:"明治六年ノ札幌南部",year:"1873年",src:"『温故写真帖 第1集（札幌）』1909年",pid:763031,lat:43.064438,lng:141.347061,approx:true,desc:"1873年冬、開拓使庁舎から南を見た雪景色の全景。南1条の家並みは西七、八丁目まで伸び、右手遠くに藻岩山。撮影位置は推定。"},
+{id:"horikawa",now:{cap:"現在の大友公園（2015年撮影）",credit:"撮影：禁樹なずな／CC BY-SA 4.0（Wikimedia Commons）",url:"https://commons.wikimedia.org/wiki/File:Otomo_Park_of_Sapporo.JPG"},name:"札幌村の掘割",ja:"札幌村ノ掘割",year:"撮影年不明（開拓初期）",src:"『温故写真帖 第1集（札幌）』1909年",pid:763031,lat:43.080433,lng:141.377365,approx:true,desc:"1866年に大友亀太郎が開削した大友堀で、後に創成川となった。写真は通船のために拡幅された部分で、現在の終点一帯は大友公園。撮影位置は推定。"},
+{id:"shinoro",now:{cap:"現在の篠路神社祭典（2015年撮影）",credit:"撮影：禁樹なずな／CC BY-SA 4.0（Wikimedia Commons）",url:"https://commons.wikimedia.org/wiki/File:Shinoro_Shrine_Festival_2015.JPG"},name:"篠路村",ja:"篠路村",year:"撮影年不明（開拓初期）",src:"『温故写真帖 第1集（札幌）』1909年",pid:763031,lat:43.147133,lng:141.36058,approx:true,desc:"現在の北区篠路。安政年間から農民が移住し、川辺には開拓使の醤油醸造所があった。撮影位置は推定。"},
+{id:"ishikari",now:{cap:"現在の石狩川河口（2016年撮影。撮影位置は古写真と異なる）",credit:"撮影：t-konno／CC BY-SA 3.0（Wikimedia Commons）",url:"https://commons.wikimedia.org/wiki/File:%E7%9F%B3%E7%8B%A9%E5%B7%9D%E6%B2%B3%E5%8F%A3_%EF%BC%88Ishikari_River_Estuary%EF%BC%89_-_panoramio.jpg"},name:"石狩",ja:"石狩",year:"撮影年不明（開拓初期）",src:"『温故写真帖 第1集（札幌）』1909年",pid:763031,lat:43.24715,lng:141.354782,approx:true,desc:"石狩川河口の石狩で、現在の石狩市本町一帯。当時は札幌の物資が出入りする港で、川辺に汽船が停まっている。撮影位置は推定。"},
+{id:"tohoku",now:{cap:"現在の北海道大学キャンパスの並木道（2020年撮影）",credit:"撮影：ノボホショコロトソ／CC BY 4.0（Wikimedia Commons）",url:"https://commons.wikimedia.org/wiki/File:Main_Street_of_Hokkaido_University_in_Autumn.jpg"},name:"東北帝国大学農科大学",ja:"東北帝国大学農科大学",year:"撮影年不明（1909年刊行）",src:"『温故写真帖 第1集（札幌）』1909年",pid:763031,lat:43.070446,lng:141.347153,desc:"現在の北海道大学キャンパス。1907年に札幌農学校から改制され、写真は構内の並木道。"},
+{id:"otaru",now:{cap:"毛無山展望所から見た現在の小樽市街夜景（2013年撮影。撮影位置は古写真と異なる）",credit:"撮影：690 Noda／CC BY 3.0（Wikimedia Commons）",url:"https://commons.wikimedia.org/wiki/File:%E6%AF%9B%E7%84%A1%E5%B1%B1%E5%B1%95%E6%9C%9B%E6%89%80%E3%81%8B%E3%82%89%E5%B0%8F%E6%A8%BD%E5%B8%82%E8%A1%97_Otaru_view_from_Mt%EF%BC%8EKenashi_20120904_-_panoramio.jpg"},name:"小樽全景",ja:"小樽全景",year:"1922年",src:"『小樽区写真帖：皇太子殿下行啓記念』1922年",pid:966830,lat:43.19717,lng:141.001328,approx:true,desc:"1922年の小樽市街全景。当時の小樽は北海道の金融と港湾の中心で、市街に家がひしめいている。撮影位置は推定。"},
+{id:"obihiro",name:"帯広市街・西二条通",ja:"帯広市街西二条通",year:"1918年",src:"『帯広案内：附・十勝国勢一覧』1918年",pid:958387,lat:42.923115,lng:143.201981,approx:true,desc:"1918年の帯広市街、西二条通。道はまだ土のままで、電柱は立っている。撮影位置は推定。"},
+{id:"kushiro",now:{cap:"現在の釧路川と幣舞橋（2025年撮影。撮影位置は古写真と異なる）",credit:"撮影：MaedaAkihiko／CC0（Wikimedia Commons）",url:"https://commons.wikimedia.org/wiki/File:Nusamai-Bridge_West.jpg"},name:"釧路市全景",ja:"釧路市全景",year:"1925年",src:"『釧路市案内』1925年",pid:1900258,lat:42.978764,lng:144.387024,approx:true,desc:"1925年の釧路市街で、川は釧路川。対岸は港と工場の煙。撮影位置は推定。"},
+{id:"nakajima1936",now:{cap:"現在の中島公園菖蒲池（2004年撮影）",credit:"撮影：Kinori／Public domain（Wikimedia Commons）",url:"https://commons.wikimedia.org/wiki/File:NakajimaKoenNoIke2004-5.jpg"},name:"中島スケートリンク",ja:"中島スケートリンク",year:"1936年刊行（撮影年不明）",src:"国立国会図書館電子展示会「錦絵と写真でめぐる日本の名所」／原資料『札幌市写真帖』1936年",srclink:"https://www.ndl.go.jp/landmarks/sights/sapporo",pid:1906705,lat:43.045193,lng:141.3517,approx:true,desc:"中島公園の菖蒲池が凍ってできたスケートリンク。冬は市民が氷の上で滑り、氷上カーニバルも開かれた。今の菖蒲池は夏にボートを浮かべる池。撮影位置は推定。"},
+{id:"jozankei1936",now:{cap:"現在の定山渓温泉と豊平川（2009年撮影。撮影位置は古写真と異なる）",credit:"撮影：David McKelvey from Brisbane, Australia／CC BY 2.0（Wikimedia Commons）",url:"https://commons.wikimedia.org/wiki/File:Jozankei_Onsen_02.jpg"},name:"定山渓温泉",ja:"定山渓温泉",year:"1936年刊行（撮影年不明）",src:"国立国会図書館電子展示会「錦絵と写真でめぐる日本の名所」／原資料『札幌市写真帖』1936年",srclink:"https://www.ndl.go.jp/landmarks/sights/sapporo",pid:1906705,lat:42.972031,lng:141.170746,approx:true,desc:"定山渓温泉街で、川は豊平川。旅館が渓谷沿いに並び、川辺には温泉の湯気が上がっている。今は札幌近郊の温泉郷。撮影位置は推定。"},
+{id:"kokaido",now:{cap:"現在の跡地の札幌市民会堂（2009年撮影）",credit:"撮影：Mugu-shisai／CC BY-SA 3.0（Wikimedia Commons）",url:"https://commons.wikimedia.org/wiki/File:Sapporo_Citizens_Hall_01.jpg"},name:"札幌市公会堂",ja:"札幌市公会堂",year:"1936年刊行（撮影年不明）",src:"国立国会図書館電子展示会「錦絵と写真でめぐる日本の名所」／原資料『札幌市写真帖』1936年",srclink:"https://www.ndl.go.jp/landmarks/sights/sapporo",pid:1906705,lat:43.061016,lng:141.356369,desc:"大通西1丁目、豊平館の北側にあった公会堂で、1926年竣工。後に市民会館となり、跡地は現在の札幌市民ホール（カナモトホール）。"},
+{id:"takugin",now:{cap:"現在の跡地の北洋大通中心（2011年撮影）",credit:"撮影：Sengoku40／CC BY-SA 3.0（Wikimedia Commons）",url:"https://commons.wikimedia.org/wiki/File:Hokuyouodori_center.jpg"},name:"北海道拓殖銀行",ja:"北海道拓殖銀行",year:"1936年刊行（撮影年不明）",src:"国立国会図書館電子展示会「錦絵と写真でめぐる日本の名所」／原資料『札幌市写真帖』1936年",srclink:"https://www.ndl.go.jp/landmarks/sights/sapporo",pid:1906705,lat:43.061562,lng:141.352661,desc:"大通西3丁目の拓殖銀行本店で、北海道の国策銀行だった。1997年に破綻し、建物解体後の跡地は北洋大通センター（大通ビッセ）。"},
+{id:"minami1jo",now:{cap:"現在の丸井今井札幌本店（2007年撮影）",credit:"撮影：J o／CC BY-SA 3.0（Wikimedia Commons）",url:"https://commons.wikimedia.org/wiki/File:Marui_Imai_Sapporo_20070603-001.jpg"},name:"南一条通",ja:"南一条通",year:"1936年刊行（撮影年不明）",src:"国立国会図書館電子展示会「錦絵と写真でめぐる日本の名所」／原資料『札幌市写真帖』1936年",srclink:"https://www.ndl.go.jp/landmarks/sights/sapporo",pid:1906705,lat:43.059307,lng:141.354828,approx:true,desc:"南1条通の街並みで、角のビルは丸井今井百貨店。1930年代の札幌都心はすでにこのような商店街だった。撮影位置は推定。"},
+{id:"odori1936",now:{cap:"現在の大通公園（2013年撮影。撮影位置は古写真と異なる）",credit:"撮影：t-konno／CC BY-SA 3.0（Wikimedia Commons）",url:"https://commons.wikimedia.org/wiki/File:%E5%A4%A7%E9%80%9A%E5%85%AC%E5%9C%92%EF%BC%88Odori_Park%EF%BC%89_-_panoramio.jpg"},name:"大通逍遥地",ja:"大通逍遥地",year:"1936年刊行（撮影年不明）",src:"国立国会図書館電子展示会「錦絵と写真でめぐる日本の名所」／原資料『札幌市写真帖』1936年",srclink:"https://www.ndl.go.jp/landmarks/sights/sapporo",pid:1906705,lat:43.059742,lng:141.346634,approx:true,desc:"大通公園の前身「大通逍遥地」。花壇と芝生が整然と並び、中央に銅像がある。今は札幌都心の大通公園。撮影位置は推定。"},
+{id:"toshokan",name:"行啓記念北海道庁立図書館",ja:"行啓記念北海道庁立図書館",year:"1936年刊行（撮影年不明）",src:"国立国会図書館電子展示会「錦絵と写真でめぐる日本の名所」／原資料『札幌市写真帖』1936年",srclink:"https://www.ndl.go.jp/landmarks/sights/sapporo",pid:1906705,lat:43.061985,lng:141.349289,desc:"北1条西5丁目の道立図書館で、1926年竣工。建物は残り、今は菓子店「北菓楼」札幌本館になっている。"},
+{id:"tetsudokyoku",now:{cap:"現在の札幌站南口巴士ターミナル一帯（2007年撮影）",credit:"撮影：モンモン／Public domain（Wikimedia Commons）",url:"https://commons.wikimedia.org/wiki/File:Sapporo_Station_bus_terminal.jpg"},name:"札幌鉄道局",ja:"札幌鉄道局",year:"1936年刊行（撮影年不明）",src:"国立国会図書館電子展示会「錦絵と写真でめぐる日本の名所」／原資料『札幌市写真帖』1936年",srclink:"https://www.ndl.go.jp/landmarks/sights/sapporo",pid:1906705,lat:43.067341,lng:141.349518,approx:true,desc:"北5条西4丁目、札幌駅南側の鉄道局庁舎で、ドームが目印。今この一帯はJR札幌駅の駅前広場とバスターミナル。撮影位置は推定。"},
+{id:"koso",now:{cap:"現在の札幌市資料館（旧札幌控訴院、2011年撮影）",credit:"撮影：Ninosan／CC0（Wikimedia Commons）",url:"https://commons.wikimedia.org/wiki/File:SapporoShiShiryokan201109.JPG"},name:"札幌控訴院",ja:"札幌控訴院",year:"1936年刊行（撮影年不明）",src:"国立国会図書館電子展示会「錦絵と写真でめぐる日本の名所」／原資料『札幌市写真帖』1936年",srclink:"https://www.ndl.go.jp/landmarks/sights/sapporo",pid:1906705,lat:43.058456,lng:141.33728,desc:"大通西13丁目の札幌控訴院で、1926年竣工、札幌軟石の外壁。建物は現存し、今は札幌市資料館、国の重要文化財。"},
+{id:"chisai",now:{cap:"現在大通西11丁目の札幌高等・地方裁判所合同庁舎（2007年撮影）",credit:"撮影：J o／CC BY-SA 3.0（Wikimedia Commons）",url:"https://commons.wikimedia.org/wiki/File:Sapporo-High-District-Court-01.jpg"},name:"札幌地方裁判所",ja:"札幌地方裁判所",year:"1936年刊行（撮影年不明）",src:"国立国会図書館電子展示会「錦絵と写真でめぐる日本の名所」／原資料『札幌市写真帖』1936年",srclink:"https://www.ndl.go.jp/landmarks/sights/sapporo",pid:1906705,lat:43.058674,lng:141.338837,approx:true,desc:"大通西13丁目一帯の札幌地方裁判所。裁判所は後に大通西11丁目の合同庁舎へ移った。撮影位置は推定。"},
+{id:"shiyakusho_new",name:"新築工事中の札幌市役所",ja:"新築工事中の札幌市役所",year:"1936年刊行（新庁舎建設中）",src:"国立国会図書館電子展示会「錦絵と写真でめぐる日本の名所」／原資料『札幌市写真帖』1936年",srclink:"https://www.ndl.go.jp/landmarks/sights/sapporo",pid:1906705,lat:43.062206,lng:141.350815,desc:"北1条西4丁目で建設中の市役所新庁舎で、1937年竣工。写真帖の刊行時はまだ工事中だが、外観はほぼ完成している。"},
+{id:"shiyakusho_old",now:{cap:"現在の跡地の札幌市役所本庁舎（2005年撮影）",credit:"撮影：Kuriki／Public domain（Wikimedia Commons）",url:"https://commons.wikimedia.org/wiki/File:Sapporo_City_Hall.jpg"},name:"札幌市役所",ja:"札幌市役所",year:"1936年刊行（撮影年不明）",src:"国立国会図書館電子展示会「錦絵と写真でめぐる日本の名所」／原資料『札幌市写真帖』1936年",srclink:"https://www.ndl.go.jp/landmarks/sights/sapporo",pid:1906705,lat:43.062504,lng:141.353851,desc:"北1条西2丁目の市役所で、1909年建築の木造洋館。跡地は1971年竣工の札幌市役所本庁舎。"},
+{id:"yamahana",now:{cap:"現在の山鼻公園（2015年撮影）",credit:"撮影：禁樹なずな／CC BY-SA 4.0（Wikimedia Commons）",url:"https://commons.wikimedia.org/wiki/File:Yamahana_Park_of_Sapporo.JPG"},name:"山鼻小公園",ja:"山鼻小公園",year:"1936年刊行（撮影年不明）",src:"国立国会図書館電子展示会「錦絵と写真でめぐる日本の名所」／原資料『札幌市写真帖』1936年",srclink:"https://www.ndl.go.jp/landmarks/sights/sapporo",pid:1906705,lat:43.041008,lng:141.344315,desc:"南14条西10丁目の山鼻小公園で、屯田兵村の練兵場跡。園内に山鼻兵村開設碑がある。今は山鼻公園。"},
+{id:"hokkaidocho1918",now:{cap:"現在の北海道庁旧本庁舎（赤れんが庁舎、2021年撮影）",credit:"撮影：ノボホショコロトソ／CC BY 4.0（Wikimedia Commons）",url:"https://commons.wikimedia.org/wiki/File:Former_Hokkaid%C5%8D_Government_Office_%E5%8C%97%E6%B5%B7%E9%81%93%E5%BA%81%E6%97%A7%E6%9C%AC%E5%BA%81%E8%88%8E_02.jpg"},name:"北海道庁（赤れんが庁舎）",ja:"北海道庁",year:"1918年刊行（撮影年不明）",src:"『開道五十年記念北海道拓殖写真帖』1918年",pid:966636,lat:43.064438,lng:141.347061,desc:"北3条西6丁目の北海道庁で、1888年建築の赤れんが庁舎。写真は正門から見たところ。今は北海道庁旧本庁舎で、国の重要文化財。"},
+{id:"jingu_sando1918",now:{cap:"現在の北海道神宮参道（桜の季節）",credit:"撮影：MIKI Yoshihito／CC BY 2.0（Wikimedia Commons）",url:"https://commons.wikimedia.org/wiki/File:Hokkaido-jing%C5%AB,_approach_03.jpg"},name:"札幌神社参道",ja:"札幌神社",year:"1918年刊行（撮影年不明）",src:"『開道五十年記念北海道拓殖写真帖』1918年",pid:966636,lat:43.05611,lng:141.308182,approx:true,desc:"現在の北海道神宮。参道両側の木々は林になり、春は札幌有数の桜の名所。撮影位置は推定。"},
+{id:"ichichu",name:"庁立札幌第一中学校",ja:"庁立札幌第一中学校",year:"1918年刊行（撮影年不明）",src:"『開道五十年記念北海道拓殖写真帖』1918年",pid:966636,lat:43.072933,lng:141.348145,approx:true,desc:"北10条西4丁目の第一中学校で、北海道最初の公立中学校。1922年に南18条へ移転し、今は札幌南高等学校。跡地近くに発祥地記念碑がある。撮影位置は推定。"},
+{id:"nichu",name:"庁立札幌第二中学校",ja:"庁立札幌第二中学校",year:"1918年刊行（撮影年不明）",src:"『開道五十年記念北海道拓殖写真帖』1918年",pid:966636,lat:43.06168,lng:141.326797,approx:true,desc:"北3条西19丁目の第二中学校で、1913年開校。今は札幌西高等学校で、跡地は札幌龍谷学園と二中公園。撮影位置は推定。"},
+{id:"sapporoeki1918",now:{cap:"現在のJR札幌站南口（2011年撮影）",credit:"撮影：Haseyu-／Public domain（Wikimedia Commons）",url:"https://commons.wikimedia.org/wiki/File:View_of_JR_Sapporo_Station_South_Exit(2011).JPG"},name:"札幌停車場",ja:"札幌停車場",year:"1918年刊行（撮影年不明）",src:"『開道五十年記念北海道拓殖写真帖』1918年",pid:966636,lat:43.068455,lng:141.349243,approx:true,desc:"札幌駅の駅舎。今のJR札幌駅も同じ一帯にあり、南口前はバスターミナルと高層ビル。撮影位置は推定。"},
+{id:"nakajima_yuen",now:{cap:"現在の中島公園菖蒲池（2004年撮影）",credit:"撮影：Kinori／Public domain（Wikimedia Commons）",url:"https://commons.wikimedia.org/wiki/File:NakajimaKoenNoIke2004-5.jpg"},name:"中島遊園地",ja:"中島遊園地",year:"1918年刊行（撮影年不明）",src:"『開道五十年記念北海道拓殖写真帖』1918年",pid:966636,lat:43.045193,lng:141.3517,approx:true,desc:"中島公園の菖蒲池で、当時は中島遊園地と呼ばれ、市民が池でボートを漕いでいる。今も夏はボートに乗れる。撮影位置は推定。"},
+{id:"takugin1918",now:{cap:"現在の跡地の北洋大通中心（2011年撮影）",credit:"撮影：Sengoku40／CC BY-SA 3.0（Wikimedia Commons）",url:"https://commons.wikimedia.org/wiki/File:Hokuyouodori_center.jpg"},name:"北海道拓殖銀行（1918年）",ja:"北海道拓殖銀行",year:"1918年刊行（撮影年不明）",src:"『開道五十年記念北海道拓殖写真帖』1918年",pid:966636,lat:43.061562,lng:141.352661,desc:"大通西3丁目の拓殖銀行本店。1936年の写真もこの地図にあり、見比べられる。銀行は1997年に破綻し、跡地は北洋大通センター。"},
+{id:"imai1918",now:{cap:"現在の丸井今井札幌本店（2007年撮影）",credit:"撮影：J o／CC BY-SA 3.0（Wikimedia Commons）",url:"https://commons.wikimedia.org/wiki/File:Marui_Imai_Sapporo_20070603-001.jpg"},name:"今井呉服店",ja:"今井呉服店",year:"1918年刊行（撮影年不明）",src:"『開道五十年記念北海道拓殖写真帖』1918年",pid:966636,lat:43.059418,lng:141.353409,approx:true,desc:"南1条の今井呉服店で、後の丸井今井百貨店。写真ではまだ木造の店構えで、今は同じ場所に丸井今井札幌本店がある。撮影位置は推定。"},
+{id:"hoheikan",now:{cap:"現在の豊平館（2008年撮影）",credit:"撮影：Daigaku2051／Public domain（Wikimedia Commons）",url:"https://commons.wikimedia.org/wiki/File:H%C5%8Dheikan.JPG"},name:"豊平館",ja:"豊平館",year:"1918年刊行（撮影年不明）",src:"『開道五十年記念北海道拓殖写真帖』1918年",pid:966636,lat:43.045589,lng:141.351639,desc:"中島公園内の豊平館で、1880年建築の西洋式ホテル。後に現在の位置へ移築された。青と白の外壁は修復で戻された当初の色で、国の重要文化財。"},
+{id:"gobankan",name:"五番館",ja:"五番館",year:"1918年刊行（撮影年不明）",src:"『開道五十年記念北海道拓殖写真帖』1918年",pid:966636,lat:43.066257,lng:141.351395,approx:true,desc:"北4条西3丁目、札幌駅前の五番館で、北海道最古級の百貨店の一つ。後に西武札幌店となり、2009年に閉店、建物は解体された。撮影位置は推定。"},
+{id:"nishihonganji1918",name:"本派本願寺札幌別院",ja:"本派本願寺札幌別院",year:"1918年刊行（撮影年不明）",src:"『開道五十年記念北海道拓殖写真帖』1918年",pid:966636,lat:43.055225,lng:141.350983,approx:true,desc:"当時南4条西5丁目一帯にあった西本願寺札幌別院で、写真は山門。寺院は後に北3条西19丁目へ移り、跡地はすすきのの都心。撮影位置は推定。"},
+{id:"higashihonganji1918",now:{cap:"現在の東本願寺札幌別院山門（2024年撮影）",credit:"撮影：MIKI Yoshihito／CC BY 2.0（Wikimedia Commons）",url:"https://commons.wikimedia.org/wiki/File:Gate,_Higashi_Hongan-ji_Sapporo_Betsuin_-_Mar_5,_2024.jpg"},name:"大谷派札幌別院",ja:"大谷派札幌別院",year:"1918年刊行（撮影年不明）",src:"『開道五十年記念北海道拓殖写真帖』1918年",pid:966636,lat:43.050758,lng:141.346909,desc:"南7条西8丁目の東本願寺札幌別院。写真は山門で、今も同じ場所にあり、境内に明治初期に移築された旧御堂がある。"},
+{id:"kofukan",name:"軽川温泉・光風館",ja:"軽川温泉 光風館",year:"1918年刊行（撮影年不明）",src:"『開道五十年記念北海道拓殖写真帖』1918年",pid:966636,lat:43.10215,lng:141.245026,approx:true,desc:"現在の手稲区富丘にあった温泉旅館・光風館で、1893年開業。当時は札幌の奥座敷だった。昭和初期に閉館し建物はなく、今は住宅地。撮影位置は推定。"},
+{id:"maeda_nojo",now:{cap:"前田公園に残る赤れんがサイロ（2022年撮影）",credit:"撮影：RJD／CC BY 3.0（Wikimedia Commons）",url:"https://commons.wikimedia.org/wiki/File:Maeda-Park.Sapporo02.JPG"},name:"前田農場",ja:"前田農場",year:"1918年刊行（撮影年不明）",src:"『開道五十年記念北海道拓殖写真帖』1918年",pid:966636,lat:43.129017,lng:141.25531,approx:true,desc:"旧加賀藩前田家が軽川（現在の手稲区前田）で経営した大農場。写真は農場の建物群で、今一帯は住宅地。前田公園に当時の赤れんがサイロが残る。撮影位置は推定。"},
+{id:"kuyakusho1918",now:{cap:"現在の札幌市役所本庁舎（同じ場所）",credit:"撮影：J o／CC BY-SA 3.0（Wikimedia Commons）",url:"https://commons.wikimedia.org/wiki/File:Sapporo-City-Hall-01.jpg"},name:"札幌区役所",ja:"札幌区役所",year:"1918年刊行（撮影年不明）",src:"『開道五十年記念北海道拓殖写真帖』1918年",pid:966636,lat:43.062504,lng:141.353851,desc:"北1条西2丁目、現在の札幌市役所本庁舎がある場所。1909年に区役所がここへ移り、写真は木造2階建ての庁舎。門前を馬に乗った人が通っている。"},
+{id:"tohoku1918",now:{cap:"現在の北海道大学古河記念講堂（1909年竣工の旧林学教室、2016年撮影）",credit:"撮影：Mkuriki／CC BY-SA 4.0（Wikimedia Commons）",url:"https://commons.wikimedia.org/wiki/File:%E5%8C%97%E6%B5%B7%E9%81%93%E5%A4%A7%E5%AD%A6%E5%8F%A4%E6%B2%B3%E8%A8%98%E5%BF%B5%E8%AC%9B%E5%A0%82.jpg"},name:"東北帝国大学農科大学校舎",ja:"東北帝国大学農科大学",year:"1918年刊行（撮影年不明）",src:"『開道五十年記念北海道拓殖写真帖』1918年",pid:966636,lat:43.070446,lng:141.347153,desc:"現在の北海道大学キャンパス、北8条西5丁目一帯。写真は農科大学の校舎で、後に北海道大学となった。"},
+{id:"rinya1918",name:"帝室林野管理局札幌支局",ja:"帝室林野管理局札幌支局",year:"1918年刊行（撮影年不明）",src:"『開道五十年記念北海道拓殖写真帖』1918年",pid:966636,lat:43.064335,lng:141.355316,approx:true,desc:"北2条西1丁目一帯にあった、皇室の林野を管理する官署。今は都心のビル街。撮影位置は推定。"},
+{id:"kotojogakko",name:"庁立札幌高等女学校",ja:"庁立札幌高等女学校",year:"1918年刊行（撮影年不明）",src:"『開道五十年記念北海道拓殖写真帖』1918年",pid:966636,lat:43.06218,lng:141.339539,approx:true,desc:"北2条西11丁目一帯で、現在は市立札幌大通高等学校の近く。後身は北海道札幌北高等学校。撮影位置は推定。"},
+{id:"joshi_shokugyo",now:{cap:"現在の中島公園菖蒲池（2004年撮影）",credit:"撮影：Kinori／Public domain（Wikimedia Commons）",url:"https://commons.wikimedia.org/wiki/File:NakajimaKoenNoIke2004-5.jpg"},name:"区立札幌女子職業学校",ja:"区立札幌女子職業学校",year:"1918年刊行（撮影年不明）",src:"『開道五十年記念北海道拓殖写真帖』1918年",pid:966636,lat:43.045193,lng:141.3517,approx:true,desc:"校舎は中島遊園地（現在の中島公園）の一角にあった。後身は北海道札幌東高等学校で、今は白石区菊水にある。撮影位置は推定。"},
+{id:"hokusei1918",name:"私立北星女学校",ja:"私立北星女学校",year:"1918年刊行（撮影年不明）",src:"『開道五十年記念北海道拓殖写真帖』1918年",pid:966636,lat:43.066715,lng:141.354721,desc:"北4条西1丁目、札幌駅南側一帯。1929年に現在の南4条西17丁目へ移転し、北星学園女子中学高等学校となった。"},
+{id:"shihan1918",name:"庁立札幌師範学校",ja:"庁立札幌師範学校",year:"1918年刊行（撮影年不明）",src:"『開道五十年記念北海道拓殖写真帖』1918年",pid:966636,lat:43.056557,lng:141.334534,approx:true,desc:"南1条西15丁目一帯。後身は北海道教育大学札幌校で、今は北区あいの里にある。撮影位置は推定。"},
+{id:"hokkai_chu",name:"私立北海中学校",ja:"私立北海中学校",year:"1918年刊行（撮影年不明）",src:"『開道五十年記念北海道拓殖写真帖』1918年",pid:966636,lat:43.046745,lng:141.369064,desc:"豊平区旭町4丁目で、現在の北海高等学校も同じ校地にある。1909年にここへ移転し、写真は当時の校舎正門。"},
+{id:"teishin1918",name:"札幌逓信局",ja:"札幌逓信局",year:"1918年刊行（撮影年不明）",src:"『開道五十年記念北海道拓殖写真帖』1918年",pid:966636,lat:43.060799,lng:141.354446,approx:true,desc:"大通西2丁目一帯にあった、郵政と電信を管轄する官署。今は大通公園東側のビル街。撮影位置は推定。"},
+{id:"zeimu1918",name:"札幌税務監督局",ja:"札幌税務監督局",year:"1918年刊行（撮影年不明）",src:"『開道五十年記念北海道拓殖写真帖』1918年",pid:966636,lat:43.059742,lng:141.346634,desc:"大通西7丁目。1902年建築の庁舎は1968年まで使われ、後身の札幌国税局は今大通西10丁目にある。"},
+{id:"bussan_chinretsu",now:{cap:"現在の中島公園菖蒲池（2004年撮影）",credit:"撮影：Kinori／Public domain（Wikimedia Commons）",url:"https://commons.wikimedia.org/wiki/File:NakajimaKoenNoIke2004-5.jpg"},name:"北海道物産陳列場",ja:"北海道物産陳列場",year:"1918年刊行（撮影年不明）",src:"『開道五十年記念北海道拓殖写真帖』1918年",pid:966636,lat:43.045493,lng:141.3517,approx:true,desc:"中島遊園地（現在の中島公園）内に北海道の物産を陳列した建物。1918年の開道五十年博覧会では農業本館として使われ、建物は現存しない。撮影位置は推定。"},
+{id:"dainihon_bakushu",now:{cap:"現在の札幌ビール博物館（同じ場所の赤れんが建築）",credit:"撮影：Adam Jones／CC BY-SA 2.0（Wikimedia Commons）",url:"https://commons.wikimedia.org/wiki/File:Facade_of_Old_Sapporo_Factory_-_Now_Sapporo_Beer_Museum_-_Sapporo_-_Hokkaido_-_Japan_-_01_(47971117886).jpg"},name:"大日本麦酒札幌支店",ja:"大日本麦酒株式会社札幌支店",year:"1918年刊行（撮影年不明）",src:"『開道五十年記念北海道拓殖写真帖』1918年",pid:966636,lat:43.065254,lng:141.361923,desc:"北2条東4丁目、現在の札幌ビール博物館とサッポロファクトリー一帯。写真の遠景は当時のビール工場群。"},
+{id:"teikoku_seima",name:"帝国製麻札幌支店",ja:"帝国製麻株式会社札幌支店",year:"1918年刊行（撮影年不明）",src:"『開道五十年記念北海道拓殖写真帖』1918年",pid:966636,lat:43.070419,lng:141.355667,approx:true,desc:"東区北7条東1丁目一帯の製麻工場の煙突。工場は1963年に閉鎖され、今はマンション街。撮影位置は推定。"},
+{id:"seiko1918",name:"札幌製綱所",ja:"札幌製綱所",year:"1918年刊行（撮影年不明）",src:"『開道五十年記念北海道拓殖写真帖』1918年",pid:966636,lat:43.063847,lng:141.360611,approx:true,desc:"北1条東3丁目一帯（写真帖の説明による）。ロープを作る工場で、今は創成川東岸のビル街。撮影位置は推定。"},
+{id:"takushoku_chokin",now:{cap:"同じ場所にある現在の北海道銀行本店ビル",credit:"撮影：Ozizo／Public domain（Wikimedia Commons）",url:"https://commons.wikimedia.org/wiki/File:Hokkaido_Bank_Main_Office.jpg"},name:"拓殖貯金銀行",ja:"拓殖貯金銀行",year:"1918年刊行（撮影年不明）",src:"『開道五十年記念北海道拓殖写真帖』1918年",pid:966636,lat:43.05975,lng:141.351486,desc:"大通西4丁目1番地で、現在の北海道銀行本店がある場所。写真は石造りの銀行建築で、門前に路面電車の軌道がある。"},
+{id:"akita_bussan",name:"秋田物産館",ja:"秋田物産館",year:"1918年刊行（撮影年不明）",src:"『開道五十年記念北海道拓殖写真帖』1918年",pid:966636,lat:43.05909,lng:141.35321,approx:true,desc:"南1条西3丁目で秋田の物産を売っていた店。今は札幌三越やPARCO一帯の繁華街。撮影位置は推定。"},
+{id:"tanko1918",name:"北海道炭礦札幌支店",ja:"北海道炭礦札幌支店",year:"1918年刊行（撮影年不明）",src:"『開道五十年記念北海道拓殖写真帖』1918年",pid:966636,lat:43.067524,lng:141.351089,approx:true,desc:"北5条西3丁目一帯、札幌駅南口近く。北海道炭礦はかつてここに本社を置き、今は駅前のビル街。撮影位置は推定。"},
+{id:"keisatsu1918",now:{cap:"現在の中央警察署（北1条西5丁目）",credit:"撮影：J o／CC BY-SA 3.0（Wikimedia Commons）",url:"https://commons.wikimedia.org/wiki/File:Sapporo-Chuo-Police-St-01.jpg"},name:"札幌警察署",ja:"札幌警察署",year:"1918年刊行（撮影年不明）",src:"『開道五十年記念北海道拓殖写真帖』1918年",pid:966636,lat:43.062305,lng:141.349228,approx:true,desc:"現在の北海道札幌方面中央警察署は北1条西5丁目にある。当時の庁舎の位置は特定できておらず、写真は平屋の警察署建築。撮影位置は推定。"},
+{id:"suiryoku1918",name:"札幌水力電気",ja:"札幌水力電気株式会社",year:"1918年刊行（撮影年不明）",src:"『開道五十年記念北海道拓殖写真帖』1918年",pid:966636,lat:43.062126,lng:141.359451,approx:true,desc:"大通東2丁目一帯。1908年設立の電力会社で、1926年に王子製紙へ吸収された。今は創成川東岸のビル街。撮影位置は推定。"},
+{id:"shogyo_kaigisho",now:{cap:"現在の北海道経済センター（札幌商工会議所が入る、同じ街区）",credit:"撮影：RJD／CC BY 3.0（Wikimedia Commons）",url:"https://commons.wikimedia.org/wiki/File:Hokkaido-Keizai-Center01.JPG"},name:"札幌商業会議所",ja:"札幌商業会議所",year:"1918年刊行（撮影年不明）",src:"『開道五十年記念北海道拓殖写真帖』1918年",pid:966636,lat:43.062804,lng:141.353851,desc:"北1条西2丁目で、現在の札幌商工会議所も同じ街区の北海道経済センター内にある。写真は1906年設立当時の建物。"},
+{id:"arai_byoin",name:"札幌荒井病院",ja:"札幌荒井病院",year:"1918年刊行（撮影年不明）",src:"『開道五十年記念北海道拓殖写真帖』1918年",pid:966636,lat:43.059532,lng:141.356552,approx:true,desc:"南1条西1丁目一帯、創成川西岸。今は都心のビル街で、病院は現存しない。撮影位置は推定。"},
+{id:"taniguchi_ganka",name:"谷口眼科病院",ja:"谷口眼科病院",year:"1918年刊行（撮影年不明）",src:"『開道五十年記念北海道拓殖写真帖』1918年",pid:966636,lat:43.062832,lng:141.355698,approx:true,desc:"北1条西1丁目一帯（北2条西1丁目とする資料もある）。木造洋風の眼科病院で、今は都心のビル街。撮影位置は推定。"},
+{id:"komusho1918",name:"札幌鑛務署",ja:"札幌鑛務署",year:"1918年刊行（撮影年不明）",src:"『開道五十年記念北海道拓殖写真帖』1918年",pid:966636,lat:43.068108,lng:141.347748,approx:true,desc:"北区北6条西5丁目一帯、札幌駅北側にあった鉱山を管轄する官署。1922年に移転し、今は駅北側の商業地。撮影位置は推定。"},
+{id:"rennyu1918",name:"札幌煉乳場",ja:"札幌煉乳場",year:"1918年刊行（撮影年不明）",src:"『開道五十年記念北海道拓殖写真帖』1918年",pid:966636,lat:43.054581,lng:141.37088,approx:true,desc:"豊平区豊平1条3丁目一帯にあった、1910年創業の煉乳工場。今は豊平川西岸の住宅地。撮影位置は推定。"},
+{id:"chuoji1918",now:{cap:"現在の中央寺（同じ場所）",credit:"撮影：かもめ艦長／CC BY-SA 4.0（Wikimedia Commons）",url:"https://commons.wikimedia.org/wiki/File:Chuoji.jpg"},name:"札幌中央寺",ja:"札幌中央寺",year:"1918年刊行（撮影年不明）",src:"『開道五十年記念北海道拓殖写真帖』1918年",pid:966636,lat:43.053303,lng:141.356354,desc:"南6条西2丁目の曹洞宗・中央寺は今も同じ場所にある。写真は寺院の山門と本堂。"},
+{id:"keioji1918",now:{cap:"現在の経王寺（同じ場所）",credit:"撮影：かもめ艦長／CC BY 2.5（Wikimedia Commons）",url:"https://commons.wikimedia.org/wiki/File:Keiooji_sapporo01.jpg"},name:"札幌経王寺",ja:"札幌経王寺",year:"1918年刊行（撮影年不明）",src:"『開道五十年記念北海道拓殖写真帖』1918年",pid:966636,lat:43.051559,lng:141.36911,desc:"豊平区豊平4条3丁目の日蓮宗・経王寺は今も同じ場所にある。写真は山門から参道を望んだ景色。"},
+{id:"mita_kayaku",name:"札幌三田火薬販売店",ja:"札幌三田火薬販売店",year:"1918年刊行（撮影年不明）",src:"『開道五十年記念北海道拓殖写真帖』1918年",pid:966636,lat:43.05888,lng:141.351654,approx:true,desc:"南1条西4丁目一帯で火薬や鉱山用品を売っていた三田商店札幌支店。今は狸小路北側のビル街。撮影位置は推定。"},
+{id:"kanaiwa1918",name:"金岩商店",ja:"金岩商店",year:"1918年刊行（撮影年不明）",src:"『開道五十年記念北海道拓殖写真帖』1918年",pid:966636,lat:43.060757,lng:141.360626,approx:true,desc:"南1条東3丁目一帯（写真帖の説明による）で、鉄工と農具を扱う商店。今は創成川東岸のビル街。撮影位置は推定。"},
+{id:"kogyo_bunseki",name:"札幌鉱業分析事務所",ja:"札幌鉱業分析事務所",year:"1918年刊行（撮影年不明）",src:"『開道五十年記念北海道拓殖写真帖』1918年",pid:966636,lat:43.065308,lng:141.353302,approx:true,desc:"北3条西2丁目の角（写真帖の説明による）で、鉱石を分析する事務所。今は札幌駅前のビル街。撮影位置は推定。"},
+{id:"hokuto_shika",name:"北斗歯科医院",ja:"北斗歯科医院",year:"1918年刊行（撮影年不明）",src:"『開道五十年記念北海道拓殖写真帖』1918年",pid:966636,lat:43.054348,lng:141.352844,approx:true,desc:"南5条西4丁目一帯（写真帖の説明による）、すすきのの街区。今はすすきのの飲食街で、医院は現存しない。撮影位置は推定。"},
+{id:"okuda_byoin",name:"奥田病院",ja:"奥田病院",year:"1918年刊行（撮影年不明）",src:"『開道五十年記念北海道拓殖写真帖』1918年",pid:966636,lat:43.059155,lng:141.358017,approx:true,desc:"南2条東1丁目一帯、創成川東岸。今はバスセンター南側のビル街で、医院は現存しない。撮影位置は推定。"},
+{id:"tokoen1918",name:"東皐園",ja:"東皐園",year:"1918年刊行（撮影年不明）",src:"『開道五十年記念北海道拓殖写真帖』1918年",pid:966636,lat:43.076134,lng:141.354095,approx:true,desc:"北区北10〜13条東1〜2丁目一帯の庭園で、1878年開園。園内に勧請された札幌諏訪神社は今も北12条東1丁目にある。撮影位置は推定。"},
+{id:"kumin_byoin",now:{cap:"後身の市立札幌病院（北11条西13丁目、2014年撮影）",credit:"撮影：禁樹なずな／CC BY-SA 4.0（Wikimedia Commons）",url:"https://commons.wikimedia.org/wiki/File:Sapporo_City_General_Hospital.JPG"},name:"区立札幌病院",ja:"区立札幌病院",year:"1918年刊行（撮影年不明）",src:"『開道五十年記念北海道拓殖写真帖』1918年",pid:966636,lat:43.061306,lng:141.344513,desc:"北1条西8丁目にあった市立札幌病院の前身で、1995年までここにあった。今の市立札幌病院は北11条西13丁目。"},
+{id:"kano_shashin",name:"鹿野写真館",ja:"鹿野写真館",year:"1918年刊行（撮影年不明）",src:"『開道五十年記念北海道拓殖写真帖』1918年",pid:966636,lat:43.056744,lng:141.35553,approx:true,desc:"南3条西2丁目5番地（写真帖の説明による）、狸小路2丁目南側の写真館。今は狸小路商店街一帯。撮影位置は推定。"},
+{id:"hokkai_kotojo",name:"私立北海高等女学校",ja:"私立北海高等女学校",year:"1918年刊行（撮影年不明）",src:"『開道五十年記念北海道拓殖写真帖』1918年",pid:966636,lat:43.052521,lng:141.348434,approx:true,desc:"南6条西7丁目一帯の旧校地で、前景は鉄道。後身は札幌大谷中学高等学校で、今は東区北16条東9丁目にある。撮影位置は推定。"},
+{id:"sekijuji1918",name:"日本赤十字社北海道支部",ja:"日本赤十字社北海道支部",year:"1918年刊行（撮影年不明）",src:"『開道五十年記念北海道拓殖写真帖』1918年",pid:966636,lat:43.061985,lng:141.349289,desc:"北1条西5丁目で、日本赤十字社北海道支部は今も同じ住所にある。建物は2009年完成の新会館。"},
+{id:"hayashi_shika",name:"林歯科医院",ja:"林歯科医院",year:"1918年刊行（撮影年不明）",src:"『開道五十年記念北海道拓殖写真帖』1918年",pid:966636,lat:43.056141,lng:141.357437,approx:true,desc:"南4条西1丁目一帯（写真帖の説明による）。木造洋風の歯科医院で、今は都心のビル街。撮影位置は推定。"},
+{id:"teikoku_seimei",name:"帝国生命保険札幌支店",ja:"帝国生命保険株式会社札幌支店",year:"1918年刊行（撮影年不明）",src:"『開道五十年記念北海道拓殖写真帖』1918年",pid:966636,lat:43.059442,lng:141.346634,approx:true,desc:"大通西7丁目一帯。帝国生命の後身は朝日生命で、札幌支社は今大通西8丁目にある。撮影位置は推定。"},
+{id:"honda_shoten",name:"本多商店札幌支店",ja:"本多商店札幌支店",year:"1918年刊行（撮影年不明）",src:"『開道五十年記念北海道拓殖写真帖』1918年",pid:966636,lat:43.065608,lng:141.353302,approx:true,desc:"北3条西2丁目の角（写真帖の説明による）で、鉱山用品を売っていた商店。今は札幌駅前のビル街。撮影位置は推定。"}
+];
+var map=new maplibregl.Map({container:"map",
+ style:{version:8,sources:{osm:{type:"raster",tiles:["https://tile.openstreetmap.org/{z}/{x}/{y}.png"],
+ tileSize:256,attribution:"© OpenStreetMap contributors"}},layers:[{id:"osm",type:"raster",source:"osm"}]},
+ center:[142.2,43.05],zoom:7});
+map.addControl(new maplibregl.NavigationControl({showCompass:false}),"top-right");
+function eraOf(p){var m=(p.year||"").match(/\d{4}/);var y=m?parseInt(m[0],10):0;
+ return y<=1911?"meiji":(y<=1926?"taisho":"showa");}
+var bounds=new maplibregl.LngLatBounds();
+PLACES.forEach(function(p,i){
+ p.era=eraOf(p);
+ bounds.extend([p.lng,p.lat]);
+ var el=document.createElement("button");el.className="pin";el.dataset.era=p.era;el.textContent="懐";el.setAttribute("aria-label",p.name);
+ el.addEventListener("click",function(){zoomThenOpen(p);});
+ new maplibregl.Marker({element:el}).setLngLat([p.lng,p.lat]).addTo(map);
+ var card=document.createElement("div");card.className="card";card.dataset.era=p.era;
+ card.innerHTML='<img src="/assets/retro/'+p.id+'.webp" alt="'+p.name+'" loading="lazy">'+
+  '<div class="meta"><h2>'+p.name+'</h2><div class="yr">'+p.year+'</div>'+
+  '<div class="src">出典：'+p.src+'</div></div>';
+ card.addEventListener("click",function(){zoomThenOpen(p);});
+ document.getElementById("list").appendChild(card);
+});
+map.fitBounds(bounds,{padding:{top:90,bottom:window.innerHeight*0.46,left:50,right:50}});
+(function(){var eras=[["all","全部"],["meiji","明治"],["taisho","大正"],["showa","昭和"]];
+ var bar=document.getElementById("erabar");
+ eras.forEach(function(e){var n=e[0]==="all"?PLACES.length:PLACES.filter(function(p){return p.era===e[0];}).length;
+  var b=document.createElement("button");b.innerHTML=e[1]+'<span class="n">'+n+'</span>';
+  if(e[0]==="all")b.className="on";
+  b.addEventListener("click",function(){
+   bar.querySelectorAll("button").forEach(function(x){x.classList.remove("on");});
+   b.classList.add("on");
+   document.querySelectorAll(".pin,.card").forEach(function(el){
+    el.style.display=(e[0]==="all"||el.dataset.era===e[0])?"":"none";});
+  });
+  bar.appendChild(b);});})();
+var detail=document.getElementById("detail"),detailbox=document.getElementById("detailbox");
+function zoomThenOpen(p){
+ map.flyTo({center:[p.lng,p.lat],zoom:Math.max(map.getZoom(),17.5),duration:1900,essential:true});
+ var done=false;function fin(){if(done)return;done=true;openDetail(p);}
+ map.once("moveend",fin);setTimeout(fin,2150);
+}
+function openDetail(p){
+ var topImg=p.now?'<div class="ba" id="ba"><img src="/assets/retro/'+p.id+'-now.webp" alt="'+p.now.cap+'">'+
+  '<img class="ba-old" src="/assets/retro/'+p.id+'.webp" alt="'+p.name+'">'+
+  '<span class="ba-lab ba-lab-l">昔</span><span class="ba-lab ba-lab-r">現在</span>'+
+  '<div class="ba-line"></div><div class="ba-knob">⇔</div></div>'
+  :'<img src="/assets/retro/'+p.id+'.webp" alt="'+p.name+'">';
+ detailbox.innerHTML='<button class="closebtn" id="closebtn" aria-label="閉じる">×</button>'+topImg+
+  '<h2>'+p.name+'</h2>'+(p.ja&&p.ja!==p.name?'<div class="ja">原題：'+p.ja+'</div>':'')+
+  '<span class="yr">'+p.year+'</span>'+
+  '<p class="desc">'+p.desc+'</p>'+
+  (p.now?'<div class="nowhead">現在（上の写真を左右にドラッグして比較）</div>'+
+   '<div class="nowcap">'+p.now.cap+'<br>'+p.now.credit+
+   ' <a href="'+p.now.url+'" target="_blank" rel="noopener">出典ページ →</a></div>':'')+
+  '<div class="src">出典：'+p.src+'<br>国立国会図書館（保護期間満了）'+
+  (p.srclink?' <a href="'+p.srclink+'" target="_blank" rel="noopener">電子展示会ページ →</a>':'')+
+  ' <a href="https://dl.ndl.go.jp/pid/'+p.pid+'" target="_blank" rel="noopener">資料ページ →</a></div>';
+ detail.classList.add("open");
+ document.getElementById("closebtn").addEventListener("click",closeDetail);
+ var ba=document.getElementById("ba");
+ if(ba){var drag=false;
+  function setPos(e){var r=ba.getBoundingClientRect();
+   var x=(e.clientX-r.left)/r.width*100;x=Math.max(0,Math.min(100,x));
+   ba.style.setProperty("--pos",x+"%");}
+  ba.addEventListener("pointerdown",function(e){drag=true;ba.setPointerCapture(e.pointerId);setPos(e);});
+  ba.addEventListener("pointermove",function(e){if(drag)setPos(e);});
+  ba.addEventListener("pointerup",function(){drag=false;});
+  ba.addEventListener("pointercancel",function(){drag=false;});}
+}
+function closeDetail(){detail.classList.remove("open");}
+detail.addEventListener("click",function(e){if(e.target===detail)closeDetail();});
+</script>
+</body>
+</html>
