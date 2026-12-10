@@ -6,6 +6,10 @@
 (function(){
 'use strict';
 var CFG=window.UG_CFG||{}, S=Object.assign({},CFG.strings||{},CFG), qp=new URLSearchParams(location.search);
+if(!S.gallery500)S.gallery500=CFG.lang==='ja'?'500m美術館':'500m美術館';
+if(!S.busConc)S.busConc=CFG.lang==='ja'?'バスセンター前駅':'巴士中心前站';
+if(!S.stBusCenter)S.stBusCenter=S.busConc;
+for(var bci=1;bci<=10;bci++)if(!S['BC'+bci])S['BC'+bci]=(CFG.lang==='ja'?'バスセンター':'巴士中心')+bci;
 if(!S.tohoConc)S.tohoConc=CFG.lang==='ja'?'東豊線さっぽろ駅':'東豐線 札幌站';
 if(!S.sapporoConc)S.sapporoConc=S.stSapporo||(CFG.lang==='ja'?'さっぽろ駅':'札幌站（地鐵）');
 var IS_PHONE=innerWidth<700||(innerWidth<1100&&matchMedia('(pointer:coarse)').matches);
@@ -68,11 +72,18 @@ Object.keys(N).forEach(function(k){N[k]=ugRemap(N[k][0],N[k][1]);});
 // Nishi-1 and Nishi-2 (260 m east of Ekimae-dori on the road data).
 // Local frame: x = 100 + metres east of Ekimae-dori, z = 380.5 + s.
 N.p13=[233,-745];N.toho=[360,-747.5];N.toho22=[360,-639.5];
+// Bus Center-mae (Tozai Line), official station map: from the east end of
+// Aurora Town the 500m Bijutsukan passage runs under the Sosei River to the
+// station concourse under Odori-higashi (s=-524 on the road data), which
+// runs east from Higashi 1 to Higashi 6 (blocks measured on the road data:
+// Higashi 1 a 430-558, 2 558-687, 3 687-816, 4 816-945, 5 945-1074, 6 1074-1201).
+N.bcW=[540,-143.5];N.bcSta=[850,-143.5];N.bcE=[1210,-143.5];
 
 var EDGES=[['jr','apia'],['apia','sapporoSta'],['sapporoSta','k3'],['k3','k2'],['k2','k1'],
  ['k1','odori'],['odori','odoriW'],['odori','aurora3'],['aurora3','aurora2'],['aurora2','aurora1'],
  ['odori','nan1'],['nan1','nan2'],['nan2','tanuki'],['tanuki','nan3'],['nan3','susukino'],
- ['sapporoSta','p13'],['p13','toho'],['toho','toho22']];
+ ['sapporoSta','p13'],['p13','toho'],['toho','toho22'],
+ ['aurora1','bcW'],['bcW','bcSta'],['bcSta','bcE']];
 // South of Susukino there is NO underground walkway (official: Chi-ka-ho
 // Sapporo St-Odori, Pole Town Odori-Susukino). The Namboku subway line is
 // drawn separately, as a thin green dashed line, never as a walkway.
@@ -108,8 +119,9 @@ function exitPointOf(dest){return dest._exit?[dest._exit.x,dest._exit.z]:(dest._
 // hotels whose own directions name a Sapporo-station exit we know: walk
 // to that exit (Toho concourse etc.) instead of surfacing on Ekimae-dori
 function bindSapporoExits(){DESTS.forEach(function(d){
- var m=/さっぽろ駅(\d+)番出口/.exec(d.exJa||''),cand=[];
+ var m=/さっぽろ駅(\d+)番出口/.exec(d.exJa||''),mb=/バスセンター前駅(\d+)番出口/.exec(d.exJa||''),cand=[];
  if(m)cand=EXITS.filter(function(ex){return ex[2]==='SP'+m[1];});
+ else if(mb)cand=EXITS.filter(function(ex){return ex[2]==='BC'+mb[1];});
  else if(/さっぽろ駅（東豊線）/.test(d.exJa||''))cand=EXITS.filter(function(ex){return /^SP2[123]$/.test(ex[2]);});
  if(!cand.length)return;
  cand.sort(function(a,b){var A=ugW(a),B=ugW(b);
@@ -121,6 +133,7 @@ var SEG_NAME={ // segment label key by edge
  'aurora3-aurora2':'aurora','aurora2-aurora1':'aurora','odori-nan1':'pole','nan1-nan2':'pole',
  'nan2-tanuki':'pole','tanuki-nan3':'pole','nan3-susukino':'pole',
  'sapporoSta-p13':'tohoConc','p13-toho':'tohoConc','toho-toho22':'tohoConc',
+ 'aurora1-bcW':'gallery500','bcW-bcSta':'busConc','bcSta-bcE':'busConc',
  };
 function adj(){var a={};EDGES.forEach(function(e){
  var d=Math.hypot(N[e[0]][0]-N[e[1]][0],N[e[0]][1]-N[e[1]][1]);
@@ -154,7 +167,12 @@ EXITS.forEach(function(ex){var r=ugRemap(ex[0],ex[1]);ex[0]=r[0];ex[1]=r[1];});
 // 23 Kita-4 Nishi-1 (east side of the Toho concourse).
 EXITS=EXITS.filter(function(ex){return !/^SP/.test(ex[2]);}).concat([
  [233,-764.5,'SP13','p13'],[313,-729.5,'SP24','toho'],[370,-719.5,'SP21','toho'],
- [370,-639.5,'SP22','toho22'],[370,-789.5,'SP23','toho']]);
+ [370,-639.5,'SP22','toho22'],[370,-789.5,'SP23','toho'],
+ // Bus Center-mae exits by address block: north side = Odori-higashi,
+ // south side = Minami 1 Higashi (local x = 100 + metres east of Ekimae-dori)
+ [570,-133.5,'BC1','bcW'],[620,-153.5,'BC2','bcW'],[690,-133.5,'BC3','bcW'],[800,-133.5,'BC4','bcSta'],
+ [740,-153.5,'BC5','bcSta'],[880,-133.5,'BC6','bcSta'],[940,-133.5,'BC7','bcSta'],[1000,-153.5,'BC8','bcSta'],
+ [1100,-133.5,'BC9','bcE'],[1210,-153.5,'BC10','bcE']]);
 var CHIKAHO_EXITS=[
  {n:1,y:590,side:1,ja:'大同生命ビル miredo',zh:'大同生命大樓 miredo'},
  {n:2,y:690,side:-1,ja:'北3条広場・道庁',zh:'北3條廣場・道廳'},
@@ -174,7 +192,7 @@ var CHIKAHO_EXITS=[
 // (sidewalk, about 14 m off the street centre), not the old guesses.
 EXITS.forEach(function(ex){var m=/^C(\d+)$/.exec(ex[2]);if(!m)return;
  CHIKAHO_EXITS.forEach(function(c){if(c.n===+m[1]){ex[0]=100+c.side*14;ex[1]=chikahoZ(c.y);}});});
-var STATIONS=[['jr','stJR'],['sapporoSta','stSapporo'],['odori','stOdori'],['susukino','stSusukino'],['hosui','stHosui'],['nakajima','stNakajima']];
+var STATIONS=[['jr','stJR'],['sapporoSta','stSapporo'],['odori','stOdori'],['susukino','stSusukino'],['hosui','stHosui'],['nakajima','stNakajima'],['bcSta','stBusCenter']];
 var FACILITY_LABELS=[ // [x,y,z,text] shown only when zoomed in; real positions
  [94,44,27,'PARCO'],[83,50,-44,'三越'],[245,52,-74,'丸井今井'],
  [124,120,152,'moyuk SAPPORO'],[-40,22,145,'狸小路商店街'],
@@ -331,6 +349,7 @@ var DESTS=[
  {id:'maki',area:'nakajima',node:'nakajima',pos:[-241,1778],addr:'南13条西7丁目1-20',exJa:'幌平橋駅方面',exZh:'幌平橋站方向',wJa:'徒歩分は公式記載なし',wZh:'官方未載步行分鐘'},
  {id:'tanukikoji',area:'spot',node:'tanuki',pos:[-40,145],addr:'',exJa:'ポールタウン狸小路4丁目出口',exZh:'Pole Town狸小路4丁目出口',wJa:'上がればアーケード',wZh:'上去就是拱廊商店街'},
  {id:'odoripark',area:'spot',node:'odori',pos:[65,-224],addr:'大通公園西3丁目',exJa:'大通駅5番出口から大通公園西3丁目',exZh:'從大通站5號出口到大通公園西3丁目',wJa:'上がれば噴水',wZh:'上去就是噴水池'},
+ {id:'busTerminal',area:'spot',node:'bcW',pos:[485,-283],addr:'大通東1丁目',exJa:'バスセンター前駅2番出口',exZh:'巴士中心前站2號出口',wJa:'上がれば中央バス札幌ターミナル',wZh:'上去就是中央巴士札幌總站'},
  {id:'tvtower',area:'spot',node:'aurora1',pos:[358,-230],addr:'',exJa:'オーロラタウン東端・大通公園1丁目',exZh:'Aurora Town東端・大通公園1丁目',wJa:'上がればテレビ塔',wZh:'上去就是電視塔'},
  {id:'nakajimapark',area:'spot',node:'nakajima',pos:[180,1230],addr:'中島公園',exJa:'中島公園駅',exZh:'中島公園站',wJa:'上がれば公園',wZh:'上去就是公園'}
 ];
@@ -1591,9 +1610,12 @@ function tryFillBuildings(){
   if(cx>-520&&cx<-160&&cz>-720&&cz<-400)return;          // Akarenga garden
   if(inSusuFoot(cx,cz,2))return;                          // hand-built corners
   if(inHotelPerm(cx,cz))return;                           // permanent hotels
-  if(roadClearance(cx,cz)<-1.5)return;                    // centred on a road
+  // Chuo Bus Sapporo Terminal (Odori Higashi 1): buses drive through its
+  // ground floor, so OSM has a lane under it. It is a real building.
+  var busTerm=Math.hypot(cx-485,cz+283)<12;
+  if(roadClearance(cx,cz)<-1.5&&!busTerm)return;                    // centred on a road
   for(var vi=0;vi<poly.length;vi++)
-   if(roadClearance(poly[vi][0],poly[vi][1])<-5)return;  // corner deep in a road
+   if(!busTerm&&roadClearance(poly[vi][0],poly[vi][1])<-5)return;  // corner deep in a road
   var gx=Math.floor((cx+1500)/25),gz=Math.floor((cz+1500)/25);
   if(gx>=0&&gx<120&&gz>=0&&gz<120&&plateauOcc[gz*120+gx]>60)return; // PLATEAU here
   var h=Math.max(4,Math.min(90,b.h||12));
@@ -6265,6 +6287,8 @@ var SEG_STYLE={
  sapporoConc:{half:15,wall:'#ece8df',floorA:'#d9d1bf',floorB:'#cfc6b2',ceil:'#e8e5de',shop:0,chikaho:1,stn:1,sign:['#2f6f9e','#3e8a6a','#c89a2a']},
  chikaho:{half:10,wall:'#ebe3d4',floorA:'#c9bfae',floorB:'#c1b6a4',ceil:'#ddd5c6',shop:0,chikaho:1,sign:['#2f6f9e','#c8553a','#3e8a6a','#c89a2a','#7a5a9e']},
  aurora:{half:6.5,wall:'#54483a',floorA:'#97836a',floorB:'#7a6852',ceil:'#2e2a24',shop:1,sign:['#b85a30','#386e7a','#c09a30','#6e8a4e']},
+ gallery500:{half:4.5,wall:'#ebe8e2',floorA:'#cfc9bf',floorB:'#c5beb3',ceil:'#d9d5cd',shop:0,sign:['#8a3b2a','#3a3a3a']},
+ busConc:{half:5.5,wall:'#ece6ec',floorA:'#d9d0d8',floorB:'#cec4cd',ceil:'#ddd8df',shop:0,sign:['#e8862e','#e8862e','#c89a2a']},
  tohoConc:{half:5,wall:'#e6e4df',floorA:'#cfcac0',floorB:'#c3bdb2',ceil:'#dcdad4',shop:0,sign:['#2a8fc8','#2a8fc8','#c89a2a']},
  pole:{half:5.5,wall:'#4c4238',floorA:'#8f7c62',floorB:'#71614c',ceil:'#2a2622',shop:1,sign:['#c04a3a','#2e7a8e','#c8a028','#5e8e5e','#7a5a9e']},
  odoriSta:{half:8,wall:'#46505a',floorA:'#8a929a',floorB:'#6e767e',ceil:'#2c3238',shop:0,sign:['#3e6e9e']},
@@ -7734,6 +7758,13 @@ function drawRoute(startKey,dest){
   pts=pts.concat([[dest._exit.x,dest._exit.z]]);
   segKey.push(segKey[segKey.length-1]||'chikaho');
   r.meters+=Math.round(Math.hypot(dest._exit.x-lp[0],dest._exit.z-lp[1]));}
+ // a named station exit some way along the concourse (Bus Center-mae):
+ // carry the passage on to it instead of walking the last stretch outside
+ if(!dest._exit&&dest._spExit){var lq=pts[pts.length-1],ex2=dest._spExit;
+  if(Math.abs(ex2[0]-lq[0])>12){
+   pts=pts.concat([[ex2[0],lq[1]]]);
+   segKey.push(/^bc/.test(dest.node)?'busConc':(segKey[segKey.length-1]||'chikaho'));
+   r.meters+=Math.round(Math.abs(ex2[0]-lq[0]));}}
  var dense=subdivide(pts,22);
  var segTags=dense.map(function(p){
   var best='chikaho',bd=1e18;
