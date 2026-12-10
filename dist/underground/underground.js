@@ -902,13 +902,15 @@ function osmPolygon(pts,color,op,y,order){
  var pts=[[259,-1068],[281,-945],[304,-822],[334,-659],[355,-551],
   [359,-531],[376,-437],[389,-367],[404,-291],[408,-272],[419,-220],
   [443,-92],[474,83],[489,169],[509,282],[542,467],[562,573]];
- function strip(width,y,color,op,order){
+ function strip(width,y,color,op,order,off){
+  off=off||0;
   var pos=[],idx=[];
   for(var i=0;i<pts.length;i++){
    var p=pts[i],q=pts[Math.min(i+1,pts.length-1)],o=pts[Math.max(i-1,0)];
    var dx=q[0]-o[0],dz=q[1]-o[1],ln=Math.hypot(dx,dz)||1;
-   var nx=-dz/ln*width/2,nz=dx/ln*width/2;
-   pos.push(p[0]+nx,y,p[1]+nz,p[0]-nx,y,p[1]-nz);
+   var ux=-dz/ln,uz=dx/ln,nx=ux*width/2,nz=uz*width/2;
+   var cx=p[0]+ux*off,cz=p[1]+uz*off;
+   pos.push(cx+nx,y,cz+nz,cx-nx,y,cz-nz);
    if(i>0){var v=(i-1)*2;idx.push(v,v+1,v+2,v+1,v+3,v+2);}}
   var geo=new THREE.BufferGeometry();
   geo.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));
@@ -916,10 +918,23 @@ function osmPolygon(pts,color,op,y,order){
   var m=new THREE.Mesh(geo,new THREE.MeshBasicMaterial({color:color,
    transparent:true,opacity:op,depthWrite:false,side:THREE.DoubleSide}));
   m.renderOrder=order;scene.add(m);return m;}
- strip(30,0.55,0x8a8a6a,0.92,5);       // green banks / promenade ground
- strip(23,0.75,0xdfe8f0,0.92,5);      // snow-cleared promenades
- strip(7,0.95,0x23485e,0.97,6);       // water (real width about 10m)
- strip(3.5,1.1,0x3a6a86,0.9,6);         // lighter centre flow
+ // Real cross-section (Soseigawa Park works): 56.82m in total --
+ // sidewalk 4.5 + roadway 9.0 + park 29.82 + roadway 9.0 + sidewalk
+ // 4.5. Building faces sit about 28.4m from the river centre. The
+ // roadways and sidewalks are drawn explicitly so the gap between
+ // the buildings and the park reads at overview distance; without
+ // them the tall bank-side buildings looked as if they stood on
+ // the river.
+ [-1,1].forEach(function(sd){
+  strip(4.5,0.35,0xb9c6d4,0.98,4,sd*26.2);   // sidewalks (packed snow)
+  strip(9.0,0.5,0x141a22,0.99,4,sd*19.4);    // roadways (asphalt)
+  strip(0.5,0.62,0xe8eef4,0.9,5,sd*15.2);    // kerb lines at park edge
+  strip(0.4,0.62,0xd8e2ec,0.75,5,sd*23.6);   // outer edge lines
+ });
+ strip(29.82,0.55,0x5c6e52,0.96,5);    // park ground (grass under snow)
+ strip(12,0.75,0x7c848c,0.96,5);       // stone embankment walls
+ strip(10,0.95,0x1e4258,0.98,6);       // water (about 10m wide)
+ strip(5,1.1,0x356a86,0.9,6);          // lighter centre flow
  // bridges where avenues cross the river
  // real bridges from OSM (北五条橋・北四条橋・北三条橋・北二条橋・
  // 北大通橋・南大通橋・創成橋・南二条橋・南三条橋・月寒通・南五条橋・鴨江橋)
@@ -965,34 +980,34 @@ function osmPolygon(pts,color,op,y,order){
   var nx=Math.cos(ra),nz=-Math.sin(ra);
   [-1,1].forEach(function(sd){
    // promenade paving + stone wall down to the water + railing
-   batchAdd('box',paveMat,6,null,rx+nx*sd*11,1.45,pz+nz*sd*11,13.5,1.1,14.5,0,ra,0);
-   batchAdd('box',wallMat,7,null,rx+nx*sd*6.2,1.0,pz+nz*sd*6.2,1.8,3.0,14.5,0,ra,0);
-   batchAdd('box',railMat,7,null,rx+nx*sd*7.4,3.4,pz+nz*sd*7.4,0.6,0.6,14.5,0,ra,0);
-   batchAdd('box',lilacMat,7,null,rx+nx*sd*17.8,2.4,pz+nz*sd*17.8,3.2,3.8,14.5,0,ra,0);
+   batchAdd('box',paveMat,6,null,rx+nx*sd*10,1.45,pz+nz*sd*10,9.8,1.1,14.5,0,ra,0);
+   batchAdd('box',wallMat,7,null,rx+nx*sd*5.6,1.0,pz+nz*sd*5.6,1.6,3.0,14.5,0,ra,0);
+   batchAdd('box',railMat,7,null,rx+nx*sd*6.8,3.4,pz+nz*sd*6.8,0.6,0.6,14.5,0,ra,0);
+   batchAdd('box',lilacMat,7,null,rx+nx*sd*13.8,2.4,pz+nz*sd*13.8,2.2,3.8,14.5,0,ra,0);
    if(((pz+405)/14)%2===0)
-    batchAdd('box',railMat,6,null,rx+nx*sd*7.4,2.2,pz+nz*sd*7.4,0.4,1.6,0.4,0,ra,0);
+    batchAdd('box',railMat,6,null,rx+nx*sd*6.8,2.2,pz+nz*sd*6.8,0.4,1.6,0.4,0,ra,0);
    // lilac shrubs + snow caps along the outer edge
    if(((pz+405)/14)%3===0){
-    batchAdd('ico',lilacMat,7,null,rx+nx*sd*15.5,3.2,pz+nz*sd*15.5,4.4,3.0,4.4);
-    batchAdd('ico',_snowCapMat,6,null,rx+nx*sd*15.5,4.4,pz+nz*sd*15.5,2.6,1.0,2.6);}
+    batchAdd('ico',lilacMat,7,null,rx+nx*sd*12.6,3.2,pz+nz*sd*12.6,3.6,3.0,3.6);
+    batchAdd('ico',_snowCapMat,6,null,rx+nx*sd*12.6,4.4,pz+nz*sd*12.6,2.2,1.0,2.2);}
    // benches facing the water, lamps between them
    if(((pz+405)/14)%6===2)
-    batchAdd('box',benchMat,7,null,rx+nx*sd*12.5,2.3,pz+nz*sd*12.5,2.8,1.2,8.0,0,ra,0);
+    batchAdd('box',benchMat,7,null,rx+nx*sd*11,2.3,pz+nz*sd*11,2.8,1.2,8.0,0,ra,0);
    if(((pz+405)/14)%6===5){
-    batchAdd('box',railMat,6,null,rx+nx*sd*14,5.2,pz+nz*sd*14,0.45,7.5,0.45);
-    batchAdd('sph86',lampMat2,8,null,rx+nx*sd*14,9.4,pz+nz*sd*14,2.4,2.4,2.4);}});}
+    batchAdd('box',railMat,6,null,rx+nx*sd*13,5.2,pz+nz*sd*13,0.45,7.5,0.45);
+    batchAdd('sph86',lampMat2,8,null,rx+nx*sd*13,9.4,pz+nz*sd*13,2.4,2.4,2.4);}});}
  // spruce rows on both banks inside the park: bare winter branches
  // alone vanish at overview distance, the dark crowns mark the park
  for(var tz=-392;tz<=292;tz+=28){
   var tp=riverAt(tz),tnx=Math.cos(tp[1]),tnz=-Math.sin(tp[1]);
   [-1,1].forEach(function(sd){
-   winterTree(scene,tp[0]+tnx*sd*15,tz+tnz*sd*15,
+   winterTree(scene,tp[0]+tnx*sd*12.4,tz+tnz*sd*12.4,
     11+((tz/28+sd+40)%4),tz*3+sd*17,true);});}
  // block sculptures / monuments (official park map, by block):
  // abstract stone forms, no invented detail
  function sculpture(z,sd,h,mat){
   var rp=riverAt(z),nx=Math.cos(rp[1]),nz=-Math.sin(rp[1]);
-  var x=rp[0]+nx*sd*12.5,zz=z+nz*sd*12.5;
+  var x=rp[0]+nx*sd*11,zz=z+nz*sd*11;
   batchAdd('box',wallMat,6,null,x,1.7,zz,4.5,1.0,4.5,0,rp[1],0);
   batchAdd('ico',mat||wallMat,6,null,x,2.2+h/2,zz,3.4,h/2,3.4);}
  sculpture(250,-1,4.5);          // SASABUNE / invisible bridge, Minami 3-4
@@ -1007,10 +1022,10 @@ function osmPolygon(pts,color,op,y,order){
  (function(){
   var rp=riverAt(115);
   batchAdd('box',new THREE.MeshLambertMaterial({color:0xc4b096,transparent:true,opacity:0.97,depthWrite:false}),
-   7,null,rp[0],1.7,115,34,1.1,56,0,rp[1],0);
+   7,null,rp[0],1.7,115,29.8,1.1,44,0,rp[1],0);
   for(var i=0;i<6;i++){
-   batchAdd('ico',lilacMat,7,null,rp[0]-14,2.8,92+i*10,3.0,2.0,3.0);
-   batchAdd('ico',lilacMat,7,null,rp[0]+14,2.8,92+i*10,3.0,2.0,3.0);}})();
+   batchAdd('ico',lilacMat,7,null,rp[0]-12.5,2.8,96+i*8,3.0,2.0,3.0);
+   batchAdd('ico',lilacMat,7,null,rp[0]+12.5,2.8,96+i*8,3.0,2.0,3.0);}})();
  // Sosei Bridge (Minami 1): stone arch form restored to the 1910 look,
  // red-brick Kaitaku plaza on the east bank
  (function(){
@@ -1024,7 +1039,7 @@ function osmPolygon(pts,color,op,y,order){
     batchAdd('box',railMat,7,null,bx-15+i*5+Math.sin(0.184)*sd*6,5.9,
      -75+Math.cos(0.184)*sd*6-(i-3)*0.9,0.5,1.6,0.5);});
   batchAdd('box',new THREE.MeshLambertMaterial({color:0xa85a44,transparent:true,opacity:0.96,depthWrite:false}),
-   4,null,bx+27,1.25,-75,30,0.8,64,0,rp[1],0);})();
+   4,null,bx,1.25,-75,29.8,0.8,64,0,rp[1],0);})();
 })();
 
 function ribbon(pts,width,y,mat){
@@ -2998,7 +3013,7 @@ function signPlane(text,w,h,x,y,z,ry,bg,fg){
  // (Kita 4 Nishi 1). Neon red/yellow pachinko signage.
  lmBuilding(42,30,50,293,115,'#3a3f4a','rgba(255,214,120,0.95)',12,7,'ベガスベガス','#7a0d18','#ffd76a');
  lmBuilding(32,28,48,36,160,'#454b58','rgba(255,214,120,0.95)',10,7,'ベガスベガス','#7a0d18','#ffd76a');
- lmBuilding(56,34,52,244,-885,'#3a3f4a','rgba(255,214,120,0.95)',14,8,'ベガスベガス','#7a0d18','#ffd76a');
+ lmBuilding(56,34,52,232,-885,'#3a3f4a','rgba(255,214,120,0.95)',14,8,'ベガスベガス','#7a0d18','#ffd76a');
  // Himawari Tower (Kita 4 Nishi 2, pachinko Himawari, 2004)
  lmBuilding(24,52,40,32,-859,'#e8e2d4','rgba(52,66,84,0.92)',6,13,ja?'ひまわりタワー':'HIMAWARI','#f5c400','#5a3a08');
  lmBox(10,10,2,32,57,-859,0xf5c400,0.97);
@@ -3065,14 +3080,11 @@ function signPlane(text,w,h,x,y,z,ry,bg,fg){
  signPlane(ja?'三越':'MITSUKOSHI',18,5,83,10,-66.5,Math.PI+0.184,'#5a4632','#f4ead8');
  // Fairfield by Marriott Sapporo (Minami 4 Higashi 1, 13F, ex-Tobu)
  lmBuilding(56,46,44,561,197,'#c4b8a4','rgba(44,58,72,0.92)',14,13,ja?'フェアフィールド・バイ・マリオット札幌':'FAIRFIELD BY MARRIOTT','#24303c','#ffffff');
- // Sapporo Sosei Square (Kita 1 Nishi 1, 2018): 27F/131m tower,
- // 9F low block = Sapporo Community Plaza with hitaru theatre 4-9F.
- lmBuilding(104,40,96,282,-461,'#9aa4ac','rgba(36,54,74,0.94)',20,9,ja?'札幌文化芸術劇場 hitaru':'hitaru','#24303c','#ffd76a');
- var soTex=facadeTex(64,91,'#aeb8c0','rgba(36,54,74,0.94)',14,18,0.45);
- texBox(64,91,72,262,40+45.5,-471,soTex,0x39434e);
- lmBox(66,1.4,74,262,131.7,-471,0xdfe7ef,0.9);
- signPlane(ja?'さっぽろ創世スクエア':'SOSEI SQUARE',44,7,262,124,-508,Math.PI+0.184,'#24303c','#ffffff');
- signPlane('hitaru',30,8,320,30,-412,0.184,'#7a0d18','#ffffff');
+ // Sapporo Sosei Square is drawn once, in the detailed block below
+ // (soseiSquare). An older second copy stood here as well; the two
+ // masses overlapped and the newer one's low block reached over
+ // the Sosei River, so the building looked as if it stood on the
+ // water. Do not add another copy.
  // Kanamoto Hall / Sapporo Citizens Hall (Kita 1 Nishi 1, 4F, 1500 seats)
  lmBuilding(70,20,60,288,-363,'#b8a894','rgba(255,226,180,0.95)',14,4,ja?'カナモトホール':'KANAMOTO HALL','#5a4632','#f4ead8');
  // InterContinental Sapporo sign detail (building drawn above)
@@ -3396,7 +3408,11 @@ function signPlane(text,w,h,x,y,z,ry,bg,fg){
  // whose south face is full-height glass (hitaru 4-9F, library/SCARTS
  // 1-2F). on-chan terrace at the HTB entrance: yellow sphere monument.
  (function soseiSquare(){
-  var cx=318,cz=-438;
+  // Centre of the Kita 1 Nishi 1 block. The low block's east face
+  // (cx+34+29 = 345) stays about 31m west of the river centre
+  // (x about 376 here): park, roadway and sidewalk lie between
+  // the building and the water, as in the real cross-section.
+  var cx=282,cz=-438;
   var towerTex=facadeTex(64,124,'#aebfc9','rgba(34,54,72,0.94)',16,27,0.5);
   texBox(64,124,58,cx-28,62,cz,towerTex,0x39434e);
   for(var i=0;i<9;i++)lmBox(1.4,124,1.4,cx-58+i*7.5,62,cz+29.6,0xd8e2ea,0.95);
@@ -3422,7 +3438,7 @@ function signPlane(text,w,h,x,y,z,ry,bg,fg){
   ball.position.set(cx-52,3.4,cz+38);scene.add(ball);
   lmBox(7,0.8,7,cx-52,0.4,cz+38,0x8a949e,0.95);
   // plaza paving, trees, lamps in front
-  lmBox(150,0.25,16,cx,0.13,cz+42,0xc9cfd6,0.95);
+  lmBox(128,0.25,16,cx,0.13,cz+42,0xc9cfd6,0.95);
   for(var k=0;k<7;k++){var tx=cx-66+k*22;
    lmBox(0.5,5,0.5,tx,2.5,cz+44,0x5a4a3c,0.95);
    var crown=new THREE.Mesh(new THREE.SphereGeometry(2.6,10,8),
