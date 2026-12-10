@@ -32,6 +32,36 @@ var N={
  nan1:[100,65], nan2:[100,165], tanuki:[100,205], nan3:[100,285], susukino:[104,366],
  hosui:[373,735], nakajima:[257,1172]
 };
+// ---- Underground at its real position (2026-12-10) ----
+// The walkway network was drawn as a straight schematic line (x=100),
+// about 200 m east of the real Ekimae-dori at Sapporo Station. It is
+// kept in that local frame but (1) its distances along the street are
+// rescaled to the real cross streets (measured on the road data:
+// Kita-5 -1261, Kita-4 -1128, Kita-3 -992, Kita-2 -859, Kita-1 -730,
+// Odori -598/-517, Minami-1 -386, -2 -257, -3 -128, -4 -11 m from the
+// Susukino crossing), and (2) the whole frame is turned onto the street
+// grid (0.184 rad) under Ekimae-dori. ugRemap: old schematic -> local
+// frame; ugW: local frame -> world; ugApply: same as a THREE transform.
+var UG_TH=0.184,UG_CO=Math.cos(UG_TH),UG_SI=Math.sin(UG_TH);
+var UG_ANCH=[[-845,-919.5],[-760,-869.5],[-640,-739.5],[-500,-611.5],[-370,-478.5],
+ [-240,-349.5],[-168,-217.5],[-95,-176.5],[65,-5.5],[165,123.5],[205,188.5],[285,252.5],[366,369.5]];
+function ugZ(z){var A=UG_ANCH;
+ if(z<=A[0][0])return A[0][1]+(z-A[0][0]);
+ for(var i=1;i<A.length;i++)if(z<=A[i][0]){var a=A[i-1],b=A[i];
+  return a[1]+(b[1]-a[1])*(z-a[0])/(b[0]-a[0]);}
+ return A[A.length-1][1]+(z-A[A.length-1][0]);}
+function ugOdLine(x){return -95-0.178*(x-100);}
+function ugRemap(x,z){
+ // along Odori (Aurora Town east, the Tozai concourse west): keep the
+ // offset from the Odori line, stretch the east side to reach the TV tower
+ if(Math.abs(x-100)>50&&Math.abs(z-ugOdLine(x))<45){
+  var a=x-100;if(a>0)a*=1.1;return [100+a,-176.5+(z-ugOdLine(x))];}
+ return [x,ugZ(z)];}
+var UG_TX=110.5-(100*UG_CO+380.5*UG_SI),UG_TZ=380.5-(-100*UG_SI+380.5*UG_CO);
+function ugW(p){return [UG_TX+p[0]*UG_CO+p[1]*UG_SI,UG_TZ-p[0]*UG_SI+p[1]*UG_CO];}
+function ugApply(o){o.rotation.y=UG_TH;o.position.set(UG_TX,0,UG_TZ);return o;}
+Object.keys(N).forEach(function(k){N[k]=ugRemap(N[k][0],N[k][1]);});
+
 var EDGES=[['jr','apia'],['apia','sapporoSta'],['sapporoSta','k3'],['k3','k2'],['k2','k1'],
  ['k1','odori'],['odori','odoriW'],['odori','aurora3'],['aurora3','aurora2'],['aurora2','aurora1'],
  ['odori','nan1'],['nan1','nan2'],['nan2','tanuki'],['tanuki','nan3'],['nan3','susukino']];
@@ -62,7 +92,7 @@ function pickExit(dest){
  EXITS.forEach(function(ex){
   if(ex[3]!==node)return;
   var m=/^([SO])(\d+)$/.exec(ex[2]);if(!m)return;
-  var sr=surfaceRoute([ex[0],ex[1]],dest.pos),len=0;
+  var sr=surfaceRoute(ugW([ex[0],ex[1]]),dest.pos),len=0;
   for(var i=1;i<sr.length;i++)len+=Math.hypot(sr[i][0]-sr[i-1][0],sr[i][1]-sr[i-1][1]);
   if(len<bm){bm=len;best={x:ex[0],z:ex[1],key:ex[2],num:m[2],st:m[1]};}});
  return best;}
@@ -98,6 +128,26 @@ var EXITS=[
  [180,-520,'SP13','k3'],[62,-170,'C12','odori'],[62,-262,'C6','k1'],
  [170,40,'O36','nan1'],[185,205,'tanuki3','tanuki'],[66,340,'S2','susukino']
 ];
+EXITS.forEach(function(ex){var r=ugRemap(ex[0],ex[1]);ex[0]=r[0];ex[1]=r[1];});
+var CHIKAHO_EXITS=[
+ {n:1,y:590,side:1,ja:'大同生命ビル miredo',zh:'大同生命大樓 miredo'},
+ {n:2,y:690,side:-1,ja:'北3条広場・道庁',zh:'北3條廣場・道廳'},
+ {n:4,y:888,side:-1,ja:'北3条広場・赤れんが庁舎',zh:'北3條廣場・紅磚廳舍'},
+ {n:3,y:952,side:1,ja:'sitatte sapporo方面',zh:'sitatte sapporo方向'},
+ {n:6,y:1250,side:-1,ja:'北海道ビル',zh:'北海道大樓'},
+ {n:5,y:1265,side:1,ja:'朝日生命ビル・敷島ビル',zh:'朝日生命大樓・敷島大樓'},
+ {n:8,y:1430,side:-1,ja:'札幌グランドホテル',zh:'札幌格蘭大飯店'},
+ {n:7,y:1460,side:1,ja:'北1条西3丁目',zh:'北1條西3丁目'},
+ {n:10,y:1748,side:-1,ja:'札幌ノースプラザ',zh:'札幌North Plaza'},
+ {n:9,y:1768,side:1,ja:'時計台・市役所',zh:'鐘樓・市政府'},
+ {n:12,y:2015,side:-1,ja:'りそな銀行',zh:'理索那銀行'},
+ {n:11,y:2040,side:1,ja:'井門札幌ビル',zh:'井門札幌大樓'},
+ {n:14,y:2250,side:-1,ja:'大通西4ビル',zh:'大通西4大樓'},
+ {n:13,y:2360,side:1,ja:'大通ビッセ・大通公園',zh:'大通BISSE・大通公園'}];
+// Chi-ka-ho exits for routing = the stairs drawn from the official map
+// (sidewalk, about 14 m off the street centre), not the old guesses.
+EXITS.forEach(function(ex){var m=/^C(\d+)$/.exec(ex[2]);if(!m)return;
+ CHIKAHO_EXITS.forEach(function(c){if(c.n===+m[1]){ex[0]=100+c.side*14;ex[1]=chikahoZ(c.y);}});});
 var STATIONS=[['jr','stJR'],['sapporoSta','stSapporo'],['odori','stOdori'],['susukino','stSusukino'],['hosui','stHosui'],['nakajima','stNakajima']];
 var FACILITY_LABELS=[ // [x,y,z,text] shown only when zoomed in; real positions
  [94,44,27,'PARCO'],[83,50,-44,'三越'],[245,52,-74,'丸井今井'],
@@ -1069,8 +1119,9 @@ function ribbon(pts,width,y,mat){
  g.computeVertexNormals();return new THREE.Mesh(g,mat);
 }
 var ugStaticMats=[],markingMats=[],subwayMats=[];
+var UGS=ugApply(new THREE.Group());scene.add(UGS);
 function ugStatic(mesh){mesh.material.userData.baseOpacity=mesh.material.opacity;
- ugStaticMats.push(mesh.material);scene.add(mesh);return mesh;}
+ ugStaticMats.push(mesh.material);UGS.add(mesh);return mesh;}
 // underground bands at rest: calm paper-coloured shape only, no glow.
 // Only the selected route lights up (see drawRoute).
 EDGES.forEach(function(e){
@@ -1092,7 +1143,7 @@ SUBWAY_EDGES.forEach(function(e){
    {color:0x2e9e5e,transparent:true,opacity:0.75,depthWrite:false,
     side:THREE.DoubleSide}));
   seg.renderOrder=4;seg.material.userData.baseOpacity=seg.material.opacity;
-  subwayMats.push(seg.material);scene.add(seg);}});
+  subwayMats.push(seg.material);UGS.add(seg);}});
 // station boxes underground
 STATIONS.forEach(function(st){
  var p=N[st[0]];
@@ -5564,21 +5615,21 @@ function surfaceRoute(a,b){
 }
 function startTour(dense,dest,meters){
  // 3D path: underground -> up the exit shaft -> along streets to hotel
- var np=exitPointOf(dest),path=[];
+ var npS=exitPointOf(dest),np=ugW(npS),path=[];
  // Exit stairs have a run: the arrow (and the camera behind it) climbs
  // a 12 m stair from the passage to the street instead of rising
  // vertically through the ceiling and whatever stands above it.
  var apA=dense[Math.max(0,dense.length-2)],apB=dense[dense.length-1];
  var apDx=apB[0]-apA[0],apDz=apB[1]-apA[1],apLn=Math.hypot(apDx,apDz)||1;
- var stairBottom=[np[0]-apDx/apLn*12,np[1]-apDz/apLn*12];
+ var stairBottom=ugW([npS[0]-apDx/apLn*12,npS[1]-apDz/apLn*12]);
  // From JR Sapporo the walk starts on the station's ground floor: out of
  // the West Gates, past the Iran Karapte statue, to the South Exit and
  // down the escalator to B1 (owner's photos / johnny88.jp route).
  var pre=[];
  if(Math.hypot(dense[0][0]-N.jr[0],dense[0][1]-N.jr[1])<3)
-  pre=JR_PRE.map(function(q){return new THREE.Vector3(q[0],q[1],q[2]);});
+  pre=JR_PRE.map(function(q){var w=ugW([q[0],q[2]]);return new THREE.Vector3(w[0],q[1],w[1]);});
  pre.forEach(function(q){path.push(q);});
- dense.slice(0,-1).forEach(function(p){path.push(new THREE.Vector3(p[0],DEPTH+0.3,p[1]));});
+ dense.slice(0,-1).forEach(function(p){var w=ugW(p);path.push(new THREE.Vector3(w[0],DEPTH+0.3,w[1]));});
  path.push(new THREE.Vector3(stairBottom[0],DEPTH+0.3,stairBottom[1]));
  path.push(new THREE.Vector3(np[0],0.3,np[1]));
  // Stop in front of the entrance, never inside the hotel: the
@@ -5806,13 +5857,16 @@ var STN_EXITS=[
  {n:5,y:1000,side:1,ja:'閉鎖中（2024年8月3日から）',zh:'封閉中（2024年8月3日起）',closed:1},
  {n:9,y:1320,side:1,ja:'ヒューリックスクエア札幌',zh:'Hulic Square札幌'},
  {n:10,y:1335,side:-1,ja:'北海道庁・D-LIFEPLACE札幌ビル',zh:'北海道廳・D-LIFEPLACE'}];
-function stnZ(y){return -760+(y-770)*0.209;}
+function stnZ(y){return ugZ(-760+(y-770)*0.209);}
 // JR Sapporo station ground floor, placed at the start of this map's
 // passage (the underground here is drawn schematically, so the hall sits
 // over the route start rather than over the real station footprint).
-var JR_PRE=[[54,0.3,-905],[90,0.3,-905],[100,0.3,-893],[100,0.3,-879],[100,DEPTH+0.3,-852]];
-function buildJrConcourse(grp){
+var JR_PRE=[[54,0.3,-905],[90,0.3,-905],[100,0.3,-893],[100,0.3,-879],[100,DEPTH+0.3,-852]].map(function(q){return [q[0],q[1],ugZ(q[2])];});
+function buildJrConcourse(grp0){
  var ja=CFG.lang==='ja';
+ // the hall is laid out in the old schematic numbers: shift it with the
+ // rest of the station end (same offset ugZ applies north of JR)
+ var grp=new THREE.Group();grp.position.z=ugZ(-845)+845;grp0.add(grp);
  function M(c,o,add){return cMat(new THREE.MeshBasicMaterial({color:c,depthWrite:false,side:THREE.DoubleSide,
   blending:add?THREE.AdditiveBlending:THREE.NormalBlending}),o===undefined?0.95:o);}
  function box(w,h,d,x,y,z,mat,ord){var m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat);
@@ -6645,6 +6699,7 @@ function buildDeptEntrances(grp,routePts){
   return Math.hypot(q[0]-x,q[1]-z)<r;});}
  // entrance in a wall: local +x into the store, opening facing -x
  function entrance(x,z,ry,name,sub){
+  var rr=ugRemap(x,z);x=rr[0];z=rr[1];
   if(!near(x,z,120))return;
   var g=new THREE.Group();g.position.set(x,0,z);g.rotation.y=ry;grp.add(g);
   // lit interior box behind the opening
@@ -6693,6 +6748,7 @@ var CHIKAHO_PLAZAS=[
  {z:-500,ja:'北3条交差点広場',zh:'北3條交叉口廣場',nick:'キタサン HIROBA',kind:'event'},
  {z:-370,ja:'北2条交差点広場',zh:'北2條交叉口廣場',nick:'Sapporo*north2',kind:'screen'},
  {z:-168,ja:'北大通交差点広場',zh:'北大通交叉口廣場',nick:'ドオリ HIROBA',kind:'event'}];
+CHIKAHO_PLAZAS.forEach(function(pl){pl.z=ugZ(pl.z);});
 function plazaWeight(p){var w=0;
  CHIKAHO_PLAZAS.forEach(function(pl){var d=Math.abs(p[1]-pl.z);
   if(Math.abs(p[0]-100)<30&&d<34){var t=1-d/34;t=t*t*(3-2*t);if(t>w)w=t;}});
@@ -6781,22 +6837,8 @@ function buildChikahoPlazas(grp,pts,tags){
 function chikahoZ(y){
  var A=[[320,-625],[785,-500],[1350,-370],[2420,-168]];
  for(var i=1;i<A.length;i++)if(y<=A[i][0]||i===A.length-1){
-  var a=A[i-1],b=A[i];return a[1]+(b[1]-a[1])*(y-a[0])/(b[0]-a[0]);}}
-var CHIKAHO_EXITS=[
- {n:1,y:590,side:1,ja:'大同生命ビル miredo',zh:'大同生命大樓 miredo'},
- {n:2,y:690,side:-1,ja:'北3条広場・道庁',zh:'北3條廣場・道廳'},
- {n:4,y:888,side:-1,ja:'北3条広場・赤れんが庁舎',zh:'北3條廣場・紅磚廳舍'},
- {n:3,y:952,side:1,ja:'sitatte sapporo方面',zh:'sitatte sapporo方向'},
- {n:6,y:1250,side:-1,ja:'北海道ビル',zh:'北海道大樓'},
- {n:5,y:1265,side:1,ja:'朝日生命ビル・敷島ビル',zh:'朝日生命大樓・敷島大樓'},
- {n:8,y:1430,side:-1,ja:'札幌グランドホテル',zh:'札幌格蘭大飯店'},
- {n:7,y:1460,side:1,ja:'北1条西3丁目',zh:'北1條西3丁目'},
- {n:10,y:1748,side:-1,ja:'札幌ノースプラザ',zh:'札幌North Plaza'},
- {n:9,y:1768,side:1,ja:'時計台・市役所',zh:'鐘樓・市政府'},
- {n:12,y:2015,side:-1,ja:'りそな銀行',zh:'理索那銀行'},
- {n:11,y:2040,side:1,ja:'井門札幌ビル',zh:'井門札幌大樓'},
- {n:14,y:2250,side:-1,ja:'大通西4ビル',zh:'大通西4大樓'},
- {n:13,y:2360,side:1,ja:'大通ビッセ・大通公園',zh:'大通BISSE・大通公園'}];
+  var a=A[i-1],b=A[i];return ugZ(a[1]+(b[1]-a[1])*(y-a[0])/(b[0]-a[0]));}}
+
 var CHIKAHO_DOORS=[ // yellow "building connection" areas on the map
  {y:560,side:-1,ja:'日本生命札幌ビル',zh:'日本生命札幌大樓'},
  {y:680,side:1,ja:'大同生命札幌ビル miredo',zh:'大同生命札幌大樓 miredo'},
@@ -7139,18 +7181,19 @@ function drawRoute(startKey,dest){
  var halo=ribbon(dense,4.0,DEPTH+0.18,new THREE.MeshBasicMaterial({color:0xffffff,
   transparent:true,opacity:0.92,depthWrite:false,depthTest:false,side:THREE.DoubleSide}));
  halo.material.userData.baseOpacity=0.92;
- halo.renderOrder=9;routeGroup.add(halo);routeHalo=halo;
+ var ugg=ugApply(new THREE.Group());routeGroup.add(ugg);
+ halo.renderOrder=9;ugg.add(halo);routeHalo=halo;
  var line=ribbon(dense,2.8,DEPTH+0.28,new THREE.MeshBasicMaterial({color:0xe60012,transparent:true,depthWrite:false,depthTest:false,side:THREE.DoubleSide}));
  line.material.userData.baseOpacity=1;
- line.renderOrder=10;routeGroup.add(line);routeLine=line;
+ line.renderOrder=10;ugg.add(line);routeLine=line;
  ugChev=routeChevrons(dense,55,DEPTH+0.38,1.9,3.0);
  ugChevCount=ugChev.geometry.index?ugChev.geometry.index.count:0;
- ugChev.renderOrder=11;routeGroup.add(ugChev);
+ ugChev.renderOrder=11;ugg.add(ugChev);
  revealMeshes=[halo,line].map(function(m){
   return{geo:m.geometry,total:m.geometry.index.count};});
- routeGroup.add(buildCorridor(dense,segTags));
+ ugg.add(buildCorridor(dense,segTags));
  // exit shaft at destination node + surface dashed walk to hotel
- var np=exitPointOf(dest);
+ var np=ugW(exitPointOf(dest));
  shaftPart=null; // no gold pillar at the exit: ring + label only
  var surfRoute=surfaceRoute(np,dest.pos);
  r.surfMeters=0;
@@ -7190,8 +7233,8 @@ function drawRoute(startKey,dest){
  var hotelB=makeHotelBuilding(dest);
  if(hotelB)routeGroup.add(hotelB);
  // arrow head travelling along the route, pointing in the direction of travel
- pulsePts=pts;pulseLen=0;
- for(var i=1;i<pts.length;i++)pulseLen+=Math.hypot(pts[i][0]-pts[i-1][0],pts[i][1]-pts[i-1][1]);
+ pulsePts=pts.map(ugW);pulseLen=0;
+ for(var i=1;i<pulsePts.length;i++)pulseLen+=Math.hypot(pulsePts[i][0]-pulsePts[i-1][0],pulsePts[i][1]-pulsePts[i-1][1]);
  pulse=makeArrow();
  pulse.renderOrder=11;routeGroup.add(pulse);
  routeActive=true;
@@ -7204,12 +7247,14 @@ var labelLayer=document.getElementById('labels'),labels=[];
 function addLabel(x,y,z,text,cls){
  var el=document.createElement('div');el.className='lab '+(cls||'');el.textContent=text;
  labelLayer.appendChild(el);labels.push({el:el,x:x,y:y,z:z});return el;}
-STATIONS.forEach(function(st){var p=N[st[0]];
+STATIONS.forEach(function(st){var p=ugW(N[st[0]]);
  var ly=st[0]==='jr'?178:(st[0]==='susukino'?86:44);
  var lx=st[0]==='jr'?35:p[0],lz=st[0]==='jr'?-1015:p[1];
  var elS=addLabel(lx,ly,lz,S[st[1]]||st[1],'station');
  elS.style.fontSize=st[0]==='jr'?'17px':'14px';elS.style.fontWeight='700';});
-AREA_LABELS.forEach(function(a){addLabel(a[0],DEPTH-6,a[1],S[a[2]]||a[2],'area');});
+AREA_LABELS.forEach(function(a){var q=[a[0],a[1]];
+ if({apia:1,chikaho:1,pole:1,aurora:1}[a[2]])q=ugW(ugRemap(a[0],a[1]));
+ addLabel(q[0],DEPTH-6,q[1],S[a[2]]||a[2],'area');});
 FACILITY_LABELS.forEach(function(a){
  // anchor on the building body: a label floating above the roof
  // projects onto the building behind it at an oblique angle and
@@ -7220,7 +7265,7 @@ DESTS.forEach(function(d){if(d.area==='nakajima'&&d.id!=='nakajimapark'){
  var lk=HOTEL_LOOK[d.id]||{},lh=Math.max(9,Math.min(140,(lk.floors||10)*3.3+2));
  addLabel(d.pos[0],Math.max(10,lh*0.55),d.pos[1],
   (CFG.destNames||{})[d.id]||d.id,'facility');}});
-EXITS.forEach(function(ex){addLabel(ex[0],7,ex[1],S[ex[2]]||ex[2],'exit');});
+EXITS.forEach(function(ex){var w=ugW(ex);addLabel(w[0],7,w[1],S[ex[2]]||ex[2],'exit');});
 var destLabel=null;
 var V=new THREE.Vector3();
 function updateLabels(){
@@ -7456,7 +7501,7 @@ window.__UG_STATE=function(){return{
 // real (Susukino: B1 concourse/gates, B2 side platforms; Odori: B1
 // plaza/underground mall, B2 Namboku, B3 Tozai, Toho B4 ~300m east);
 // depths are exaggerated to match the corridor depth for legibility.
-var cutMode=false,cutGroup=new THREE.Group();cutGroup.visible=false;scene.add(cutGroup);
+var cutMode=false,cutGroup=ugApply(new THREE.Group());cutGroup.visible=false;scene.add(cutGroup);
 function cutBox(w,h,d,x,y,z,color,op){
  var m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),
   new THREE.MeshBasicMaterial({color:color,transparent:true,
@@ -7514,7 +7559,7 @@ function cutShops(cx,y,cz,w){
 (function buildCutaway(){
  var ja=CFG.lang==='ja';
  // --- Susukino: Pole Town B1 concourse + gates, B2 platforms ---
- var sx=104,sz=366;
+ var sx=104,sz=ugZ(366);
  cutBlock(sx,sz,175,78,-34,[{y:-16,h:9},{y:-28,h:10}]);
  cutShops(sx,-16,sz+31,160);                              // shop row (south wall)
  cutGates(sx,-16,sz+8,9);                                // main gate row
@@ -7542,7 +7587,7 @@ function cutShops(cx,y,cz,w){
  cutText(ja?'地下1階 ポールタウン・改札':'地下1樓 Pole Town・剪票口',sx+52,-6.5,sz-46,56);
  cutText(ja?'地下2階 南北線ホーム':'地下2樓 南北線月台',sx+52,-18.5,sz-46,50);
  // --- Odori: B1 plaza/mall, B2 Namboku, B3 Tozai ---
- var ox=100,oz=-95;
+ var ox=100,oz=ugZ(-95);
  cutBlock(ox,oz,195,86,-44,[{y:-16,h:9},{y:-27,h:9},{y:-38,h:9}]);
  cutShops(ox,-16,oz+35,180);
  cutGates(ox-30,-16,oz+10,7);
@@ -7579,7 +7624,8 @@ function setCutMode(on,instant){
  if(b)b.classList.toggle('on',cutMode);
  if(cutMode){
   if(tour)finishTour();
-  var endT=qp.get('cutAt')==='odori'?new THREE.Vector3(100,-16,-95):new THREE.Vector3(104,-13,366);
+  var cw=qp.get('cutAt')==='odori'?ugW([100,ugZ(-95)]):ugW([104,ugZ(366)]);
+  var endT=new THREE.Vector3(cw[0],qp.get('cutAt')==='odori'?-16:-13,cw[1]);
   if(instant){target.copy(endT);orbit.az=AZ0;orbit.pol=1.36;
    orbit.dist=targetDist=qp.get('cutAt')==='odori'?560:500;focusAnim=null;}
   else focusAnim={t:0,dur:1.4,fromTarget:target.clone(),fromAz:orbit.az,
@@ -7599,12 +7645,12 @@ var startBeam=new THREE.Mesh(new THREE.CylinderGeometry(3,7,110,12,1,true),
   blending:THREE.AdditiveBlending,depthWrite:false,side:THREE.DoubleSide}));
 startBeam.position.y=55;startBeam.renderOrder=11;startMarker.add(startBeam);
 scene.add(startMarker);
-function placeStartMarker(){var np=N[STARTS[curStart]];
+function placeStartMarker(){var np=ugW(N[STARTS[curStart]]);
  startMarker.position.set(np[0],0,np[1]);}
 placeStartMarker();
 function focusStation(instant){
  placeStartMarker();
- var np=N[STARTS[curStart]];
+ var np=ugW(N[STARTS[curStart]]);
  var endT=new THREE.Vector3(np[0],0,np[1]);
  if(instant){target.copy(endT);orbit.az=AZ0;orbit.pol=1.05;
   orbit.dist=targetDist=620;focusAnim=null;return;}
@@ -7727,7 +7773,7 @@ function showRoute(){
  info.classList.add('open'); // exit guidance stays up during the tour
  if(destLabel){destLabel.el.remove();labels=labels.filter(function(l){return l!==destLabel;});}
  if(bigExitLabel){bigExitLabel.el.remove();labels=labels.filter(function(l){return l!==bigExitLabel;});bigExitLabel=null;}
- var npE=exitPointOf(curDest);
+ var npE=ugW(exitPointOf(curDest));
  bigExitLabel={el:null,x:npE[0],y:6,z:npE[1],fade:0};
  var elE=document.createElement('div');elE.className='lab bigexit';
  elE.textContent=exitText;

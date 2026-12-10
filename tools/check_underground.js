@@ -1,0 +1,17 @@
+// Drift check: underground exits (after realignment) vs real roads.
+const fs=require('fs');const src=fs.readFileSync(__dirname+'/../dist/underground/underground.js','utf8');
+const grab=(a,b)=>src.slice(src.indexOf(a),src.indexOf(b,src.indexOf(a))+b.length);
+const code=grab('var N={','};')+grab('var UG_TH','});\n')+grab('var EXITS=[','];')+
+ grab('EXITS.forEach(function(ex){var r','});\n')+grab('var CHIKAHO_EXITS=[','}];')+grab('EXITS.forEach(function(ex){var m=','});});')+grab('function chikahoZ','}}');
+const ctx={};new Function('ctx',code+';ctx.EXITS=EXITS;ctx.ugW=ugW;ctx.N=N;')(ctx);
+const city=JSON.parse(fs.readFileSync(__dirname+'/../dist/sky/city2.json','utf8'));
+const roads=city.roads;
+function dseg(px,pz,a,b){const dx=b[0]-a[0],dz=b[1]-a[1],L=dx*dx+dz*dz||1;
+ let t=((px-a[0])*dx+(pz-a[1])*dz)/L;t=Math.max(0,Math.min(1,t));
+ return Math.hypot(px-a[0]-t*dx,pz-a[1]-t*dz);}
+// distance to the road EDGE (centreline minus half width); 0 = on the road
+function near(p){let m=1e9;roads.forEach(r=>{for(let i=1;i<r.p.length;i++)
+ m=Math.min(m,Math.max(0,dseg(p[0],p[1],r.p[i-1],r.p[i])-(r.w||8)/2));});return m;}
+let bad=0;ctx.EXITS.forEach(ex=>{const w=ctx.ugW(ex),d=near(w);if(d>12)bad++;
+ console.log(ex[2].padEnd(12),w.map(v=>v.toFixed(0)).join(','),'road '+d.toFixed(1)+'m'+(d>12?'  <-- far':''));});
+console.log(bad?bad+' exits far from a road':'ALL EXITS within 12m of a road edge of a road');
