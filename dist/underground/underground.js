@@ -205,7 +205,7 @@ var FACILITY_LABELS=[ // [x,y,z,text] shown only when zoomed in; real positions
  [32,60,-859,'ひまわりタワー'],[95,52,-845,'東急百貨店'],[240,56,-600,'ニューオータニイン札幌'],
  [-136,110,-545,'赤れんがテラス'],[-165,110,-666,'日本生命札幌ビル'],[-185,24,-597,'北3条広場'],[-309,38,-925,'紀伊國屋書店'],[-297,18,-854,'旧住友生命札幌ビル跡地'],
  [-306,80,-784,'アスティ45'],[-78,58,-372,'札幌グランドホテル'],[-185,36,-350,'中央警察署'],
- [-75,24,-65,'道銀ビル跡地（再開発中）'],[165,42,530,'ラウンドワンすすきの'],[254,48,311,'かに将軍 札幌本店'],[561,56,197,'フェアフィールド・バイ・マリオット札幌'],[254,124,-438,'さっぽろ創世スクエア・hitaru'],[288,30,-363,'カナモトホール'],[428,70,1232,'インターコンチネンタル札幌'],[244,38,-812,'共済ホール'],[290,104,-603,'ホテルモントレエーデルホフ札幌'],[244,95,-419,'札幌市役所']];
+ [-75,24,-65,'道銀ビル跡地（再開発中）'],[165,42,530,'ラウンドワンすすきの'],[254,48,311,'かに将軍 札幌本店'],[561,56,197,'フェアフィールド・バイ・マリオット札幌'],[254,124,-438,'さっぽろ創世スクエア・hitaru'],[288,30,-363,'カナモトホール'],[428,70,1232,'インターコンチネンタル札幌'],[244,38,-812,'共済ホール'],[290,104,-603,'ホテルモントレエーデルホフ札幌'],[244,95,-419,'札幌市役所'],[488,36,-282,'中央バス札幌ターミナル'],[855,50,-693,'サッポロファクトリー']];
 var AREA_LABELS=[ // [x,z,key]
  [-45,-770,'apia'],[205,-435,'chikaho'],[195,125,'pole'],[295,-105,'aurora'],
  [-170,-970,'daimaru'],[358,-230,'tower'],[-15,245,'tanukiA']];
@@ -738,6 +738,18 @@ var LANDMARK_HOTEL={stream:{h:79,w:66,d:54},parkHotel:{h:42,w:84,d:96},
  richEkimae:{h:48,w:38,d:34},gate:{h:72,w:52,d:44},tokyuStaySapporo:{h:48,w:36,d:34},royalCanvas:{h:40,w:44,d:36},richmond:{h:40,w:42,d:34},tokyuStayOdori:{h:46,w:38,d:34},gardenpalace:{h:50,w:48,d:38},sotetsu:{h:46,w:42,d:36},anaHoliday:{h:34,w:46,d:36},super:{h:52,w:24,d:30},vessel:{h:48,w:42,d:36},polestar:{h:46,w:64,d:58},prince:{h:107,w:72,d:72},solaria:{h:50,w:44,d:36},
  dormy:{h:30,w:42,d:34},lagent:{h:48,w:44,d:36},viainn:{h:48,w:40,d:34},knot:{h:45,w:26,d:34},vista:{h:44,w:34,d:32},apa:{h:34,w:46,d:36},daiwa:{h:44,w:44,d:36},comfort:{h:42,w:40,d:34},routeinn:{h:48,w:46,d:38},quintessa:{h:47,w:40,d:34},jasmac:{h:38,w:56,d:44},jalcity:{h:44,w:42,d:36},excel:{h:82,w:48,d:40},courtyard:{h:44,w:52,d:40},sosei:{h:20,w:29,d:104}};
 HOTEL_PERM.forEach(function(p){LANDMARK_HOTEL[p[0]]={h:p[5],w:p[3],d:p[4]};});
+// Hand-drawn ground landmarks that replace generic city/PLATEAU bodies:
+// [cx,cz,w,d] on the street grid, sized from dist/sky/city2.json
+// footprints (Chuo Bus terminal; Sapporo Factory north and south blocks).
+var HAND_GROUND=[[488,-282,88,74],[855,-693,198,98],[880,-578,196,112]];
+function inHandGround(x,z){
+ var CS=0.9831,SN=0.1830;
+ for(var i=0;i<HAND_GROUND.length;i++){var p=HAND_GROUND[i];
+  var dx=x-p[0],dz=z-p[1];
+  if(Math.abs(dx)>130||Math.abs(dz)>130)continue;
+  var lx=CS*dx-SN*dz,lz=SN*dx+CS*dz;
+  if(Math.abs(lx)<p[2]/2+3&&Math.abs(lz)<p[3]/2+3)return true;}
+ return false;}
 function makeHotelBuilding(dest){
  // Drawn permanently as part of a landmark: no second body.
  if(LANDMARK_HOTEL[dest.id]){dest._h=LANDMARK_HOTEL[dest.id].h;return new THREE.Group();}
@@ -1352,7 +1364,7 @@ function buildingMaterial(isRoof){
     [90,-842,62,46],[231,-598,42,50],[-136,-545,58,104],[-151,-669,62,104],
     [-313,-924,54,34],[-297,-854,50,95],[-77,445,64,52],[119,-552,33,74],[-168,-60,38,48],[279,388,10,54],[322,450,14,46],[-420,-834,52,52],[-571,-823,51,87],[68,-694,17,64],[270,-731,38,88],[-306,-784,58,74],[-100,-355,52,62],[-195,-349,34,30],
     [697,-692,32,24],[707,-642,32,24],[-75,-65,48,30],[165,530,32,36],[253,305,34,36],[548,201,32,50],[290,-470,72,135],[288,-351,45,24],[244,-812,21,32],[292,-595,45,98],[157,-438,46,89],
-    [-37,-633,34,62],[-25,-564,36,61],[-132,-692,34,62],[-201,-801,38,71],[0,-805,82,70],
+    [-37,-633,34,62],[488,-282,58,27],[855,-693,108,46],[880,-578,108,34],[-25,-564,36,61],[-132,-692,34,62],[-201,-801,38,71],[0,-805,82,70],
     [206,-702,29,50],[-48,-696,35,74],[411,-25,13,50],[314,-148,33,42],[17,171,26,42],[-139,122,18,48],[-350,-339,19,52],[303,378,30,48],[190,475,27,36],[343,571,32,54],[-191,539,19,50],[-419,-707,40,48],[-897,308,40,109],[-289,-730,32,52],
     [-250,220,26,34],[-101,122,32,52],[269,200,11,52],[103,217,36,49],[-90,257,21,48],[347,372,27,38],[406,347,26,48],[409,396,18,46],[-56,507,32,52],[96,681,26,48],[286,803,36,42],[305,967,22,48],[8,1072,40,86],[539,1020,21,48],[42,-270,48,100],[-371,275,56,24]].map(function(z){return new THREE.Vector4(z[0],z[1],z[2],z[3]);})},
    uFogNear:{value:2200},uFogFar:{value:5600}},
@@ -1365,7 +1377,7 @@ function buildingMaterial(isRoof){
    ' gl_Position=projectionMatrix*mv;}'].join('\n'),
   fragmentShader:[
    'precision highp float;',
-   'uniform float uOpacity;uniform float uRoof;uniform float uDetail;uniform float uFogNear;uniform float uFogFar;uniform vec4 uHotel;uniform vec4 uZones[85];',
+   'uniform float uOpacity;uniform float uRoof;uniform float uDetail;uniform float uFogNear;uniform float uFogFar;uniform vec4 uHotel;uniform vec4 uZones[88];',
    'varying vec3 vW;varying vec3 vC;varying float vDepth;',
    'float hash(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}',
    'void main(){',
@@ -1373,7 +1385,7 @@ function buildingMaterial(isRoof){
    ' float plx=0.9831*vW.x-0.1830*(vW.z+176.0);',
    ' float plz=0.1830*vW.x+0.9831*(vW.z+176.0);',
    ' if(plx>-1190.0&&plx<322.0&&abs(plz)<37.0)discard;', // Odori Park: no buildings in the park (TV Tower at plx~360 kept)
-   ' for(int zi=0;zi<85;zi++){vec4 zn=uZones[zi];',
+   ' for(int zi=0;zi<88;zi++){vec4 zn=uZones[zi];',
    '  if(vW.y<zn.w+2.0&&distance(vW.xz,zn.xy)<zn.z)discard;}',
    ' vec3 n=normalize(cross(dFdx(vW),dFdy(vW)));',
    ' if(dot(n,cameraPosition-vW)<0.0)n=-n;',
@@ -1591,7 +1603,7 @@ function dropSusuBlocks(pos,idx){
   if(x<mnx[r])mnx[r]=x;if(x>mxx[r])mxx[r]=x;if(z<mnz[r])mnz[r]=z;if(z>mxz[r])mxz[r]=z;}
  var drop={},any=false;
  for(var k in n){var cx=(mnx[k]+mxx[k])/2,cz=(mnz[k]+mxz[k])/2;
-  if(mxx[k]-mnx[k]<90&&mxz[k]-mnz[k]<90&&(inSusuFoot(cx,cz,0)||inHotelPerm(cx,cz)||roadClearance(cx,cz)<-2)){drop[k]=1;any=true;}}
+  if(mxx[k]-mnx[k]<90&&mxz[k]-mnz[k]<90&&(inSusuFoot(cx,cz,0)||inHotelPerm(cx,cz)||inHandGround(cx,cz)||roadClearance(cx,cz)<-2)){drop[k]=1;any=true;}}
  if(!any)return idx;
  var out=[];
  for(var t2=0;t2<idx.length;t2+=3)if(!drop[f(idx[t2])])out.push(idx[t2],idx[t2+1],idx[t2+2]);
@@ -1612,6 +1624,7 @@ function tryFillBuildings(){
   if(cx>-520&&cx<-160&&cz>-720&&cz<-400)return;          // Akarenga garden
   if(inSusuFoot(cx,cz,2))return;                          // hand-built corners
   if(inHotelPerm(cx,cz))return;                           // permanent hotels
+  if(inHandGround(cx,cz))return;                          // hand-drawn landmarks
   // Chuo Bus Sapporo Terminal (Odori Higashi 1): buses drive through its
   // ground floor, so OSM has a lane under it. It is a real building.
   var busTerm=Math.hypot(cx-485,cz+283)<12;
@@ -4758,6 +4771,174 @@ function gridP(cx,cz,lx,lz){
  signPlane(ja?'三越':'MITSUKOSHI',18,5,83,10,-66.5,Math.PI+0.184,'#5a4632','#f4ead8');
  // Fairfield by Marriott Sapporo (Minami 4 Higashi 1, 13F, ex-Tobu)
  lmBuilding(47,46,44,548,201,'#c4b8a4','rgba(44,58,72,0.92)',14,13,ja?'フェアフィールド・バイ・マリオット札幌':'FAIRFIELD BY MARRIOTT','#24303c','#ffffff');
+
+ // Chuo Bus Sapporo Terminal (Odori Higashi 1), from the user's photos:
+ // a dark brown west block with the tall red vertical roof sign and a
+ // yellow banner, a lighter east wing with horizontal window bands and
+ // shops at street level, and the big red horizontal roof sign. Map
+ // footprint (city2.json) is 81x67m, 21.8m high, centred 488,-282; the
+ // notch in the footprint is the bus lane under the east wing.
+ (function busTerminal(){
+  var cx=488,cz=-282;
+  function P(lx,lz){return gridP(cx,cz,lx,lz);}
+  function darkTex(banner){
+   return canvasTex(1024,512,function(g){
+    g.fillStyle='#3a2a26';g.fillRect(0,0,1024,512);
+    for(var c=0;c<12;c++){g.fillStyle='rgba(210,200,185,0.55)';
+     g.fillRect(36+c*82,24,10,360);}
+    for(var r=0;r<4;r++)for(var c2=0;c2<12;c2++){
+     g.fillStyle=((r*5+c2)%7===0)?'rgba(255,226,170,0.95)':'rgba(70,88,102,0.92)';
+     g.fillRect(54+c2*82,44+r*88,44,52);}
+    if(banner){g.fillStyle='#e8d98a';g.fillRect(430,30,150,360);
+     g.fillStyle='#7a2a1e';g.textAlign='center';
+     g.font='700 54px sans-serif';
+     '高速バスのりば'.split('').forEach(function(ch,i){
+      g.fillText(ch,505,92+i*58);});}
+    g.fillStyle='#241a17';g.fillRect(0,398,1024,114);
+    for(var e=0;e<8;e++){g.fillStyle='rgba(255,232,190,0.96)';
+     g.fillRect(22+e*126,420,96,72);}
+    g.fillStyle='#f2efe8';g.fillRect(300,392,424,34);
+    g.fillStyle='#33241f';g.font='700 27px sans-serif';g.textAlign='center';
+    g.fillText('中央バス札幌ターミナル',512,418);});}
+  function lightTex(){
+   return canvasTex(1024,512,function(g){
+    g.fillStyle='#b7b1a5';g.fillRect(0,0,1024,512);
+    for(var r=0;r<4;r++){
+     g.fillStyle='#8f8a80';g.fillRect(0,28+r*92,1024,14);
+     for(var c=0;c<16;c++){
+      g.fillStyle=((r*7+c)%6===0)?'rgba(255,226,170,0.95)':'rgba(72,92,108,0.94)';
+      g.fillRect(24+c*62,50+r*92,46,58);}}
+    g.fillStyle='#4a3a34';g.fillRect(0,404,1024,108);
+    for(var e=0;e<8;e++){
+     g.fillStyle=e%2?'#2a5a8a':'#7a3a2e';g.fillRect(14+e*126,404,104,24);
+     g.fillStyle='rgba(255,232,190,0.96)';g.fillRect(22+e*126,434,88,62);}});}
+  var wp=P(-28,1),ep=P(12,12);
+  faceBox(48,22,66,wp[0],11,wp[1],darkTex(false),darkTex(true),
+   darkTex(true),darkTex(false),0x6a6e72);
+  faceBox(34,19,44,ep[0],9.5,ep[1],lightTex(),lightTex(),
+   lightTex(),lightTex(),0x7a7e82);
+  lmBox(44,1,62,wp[0],22.5,wp[1],0xcbd6df,0.82);
+  lmBox(31,1,41,ep[0],19.5,ep[1],0xcbd6df,0.82);
+  // entrance canopy on the south face of the dark block
+  var kp=P(-28,35.5);lmBox(32,0.8,5,kp[0],5.2,kp[1],0x2c211d,0.98);
+  // tall red vertical roof sign over the west block
+  var vTex=canvasTex(256,1024,function(g){
+   g.fillStyle='#c0272d';g.fillRect(0,0,256,1024);
+   g.fillStyle='#ffffff';g.textAlign='center';g.font='900 118px sans-serif';
+   '中央バス'.split('').forEach(function(ch,i){g.fillText(ch,128,150+i*150);});
+   g.save();g.translate(128,880);g.rotate(-Math.PI/2);
+   g.font='700 58px sans-serif';g.fillText('札幌ターミナル',0,20);g.restore();});
+  var vs=P(-40,34.8);texPlane(vTex,7,25,vs[0],34,vs[1],0.184);
+  texPlane(vTex,7,25,vs[0],34,vs[1],Math.PI+0.184);
+  var vw=P(-52.8,18);texPlane(vTex,7,25,vw[0],34,vw[1],-Math.PI/2+0.184);
+  texPlane(vTex,7,25,vw[0],34,vw[1],Math.PI/2+0.184);
+  [-46,-34].forEach(function(lx){
+   var q=P(lx,32);lmBox(0.9,12,0.9,q[0],27,q[1],0x3a3f45,0.97);});
+  // big red horizontal roof sign over the east wing, on a steel frame
+  var hTex=canvasTex(1024,192,function(g){
+   g.fillStyle='#c0272d';g.fillRect(0,0,1024,192);
+   g.fillStyle='#ffffff';g.textAlign='center';g.font='900 104px sans-serif';
+   g.fillText('中央バス札幌ターミナル',512,132);});
+  var hs=P(8,18);texPlane(hTex,40,7.5,hs[0],28,hs[1],0.184);
+  var hn=P(8,6);texPlane(hTex,40,7.5,hn[0],28,hn[1],Math.PI+0.184);
+  [-8,24].forEach(function(lx){
+   var q=P(lx,12);lmBox(0.9,9,0.9,q[0],23.5,q[1],0x3a3f45,0.97);});
+ })();
+ // Sapporo Factory (Kita 2 Higashi 4), from official photos and the
+ // official floor guide: the ivy-covered brick Renga-kan and the black
+ // chimney on the west, 2-jo-kan south and 3-jo-kan north of the glass
+ // atrium vault, and 1-jo-kan / Frontier-kan south of Kita-2-jo.
+ // Renga-kan footprint in city2.json is 35x85m, 19.7m, centred 796,-693;
+ // the south block footprints are centred 845,-541 and 901,-578.
+ (function sapporoFactory(){
+  function mallTex(sign){
+   return canvasTex(1024,384,function(g){
+    g.fillStyle='#e3dccb';g.fillRect(0,0,1024,384);
+    for(var r=0;r<3;r++)for(var c=0;c<18;c++){
+     g.fillStyle=((r*7+c)%8===0)?'rgba(255,226,170,0.95)':'rgba(76,96,110,0.92)';
+     g.fillRect(26+c*55,34+r*76,38,48);}
+    g.fillStyle='#5a4636';g.fillRect(0,272,1024,112);
+    for(var e=0;e<10;e++){g.fillStyle='rgba(255,232,190,0.96)';
+     g.fillRect(20+e*102,292,80,72);}
+    if(sign){g.fillStyle='#7a2a1e';g.textAlign='center';
+     g.font='900 54px sans-serif';g.fillText('SAPPORO FACTORY',512,66);}});}
+  function brickTex(gable){
+   return canvasTex(512,512,function(g){
+    g.fillStyle='#5a3428';g.fillRect(0,0,512,512);
+    g.strokeStyle='rgba(0,0,0,0.3)';g.lineWidth=2;
+    for(var y=0;y<512;y+=16){g.beginPath();g.moveTo(0,y);g.lineTo(512,y);g.stroke();}
+    // ivy patches, as in the official winter photo
+    for(var i=0;i<260;i++){var x=(i*97)%512,y2=(i*61)%512;
+     g.fillStyle=i%3?'rgba(52,66,40,0.55)':'rgba(96,52,34,0.55)';
+     g.beginPath();g.arc(x,y2,9+(i%17),0,Math.PI*2);g.fill();}
+    for(var r=0;r<3;r++)for(var c=0;c<4;c++){
+     g.fillStyle='rgba(40,52,64,0.95)';
+     g.beginPath();g.arc(76+c*120,120+r*130,24,Math.PI,0);
+     g.fillRect(52+c*120,120+r*130,48,58);g.fill();}
+    if(gable){g.fillStyle='#c0272d';g.save();g.translate(256,86);
+     g.beginPath();
+     for(var k=0;k<10;k++){var a=-Math.PI/2+k*Math.PI/5,rr=k%2?18:44;
+      if(k===0)g.moveTo(Math.cos(a)*rr,Math.sin(a)*rr);
+      else g.lineTo(Math.cos(a)*rr,Math.sin(a)*rr);}
+     g.closePath();g.fill();g.restore();}});}
+  var mall=mallTex(false),mallSign=mallTex(true);
+  // Renga-kan: brick, gabled, red star on the south gable
+  faceBox(35,19,85,796,9.5,-693,brickTex(false),brickTex(false),
+   brickTex(true),brickTex(true),0x4a3a34);
+  lmBox(5,2,87,796,21,-693,0xdfe7ef,0.9);
+  [-9,9].forEach(function(off){
+   var roof=lmBoxMesh(21,1,87,796+off*0.983,20.2,-693-off*0.183,0x5f6a66,0.97);
+   roof.rotation.z=off<0?0.42:-0.42;});
+  // 2-jo-kan (south) and 3-jo-kan (north) of the atrium
+  faceBox(124,20,34,878,10,-660,mall,mall,mallSign,mall,0x8a929a);
+  faceBox(134,20,42,884,10,-736,mall,mall,mall,mallSign,0x8a929a);
+  lmBox(118,1,30,878,20.5,-660,0xcbd6df,0.82);
+  lmBox(126,1,38,884,20.5,-736,0xcbd6df,0.82);
+  // Atrium: glass barrel vault running east-west between them
+  faceBox(104,13,34,882,6.5,-693,mall,mall,mall,mall,0x9fb4bc);
+  var vault=new THREE.Mesh(
+   new THREE.CylinderGeometry(17,17,104,24,1,true),
+   new THREE.MeshLambertMaterial({color:0xa8c8d4,transparent:true,
+    opacity:0.45,depthWrite:false,side:THREE.DoubleSide}));
+  vault.rotation.z=Math.PI/2;vault.rotation.y=0.184;
+  vault.position.set(882,13,-693);vault.renderOrder=8;scene.add(vault);
+  for(var rx=-48;rx<=48;rx+=12){
+   var prev=null;
+   for(var a=0;a<=6;a++){
+    var lx=rx,ly=13+17*Math.sin(a*Math.PI/6),lz=-17*Math.cos(a*Math.PI/6);
+    var q=gridP(882,-693,lx,lz),pt=[q[0],ly,q[1]];
+    if(prev)beam(prev,pt,0.35,0xe8eef2);
+    prev=pt;}}
+  // black chimney with the white Sapporo Beer lettering, brick base
+  var chim=new THREE.Mesh(new THREE.CylinderGeometry(2.2,4.6,58,14),
+   new THREE.MeshLambertMaterial({color:0x22262c,transparent:true,
+    opacity:0.98,depthWrite:true}));
+  chim.position.set(826,36,-684);chim.renderOrder=8;scene.add(chim);
+  var base=new THREE.Mesh(new THREE.CylinderGeometry(8,9,8,14),
+   new THREE.MeshLambertMaterial({color:0x5a3428,transparent:true,
+    opacity:0.98,depthWrite:true}));
+  base.position.set(826,4,-684);base.renderOrder=8;scene.add(base);
+  var chimTex=canvasTex(256,1024,function(g){
+   g.fillStyle='#22262c';g.fillRect(0,0,256,1024);
+   g.fillStyle='#c0272d';g.save();g.translate(128,84);g.beginPath();
+   for(var k=0;k<10;k++){var a2=-Math.PI/2+k*Math.PI/5,rr=k%2?22:54;
+    if(k===0)g.moveTo(Math.cos(a2)*rr,Math.sin(a2)*rr);
+    else g.lineTo(Math.cos(a2)*rr,Math.sin(a2)*rr);}
+   g.closePath();g.fill();g.restore();
+   g.fillStyle='#ffffff';g.textAlign='center';g.font='900 104px sans-serif';
+   'サッポロビール'.split('').forEach(function(ch,i){
+    g.fillText(ch,128,300+i*104);});});
+  texPlane(chimTex,6,42,826-0.183*4,38,-684+0.983*4,0.184);
+  texPlane(chimTex,6,42,826+0.183*4,38,-684-0.983*4,Math.PI+0.184);
+  // south of Kita-2-jo: 1-jo-kan, Frontier-kan and the cinema block,
+  // on the city2.json footprints centred 845,-541 and 901,-578
+  faceBox(170,16,36,880,8,-590,mall,mall,mallSign,mall,0x8a929a);
+  faceBox(67,25,58,845,12.5,-541,mall,mall,mallSign,mall,0x8a929a);
+  faceBox(82,16,62,912,8,-562,mall,mall,mall,mall,0x8a929a);
+  lmBox(162,1,32,880,16.5,-590,0xcbd6df,0.82);
+  lmBox(61,1,52,845,25.5,-541,0xcbd6df,0.82);
+  lmBox(76,1,56,912,16.5,-562,0xcbd6df,0.82);
+ })();
  // Sapporo Sosei Square is drawn once, in the detailed block below
  // (soseiSquare). An older second copy stood here as well; the two
  // masses overlapped and the newer one's low block reached over
@@ -8040,7 +8221,7 @@ function clampOrbit(){
  // above ground (dist*cos(pol) >= ~8m at the closest range)
  var polMax=cutMode?1.42:(targetDist<300?1.30:1.18);
  orbit.pol=Math.max(0.62,Math.min(polMax,orbit.pol));
- target.x=Math.max(-800,Math.min(700,target.x));
+ target.x=Math.max(-800,Math.min(950,target.x));
  target.z=Math.max(-1150,Math.min(1950,target.z));
  target.y=Math.max(cutMode?-34:0,Math.min(120,target.y));
 }
