@@ -2,7 +2,7 @@
 const fs=require('fs');const src=fs.readFileSync(__dirname+'/../dist/underground/underground.js','utf8');
 const grab=(a,b)=>src.slice(src.indexOf(a),src.indexOf(b,src.indexOf(a))+b.length);
 const code=grab('var N={','};')+grab('var UG_TH','});\n')+grab('var EXITS=[','];')+
- grab('EXITS.forEach(function(ex){var r','});\n')+grab('var CHIKAHO_EXITS=[','}];')+grab('EXITS.forEach(function(ex){var m=','});});')+grab('function chikahoZ','}}');
+ grab('EXITS.forEach(function(ex){var r',']]);')+grab('var CHIKAHO_EXITS=[','}];')+grab('EXITS.forEach(function(ex){var m=','});});')+grab('function chikahoZ','}}');
 const ctx={};new Function('ctx',code+';ctx.EXITS=EXITS;ctx.ugW=ugW;ctx.N=N;')(ctx);
 const city=JSON.parse(fs.readFileSync(__dirname+'/../dist/sky/city2.json','utf8'));
 const roads=city.roads;

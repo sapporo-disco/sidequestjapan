@@ -6,6 +6,7 @@
 (function(){
 'use strict';
 var CFG=window.UG_CFG||{}, S=Object.assign({},CFG.strings||{},CFG), qp=new URLSearchParams(location.search);
+if(!S.tohoConc)S.tohoConc=CFG.lang==='ja'?'東豊線さっぽろ駅':'東豐線 札幌站';
 if(!S.sapporoConc)S.sapporoConc=S.stSapporo||(CFG.lang==='ja'?'さっぽろ駅':'札幌站（地鐵）');
 var IS_PHONE=innerWidth<700||(innerWidth<1100&&matchMedia('(pointer:coarse)').matches);
 if(IS_PHONE&&window.THREE){
@@ -61,10 +62,17 @@ var UG_TX=110.5-(100*UG_CO+380.5*UG_SI),UG_TZ=380.5-(-100*UG_SI+380.5*UG_CO);
 function ugW(p){return [UG_TX+p[0]*UG_CO+p[1]*UG_SI,UG_TZ-p[0]*UG_SI+p[1]*UG_CO];}
 function ugApply(o){o.rotation.y=UG_TH;o.position.set(UG_TX,0,UG_TZ);return o;}
 Object.keys(N).forEach(function(k){N[k]=ugRemap(N[k][0],N[k][1]);});
+// Toho Line Sapporo station (official station map, city.sapporo.jp):
+// a passage runs east under Kita-4-jo-dori from the Namboku concourse to
+// the Toho concourse, which runs north-south under the street between
+// Nishi-1 and Nishi-2 (260 m east of Ekimae-dori on the road data).
+// Local frame: x = 100 + metres east of Ekimae-dori, z = 380.5 + s.
+N.p13=[233,-745];N.toho=[360,-747.5];N.toho22=[360,-639.5];
 
 var EDGES=[['jr','apia'],['apia','sapporoSta'],['sapporoSta','k3'],['k3','k2'],['k2','k1'],
  ['k1','odori'],['odori','odoriW'],['odori','aurora3'],['aurora3','aurora2'],['aurora2','aurora1'],
- ['odori','nan1'],['nan1','nan2'],['nan2','tanuki'],['tanuki','nan3'],['nan3','susukino']];
+ ['odori','nan1'],['nan1','nan2'],['nan2','tanuki'],['tanuki','nan3'],['nan3','susukino'],
+ ['sapporoSta','p13'],['p13','toho'],['toho','toho22']];
 // South of Susukino there is NO underground walkway (official: Chi-ka-ho
 // Sapporo St-Odori, Pole Town Odori-Susukino). The Namboku subway line is
 // drawn separately, as a thin green dashed line, never as a walkway.
@@ -96,12 +104,23 @@ function pickExit(dest){
   for(var i=1;i<sr.length;i++)len+=Math.hypot(sr[i][0]-sr[i-1][0],sr[i][1]-sr[i-1][1]);
   if(len<bm){bm=len;best={x:ex[0],z:ex[1],key:ex[2],num:m[2],st:m[1]};}});
  return best;}
-function exitPointOf(dest){return dest._exit?[dest._exit.x,dest._exit.z]:N[exitNodeOf(dest)];}
+function exitPointOf(dest){return dest._exit?[dest._exit.x,dest._exit.z]:(dest._spExit||N[exitNodeOf(dest)]);}
+// hotels whose own directions name a Sapporo-station exit we know: walk
+// to that exit (Toho concourse etc.) instead of surfacing on Ekimae-dori
+function bindSapporoExits(){DESTS.forEach(function(d){
+ var m=/さっぽろ駅(\d+)番出口/.exec(d.exJa||''),cand=[];
+ if(m)cand=EXITS.filter(function(ex){return ex[2]==='SP'+m[1];});
+ else if(/さっぽろ駅（東豊線）/.test(d.exJa||''))cand=EXITS.filter(function(ex){return /^SP2[123]$/.test(ex[2]);});
+ if(!cand.length)return;
+ cand.sort(function(a,b){var A=ugW(a),B=ugW(b);
+  return Math.hypot(A[0]-d.pos[0],A[1]-d.pos[1])-Math.hypot(B[0]-d.pos[0],B[1]-d.pos[1]);});
+ d.node=cand[0][3];d._spExit=[cand[0][0],cand[0][1]];});}
 var SEG_NAME={ // segment label key by edge
  'jr-apia':'apia','apia-sapporoSta':'sapporoConc','sapporoSta-k3':'chikaho','k3-k2':'chikaho',
  'k2-k1':'chikaho','k1-odori':'chikaho','odori-odoriW':'odoriSta','odori-aurora3':'aurora',
  'aurora3-aurora2':'aurora','aurora2-aurora1':'aurora','odori-nan1':'pole','nan1-nan2':'pole',
  'nan2-tanuki':'pole','tanuki-nan3':'pole','nan3-susukino':'pole',
+ 'sapporoSta-p13':'tohoConc','p13-toho':'tohoConc','toho-toho22':'tohoConc',
  };
 function adj(){var a={};EDGES.forEach(function(e){
  var d=Math.hypot(N[e[0]][0]-N[e[1]][0],N[e[0]][1]-N[e[1]][1]);
@@ -129,6 +148,13 @@ var EXITS=[
  [170,40,'O36','nan1'],[185,205,'tanuki3','tanuki'],[66,340,'S2','susukino']
 ];
 EXITS.forEach(function(ex){var r=ugRemap(ex[0],ex[1]);ex[0]=r[0];ex[1]=r[1];});
+// Sapporo station exits from the official station map (already in the
+// local frame, so added after the remap): 13 Kita-4 Nishi-2 (north side
+// of the passage), 24 Kita-3 Nishi-2 (south side), 21/22 Kita-3 Nishi-1,
+// 23 Kita-4 Nishi-1 (east side of the Toho concourse).
+EXITS=EXITS.filter(function(ex){return !/^SP/.test(ex[2]);}).concat([
+ [233,-764.5,'SP13','p13'],[313,-729.5,'SP24','toho'],[370,-719.5,'SP21','toho'],
+ [370,-639.5,'SP22','toho22'],[370,-789.5,'SP23','toho']]);
 var CHIKAHO_EXITS=[
  {n:1,y:590,side:1,ja:'大同生命ビル miredo',zh:'大同生命大樓 miredo'},
  {n:2,y:690,side:-1,ja:'北3条広場・道庁',zh:'北3條廣場・道廳'},
@@ -308,6 +334,7 @@ var DESTS=[
  {id:'tvtower',area:'spot',node:'aurora1',pos:[358,-230],addr:'',exJa:'オーロラタウン東端・大通公園1丁目',exZh:'Aurora Town東端・大通公園1丁目',wJa:'上がればテレビ塔',wZh:'上去就是電視塔'},
  {id:'nakajimapark',area:'spot',node:'nakajima',pos:[180,1230],addr:'中島公園',exJa:'中島公園駅',exZh:'中島公園站',wJa:'上がれば公園',wZh:'上去就是公園'}
 ];
+bindSapporoExits();
 var STARTS={sapporo:'jr',odori:'odori',susukino:'susukino'};
 
 // Hotel exteriors checked 2026-12-10 against official facility pages,
@@ -5813,6 +5840,7 @@ var SEG_STYLE={
  sapporoConc:{half:15,wall:'#ece8df',floorA:'#d9d1bf',floorB:'#cfc6b2',ceil:'#e8e5de',shop:0,chikaho:1,stn:1,sign:['#2f6f9e','#3e8a6a','#c89a2a']},
  chikaho:{half:10,wall:'#ebe3d4',floorA:'#c9bfae',floorB:'#c1b6a4',ceil:'#ddd5c6',shop:0,chikaho:1,sign:['#2f6f9e','#c8553a','#3e8a6a','#c89a2a','#7a5a9e']},
  aurora:{half:6.5,wall:'#54483a',floorA:'#97836a',floorB:'#7a6852',ceil:'#2e2a24',shop:1,sign:['#b85a30','#386e7a','#c09a30','#6e8a4e']},
+ tohoConc:{half:5,wall:'#e6e4df',floorA:'#cfcac0',floorB:'#c3bdb2',ceil:'#dcdad4',shop:0,sign:['#2a8fc8','#2a8fc8','#c89a2a']},
  pole:{half:5.5,wall:'#4c4238',floorA:'#8f7c62',floorB:'#71614c',ceil:'#2a2622',shop:1,sign:['#c04a3a','#2e7a8e','#c8a028','#5e8e5e','#7a5a9e']},
  odoriSta:{half:8,wall:'#46505a',floorA:'#8a929a',floorB:'#6e767e',ceil:'#2c3238',shop:0,sign:['#3e6e9e']},
  namboku:{half:6,wall:'#44504a',floorA:'#87928a',floorB:'#6b766e',ceil:'#2a322e',shop:0,sign:['#2e7a4e']}};
