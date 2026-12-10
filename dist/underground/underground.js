@@ -181,13 +181,13 @@ var FACILITY_LABELS=[ // [x,y,z,text] shown only when zoomed in; real positions
  [132,26,-394,'時計台'],[10,42,-978,'ステラプレイス'],[-170,42,-978,'大丸'],[25,88,425,'COCONO SUSUKINO'],
  [34,46,236,'MEGAドン・キホーテ狸小路本店'],[190,46,470,'ドン・キホーテすすきの店'],
  [-327,42,-546,'赤れんが庁舎'],[-419,62,-586,'北海道庁'],[65,18,-224,'大通公園 噴水'],[412,16,-176,'創成川公園'],[-1080,16,-380,'大通公園西12丁目 バラ園'],
- [162,16,393,'薄野交番'],[346,16,-255,'大通交番'],[-173,16,-863,'札幌駅前交番'],[-307,16,343,'南三条交番'],
+ [162,10,393,'薄野交番'],[346,10,-255,'大通交番'],[-173,10,-863,'札幌駅前交番'],[-307,10,343,'南三条交番'],
  [46,32,1411,'豊平館'],[24,34,1628,'Kitara'],[36,22,1520,'札幌市天文台'],[196,16,1433,'菖蒲池'],
  [293,40,115,'ベガスベガス'],[36,38,160,'ベガスベガス狸小路店'],[244,44,-885,'ベガスベガス札幌店'],
  [32,60,-859,'ひまわりタワー'],[95,52,-845,'東急百貨店'],[240,56,-600,'ニューオータニイン札幌'],
  [-136,110,-545,'赤れんがテラス'],[-165,110,-666,'日本生命札幌ビル'],[-185,24,-597,'北3条広場'],[-309,38,-925,'紀伊國屋書店'],[-297,18,-854,'旧住友生命札幌ビル跡地'],
- [-306,80,-784,'アスティ45'],[-100,68,-355,'札幌グランドホテル'],[-185,36,-350,'中央警察署'],
- [-75,24,-65,'道銀ビル跡地（再開発中）'],[165,42,530,'ラウンドワンすすきの'],[254,48,311,'かに将軍 札幌本店'],[561,56,197,'フェアフィールド・バイ・マリオット札幌'],[282,140,-461,'さっぽろ創世スクエア・hitaru'],[288,30,-363,'カナモトホール'],[428,70,1232,'インターコンチネンタル札幌'],[244,38,-812,'共済ホール'],[290,104,-603,'ホテルモントレエーデルホフ札幌'],[244,95,-419,'札幌市役所']];
+ [-306,80,-784,'アスティ45'],[-78,58,-372,'札幌グランドホテル'],[-185,36,-350,'中央警察署'],
+ [-75,24,-65,'道銀ビル跡地（再開発中）'],[165,42,530,'ラウンドワンすすきの'],[254,48,311,'かに将軍 札幌本店'],[561,56,197,'フェアフィールド・バイ・マリオット札幌'],[254,124,-438,'さっぽろ創世スクエア・hitaru'],[288,30,-363,'カナモトホール'],[428,70,1232,'インターコンチネンタル札幌'],[244,38,-812,'共済ホール'],[290,104,-603,'ホテルモントレエーデルホフ札幌'],[244,95,-419,'札幌市役所']];
 var AREA_LABELS=[ // [x,z,key]
  [-45,-770,'apia'],[205,-435,'chikaho'],[195,125,'pole'],[295,-105,'aurora'],
  [-170,-970,'daimaru'],[358,-230,'tower'],[-15,245,'tanukiA']];
@@ -7787,9 +7787,9 @@ function drawRoute(startKey,dest){
 
 // ---------- labels (HTML overlay) ----------
 var labelLayer=document.getElementById('labels'),labels=[];
-function addLabel(x,y,z,text,cls){
+function addLabel(x,y,z,text,cls,r){
  var el=document.createElement('div');el.className='lab '+(cls||'');el.textContent=text;
- labelLayer.appendChild(el);labels.push({el:el,x:x,y:y,z:z});return el;}
+ labelLayer.appendChild(el);labels.push({el:el,x:x,y:y,z:z,r:r||38,small:(r!==undefined&&r<=14)});return el;}
 STATIONS.forEach(function(st){var p=ugW(N[st[0]]);
  var ly=st[0]==='jr'?178:(st[0]==='susukino'?86:44);
  var lx=st[0]==='jr'?35:p[0],lz=st[0]==='jr'?-1015:p[1];
@@ -7802,7 +7802,7 @@ FACILITY_LABELS.forEach(function(a){
  // anchor on the building body: a label floating above the roof
  // projects onto the building behind it at an oblique angle and
  // reads as shifted (Monterey / New Otani, 2026-12-10 photo)
- addLabel(a[0],Math.min(a[1],14+a[1]*0.38),a[2],a[3],'facility');});
+ addLabel(a[0],Math.min(a[1],14+a[1]*0.38),a[2],a[3],'facility',a[1]<=30?14:(a[1]>90?90:38));});
 // Nakajima Park hotels: name labels appear only when zoomed in
 DESTS.forEach(function(d){if(d.area==='nakajima'&&d.id!=='nakajimapark'){
  // d.pos is the permanent building centre; anchor mid-body so the
@@ -7814,7 +7814,27 @@ DESTS.forEach(function(d){if(d.area==='nakajima'&&d.id!=='nakajimapark'){
 EXITS.forEach(function(ex){var w=ugW(ex);addLabel(w[0],7,w[1],S[ex[2]]||ex[2],'exit');});
 var destLabel=null;
 var V=new THREE.Vector3();
+// A facility label whose building is hidden behind a nearer building
+// projects its dot onto that nearer building and reads as the wrong
+// name on the wrong building (clock tower / Odori koban behind the
+// Sosei tower, 2026-12-10 photo). Hide such labels: walk the sight
+// line from the camera to the anchor over the building-height grid;
+// the last stretch is the label's own building, so it is skipped.
+var occLast=0;
+function labelOccluded(l){
+ if(!colGrid||buildOpacity<0.45)return false;
+ var dx=l.x-camera.position.x,dy=l.y-camera.position.y,dz=l.z-camera.position.z;
+ var dist=Math.hypot(dx,dy,dz);if(dist<90)return false;
+ dx/=dist;dy/=dist;dz/=dist;
+ for(var d=30;d<dist-(l.r||38);d+=4){
+  var px=camera.position.x+dx*d,py=camera.position.y+dy*d,pz=camera.position.z+dz*d;
+  if(buildingH(px,pz)>py+2)return true;}
+ return false;}
 function updateLabels(){
+ var nowMs=performance.now();
+ if(nowMs-occLast>200){occLast=nowMs;
+  labels.forEach(function(l){
+   if(l.el.className.indexOf('facility')>=0)l.occluded=labelOccluded(l);});}
  var exitFade=Math.max(0,Math.min(1,(820-orbit.dist)/220));
  var areaFade=Math.max(0,Math.min(1,(1250-orbit.dist)/350))*
   Math.max(0,Math.min(1,(orbit.dist-620)/260)); // area names yield to facility names up close
@@ -7841,6 +7861,7 @@ function updateLabels(){
    if(exitFade<=0.01||corridorFade>0.6){l.el.style.display='none';return;}
    l.el.style.opacity=(exitFade*labelDim).toFixed(2);}
   else if(isFac){
+   if(l.occluded||(l.small&&orbit.dist>430)){l.el.style.display='none';return;}
    var facFade=Math.max(0,Math.min(1,(760-orbit.dist)/260));
    if(facFade<=0.01||corridorFade>0.6){l.el.style.display='none';return;}
    l.el.style.opacity=(facFade*labelDim).toFixed(2);}
@@ -7855,7 +7876,7 @@ function updateLabels(){
   var dCam=camera.position.distanceTo(new THREE.Vector3(l.x,l.y,l.z));
   // exits far from the view centre drop out first when zoomed in
   if(isExit&&orbit.dist<500&&dCam>orbit.dist*2.6){l.el.style.display='none';return;}
-  var pri=isDest?-1:(isBig?0:(isStation?1:(isExit?2:(isFac?3:4))));
+  var pri=isDest?-1:(isBig?0:(isStation?1:(isFac?2:(isExit?3:4))));
   var fs=isBig||isDest?17:(isStation?15:(isArea?13:11));
   var w=l.el.textContent.length*fs*0.95+18,h=fs+10;
   cands.push({l:l,sx:sx,sy:sy,pri:pri,d:dCam,w:w,h:h});});
