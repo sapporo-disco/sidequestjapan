@@ -622,8 +622,8 @@ function makeHotelBuilding(dest){
 var scene=new THREE.Scene();
 scene.fog=new THREE.Fog(0x141c30,2200,5600);
 var camera=new THREE.PerspectiveCamera(46,innerWidth/innerHeight,1,9000);
-var renderer=new THREE.WebGLRenderer({antialias:true});
-renderer.setPixelRatio(Math.min(devicePixelRatio,innerWidth<700?1.5:1.8));
+var renderer=new THREE.WebGLRenderer({antialias:innerWidth>=700});
+renderer.setPixelRatio(Math.min(devicePixelRatio,innerWidth<700?1.25:1.8));
 renderer.setSize(innerWidth,innerHeight);
 document.getElementById('scene').appendChild(renderer.domElement);
 var hemi=new THREE.HemisphereLight(0xbdd0ee,0x2c3448,1.05);scene.add(hemi);
@@ -942,7 +942,7 @@ var buildOpacity=0.85,buildTarget=0.85;
 // driven by uOpacity so the auto-fade / cross-section behaviour is kept.
 function buildingMaterial(isRoof){
  return new THREE.ShaderMaterial({
-  transparent:true,depthWrite:false,
+  transparent:true,depthWrite:false,extensions:{derivatives:true},
   uniforms:{uOpacity:{value:buildOpacity},uRoof:{value:isRoof?1:0},uDetail:{value:1},uHotel:{value:new THREE.Vector4(0,0,0,0)},uZones:{value:[
     [52,433,58,82],[156,414,33,34],[15,240,42,40],[190,468,34,38],
     [94,27,40,40],[83,-44,42,46],[245,-74,42,48],[124,152,46,115],
@@ -956,15 +956,15 @@ function buildingMaterial(isRoof){
    uFogNear:{value:2200},uFogFar:{value:5600}},
   vertexShader:[
    'attribute vec3 aCol;',
-   'varying vec3 vW;varying vec3 vN;varying vec3 vC;varying float vDepth;',
-   'void main(){vC=aCol;vN=normalize(mat3(modelMatrix)*normal);',
+   'varying vec3 vW;varying vec3 vC;varying float vDepth;',
+   'void main(){vC=aCol;',
    ' vec4 wp=modelMatrix*vec4(position,1.0);vW=wp.xyz;',
    ' vec4 mv=viewMatrix*wp;vDepth=-mv.z;',
    ' gl_Position=projectionMatrix*mv;}'].join('\n'),
   fragmentShader:[
    'precision highp float;',
    'uniform float uOpacity;uniform float uRoof;uniform float uDetail;uniform float uFogNear;uniform float uFogFar;uniform vec4 uHotel;uniform vec4 uZones[37];',
-   'varying vec3 vW;varying vec3 vN;varying vec3 vC;varying float vDepth;',
+   'varying vec3 vW;varying vec3 vC;varying float vDepth;',
    'float hash(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}',
    'void main(){',
    ' if(uHotel.z>0.5&&vW.y<uHotel.w+2.0&&distance(vW.xz,uHotel.xy)<uHotel.z)discard;',
@@ -973,7 +973,8 @@ function buildingMaterial(isRoof){
    ' if(plx>-1190.0&&plx<322.0&&abs(plz)<37.0)discard;', // Odori Park: no buildings in the park (TV Tower at plx~360 kept)
    ' for(int zi=0;zi<37;zi++){vec4 zn=uZones[zi];',
    '  if(vW.y<zn.w+2.0&&distance(vW.xz,zn.xy)<zn.z)discard;}',
-   ' vec3 n=normalize(vN);',
+   ' vec3 n=normalize(cross(dFdx(vW),dFdy(vW)));',
+   ' if(dot(n,cameraPosition-vW)<0.0)n=-n;',
    ' vec3 base=clamp((vC-0.55)*1.55+0.60,0.05,1.0);',
    ' float lum=dot(base,vec3(0.333));',
    ' base=mix(vec3(lum),base,1.35);',
@@ -1164,25 +1165,41 @@ function tryFillBuildings(){
   var g=new THREE.BufferGeometry();
   g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));
   g.setAttribute('aCol',new THREE.Float32BufferAttribute(col,3));
-  g.computeVertexNormals();
   var m=buildingMaterial(isRoof);buildingMats.push(m);
   var mm=new THREE.Mesh(g,m);mm.renderOrder=8;buildingGroup.add(mm);
  }
  mesh(wallPos,wallCol,false);mesh(roofPos,roofCol,true);
 }
-fetch('/sky/plateau2.bin').then(function(r){return r.arrayBuffer();}).then(function(buf){
- var dv=new DataView(buf),wv=dv.getUint32(4,true),wi=dv.getUint32(8,true),
+// Buildings: compact cropped data (1.9MB gzipped, was 9.4MB raw).
+// Indexed geometry is kept as-is; flat faces come from screen-space
+// derivatives in the shader, so phones hold a third of the vertices.
+function loadBuildings(){
+ var useGz=typeof DecompressionStream!=='undefined';
+ var url=useGz?'/underground/buildings3.bin.gz':'/sky/plateau2.bin';
+ return fetch(url).then(function(r){
+  if(useGz&&r.body)return new Response(r.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();
+  return r.arrayBuffer();});
+}
+loadBuildings().then(function(buf){
+ var dv=new DataView(buf),magic=String.fromCharCode(dv.getUint8(0),dv.getUint8(1),dv.getUint8(2),dv.getUint8(3)),
+     wv=dv.getUint32(4,true),wi=dv.getUint32(8,true),
      rv=dv.getUint32(12,true),ri=dv.getUint32(16,true),scale=dv.getFloat32(24,true),off=28;
  function read(nv,ni,isRoof){
   var q=new Int16Array(buf.slice(off,off+nv*6));off+=nv*6;
   var c=new Uint8Array(buf,off,nv*3);off+=nv*3;
-  var idx=new Uint32Array(buf.slice(off,off+ni*4));off+=ni*4;
+  var idx;
+  if(magic==='SQJ3'){
+   idx=new Uint32Array(ni);var prev=0;
+   for(var k=0;k<ni;k++){var v=0,sh=0,b;
+    do{b=dv.getUint8(off++);v|=(b&127)<<sh;sh+=7;}while(b&128);
+    prev+=(v>>>1)^-(v&1);idx[k]=prev;}
+  }else{idx=new Uint32Array(buf.slice(off,off+ni*4));off+=ni*4;}
   var pos=new Float32Array(nv*3),col=new Float32Array(nv*3);
   for(var i=0;i<nv*3;i++){pos[i]=q[i]*scale;col[i]=0.40+c[i]/255*0.42;}
   var g=new THREE.BufferGeometry();
   g.setAttribute('position',new THREE.BufferAttribute(pos,3));
   g.setAttribute('aCol',new THREE.BufferAttribute(col,3));
-  g.setIndex(new THREE.BufferAttribute(idx,1));g=g.toNonIndexed();g.computeVertexNormals(); // flat faces: window grid stays straight up close
+  g.setIndex(new THREE.BufferAttribute(idx,1));
   var m=buildingMaterial(isRoof);
   buildingMats.push(m);
   var mesh=new THREE.Mesh(g,m);mesh.renderOrder=8;buildingGroup.add(mesh);
