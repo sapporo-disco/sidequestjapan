@@ -196,7 +196,7 @@ var STATIONS=[['jr','stJR'],['sapporoSta','stSapporo'],['odori','stOdori'],['sus
 var FACILITY_LABELS=[ // [x,y,z,text] shown only when zoomed in; real positions
  [94,44,27,'PARCO'],[83,50,-44,'三越'],[245,52,-74,'丸井今井'],
  [124,120,152,'moyuk SAPPORO'],[-40,22,145,'狸小路商店街'],
- [132,26,-394,'時計台'],[10,42,-978,'ステラプレイス'],[-170,42,-978,'大丸'],[25,88,425,'COCONO SUSUKINO'],
+ [132,26,-394,'時計台'],[46,46,-991,'ステラプレイス'],[-215,58,-961,'大丸'],[25,88,425,'COCONO SUSUKINO'],
  [34,46,236,'MEGAドン・キホーテ狸小路本店'],[190,46,470,'ドン・キホーテすすきの店'],
  [-327,42,-546,'赤れんが庁舎'],[-419,62,-586,'北海道庁'],[65,18,-224,'大通公園 噴水'],[412,16,-176,'創成川公園'],[-1080,16,-380,'大通公園西12丁目 バラ園'],
  [162,10,393,'薄野交番'],[346,10,-255,'大通交番'],[-173,10,-863,'札幌駅前交番'],[-307,10,343,'南三条交番'],
@@ -1356,7 +1356,7 @@ function buildingMaterial(isRoof){
   uniforms:{uOpacity:{value:buildOpacity},uRoof:{value:isRoof?1:0},uDetail:{value:1},uHotel:{value:new THREE.Vector4(0,0,0,0)},uZones:{value:[
     [52,433,58,82],[156,414,33,34],[34,236,42,40],[190,468,34,38],
     [94,27,40,40],[83,-44,42,46],[245,-74,42,48],[124,152,46,115],
-    [-90,-1010,125,34],[35,-1015,44,176],[358,-230,30,160],
+    [-182,-974,85,62],[-50,-999,85,62],[55,-1013,48,62],[27,-1026,40,180],[358,-230,30,160],
     [-327,-546,40,38],[-419,-586,58,58],[-95,340,40,82],
     [345,1235,64,46],[412,1232,54,64],[132,-394,27,26],
     [297,119,30,34],[38,167,28,32],[244,-885,42,38],[32,-859,26,56],
@@ -1376,7 +1376,7 @@ function buildingMaterial(isRoof){
    ' gl_Position=projectionMatrix*mv;}'].join('\n'),
   fragmentShader:[
    'precision highp float;',
-   'uniform float uOpacity;uniform float uRoof;uniform float uDetail;uniform float uFogNear;uniform float uFogFar;uniform vec4 uHotel;uniform vec4 uZones[88];',
+   'uniform float uOpacity;uniform float uRoof;uniform float uDetail;uniform float uFogNear;uniform float uFogFar;uniform vec4 uHotel;uniform vec4 uZones[90];',
    'varying vec3 vW;varying vec3 vC;varying float vDepth;',
    'float hash(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}',
    'void main(){',
@@ -1384,7 +1384,7 @@ function buildingMaterial(isRoof){
    ' float plx=0.9831*vW.x-0.1830*(vW.z+176.0);',
    ' float plz=0.1830*vW.x+0.9831*(vW.z+176.0);',
    ' if(plx>-1190.0&&plx<322.0&&abs(plz)<37.0)discard;', // Odori Park: no buildings in the park (TV Tower at plx~360 kept)
-   ' for(int zi=0;zi<88;zi++){vec4 zn=uZones[zi];',
+   ' for(int zi=0;zi<90;zi++){vec4 zn=uZones[zi];',
    '  if(vW.y<zn.w+2.0&&distance(vW.xz,zn.xy)<zn.z)discard;}',
    ' vec3 n=normalize(cross(dFdx(vW),dFdy(vW)));',
    ' if(dot(n,cameraPosition-vW)<0.0)n=-n;',
@@ -2203,8 +2203,6 @@ function gridP(cx,cz,lx,lz){
     g.beginPath();g.moveTo(1255,140);g.lineTo(1288,156);g.stroke();
     g.fillStyle='#d22630';g.textAlign='center';
     g.font='700 30px sans-serif';g.fillText('JR 札幌駅',1255,228);}});}
- faceBox(420,28,54,-90,14,-1010,staTexFn(false),staTexFn(false),
-  staTexFn(true),staTexFn(false),0x9aa4ac);
  // glass pyramid in the south plaza, as in the photos
  (function(){
   var pyr=new THREE.Mesh(new THREE.ConeGeometry(17,15,4),
@@ -2212,27 +2210,85 @@ function gridP(cx,cz,lx,lz){
   pyr.position.set(-30,7.5,-946);pyr.rotation.y=Math.PI/4+0.184;
   pyr.renderOrder=8;scene.add(pyr);
   lmBox(26,1.2,26,-30,0.6,-946,0x5a6672,0.95);})();
- lmBox(424,3,58,-90,29.5,-1010,0x39434e);                 // roof slab
- lmBox(424,1.2,58,-90,31.4,-1010,0xb9c8d6,0.9);           // snow on roof
- // south entrance canopy + glowing concourse glass
- lmBox(180,2.2,10,-60,9,-978,0x2e3944);
- var conc=new THREE.Mesh(new THREE.PlaneGeometry(430,10),
-  new THREE.MeshBasicMaterial({color:0xffd9a0,transparent:true,opacity:0.8,depthWrite:false}));
- conc.position.set(-90,5.5,-982.4);conc.rotation.y=Math.PI;conc.renderOrder=9;scene.add(conc);
- // south facade mullions, entrance doors and canopy pillars (grid-aligned)
- (function(){
+ // Station complex rebuilt 2026-12-11 from the PLATEAU massing (heights
+ // per 10 m cell, street-grid metres a = east of Ekimae-dori, s = south of
+ // the Susukino crossing): Daimaru west wing a -120..-30 to 51 m reaching
+ // south to s -1342; the station building a -30..140, s -1420..-1376,
+ // 46-56 m; the low glass-roofed south entrance in front of it; the Stellar
+ // Place podium a 140..235 to ~40 m; JR Tower on its north part, a wider
+ // lower tier to 104 m and the shaft to 174 m. Walls are lit (Lambert),
+ // opaque, and use small repeating window textures so the window size is
+ // the same on every building (metres per bay below).
+ (function sapporoStation(){
   var CS=Math.cos(0.184),SN=Math.sin(0.184);
-  function P(lx,lz){return[-90+CS*lx+SN*lz,-1010-SN*lx+CS*lz];}
-  for(var mx=-200;mx<=200;mx+=20){var mp=P(mx,27.6);
-   lmBox(0.8,26,0.8,mp[0],13,mp[1],0x39424e,0.9);}
-  lmBox(420,1.4,1.2,-90+SN*27.8,17.5,-1010+CS*27.8,0xd8e0e8,0.9);
-  for(var dx=-150;dx<=150;dx+=30){var dp=P(dx,28.2);
-   lmBox(14,7,0.6,dp[0],3.5,dp[1],0xffd9a0,0.85);}
-  for(var px=-80;px<=80;px+=20){var pp=P(30+px,36);
-   lmBox(1.2,9,1.2,pp[0],4.5,pp[1],0x5a6672,0.95);}
+  function W(a,s2){return[110.5+CS*a+SN*s2,380.5-SN*a+CS*s2];}
+  function bay(wpx,hpx,bw,bh,draw){return{tex:canvasTex(wpx,hpx,draw),bw:bw,bh:bh};}
+  function M(f,len,h){if(!f||f.color!==undefined)return new THREE.MeshLambertMaterial({color:f?f.color:0x8a949e});
+   var t=f.tex.clone();t.needsUpdate=true;t.wrapS=t.wrapT=THREE.RepeatWrapping;
+   t.repeat.set(Math.max(1,Math.round(len/f.bw)),Math.max(1,Math.round(h/f.bh)));
+   return new THREE.MeshLambertMaterial({map:t});}
+  // box between a0..a1 / s0..s1, from y0 up h; faces: east, west, roof,
+  // bottom, south (front), north (back)
+  function block(a0,a1,s0,s1,y0,h,side,front,back,roof){
+   var w=a1-a0,dd=s1-s0,c=W((a0+a1)/2,(s0+s1)/2);
+   var m=new THREE.Mesh(new THREE.BoxGeometry(w,h,dd),[M(side,dd,h),M(side,dd,h),
+    new THREE.MeshLambertMaterial({color:roof||0xdfe5ea}),new THREE.MeshLambertMaterial({color:0x39434e}),
+    M(front,w,h),M(back||side,w,h)]);
+   m.position.set(c[0],y0+h/2,c[1]);m.rotation.y=0.184;m.renderOrder=7;scene.add(m);return m;}
+  function plate(tex,w,h,a,s2,y){var c=W(a,s2);   // flat panel on a south face
+   var m=new THREE.Mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshBasicMaterial({map:tex,side:THREE.FrontSide}));
+   m.position.set(c[0],y,c[1]);m.rotation.y=0.184;m.renderOrder=8;scene.add(m);return m;}
+  // window bays (one bay = one floor high)
+  var stone=bay(64,48,8,4.5,function(g,w,h){g.fillStyle='#d8cfbf';g.fillRect(0,0,w,h);
+   g.fillStyle='#3e4c5a';g.fillRect(10,8,10,30);g.fillRect(44,8,10,30);
+   g.fillStyle='#c9bfae';g.fillRect(0,44,w,4);});
+  var grey=bay(64,48,6,4.5,function(g,w,h){g.fillStyle='#c8ced3';g.fillRect(0,0,w,h);
+   g.fillStyle='#425466';g.fillRect(0,14,w,20);g.fillStyle='#b5bcc2';g.fillRect(0,44,w,4);});
+  var glass=bay(64,48,6,4.5,function(g,w,h){var gr=g.createLinearGradient(0,0,0,h);
+   gr.addColorStop(0,'#4c6880');gr.addColorStop(1,'#2e4458');g.fillStyle=gr;g.fillRect(0,0,w,h);
+   g.fillStyle='#9fb0bf';g.fillRect(0,0,2,h);g.fillRect(0,0,w,2);});
+  var lobby=bay(64,48,6,6,function(g,w,h){g.fillStyle='#f3d9a8';g.fillRect(0,0,w,h);
+   g.fillStyle='#8a98a6';g.fillRect(0,0,3,h);g.fillRect(0,0,w,3);
+   g.fillStyle='rgba(90,70,50,0.35)';g.fillRect(6,30,52,18);});
+  var tower=bay(32,40,3.2,3.6,function(g,w,h){g.fillStyle='#ece8de';g.fillRect(0,0,w,h);
+   g.fillStyle='#4a6178';g.fillRect(9,10,14,20);});
+  var towerTop=bay(64,48,4,4.5,function(g,w,h){g.fillStyle='#3c566e';g.fillRect(0,0,w,h);
+   g.fillStyle='#c9d3dc';g.fillRect(0,0,3,h);g.fillRect(0,0,w,3);});
+  var deck={color:0x7c8794};
+  // Daimaru (west wing)
+  block(-120,-30,-1415,-1342,0,51,stone,stone,stone,0xdfe5ea);
+  // station building: glass street floor, grey upper floors
+  block(-30,140,-1420,-1376,0,12,glass,lobby,glass,0x8a949e);
+  block(-30,140,-1420,-1376,12,38,grey,grey,grey,0xdfe5ea);
+  // south entrance: low glass roof on columns over the plaza side
+  (function(){var c=W(55,-1358);
+   var roof=new THREE.Mesh(new THREE.BoxGeometry(130,0.8,30),
+    new THREE.MeshLambertMaterial({color:0x9fc3d4,transparent:true,opacity:0.6,depthWrite:false}));
+   roof.position.set(c[0],7.2,c[1]);roof.rotation.y=0.184;roof.renderOrder=8;scene.add(roof);
+   for(var ca=-5;ca<=115;ca+=20)[-1370,-1346].forEach(function(cs){var q=W(ca,cs);
+    lmBox(0.8,7,0.8,q[0],3.5,q[1],0x5a6672,0.95);});})();
+  // Stellar Place podium (east), JR Tower lower tier and shaft
+  block(140,235,-1420,-1342,0,40,grey,glass,grey,0xdfe5ea);
+  block(142,202,-1422,-1376,40,64,tower,tower,tower,0xdfe5ea);
+  block(150,200,-1420,-1385,104,56,tower,tower,tower,0xdfe5ea);
+  block(150,200,-1420,-1385,160,12,towerTop,towerTop,towerTop,0x39434e);
+  var crown=W(175,-1402.5);lmBox(50,2.4,35,crown[0],173.2,crown[1],0x39434e,0.97);
+  // names on the south faces (lit panels, readable from the plaza)
+  var ja=CFG.lang==='ja';
+  function nameTex(t,bg,fg){return canvasTex(512,128,function(g,w,h){g.fillStyle=bg;g.fillRect(0,0,w,h);
+   g.fillStyle=fg;g.textAlign='center';g.textBaseline='middle';g.font='800 64px sans-serif';g.fillText(t,w/2,h/2+4,w-40);});}
+  plate(nameTex(ja?'JR 札幌駅':'JR SAPPORO STATION','#1d2733','#ffffff'),48,12,55,-1375.6,20);
+  // the blue clock on the station front, as in the photos
+  plate(canvasTex(128,160,function(g){g.fillStyle='#1d4a7a';g.fillRect(0,0,128,160);
+   g.fillStyle='#10283f';g.beginPath();g.arc(64,70,48,0,Math.PI*2);g.fill();
+   g.strokeStyle='#fff';g.lineWidth=5;for(var t2=0;t2<12;t2++){var an=t2*Math.PI/6;g.beginPath();
+    g.moveTo(64+36*Math.cos(an),70+36*Math.sin(an));g.lineTo(64+45*Math.cos(an),70+45*Math.sin(an));g.stroke();}
+   g.lineWidth=7;g.beginPath();g.moveTo(64,70);g.lineTo(64,38);g.stroke();g.beginPath();g.moveTo(64,70);g.lineTo(90,82);g.stroke();}),
+   10,12.5,112,-1375.6,32);
+  plate(nameTex(ja?'大丸':'DAIMARU','#ffffff','#1c4a34'),22,6,-75,-1341.6,44);
+  plate(nameTex(ja?'ステラプレイス':'STELLAR PLACE','#24303c','#ffffff'),40,7,188,-1341.6,32);
+  plate(nameTex('JR TOWER','#ece8de','#39434e'),26,6,175,-1384.6,166);
  })();
- signPlane(CFG.lang==='ja'?'JR 札幌駅':'JR SAPPORO STATION',96,13,-60,22,-982.4,Math.PI+0.184,'#1d2733','#ffffff');
- signPlane(CFG.lang==='ja'?'JR 札幌駅':'JR SAPPORO STATION',96,13,-60,22,-1037.6,0.184,'#1d2733','#ffffff');
  // elevated platforms, canopies, tracks and trains (north side)
  var platZ=[-1046,-1064,-1082,-1100];
  platZ.forEach(function(z,pi){
@@ -2266,39 +2322,6 @@ function gridP(cx,cz,lx,lz){
   roof.position.y=13;roof.renderOrder=8;g.add(roof);
   g.position.set(x,0,z);scene.add(g);}
  train(-200,-1055,190);train(60,-1073,150);train(-120,-1091,220);
- // JR Tower (173m), from photos: a white tower in two tiers, the
- // lower wider than the upper, small square windows in a grid,
- // dark glass strips at the corners, larger glass panels near
- // the top. No big sign board on the shaft.
- (function jrTower(){
-  function jrTex(cols,rows,topGlass){
-   return canvasTex(512,1024,function(g){
-    g.fillStyle='#ece8de';g.fillRect(0,0,512,1024);
-    var cw=512/cols,ch=1024/rows;
-    for(var r=0;r<rows;r++)for(var c=0;c<cols;c++){
-     var lit=((r*17+c*11)%9)<3;
-     g.fillStyle=lit?'rgba(255,222,170,0.97)':'rgba(66,88,110,0.92)';
-     if(topGlass&&r<3)g.fillRect(c*cw+6,r*ch+6,cw-12,ch*2.6);
-     else g.fillRect(c*cw+cw*0.3,r*ch+ch*0.28,cw*0.4,ch*0.44);}
-    g.fillStyle='rgba(38,58,80,0.95)';                    // corner glass
-    g.fillRect(0,0,26,1024);g.fillRect(486,0,26,1024);
-    g.fillStyle='rgba(255,255,255,0.35)';
-    for(var s2=0;s2<rows;s2++){g.fillRect(0,s2*ch,26,4);g.fillRect(486,s2*ch,26,4);}});}
-  var low=jrTex(11,20,false),up=jrTex(10,18,true);
-  faceBox(62,92,62,35,46,-1015,low,low,low,low,0xb9c2ca);   // lower tier
-  lmBox(64,2,64,35,93,-1015,0xdfe7ef,0.85);                 // tier ledge snow
-  faceBox(48,78,48,35,92+39,-1015,up,up,up,up,0x9aa4ac);    // upper tier
-  lmBox(50,4,50,35,172,-1015,0x39434e,0.97);                // crown, top 174m
-  lmBox(50,1,50,35,174.5,-1015,0xdfe7ef,0.9);
-  signPlane('JR TOWER',30,7,35,162,-990.6,Math.PI+0.184,'#ece8de','#39434e');
- })();
- // Stellar Place / Daimaru podium along the south side, east of the shed
- var podTex=facadeTex(210,34,'#a8b2ba','rgba(40,56,72,0.92)',30,5,0.45);
- // Stellar Place / Daimaru signs sit on the station shed south face;
- // no second podium row (it doubled the original building).
- signPlane(CFG.lang==='ja'?'ステラプレイス':'STELLAR PLACE',92,12,10,22,-982.4,Math.PI+0.184,'#24303c','#ffffff');
- signPlane(CFG.lang==='ja'?'大丸':'DAIMARU',56,12,-170,22,-982.4,Math.PI+0.184,'#24303c','#ffffff');
- signPlane(CFG.lang==='ja'?'ステラプレイス':'STELLAR PLACE',92,12,10,22,-1037.6,0.184,'#24303c','#ffffff');
  // --- Odori Station: entrances + TV Tower at the east end of the park ---
  lmBox(54,6,18,100,3,-82,0xb8a888,0.85);
  lmBox(24,8,24,-170,4,-45,0xb8a888,0.85);
@@ -4045,9 +4068,7 @@ function gridP(cx,cz,lx,lz){
  })();
  // Daimaru Sapporo (west block of JR Tower, store B1-8F): detailed
  // facade panel on the station podium south face, no second box.
- var dmTex=facadeTex(100,38,'#cfc8ba','rgba(44,58,72,0.92)',20,9,0.55);
- texBox(100,38,6,-196,19,-980,dmTex,0x4c5864);
- signPlane(ja?'大丸札幌店':'DAIMARU',40,8,-196,33,-976.5,0.184,'#ffffff','#1c4a34');
+ // Daimaru is drawn with the station complex (sapporoStation).
  // Kinokuniya Sapporo Honten in sapporo55 (Kita 5 Nishi 5-7,
  // 43.0673,141.3482 = -309,-925; the old box sat a block too far
  // west). 5F building. From photos: white block, the lower two

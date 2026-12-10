@@ -25,8 +25,9 @@ const G=20,idx={};city.roads.filter(r=>MAJOR.has(r.c)).forEach(r=>{for(let i=1;i
  for(let x=Math.floor(Math.min(a[0],b[0])/G)-1;x<=Math.floor(Math.max(a[0],b[0])/G)+1;x++)for(let z=Math.floor(Math.min(a[1],b[1])/G)-1;z<=Math.floor(Math.max(a[1],b[1])/G)+1;z++)(idx[x+','+z]=idx[x+','+z]||[]).push([a,b,r.w||8,r.c]);}});
 function on(x,z){for(const [a,b,w,c] of (idx[Math.floor(x/G)+','+Math.floor(z/G)]||[])){const dx=b[0]-a[0],dz=b[1]-a[1],l2=dx*dx+dz*dz||1;let t=((x-a[0])*dx+(z-a[1])*dz)/l2;t=Math.max(0,Math.min(1,t));if(Math.hypot(x-a[0]-t*dx,z-a[1]-t*dz)<w/2-2)return c+' '+w;}return null;}
 const CS=Math.cos(0.184),SN=Math.sin(0.184);
-// allowed: JR Sapporo Station body (tracks are elevated, roads pass under it)
-const ALLOW=[[-90,-1010]];
+// allowed exceptions (none at the moment; the station complex is built from
+// PLATEAU massing and stays off the roads)
+const ALLOW=[];
 const bad=[];B.forEach(([k,w,h,d,x,y,z,st])=>{if(h<5||y-h/2<-1)return;if(ALLOW.some(a=>Math.hypot(a[0]-x,a[1]-z)<3))return;
  let n=0,road='';for(let lx=-w/2+1.5;lx<w/2;lx+=3)for(let lz=-d/2+1.5;lz<d/2;lz+=3){const r=on(x+CS*lx+SN*lz,z-SN*lx+CS*lz);if(r){n++;road=r;}}
  if(n*9>=90)bad.push([n*9,k,w+'x'+d+' h'+h,Math.round(x)+','+Math.round(z),road,st]);});
