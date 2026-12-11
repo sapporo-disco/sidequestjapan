@@ -220,6 +220,343 @@
    "photos": [
     "https://nipponseishu.co.jp/chitosetsuru/museum/"
    ]
+  },
+  {
+   "id": "lovePharaoh",
+   "name": "HOTEL Pharaoh's",
+   "label": "HOTEL Pharaoh's",
+   "label_zh": "HOTEL Pharaoh's",
+   "parts": [
+    {
+     "latlon": [
+      43.0572162,
+      141.3551315
+     ]
+    }
+   ],
+   "model": "block",
+   "color": "#dfe8ee",
+   "photos": [
+    "https://www.hotenavi.com/pharaoh/"
+   ]
+  },
+  {
+   "id": "loveA1",
+   "name": "ホテルA-1",
+   "label": "ホテルA-1",
+   "label_zh": "A-1飯店",
+   "parts": [
+    {
+     "latlon": [
+      43.0550176,
+      141.3438645
+     ]
+    }
+   ],
+   "model": "block",
+   "color": "#d8c8c4",
+   "photos": [
+    "https://hotel-a1.com/top.html"
+   ]
+  },
+  {
+   "id": "loveEs",
+   "name": "HOTEL es'",
+   "label": "HOTEL es'",
+   "label_zh": "HOTEL es'",
+   "parts": [
+    {
+     "latlon": [
+      43.0550603,
+      141.3614008
+     ],
+     "from": "osm"
+    }
+   ],
+   "model": "block",
+   "color": "#aeb6c2",
+   "photos": [
+    "https://www.hotenavi.com/hotel-es/"
+   ]
+  },
+  {
+   "id": "loveWatergate",
+   "name": "ウォーターゲート札幌",
+   "label": "ウォーターゲート札幌",
+   "label_zh": "Watergate札幌",
+   "parts": [
+    {
+     "latlon": [
+      43.0529162,
+      141.34790569999998
+     ]
+    },
+    {
+     "latlon": [
+      43.0529162,
+      141.34790569999998
+     ],
+     "from": "osm"
+    },
+    {
+     "osm": [
+      -334,
+      698
+     ]
+    }
+   ],
+   "model": "block",
+   "color": "#45413c",
+   "photos": [
+    "https://www.napo-ing.com/watergate_sapporo"
+   ]
+  },
+  {
+   "id": "loveSjuprim",
+   "name": "Blue Hotel Sju(:)pri:m",
+   "label": "Blue Hotel Sju(:)pri:m",
+   "label_zh": "Blue Hotel Sju(:)pri:m",
+   "parts": [
+    {
+     "latlon": [
+      43.0528005,
+      141.35597669999999
+     ]
+    }
+   ],
+   "model": "block",
+   "color": "#cfc4b8",
+   "photos": [
+    "https://www.blue-hotel.com/sjuprim/"
+   ]
+  },
+  {
+   "id": "loveAffetto",
+   "name": "C-HOTEL affetto",
+   "label": "C-HOTEL affetto",
+   "label_zh": "C-HOTEL affetto",
+   "parts": [
+    {
+     "latlon": [
+      43.0515933,
+      141.3516872
+     ]
+    }
+   ],
+   "model": "block",
+   "color": "#c9d2d8",
+   "photos": [
+    "http://hotel-affetto.jp/"
+   ]
+  },
+  {
+   "id": "loveZ",
+   "name": "ラヴホテルZ",
+   "label": "ラヴホテルZ",
+   "label_zh": "Love Hotel Z",
+   "parts": [
+    {
+     "latlon": [
+      43.050636999999995,
+      141.353252
+     ]
+    }
+   ],
+   "model": "block",
+   "color": "#a97a6d",
+   "photos": [
+    "https://www.hotenavi.com/bh-014/"
+   ]
+  },
+  {
+   "id": "loveLaMer",
+   "name": "ラ・メール",
+   "label": "ラ・メール",
+   "label_zh": "La Mer",
+   "parts": [
+    {
+     "latlon": [
+      43.0508265,
+      141.3540688
+     ]
+    }
+   ],
+   "model": "block",
+   "color": "#b8a9a0",
+   "photos": [
+    "https://www.hotenavi.com/la-mer/"
+   ]
+  },
+  {
+   "id": "loveLaMerJunior",
+   "name": "ラ・メールジュニア",
+   "label": "ラ・メールジュニア",
+   "label_zh": "La Mer Junior",
+   "parts": [
+    {
+     "latlon": [
+      43.0511235,
+      141.353075
+     ]
+    }
+   ],
+   "model": "block",
+   "color": "#b8a9a0",
+   "photos": [
+    "https://www.hotenavi.com/jla-mer/"
+   ]
+  },
+  {
+   "id": "loveRimaLuxe",
+   "name": "Rima Style LUXE",
+   "label": "Rima Style LUXE",
+   "label_zh": "Rima Style LUXE",
+   "parts": [
+    {
+     "latlon": [
+      43.050129999999996,
+      141.3534063
+     ]
+    }
+   ],
+   "model": "block",
+   "color": "#b8a9a0",
+   "photos": [
+    "https://www.hotenavi.com/rima-luxe/"
+   ]
+  },
+  {
+   "id": "loveSusukino1",
+   "name": "ススキノラヴホテル1",
+   "label": "ススキノラヴホテル1",
+   "label_zh": "薄野Love Hotel 1",
+   "parts": [
+    {
+     "latlon": [
+      43.0509888,
+      141.353289
+     ]
+    }
+   ],
+   "model": "block",
+   "color": "#b8a9a0",
+   "photos": [
+    "https://www.hotenavi.com/bh-006/"
+   ]
+  },
+  {
+   "id": "loveSusukino2",
+   "name": "ススキノラヴホテル2",
+   "label": "ススキノラヴホテル2",
+   "label_zh": "薄野Love Hotel 2",
+   "parts": [
+    {
+     "latlon": [
+      43.0508952,
+      141.3530762
+     ]
+    }
+   ],
+   "model": "block",
+   "color": "#b8a9a0",
+   "photos": [
+    "https://blue-hotel.com/love2/"
+   ]
+  },
+  {
+   "id": "loveLuminar",
+   "name": "ルミナール",
+   "label": "ルミナール",
+   "label_zh": "Luminar",
+   "parts": [
+    {
+     "latlon": [
+      43.050708799999995,
+      141.3530274
+     ]
+    }
+   ],
+   "model": "block",
+   "color": "#b8a9a0",
+   "photos": [
+    "https://luminar.jp"
+   ]
+  },
+  {
+   "id": "loveRimaStyle",
+   "name": "RIMA STYLE",
+   "label": "RIMA STYLE",
+   "label_zh": "RIMA STYLE",
+   "parts": [
+    {
+     "latlon": [
+      43.0504742,
+      141.3527923
+     ]
+    }
+   ],
+   "model": "block",
+   "color": "#b8a9a0",
+   "photos": [
+    "https://www.hotenavi.com/rima-style/"
+   ]
+  },
+  {
+   "id": "loveLets",
+   "name": "HOTEL LET'S SUSUKINO",
+   "label": "HOTEL LET'S SUSUKINO",
+   "label_zh": "HOTEL LET'S SUSUKINO",
+   "parts": [
+    {
+     "latlon": [
+      43.0511965,
+      141.3526235
+     ]
+    }
+   ],
+   "model": "block",
+   "color": "#b8a9a0",
+   "photos": [
+    "https://www.hotenavi.com/vla-mer/"
+   ]
+  },
+  {
+   "id": "loveCrx",
+   "name": "CRX",
+   "label": "CRX",
+   "label_zh": "CRX",
+   "parts": [
+    {
+     "latlon": [
+      43.0503188,
+      141.351933
+     ]
+    }
+   ],
+   "model": "block",
+   "color": "#b8a9a0",
+   "photos": [
+    "https://www.hotenavi.com/crx/"
+   ]
+  },
+  {
+   "id": "loveLL",
+   "name": "L&L",
+   "label": "L&L",
+   "label_zh": "L&L",
+   "parts": [
+    {
+     "latlon": [
+      43.0500701,
+      141.3523376
+     ]
+    }
+   ],
+   "model": "block",
+   "color": "#b8a9a0",
+   "photos": [
+    "https://www.hotenavi.com/landl/"
+   ]
   }
  ]
 }

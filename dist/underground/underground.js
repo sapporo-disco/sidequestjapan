@@ -238,7 +238,14 @@ var FACILITY_LABELS=[ // [x,y,z,text] shown only when zoomed in; real positions
  [-987,24,-516,'北海道大学植物園'],[-554,42,-470,'北海道立アイヌ総合センター'],
  [55,40,-170,'道新ホール'],[-190,30,270,'シアターキノ'],
  [-680,18,-180,'ブラック・スライド・マントラ'],[25,62,425,'TOHOシネマズすすきの'],
- [80,66,-991,'札幌シネマフロンティア']];
+ [80,66,-991,'札幌シネマフロンティア'],
+ // Kaikatsu CLUB (2026-12-11): tenants inside other buildings
+ // (Nanairo 6F / Kinichikan 5F / Daiichi Green Bldg 9F /
+ // Kita Court Trade Bldg 4F, official shop pages), so label and
+ // sign only, no second building. Positions are the PLATEAU
+ // building centres at the official addresses.
+ [39,47,168,'快活CLUB 札幌狸小路店'],[298,54,120,'快活CLUB 札幌狸小路2号店'],
+ [137,43,409,'快活CLUB すすきの店'],[119,33,-875,'快活CLUB 札幌駅南口店']];
 var AREA_LABELS=[ // [x,z,key]
  [-45,-770,'apia'],[205,-435,'chikaho'],[195,125,'pole'],[295,-105,'aurora'],
  [-170,-970,'daimaru'],[358,-230,'tower'],[-15,245,'tanukiA'],[368,-340,'nishi2']];
@@ -2398,7 +2405,60 @@ var LM_BUILT={"zepp":{"name":"Zepp Sapporo","model":"hand","cx":100.7,"cz":1066.
 "h":46.2,"src":"PLATEAU"}]},
 "chitosetsuru":{"name":"千歳鶴酒ミュージアム","model":"hand","cx":1027,"cz":-29.5,"w":35.5,"d":22.6,"rot":0.1816,"h":13.1,"parts":[{"poly":[[1042.5,-43.5],[1045,-28.5],[1018.5,-24],[1019,-16.5],[1011.5,-15.5],[1008,-37.5],[1030,-41.5],[1030.5,-37.5],[1032,-38.5],[1032.5,-42]],
 "h":13.1,"src":"PLATEAU"}],
-"label":"千歳鶴酒ミュージアム","label_zh":"千歲鶴酒博物館"}};
+"label":"千歳鶴酒ミュージアム","label_zh":"千歲鶴酒博物館"},
+"lovePharaoh":{"name":"HOTEL Pharaoh's","model":"block","cx":254.1,"cz":189.7,"w":16.4,"d":47.9,"rot":0.1582,"h":38.3,"parts":[{"poly":[[258.5,165],[266,212],[250.5,214.5],[246,191],[255,189.5],[250.5,166]],
+"h":38.3,"src":"PLATEAU"}],
+"label":"HOTEL Pharaoh's","label_zh":"HOTEL Pharaoh's","color":"#dfe8ee"},
+"loveA1":{"name":"ホテルA-1","model":"block","cx":-662.3,"cz":442.3,"w":18.4,"d":14.1,"rot":0.0867,"h":19,"parts":[{"poly":[[-656,435.5],[-655.5,437],[-653.5,437],[-652.5,448.5],[-670.5,450],[-672,436.5],[-659.5,435]],
+"h":19,"src":"PLATEAU"}],
+"label":"ホテルA-1","label_zh":"A-1飯店","color":"#d8c8c4"},
+"loveEs":{"name":"HOTEL es'","model":"block","cx":770.4,"cz":437.5,"w":18.4,"d":17.6,"rot":0.1877,"h":8.3,"parts":[{"poly":[[777.6,427.2],[781.1,444.4],[763,447.7],[759.7,430.6]],
+"h":8.3,"src":"OSM city2"}],
+"label":"HOTEL es'","label_zh":"HOTEL es'","color":"#aeb6c2"},
+"loveWatergate":{"name":"ウォーターゲート札幌","model":"block","cx":-332.2,"cz":685.9,"w":33.8,"d":40.5,"rot":0.1992,"h":36.1,"parts":[{"poly":[[-320,666],[-315,695.5],[-329,698],[-330,690.5],[-336,691.5],[-337,687],[-348.5,689],[-350,680.5],[-348,680.5],[-349.5,671.5]],
+"h":36.1,"src":"PLATEAU"},{"poly":[[-347.8,686.4],[-349.3,686.7],[-351.1,677.8],[-349.7,677.5],[-351.4,669.1],[-319.7,662.7],[-315.7,682.7],[-320.9,683.7],[-321.3,681.5],[-347.8,686.9]],
+"h":19.3,"src":"OSM city2"},{"poly":[[-341.4,691.2],[-333.1,689.8],[-329,692.5],[-326.2,705.3],[-336.1,707.1],[-339.8,704.5],[-341.3,695.5],[-340.8,695.2]],
+"h":8.7,"src":"OSM city2"}],
+"label":"ウォーターゲート札幌","label_zh":"Watergate札幌","color":"#45413c"},
+"loveSjuprim":{"name":"Blue Hotel Sju(:)pri:m","model":"block","cx":322.5,"cz":690.4,"w":21.3,"d":23.9,"rot":0.1722,"h":36.4,"parts":[{"poly":[[331,678],[334,694.5],[327.5,695.5],[328.5,701.5],[314,704],[310,681],[330,677]],
+"h":36.4,"src":"PLATEAU"}],
+"label":"Blue Hotel Sju(:)pri:m","label_zh":"Blue Hotel Sju(:)pri:m","color":"#cfc4b8"},
+"loveAffetto":{"name":"C-HOTEL affetto","model":"block","cx":-30.8,"cz":834.5,"w":31.5,"d":38.9,"rot":0.1471,"h":36,"parts":[{"poly":[[-35.5,816],[-35.5,818],[-24,816],[-24,818],[-18.5,817],[-13,847.5],[-23,849],[-22.5,853],[-26.5,853.5],[-27.5,850.5],[-44,853],[-46,839.5],[-39.5,838.5],[-39.5,837.5],[-37.5,836.5],[-37.5,833],[-36.5,833],[-38.5,816]],
+"h":36,"src":"PLATEAU"}],
+"label":"C-HOTEL affetto","label_zh":"C-HOTEL affetto","color":"#c9d2d8"},
+"loveZ":{"name":"ラヴホテルZ","model":"block","cx":102.5,"cz":929,"w":15.1,"d":22.3,"rot":0.1326,"h":22.9,"parts":[{"poly":[[108,917],[111.5,939],[96.5,941],[96.5,923],[98,923],[97.5,918.5]],
+"h":22.9,"src":"PLATEAU"}],
+"label":"ラヴホテルZ","label_zh":"Love Hotel Z","color":"#a97a6d"},
+"loveLaMer":{"name":"ラ・メール","model":"block","cx":174.7,"cz":911.3,"w":40.7,"d":16.5,"rot":0.1559,"h":39.5,"parts":[{"poly":[[193.5,900],[193,903],[192,903],[190,915],[169.5,916],[169.5,920.5],[155.5,920.5],[154.5,913.5],[159.5,913],[158.5,905.5]],
+"h":39.5,"src":"PLATEAU"}],
+"label":"ラ・メール","label_zh":"La Mer","color":"#b8a9a0"},
+"loveLaMerJunior":{"name":"ラ・メールジュニア","model":"block","cx":87.8,"cz":872.3,"w":23.8,"d":11.6,"rot":0.1722,"h":22.9,"parts":[{"poly":[[98.5,864.5],[100,876],[77,880],[75.5,869.5]],
+"h":22.9,"src":"PLATEAU"}],
+"label":"ラ・メールジュニア","label_zh":"La Mer Junior","color":"#b8a9a0"},
+"loveRimaLuxe":{"name":"Rima Style LUXE","model":"block","cx":121.5,"cz":990.5,"w":21,"d":30,"rot":0,"h":24.7,"parts":[{"poly":[[132,975.5],[132,985.5],[126,985.5],[126,1005.5],[111,1005.5],[111,977.5],[116.5,977.5],[116.5,975.5]],
+"h":24.7,"src":"PLATEAU"}],
+"label":"Rima Style LUXE","label_zh":"Rima Style LUXE","color":"#b8a9a0"},
+"loveSusukino1":{"name":"ススキノラヴホテル1","model":"block","cx":104.1,"cz":889.4,"w":11.4,"d":23.8,"rot":0.1932,"h":32.3,"parts":[{"poly":[[107.5,877],[112,900],[103.5,900],[103.5,897.5],[100,898],[103,877.5]],
+"h":32.3,"src":"PLATEAU"}],
+"label":"ススキノラヴホテル1","label_zh":"薄野Love Hotel 1","color":"#b8a9a0"},
+"loveSusukino2":{"name":"ススキノラヴホテル2","model":"block","cx":88.5,"cz":901.2,"w":18.1,"d":13,"rot":0.0768,"h":23.9,"parts":[{"poly":[[97,894],[98,907],[80,908],[79,895.5]],
+"h":23.9,"src":"PLATEAU"}],
+"label":"ススキノラヴホテル2","label_zh":"薄野Love Hotel 2","color":"#b8a9a0"},
+"loveLuminar":{"name":"ルミナール","model":"block","cx":88.2,"cz":921.5,"w":15.2,"d":8.7,"rot":0.1651,"h":22.5,"parts":[{"poly":[[95,916],[94,925],[81.5,927],[80,918.5]],
+"h":22.5,"src":"PLATEAU"}],
+"label":"ルミナール","label_zh":"Luminar","color":"#b8a9a0"},
+"loveRimaStyle":{"name":"RIMA STYLE","model":"block","cx":64.1,"cz":945.5,"w":21.1,"d":21.8,"rot":0.1698,"h":23.2,"parts":[{"poly":[[72.5,933],[74.5,944.5],[72,944.5],[72,946.5],[75,946.5],[76,954.5],[58.5,957],[57,947.5],[54.5,948],[54.5,946],[53.5,946],[52.5,939],[55,939],[55,936]],
+"h":23.2,"src":"PLATEAU"}],
+"label":"RIMA STYLE","label_zh":"RIMA STYLE","color":"#b8a9a0"},
+"loveLets":{"name":"HOTEL LET'S SUSUKINO","model":"block","cx":52.1,"cz":864.9,"w":17.7,"d":8,"rot":0.1371,"h":29.1,"parts":[{"poly":[[60.5,860.5],[60,865],[58.5,868],[44,870],[43,863.5],[51,861]],
+"h":29.1,"src":"PLATEAU"}],
+"label":"HOTEL LET'S SUSUKINO","label_zh":"HOTEL LET'S SUSUKINO","color":"#b8a9a0"},
+"loveCrx":{"name":"CRX","model":"block","cx":-5.1,"cz":962.8,"w":11.7,"d":17.3,"rot":0.1489,"h":37.2,"parts":[{"poly":[[-8,954.5],[-8,956],[-0.5,955],[2,970.5],[-6,971.5],[-6,969.5],[-10,969.5],[-11.5,959.5],[-10,959.5],[-10.5,955]],
+"h":37.2,"src":"PLATEAU"}],
+"label":"CRX","label_zh":"CRX","color":"#b8a9a0"},
+"loveLL":{"name":"L&L","model":"block","cx":29.5,"cz":991.5,"w":17.4,"d":25.5,"rot":0.1651,"h":25.4,"parts":[{"poly":[[36,977.5],[38.5,992.5],[35,993],[36.5,1001],[31.5,1002],[31.5,1004],[23,1005.5],[19,980.5]],
+"h":25.4,"src":"PLATEAU"}],
+"label":"L&L","label_zh":"L&L","color":"#b8a9a0"}};
 // ==== END LANDMARKS BUILT ====
 function LM(id){var f=LM_BUILT[id];if(!f)throw new Error('landmark "'+id+'" is not in tools/landmarks.json (run node tools/build_landmarks.js)');return f;}
 // point on a built landmark: lx east-west, lz north-south of its centre,
@@ -2410,7 +2470,30 @@ function lmP(f,lx,lz){var c=Math.cos(f.rot),s=Math.sin(f.rot);return[f.cx+c*lx+s
    var sh=new THREE.Shape();pt.poly.forEach(function(p,i){if(i)sh.lineTo(p[0],-p[1]);else sh.moveTo(p[0],-p[1]);});
    var g=new THREE.ExtrudeGeometry(sh,{depth:pt.h||f.h,bevelEnabled:false});
    var m=new THREE.Mesh(g,new THREE.MeshLambertMaterial({color:f.color?parseInt(String(f.color).replace('#',''),16):0xc9ced6,transparent:true,opacity:0.94,depthWrite:true}));
-   m.rotation.x=-Math.PI/2;m.renderOrder=7;m.userData.lm=id;scene.add(m);});});})();
+   m.rotation.x=-Math.PI/2;m.renderOrder=7;m.userData.lm=id;scene.add(m);});
+  // Love hotels (2026-12-11): the block alone does not say which hotel
+  // it is, so each gets a roof sign with its name (both sides). The
+  // building itself is the PLATEAU outline from the registry; the
+  // name label above it appears when zoomed in.
+  if(id.indexOf('love')===0){
+   var sp=lmP(f,0,f.d/2-1);
+   signPlane(f.name,Math.max(9,Math.min(f.w+6,32)),3.4,sp[0],f.h+2.2,sp[1],f.rot,'#3a2430','#ffd9e4');
+   [-1,1].forEach(function(sg){var pp=lmP(f,sg*Math.max(3,f.w/2-2),f.d/2-1);
+    lmBox(0.5,3.6,0.5,pp[0],f.h+0.6,pp[1],0x3a3f45,0.97);});
+   // lit entrance on the south face, as in the exterior photos
+   var ep=lmP(f,0,f.d/2+0.25);
+   texPlane(canvasTex(256,128,function(g){
+    g.fillStyle='#2a1c22';g.fillRect(0,0,256,128);
+    g.fillStyle='rgba(255,214,150,0.96)';g.fillRect(28,34,200,94);
+    g.fillStyle='rgba(42,28,34,0.9)';g.fillRect(122,34,12,94);
+    g.fillStyle='#ffd9e4';g.textAlign='center';g.font='700 26px sans-serif';
+    g.fillText('HOTEL',128,26);}),Math.min(f.w*0.62,14),5.2,ep[0],2.6,ep[1],f.rot);}
+ });})();
+// Kaikatsu CLUB signs on the host buildings' south faces
+// (label positions in FACILITY_LABELS; tenants, no second building).
+[[44,20,193,'快活CLUB 狸小路店'],[303,20,145,'快活CLUB 狸小路2号店'],
+ [140,20,424,'快活CLUB すすきの店'],[122,16,-860,'快活CLUB 札幌駅南口店']
+].forEach(function(a){signPlane(a[3],20,3.6,a[0],a[1],a[2],0.184,'#26221f','#ffffff');});
 (function landmarks(){
  // --- Sapporo Station: station shed, elevated platforms + trains to the
  // north, JR Tower (173m) at the east end, Stellar Place / Daimaru podium.
