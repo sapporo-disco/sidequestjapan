@@ -7065,6 +7065,24 @@ function gateStart(dense,from){
     name:'大通駅 北改札口',nameEn:'Odori, North Ticket Gate',badges:oB,exitA:'出口 大通公園・地下街',exitB:'Exits / Odori Park・Underground Mall'}),
       sG=lead([p[0]-1.2,p[1]+13.475],[p[0]+0.5,p[1]+13.475],3.6,{p:[p[0]-4.5,p[1]+13.475],d:[1,0],style:'subway',
     name:'大通駅 南改札口',nameEn:'Odori, South Ticket Gate',badges:oB,info:true,exitA:'出口 ポールタウン・地下街',exitB:'Exits / Pole Town・Underground Mall'});
+  // walks that head east (Aurora Town, TV Tower) or west leave by the
+  // Tozai Line East / West Gates (official station map: the Tozai Line
+  // concourse runs east-west through the station; all gates connect
+  // inside). The gate is placed on the route itself, 30 m out.
+  if(!home){var ah=null,acc2=0;
+   for(var q2=1;q2<dense.length;q2++){acc2+=Math.hypot(dense[q2][0]-dense[q2-1][0],dense[q2][1]-dense[q2-1][1]);
+    if(acc2>=40){ah=dense[q2];break;}}
+   if(ah){var hx=ah[0]-dense[0][0],hz=ah[1]-dense[0][1];
+    if(Math.abs(hx)>Math.abs(hz)*1.5){var east=hx>0,acc3=0,gq=null,gd=null;
+     for(var q3=1;q3<dense.length;q3++){var sl=Math.hypot(dense[q3][0]-dense[q3-1][0],dense[q3][1]-dense[q3-1][1]);
+      if(acc3+sl>=30){var f3=(30-acc3)/sl;gd=[(dense[q3][0]-dense[q3-1][0])/sl,(dense[q3][1]-dense[q3-1][1])/sl];
+       gq=[dense[q3-1][0]+gd[0]*f3*sl,dense[q3-1][1]+gd[1]*f3*sl];break;}acc3+=sl;}
+     if(gq){var tG=lead([gq[0]+gd[0]*2.6,gq[1]+gd[1]*2.6],[gq[0]+gd[0]*6,gq[1]+gd[1]*6],3.6,east?
+       {p:gq,d:gd,style:'subway',name:'大通駅 東改札口',nameEn:'Odori, East Gates',badges:[['T09','#e8862e'],['H08','#3a7bd5']],
+        exitA:'出口 オーロラタウン・テレビ塔方面',exitB:'Exits / Aurora Town・TV Tower'}:
+       {p:gq,d:gd,style:'subway',wallCol:0xd8c7a6,name:'大通駅 西改札口',nameEn:'Odori, West Ticket Gates',badges:[['T09','#e8862e']],
+        exitA:'出口 大通公園 西側',exitB:'Exits / Odori Park (west)'});
+      if(tG)return tG;}}}}
   // (a hotel at Odori itself: the gate farther from the stairs, so the
   // walk across the concourse is not over in a few steps)
   if(nG&&sG)return (home?nG.d>=sG.d:nG.d<=sG.d)?nG:sG;
