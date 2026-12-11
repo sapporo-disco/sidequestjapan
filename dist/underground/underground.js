@@ -1496,6 +1496,11 @@ function buildingH(x,z){
 var camColDist=null,camOverrideActive=false;
 function resolveCameraCollision(dt){
  if(camOverrideActive){camColDist=null;return;}
+ // The tour's opening glide and the walk are choreographed: the walk
+ // starts inside JR Sapporo station and the glide drops through the
+ // roofs on purpose. Pulling the camera in here made it jump back and
+ // forth every frame right after a hotel was picked (2026-12-11).
+ if(tour&&(tour.phase==='approach'||tour.phase==='follow')){camColDist=null;return;}
  // Underground the buildings are overhead by design (cross-section);
  // the corridor clamp below handles walls there instead.
  if(camera.position.y<-3||!colGrid){camColDist=null;return;}
@@ -6400,15 +6405,28 @@ function surfaceRoute(a,b){
  var dist={},prev={},Q=[];
  [[sa.ia,sa.dist+sa.da],[sa.ib,sa.dist+sa.db]].forEach(function(e){
   if(dist[e[0]]===undefined||e[1]<dist[e[0]]){dist[e[0]]=e[1];prev[e[0]]=-1;Q.push(e[0]);}});
+ // Binary heap: the linear scan here held up the first frames after a
+ // hotel tap (pickExit runs this once per candidate exit).
+ var H=[];
+ function hPush(n,c){H.push([c,n]);var i=H.length-1;
+  while(i>0){var pa=(i-1)>>1;if(H[pa][0]<=H[i][0])break;
+   var tmp=H[pa];H[pa]=H[i];H[i]=tmp;i=pa;}}
+ function hPop(){var top=H[0],last=H.pop();
+  if(H.length){H[0]=last;var i=0;
+   for(;;){var l=2*i+1,r=l+1,m=i;
+    if(l<H.length&&H[l][0]<H[m][0])m=l;
+    if(r<H.length&&H[r][0]<H[m][0])m=r;
+    if(m===i)break;var tmp=H[m];H[m]=H[i];H[i]=tmp;i=m;}}
+  return top;}
+ Q.forEach(function(n){hPush(n,dist[n]);});
  var seen={};
- while(Q.length){
-  var bi=0;for(var qi=1;qi<Q.length;qi++)if(dist[Q[qi]]<dist[Q[bi]])bi=qi;
-  var u=Q.splice(bi,1)[0];
-  if(seen[u])continue;seen[u]=1;
+ while(H.length){
+  var hu=hPop(),u=hu[1];
+  if(seen[u]||hu[0]>dist[u])continue;seen[u]=1;
   (adj[u]||[]).forEach(function(e){
    var nd=dist[u]+e[1];
    if(dist[e[0]]===undefined||nd<dist[e[0]]){
-    dist[e[0]]=nd;prev[e[0]]=u;Q.push(e[0]);}});}
+    dist[e[0]]=nd;prev[e[0]]=u;hPush(e[0],nd);}});}
  var endNode=-1,endCost=1e18;
  [[sb.ia,sb.da],[sb.ib,sb.db]].forEach(function(e){
   if(dist[e[0]]!==undefined&&dist[e[0]]+e[1]<endCost){
@@ -9063,7 +9081,12 @@ function animate(){
     corridorTarget=af;
     tour.fov=46+9*af;
     tour.camAz=angleLerp(tour.fromAz,st0.az,af);
-    var apT=st0.target.clone();apT.y=DEPTH+1.6;
+    // End the glide exactly where the walk begins: the follow camera's
+    // eye height at the first point (ground floor for JR Sapporo, the
+    // passage elsewhere). DEPTH+1.6 here dropped the JR start 16 m
+    // underground and the first walking frame jumped back up.
+    var apT=st0.target.clone();apT.y=tourPoint(0).pos.y-0.3+1.6;
+    tour.approachF=af;
     applyCam(tour.fromTarget.clone().lerp(apT,af),
      tour.camAz,
      tour.fromPol+(1.565-tour.fromPol)*af,
@@ -9165,10 +9188,21 @@ function animate(){
   target.y+orbit.dist*cp,target.z+orbit.dist*sp*Math.cos(orbit.az));
  // Keep the camera on the route itself behind the arrow underground,
  // so bends cannot swing it into a wall, pillar or sign.
- if(tour&&tour.camPath&&tour.phase==='follow'){
-  var backPt=camPoint(Math.max(0,tour.arc-24));
-  camera.position.x+=(backPt.pos.x-camera.position.x)*0.97;
-  camera.position.z+=(backPt.pos.z-camera.position.z)*0.97;}
+ // The approach eases into the same pull, so the hand-over to the
+ // walk has no jump. Near the start the camera trails 12 m, growing
+ // to 24 m, from a point extended back along the first stretch: it
+ // moves with the arrow from the first step instead of standing
+ // still at the start until the arrow is 24 m ahead.
+ if(tour&&tour.camPath&&(tour.phase==='follow'||tour.phase==='approach')){
+  var pullF=tour.phase==='approach'?0.97*(tour.approachF||0):0.97;
+  var backArc=tour.arc-(12+12*smooth01(tour.arc/40));
+  var backPt;
+  if(backArc>=0)backPt=camPoint(backArc).pos;
+  else{var c0=tour.camPath[0],c1=tour.camPath[Math.min(tour.camPath.length-1,4)];
+   var bx=c1.x-c0.x,bz=c1.z-c0.z,bl=Math.hypot(bx,bz)||1;
+   backPt={x:c0.x+bx/bl*backArc,z:c0.z+bz/bl*backArc};}
+  camera.position.x+=(backPt.x-camera.position.x)*pullF;
+  camera.position.z+=(backPt.z-camera.position.z)*pullF;}
  if(camOverride){
   camera.position.copy(camOverride.pos);
   target.copy(camOverride.look);
