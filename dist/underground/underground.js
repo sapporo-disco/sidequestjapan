@@ -245,7 +245,13 @@ var FACILITY_LABELS=[ // [x,y,z,text] shown only when zoomed in; real positions
  // sign only, no second building. Positions are the PLATEAU
  // building centres at the official addresses.
  [39,47,168,'快活CLUB 札幌狸小路店'],[298,54,120,'快活CLUB 札幌狸小路2号店'],
- [137,43,409,'快活CLUB すすきの店'],[119,33,-875,'快活CLUB 札幌駅南口店']];
+ [137,43,409,'快活CLUB すすきの店'],[119,33,-875,'快活CLUB 札幌駅南口店'],
+ // Kokumin underground shops (2026-12-11): under Apia / Aurora Town,
+ // no building above the shop for the registry tool to stand on, so
+ // the label sits at the shop's own point (Google Maps, name and
+ // official URL matched). Other drugstores are in the registry.
+ [-107,10,-948,'KoKuMiN札幌アピア店'],[-178,10,-880,'CityDrugシティドラッグアピア店'],
+ [324,10,-225,'KoKuMiN札幌オーロラ店'],[145,10,-189,'KoKuMiN札幌地下店']];
 var AREA_LABELS=[ // [x,z,key]
  [-45,-770,'apia'],[205,-435,'chikaho'],[195,125,'pole'],[295,-105,'aurora'],
  [-170,-970,'daimaru'],[358,-230,'tower'],[-15,245,'tanukiA'],[368,-340,'nishi2']];
@@ -2494,7 +2500,58 @@ var LM_BUILT={"zepp":{"name":"Zepp Sapporo","model":"hand","cx":100.7,"cz":1066.
 "h":28.8,"src":"OSM city2"}]},
 "pivotCross":{"name":"PIVOT CROSS","model":"hand","cx":196.6,"cz":7.5,"w":26.9,"d":44.8,"rot":0.1872,"h":32,"parts":[{"poly":[[214,27],[187.6,32],[181.1,-4],[185.4,-4.8],[183.9,-12.9],[205.6,-17]],
 "h":25.6,"src":"OSM city2"}],
-"label":"PIVOT CROSS","label_zh":"PIVOT CROSS"}};
+"label":"PIVOT CROSS","label_zh":"PIVOT CROSS"},
+"drugSatudoraUGStellar":{"name":"サツドラ札幌ステラプレイス店","model":"hand","cx":81,"cz":-1025.7,"w":17.4,"d":56.4,"rot":0.1783,"h":44.1,"parts":[{"poly":[[84.5,-1055],[94.5,-999.5],[92.5,-999.5],[92.5,-1000.5],[77.5,-996.5],[67.5,-1051.5]],
+"h":44.1,"src":"PLATEAU"}],
+"label":"サツドラ札幌ステラプレイス店","color":"#174ea6","cover_min":0},
+"drugSatudoraUGFactory":{"name":"サツドラファクトリー店","model":"hand","cx":834.3,"cz":-542,"w":67.6,"d":58.4,"rot":0.1872,"h":32.9,"parts":[{"poly":[[862,-577],[870,-534],[854,-531],[855.5,-523],[847.5,-521.5],[848.5,-515],[806.5,-507],[796,-564.5]],
+"h":32.9,"src":"PLATEAU"}],
+"label":"サツドラファクトリー店","color":"#174ea6","cover_min":0},
+"drugSatudoraUGMoyuk":{"name":"サツドラmoyuk SAPPORO","model":"hand","cx":123.6,"cz":151.5,"w":73.1,"d":46.7,"rot":0.178,"h":117.1,"parts":[{"poly":[[155.4,122.1],[163.7,168],[93.1,180.7],[91.2,178.1],[84.5,136.8],[85.2,134.7]],
+"h":117.1,"src":"OSM city2"}],
+"label":"サツドラmoyuk SAPPORO","color":"#174ea6","cover_min":0},
+"drugSatudoraTanukiDaio":{"name":"サツドラ狸小路大王ビル店","model":"hand","cx":-75.3,"cz":201.8,"w":21.8,"d":24.3,"rot":0.1614,"h":45.9,"parts":[{"poly":[[-66.5,188],[-63,212],[-84,215.5],[-88,191.5]],
+"h":45.9,"src":"PLATEAU"}],
+"label":"サツドラ狸小路大王ビル店","color":"#174ea6","cover_min":0},
+"drugSatudoraTanuki5":{"name":"サツドラ狸小路5丁目店","model":"hand","cx":-100.7,"cz":255.2,"w":19.3,"d":49.2,"rot":0.1618,"h":39.8,"parts":[{"poly":[[-95,230],[-91,254.5],[-94.5,255],[-91,278.5],[-104,280.5],[-105,274],[-102.5,273.5],[-103.5,265],[-106,265],[-105.5,262.5],[-104.5,262.5],[-105,257],[-110,257.5],[-112,245.5],[-111,245.5],[-113,232.5],[-96,229.5]],
+"h":39.8,"src":"PLATEAU"}],
+"label":"サツドラ狸小路5丁目店","color":"#1b2a6b","cover_min":0},
+"drugSatudoraSusukino":{"name":"サツドラすすきの店","model":"hand","cx":154.3,"cz":403.8,"w":20.3,"d":26.6,"rot":0.1732,"h":37,"parts":[{"poly":[[162,389],[166,412],[164,412],[164,415.5],[159,416.5],[158.5,411],[156.5,411],[157.5,416],[146.5,417.5],[142,392.5]],
+"h":37,"src":"PLATEAU"}],
+"label":"サツドラすすきの店","color":"#174ea6","cover_min":0},
+"drugSatudoraMinami11":{"name":"サツドラ南11条店","model":"hand","cx":-634.8,"cz":1560.5,"w":42.2,"d":37.1,"rot":0.095,"h":12,"parts":[{"poly":[[-654,1581],[-657,1544],[-616,1541],[-612,1577]],
+"h":12,"src":"OSM fill"}],
+"label":"サツドラ南11条店","color":"#f2f2f2","cover_min":0},
+"drugTsuruhaKita6":{"name":"ツルハドラッグ北6条店","model":"hand","cx":563.6,"cz":-1155.1,"w":27,"d":50.1,"rot":0.1776,"h":14.6,"parts":[{"poly":[[564.5,-1180],[564.5,-1177.5],[573,-1179],[580,-1140],[573,-1139],[574,-1131.5],[567.5,-1130.5],[566,-1137.5],[561.5,-1137],[561.5,-1135.5],[554,-1134],[546.5,-1174],[560.5,-1177],[560.5,-1180]],
+"h":14.6,"src":"PLATEAU"}],
+"label":"ツルハドラッグ北6条店","color":"#222222","cover_min":0},
+"drugTsuruhaTanuki5":{"name":"ツルハドラッグ狸小路5丁目店","model":"hand","cx":-137.5,"cz":212,"w":7.9,"d":23.3,"rot":0.168,"h":9.1,"parts":[{"poly":[[-135.6,199.8],[-131.7,222.8],[-139.3,224.1],[-141.8,210.5],[-138.9,209.9],[-140.6,200.7]],
+"h":9.1,"src":"OSM city2"}],
+"label":"ツルハドラッグ狸小路5丁目店","color":"#d22630","cover_min":0},
+"drugTsuruhaMinami6":{"name":"ツルハドラッグ南6条店","model":"hand","cx":-619.2,"cz":718.3,"w":30.5,"d":22.5,"rot":0.1052,"h":11.4,"parts":[{"poly":[[-635.5,708.7],[-605.2,705.5],[-602.9,727.9],[-633,731.1]],
+"h":11.4,"src":"OSM city2"}],
+"label":"ツルハドラッグ南6条店","color":"#d22630","cover_min":0},
+"drugTsuruhaMinami8":{"name":"ツルハドラッグ南8条店","model":"hand","cx":-240.6,"cz":1110,"w":27.8,"d":46.2,"rot":0.0739,"h":12,"parts":[{"poly":[[-253,1130],[-256,1088],[-229,1086],[-225,1132],[-241,1133],[-241,1129]],
+"h":12,"src":"OSM fill"}],
+"label":"ツルハドラッグ南8条店","color":"#d22630","cover_min":0},
+"drugMatsukiyoNan1":{"name":"マツモトキヨシ札幌南1条店","model":"hand","cx":143.9,"cz":-39.6,"w":16.3,"d":16.4,"rot":0.19,"h":39.6,"parts":[{"poly":[[150.5,-48.5],[150.5,-32.5],[137.5,-30],[134.5,-45.5],[144.5,-48]],
+"h":39.6,"src":"PLATEAU"}],
+"label":"マツモトキヨシ札幌南1条店","color":"#ffd400","cover_min":0},
+"drugMatsukiyoTanuki":{"name":"マツモトキヨシ札幌狸小路店","model":"hand","cx":172.3,"cz":156,"w":17.1,"d":23.9,"rot":0.1587,"h":13.2,"parts":[{"poly":[[179,144],[182.5,166.5],[172,168],[170,157.5],[164,158.5],[162,146],[178,143]],
+"h":13.2,"src":"PLATEAU"}],
+"label":"マツモトキヨシ札幌狸小路店","color":"#ffd400","cover_min":0},
+"drugMatsukiyoTanukiPart2":{"name":"マツモトキヨシ札幌狸小路Part2店","model":"hand","cx":148,"cz":195.2,"w":9.6,"d":22.4,"rot":0.1578,"h":14.4,"parts":[{"poly":[[151,184],[154.5,205.5],[145,207],[141.5,185],[150,183.5]],
+"h":14.4,"src":"PLATEAU"}],
+"label":"マツモトキヨシ札幌狸小路Part2店","color":"#174ea6","cover_min":0},
+"drugMatsukiyoSusukino":{"name":"マツモトキヨシ札幌すすきの店","model":"hand","cx":123.8,"cz":332,"w":10.1,"d":24.7,"rot":0.1489,"h":45.7,"parts":[{"poly":[[127,319],[130,343.5],[120,340],[117,320.5]],
+"h":45.7,"src":"PLATEAU"}],
+"label":"マツモトキヨシ札幌すすきの店","color":"#ffd400","cover_min":0},
+"drugKokuminTanuki5":{"name":"コクミンドラッグ狸小路5丁目店","model":"hand","cx":-146.5,"cz":214.7,"w":15.8,"d":24.5,"rot":0.1489,"h":13.2,"parts":[{"poly":[[-144.5,202],[-143.5,204.5],[-140.5,204.5],[-140,212],[-142,212],[-141,215],[-138.5,215],[-137,225],[-152.5,228],[-154.5,210.5],[-152,210.5],[-153,203.5]],
+"h":13.2,"src":"PLATEAU"}],
+"label":"コクミンドラッグ狸小路5丁目店","color":"#333a40","cover_min":0},
+"drugKokuminTanuki":{"name":"コクミンドラッグ狸小路店","model":"hand","cx":134,"cz":199,"w":18.2,"d":24.4,"rot":0.1651,"h":21.5,"parts":[{"poly":[[140.5,185.5],[145,209.5],[127,212.5],[123,188.5]],
+"h":21.5,"src":"PLATEAU"}],
+"label":"コクミンドラッグ狸小路店","color":"#333a40","cover_min":0}};
 // ==== END LANDMARKS BUILT ====
 function LM(id){var f=LM_BUILT[id];if(!f)throw new Error('landmark "'+id+'" is not in tools/landmarks.json (run node tools/build_landmarks.js)');return f;}
 // point on a built landmark: lx east-west, lz north-south of its centre,
@@ -2601,6 +2658,25 @@ function loveFacade(id,f){
    texPlane(rTex,22,6.9,rp[0],7.5,rp[1],f.rot);
    texPlane(rTex,22,6.9,rp[0],7.5,rp[1],Math.PI+f.rot);}
  });})();
+// Drugstores (2026-12-11): tenants in buildings already drawn, so
+// no second building. Each row of tools/landmarks.json (id drug*,
+// model "hand", cover_min 0) gives the host building's real
+// footprint/centre from PLATEAU/OSM; the name label comes from the
+// registry label and a short chain sign sits on the host's south
+// face. Shops underground / inside a mall (id drug*UG*) get the
+// label only, so the sign does not pretend they are on the street.
+(function drugstoreSigns(){
+ var chain={drugSatudora:['サツドラ','#ffffff'],drugTsuruha:['ツルハドラッグ','#ffffff'],
+  drugMatsukiyo:['マツモトキヨシ','#1a1a1a'],drugKokumin:['コクミン','#ffffff'],
+  drugCityDrug:['シティドラッグ','#ffffff']};
+ Object.keys(LM_BUILT).forEach(function(id){
+  if(id.indexOf('drug')!==0||/^drug\w+UG/.test(id))return;
+  var f=LM_BUILT[id],key=Object.keys(chain).filter(function(k){return id.indexOf(k)===0;})[0];
+  if(!key)return;
+  var sp=lmP(f,0,f.d/2+0.3);
+  var fg={drugSatudoraMinami11:'#174ea6',drugMatsukiyoTanukiPart2:'#ffd400'}[id]||chain[key][1];
+  signPlane(chain[key][0],Math.max(12,Math.min(f.w*0.8,24)),3.2,sp[0],
+   Math.min(10,Math.max(5,f.h-2)),sp[1],f.rot,f.color||'#333a40',fg);});})();
 // Kaikatsu CLUB signs on the host buildings' south faces
 // (label positions in FACILITY_LABELS; tenants, no second building).
 [[44,20,193,'快活CLUB 狸小路店'],[303,20,145,'快活CLUB 狸小路2号店'],
@@ -9931,7 +10007,11 @@ FACILITY_LABELS.forEach(function(a){
  addLabel(a[0],Math.min(a[1],14+a[1]*0.38),a[2],a[3],'facility',a[1]<=30?14:(a[1]>90?90:38));});
 // labels of the landmarks built from tools/landmarks.json
 Object.keys(LM_BUILT).forEach(function(id){var f=LM_BUILT[id],t=CFG.lang==='ja'?f.label:(f.label_zh||f.label);
- if(t)addLabel(f.cx,Math.min(f.h,14+f.h*0.38),f.cz,t,'facility',f.h<=30?14:(f.h>90?90:38));});
+ if(!t)return;
+ // drugstore labels are small: they appear only when zoomed right in,
+ // so 21 of them do not cover the centre at the opening view
+ if(id.indexOf('drug')===0){addLabel(f.cx,Math.min(f.h,18),f.cz,t,'facility',14);return;}
+ addLabel(f.cx,Math.min(f.h,14+f.h*0.38),f.cz,t,'facility',f.h<=30?14:(f.h>90?90:38));});
 // Nakajima Park hotels: name labels appear only when zoomed in
 DESTS.forEach(function(d){if(d.area==='nakajima'&&d.id!=='nakajimapark'){
  // d.pos is the permanent building centre; anchor mid-body so the
@@ -10667,7 +10747,6 @@ if(resetBtn)resetBtn.addEventListener('click',function(){
    ['jr','CityDrug シティドラッグ アピア店',T('7:45–22:00（日祝8:00–）','7:45–22:00（週日假日8:00–）')],
    ['aurora','KoKuMiN 札幌オーロラ店',T('9:00–20:00','9:00–20:00')],
    ['aurora','KoKuMiN 札幌地下店',T('8:00–21:00（日祝9:00–）','8:00–21:00（週日假日9:00–）')],
-   ['odoriW','コクミンドラッグ 札幌大通西5丁目店','8:00–21:00'],
    ['tanuki','薬マツモトキヨシ 札幌南1条店'+T('（南1条西3丁目）','（南1條西3丁目）'),'10:00–21:00'],
    ['tanuki','薬マツモトキヨシ 札幌狸小路店'+T('（南2条西3丁目）','（南2條西3丁目）'),'10:00–22:00'],
    ['tanuki','薬マツモトキヨシ 札幌狸小路Part2店'+T('（南3条西3丁目）','（南3條西3丁目）'),'10:00–23:00'],

@@ -708,6 +708,334 @@
    "photos": [
     "https://www.pivot-clip.co.jp/access/"
    ]
+  },
+  {
+   "id": "drugSatudoraUGStellar",
+   "name": "サツドラ札幌ステラプレイス店",
+   "label": "サツドラ札幌ステラプレイス店",
+   "parts": [
+    {
+     "latlon": [
+      43.0681196,
+      141.3531137
+     ]
+    }
+   ],
+   "model": "hand",
+   "cover_min": 0,
+   "color": "#174ea6",
+   "photos": [
+    "https://shop.satudora.co.jp/detail/store-sapporo_stellarplace/"
+   ]
+  },
+  {
+   "id": "drugSatudoraUGFactory",
+   "name": "サツドラファクトリー店",
+   "label": "サツドラファクトリー店",
+   "parts": [
+    {
+     "latlon": [
+      43.0639324,
+      141.3622725
+     ]
+    }
+   ],
+   "model": "hand",
+   "cover_min": 0,
+   "color": "#174ea6",
+   "photos": [
+    "https://shop.satudora.co.jp/detail/store-factory/"
+   ]
+  },
+  {
+   "id": "drugSatudoraUGMoyuk",
+   "name": "サツドラmoyuk SAPPORO",
+   "label": "サツドラmoyuk SAPPORO",
+   "parts": [
+    {
+     "latlon": [
+      43.0575648,
+      141.3531685
+     ],
+     "from": "osm"
+    }
+   ],
+   "model": "hand",
+   "cover_min": 0,
+   "color": "#174ea6",
+   "photos": [
+    "https://shop.satudora.co.jp/detail/store-moyuk_SAPPORO/"
+   ]
+  },
+  {
+   "id": "drugSatudoraTanukiDaio",
+   "name": "サツドラ狸小路大王ビル店",
+   "label": "サツドラ狸小路大王ビル店",
+   "parts": [
+    {
+     "latlon": [
+      43.0571226,
+      141.3511249
+     ]
+    }
+   ],
+   "model": "hand",
+   "cover_min": 0,
+   "color": "#174ea6",
+   "photos": [
+    "https://shop.satudora.co.jp/detail/store-tanukikojidaio/"
+   ]
+  },
+  {
+   "id": "drugSatudoraTanuki5",
+   "name": "サツドラ狸小路5丁目店",
+   "label": "サツドラ狸小路5丁目店",
+   "parts": [
+    {
+     "latlon": [
+      43.0568473,
+      141.3507364
+     ]
+    }
+   ],
+   "model": "hand",
+   "cover_min": 0,
+   "color": "#1b2a6b",
+   "photos": [
+    "https://shop.satudora.co.jp/detail/store-tanukikoji5chome/"
+   ]
+  },
+  {
+   "id": "drugSatudoraSusukino",
+   "name": "サツドラすすきの店",
+   "label": "サツドラすすきの店",
+   "parts": [
+    {
+     "latlon": [
+      43.0554671,
+      141.3538059
+     ]
+    }
+   ],
+   "model": "hand",
+   "cover_min": 0,
+   "color": "#174ea6",
+   "photos": [
+    "https://shop.satudora.co.jp/detail/store-susukino/"
+   ]
+  },
+  {
+   "id": "drugSatudoraMinami11",
+   "name": "サツドラ南11条店",
+   "label": "サツドラ南11条店",
+   "parts": [
+    {
+     "latlon": [
+      43.044867,
+      141.3440727
+     ],
+     "from": "osm"
+    }
+   ],
+   "model": "hand",
+   "cover_min": 0,
+   "color": "#f2f2f2",
+   "photos": [
+    "https://shop.satudora.co.jp/detail/store-minami11jo/"
+   ]
+  },
+  {
+   "id": "drugTsuruhaKita6",
+   "name": "ツルハドラッグ北6条店",
+   "label": "ツルハドラッグ北6条店",
+   "parts": [
+    {
+     "latlon": [
+      43.069457,
+      141.3589077
+     ]
+    }
+   ],
+   "model": "hand",
+   "cover_min": 0,
+   "color": "#222222",
+   "photos": [
+    "https://shop.tsuruha-g.com/3503"
+   ]
+  },
+  {
+   "id": "drugTsuruhaTanuki5",
+   "name": "ツルハドラッグ狸小路5丁目店",
+   "label": "ツルハドラッグ狸小路5丁目店",
+   "parts": [
+    {
+     "latlon": [
+      43.057019,
+      141.35035
+     ],
+     "from": "osm"
+    }
+   ],
+   "model": "hand",
+   "cover_min": 0,
+   "color": "#d22630",
+   "photos": [
+    "https://shop.tsuruha-g.com/1997"
+   ]
+  },
+  {
+   "id": "drugTsuruhaMinami6",
+   "name": "ツルハドラッグ南6条店",
+   "label": "ツルハドラッグ南6条店",
+   "parts": [
+    {
+     "latlon": [
+      43.0525049,
+      141.3443728
+     ],
+     "from": "osm"
+    }
+   ],
+   "model": "hand",
+   "cover_min": 0,
+   "color": "#d22630",
+   "photos": [
+    "https://shop.tsuruha-g.com/1621"
+   ]
+  },
+  {
+   "id": "drugTsuruhaMinami8",
+   "name": "ツルハドラッグ南8条店",
+   "label": "ツルハドラッグ南8条店",
+   "parts": [
+    {
+     "latlon": [
+      43.048997,
+      141.3491381
+     ],
+     "from": "osm"
+    }
+   ],
+   "model": "hand",
+   "cover_min": 0,
+   "color": "#d22630",
+   "photos": [
+    "https://shop.tsuruha-g.com/1069"
+   ]
+  },
+  {
+   "id": "drugMatsukiyoNan1",
+   "name": "マツモトキヨシ札幌南1条店",
+   "label": "マツモトキヨシ札幌南1条店",
+   "parts": [
+    {
+     "latlon": [
+      43.0593409,
+      141.3538102
+     ]
+    }
+   ],
+   "model": "hand",
+   "cover_min": 0,
+   "color": "#ffd400",
+   "photos": [
+    "https://www.matsukiyococokara-online.com/map?kid=15106780"
+   ]
+  },
+  {
+   "id": "drugMatsukiyoTanuki",
+   "name": "マツモトキヨシ札幌狸小路店",
+   "label": "マツモトキヨシ札幌狸小路店",
+   "parts": [
+    {
+     "latlon": [
+      43.0576178,
+      141.3541478
+     ]
+    }
+   ],
+   "model": "hand",
+   "cover_min": 0,
+   "color": "#ffd400",
+   "photos": [
+    "https://www.matsukiyococokara-online.com/map?kid=15106789"
+   ]
+  },
+  {
+   "id": "drugMatsukiyoTanukiPart2",
+   "name": "マツモトキヨシ札幌狸小路Part2店",
+   "label": "マツモトキヨシ札幌狸小路Part2店",
+   "parts": [
+    {
+     "latlon": [
+      43.0572482,
+      141.3538337
+     ]
+    }
+   ],
+   "model": "hand",
+   "cover_min": 0,
+   "color": "#174ea6",
+   "photos": [
+    "https://www.matsukiyococokara-online.com/map?kid=15106911"
+   ]
+  },
+  {
+   "id": "drugMatsukiyoSusukino",
+   "name": "マツモトキヨシ札幌すすきの店",
+   "label": "マツモトキヨシ札幌すすきの店",
+   "parts": [
+    {
+     "latlon": [
+      43.0561034,
+      141.3534453
+     ]
+    }
+   ],
+   "model": "hand",
+   "cover_min": 0,
+   "color": "#ffd400",
+   "photos": [
+    "https://www.matsukiyococokara-online.com/map/?kid=15106933"
+   ]
+  },
+  {
+   "id": "drugKokuminTanuki5",
+   "name": "コクミンドラッグ狸小路5丁目店",
+   "label": "コクミンドラッグ狸小路5丁目店",
+   "parts": [
+    {
+     "latlon": [
+      43.0569658,
+      141.3501533
+     ]
+    }
+   ],
+   "model": "hand",
+   "cover_min": 0,
+   "color": "#333a40",
+   "photos": [
+    "https://store.welcia.co.jp/welcia/spot/detail?code=7784D"
+   ]
+  },
+  {
+   "id": "drugKokuminTanuki",
+   "name": "コクミンドラッグ狸小路店",
+   "label": "コクミンドラッグ狸小路店",
+   "parts": [
+    {
+     "latlon": [
+      43.0571905,
+      141.3536722
+     ]
+    }
+   ],
+   "model": "hand",
+   "cover_min": 0,
+   "color": "#333a40",
+   "photos": [
+    "https://store.welcia.co.jp/welcia/spot/detail?code=7602D"
+   ]
   }
  ]
 }
