@@ -10,6 +10,9 @@ if(!S.gallery500)S.gallery500=CFG.lang==='ja'?'500m美術館':'500m美術館';
 if(!S.busConc)S.busConc=CFG.lang==='ja'?'バスセンター前駅':'巴士中心前站';
 if(!S.stBusCenter)S.stBusCenter=S.busConc;
 for(var bci=1;bci<=10;bci++)if(!S['BC'+bci])S['BC'+bci]=(CFG.lang==='ja'?'バスセンター':'巴士中心')+bci;
+if(!S.nishi2)S.nishi2=CFG.lang==='ja'?'西2丁目地下歩道':'西2丁目地下步道';
+if(!S.O30)S.O30=CFG.lang==='ja'?'大通30・西2丁目地下歩道':'大通30・西2丁目地下步道';
+CFG.destNames=CFG.destNames||{};if(!CFG.destNames.soseiSquare)CFG.destNames.soseiSquare=CFG.lang==='ja'?'さっぽろ創世スクエア':'札幌創世廣場';
 if(!S.tohoConc)S.tohoConc=CFG.lang==='ja'?'東豊線さっぽろ駅':'東豐線 札幌站';
 if(!S.sapporoConc)S.sapporoConc=S.stSapporo||(CFG.lang==='ja'?'さっぽろ駅':'札幌站（地鐵）');
 var IS_PHONE=innerWidth<700||(innerWidth<1100&&matchMedia('(pointer:coarse)').matches);
@@ -78,12 +81,18 @@ N.p13=[233,-745];N.toho=[360,-747.5];N.toho22=[360,-639.5];
 // runs east from Higashi 1 to Higashi 6 (blocks measured on the road data:
 // Higashi 1 a 430-558, 2 558-687, 3 687-816, 4 816-945, 5 945-1074, 6 1074-1201).
 N.bcW=[540,-143.5];N.bcSta=[850,-143.5];N.bcE=[1210,-143.5];
+// Nishi-2 underground walkway (official: Aurora Town/Odori Sta. exit 30
+// to Sapporo Sosei Square, City Hall and Hokkaido Economic Center).
+// Local frame measured against city2.json building centres (Sosei Square
+// world 254,-438 -> local 391,-398); junction on Aurora Town at Nishi-2.
+N.nishi2=[345,-285];N.soseiSq=[391,-398];
 
 var EDGES=[['jr','apia'],['apia','sapporoSta'],['sapporoSta','k3'],['k3','k2'],['k2','k1'],
  ['k1','odori'],['odori','odoriW'],['odori','aurora3'],['aurora3','aurora2'],['aurora2','aurora1'],
  ['odori','nan1'],['nan1','nan2'],['nan2','tanuki'],['tanuki','nan3'],['nan3','susukino'],
  ['sapporoSta','p13'],['p13','toho'],['toho','toho22'],
- ['aurora1','bcW'],['bcW','bcSta'],['bcSta','bcE']];
+ ['aurora1','bcW'],['bcW','bcSta'],['bcSta','bcE'],
+ ['aurora2','nishi2'],['nishi2','soseiSq']];
 // South of Susukino there is NO underground walkway (official: Chi-ka-ho
 // Sapporo St-Odori, Pole Town Odori-Susukino). The Namboku subway line is
 // drawn separately, as a thin green dashed line, never as a walkway.
@@ -119,9 +128,14 @@ function exitPointOf(dest){return dest._exit?[dest._exit.x,dest._exit.z]:(dest._
 // hotels whose own directions name a Sapporo-station exit we know: walk
 // to that exit (Toho concourse etc.) instead of surfacing on Ekimae-dori
 function bindSapporoExits(){DESTS.forEach(function(d){
- var m=/さっぽろ駅(\d+)番出口/.exec(d.exJa||''),mb=/バスセンター前駅(\d+)番出口/.exec(d.exJa||''),cand=[];
+ var m=/さっぽろ駅(\d+)番出口/.exec(d.exJa||''),mb=/バスセンター前駅(\d+)番出口/.exec(d.exJa||''),
+     ms=/すすきの駅(\d+)番出口/.exec(d.exJa||''),mo=/大通駅(\d+)番出口/.exec(d.exJa||''),
+     mc=/チ・カ・ホ(\d+)番/.exec(d.exJa||''),cand=[];
  if(m)cand=EXITS.filter(function(ex){return ex[2]==='SP'+m[1];});
  else if(mb)cand=EXITS.filter(function(ex){return ex[2]==='BC'+mb[1];});
+ else if(ms)cand=EXITS.filter(function(ex){return ex[2]==='S'+ms[1];});
+ else if(mo)cand=EXITS.filter(function(ex){return ex[2]==='O'+mo[1];});
+ else if(mc)cand=EXITS.filter(function(ex){return ex[2]==='C'+mc[1];});
  else if(/さっぽろ駅（東豊線）/.test(d.exJa||''))cand=EXITS.filter(function(ex){return /^SP2[123]$/.test(ex[2]);});
  if(!cand.length)return;
  cand.sort(function(a,b){var A=ugW(a),B=ugW(b);
@@ -134,7 +148,19 @@ var SEG_NAME={ // segment label key by edge
  'nan2-tanuki':'pole','tanuki-nan3':'pole','nan3-susukino':'pole',
  'sapporoSta-p13':'tohoConc','p13-toho':'tohoConc','toho-toho22':'tohoConc',
  'aurora1-bcW':'gallery500','bcW-bcSta':'busConc','bcSta-bcE':'busConc',
+ 'aurora2-nishi2':'nishi2','nishi2-soseiSq':'nishi2',
  };
+var SEG_COLOR={apia:0x9a6ad8,sapporoConc:0x7fb2d9,chikaho:0x19b8a6,odoriSta:0x5b8fd6,aurora:0xf09a2e,gallery500:0xd65a7a,busConc:0xe8862e,tohoConc:0x2a8fc8,pole:0x35b56a,nishi2:0xe65aa0};
+// Official hours only. Shop hours are NOT passage hours: where the
+// passage closing time was not confirmed on an official page, say so.
+var SEG_HOURS={
+ chikaho:{ja:'チ・カ・ホ通行 5:45–0:30',zh:'Chi-Ka-Ho通行 5:45–0:30'},
+ pole:{ja:'ポールタウン店舗 10:00–20:00（通路の通行時間は現地案内）',zh:'Pole Town店舖 10:00–20:00（通道通行時間以現場告示為準）'},
+ aurora:{ja:'オーロラタウン店舗 10:00–20:00（通路の通行時間は現地案内）',zh:'Aurora Town店舖 10:00–20:00（通道通行時間以現場告示為準）'},
+ apia:{ja:'アピア店舗 10:00–20:00・飲食 11:00–21:30（通路の通行時間は現地案内）',zh:'APIA店舖 10:00–20:00・餐飲 11:00–21:30（通道通行時間以現場告示為準）'},
+ gallery500:{ja:'500m美術館 照明 7:30–22:00（通路の通行時間は現地案内）',zh:'500m美術館照明 7:30–22:00（通道通行時間以現場告示為準）'},
+ nishi2:{ja:'西2丁目地下歩道の通行時間は現地案内',zh:'西2丁目地下步道通行時間以現場告示為準'}};
+var DIRECT_DEST={nikko:1,gracery:1,grand:1,stream:1,soseiSquare:1};
 function adj(){var a={};EDGES.forEach(function(e){
  var d=Math.hypot(N[e[0]][0]-N[e[1]][0],N[e[0]][1]-N[e[1]][1]);
  (a[e[0]]=a[e[0]]||[]).push([e[1],d]);(a[e[1]]=a[e[1]]||[]).push([e[0],d]);});return a;}
@@ -158,7 +184,7 @@ var EXITS=[
  [138,285,'moyuk','nan3'],[142,340,'S1','susukino'],[142,388,'S3','susukino'],[66,388,'S4','susukino'],[104,402,'S5','susukino'],
  [250,-640,'SP22','sapporoSta'],[250,-600,'SP21','sapporoSta'],[195,-560,'SP24','sapporoSta'],
  [180,-520,'SP13','k3'],[62,-170,'C12','odori'],[62,-262,'C6','k1'],
- [170,40,'O36','nan1'],[185,205,'tanuki3','tanuki'],[66,340,'S2','susukino']
+ [170,40,'O36','nan1'],[185,205,'tanuki3','tanuki'],[66,340,'S2','susukino'],[300,-112,'O30','aurora2']
 ];
 EXITS.forEach(function(ex){var r=ugRemap(ex[0],ex[1]);ex[0]=r[0];ex[1]=r[1];});
 // Sapporo station exits from the official station map (already in the
@@ -208,7 +234,7 @@ var FACILITY_LABELS=[ // [x,y,z,text] shown only when zoomed in; real positions
  [-75,24,-65,'道銀ビル跡地（再開発中）'],[165,42,530,'ラウンドワンすすきの'],[254,48,311,'かに将軍 札幌本店'],[561,56,197,'フェアフィールド・バイ・マリオット札幌'],[254,124,-438,'さっぽろ創世スクエア・hitaru'],[288,30,-363,'カナモトホール'],[428,70,1232,'インターコンチネンタル札幌'],[244,38,-812,'共済ホール'],[290,104,-603,'ホテルモントレエーデルホフ札幌'],[244,95,-419,'札幌市役所'],[488,36,-282,'中央バス札幌ターミナル'],[855,50,-693,'サッポロファクトリー']];
 var AREA_LABELS=[ // [x,z,key]
  [-45,-770,'apia'],[205,-435,'chikaho'],[195,125,'pole'],[295,-105,'aurora'],
- [-170,-970,'daimaru'],[358,-230,'tower'],[-15,245,'tanukiA']];
+ [-170,-970,'daimaru'],[358,-230,'tower'],[-15,245,'tanukiA'],[368,-340,'nishi2']];
 
 // destinations: node = nearest underground node; pos = surface position
 var DESTS=[
@@ -260,7 +286,7 @@ var DESTS=[
  {id:'abest',area:'odori',via:'pole',node:'tanuki',pos:[-215,212],addr:'南2条西6丁目1-1',exJa:'ポールタウン狸小路4丁目出口',exZh:'Pole Town狸小路4丁目出口',wJa:'徒歩約3分',wZh:'步行約3分鐘'},
  {id:'lamplight',area:'odori',via:'pole',node:'tanuki',pos:[-399,250],addr:'南2条西7丁目5-1',exJa:'ポールタウン狸小路4丁目出口',exZh:'Pole Town狸小路4丁目出口',wJa:'徒歩約5分',wZh:'步行約5分鐘'},
  {id:'viainn',area:'odori',via:'pole',node:'nan3',pos:[269,200],addr:'南3条西2丁目10-1',exJa:'ポールタウン狸小路3丁目出口',exZh:'Pole Town狸小路3丁目出口',wJa:'徒歩約3分',wZh:'步行約3分鐘'},
- {id:'knot',area:'odori',via:'pole',node:'nan3',pos:[109,224],addr:'南3条西3丁目16-2',exJa:'すすきの駅1番出口（ポールタウン直結）',exZh:'薄野站1號出口（Pole Town直達）',wJa:'徒歩約3分',wZh:'步行約3分鐘'},
+ {id:'knot',area:'odori',via:'pole',node:'nan3',pos:[109,224],addr:'南3条西3丁目16-2',exJa:'すすきの駅1番出口',exZh:'薄野站1號出口',wJa:'徒歩約3分',wZh:'步行約3分鐘'},
  {id:'vista',area:'odori',via:'pole',node:'tanuki',pos:[-90,257],addr:'南3条西5丁目16',exJa:'ポールタウン経由（狸小路4丁目方面）',exZh:'經Pole Town（狸小路4丁目方向）',wJa:'すすきの駅から徒歩約4分',wZh:'薄野站步行約4分鐘'},
  {id:'theb',area:'susukino',via:'pole',node:'nan3',pos:[229,207],addr:'南3条西2丁目17-17',exJa:'すすきの駅1番出口',exZh:'薄野站1號出口',wJa:'徒歩約3分',wZh:'步行約3分鐘'},
  {id:'karaksa',area:'susukino',via:'pole',node:'nan3',pos:[-142,262],addr:'南3条西5丁目24',exJa:'すすきの駅4番出口方向',exZh:'薄野站4號出口方向',wJa:'徒歩約5分',wZh:'步行約5分鐘'},
@@ -348,6 +374,7 @@ var DESTS=[
  {id:'mystaysAnnex',area:'nakajima',node:'nakajima',pos:[427,1445],addr:'南11条西1丁目4-3',exJa:'中島公園駅1番出口',exZh:'中島公園站1號出口',wJa:'徒歩7分',wZh:'步行7分鐘'},
  {id:'mystaysNakajima',area:'nakajima',node:'nakajima',pos:[405,1826],addr:'南14条西1丁目1-20',exJa:'幌平橋駅',exZh:'幌平橋站',wJa:'徒歩3分',wZh:'步行3分鐘'},
  {id:'maki',area:'nakajima',node:'nakajima',pos:[-241,1778],addr:'南13条西7丁目1-20',exJa:'幌平橋駅方面',exZh:'幌平橋站方向',wJa:'徒歩分は公式記載なし',wZh:'官方未載步行分鐘'},
+ {id:'soseiSquare',area:'spot',node:'soseiSq',pos:[254,-438],addr:'北1条西1丁目6',exJa:'大通駅30番出口・西2丁目地下歩道から直結',exZh:'大通站30號出口・西2丁目地下步道直達',wJa:'外に出ずに着く',wZh:'不用到地面即可抵達'},
  {id:'tanukikoji',area:'spot',node:'tanuki',pos:[-40,213],addr:'',exJa:'ポールタウン狸小路4丁目出口',exZh:'Pole Town狸小路4丁目出口',wJa:'上がればアーケード',wZh:'上去就是拱廊商店街'},
  {id:'odoripark',area:'spot',node:'odori',pos:[65,-224],addr:'大通公園西3丁目',exJa:'大通駅5番出口から大通公園西3丁目',exZh:'從大通站5號出口到大通公園西3丁目',wJa:'上がれば噴水',wZh:'上去就是噴水池'},
  {id:'busTerminal',area:'spot',node:'bcW',pos:[485,-283],addr:'大通東1丁目',exJa:'バスセンター前駅2番出口',exZh:'巴士中心前站2號出口',wJa:'上がれば中央バス札幌ターミナル',wZh:'上去就是中央巴士札幌總站'},
@@ -1305,14 +1332,16 @@ function ugStatic(mesh){mesh.material.userData.baseOpacity=mesh.material.opacity
 // Only the selected route lights up (see drawRoute).
 EDGES.forEach(function(e){
  var pts=[N[e[0]],N[e[1]]];
- var edge=ribbon(pts,19,DEPTH-0.4,new THREE.MeshBasicMaterial({color:0x8a7a5c,
-  transparent:true,opacity:0.55,depthWrite:false,side:THREE.DoubleSide}));
+ var segK=SEG_NAME[e[0]+'-'+e[1]]||SEG_NAME[e[1]+'-'+e[0]]||'chikaho';
+ var segC=SEG_COLOR[segK]||0xd6c8a8;
+ var edge=ribbon(pts,21,DEPTH-0.4,new THREE.MeshBasicMaterial({color:0xffffff,
+  transparent:true,opacity:0.75,depthWrite:false,side:THREE.DoubleSide}));
  edge.renderOrder=4;ugStatic(edge);
- var band=ribbon(pts,16,DEPTH,new THREE.MeshBasicMaterial({color:0xd6c8a8,
-  transparent:true,opacity:0.85,depthWrite:false,side:THREE.DoubleSide}));
+ var band=ribbon(pts,17,DEPTH,new THREE.MeshBasicMaterial({color:segC,
+  transparent:true,opacity:0.92,depthWrite:false,side:THREE.DoubleSide}));
  band.renderOrder=5;ugStatic(band);
- var core=ribbon(pts,3,DEPTH+0.6,new THREE.MeshBasicMaterial({color:0xb8a888,
-  transparent:true,opacity:0.8,depthWrite:false,side:THREE.DoubleSide}));
+ var core=ribbon(pts,3.5,DEPTH+0.6,new THREE.MeshBasicMaterial({color:0xffffff,
+  transparent:true,opacity:0.95,depthWrite:false,side:THREE.DoubleSide}));
  core.renderOrder=6;ugStatic(core);
 });
 SUBWAY_EDGES.forEach(function(e){
@@ -6595,9 +6624,13 @@ function gateStart(dense,from){
   return{pts:pts,cut:j.cut,back:back,d:j.d};}
  var p;
  if(from==='susukino'){
-  // main gate row (z=+29, machines 1.5 m apart): out through the
-  // middle lane, north across the concourse toward Pole Town
+  // main gate row (z=+29, machines 1.5 m apart). Northbound walks go
+  // toward Pole Town; walks ending south of the gate row (exit 5 /
+  // COCONO SUSUKINO B2 direct, and the south-side exits) leave the
+  // gate southward instead of starting on the Pole Town side.
   p=N.susukino;
+  var southbound=dense[dense.length-1][1]>p[1]+29;
+  if(southbound)return lead([p[0]+0.75,p[1]+31.2],[p[0]+0.75,p[1]+40],5);
   return lead([p[0]+0.75,p[1]+31.2],[p[0]+0.75,p[1]+22],5);}
  if(from==='odori'){
   // Namboku Line north gate (west wall, z -24..-17) or south gate
@@ -6829,6 +6862,7 @@ var SEG_STYLE={
  tohoConc:{half:5,wall:'#e6e4df',floorA:'#cfcac0',floorB:'#c3bdb2',ceil:'#dcdad4',shop:0,sign:['#2a8fc8','#2a8fc8','#c89a2a']},
  pole:{half:5.5,wall:'#4c4238',floorA:'#8f7c62',floorB:'#71614c',ceil:'#2a2622',shop:1,sign:['#c04a3a','#2e7a8e','#c8a028','#5e8e5e','#7a5a9e']},
  odoriSta:{half:8,wall:'#46505a',floorA:'#8a929a',floorB:'#6e767e',ceil:'#2c3238',shop:0,sign:['#3e6e9e']},
+ nishi2:{half:4,wall:'#ece8df',floorA:'#d9d1bf',floorB:'#cfc6b2',ceil:'#e8e5de',shop:0,sign:['#e65aa0','#3e8a6a']},
  namboku:{half:6,wall:'#44504a',floorA:'#87928a',floorB:'#6b766e',ceil:'#2a322e',shop:0,sign:['#2e7a4e']}};
 function canvasTex(w,h,draw){var cv=document.createElement('canvas');cv.width=w;cv.height=h;
  draw(cv.getContext('2d'),w,h);var t=new THREE.CanvasTexture(cv);
@@ -8376,10 +8410,13 @@ function drawRoute(startKey,dest){
  // a named station exit some way along the concourse (Bus Center-mae):
  // carry the passage on to it instead of walking the last stretch outside
  if(!dest._exit&&dest._spExit){var lq=pts[pts.length-1],ex2=dest._spExit;
-  if(Math.abs(ex2[0]-lq[0])>12){
-   pts=pts.concat([[ex2[0],lq[1]]]);
+  var exD=Math.hypot(ex2[0]-lq[0],ex2[1]-lq[1]);
+  if(exD>4){
+   // Bus Center-mae exits lie along the concourse (keep its line);
+   // other named exits are reached by a spur from the concourse node.
+   pts=pts.concat([/^bc/.test(dest.node)?[ex2[0],lq[1]]:[ex2[0],ex2[1]]]);
    segKey.push(/^bc/.test(dest.node)?'busConc':(segKey[segKey.length-1]||'chikaho'));
-   r.meters+=Math.round(Math.abs(ex2[0]-lq[0]));}}
+   r.meters+=Math.round(exD);}}
  var dense=subdivide(pts,22);
  var segTags=dense.map(function(p){
   var best='chikaho',bd=1e18;
@@ -8485,7 +8522,32 @@ STATIONS.forEach(function(st){var p=ugW(N[st[0]]);
  elS.style.fontSize=st[0]==='jr'?'17px':'14px';elS.style.fontWeight='700';});
 AREA_LABELS.forEach(function(a){var q=[a[0],a[1]];
  if({apia:1,chikaho:1,pole:1,aurora:1}[a[2]])q=ugW(ugRemap(a[0],a[1]));
- addLabel(q[0],DEPTH-6,q[1],S[a[2]]||a[2],'area');});
+ if(a[2]==='nishi2')q=ugW(a);
+ var areaTxt=S[a[2]]||a[2];
+ if(a[2]==='chikaho')areaTxt+=' 5:45–0:30';
+ if(a[2]==='pole'||a[2]==='aurora')areaTxt+=(CFG.lang==='ja'?' 店舗10–20時':' 店舖10–20時');
+ addLabel(q[0],DEPTH-6,q[1],areaTxt,'area');});
+// Underground range endpoints + direct-connection markers: the answer
+// to "how far can I walk underground" at a glance.
+(function(){
+ var ja=CFG.lang==='ja';
+ var ends=[[N.susukino,ja?'地下道はここまで（南は地上／地下鉄）':'地下道到此為止（往南走地面／搭地鐵）'],
+  [N.bcE,ja?'地下道はここまで（バスセンター前 東6丁目）':'地下道到此為止（巴士中心前 東6丁目）'],
+  [N.odoriW,ja?'大通駅西側コンコース':'大通站西側大廳'],
+  [N.soseiSq,ja?'西2丁目地下歩道・創世スクエア直結':'西2丁目地下步道・創世廣場直達']];
+ ends.forEach(function(e){var w=ugW(e[0]);var el=addLabel(w[0],10,w[1],e[1],'exit');
+  el.style.background='rgba(120,20,60,.88)';el.style.borderColor='#ff9ecb';el.style.fontWeight='700';});
+ DESTS.forEach(function(d){if(!DIRECT_DEST[d.id])return;
+  var el=addLabel(d.pos[0],16,d.pos[1],ja?'地下直結・外に出ずに着く':'地下直達・不用到地面','facility');
+  el.style.background='rgba(120,84,0,.92)';el.style.borderColor='#ffd76a';});
+ // legend (proposal A: colour by passage; proposal B markers above)
+ var lg=document.createElement('div');
+ lg.style.cssText='position:fixed;left:10px;top:64px;z-index:9;color:#efe9df;background:rgba(20,24,36,.72);border:1px solid rgba(239,233,223,.35);border-radius:12px;padding:8px 11px;font-size:10.5px;line-height:1.6;max-width:64vw;backdrop-filter:blur(4px)';
+ lg.innerHTML=ja
+  ?'<b>地下で歩ける範囲</b><br><span style="color:#19b8a6">■</span>チ・カ・ホ 5:45–0:30　<span style="color:#35b56a">■</span>ポールタウン<br><span style="color:#f09a2e">■</span>オーロラタウン　<span style="color:#e65aa0">■</span>西2丁目地下歩道<br><span style="color:#9a6ad8">■</span>アピア　<span style="color:#2a8fc8">■</span>東豊線連絡　<span style="color:#d65a7a">■</span>500m美術館<br>金色＝地下直結　緑破線＝地下鉄（歩けない）'
+  :'<b>地下可步行範圍</b><br><span style="color:#19b8a6">■</span>Chi-Ka-Ho 5:45–0:30　<span style="color:#35b56a">■</span>Pole Town<br><span style="color:#f09a2e">■</span>Aurora Town　<span style="color:#e65aa0">■</span>西2丁目地下步道<br><span style="color:#9a6ad8">■</span>APIA　<span style="color:#2a8fc8">■</span>東豐線連絡　<span style="color:#d65a7a">■</span>500m美術館<br>金色＝地下直達　綠虛線＝地鐵（不可步行）';
+ document.body.appendChild(lg);
+})();
 FACILITY_LABELS.forEach(function(a){
  // anchor on the building body: a label floating above the roof
  // projects onto the building behind it at an oblique angle and
@@ -8979,6 +9041,7 @@ function showRoute(){
  var big=document.createElement('span');big.className='ri-big';
  var walkFull=CFG.lang==='ja'?curDest.wJa:curDest.wZh;
  var walkShort=(walkFull.match(/徒歩約?\d+分|步行約?\d+分鐘|直結|直達/)||[walkFull])[0];
+ if(DIRECT_DEST[curDest.id])walkShort=CFG.lang==='ja'?'地下直結・外に出ずに着く':'地下直達・不用到地面';
  var ex=curDest._exit,isJa=CFG.lang==='ja';
  var surfMin=Math.max(1,Math.round((r.surfMeters||0)/80));
  // The exit number leads the card and stays on screen for the whole
@@ -8993,8 +9056,9 @@ function showRoute(){
  exSpan.style.cssText='color:#ff9d8f;font-size:15px;font-weight:700';
  big.appendChild(exSpan);
  big.appendChild(document.createTextNode(destNm+'　'+(ex
-  ? (isJa?'地上 約'+surfMin+'分':'走地面約'+surfMin+'分鐘')
-  : walkShort)));
+  ? (isJa?'地上 約'+Math.round(r.surfMeters||0)+'m・約'+surfMin+'分':'走地面約'+Math.round(r.surfMeters||0)+'m・約'+surfMin+'分鐘')
+  : walkShort+(!DIRECT_DEST[curDest.id]&&(r.surfMeters||0)>25
+     ? (isJa?'（地上 約'+Math.round(r.surfMeters)+'m）':'（走地面約'+Math.round(r.surfMeters)+'m）'):' '))));
  // Past the walkway the snow walk can be long: the subway on the
  // hotel's own line is shown up front, not hidden in the detail.
  var alt=altLine(curDest);
@@ -9026,7 +9090,11 @@ function showRoute(){
        (alt?'地下鉄'+LINE_NAME[alt].ja+'で'+curDest.exJa+'へ行く方法もあります。':'')
      : '　※地下道只到'+exSt.zh+'，之後走地面（約'+surfM+'m）。'+
        (alt?'也可搭'+LINE_NAME[alt].zh+'到'+curDest.exZh+'。':'')):'')+
-   (curDest.addr?'　'+curDest.addr:'');
+   (curDest.addr?'　'+curDest.addr:'')+
+   (function(){var seen={},hs=[];segs.forEach(function(nm){
+     Object.keys(SEG_HOURS).forEach(function(k){
+      if((S[k]||k)===nm&&!seen[k]){seen[k]=1;hs.push(isJa?SEG_HOURS[k].ja:SEG_HOURS[k].zh);}});});
+    return hs.length?'　'+hs.join('／'):'';})();
  detail.appendChild(t);detail.appendChild(b);
  info.appendChild(head);info.appendChild(detail);
  var animateTour=qp.get('tour')!=='0';
