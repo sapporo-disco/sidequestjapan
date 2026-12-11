@@ -1715,5 +1715,40 @@
   });
 })();
 </script>
+
+<!-- sqj-bottomnav v136 -->
+<style>
+:root{--sqj-navh:calc(64px + env(safe-area-inset-bottom))}
+.sqj-bottomnav{position:fixed;left:50%;transform:translateX(-50%);bottom:0;width:min(430px,100%);height:var(--sqj-navh);display:grid;grid-template-columns:repeat(4,1fr);gap:4px;padding:7px 12px calc(7px + env(safe-area-inset-bottom));background:#0a111d;border-top:1px solid #263650;z-index:200;box-sizing:border-box;font-family:"Hiragino Kaku Gothic ProN","Noto Sans JP","Noto Sans TC","Noto Sans KR",sans-serif}
+.sqj-bottomnav a{color:#b8c6d8;text-decoration:none;text-align:center;font-size:11px;padding:4px 0;border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.4;box-sizing:border-box}
+.sqj-bottomnav a span{font-size:18px;line-height:1.15}
+.sqj-bottomnav a.on{color:#0b1220;background:#e8c87a;font-weight:700}
+.sqj-mapsheet{position:fixed;left:50%;bottom:var(--sqj-navh);transform:translate(-50%,115%);width:min(430px,100%);z-index:199;background:#0d1626;border-top:1px solid #263650;padding:14px 16px 12px;transition:transform .32s ease;max-height:62dvh;overflow:auto;box-sizing:border-box;color:#f4f1e8;font-family:"Hiragino Kaku Gothic ProN","Noto Sans JP","Noto Sans TC","Noto Sans KR",sans-serif}
+.sqj-mapsheet.open{transform:translate(-50%,0)}
+.sqj-mapsheet h2{font-size:13px;letter-spacing:.2em;color:#c9a86a;margin:0 0 10px;font-weight:700}
+.sqj-mapsheet .sqj-maps a{display:block;padding:11px 14px;border:1px solid #263650;border-radius:14px;background:#121e33;margin-bottom:8px;text-decoration:none;font-size:14px;color:#f4f1e8}
+.sqj-mapsheet .sqj-mapfoot{padding:8px 2px 2px;font-size:11px;color:#9fb0c3;display:flex;gap:14px;flex-wrap:wrap}
+.sqj-mapsheet .sqj-mapfoot a{text-decoration:none;color:#9fb0c3}
+html.sqj-embed .sqj-bottomnav,html.sqj-embed .sqj-mapsheet{display:none!important}
+
+body{padding-bottom:var(--sqj-navh)}
+#toast{bottom:calc(var(--sqj-navh) + 22px)}
+@media (max-width:700px){
+.mapstage{height:calc(100svh - 132px - var(--sqj-navh))!important;min-height:min(500px,calc(100svh - 132px - var(--sqj-navh)))}
+.mapstage~.sqj-sheet,.about.sqj-sheet{bottom:var(--sqj-navh)!important}
+.mapstage~.sqj-sheet.sheet-open,.about.sqj-sheet.sheet-open,.mapstage~.sqj-sheet.sheet-drag,.about.sqj-sheet.sheet-drag{max-height:calc(82dvh - var(--sqj-navh))}
+.proto-detailview{bottom:var(--sqj-navh)}
+}
+</style>
+<div class="sqj-mapsheet" id="sqj-maps"><div class="sqj-maps"><h2>北海道のマップ</h2>
+<a href="/ja/hokkaido/">スリフトマップ</a><a href="/ja/stay/">お手頃宿マップ</a><a href="/ja/onsen/">日帰り温泉マップ</a><a href="/ja/seichi/">聖地巡礼マップ</a><a href="/ja/retro/">回顧写真マップ</a>
+</div><div class="sqj-mapfoot"><a href="/ja/about/">このサイトについて</a><a href="/contact/">お問い合わせ</a><a href="/privacy/">プライバシー</a><span>© Side Quest Japan</span></div></div>
+<nav class="sqj-bottomnav">
+<a href="/ja/underground/"><span>🧭</span>地下街3D</a>
+<a href="/ja/underground/?find=drug"><span>🔍</span>探す</a>
+<a class="on sqj-mapsbtn" href="#sqj-maps" aria-expanded="false" aria-controls="sqj-maps"><span>🗺️</span>マップ</a>
+<a href="/list/"><span>🔖</span>保存</a>
+</nav>
+<script>(function(){var b=document.querySelector('.sqj-bottomnav a.sqj-mapsbtn'),s=document.getElementById('sqj-maps');if(b&&s)b.addEventListener('click',function(e){e.preventDefault();var o=s.classList.toggle('open');b.setAttribute('aria-expanded',o?'true':'false');});})();</script>
 </body>
 </html>
