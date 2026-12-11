@@ -5,7 +5,7 @@
 // Used by tools/check_overlap.js. Written 2026-12-11 (Claude).
 //   const {load}=require('./scene_headless'); const r=await load('ja');
 //   r.scene, r.THREE, r.F (inHotelPerm, inHandGround, inSusuFoot, roadClearance,
-//   DESTS, FACILITY_LABELS, HOTEL_PERM, LANDMARK_HOTEL), r.uZones
+//   DESTS, FACILITY_LABELS, HOTEL_PERM, LANDMARK_HOTEL, ui()), r.uZones
 const fs=require('fs'),path=require('path'),vm=require('vm');
 const ROOT=path.join(__dirname,'..');
 function canvasStub(){
@@ -34,7 +34,8 @@ function load(lang,opts){
  const anchor='var scene=new THREE.Scene();';
  if(src.indexOf(anchor)<0)throw new Error('scene anchor not found');
  src=src.replace(anchor,anchor+'window.__SCENE=scene;window.__F={inHotelPerm:inHotelPerm,inHandGround:inHandGround,inSusuFoot:inSusuFoot,'+
-  'roadClearance:function(x,z){return roadClearance(x,z);},DESTS:DESTS,FACILITY_LABELS:FACILITY_LABELS,HOTEL_PERM:HOTEL_PERM,LANDMARK_HOTEL:LANDMARK_HOTEL,HAND_GROUND:HAND_GROUND};');
+  'roadClearance:function(x,z){return roadClearance(x,z);},DESTS:DESTS,FACILITY_LABELS:FACILITY_LABELS,HOTEL_PERM:HOTEL_PERM,LANDMARK_HOTEL:LANDMARK_HOTEL,HAND_GROUND:HAND_GROUND,'+
+  'ui:function(){return{labels:labels,orbit:orbit,target:target,camera:camera,updateLabels:updateLabels,labelTextW:typeof labelTextW===\'function\'?labelTextW:null,STARTS:STARTS,N:N,ugW:ugW,AZ0:AZ0};}};');
  const byId={};
  const document={getElementById(id){return byId[id]||(byId[id]=el('div'))},createElement:el,
   createElementNS:(ns,t)=>el(t),createTextNode(t){return{textContent:String(t)}},querySelector(){return null},
@@ -58,6 +59,9 @@ function load(lang,opts){
    return Promise.resolve(new Response(fs.readFileSync(path.join(ROOT,f))));}};
  ctx.window=ctx;ctx.self=ctx;ctx.globalThis=ctx;
  ctx.window.UG_CFG={lang:lang||'ja',strings:{},destNames:{}};
+ // the real strings / hotel names of the page (label sizes depend on them)
+ try{const h=fs.readFileSync(path.join(ROOT,lang==='zh'?'dist/underground/index.html':'dist/ja/underground/index.html'),'utf8');
+  const m=h.match(/window\.UG_CFG=(\{[\s\S]*?\});<\/script>/);if(m)ctx.window.UG_CFG=JSON.parse(m[1]);}catch(e){}
  vm.createContext(ctx);
  vm.runInContext(fs.readFileSync(path.join(ROOT,'dist/walk/three.min.js'),'utf8'),ctx,{filename:'three.min.js'});
  const T=ctx.THREE;

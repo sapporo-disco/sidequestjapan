@@ -1394,6 +1394,13 @@ function ribbon(pts,width,y,mat){
  g.computeVertexNormals();return new THREE.Mesh(g,mat);
 }
 var ugStaticMats=[],markingMats=[],subwayMats=[];
+// The underground range (coloured passage bands, station boxes, shafts,
+// exit spurs) lies 16 m under the translucent ground. Seen from above it
+// read as paint on the roads and park and as grey slabs floating over
+// the intersections (owner's iPhone photos, 2026-12-11), so it is drawn
+// only in the cross-section view or while the range legend is open.
+// The exit dots on the surface stay (marked userData.surface).
+var rangeShow=false,rangeFade=0;
 var UGS=ugApply(new THREE.Group());scene.add(UGS);
 function ugStatic(mesh){mesh.material.userData.baseOpacity=mesh.material.opacity;
  ugStaticMats.push(mesh.material);UGS.add(mesh);return mesh;}
@@ -1438,7 +1445,7 @@ EXITS.forEach(function(ex){
  shaft.position.set(ex[0],DEPTH/2,ex[1]);shaft.renderOrder=6;ugStatic(shaft);
  var dot=new THREE.Mesh(new THREE.SphereGeometry(4.2,10,8),
   new THREE.MeshBasicMaterial({color:0xdfe8ee,transparent:true,opacity:0.85,depthWrite:false}));
- dot.position.set(ex[0],1.5,ex[1]);dot.renderOrder=7;ugStatic(dot);
+ dot.position.set(ex[0],1.5,ex[1]);dot.renderOrder=7;dot.material.userData.surface=true;ugStatic(dot);
  // spur from spine to exit
  var np=N[ex[3]];
  var spur=ribbon([[np[0],np[1]],[ex[0],ex[1]]],8,DEPTH+0.3,
@@ -8939,12 +8946,18 @@ AREA_LABELS.forEach(function(a){var q=[a[0],a[1]];
  DESTS.forEach(function(d){if(!DIRECT_DEST[d.id])return;
   var el=addLabel(d.pos[0],16,d.pos[1],ja?'地下直結・外に出ずに着く':'地下直達・不用到地面','facility');
   el.style.background='rgba(120,84,0,.92)';el.style.borderColor='#ffd76a';});
- // legend (proposal A: colour by passage; proposal B markers above)
+ // legend: folded to one small button by default (the open panel
+ // covered the upper-left of the phone screen); a tap opens it and
+ // shows the underground range in the city, a second tap closes both.
  var lg=document.createElement('div');
- lg.style.cssText='position:fixed;left:10px;top:64px;z-index:9;color:#efe9df;background:rgba(20,24,36,.72);border:1px solid rgba(239,233,223,.35);border-radius:12px;padding:8px 11px;font-size:10.5px;line-height:1.6;max-width:64vw;backdrop-filter:blur(4px)';
- lg.innerHTML=ja
-  ?'<b>地下で歩ける範囲</b><br><span style="color:#19b8a6">■</span>チ・カ・ホ 5:45–0:30　<span style="color:#35b56a">■</span>ポールタウン<br><span style="color:#f09a2e">■</span>オーロラタウン　<span style="color:#e65aa0">■</span>西2丁目地下歩道<br><span style="color:#9a6ad8">■</span>アピア　<span style="color:#2a8fc8">■</span>東豊線連絡　<span style="color:#d65a7a">■</span>500m美術館<br>金色＝地下直結　緑破線＝地下鉄（歩けない）'
-  :'<b>地下可步行範圍</b><br><span style="color:#19b8a6">■</span>Chi-Ka-Ho 5:45–0:30　<span style="color:#35b56a">■</span>Pole Town<br><span style="color:#f09a2e">■</span>Aurora Town　<span style="color:#e65aa0">■</span>西2丁目地下步道<br><span style="color:#9a6ad8">■</span>APIA　<span style="color:#2a8fc8">■</span>東豐線連絡　<span style="color:#d65a7a">■</span>500m美術館<br>金色＝地下直達　綠虛線＝地鐵（不可步行）';
+ lg.style.cssText='position:fixed;left:10px;top:64px;z-index:9;color:#efe9df;background:rgba(20,24,36,.72);border:1px solid rgba(239,233,223,.35);border-radius:12px;padding:5px 10px;font-size:11px;line-height:1.6;max-width:64vw;backdrop-filter:blur(4px);cursor:pointer;user-select:none;-webkit-user-select:none';
+ var lgOpen=ja
+  ?'<b>地下で歩ける範囲 ▴</b><br><span style="color:#19b8a6">■</span>チ・カ・ホ 5:45–0:30　<span style="color:#35b56a">■</span>ポールタウン<br><span style="color:#f09a2e">■</span>オーロラタウン　<span style="color:#e65aa0">■</span>西2丁目地下歩道<br><span style="color:#9a6ad8">■</span>アピア　<span style="color:#2a8fc8">■</span>東豊線連絡　<span style="color:#d65a7a">■</span>500m美術館<br>金色＝地下直結　緑破線＝地下鉄（歩けない）'
+  :'<b>地下可步行範圍 ▴</b><br><span style="color:#19b8a6">■</span>Chi-Ka-Ho 5:45–0:30　<span style="color:#35b56a">■</span>Pole Town<br><span style="color:#f09a2e">■</span>Aurora Town　<span style="color:#e65aa0">■</span>西2丁目地下步道<br><span style="color:#9a6ad8">■</span>APIA　<span style="color:#2a8fc8">■</span>東豐線連絡　<span style="color:#d65a7a">■</span>500m美術館<br>金色＝地下直達　綠虛線＝地鐵（不可步行）';
+ var lgShut=ja?'<b>地下で歩ける範囲を見る ▾</b>':'<b>看地下可步行範圍 ▾</b>';
+ lg.innerHTML=lgShut;
+ lg.addEventListener('click',function(ev){ev.stopPropagation();rangeShow=!rangeShow;lg.innerHTML=rangeShow?lgOpen:lgShut;});
+ lg.addEventListener('pointerdown',function(ev){ev.stopPropagation();});
  document.body.appendChild(lg);
  // Hinode Building front (Odori Sta. exit 10, Minami-1 Nishi-4):
  // a meeting-place landmark underground, labelled when zoomed in.
@@ -8983,6 +8996,9 @@ function labelOccluded(l){
   var px=camera.position.x+dx*d,py=camera.position.y+dy*d,pz=camera.position.z+dz*d;
   if(buildingH(px,pz)>py+2)return true;}
  return false;}
+// drawn width of a label's text: full-width (Japanese) characters are
+// about 1 em plus the .04em letter spacing, Latin ones about 0.6 em
+function labelTextW(t,fs){var w=0;for(var i=0;i<t.length;i++)w+=t.charCodeAt(i)>0x2e7f?fs*1.04:fs*0.62;return w;}
 function updateLabels(){
  var nowMs=performance.now();
  if(nowMs-occLast>200){occLast=nowMs;
@@ -9030,9 +9046,10 @@ function updateLabels(){
   // exits far from the view centre drop out first when zoomed in
   if(isExit&&orbit.dist<500&&dCam>orbit.dist*2.6){l.el.style.display='none';return;}
   var pri=isDest?-1:(isBig?0:(isStation?1:(isFac?2:(isExit?3:4))));
-  var fs=isBig||isDest?17:(isStation?15:(isArea?13:11));
-  var w=l.el.textContent.length*fs*0.95+18,h=fs+10;
-  cands.push({l:l,sx:sx,sy:sy,pri:pri,d:dCam,w:w,h:h});});
+  var fs=isBig?14:(isDest?13:(isStation?parseFloat(l.el.style.fontSize)||15:(isArea?14:(isFac?12:11))));
+  var w=Math.max(labelTextW(l.el.textContent,fs)+(isExit?16:22),l.ow||0),h=Math.max(fs*1.4+8,l.oh||0);
+  var stem0=isFac||isDest||isStation;
+  cands.push({l:l,sx:sx,sy:sy,cy:stem0?sy-16-h/2:sy,pri:pri,d:dCam,w:w,h:h});});
  cands.sort(function(a,b){return a.pri-b.pri||a.d-b.d;});
  var placed=[],seenText=[];
  var maxLabels=orbit.dist>1400?10:(orbit.dist>900?16:26);
@@ -9044,11 +9061,13 @@ function updateLabels(){
    if(txt===t2||(txt.length>=3&&t2.indexOf(txt)>=0)||(t2.length>=3&&txt.indexOf(t2)>=0)){
     c.l.el.style.display='none';return;}}
   for(var i=0;i<placed.length;i++){var q=placed[i];
-   if(Math.abs(c.sx-q.sx)<(c.w+q.w)/2+36&&Math.abs(c.sy-q.sy)<(c.h+q.h)/2+20){
+   if(Math.abs(c.sx-q.sx)<(c.w+q.w)/2+24&&Math.abs(c.cy-q.cy)<(c.h+q.h)/2+12){
     c.l.el.style.display='none';return;}}
   seenText.push(txt);
   placed.push(c);
   c.l.el.style.display='block';
+  // remember the drawn size (font sizes differ per kind) for the next frame
+  if(c.l.el.offsetWidth){c.l.ow=c.l.el.offsetWidth;c.l.oh=c.l.el.offsetHeight;}
   var stem=(c.l.el.className.indexOf('facility')>=0||
    c.l.el.className.indexOf('dest')>=0||
    c.l.el.className.indexOf('station')>=0);
@@ -9939,8 +9958,10 @@ function animate(){
  // they would be solid slabs the camera rises through, so fade them
  var ugF=camera.position.y<-2?0.10
   :0.10+0.90*smooth01((camera.position.y+2)/27);
+ rangeFade+=(((cutMode||rangeShow)?1:0)-rangeFade)*Math.min(1,dt*5);
  ugStaticMats.forEach(function(m){
-  m.opacity=(m.userData.baseOpacity||1)*ugF;});
+  m.opacity=(m.userData.baseOpacity||1)*ugF*(m.userData.surface?1:rangeFade);
+  m.visible=m.opacity>0.01;});
  // Namboku subway spine: visible underground / in cutaway only,
  // never as a green line painted on the surface road.
  var subF=Math.max(corridorFade,cutMode?1:0);

@@ -11,6 +11,10 @@
 //              building for 6 m or more (roads: trunk .. unclassified,
 //              not pedestrian streets). Hand-drawn bodies are also caught
 //              when they cover >= 40 m2 of the carriageway (half width - 1.5 m).
+//  (e) UNDER   underground pieces (passage bands, station boxes ...) seen
+//              through the translucent ground in the normal view.
+//  (f) LABEL   labels drawn on top of each other on a phone-size screen
+//              (opening view and around the three stations).
 //  (c) PIN     a hotel / spot pin or a facility label whose anchor is in the
 //              middle of a road (>= 2 m inside the carriageway).
 // What PLATEAU / fill pieces are hidden is taken from the code itself
@@ -179,10 +183,42 @@ function margin(h,x,z){let m=1e9;for(let i=0;i<h.length;i++){const a=h[i],b=h[(i
  // (d) SEE-THROUGH: solid bodies drawn with depthTest off show through every building
  const stSeen=new Set();seeThrough.forEach(b=>{const k=Math.round(b.cx/5)+','+Math.round(b.cz/5);if(stSeen.has(k))return;stSeen.add(k);
   out.push(['SEE',0,'solid body drawn over everything (depthTest off)',nameAt(b.cx,b.cz),Math.round(b.cx)+','+Math.round(b.cz),latlon(b.cx,b.cz),b.st]);});
- const order={SEE:0,DOUBLE:1,ROAD:2,PIN:3};out.sort((a,b)=>order[a[0]]-order[b[0]]||b[1]-a[1]);
- const cnt={SEE:0,DOUBLE:0,ROAD:0,PIN:0};out.forEach(o=>cnt[o[0]]++);
+ // (e) UNDER: underground pieces seen through the translucent ground in
+ // the normal view (they read as paint on roads/park and floating slabs).
+ // Only the dark under-plane is meant to be there.
+ {const bx=new THREE.Box3(),seenU=new Set();
+  scene.traverse(o=>{if(!(o.isMesh||o.isLine||o.isSprite)||o.isInstancedMesh)return;let p=o;while(p){if(!p.visible)return;p=p.parent;}
+   const mats=[].concat(o.material);const op=Math.max(...mats.map(m=>m.visible===false?0:(m.transparent?m.opacity:1)));if(op<=0.05)return;
+   if(o.geometry.type==='PlaneGeometry'&&mats[0].color&&mats[0].color.getHex()===0x0d1526)return;
+   bx.setFromObject(o);if(bx.max.y>-0.5&&!((bx.min.y+bx.max.y)/2<-2&&bx.min.y<-4))return; // wholly or mostly underground
+   const cx=(bx.min.x+bx.max.x)/2,cz=(bx.min.z+bx.max.z)/2,k=o.geometry.type+Math.round(cx/20)+','+Math.round(cz/20);if(seenU.has(k))return;seenU.add(k);
+   out.push(['UNDER',0,'underground '+o.geometry.type+' #'+(mats[0].color?mats[0].color.getHexString():'')+' opacity '+op.toFixed(2)+' visible from above',nameAt(cx,cz),Math.round(cx)+','+Math.round(cz),latlon(cx,cz),o.userData.st||'']);});}
+ // (f) LABEL: labels drawn on top of each other on a phone screen
+ // (390x844) at the opening view and around the three stations.
+ {const U=F.ui(),cam=U.camera,ctx=r.ctx;const W0=ctx.innerWidth,H0=ctx.innerHeight,asp=cam.aspect;
+  ctx.innerWidth=390;ctx.innerHeight=844;cam.aspect=390/844;cam.updateProjectionMatrix();
+  const views=[['opening view',100,-430,1180]];
+  Object.keys(U.STARTS).forEach(k=>{const w=U.ugW(U.N[U.STARTS[k]]);
+   [300,450,700].forEach(d=>[0,-0.9,0.9,1.8].forEach(da=>views.push([k+' '+d+'m turn '+da,w[0],w[1],d,da])));});
+  const seenL=new Set();
+  views.forEach(v=>{const az=U.AZ0+(v[4]||0);U.target.set(v[1],0,v[2]);U.orbit.az=az;U.orbit.pol=1.0;U.orbit.dist=v[3];
+   const sp=Math.sin(1.0),cp=Math.cos(1.0);
+   cam.position.set(v[1]+v[3]*sp*Math.sin(az),v[3]*cp,v[2]+v[3]*sp*Math.cos(az));cam.lookAt(U.target);cam.updateMatrixWorld(true);
+   U.updateLabels();
+   const shown=[];U.labels.forEach(l=>{if(l.el.style.display!=='block')return;
+    const m=String(l.el.style.transform).match(/translate\(([-\d.]+)px, ?([-\d.]+)px\)$/);if(!m)return;
+    const cls=l.el.className,stem=/facility|dest|station/.test(cls);
+    const fs=/bigexit/.test(cls)?14:(/dest/.test(cls)?13:(/station/.test(cls)?parseFloat(l.el.style.fontSize)||15:(/area/.test(cls)?14:(/facility/.test(cls)?12:11))));
+    const w=(U.labelTextW?U.labelTextW(l.el.textContent,fs):[...l.el.textContent].reduce((s,c)=>s+(c.charCodeAt(0)>0x2e7f?fs*1.04:fs*0.62),0))+(/exit/.test(cls)?16:22),h=fs*1.4+8,x=+m[1],y=+m[2];
+    shown.push({t:l.el.textContent,x0:x-w/2,x1:x+w/2,y0:stem?y-h:y-h/2,y1:stem?y:y+h/2,wx:l.x,wz:l.z});});
+   for(let i=0;i<shown.length;i++)for(let j=i+1;j<shown.length;j++){const a=shown[i],b=shown[j];
+    if(a.x0<b.x1&&b.x0<a.x1&&a.y0<b.y1&&b.y0<a.y1){const k=[a.t,b.t].sort().join('|');if(seenL.has(k))continue;seenL.add(k);
+     out.push(['LABEL',0,'"'+a.t+'" and "'+b.t+'" drawn on top of each other ('+v[0]+')',a.t,Math.round(a.wx)+','+Math.round(a.wz),latlon(a.wx,a.wz),'labels']);}}});
+  ctx.innerWidth=W0;ctx.innerHeight=H0;cam.aspect=asp;cam.updateProjectionMatrix();}
+ const order={SEE:0,DOUBLE:1,ROAD:2,PIN:3,UNDER:4,LABEL:5};out.sort((a,b)=>order[a[0]]-order[b[0]]||b[1]-a[1]);
+ const cnt={SEE:0,DOUBLE:0,ROAD:0,PIN:0,UNDER:0,LABEL:0};out.forEach(o=>cnt[o[0]]++);
  console.log('hand bodies:',bodies.length,' PLATEAU/OSM buildings drawn:',comps.length-1);
- console.log('SEE (solid body drawn through buildings):',cnt.SEE,' DOUBLE (data building inside a hand-drawn one):',cnt.DOUBLE,' ROAD (building on a road):',cnt.ROAD,' PIN (pin/label in a road):',cnt.PIN);
+ console.log('SEE (solid body drawn through buildings):',cnt.SEE,' DOUBLE (data building inside a hand-drawn one):',cnt.DOUBLE,' ROAD (building on a road):',cnt.ROAD,' PIN (pin/label in a road):',cnt.PIN,' UNDER (underground seen from above):',cnt.UNDER,' LABEL (labels on top of each other):',cnt.LABEL);
  out.forEach(o=>console.log(' ',o[0].padEnd(6),'|',o[3],'|',o[4],'|',o[5],'|',o[2],ALL||o[6]?'| '+o[6]:''));
  process.exit(out.length?1:0);
 })().catch(e=>{console.error(e);process.exit(2);});
