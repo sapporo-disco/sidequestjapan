@@ -1,0 +1,188 @@
+// Overlap / road check for the ground of the underground 3D map.
+// Usage: node tools/check_overlap.js [--all]   (exit code 1 if anything is found)
+//
+// Builds the real scene in Node (tools/scene_headless.js: real three.js,
+// no GPU) and measures, with names and coordinates:
+//  (a) DOUBLE  a hand-drawn body (landmark, hotel, tenant box ...) with a
+//              PLATEAU / OSM-fill building still drawn inside it
+//              (overlap >= 25 m2 and >= 30% of the smaller of the two).
+//  (b) ROAD    any building body (hand-drawn, PLATEAU or OSM-fill) standing
+//              on a road: the road centre line is at least 1.5 m inside the
+//              building for 6 m or more (roads: trunk .. unclassified,
+//              not pedestrian streets). Hand-drawn bodies are also caught
+//              when they cover >= 40 m2 of the carriageway (half width - 1.5 m).
+//  (c) PIN     a hotel / spot pin or a facility label whose anchor is in the
+//              middle of a road (>= 2 m inside the carriageway).
+// What PLATEAU / fill pieces are hidden is taken from the code itself
+// (dropSusuBlocks, tryFillBuildings, the uZones and Odori Park discards),
+// so the result is what the phone draws. Bodies under 6 m tall or under
+// 60 m2, underground meshes and flat planes are ignored.
+// Written 2026-12-11 (Claude) after the TV Tower base and two hotels
+// standing on a street were found on the owner's iPhone.
+const path=require('path');
+const {load}=require('./scene_headless');
+const ALL=process.argv.includes('--all');
+// Known, real cases. [x,z,radius,reason]
+// Entries marked 未確認 were looked at on 2026-12-11 and could not be
+// settled from the data here; they are listed so that the check is clean
+// today and anything NEW stands out. Remove an entry once it is fixed.
+const ALLOW_ROAD=[
+ [488,-282,45,'Chuo Bus Sapporo Terminal: buses drive through the ground floor'],
+ [92,-1110,40,'未確認: OSM building north of Sapporo Station over road (under the JR elevated line?)'],
+ [908,-1120,30,'未確認: PLATEAU 39x75 6m building over a road, east of the station'],
+ [994,-1100,20,'未確認: PLATEAU 25x21 8m building over the same road'],
+];
+const ALLOW_DOUBLE=[
+ [-995,-219,30,'未確認 Grand Mercure: PLATEAU has a 25m block over the whole site, the hotel is drawn 68m'],
+ [-421,235,12,'未確認 Shiseikan school position vs PLATEAU (small overlap)'],
+ [-409,247,8,'未確認 Shiseikan school position vs PLATEAU (small overlap)'],
+ [-413,332,8,'未確認 Shiseikan school position vs PLATEAU (small overlap)'],
+ [179,129,10,'未確認 Shinkin bank box vs PLATEAU (small overlap)'],
+ [154,403,10,'未確認 Susukino koban: real spot not found in the data'],
+ [-226,551,10,'未確認 Holiday Inn Express podium vs OSM (small overlap)'],
+];
+function latlon(x,z){return (43.059-z/111132).toFixed(5)+','+(141.352+x/(111320*Math.cos(43.059*Math.PI/180))).toFixed(5);}
+function frames(st){
+ if(!st)return '';
+ const out=[];String(st).split('\n').forEach(l=>{const m=l.match(/at (?:new )?([\w$.]+)? ?\(?underground\.js:(\d+)/);
+  if(m&&!/^(M|batchAdd|lmBox|lmBoxMesh|texBox|faceBox|lBox|fMat|mat)$/.test(m[1]||''))out.push((m[1]||'?')+':'+m[2]);});
+ const h=String(st).split('\n').map(l=>l.match(/at (?:new )?([\w$.]+)? ?\(?underground\.js:(\d+)/)).filter(Boolean)[0];
+ return (h?(h[1]||'?')+':'+h[2]+' < ':'')+out.slice(0,3).join(' < ');}
+function hull(pts){pts=pts.slice().sort((a,b)=>a[0]-b[0]||a[1]-b[1]);
+ const cr=(o,a,b)=>(a[0]-o[0])*(b[1]-o[1])-(a[1]-o[1])*(b[0]-o[0]);const lo=[],up=[];
+ for(const p of pts){while(lo.length>=2&&cr(lo[lo.length-2],lo[lo.length-1],p)<=0)lo.pop();lo.push(p);}
+ for(let i=pts.length-1;i>=0;i--){const p=pts[i];while(up.length>=2&&cr(up[up.length-2],up[up.length-1],p)<=0)up.pop();up.push(p);}
+ up.pop();lo.pop();return lo.concat(up);}
+function area(h){let s=0;for(let i=0;i<h.length;i++){const a=h[i],b=h[(i+1)%h.length];s+=a[0]*b[1]-b[0]*a[1];}return Math.abs(s)/2;}
+// signed margin of p inside convex hull (counter-clockwise from hull()): >0 inside
+function margin(h,x,z){let m=1e9;for(let i=0;i<h.length;i++){const a=h[i],b=h[(i+1)%h.length];
+ const ex=b[0]-a[0],ez=b[1]-a[1],L=Math.hypot(ex,ez)||1;const d=(ex*(z-a[1])-ez*(x-a[0]))/L;if(d<m)m=d;}return m;}
+(async()=>{
+ const r=await load('ja',{stacks:true});
+ const {scene,THREE,F,uZones}=r;
+ const city=JSON.parse(require('fs').readFileSync(path.join(__dirname,'../dist/sky/city2.json')));
+ // ---------- hand-drawn bodies ----------
+ const bodies=[],seeThrough=[];const v=new THREE.Vector3(),m4=new THREE.Matrix4();
+ function addBody(o,mw,st){
+  const g=o.geometry;if(!g)return;if(!g.boundingBox)g.computeBoundingBox();const bb=g.boundingBox;
+  const pts=[];let y0=1e9,y1=-1e9;
+  for(const x of [bb.min.x,bb.max.x])for(const y of [bb.min.y,bb.max.y])for(const z of [bb.min.z,bb.max.z]){
+   v.set(x,y,z).applyMatrix4(mw);pts.push([v.x,v.z]);y0=Math.min(y0,v.y);y1=Math.max(y1,v.y);}
+  if(y1<=0.5||y1-y0<6||y0<-1||y0>1.5)return; // standing on the ground
+  const hl=hull(pts),a=area(hl);if(a<60)return;
+  const mats=[].concat(o.material);const op=Math.max(...mats.map(mm=>mm.transparent?mm.opacity:1));
+  if(op<0.8)return;
+  if(mats.some(mm=>mm.depthTest===false))seeThrough.push({cx:(Math.min(...pts.map(p=>p[0]))+Math.max(...pts.map(p=>p[0])))/2,cz:(Math.min(...pts.map(p=>p[1]))+Math.max(...pts.map(p=>p[1])))/2,st:frames(st)});
+  let cx=0,cz=0;hl.forEach(p=>{cx+=p[0];cz+=p[1];});cx/=hl.length;cz/=hl.length;
+  bodies.push({h:hl,a,y0,y1,cx,cz,st:frames(st),geo:g.type});}
+ (function walk(o){if(!o.visible)return;o.children.forEach(walk);
+  if(!o.isMesh||o.material.type==='ShaderMaterial')return;
+  const g=o.geometry,t=g&&g.type;
+  // solid bodies only: boxes, extrusions, wide cylinders (no trees, lamps, signs)
+  if(!(t==='BoxGeometry'||t==='ExtrudeGeometry'||(t==='CylinderGeometry'&&g.parameters.radiusBottom>=5)))return;
+  if(o.isInstancedMesh){for(let i=0;i<o.count;i++){o.getMatrixAt(i,m4);m4.premultiply(o.matrixWorld);addBody(o,m4,o.userData.stList&&o.userData.stList[i]);}}
+  else addBody(o,o.matrixWorld,o.userData.st);})(scene);
+ // ---------- PLATEAU + OSM fill roofs, as drawn (after the code's own hiding) ----------
+ const X0=-1800,Z0=-1700,NX=2800,NZ=3700;
+ const cid=new Int32Array(NX*NZ),chg=new Float32Array(NX*NZ);
+ function hidden(x,y,z){
+  const plx=0.9831*x-0.1830*(z+176),plz=0.1830*x+0.9831*(z+176);
+  if(plx>-1190&&plx<322&&Math.abs(plz)<37)return true;
+  for(const zn of uZones)if(y<zn[3]+2&&Math.hypot(x-zn[0],z-zn[1])<zn[2])return true;return false;}
+ const comps=[null];
+ function raster(ax,az,bx,bz,qx,qz,y,id){
+  const mnx=Math.max(0,Math.floor(Math.min(ax,bx,qx)-X0)),mxx=Math.min(NX-1,Math.ceil(Math.max(ax,bx,qx)-X0));
+  const mnz=Math.max(0,Math.floor(Math.min(az,bz,qz)-Z0)),mxz=Math.min(NZ-1,Math.ceil(Math.max(az,bz,qz)-Z0));
+  const d=(bz-qz)*(ax-qx)+(qx-bx)*(az-qz);if(Math.abs(d)<1e-6)return 0;let n=0;
+  for(let j=mnz;j<=mxz;j++)for(let i=mnx;i<=mxx;i++){const x=X0+i+0.5,z=Z0+j+0.5;
+   const l1=((bz-qz)*(x-qx)+(qx-bx)*(z-qz))/d,l2=((qz-az)*(x-qx)+(ax-qx)*(z-qz))/d;
+   if(l1<-1e-6||l2<-1e-6||l1+l2>1+1e-6)continue;
+   if(hidden(x,y,z))continue;const k=j*NX+i;
+   if(y>chg[k]){chg[k]=y;cid[k]=id;}n++;}return n;}
+ const shaderMeshes=[];scene.traverse(o=>{if(o.isMesh&&o.material.type==='ShaderMaterial'&&o.material.uniforms&&o.material.uniforms.uRoof&&o.material.uniforms.uRoof.value===1)shaderMeshes.push(o);});
+ for(const o of shaderMeshes){
+  const pos=o.geometry.attributes.position.array,idx=o.geometry.index?o.geometry.index.array:null;
+  if(idx){ // PLATEAU: connected vertex groups = buildings
+   const nv=pos.length/3,par=new Int32Array(nv);for(let i=0;i<nv;i++)par[i]=i;
+   const f=x=>{while(par[x]!==x){par[x]=par[par[x]];x=par[x];}return x;};
+   for(let t=0;t<idx.length;t+=3){const r0=f(idx[t]);par[f(idx[t+1])]=r0;par[f(idx[t+2])]=r0;}
+   const map=new Map();
+   for(let t=0;t<idx.length;t+=3){const root=f(idx[t]);let id=map.get(root);
+    if(!id){id=comps.length;map.set(root,id);comps.push({src:'PLATEAU',mnx:1e9,mxx:-1e9,mnz:1e9,mxz:-1e9,h:0,cells:0});}
+    const c=comps[id],a=idx[t]*3,b=idx[t+1]*3,q=idx[t+2]*3,y=(pos[a+1]+pos[b+1]+pos[q+1])/3;
+    [a,b,q].forEach(k=>{c.mnx=Math.min(c.mnx,pos[k]);c.mxx=Math.max(c.mxx,pos[k]);c.mnz=Math.min(c.mnz,pos[k+2]);c.mxz=Math.max(c.mxz,pos[k+2]);});
+    c.h=Math.max(c.h,y);
+    raster(pos[a],pos[a+2],pos[b],pos[b+2],pos[q],pos[q+2],y,id);}
+  }else{ // OSM fill: roof fans from the centre, one fan per building
+   let cur=null,key='';
+   for(let t=0;t<pos.length;t+=9){const k=pos[t]+','+pos[t+2];
+    if(k!==key){key=k;cur=comps.length;comps.push({src:'OSM',mnx:1e9,mxx:-1e9,mnz:1e9,mxz:-1e9,h:pos[t+1],cells:0});}
+    const c=comps[cur];for(let s=0;s<9;s+=3){c.mnx=Math.min(c.mnx,pos[t+s]);c.mxx=Math.max(c.mxx,pos[t+s]);c.mnz=Math.min(c.mnz,pos[t+s+2]);c.mxz=Math.max(c.mxz,pos[t+s+2]);}
+    raster(pos[t],pos[t+2],pos[t+3],pos[t+5],pos[t+6],pos[t+8],pos[t+1],cur);}}}
+ for(let k=0;k<cid.length;k++)if(cid[k]&&chg[k]>=3)comps[cid[k]].cells++;
+ comps.forEach(c=>{if(c){c.cx=(c.mnx+c.mxx)/2;c.cz=(c.mnz+c.mxz)/2;}});
+ const cellAt=(x,z)=>{const i=Math.floor(x-X0),j=Math.floor(z-Z0);if(i<0||j<0||i>=NX||j>=NZ)return 0;const k=j*NX+i;return chg[k]>=3?cid[k]:0;};
+ // names: nearest label / pin
+ const names=[];F.FACILITY_LABELS.forEach(l=>names.push([l[0],l[2],String(l[3]).split('\n')[0]]));
+ F.DESTS.forEach(d=>names.push([d.pos[0],d.pos[1],d.id]));
+ F.HOTEL_PERM.forEach(p=>names.push([p[1],p[2],p[0]]));
+ function nameAt(x,z,R){let best=null,bd=R||45;names.forEach(n=>{const d=Math.hypot(n[0]-x,n[1]-z);if(d<bd){bd=d;best=n[2];}});return best||'-';}
+ const out=[];
+ // ---------- (a) DOUBLE ----------
+ const dbl=new Map();
+ bodies.forEach((b,bi)=>{
+  const mnx=Math.min(...b.h.map(p=>p[0])),mxx=Math.max(...b.h.map(p=>p[0])),mnz=Math.min(...b.h.map(p=>p[1])),mxz=Math.max(...b.h.map(p=>p[1]));
+  const cnt=new Map();
+  for(let z=Math.floor(mnz)+0.5;z<mxz;z++)for(let x=Math.floor(mnx)+0.5;x<mxx;x++){
+   if(margin(b.h,x,z)<1)continue;const id=cellAt(x,z);if(id)cnt.set(id,(cnt.get(id)||0)+1);}
+  cnt.forEach((n,id)=>{const c=comps[id];if(n<25||n<0.3*Math.min(c.cells,b.a))return;
+   if(ALLOW_DOUBLE.some(a=>Math.hypot(a[0]-c.cx,a[1]-c.cz)<a[2]))return;
+   const k=id;const prev=dbl.get(k);if(prev&&prev.n>=n)return;
+   const how=c.h>b.y1+1?'pokes through the top':(c.cells-n>=20?'sticks out at the side':'hidden inside');
+   dbl.set(k,{n,b,c,how});});});
+ dbl.forEach(({n,b,c,how})=>out.push(['DOUBLE',n,c.src+' '+Math.round(c.mxx-c.mnx)+'x'+Math.round(c.mxz-c.mnz)+' h'+c.h.toFixed(0)+' inside hand body '+Math.round(b.cx)+','+Math.round(b.cz)+' h'+b.y0.toFixed(0)+'-'+b.y1.toFixed(0)+' ('+n+' m2, '+how+')',nameAt(c.cx,c.cz),Math.round(c.cx)+','+Math.round(c.cz),latlon(c.cx,c.cz),b.st]));
+ // ---------- (b) ROAD ----------
+ const RC=new Set(['trunk','primary','secondary','tertiary','residential','unclassified']);
+ // metres a point is inside the carriageway of a car road (<=0: not on one)
+ const RG={};city.roads.forEach(rd=>{if(!RC.has(rd.c))return;for(let i=1;i<rd.p.length;i++){const a=rd.p[i-1],b=rd.p[i];
+  for(let gx=Math.floor(Math.min(a[0],b[0])/50)-1;gx<=Math.floor(Math.max(a[0],b[0])/50)+1;gx++)for(let gz=Math.floor(Math.min(a[1],b[1])/50)-1;gz<=Math.floor(Math.max(a[1],b[1])/50)+1;gz++)(RG[gx+','+gz]=RG[gx+','+gz]||[]).push([a,b,(rd.w||8)/2]);}});
+ function carriage(x,z){let best=-1e9;for(const [a,b,hw] of (RG[Math.floor(x/50)+','+Math.floor(z/50)]||[])){const dx=b[0]-a[0],dz=b[1]-a[1],l2=dx*dx+dz*dz||1;let t=((x-a[0])*dx+(z-a[1])*dz)/l2;t=Math.max(0,Math.min(1,t));const d=hw-Math.hypot(x-a[0]-t*dx,z-a[1]-t*dz);if(d>best)best=d;}return best;}
+ const road=new Map();
+ const ground=bodies.filter(b=>b.y0<4.5);
+ const gIdx={};ground.forEach((b,i)=>{const G=50;for(let gx=Math.floor(Math.min(...b.h.map(p=>p[0]))/G);gx<=Math.floor(Math.max(...b.h.map(p=>p[0]))/G);gx++)for(let gz=Math.floor(Math.min(...b.h.map(p=>p[1]))/G);gz<=Math.floor(Math.max(...b.h.map(p=>p[1]))/G);gz++)(gIdx[gx+','+gz]=gIdx[gx+','+gz]||[]).push(i);});
+ city.roads.forEach((rd,ri)=>{if(!RC.has(rd.c))return;
+  for(let s=1;s<rd.p.length;s++){const a=rd.p[s-1],q=rd.p[s],L=Math.hypot(q[0]-a[0],q[1]-a[1]),n=Math.max(1,Math.round(L/2));
+   for(let t=0;t<=n;t++){if(t===n&&s<rd.p.length-1)continue;const x=a[0]+(q[0]-a[0])*t/n,z=a[1]+(q[1]-a[1])*t/n,seg=L/n;
+    if(ALLOW_ROAD.some(al=>Math.hypot(al[0]-x,al[1]-z)<al[2]))continue;
+    const id=cellAt(x,z);
+    if(id&&cellAt(x+1.5,z)===id&&cellAt(x-1.5,z)===id&&cellAt(x,z+1.5)===id&&cellAt(x,z-1.5)===id){
+     const k='C'+id+'|'+ri;const e=road.get(k)||{len:0,kind:'data',id,ri,x,z};e.len+=seg;road.set(k,e);}
+    (gIdx[Math.floor(x/50)+','+Math.floor(z/50)]||[]).forEach(bi=>{const b=ground[bi];
+     if(margin(b.h,x,z)>=1.5){const k='B'+bi+'|'+ri;const e=road.get(k)||{len:0,kind:'hand',bi,ri,x,z};e.len+=seg;road.set(k,e);}});}}});
+ // hand bodies on the carriageway (area)
+ ground.forEach((b,bi)=>{let n=0,ri=-1;
+  const mnx=Math.min(...b.h.map(p=>p[0])),mxx=Math.max(...b.h.map(p=>p[0])),mnz=Math.min(...b.h.map(p=>p[1])),mxz=Math.max(...b.h.map(p=>p[1]));
+  for(let z=Math.floor(mnz)+0.5;z<mxz;z++)for(let x=Math.floor(mnx)+0.5;x<mxx;x++){if(margin(b.h,x,z)<0)continue;
+   if(ALLOW_ROAD.some(al=>Math.hypot(al[0]-x,al[1]-z)<al[2]))continue;
+   if(carriage(x,z)>=1.5)n++;}
+  if(n>=40){const k='B'+bi+'|w';if(![...road.keys()].some(kk=>kk.startsWith('B'+bi+'|')))road.set(k,{len:0,area:n,kind:'hand',bi,ri:-1,x:b.cx,z:b.cz});}});
+ road.forEach(e=>{
+  if(e.kind==='hand'&&e.len<6&&!e.area)return;if(e.kind==='data'&&e.len<6)return;
+  const rd=e.ri>=0?city.roads[e.ri]:null;const rdesc=rd?rd.c+' w'+rd.w+' road#'+e.ri:'carriageway';
+  if(e.kind==='data'){const c=comps[e.id];
+   out.push(['ROAD',Math.round(e.len),c.src+' '+Math.round(c.mxx-c.mnx)+'x'+Math.round(c.mxz-c.mnz)+' h'+c.h.toFixed(0)+' on '+rdesc+' for '+Math.round(e.len)+' m',nameAt(c.cx,c.cz),Math.round(c.cx)+','+Math.round(c.cz),latlon(c.cx,c.cz),'']);}
+  else{const b=ground[e.bi];
+   out.push(['ROAD',Math.round(e.len||e.area/5),'hand body '+Math.round(Math.sqrt(b.a))+'^2 h'+b.y0.toFixed(0)+'-'+b.y1.toFixed(0)+' on '+rdesc+(e.len?' for '+Math.round(e.len)+' m':' ('+e.area+' m2)'),nameAt(b.cx,b.cz),Math.round(b.cx)+','+Math.round(b.cz),latlon(b.cx,b.cz),b.st]);}});
+ // ---------- (c) PIN ----------
+ F.DESTS.forEach(d=>{const cl=-carriage(d.pos[0],d.pos[1]);if(cl<-2)out.push(['PIN',Math.round(-cl),'pin '+d.id+' is '+(-cl).toFixed(1)+' m inside a car road',d.id,d.pos.map(Math.round).join(','),latlon(d.pos[0],d.pos[1]),'DESTS']);});
+ F.FACILITY_LABELS.forEach(l=>{const cl=-carriage(l[0],l[2]);if(ALLOW_ROAD.some(al=>Math.hypot(al[0]-l[0],al[1]-l[2])<al[2]))return;if(cl<-2)out.push(['PIN',Math.round(-cl),'label is '+(-cl).toFixed(1)+' m inside a car road',String(l[3]).split('\n')[0],Math.round(l[0])+','+Math.round(l[2]),latlon(l[0],l[2]),'FACILITY_LABELS']);});
+ // (d) SEE-THROUGH: solid bodies drawn with depthTest off show through every building
+ const stSeen=new Set();seeThrough.forEach(b=>{const k=Math.round(b.cx/5)+','+Math.round(b.cz/5);if(stSeen.has(k))return;stSeen.add(k);
+  out.push(['SEE',0,'solid body drawn over everything (depthTest off)',nameAt(b.cx,b.cz),Math.round(b.cx)+','+Math.round(b.cz),latlon(b.cx,b.cz),b.st]);});
+ const order={SEE:0,DOUBLE:1,ROAD:2,PIN:3};out.sort((a,b)=>order[a[0]]-order[b[0]]||b[1]-a[1]);
+ const cnt={SEE:0,DOUBLE:0,ROAD:0,PIN:0};out.forEach(o=>cnt[o[0]]++);
+ console.log('hand bodies:',bodies.length,' PLATEAU/OSM buildings drawn:',comps.length-1);
+ console.log('SEE (solid body drawn through buildings):',cnt.SEE,' DOUBLE (data building inside a hand-drawn one):',cnt.DOUBLE,' ROAD (building on a road):',cnt.ROAD,' PIN (pin/label in a road):',cnt.PIN);
+ out.forEach(o=>console.log(' ',o[0].padEnd(6),'|',o[3],'|',o[4],'|',o[5],'|',o[2],ALL||o[6]?'| '+o[6]:''));
+ process.exit(out.length?1:0);
+})().catch(e=>{console.error(e);process.exit(2);});

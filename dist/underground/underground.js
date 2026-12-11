@@ -224,18 +224,18 @@ var FACILITY_LABELS=[ // [x,y,z,text] shown only when zoomed in; real positions
  [122,120,144,'moyuk SAPPORO'],[-40,22,213,'狸小路商店街'],
  [132,26,-394,'時計台'],[46,46,-991,'ステラプレイス'],[-215,58,-961,'大丸'],[25,88,425,'COCONO SUSUKINO'],
  [34,46,236,'MEGAドン・キホーテ狸小路本店'],[190,46,470,'ドン・キホーテすすきの店'],
- [-327,42,-546,'赤れんが庁舎'],[-419,62,-586,'北海道庁'],[65,18,-224,'大通公園 噴水'],[412,16,-176,'創成川公園'],[-1080,16,-380,'大通公園西12丁目 バラ園'],
+ [-327,42,-546,'赤れんが庁舎'],[-419,62,-586,'北海道庁'],[65,18,-224,'大通公園 噴水'],[423,16,-176,'創成川公園'],[-1071,16,-380,'大通公園西12丁目 バラ園'],
  [162,10,393,'薄野交番'],[346,10,-255,'大通交番'],[-173,10,-863,'札幌駅前交番'],[-307,10,343,'南三条交番'],
  [46,24,1411,'豊平館'],[606,16,165,'二条市場'],[24,34,1628,'Kitara'],[36,22,1520,'札幌市天文台'],[196,16,1433,'菖蒲池'],
  [293,40,115,'ベガスベガス'],[36,38,160,'ベガスベガス狸小路店'],[244,44,-885,'ベガスベガス札幌店'],
  [32,60,-859,'ひまわりタワー'],[95,52,-845,'東急百貨店'],[240,56,-600,'ニューオータニイン札幌'],
  [-136,110,-545,'赤れんがテラス'],[-165,110,-666,'日本生命札幌ビル'],[-185,24,-597,'北3条広場'],[-309,38,-925,'紀伊國屋書店'],[-297,18,-854,'旧住友生命札幌ビル跡地'],
  [-306,80,-784,'アスティ45'],[-78,58,-372,'札幌グランドホテル'],[-185,36,-350,'中央警察署'],
- [-75,24,-65,'道銀ビル跡地（再開発中）'],[165,42,530,'ラウンドワンすすきの'],[254,48,311,'かに将軍 札幌本店'],[561,56,197,'フェアフィールド・バイ・マリオット札幌'],[254,124,-438,'さっぽろ創世スクエア・hitaru'],[288,30,-363,'カナモトホール'],[428,70,1232,'インターコンチネンタル札幌'],[244,38,-812,'共済ホール'],[290,104,-603,'ホテルモントレエーデルホフ札幌'],[244,95,-419,'札幌市役所'],[488,36,-282,'中央バス札幌ターミナル'],[855,50,-693,'サッポロファクトリー'],
- [97,24,1068,'Zepp Sapporo'],[300,16,880,'鴨々川'],
+ [-75,24,-65,'道銀ビル跡地（再開発中）'],[165,42,530,'ラウンドワンすすきの'],[254,48,311,'かに将軍 札幌本店'],[561,56,197,'フェアフィールド・バイ・マリオット札幌'],[254,124,-438,'さっぽろ創世スクエア・hitaru'],[288,30,-363,'カナモトホール'],[428,70,1232,'インターコンチネンタル札幌'],[244,38,-812,'共済ホール'],[290,104,-603,'ホテルモントレエーデルホフ札幌'],[194,88,-337,'札幌市役所'],[488,36,-282,'中央バス札幌ターミナル'],[855,50,-693,'サッポロファクトリー'],
+ [97,26,1074,'Zepp Sapporo'],[300,16,880,'鴨々川'],
  [124,44,152,'AOAO SAPPORO'],[-40,182,-990,'JRタワー展望室T38'],
  [-70,24,1750,'北海道立文学館'],[170,20,1330,'八窓庵・日本庭園'],
- [-980,24,-520,'北海道大学植物園'],[-560,42,-470,'北海道立アイヌ総合センター'],
+ [-987,24,-516,'北海道大学植物園'],[-554,42,-470,'北海道立アイヌ総合センター'],
  [55,40,-170,'道新ホール'],[-190,30,270,'シアターキノ'],
  [-680,18,-180,'ブラック・スライド・マントラ'],[25,62,425,'TOHOシネマズすすきの'],
  [80,66,-991,'札幌シネマフロンティア']];
@@ -253,13 +253,13 @@ var DESTS=[
  {id:'forza',area:'sapporo',node:'sapporoSta',pos:[68,-694],addr:'北3条西2-1-1',exJa:'さっぽろ駅24番出口',exZh:'札幌站（地鐵）24號出口',wJa:'徒歩約2分',wZh:'步行約2分鐘'},
  {id:'richEkimae',area:'sapporo',node:'sapporoSta',pos:[206,-702],addr:'北3条西1-1-7',exJa:'さっぽろ駅22番出口（荷物は23番）',exZh:'札幌站（地鐵）22號出口（行李多用23號）',wJa:'徒歩約1分',wZh:'步行約1分鐘'},
  {id:'monterey',area:'sapporo',node:'sapporoSta',pos:[292,-595],addr:'北2条西1丁目1',exJa:'さっぽろ駅22番出口',exZh:'札幌站（地鐵）22號出口',wJa:'徒歩約2分',wZh:'步行約2分鐘'},
- {id:'cross',area:'odori',via:'chikaho',node:'k2',pos:[119,-552],addr:'北2条西2丁目23',exJa:'チ・カ・ホ3番出口',exZh:'Chi-Ka-Ho 3號出口',wJa:'徒歩約3分',wZh:'步行約3分鐘'},
+ {id:'cross',area:'odori',via:'chikaho',node:'k2',pos:[105,-563],addr:'北2条西2丁目23',exJa:'チ・カ・ホ3番出口',exZh:'Chi-Ka-Ho 3號出口',wJa:'徒歩約3分',wZh:'步行約3分鐘'},
  {id:'grand',area:'odori',via:'chikaho',node:'k1',pos:[-67,-367],addr:'北1条西4丁目',exJa:'チ・カ・ホ8番出口横の専用口',exZh:'Chi-Ka-Ho 8號出口旁專用入口',wJa:'直結（雪なし）',wZh:'直達（不用走雪地）'},
  {id:'kokoEkimae',area:'odori',via:'chikaho',node:'k1',pos:[16,-450],addr:'北1条西3丁目3-10',exJa:'チ・カ・ホ7番出口',exZh:'Chi-Ka-Ho 7號出口',wJa:'徒歩1分',wZh:'步行1分鐘'},
  {id:'tokeidai',area:'odori',via:'chikaho',node:'k2',pos:[23,-547],addr:'北2条西3丁目1-35',exJa:'チ・カ・ホ3番出入口',exZh:'Chi-Ka-Ho 3號出入口',wJa:'出てすぐ',wZh:'出口旁邊'},
  {id:'hokke',area:'odori',via:'chikaho',node:'k2',pos:[42,-562],addr:'北2条西3丁目',exJa:'チ・カ・ホ3番出口',exZh:'Chi-Ka-Ho 3號出口',wJa:'シタッテ札幌経由',wZh:'經Sitatte Sapporo'},
  {id:'apaTkp',area:'odori',via:'chikaho',node:'k2',pos:[107,-594],addr:'北2条西2丁目19-1',exJa:'チ・カ・ホ3番出口',exZh:'Chi-Ka-Ho 3號出口',wJa:'徒歩約2分',wZh:'步行約2分鐘'},
- {id:'gate',area:'sapporo',via:'chikaho',node:'k3',pos:[-48,-696],addr:'北3条西3丁目1-44',exJa:'チ・カ・ホ経由',exZh:'經Chi-Ka-Ho',wJa:'JR札幌駅から徒歩4分',wZh:'JR札幌站步行4分鐘'},
+ {id:'gate',area:'sapporo',via:'chikaho',node:'k3',pos:[-49,-699],addr:'北3条西3丁目1-44',exJa:'チ・カ・ホ経由',exZh:'經Chi-Ka-Ho',wJa:'JR札幌駅から徒歩4分',wZh:'JR札幌站步行4分鐘'},
  {id:'resol',area:'odori',node:'odoriW',pos:[-168,-60],addr:'大通西5-3',exJa:'大通駅2番出口',exZh:'大通站2號出口',wJa:'徒歩約1分',wZh:'步行約1分鐘'},
  {id:'kokoOdori',area:'odori',node:'odoriW',pos:[-289,97],addr:'南1条西6丁目8-1',exJa:'大通駅1番出口',exZh:'大通站1號出口',wJa:'徒歩約4分',wZh:'步行約4分鐘'},
  {id:'tokyuStaySapporo',area:'odori',via:'aurora',node:'aurora1',pos:[411,-25],addr:'南1条西1-13-4',exJa:'大通駅34番出口',exZh:'大通站34號出口',wJa:'徒歩約1分',wZh:'步行約1分鐘'},
@@ -363,7 +363,7 @@ var DESTS=[
  {id:'wyndham',area:'odori',node:'odoriW',pos:[-346,161],addr:'南2条西7丁目7-1',exJa:'大通駅',exZh:'大通站',wJa:'徒歩分は公式表記に差あり',wZh:'官方步行分鐘表記不一'},
  {id:'holidaySuites',area:'odori',node:'odoriW',pos:[-521,271],addr:'南2条西8丁目6-1',exJa:'大通駅',exZh:'大通站',wJa:'徒歩約10分',wZh:'步行約10分鐘'},
  {id:'livemaxPremiumOdori',area:'odori',node:'odoriW',pos:[-639,212],addr:'南2条西9丁目1-20',exJa:'西11丁目駅',exZh:'西11丁目站',wJa:'徒歩約6分',wZh:'步行約6分鐘'},
- {id:'prince',area:'odori',node:'odoriW',pos:[-897,308],addr:'南2条西11丁目',exJa:'西11丁目駅2番出口',exZh:'西11丁目站2號出口',wJa:'徒歩約3分',wZh:'步行約3分鐘'},
+ {id:'prince',area:'odori',node:'odoriW',pos:[-912,350],addr:'南2条西11丁目',exJa:'西11丁目駅2番出口',exZh:'西11丁目站2號出口',wJa:'徒歩約3分',wZh:'步行約3分鐘'},
  {id:'fungate',area:'odori',node:'odoriW',pos:[-597,357],addr:'南3条西9丁目998-6',exJa:'西11丁目駅3番出口',exZh:'西11丁目站3號出口',wJa:'徒歩約7分',wZh:'步行約7分鐘'},
  {id:'tetra',area:'odori',node:'odoriW',pos:[-669,347],addr:'南3条西9丁目',exJa:'西11丁目駅',exZh:'西11丁目站',wJa:'徒歩5分',wZh:'步行5分鐘'},
  {id:'granbellTanuki',area:'odori',node:'odoriW',pos:[-501,328],addr:'南3条西8丁目10-1',exJa:'西11丁目駅3番出口',exZh:'西11丁目站3號出口',wJa:'徒歩9分',wZh:'步行9分鐘'},
@@ -768,14 +768,14 @@ function inHotelPerm(x,z){
 // the pin sits on the landmark. h = height, w/d = landmark footprint.
 var LANDMARK_HOTEL={stream:{h:79,w:66,d:54},parkHotel:{h:42,w:84,d:96},
  intercontinental:{h:60,w:72,d:44},grand:{h:58,w:44,d:40},
- monterey:{h:94,w:58,d:52},newotani:{h:46,w:50,d:70},fairfield:{h:46,w:56,d:44},tokurei:{h:50,w:112,d:48},nikko:{h:173,w:60,d:60},cross:{h:72,w:44,d:40},resol:{h:46,w:46,d:34},mercure:{h:52,w:52,d:40},granbell:{h:44,w:48,d:38},gracery:{h:69,w:52,d:47},mitsui:{h:46,w:28,d:36},mitsuiWest:{h:44,w:28,d:36},keio:{h:85,w:64,d:48},forza:{h:62,w:34,d:34},ana:{h:86,w:44,d:40},
- richEkimae:{h:48,w:38,d:34},gate:{h:72,w:52,d:44},tokyuStaySapporo:{h:48,w:36,d:34},royalCanvas:{h:40,w:44,d:36},richmond:{h:40,w:42,d:34},tokyuStayOdori:{h:46,w:38,d:34},gardenpalace:{h:50,w:48,d:38},sotetsu:{h:46,w:42,d:36},anaHoliday:{h:34,w:46,d:36},super:{h:52,w:24,d:30},vessel:{h:48,w:42,d:36},polestar:{h:46,w:64,d:58},prince:{h:107,w:72,d:72},solaria:{h:50,w:44,d:36},
+ monterey:{h:94,w:58,d:52},newotani:{h:46,w:50,d:70},fairfield:{h:46,w:56,d:44},tokurei:{h:50,w:112,d:48},nikko:{h:173,w:60,d:60},cross:{h:66,w:35,d:22},resol:{h:46,w:46,d:34},mercure:{h:52,w:52,d:40},granbell:{h:44,w:48,d:38},gracery:{h:70,w:45,d:41},mitsui:{h:46,w:28,d:36},mitsuiWest:{h:44,w:28,d:36},keio:{h:85,w:64,d:48},forza:{h:62,w:34,d:34},ana:{h:86,w:44,d:40},
+ richEkimae:{h:48,w:38,d:34},gate:{h:72,w:52,d:44},tokyuStaySapporo:{h:48,w:36,d:34},royalCanvas:{h:40,w:44,d:36},richmond:{h:40,w:42,d:34},tokyuStayOdori:{h:46,w:38,d:34},gardenpalace:{h:50,w:48,d:38},sotetsu:{h:46,w:42,d:36},anaHoliday:{h:34,w:46,d:36},super:{h:52,w:24,d:30},vessel:{h:48,w:42,d:36},polestar:{h:46,w:64,d:58},prince:{h:107,w:50,d:50},solaria:{h:50,w:44,d:36},
  dormy:{h:30,w:42,d:34},lagent:{h:48,w:44,d:36},viainn:{h:48,w:40,d:34},knot:{h:45,w:26,d:34},vista:{h:44,w:34,d:32},apa:{h:34,w:46,d:36},daiwa:{h:44,w:44,d:36},comfort:{h:42,w:40,d:34},routeinn:{h:48,w:46,d:38},quintessa:{h:47,w:40,d:34},jasmac:{h:38,w:56,d:44},jalcity:{h:44,w:42,d:36},excel:{h:82,w:48,d:40},courtyard:{h:44,w:52,d:40},sosei:{h:20,w:29,d:104}};
 HOTEL_PERM.forEach(function(p){LANDMARK_HOTEL[p[0]]={h:p[5],w:p[3],d:p[4]};});
 // Hand-drawn ground landmarks that replace generic city/PLATEAU bodies:
 // [cx,cz,w,d] on the street grid, sized from dist/sky/city2.json
 // footprints (Chuo Bus terminal; Sapporo Factory north and south blocks).
-var HAND_GROUND=[[488,-282,88,74],[855,-693,198,98],[880,-578,196,112],[97,1068,42,56],[97,1112,58,44],[-70,1750,56,40],[170,1330,76,56]];
+var HAND_GROUND=[[488,-282,88,74],[855,-693,198,98],[880,-578,196,112],[-70,1750,56,40],[170,1330,76,56]];
 function inHandGround(x,z){
  var CS=0.9831,SN=0.1830;
  for(var i=0;i<HAND_GROUND.length;i++){var p=HAND_GROUND[i];
@@ -784,6 +784,68 @@ function inHandGround(x,z){
   var lx=CS*dx-SN*dz,lz=SN*dx+CS*dz;
   if(Math.abs(lx)<p[2]/2+3&&Math.abs(lz)<p[3]/2+3)return true;}
  return false;}
+// Every hand-drawn building body (landmarks, hotels, tenants ...) wins
+// over the generic data building (PLATEAU / OSM fill) on the same lot.
+// Before 2026-12-11 this relied on hand-listed uZones circles, which
+// left tall data buildings poking out of the top of landmarks and data
+// buildings standing inside hotels. The bodies are read from the scene
+// once (after landmarks are built, before the data arrives): solid boxes
+// standing on the ground, 8 m or taller, 60 m2 or more. A data building
+// is hidden when at least half of its roof lies inside such bodies.
+// tools/check_overlap.js reports what is left.
+var HAND_BODIES=null;
+function collectHandBodies(){
+ if(HAND_BODIES)return HAND_BODIES;
+ var list=[],grid={},v=new THREE.Vector3(),m4=new THREE.Matrix4();
+ function hullOf(pts){pts.sort(function(a,b){return a[0]-b[0]||a[1]-b[1];});
+  function cr(o,a,b){return(a[0]-o[0])*(b[1]-o[1])-(a[1]-o[1])*(b[0]-o[0]);}
+  var lo=[],up=[],i;
+  for(i=0;i<pts.length;i++){while(lo.length>=2&&cr(lo[lo.length-2],lo[lo.length-1],pts[i])<=0)lo.pop();lo.push(pts[i]);}
+  for(i=pts.length-1;i>=0;i--){while(up.length>=2&&cr(up[up.length-2],up[up.length-1],pts[i])<=0)up.pop();up.push(pts[i]);}
+  up.pop();lo.pop();return lo.concat(up);}
+ function add(o,mw){
+  var g=o.geometry;if(!g.boundingBox)g.computeBoundingBox();var bb=g.boundingBox;
+  var pts=[],y0=1e9,y1=-1e9,xs=[bb.min.x,bb.max.x],ys=[bb.min.y,bb.max.y],zs=[bb.min.z,bb.max.z];
+  for(var a=0;a<2;a++)for(var b=0;b<2;b++)for(var c=0;c<2;c++){
+   v.set(xs[a],ys[b],zs[c]).applyMatrix4(mw);pts.push([v.x,v.z]);if(v.y<y0)y0=v.y;if(v.y>y1)y1=v.y;}
+  if(y0<-1||y0>1.5||y1-y0<8)return;
+  var h=hullOf(pts),ar=0,mnx=1e9,mxx=-1e9,mnz=1e9,mxz=-1e9;
+  for(var i=0;i<h.length;i++){var p=h[i],q=h[(i+1)%h.length];ar+=p[0]*q[1]-q[0]*p[1];
+   mnx=Math.min(mnx,p[0]);mxx=Math.max(mxx,p[0]);mnz=Math.min(mnz,p[1]);mxz=Math.max(mxz,p[1]);}
+  if(Math.abs(ar)/2<60)return;
+  var bi=list.length;list.push(h);
+  for(var gx=Math.floor(mnx/50);gx<=Math.floor(mxx/50);gx++)for(var gz=Math.floor(mnz/50);gz<=Math.floor(mxz/50);gz++)
+   (grid[gx+','+gz]=grid[gx+','+gz]||[]).push(bi);}
+ (function walk(o){
+  if(!o.visible||o===buildingGroup)return;
+  if(o.isMesh&&o.geometry&&(o.geometry.type==='BoxGeometry'||o.geometry.type==='ExtrudeGeometry'||
+     (o.geometry.type==='CylinderGeometry'&&o.geometry.parameters.radiusBottom>=5))){
+   var mats=[].concat(o.material),op=0;
+   mats.forEach(function(m){op=Math.max(op,m.transparent?m.opacity:1);});
+   if(op>=0.8&&mats[0].depthTest!==false){
+    if(o.isInstancedMesh){for(var i=0;i<o.count;i++){o.getMatrixAt(i,m4);m4.premultiply(o.matrixWorld);add(o,m4);}}
+    else add(o,o.matrixWorld);}}
+  for(var k=0;k<o.children.length;k++)walk(o.children[k]);})(scene.updateMatrixWorld(true)||scene);
+ return HAND_BODIES={list:list,grid:grid};}
+function inHandBody(x,z){
+ var hb=collectHandBodies(),lst=hb.grid[Math.floor(x/50)+','+Math.floor(z/50)];
+ if(!lst)return false;
+ for(var i=0;i<lst.length;i++){var h=hb.list[lst[i]],inside=true;
+  for(var j=0;j<h.length&&inside;j++){var p=h[j],q=h[(j+1)%h.length];
+   if((q[0]-p[0])*(z-p[1])-(q[1]-p[1])*(x-p[0])<0)inside=false;}
+  if(inside)return true;}
+ return false;}
+// share (0..1) of a flat roof given as triangles [ax,az,bx,bz,cx,cz,...]
+// that lies inside hand-drawn bodies, by area
+function handShare(tris){
+ var tot=0,inn=0;
+ for(var i=0;i<tris.length;i+=6){
+  var a=Math.abs((tris[i+2]-tris[i])*(tris[i+5]-tris[i+1])-(tris[i+4]-tris[i])*(tris[i+3]-tris[i+1]))/2;
+  if(a<=0)continue;tot+=a;
+  var gx=(tris[i]+tris[i+2]+tris[i+4])/3,gz=(tris[i+1]+tris[i+3]+tris[i+5])/3;
+  if(inHandBody(gx,gz))inn+=a/4;
+  for(var k=0;k<6;k+=2)if(inHandBody((tris[i+k]+gx)/2,(tris[i+k+1]+gz)/2))inn+=a/4;}
+ return tot>0?inn/tot:0;}
 function makeHotelBuilding(dest){
  // Drawn permanently as part of a landmark: no second body.
  if(LANDMARK_HOTEL[dest.id]){dest._h=LANDMARK_HOTEL[dest.id].h;return new THREE.Group();}
@@ -1394,17 +1456,17 @@ function buildingMaterial(isRoof){
  return new THREE.ShaderMaterial({
   transparent:true,depthWrite:false,extensions:{derivatives:true},
   uniforms:{uOpacity:{value:buildOpacity},uRoof:{value:isRoof?1:0},uDetail:{value:1},uHotel:{value:new THREE.Vector4(0,0,0,0)},uZones:{value:[
-    [52,433,58,82],[156,414,33,34],[34,236,42,40],[190,468,34,38],
+    [52,433,58,82],[156,414,33,34],[45,228,30,40],[190,468,34,38],
     [94,27,40,40],[83,-44,42,46],[245,-74,42,48],[124,152,46,115],
     [-182,-974,85,62],[-50,-999,85,62],[55,-1013,48,62],[27,-1026,40,180],[358,-230,30,160],
-    [-327,-546,40,38],[-419,-586,58,58],[-95,340,40,82],
+    [-327,-546,40,38],[-419,-586,58,58],[-80,320,22,84],
     [345,1235,64,46],[412,1232,54,64],[132,-394,27,26],
     [297,119,30,34],[38,167,28,32],[244,-885,42,38],[32,-859,26,56],
     [90,-842,62,46],[231,-598,42,50],[-136,-545,58,104],[-151,-669,62,104],
-    [-313,-924,54,34],[-297,-854,50,95],[-77,445,64,52],[119,-552,33,74],[-168,-60,38,48],[279,388,10,54],[322,450,14,46],[-420,-834,52,52],[-571,-823,51,87],[68,-694,17,64],[270,-731,38,88],[-306,-784,58,74],[-100,-355,52,62],[-195,-349,34,30],
-    [697,-692,32,24],[707,-642,32,24],[-75,-65,48,30],[165,530,32,36],[253,305,34,36],[548,201,32,50],[290,-470,72,135],[288,-351,45,24],[244,-812,21,32],[292,-595,45,98],[157,-438,46,89],
-    [-37,-633,34,62],[488,-282,58,27],[855,-693,108,46],[880,-578,108,34],[-25,-564,36,61],[-132,-692,34,62],[-201,-801,38,71],[0,-805,82,70],
-    [206,-702,29,50],[-48,-696,35,74],[411,-25,13,50],[314,-148,33,42],[17,171,26,42],[-139,122,18,48],[-350,-339,19,52],[303,378,30,48],[190,475,27,36],[343,571,32,54],[-191,539,19,50],[-419,-707,40,48],[-897,308,40,109],[-289,-730,32,52],
+    [-313,-924,54,34],[-297,-854,50,95],[-77,445,64,52],[105,-563,24,68],[-168,-60,38,48],[279,388,10,54],[322,450,14,46],[-420,-834,52,52],[-571,-823,51,87],[68,-694,17,64],[270,-731,38,88],[-306,-784,58,74],[-100,-355,52,62],[-195,-349,34,30],
+    [697,-692,32,24],[707,-642,32,24],[-75,-65,48,30],[165,530,32,36],[251,307,17,36],[548,201,32,50],[290,-470,72,135],[288,-351,45,24],[244,-812,21,32],[292,-595,45,98],[194,-337,26,80],
+    [-37,-633,34,62],[488,-282,58,27],[855,-693,108,46],[880,-578,108,34],[-25,-564,36,61],[-132,-692,34,62],[-204,-809,28,72],[0,-805,82,70],
+    [206,-702,29,50],[-49,-699,35,74],[411,-25,13,50],[314,-148,33,42],[17,171,26,42],[-139,122,18,48],[-350,-339,19,52],[303,378,30,48],[190,475,27,36],[343,571,32,54],[-191,539,19,50],[-419,-707,40,48],[-912,350,26,109],[-289,-730,32,52],
     [-250,220,26,34],[-101,122,32,52],[269,200,11,52],[103,217,36,49],[-90,257,21,48],[347,372,27,38],[406,347,26,48],[409,396,18,46],[-56,507,32,52],[96,681,26,48],[286,803,36,42],[305,967,22,48],[8,1072,40,86],[539,1020,21,48],[42,-270,48,100],[-371,275,56,24]].map(function(z){return new THREE.Vector4(z[0],z[1],z[2],z[3]);})},
    uFogNear:{value:2200},uFogFar:{value:5600}},
   vertexShader:[
@@ -1652,6 +1714,62 @@ function dropSusuBlocks(pos,idx){
  var out=[];
  for(var t2=0;t2<idx.length;t2+=3)if(!drop[f(idx[t2])])out.push(idx[t2],idx[t2+1],idx[t2+2]);
  return new Uint32Array(out);}
+// connected vertex groups of an indexed mesh: {root:[tri start ...]}
+function meshGroups(pos,idx){
+ var nv=pos.length/3,par=new Int32Array(nv);for(var i=0;i<nv;i++)par[i]=i;
+ function f(x){while(par[x]!==x){par[x]=par[par[x]];x=par[x];}return x;}
+ for(var t=0;t<idx.length;t+=3){var r0=f(idx[t]);par[f(idx[t+1])]=r0;par[f(idx[t+2])]=r0;}
+ var grp={};for(var t2=0;t2<idx.length;t2+=3){var r=f(idx[t2]);(grp[r]=grp[r]||[]).push(t2);}
+ return grp;}
+function groupBox(pos,idx,tl){
+ var b=[1e9,1e9,-1e9,-1e9];
+ for(var i=0;i<tl.length;i++)for(var k=0;k<3;k++){var v=idx[tl[i]+k]*3;
+  if(pos[v]<b[0])b[0]=pos[v];if(pos[v+2]<b[1])b[1]=pos[v+2];if(pos[v]>b[2])b[2]=pos[v];if(pos[v+2]>b[3])b[3]=pos[v+2];}
+ return b;}
+// PLATEAU buildings (a wall group with the roof pieces whose middle is
+// inside its box) that lie at least half inside hand bodies, by roof
+// area. Walls and roofs are separate meshes and their vertex groups do
+// not match one to one (a building's walls are one group, its roof is
+// often several), so both are decided together here.
+function handDropPlateau(wPos,wIdx,rPos,rIdx){
+ var wg=meshGroups(wPos,wIdx),rg=meshGroups(rPos,rIdx),W=[],G={},VX={};
+ for(var k in wg){var b=groupBox(wPos,wIdx,wg[k]);if(b[2]-b[0]>150||b[3]-b[1]>150)continue;
+  var wi=W.length;W.push({k:k,b:b,tot:0,inn:0,roofs:[]});
+  for(var vi=0;vi<wg[k].length;vi++)for(var vq=0;vq<3;vq++){var wv0=wIdx[wg[k][vi]+vq]*3,vkey=Math.round(wPos[wv0]*10)+','+Math.round(wPos[wv0+2]*10),vl=VX[vkey]||(VX[vkey]=[]);if(vl[vl.length-1]!==wi)vl.push(wi);}
+  for(var gx=Math.floor(b[0]/50);gx<=Math.floor(b[2]/50);gx++)for(var gz=Math.floor(b[1]/50);gz<=Math.floor(b[3]/50);gz++)(G[gx+','+gz]=G[gx+','+gz]||[]).push(wi);}
+ var lone=[],wTouch={};
+ for(var rk in rg){var tl=rg[rk],rb=groupBox(rPos,rIdx,tl),cx=(rb[0]+rb[2])/2,cz=(rb[1]+rb[3])/2;
+  var tris=[];for(var i=0;i<tl.length;i++)for(var q=0;q<3;q++){var v=rIdx[tl[i]+q]*3;tris.push(rPos[v],rPos[v+2]);}
+  var ar=0;for(var t=0;t<tris.length;t+=6)ar+=Math.abs((tris[t+2]-tris[t])*(tris[t+5]-tris[t+1])-(tris[t+4]-tris[t])*(tris[t+3]-tris[t+1]))/2;
+  var sh=handShare(tris),best=-1,ba=1e18,votes={},bv=0;
+  // the roof outline sits on its own walls' top corners
+  for(var i2=0;i2<tris.length;i2+=2){var wl=VX[Math.round(tris[i2]*10)+','+Math.round(tris[i2+1]*10)];
+   if(wl)for(var j2=0;j2<wl.length;j2++){var wv=wl[j2];votes[wv]=(votes[wv]||0)+1;if(votes[wv]>bv){bv=votes[wv];best=wv;}}}
+  for(var vw in votes)if(votes[vw]>=3)(wTouch[vw]=wTouch[vw]||[]).push(rk);
+  if(best<0){var cand=G[Math.floor(cx/50)+','+Math.floor(cz/50)]||[];
+   for(var c=0;c<cand.length;c++){var w=W[cand[c]],bb=w.b;
+    if(cx>=bb[0]-0.5&&cx<=bb[2]+0.5&&cz>=bb[1]-0.5&&cz<=bb[3]+0.5){var a2=(bb[2]-bb[0])*(bb[3]-bb[1]);if(a2<ba){ba=a2;best=cand[c];}}}}
+  if(best>=0){W[best].tot+=ar;W[best].inn+=ar*sh;W[best].roofs.push(rk);}
+  else if(sh>=0.5&&rb[2]-rb[0]<=150&&rb[3]-rb[1]<=150)lone.push(rk);}
+ var wDrop={},rDrop={};
+ W.forEach(function(w){
+  var share;
+  if(w.tot>0)share=w.inn/w.tot;
+  else{ // walls with no roof of their own (stacked tiers share corners): wall corners, pulled 0.6 m inward
+   var tl=wg[w.k],n=0,inn=0,mx=(w.b[0]+w.b[2])/2,mz=(w.b[1]+w.b[3])/2;
+   for(var i=0;i<tl.length;i++)for(var q=0;q<3;q++){var v=wIdx[tl[i]+q]*3,dx=mx-wPos[v],dz=mz-wPos[v+2],L=Math.hypot(dx,dz)||1;
+    n++;if(inHandBody(wPos[v]+dx/L*0.6,wPos[v+2]+dz/L*0.6))inn++;}
+   share=n?inn/n:0;}
+  if(share>=0.5){wDrop[w.k]=1;w.roofs.forEach(function(r){rDrop[r]=1;});}});
+ lone.forEach(function(r){rDrop[r]=1;});
+ // walls whose every touching roof was dropped would stand as an open
+ // shell: drop them too
+ W.forEach(function(w,wi){var tr=wTouch[wi];
+  if(wDrop[w.k]||!tr||!tr.length)return;
+  for(var i=0;i<tr.length;i++)if(!rDrop[tr[i]])return;
+  wDrop[w.k]=1;});
+ function keep(idx,grp,drop){var out=[];for(var r in grp)if(!drop[r])grp[r].forEach(function(t){out.push(idx[t],idx[t+1],idx[t+2]);});return new Uint32Array(out);}
+ return{walls:keep(wIdx,wg,wDrop),roofs:keep(rIdx,rg,rDrop)};}
 function tryFillBuildings(){
  if(fillDone||!plateauOcc||!cityBuildings||!fillExtra)return;fillDone=true;
  cityBuildings=cityBuildings.concat(fillExtra);
@@ -1669,6 +1787,8 @@ function tryFillBuildings(){
   if(inSusuFoot(cx,cz,2))return;                          // hand-built corners
   if(inHotelPerm(cx,cz))return;                           // permanent hotels
   if(inHandGround(cx,cz))return;                          // hand-drawn landmarks
+  var ftris=[];for(var fi=0;fi<poly.length;fi++){var fa=poly[fi],fc=poly[(fi+1)%poly.length];ftris.push(cx,cz,fa[0],fa[1],fc[0],fc[1]);}
+  if(handShare(ftris)>=0.5)return;                       // inside a hand-drawn body
   // Chuo Bus Sapporo Terminal (Odori Higashi 1): buses drive through its
   // ground floor, so OSM has a lane under it. It is a real building.
   var busTerm=Math.hypot(cx-485,cz+283)<12;
@@ -1736,10 +1856,14 @@ Promise.all([loadBuildings(),
   var m=buildingMaterial(isRoof);
   buildingMats.push(m);
   var mesh=new THREE.Mesh(g,m);mesh.renderOrder=8;buildingGroup.add(mesh);
-  return pos;
+  return {pos:pos,g:g};
  }
- read(wv,wi,false);
- var roofPosAll=read(rv,ri,true);
+ var wallsR=read(wv,wi,false);
+ var roofsR=read(rv,ri,true),roofPosAll=roofsR.pos;
+ // data buildings standing inside hand-drawn bodies (see collectHandBodies)
+ var hd=handDropPlateau(wallsR.pos,wallsR.g.index.array,roofsR.pos,roofsR.g.index.array);
+ wallsR.g.setIndex(new THREE.BufferAttribute(hd.walls,1));
+ roofsR.g.setIndex(new THREE.BufferAttribute(hd.roofs,1));
  plateauOcc=new Uint16Array(120*120);
  for(var oi=0;oi<roofPosAll.length;oi+=3){
   var ogx=Math.floor((roofPosAll[oi]+1500)/25),ogz=Math.floor((roofPosAll[oi+2]+1500)/25);
@@ -2463,7 +2587,8 @@ function gridP(cx,cz,lx,lz){
   g.position.set(x,0,z);scene.add(g);}
  train(-200,-1055,190);train(60,-1073,150);train(-120,-1091,220);
  // --- Odori Station: entrances + TV Tower at the east end of the park ---
- lmBox(54,6,18,100,3,-82,0xb8a888,0.85);
+ // (a 54x18m tan block at 100,-82 was removed: it stood on the
+ // street north of Mitsukoshi and was not a real building)
  lmBox(24,8,24,-170,4,-45,0xb8a888,0.85);
  // Sapporo TV Tower: 144m red steel lattice (147.2m before 2005), observatory at 90m with
  // clock, antenna mast, 3-storey base building in Odori Park 1-chome.
@@ -2819,7 +2944,7 @@ function gridP(cx,cz,lx,lz){
   band.position.set(0,4.55,0.45);band.renderOrder=10;boardG.add(band);
   grp.add(boardG);
  })();
- var wheel=new THREE.Group();wheel.position.set(-95,55.75,340);wheel.rotation.y=0.184; // nORIA: diameter 44.5m, top 78m, on Norbesa roof
+ var wheel=new THREE.Group();wheel.position.set(-89,55.75,323);wheel.rotation.y=0.184; // nORIA: diameter 44.5m, top 78m, on Norbesa roof
  var rim=new THREE.Mesh(new THREE.TorusGeometry(22.25,0.85,8,56),
   new THREE.MeshBasicMaterial({color:0xe8edf2,transparent:true,opacity:0.98,depthWrite:false}));
  rim.renderOrder=10;rim.material.depthWrite=true;wheel.add(rim);
@@ -2843,13 +2968,16 @@ function gridP(cx,cz,lx,lz){
  wheel.add(new THREE.LineSegments(sg,new THREE.LineBasicMaterial(
   {color:0xd8dee6,transparent:true,opacity:0.9,depthWrite:false})));
  scene.add(wheel);
- lmBox(3.4,34,3.4,-108.8,17,342.6,0x8a94a2);lmBox(3.4,34,3.4,-81.2,17,337.4,0x8a94a2);
+ lmBox(3.4,34,3.4,-102.8,17,325.6,0x8a94a2);lmBox(3.4,34,3.4,-75.2,17,320.4,0x8a94a2);
  // Norbesa (Minami 4 Nishi 3): from the photos, pink/white vertical
  // stripe panels, a curved blue-glass north-east corner, a dark navy
  // roof tower with red NORBESA letters, the red/white nORIA wheel
  // behind it. It was a plain grey box with two flat signs.
  (function norbesa(){
-  var cx=-98,cz=338,w=48,h=30,d=32;
+  // Footprint from OSM/PLATEAU (74x46m, centre -80,320; nORIA ring on
+  // the roof at -89,323 in PLATEAU). The old 48x32 box sat 18m
+  // south-west and reached onto the street.
+  var cx=-80,cz=320,w=74,h=30,d=46;
   function P(lx,lz){return gridP(cx,cz,lx,lz);}
   function stripeTex(){
    return canvasTex(640,512,function(g){
@@ -2875,7 +3003,7 @@ function gridP(cx,cz,lx,lz){
    g.fillStyle='#8a1f2e';g.fillRect(0,452,512,60);
    g.fillStyle='#ffd76a';g.font='900 44px sans-serif';g.textAlign='center';
    g.fillText('TOY',256,496);});
-  var gc=P(13,-5);
+  var gc=P(w/2-11,-d/2+11);
   var curve=new THREE.Mesh(new THREE.CylinderGeometry(13.5,13.5,h,24,1,false),
    new THREE.MeshBasicMaterial({map:glassTex,color:0xe8edf2,transparent:true,
     opacity:0.98,depthWrite:true}));
@@ -2888,7 +3016,8 @@ function gridP(cx,cz,lx,lz){
   signPlane('NORBESA',28,6,tn[0],h+9.5,tn[1],Math.PI+0.184,'#14263e','#e0232a');
   var te=P(9.5,-4);
   signPlane('NORBESA',22,6,te[0],h+9.5,te[1],Math.PI/2+0.184,'#14263e','#e0232a');
-  signPlane('nORIA',20,5.5,-95,24,321.2,Math.PI+0.184,'#14263e','#ffffff');
+  var tq=P(-9,-d/2-0.6);
+  signPlane('nORIA',20,5.5,tq[0],24,tq[1],Math.PI+0.184,'#14263e','#ffffff');
  })();
  // --- COCONO SUSUKINO (Minami 4 Nishi 4, SW of the Susukino crossing):
  // 18 storeys, ~79m. Commercial B2-4F, TOHO Cinemas 5-7F, SAPPORO STREAM
@@ -3654,7 +3783,9 @@ function gridP(cx,cz,lx,lz){
   // carriageway x~75). Centre 34,236 = 43.0569,141.3524, the store's
   // mapped position; the old centre (15,240) sat mid-block, ~20m west
   // of the avenue with fill buildings in front of it.
-  var cx=34,cz=236,w=48,h=36,d=52;
+  // Footprint from PLATEAU/OSM (36x49m, centre 45,228); the old 48x52
+  // box reached onto the street and the buildings west of the store.
+  var cx=45,cz=228,w=36,h=36,d=49;
   function P(lx,lz){return gridP(cx,cz,lx,lz);}
   function brickTex(cols){
    return canvasTex(1024,640,function(g){
@@ -3857,45 +3988,49 @@ function gridP(cx,cz,lx,lz){
   signPlane('二条市場',22,6.5,n1[0],4.8,n1[1],Math.PI+0.184,'#1d2f7a','#ffffff');
   signPlane('Welcome',22,6.5,n2[0],4.8,n2[1],Math.PI+0.184,'#1d2f7a','#ffffff');
  })();
- // --- Zepp Sapporo (Minami 9 Nishi 4): dark-green corrugated hall,
- // huge white ZP letters with red Zepp Sapporo script over the
- // entrance canopy and red doors (official access + exterior photos).
- // Footprint from fill_buildings.json: about 35x51m centred 97,1068,
- // height about 12m; the generic bodies there are suppressed above.
+ // --- Zepp Sapporo (Minami 9 Nishi 4): dark-green corrugated hall
+ // with the white Zepp / red Sapporo logo and red doors (official
+ // access + exterior photos).
+ // 2026-12-11: the shape is the PLATEAU roof outline (hall 20m with a
+ // rounded north end, 13m front block on the north tip). The hall sits between two streets that run at an angle
+ // to the block grid, so the earlier 35x50m grid box stood on both
+ // streets (road paint showed on its roof) and its logo was squeezed.
  (function zeppSapporo(){
-  function corrugated(g,w,h){
-   g.fillStyle='#173f3a';g.fillRect(0,0,w,h);
-   for(var x=0;x<w;x+=18){g.fillStyle=(x/18)%2?'rgba(255,255,255,0.10)':'rgba(0,0,0,0.22)';
-    g.fillRect(x,0,9,h);}}
-  var front=canvasTex(1024,384,function(g){
-   corrugated(g,1024,384);
-   g.textAlign='center';g.textBaseline='middle';
-   g.fillStyle='rgba(130,220,235,0.55)';g.font='900 250px sans-serif';
-   g.fillText('ZP',520,150);
-   g.fillStyle='#f2f5f4';g.fillText('ZP',512,142);
-   g.fillStyle='#d92323';g.font='italic 700 92px cursive,sans-serif';
-   g.fillText('Zepp Sapporo',512,150);
-   g.fillStyle='#10181c';g.fillRect(150,292,724,92);      // entrance recess
-   g.fillStyle='#ffd9a0';for(var i=0;i<12;i++)g.fillRect(190+i*56,306,28,8);
-   g.fillStyle='#b51f24';for(var d=0;d<6;d++)g.fillRect(300+d*74,326,52,58);});
-  var side=canvasTex(1024,384,function(g){
-   corrugated(g,1024,384);
-   g.fillStyle='rgba(240,244,240,0.92)';
-   g.beginPath();g.moveTo(620,384);g.lineTo(820,120);g.lineTo(1024,220);g.lineTo(1024,384);g.closePath();g.fill();
-   g.fillStyle='rgba(35,120,82,0.9)';
-   g.beginPath();g.moveTo(720,384);g.lineTo(900,180);g.lineTo(1024,280);g.lineTo(1024,384);g.closePath();g.fill();
-   g.fillStyle='rgba(255,214,150,0.95)';g.fillRect(90,300,300,84);
-   g.fillStyle='#20303a';for(var i=0;i<5;i++)g.fillRect(110+i*56,312,38,72);});
-  var back=canvasTex(512,256,function(g){corrugated(g,512,256);});
-  faceBox(35,15,50,97,7.5,1068,side,front,back,front,0x24423c);
-  lmBox(36,0.6,51,97,15.3,1068,0xe8eef2,0.9);             // thin snow roof
-  var cp=gridP(97,1068,0,-27);
-  lmBox(30,1.0,6,cp[0],6.4,cp[1],0x2b3438,0.98);          // entrance canopy
-  for(var px=-13;px<=13;px+=6.5){var pp=gridP(97,1068,px,-29.5);
-   lmBox(0.8,6.2,0.8,pp[0],3.1,pp[1],0x59636a,0.95);}
-  // outdoor lockers along the west wall (official floor guide)
-  for(var lz=-16;lz<=16;lz+=8){var lp=gridP(97,1068,-19.5,lz);
-   lmBox(2.2,2.4,6.5,lp[0],1.2,lp[1],0x77828a,0.97);}
+  var OUT=[[80,1089],[83,1072],[85,1066],[86,1063],[88,1060],[91,1058],
+   [94,1056],[98,1055],[102,1056],[105,1057],[108,1059],[111,1062],
+   [112,1065],[113,1069],[112,1073],[109,1091],[85,1090]];
+  var sh=new THREE.Shape();
+  OUT.forEach(function(q,k){if(k)sh.lineTo(q[0],-q[1]);else sh.moveTo(q[0],-q[1]);});
+  var wallTex=canvasTex(256,128,function(g){
+   g.fillStyle='#173f3a';g.fillRect(0,0,256,128);
+   for(var x=0;x<256;x+=16){g.fillStyle=(x/16)%2?'rgba(255,255,255,0.10)':'rgba(0,0,0,0.22)';
+    g.fillRect(x,0,8,128);}});
+  wallTex.wrapS=wallTex.wrapT=THREE.RepeatWrapping;wallTex.repeat.set(0.12,0.05);
+  var hall=new THREE.Mesh(new THREE.ExtrudeGeometry(sh,{depth:20,bevelEnabled:false}),
+   [new THREE.MeshLambertMaterial({color:0xe8eef2,transparent:true,opacity:0.98,depthWrite:true}),
+    new THREE.MeshBasicMaterial({map:wallTex,color:0xe8edf2,transparent:true,opacity:0.98,depthWrite:true})]);
+  hall.rotation.x=-Math.PI/2;hall.renderOrder=7;scene.add(hall);
+  // lower front block on the north tip (PLATEAU, 13m) facing the
+  // junction where the two streets meet; the logo and doors go on it
+  var FR=[[86,1063],[89,1043],[115,1042],[120,1048],[112,1073]];
+  var sf=new THREE.Shape();
+  FR.forEach(function(q,k){if(k)sf.lineTo(q[0],-q[1]);else sf.moveTo(q[0],-q[1]);});
+  var front=new THREE.Mesh(new THREE.ExtrudeGeometry(sf,{depth:13,bevelEnabled:false}),
+   [new THREE.MeshLambertMaterial({color:0xe8eef2,transparent:true,opacity:0.98,depthWrite:true}),
+    new THREE.MeshBasicMaterial({map:wallTex,color:0xd8dee2,transparent:true,opacity:0.98,depthWrite:true})]);
+  front.rotation.x=-Math.PI/2;front.renderOrder=7;scene.add(front);
+  var logo=canvasTex(1024,640,function(g){
+   g.fillStyle='#173f3a';g.fillRect(0,0,1024,640);
+   g.textAlign='center';g.textBaseline='alphabetic';
+   g.fillStyle='#f2f5f4';g.font='900 230px sans-serif';
+   g.fillText('Zepp',512,250);
+   g.fillStyle='#e02828';g.font='italic 700 120px sans-serif';
+   g.fillText('Sapporo',512,380);
+   g.fillStyle='#10181c';g.fillRect(170,470,684,170);      // entrance recess
+   g.fillStyle='#ffd9a0';for(var i=0;i<10;i++)g.fillRect(200+i*64,484,32,10);
+   g.fillStyle='#b51f24';for(var d=0;d<6;d++)g.fillRect(260+d*88,520,62,120);});
+  texPlane(logo,20,12.5,102,6.4,1041.9,Math.PI+0.04);      // north front
+  signPlane('Zepp Sapporo',16,4,81.1,15,1080.4,-1.745,'#173f3a','#ffffff'); // west wall
  })();
  // --- Kamokamo River: the Sosei River's upstream name from about
  // Minami-7 through Susukino to Nakajima Park. Centreline traced from
@@ -4618,7 +4753,10 @@ function gridP(cx,cz,lx,lz){
   signPlane(sign,Math.min(w*0.85,44),6,sp3[0],h-6,sp3[1],Math.PI+0.184,signBg,signFg);}
  // Cross Hotel Sapporo (Kita 2 Nishi 2, 18F, ~72m): white/dark
  // horizontal stripes, glass podium, CROSS HOTEL on dark band.
- hotelBlock(119,-552,38,40,72,'stripes','#ececea','#2e3238',
+ // Footprint and height from PLATEAU (roof 63-67m, 33x20m, centre
+ // 105,-563). The old box (119,-552, 38x40) stood on the narrow
+ // street east of the hotel and on its neighbours.
+ hotelBlock(105,-563,33,20,66,'stripes','#ececea','#2e3238',
   'CROSS HOTEL','#2e3238','#ffffff',10);
  // Hotel Resol Trinity Sapporo (Odori Nishi 5, 14F): pale pink
  // beige slab, small grid windows, dark stone + brick podium.
@@ -4663,7 +4801,7 @@ function gridP(cx,cz,lx,lz){
   'Richmond Hotel','#1e2e28','#ffffff',6);
  // THE GATE HOTEL Sapporo by HULIC (Kita 3 Nishi 3, 20F, hotel
  // 10-20F): white vertical fins and blue glass, wide podium.
- hotelBlock(-48,-696,50,50,72,'vfin','#e8ecee','#9a4a34',
+ hotelBlock(-49,-699,50,50,72,'vfin','#e8ecee','#9a4a34',
   'THE GATE HOTEL','#2c3438','#ffffff',14);
  // Tokyu Stay Sapporo (Minami 1 Nishi 1, 14F): silver-grey
  // metal panel tower, fine vertical fins, slit windows.
@@ -4857,7 +4995,10 @@ function gridP(cx,cz,lx,lz){
  // a white cylindrical tower, small windows wrapping the drum,
  // black crown band with Prince Hotel, glass podium at its foot.
  (function prince(){
-  var cx=-897,cz=308;
+  // Position and size from PLATEAU: round tower 41m across, 106m,
+  // centre -912,350 (Minami 2 Nishi 11). The old drum stood on
+  // Minami-2-jo street 45m north.
+  var cx=-912,cz=350;
   var drumTex=canvasTex(1024,1024,function(g){
    g.fillStyle='#f2f0ea';g.fillRect(0,0,1024,1024);
    for(var r=0;r<26;r++)for(var c=0;c<28;c++){
@@ -4866,27 +5007,29 @@ function gridP(cx,cz,lx,lz){
    g.fillStyle='rgba(0,0,0,0.14)';
    for(var y=0;y<1024;y+=36)g.fillRect(0,y,1024,2);});
   drumTex.wrapS=THREE.RepeatWrapping;
-  var drum=new THREE.Mesh(new THREE.CylinderGeometry(27,27,100,36,1,true),
+  var drum=new THREE.Mesh(new THREE.CylinderGeometry(20.5,20.5,100,36,1,true),
    new THREE.MeshBasicMaterial({map:drumTex,transparent:true,opacity:0.98,depthWrite:true}));
   drum.position.set(cx,7+50,cz);drum.renderOrder=7;scene.add(drum);
-  var crown=new THREE.Mesh(new THREE.CylinderGeometry(27.6,27.6,7,36,1,true),
+  var crown=new THREE.Mesh(new THREE.CylinderGeometry(21,21,7,36,1,true),
    new THREE.MeshBasicMaterial({color:0x22262c,transparent:true,opacity:0.98,depthWrite:true}));
   crown.position.set(cx,103.5,cz);crown.renderOrder=7;scene.add(crown);
-  var cap=new THREE.Mesh(new THREE.CylinderGeometry(27.6,27.6,1.4,36),
+  var cap=new THREE.Mesh(new THREE.CylinderGeometry(21,21,1.4,36),
    new THREE.MeshLambertMaterial({color:0xdfe7ef,transparent:true,opacity:0.92,depthWrite:true}));
   cap.position.set(cx,107.7,cz);cap.renderOrder=7;scene.add(cap);
-  var pod=new THREE.Mesh(new THREE.CylinderGeometry(36,38,7,36),
+  var pod=new THREE.Mesh(new THREE.CylinderGeometry(24,25,7,36),
    new THREE.MeshBasicMaterial({color:0x5d8a94,transparent:true,opacity:0.9,depthWrite:true}));
   pod.position.set(cx,3.5,cz);pod.renderOrder=7;scene.add(pod);
-  signPlane('Prince Hotel',34,6,cx,103.5,cz+28.2,0.184,'#22262c','#ffffff');
-  signPlane('Prince Hotel',34,6,cx,103.5,cz-28.2,Math.PI+0.184,'#22262c','#ffffff');
+  signPlane('Prince Hotel',30,6,cx,103.5,cz+21.6,0.184,'#22262c','#ffffff');
+  signPlane('Prince Hotel',30,6,cx,103.5,cz-21.6,Math.PI+0.184,'#22262c','#ffffff');
  })();
  // Asti 45 (Kita 4 Nishi 5, 16F, 70m, 1988)
  // ASTY45, from photos: a blue glass tower beside a white
  // horizontal-band tower, over a brown podium signed ASTY45
  // with only the 45 in red.
  (function asty45(){
-  var cx=-306,cz=-784;
+  // Sizes from PLATEAU/OSM: podium 102x44m (11-15m), towers 78x33m,
+  // roofs 64-72m. The old podium was 8m deeper and stood on the street.
+  var cx=-306,cz=-786;
   function P(lx,lz){return gridP(cx,cz,lx,lz);}
   var podTex=canvasTex(1024,256,function(g){
    g.fillStyle='#b59a84';g.fillRect(0,0,1024,256);
@@ -4896,8 +5039,8 @@ function gridP(cx,cz,lx,lz){
    g.fillStyle='#3a2e26';g.fillRect(0,196,1024,60);
    for(var e=0;e<10;e++){g.fillStyle='rgba(255,232,190,0.95)';
     g.fillRect(e*102+14,208,74,40);}});
-  faceBox(100,14,52,cx,7,cz,podTex,podTex,podTex,podTex,0x9a8878);
-  lmBox(102,1.2,54,cx,14.6,cz,0xdfe7ef,0.85);
+  faceBox(102,14,44,cx,7,cz,podTex,podTex,podTex,podTex,0x9a8878);
+  lmBox(104,1.2,46,cx,14.6,cz,0xdfe7ef,0.85);
   var glassTex=canvasTex(640,1024,function(g){
    var gr=g.createLinearGradient(0,0,640,1024);
    gr.addColorStop(0,'#8fb8cc');gr.addColorStop(0.5,'#4a7a9c');
@@ -4909,26 +5052,26 @@ function gridP(cx,cz,lx,lz){
    for(var r=0;r<19;r++)for(var c=0;c<13;c++)
     if((r+c)%6===0){g.fillStyle='rgba(255,240,210,0.9)';
      g.fillRect(c*46+8,r*52+10,30,32);}});
-  var gp=P(-22,0);
-  faceBox(54,70,46,gp[0],14+35,gp[1],glassTex,glassTex,glassTex,glassTex,0x5a7a94);
-  lmBox(56,1.4,48,gp[0],84.7,gp[1],0xdfe7ef,0.9);
+  var gp=P(-23,0);
+  faceBox(40,58,33,gp[0],14+29,gp[1],glassTex,glassTex,glassTex,glassTex,0x5a7a94);
+  lmBox(42,1.4,35,gp[0],72.7,gp[1],0xdfe7ef,0.9);
   var bandTex=canvasTex(640,1024,function(g){
    g.fillStyle='#eceae4';g.fillRect(0,0,640,1024);
    for(var r=0;r<16;r++){
     g.fillStyle=(r%4===1)?'rgba(255,240,210,0.95)':'rgba(100,140,160,0.92)';
     g.fillRect(16,r*64+14,608,34);
     g.fillStyle='#f6f4ee';g.fillRect(0,r*64+48,640,16);}});
-  var bp=P(28,2);
-  faceBox(42,62,44,bp[0],14+31,bp[1],bandTex,bandTex,bandTex,bandTex,0xb9c2ca);
-  lmBox(44,1.4,46,bp[0],76.7,bp[1],0xdfe7ef,0.9);
+  var bp=P(17,0);
+  faceBox(36,50,33,bp[0],14+25,bp[1],bandTex,bandTex,bandTex,bandTex,0xb9c2ca);
+  lmBox(38,1.4,35,bp[0],64.7,bp[1],0xdfe7ef,0.9);
   var signTex=canvasTex(768,192,function(g){
    g.fillStyle='#b59a84';g.fillRect(0,0,768,192);
    g.textAlign='left';g.font='700 128px sans-serif';
    g.fillStyle='#2a3a8c';g.fillText('ASTY',120,140);
    g.fillStyle='#d22630';g.fillText('45',470,140);});
-  var sp=P(0,26.4);
+  var sp=P(0,22.4);
   texPlane(signTex,34,8.5,sp[0],11,sp[1],0.184);
-  var sp2=P(0,-26.4);
+  var sp2=P(0,-22.4);
   texPlane(signTex,34,8.5,sp2[0],11,sp2[1],Math.PI+0.184);
  })();
  // Solaria Nishitetsu Hotel Sapporo (Kita 4 Nishi 5, 14F):
@@ -4942,7 +5085,8 @@ function gridP(cx,cz,lx,lz){
  lmBuilding(50,28,30,-122,-353,'#7a5c44','rgba(255,226,180,0.95)',12,8,'1934','#8a4a38','#f4ead8');
  // Chuo Police Station (Kita 1 Nishi 5, 7F, 1998, old facade image)
  lmBuilding(51,26,45,-195,-349,'#c9bda6','rgba(44,58,72,0.92)',12,7,ja?'中央警察署':'CHUO POLICE','#24303c','#ffffff');
- lmBox(16,8,16,-172,4,-329,0xb8a888,0.97); // curved SE entrance mass (moves with the station)
+ // (a 16x16m box at the SE corner was removed: it stood on the
+ // street outside the station's PLATEAU footprint, 51x46m)
  // Dogin Building site (Odori Nishi 4): demolished from autumn
  // 2024, redevelopment tower under construction (185m, due 2028).
  (function doginSite(){
@@ -5029,7 +5173,9 @@ function gridP(cx,cz,lx,lz){
  // a white vertical sign, a tiled-roof ground floor and a red crab
  // over the entrance. It was not drawn at all before.
  (function kaniShogun(){
-  var cx=253,cz=305,w=34,h=30,d=38;
+  // Footprint from OSM (25x23m, centre 251,307), height from PLATEAU
+  // (26-28m); the old 34x38 box reached onto the street.
+  var cx=251,cz=307,w=25,h=27,d=23;
   function P(lx,lz){return gridP(cx,cz,lx,lz);}
   function kaniTex(){
    return canvasTex(640,640,function(g){
@@ -5308,8 +5454,10 @@ function gridP(cx,cz,lx,lz){
  lmBuilding(37,46,40,289,-610,'#d8d0c0','rgba(44,58,72,0.92)',10,11,ja?'ホテルモントレエーデルホフ札幌':'HOTEL MONTEREY EDELHOF','#3c3430','#f4ead8',48);
  // Sapporo City Hall (Kita 1 Nishi 2, 19F, 84.86m, 1971, brown,
  // 19F observation corridor)
- lmBuilding(72,85,58,157,-438,'#8a6a52','rgba(44,58,72,0.92)',16,19,ja?'札幌市役所':'SAPPORO CITY HALL','#3c3430','#f4ead8');
- lmBox(74,3,60,244,86.5,-419,0xdfe7ef,0.9);
+ // Footprint and height from PLATEAU (tower 47x42m, roof 78m,
+ // centre 194,-337). The old box sat about 100m south, on the
+ // street west of Sosei Square, and the real City Hall spot was empty.
+ lmBuilding(47,78,42,194,-337,'#8a6a52','rgba(44,58,72,0.92)',16,19,ja?'札幌市役所':'SAPPORO CITY HALL','#3c3430','#f4ead8');
  // --- Ekimae-dori avenue detail: median, street trees, lamps and
  // underground entrance pavilions along the real avenue line (OSM),
  // from Sapporo Station through Odori to the Susukino crossing.
@@ -5421,7 +5569,8 @@ function gridP(cx,cz,lx,lz){
     side>0?Math.PI/2+0.184:-Math.PI/2+0.184,signBg,signFg);}
   // Yomiuri Hokkaido Building / Hotel Gracery Sapporo
   // (Kita 4 Nishi 4, 16F, 69.4m, 2006): checker glass/PC facade.
-  front(-201,-801,52,47,69,'checker',1,
+  // Footprint and height from PLATEAU (43x39m, 70m, centre -204,-809).
+  front(-204,-809,43,39,70,'checker',1,
    ja?'読売北海道ビル':'YOMIURI HOKKAIDO BLDG','#24303c','#ffffff');
   // D-LIFEPLACE Sapporo (Kita 3 Nishi 4, 13F, about 60m, 2023):
   // vertical slit windows, warm open space at the avenue base.
@@ -5633,38 +5782,44 @@ function gridP(cx,cz,lx,lz){
    var side=yodoTex(6,[
     [40,20,420,70,'#c0272d','ヨドバシ'],[560,20,420,70,'#2456a8',''],
     [80,120,360,110,'#e8e4da','','#333333'],[560,120,360,110,'#1e7a4c','']]);
-   var yc=P(-270,-82); // west 30 m trimmed: the Nishi 5/6 street runs there
-   faceBox(86,30,52,yc[0],15,yc[1],side,side,north,north,0x6a727a);
+   // Footprint from PLATEAU (whole block, 100x64m, centre -354,-1034).
+   // The old box sat 16m too far west and stood on the street.
+   var yc=P(-255,-72);
+   faceBox(98,30,62,yc[0],15,yc[1],side,side,north,north,0x6a727a);
    // steel columns standing proud of the north face
-   for(var lx=-310;lx<=-230;lx+=13.75){
-    var cp=P(lx,-108.7);lmBox(1.1,30,1.1,cp[0],15,cp[1],0xc9d2da,0.97);}
+   for(var lx=-296;lx<=-214;lx+=13.67){
+    var cp=P(lx,-103.7);lmBox(1.1,30,1.1,cp[0],15,cp[1],0xc9d2da,0.97);}
    [8,16,24,29.6].forEach(function(by){
-    var bp=P(-270,-108.7);lmBox(86,1.1,1.1,bp[0],by,bp[1],0xc9d2da,0.97);});
-   lmBox(80,0.8,46,yc[0],30.4,yc[1],0xdfe7ef,0.7);         // snow on roof
+    var bp=P(-255,-103.7);lmBox(98,1.1,1.1,bp[0],by,bp[1],0xc9d2da,0.97);});
+   lmBox(92,0.8,56,yc[0],30.4,yc[1],0xdfe7ef,0.7);         // snow on roof
    // red name board on the roof, inside the facade span
    var boardTex=canvasTex(1024,192,function(g){
     g.fillStyle='#f6f5f1';g.fillRect(0,0,1024,192);
     g.fillStyle='#c0272d';g.textAlign='center';
     g.font='900 118px sans-serif';
     g.fillText(CFG.lang==='ja'?'ヨドバシカメラ':'YODOBASHI CAMERA',512,138);});
-   var rp=P(-272,-98);
+   var rp=P(-257,-93);
    texPlane(boardTex,64,12,rp[0],37,rp[1],Math.PI+0.184);
    texPlane(boardTex,64,12,rp[0],37,rp[1],0.184);
-   [-300,-250].forEach(function(sx){
-    var sp=P(sx,-98);lmBox(0.9,6,0.9,sp[0],33,sp[1],0x5a6672,0.97);});
+   [-285,-235].forEach(function(sx){
+    var sp=P(sx,-93);lmBox(0.9,6,0.9,sp[0],33,sp[1],0x5a6672,0.97);});
   })();
   // Sapporo North Building (east, facing plaza): 14F vertical fins
-  var nbTex=facadeTex(58,52,'#9fb2c0','rgba(34,52,70,0.92)',18,14,0.4);
-  var nb=P(235,-190);
-  texBox(58,52,44,nb[0],26,nb[1],nbTex,0x39434e);
-  for(var fx=-26;fx<=26;fx+=6.5){
-   var fp=P(235+fx,-167.5);lmBox(0.9,50,0.9,fp[0],26,fp[1],0xd8e0e8,0.9);}
-  signPlane(CFG.lang==='ja'?'札幌北ビル':'SAPPORO NORTH BUILDING',52,7,
-   nb[0],46,nb[1]+23,0.184,'#24303c','#ffffff');
+  // Footprint and height from OSM (48x44m, 54m, centre 121,-1203);
+  // the old box sat 40m south-west, partly on the street.
+  var nbTex=facadeTex(48,54,'#9fb2c0','rgba(34,52,70,0.92)',15,14,0.4);
+  var nb=P(243,-151);
+  texBox(48,54,44,nb[0],27,nb[1],nbTex,0x39434e);
+  for(var fx=-21;fx<=21;fx+=6){
+   var fp=P(243+fx,-128.5);lmBox(0.9,52,0.9,fp[0],27,fp[1],0xd8e0e8,0.9);}
+  signPlane(CFG.lang==='ja'?'札幌北ビル':'SAPPORO NORTH BUILDING',44,7,
+   nb[0],48,nb[1]+23,0.184,'#24303c','#ffffff');
   // Sapporo El Plaza (north-east, Kita 8 Nishi 3): public hall block
-  var el=P(120,-285);
-  var elTex=facadeTex(72,30,'#c8b8a4','rgba(52,64,78,0.9)',16,7,0.4);
-  texBox(72,30,40,el[0],15,el[1],elTex,0x5a4a3c);
+  // Footprint from OSM (91x38m, centre -7,-1331); height kept (OSM
+  // has no measured height here).
+  var el=P(140,-300);
+  var elTex=facadeTex(90,30,'#c8b8a4','rgba(52,64,78,0.9)',20,7,0.4);
+  texBox(90,30,38,el[0],15,el[1],elTex,0x5a4a3c);
   signPlane(CFG.lang==='ja'?'札幌エルプラザ':'SAPPORO EL PLAZA',54,7,
    el[0],25,el[1]+21,0.184,'#5a4a3c','#ffffff');
  })();
@@ -5751,16 +5906,18 @@ function gridP(cx,cz,lx,lz){
    lmBox(w*0.72,4.6,1.2,cx,2.3,cz+d/2+0.6,0xffd9a0,0.82);
    lmBox(w*0.5,1.0,4,cx,5.4,cz+d/2+2,0x2e3944,0.97);
    signPlane(name,Math.min(w*0.92,44),5.5,cx,h-4,cz+d/2+0.7,Math.PI,signBg,'#ffffff');}
-  tower(55,-451,46,38,12,'#b8c0c8','rgba(38,56,74,0.92)',
+  // Footprints and heights snapped to the PLATEAU building at each
+  // spot (2026-12-11); the old boxes were larger and overlapped.
+  tower(51,-461,44,23,10,'#b8c0c8','rgba(38,56,74,0.92)',
    CFG.lang==='ja'?'札幌MNビル':'SAPPORO MN BUILDING','#24303c');
-  tower(12,-449,40,36,10,'#cbbfa8','rgba(52,64,78,0.9)',
+  tower(16,-452,26,25,12,'#cbbfa8','rgba(52,64,78,0.9)',
    CFG.lang==='ja'?'ばらと北一条ビル':'BARATO KITA-ICHIJO BLDG','#5a4a3c');
-  tower(-21,-449,20,24,11,'#9fb2c0','rgba(30,52,74,0.94)',
+  tower(-16,-444,19,20,10,'#9fb2c0','rgba(30,52,74,0.94)',
    CFG.lang==='ja'?'桂和北1条ビル':'KEIWA KITA-ICHIJO BLDG','#24303c');
-  tower(34,-408,36,30,9,'#d8d2c4','rgba(52,64,78,0.9)',
-   CFG.lang==='ja'?'札幌北1条駅前通りビル':'KITA-ICHIJO EKIMAE-DORI BLDG','#3a4a5c');
-  // Lawson on the 1F of the Ekimae-dori building (tenant confirmed)
-  signPlane('LAWSON',22,4.5,34,6.8,-392.4,Math.PI,'#1a4a8a','#ffffff');
+  // The Kita-ichijo Ekimae-dori Bldg box (34,-408) and its Lawson sign
+  // were taken out: the box stood on the street between the blocks
+  // and the PLATEAU building there is an 11m one. Its real spot is
+  // not confirmed yet.
  })();
  // --- Minami 5 Nishi 5 block (Susukino tenant buildings) ---
  // Verified: Susukino 5-5 Building, Maple-dori Building (9F),
@@ -5783,12 +5940,13 @@ function gridP(cx,cz,lx,lz){
       transparent:true,opacity:0.92,depthWrite:false,side:THREE.DoubleSide}));
     m.position.set(cx-w/2-1.2,4+i*3.4,cz-d/2-1.5);m.rotation.y=Math.PI/2;
     m.renderOrder=9;scene.add(m);}}
-  tenant(-58,492,44,36,9,'#8a7a68',CFG.lang==='ja'?'すすきの5・5ビル':'SUSUKINO 5-5 BLDG');
-  tenant(-27,495,38,34,9,'#a89880',CFG.lang==='ja'?'メイプル通りビル':'MAPLE-DORI BLDG');
-  tenant(38,494,36,32,9,'#7a6a5c',CFG.lang==='ja'?'サン・ドゥビル':'SUN DEUX BLDG');
-  tenant(-62,522,40,34,7,'#96887a',CFG.lang==='ja'?'ジャパンランドビル':'JAPAN LAND BLDG');
-  tenant(-15,558,38,32,6,'#a08a76',CFG.lang==='ja'?'第2旭観光ビル':'ASAHI KANKO BLDG 2');
-  tenant(37,548,36,32,8,'#88786a',CFG.lang==='ja'?'ソシアル桂和ビル':'SOCIAL KEIWA BLDG');
+  // 2026-12-11: the six name boxes were taken out. Their spots did not
+  // match the real buildings: two stood inside the Route Inn tower
+  // (PLATEAU 44x48m, 59m), one on the street, and the 9F/7F heights
+  // did not match the PLATEAU buildings under them. Which building
+  // each name belongs to is not confirmed yet (needs addresses).
+  // tenant(cx,cz,w,d,floors,base,name) is kept for when it is.
+  void tenant;
  })();
  // --- Sapporo Sosei Square (Kita 1 Nishi 1) ---
  // Visual form: 27F / 124m high-rise (HTB 1-7F, offices above) beside
@@ -6291,9 +6449,12 @@ function gridP(cx,cz,lx,lz){
   KOBAN.forEach(function(k){
    var x=k[0],z=k[1];
    var tex=facadeTex(16,8,'#e8ecf0','rgba(40,58,84,0.95)',4,2,0.55);
-   var kb=texBox(16,8.5,12,x,4.25,z,tex,0x2c3a4a);kb.renderOrder=12;
-   kb.material.forEach(function(m){m.depthTest=false;});
-   var kr=lmBoxMesh(16.5,1.1,12.5,x,9.1,z,0x2c3a4a,0.97);kr.renderOrder=12;kr.material.depthTest=false; // roof
+   // Drawn with normal depth testing: with depthTest off the koban
+   // showed through the TV tower (and every other building) from far
+   // away. The data building under each koban is hidden by
+   // handDropPlateau instead.
+   texBox(16,8.5,12,x,4.25,z,tex,0x2c3a4a);
+   lmBoxMesh(16.5,1.1,12.5,x,9.1,z,0x2c3a4a,0.97); // roof
    lmBox(16.5,0.7,12.5,x,9.9,z,0xdfe7ef,0.9);           // snow
    // glass front + entrance light (south face)
    var glass=new THREE.Mesh(new THREE.PlaneGeometry(12,5.5),
