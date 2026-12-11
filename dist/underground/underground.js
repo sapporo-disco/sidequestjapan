@@ -9156,9 +9156,9 @@ function buildJrConcourse(grp0,direct){
  // glass fronts with plain sign bands, APIA only where the plan says so.
  var y1=DEPTH,bw=M(0xe3dac8,0.92);
  plane(16,14,46,y1+0.04,-852,-Math.PI/2,0,floorTex(3,3),0.98).renderOrder=6;
- plane(56,9,74,y1+0.04,-852,-Math.PI/2,0,floorTex(10,2),0.98).renderOrder=6;
+ plane(56,13,74,y1+0.04,-852,-Math.PI/2,0,floorTex(10,2),0.98).renderOrder=6;
  // ceiling with rows of lights
- plane(62,10,71,y1+4.15,-852,Math.PI/2,0,canvasTex(512,128,function(g){
+ plane(46,10,79,y1+4.15,-852,Math.PI/2,0,canvasTex(512,128,function(g){
   g.fillStyle='#efe9dc';g.fillRect(0,0,512,128);
   g.fillStyle='#fff6da';
   [26,64,102].forEach(function(ly){g.fillRect(0,ly-7,512,14);});
@@ -9166,7 +9166,7 @@ function buildJrConcourse(grp0,direct){
   for(var lx=0;lx<=512;lx+=64){g.beginPath();g.moveTo(lx,0);g.lineTo(lx,128);g.stroke();}}),0.95).renderOrder=6;
  // walls behind the shopfronts
  box(56,4.15,0.25,74,y1+2.07,-856.6,bw,7);
- box(56,4.15,0.25,74,y1+2.07,-847.4,bw,7);
+ box(38,4.15,0.25,75,y1+2.07,-847.4,bw,7); // openings: foot doors west, turn south east
  box(0.25,4.15,10,39.5,y1+2.07,-852,bw,7); // west end (Daimaru side)
  box(0.25,4.15,10,103,y1+2.07,-852,bw,7); // east cap: no black void past the bend
  // shopfronts: lit glass + plain sign band, both sides
@@ -9187,7 +9187,7 @@ function buildJrConcourse(grp0,direct){
  var shopX=[58,66,74,82,90,97];
  shopX.forEach(function(x,k){
   b1shop(x,-856.42,0,7.4,k,k===2?'APIA':'');
-  if(k!==0)b1shop(x,-847.58,Math.PI,7.4,k+3,k===4?'APIA':'');});
+  if(k!==0&&k<5)b1shop(x,-847.58,Math.PI,7.4,k+3,k===4?'APIA':'');});
  // advertisement pillars in the passage (APIA reference photo)
  [[64,-848.7],[84,-855.3]].forEach(function(pp,k){
   var pil=new THREE.Mesh(new THREE.CylinderGeometry(0.55,0.55,2.9,16),
@@ -9221,9 +9221,17 @@ function buildJrConcourse(grp0,direct){
   g.fillText('WEST AVENUE / APIA',512,112);})).material.side=THREE.FrontSide;
  plane(8,0.8,94,y1+3.55,-849,0,-Math.PI/2,sign(8,'#1c2a3a','#ffffff',L3('地下鉄 南北線 さっぽろ駅','地鐵 南北線 札幌站'),'Subway Namboku Line','↓'));
  // tall white wall over the doors with the blue APIA logo (orange dot)
- box(17,18,0.3,46,-7,-846.75,M(0xd6c9ae,0.97),7);
- for(var ws2=0;ws2<6;ws2++)box(17,0.09,0.06,46,-13.5+ws2*2.6,-846.92,M(0xc9bda2,0.97),7);
- plane(9.2,1.9,46,y1+4.6,-847.0,0,Math.PI,canvasTex(640,128,function(g){
+ box(17,13.85,0.3,46,-4.93,-846.75,M(0xd6c9ae,0.97),7);
+ box(2.65,4.15,0.3,38.82,y1+2.07,-846.75,M(0xd6c9ae,0.97),7);
+ for(var ws2=0;ws2<5;ws2++)box(17,0.14,0.06,46,-10.5+ws2*2.6,-846.92,M(0x9a8a6c,0.97),7);
+ for(var ws3=0;ws3<6;ws3++)box(0.12,13.85,0.06,38.5+ws3*3,-4.93,-846.92,M(0x9a8a6c,0.97),7);
+ // concourse beyond the glass doors (bench/pillar/board sit in it)
+ plane(17,7,46,y1+0.04,-843.5,-Math.PI/2,0,floorTex(3,2),0.98).renderOrder=6;
+ box(17,0.15,7,46,y1+4.2,-843.5,M(0xefe9dc,0.95),6);
+ box(17,4.15,0.25,46,y1+2.07,-840,bw,7);
+ box(0.25,4.15,7,37.6,y1+2.07,-843.5,bw,7);
+ box(0.25,4.15,7,54.4,y1+2.07,-843.5,bw,7);
+ plane(6.4,1.35,46,y1+4.95,-847.0,0,Math.PI,canvasTex(640,128,function(g){
   g.fillStyle='#f6f4ef';g.fillRect(0,0,640,128);
   g.strokeStyle='rgba(120,125,130,0.5)';g.lineWidth=2;
   for(var ly=14;ly<128;ly+=14){g.beginPath();g.moveTo(0,ly);g.lineTo(640,ly);g.stroke();}
@@ -12422,7 +12430,7 @@ function animate(){
      var back=(2.5+4.5*(tour.handT||0))*(1-ride)+9*ride;
      back=back*(1-out)+6*out;
      back=back*(1-out2)+8*out2;
-     var lookUp=(1.5*(1-ride)+2.0*ride)*(1-out)+1.3*out;
+     var lookUp=(1.5*(1-ride)+0.7*ride)*(1-out)+1.3*out;
      lookUp=lookUp*(1-out2)+1.1*out2;
      var jrCam=behindArrowCam(arc,back,lookUp);
      // out of the West Gates, look left into the south concourse
@@ -12439,7 +12447,6 @@ function animate(){
       jrCam.look.z+=(gz-jrCam.look.z)*glance;
       jrCam.look.y+=((nearP.y+1.5)-jrCam.look.y)*glance;}
      jrCam.pos.y+=0.15*ride*(1-out);
-     jrCam.look.y+=0.3*ride*(1-out);
      tour.fov=58;
      camOverride=jrCam;}
    }else if(tf<EXIT_END){tour.phase='exit';
