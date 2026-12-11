@@ -18,7 +18,7 @@ function el(tag){const e={tagName:tag,children:[],style:{},dataset:{},className:
  set textContent(v){this._text=String(v);this.children=[]},
  set innerHTML(v){this._text='';this.children=[]}, get innerHTML(){return ''},
  getContext(){return new Proxy({},{get(t,p){if(p==='measureText')return()=>({width:10});
-   if(p==='createLinearGradient')return()=>({addColorStop(){}});return function(){} },set(){return true}})},
+   if(p==="createLinearGradient"||p==="createRadialGradient"||p==="createConicGradient")return()=>({addColorStop(){}});return function(){} },set(){return true}})},
  get firstChild(){return this.children[0]}};return e;}
 const byId={};
 const document={getElementById(id){return byId[id]||(byId[id]=el('div'))},createElement:el,

@@ -5233,8 +5233,15 @@ function gridP(cx,cz,lx,lz){
     lmBox(6,4,6,cx+cr[0]+38,38,cz+cr[1],0x8a949e,0.95);});
   })();
  })();
- // --- Sapporo Station south plaza: bus/taxi forecourt detail ---
+ // --- Sapporo Station south plaza: taxi forecourt detail ---
  // South plaza ~19,000m2 (Sapporo City), taxi stand on the east side.
+ // No buses here: the Esta bus terminal closed on 2023-09-30 and
+ // since 2023-10-01 every route stops on the streets around the
+ // station (Kita 3-jo square, Kita 4-jo Nishi 1-4, Kita 5-jo / Teine-
+ // dori) until about FY2028 (Sapporo City FAQ and bus stop guide,
+ // Dec 2025). The plaza keeps only the taxi stand and, beside it, the
+ // Jotetsu/Engan bus ticket window. Bus bays, buses, shelters and the
+ // BUS TERMINAL sign were removed in v105.
  // Everything is placed in station-local coordinates (centre -90,-1010,
  // grid tilt 0.184) so the plaza, bays, buses and taxis run parallel
  // to the station facade and the street grid, never diagonal to them.
@@ -5244,19 +5251,8 @@ function gridP(cx,cz,lx,lz){
   function box(w,h,d,lx,y,lz,color,op){var p=P(lx,lz);
    return lmBox(w,h,d,p[0],y,p[1],color,op);}
   box(340,0.5,54,0,0.25,92,0xe8eef4,0.95);                 // snowy plaza
-  for(var bx=-140;bx<=140;bx+=28){                         // bus bays
-   box(22,0.62,3,bx,0.32,86,0x39424e,0.9);                 // bay marking
-   box(20,3.2,3.4,bx,1.9,80,0xc9d2da,0.95);                // waiting buses
-   box(20,1.1,3.55,bx,2.5,80,0x2c3e50,0.95);}              // window band
   for(var tx=60;tx<=156;tx+=16)                           // taxis, east side
    box(7,2,3,tx,1.25,108,0x2e3944,0.95);
-  // bus shelters along the bays, glass + snow roof
-  for(var sh=-126;sh<=126;sh+=42){
-   box(26,0.7,5,sh,5.2,70,0x2e3944,0.97);
-   box(26.4,0.5,5.4,sh,5.8,70,0xdfe7ef,0.9);
-   box(24,4.6,0.4,sh,2.5,67.8,0xa8c8dc,0.5);
-   box(0.5,5,0.5,sh-12,2.5,72,0x5a6672,0.95);
-   box(0.5,5,0.5,sh+12,2.5,72,0x5a6672,0.95);}
   // Apia underground entrance glass pavilions on the plaza
   [-120,-40,40,120].forEach(function(ax){
    var gp=P(ax,52);
@@ -5274,9 +5270,6 @@ function gridP(cx,cz,lx,lz){
     new THREE.MeshBasicMaterial({color:0xffd9a0,transparent:true,opacity:0.95,depthWrite:false}));
    lamp.position.set(lp[0],9.3,lp[1]);lamp.renderOrder=9;scene.add(lamp);
    box(7,1,2.2,lx+22,0.9,98,0x6b5a48,0.95);}
-  var sp=P(0,70);
-  signPlane(CFG.lang==='ja'?'バスターミナル':'BUS TERMINAL',52,6,
-   sp[0],11,sp[1],Math.PI+0.184,'#24303c','#ffffff');
   var tp=P(108,100);
   signPlane(CFG.lang==='ja'?'タクシー乗り場':'TAXI',26,4,
    tp[0],7,tp[1],Math.PI+0.184,'#24303c','#ffd76a');
