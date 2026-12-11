@@ -2381,9 +2381,9 @@ var LM_BUILT={"zepp":{"name":"Zepp Sapporo","model":"hand","cx":100.7,"cz":1066.
 "h":69.8,"src":"PLATEAU"}]},
 "gate":{"name":"ザ ゲートホテル（仮）","model":"hand","cx":-46.2,"cz":-712.5,"w":44.8,"d":26.7,"rot":0.1707,"h":46.2,"parts":[{"poly":[[-29,-729],[-27,-729],[-24.5,-712.5],[-23.5,-712.5],[-22.5,-703],[-66,-695.5]],
 "h":46.2,"src":"PLATEAU"}]},
-"chitosetsuru":{"name":"千歳鶴酒ミュージアム","model":"block","cx":1027,"cz":-29.5,"w":35.5,"d":22.6,"rot":0.1816,"h":13.1,"parts":[{"poly":[[1042.5,-43.5],[1045,-28.5],[1018.5,-24],[1019,-16.5],[1011.5,-15.5],[1008,-37.5],[1030,-41.5],[1030.5,-37.5],[1032,-38.5],[1032.5,-42]],
+"chitosetsuru":{"name":"千歳鶴酒ミュージアム","model":"hand","cx":1027,"cz":-29.5,"w":35.5,"d":22.6,"rot":0.1816,"h":13.1,"parts":[{"poly":[[1042.5,-43.5],[1045,-28.5],[1018.5,-24],[1019,-16.5],[1011.5,-15.5],[1008,-37.5],[1030,-41.5],[1030.5,-37.5],[1032,-38.5],[1032.5,-42]],
 "h":13.1,"src":"PLATEAU"}],
-"label":"千歳鶴酒ミュージアム","label_zh":"千歲鶴酒博物館","color":"#d8cbb2"}};
+"label":"千歳鶴酒ミュージアム","label_zh":"千歲鶴酒博物館"}};
 // ==== END LANDMARKS BUILT ====
 function LM(id){var f=LM_BUILT[id];if(!f)throw new Error('landmark "'+id+'" is not in tools/landmarks.json (run node tools/build_landmarks.js)');return f;}
 // point on a built landmark: lx east-west, lz north-south of its centre,
@@ -4088,31 +4088,32 @@ function lmP(f,lx,lz){var c=Math.cos(f.rot),s=Math.sin(f.rot);return[f.cx+c*lx+s
   signPlane('Zepp Sapporo',16,4,81.1,15,1080.4,-1.745,'#173f3a','#ffffff'); // west wall
  })();
  // --- Kamokamo River: the Sosei River's upstream name from about
- // Minami-7 through Susukino to Nakajima Park. Centreline traced from
- // the OSM water polygons / waterway in dist/sky/city2.json (the drawn
- // Sosei channel ended at 562,573); narrow water between stone banks,
- // riverside promenade, willows and small bridges (city river pages
- // and photos). It joins the existing channel at its south end.
+ // Minami-7 through Susukino to Nakajima Park (meandering reach).
+ // Centreline derived from the OSM water polygons and waterway line
+ // in dist/sky/city2.json (water polygons 23-31 and rivers.sosei[0],
+ // simplified); it joins the drawn Sosei channel at (562,573) and
+ // runs only inside the map, ending at the south edge in Nakajima
+ // Park. Narrow water (about 8m) between stone banks, promenade,
+ // willows and small bridges.
  (function kamokamoRiver(){
-  var pts=[[562,573],[540,600],[500,625],[475,650],[480,690],[450,710],
-   [360,735],[355,790],[360,840],[300,870],[235,915],[190,955],[176,1000],
-   [172,1055],[155,1105],[165,1160],[180,1210],[175,1260],[145,1295],
-   [105,1305],[65,1320],[35,1360],[15,1410],[-25,1470],[-38,1550],
-   [-25,1620],[0,1690],[45,1735],[85,1785],[130,1805],[175,1845],[195,1900]];
+  var pts=[[562,573],[563,569],[510,605],[473,686],[392,719],[356,782],
+   [301,864],[199,950],[162,1070],[167,1161],[184,1230],[149,1294],
+   [80,1312],[25,1368],[-20,1462],[-43,1553],[-19,1639],[10,1712],
+   [76,1763],[145,1811],[193,1884],[196,1962]];
   function strip(width,y,color,op,order){
    var m=ribbon(pts,width,y,new THREE.MeshBasicMaterial({color:color,
     transparent:true,opacity:op,depthWrite:false,side:THREE.DoubleSide}));
    m.renderOrder=order;scene.add(m);return m;}
-  strip(19,0.42,0x8b949c,0.96,4);       // stone banks / revetment
-  strip(15,0.58,0xb9c6d4,0.95,5);       // snowy promenade edges
-  strip(10,0.82,0x1e4258,0.98,6);       // water, about 10m wide
-  strip(4.5,0.98,0x356a86,0.9,6);       // lighter centre flow
+  strip(17,0.42,0x8b949c,0.96,4);       // stone banks / revetment
+  strip(13,0.58,0xb9c6d4,0.95,5);       // snowy promenade edges
+  strip(8,0.82,0x1e4258,0.98,6);        // water, about 8m wide
+  strip(3.5,0.98,0x356a86,0.9,6);       // lighter centre flow
   // bridges where avenues / park paths cross (deck + pale rails)
-  [[475,650],[360,840],[176,1000],[180,1210],[105,1305],[15,1410],[-38,1550]]
+  [[473,686],[356,782],[199,950],[184,1230],[25,1368],[-43,1553],[145,1811]]
    .forEach(function(bp){
-    lmBox(26,1.3,8,bp[0],2.0,bp[1],0x6a747e,0.97);
+    lmBox(24,1.3,8,bp[0],2.0,bp[1],0x6a747e,0.97);
     [-3.6,3.6].forEach(function(off){
-     lmBox(26,0.9,0.7,bp[0]+Math.sin(0.184)*off,3.2,bp[1]+Math.cos(0.184)*off,
+     lmBox(24,0.9,0.7,bp[0]+Math.sin(0.184)*off,3.2,bp[1]+Math.cos(0.184)*off,
       0xd6dee6,0.95);});});
   // willows / winter trees and lamps along the banks, sparse so the
   // water stays readable and phones stay light
@@ -4120,12 +4121,12 @@ function lmP(f,lx,lz){var c=Math.cos(f.rot),s=Math.sin(f.rot);return[f.cx+c*lx+s
    var p=pts[i],q=pts[i+1],o=pts[i-1];
    var dx=q[0]-o[0],dz=q[1]-o[1],ln=Math.hypot(dx,dz)||1;
    var nx=-dz/ln,nz=dx/ln,sd=(i%4===1)?1:-1;
-   winterTree(scene,p[0]+nx*sd*11,p[1]+nz*sd*11,10+(i%3),p[0]+p[1],false);
+   winterTree(scene,p[0]+nx*sd*10,p[1]+nz*sd*10,10+(i%3),p[0]+p[1],false);
    if(i%4===1){
     batchAdd('box',bMat(0x3a444e,0.97,true),6,null,
-     p[0]-nx*sd*9,3.4,p[1]-nz*sd*9,0.4,6.8,0.4);
+     p[0]-nx*sd*8.5,3.4,p[1]-nz*sd*8.5,0.4,6.8,0.4);
     batchAdd('sph86',bMat(0xffe2b0,0.95,false,true),8,null,
-     p[0]-nx*sd*9,7.2,p[1]-nz*sd*9,1.8,1.8,1.8);}}
+     p[0]-nx*sd*8.5,7.2,p[1]-nz*sd*8.5,1.8,1.8,1.8);}}
  })();
  // --- Tourist facilities added 2026-12-11 (official addresses checked).
  // Most sit inside buildings already drawn, so only a sign / label is
@@ -5316,6 +5317,79 @@ function lmP(f,lx,lz){var c=Math.cos(f.rot),s=Math.sin(f.rot);return[f.cx+c*lx+s
    g.beginPath();g.arc(284,120,10,0,Math.PI*2);g.fill();});
   var cp=P(w/2-8,d/2+1.2);
   texPlane(crabTex,15,9.4,cp[0],10.5,cp[1],0.184);
+ })();
+ // --- Chitosetsuru Sake Museum (Minami 3 Higashi 5): the sake museum
+ // and shop on the ground floor of the Nippon Seishu head-office
+ // building (official page nipponseishu.co.jp/chitosetsuru/museum).
+ // Position/size/height from the landmark registry (PLATEAU); the
+ // plain beige block of v118 gets a face: tiled upper floors, a dark
+ // ground floor with the entrance, an indigo noren with the white
+ // crane mark and name, sake barrels and a sugidama cedar ball.
+ (function chitosetsuru(){
+  var f=LM('chitosetsuru'),cx=f.cx,cz=f.cz,w=f.w,h=f.h,d=f.d;
+  function P(lx,lz){return gridP(cx,cz,lx,lz);}
+  function faceTex(front){
+   return canvasTex(1024,384,function(g){
+    g.fillStyle='#d9cdb4';g.fillRect(0,0,1024,384);       // beige tile
+    g.strokeStyle='rgba(150,135,105,0.5)';g.lineWidth=2;
+    for(var ty=0;ty<250;ty+=26){g.beginPath();g.moveTo(0,ty);g.lineTo(1024,ty);g.stroke();}
+    for(var r=0;r<2;r++)for(var c=0;c<9;c++){             // upper windows
+     var wx=52+c*108,wy=34+r*104;
+     g.fillStyle='#8a7c60';g.fillRect(wx-4,wy-4,72,76);
+     g.fillStyle=((r*9+c)%5===0)?'rgba(255,220,165,0.97)':'rgba(74,96,112,0.95)';
+     g.fillRect(wx,wy,64,68);
+     g.fillStyle='rgba(60,52,38,0.8)';g.fillRect(wx+29,wy,6,68);}
+    g.fillStyle='#4a3b2c';g.fillRect(0,250,1024,134);     // dark ground floor
+    g.fillStyle='#2e241a';g.fillRect(0,250,1024,12);
+    for(var e=0;e<6;e++){                                 // shop glass
+     g.fillStyle='rgba(255,226,175,0.96)';
+     g.fillRect(36+e*164,292,128,80);}
+    if(front){
+     // indigo noren over the entrance, white crane + name
+     g.fillStyle='#1d2c52';g.fillRect(312,258,400,104);
+     g.fillStyle='#f4f1e6';g.textAlign='center';
+     g.font='900 62px sans-serif';
+     g.fillText(ja?'千歳鶴':'CHITOSETSURU',512,322);
+     g.font='700 30px sans-serif';
+     g.fillText(ja?'酒ミュージアム':'SAKE MUSEUM',512,352);
+     // simple white crane mark above the name
+     g.strokeStyle='#f4f1e6';g.lineWidth=7;g.lineCap='round';
+     g.beginPath();g.moveTo(452,286);g.quadraticCurveTo(512,258,572,286);g.stroke();
+     g.beginPath();g.moveTo(512,272);g.lineTo(512,292);g.stroke();
+     g.fillStyle='#c8102e';g.beginPath();g.arc(512,264,8,0,Math.PI*2);g.fill();}});
+  }
+  faceBox(w,h,d,cx,h/2,cz,faceTex(false),faceTex(true),faceTex(true),faceTex(false),0x8a7c60);
+  // roof sign board with the name, south and west
+  var signTex=canvasTex(1024,160,function(g){
+   g.fillStyle='#1d2c52';g.fillRect(0,0,1024,160);
+   g.fillStyle='#f4f1e6';g.textAlign='center';g.font='900 92px sans-serif';
+   g.fillText(ja?'千歳鶴 酒ミュージアム':'CHITOSETSURU SAKE MUSEUM',512,112);});
+  var ss=P(0,d/2-2);
+  texPlane(signTex,w-2,4.6,ss[0],h+2.4,ss[1],0.184);
+  texPlane(signTex,w-2,4.6,ss[0],h+2.4,ss[1],Math.PI+0.184);
+  [-w/2+3,w/2-3].forEach(function(lx){
+   var sp=P(lx,d/2-2);lmBox(0.7,3.4,0.7,sp[0],h+0.8,sp[1],0x3a3f45,0.97);});
+  // sake barrels by the south entrance and a sugidama cedar ball
+  [-11,-7.6,8.4,11.8].forEach(function(lx,i){
+   var bp=P(lx,d/2+2.4);
+   var barrel=new THREE.Mesh(new THREE.CylinderGeometry(1.15,1.15,2.6,14),
+    new THREE.MeshLambertMaterial({color:i%2?0xb08a58:0xc19a68,transparent:true,opacity:0.98,depthWrite:true}));
+   barrel.position.set(bp[0],1.3,bp[1]);barrel.renderOrder=7;scene.add(barrel);
+   [0.5,2.1].forEach(function(by){
+    var hoop=new THREE.Mesh(new THREE.TorusGeometry(1.16,0.09,6,20),
+     new THREE.MeshLambertMaterial({color:0x4a3b2c}));
+    hoop.position.set(bp[0],by,bp[1]);hoop.rotation.x=Math.PI/2;
+    hoop.renderOrder=7;scene.add(hoop);});});
+  [-6,-2.4].forEach(function(lz,i){            // barrels by the west face too
+   var bp=P(-w/2-2.4,lz);
+   var barrel=new THREE.Mesh(new THREE.CylinderGeometry(1.15,1.15,2.6,14),
+    new THREE.MeshLambertMaterial({color:i%2?0xb08a58:0xc19a68,transparent:true,opacity:0.98,depthWrite:true}));
+   barrel.position.set(bp[0],1.3,bp[1]);barrel.renderOrder=7;scene.add(barrel);});
+  var gp=P(-w/2+2.5,d/2+2.2);
+  var ball=new THREE.Mesh(new THREE.SphereGeometry(1.7,14,10),
+   new THREE.MeshLambertMaterial({color:0x3d5c3a,transparent:true,opacity:0.98,depthWrite:true}));
+  ball.position.set(gp[0],5.6,gp[1]);ball.renderOrder=7;scene.add(ball);
+  lmBox(0.35,3.4,0.35,gp[0],8.6,gp[1],0x4a3b2c,0.97);
  })();
  // Mitsukoshi lion statue at the central entrance (Minami 1 Nishi 3)
  lmBox(4,2,7,83,1,-69,0x8a7a5c,0.97);
