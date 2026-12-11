@@ -8941,7 +8941,7 @@ function buildJrConcourse(grp0,direct){
    g.beginPath();g.moveTo(0,k*64);g.lineTo(512,k*64);g.stroke();}
   for(var n=0;n<500;n++){g.fillStyle=n%3?'rgba(255,255,255,0.07)':'rgba(90,70,45,0.08)';
    g.fillRect((n*197)%512,(n*311)%512,3,3);}
-  g.strokeStyle='#4d5056';g.lineWidth=14;[-256,0,256].forEach(function(o){g.beginPath();g.moveTo(o,512);g.lineTo(o+512,0);g.stroke();});});
+  g.strokeStyle='rgba(110,100,82,0.35)';g.lineWidth=3;[-256,0,256].forEach(function(o){g.beginPath();g.moveTo(o,512);g.lineTo(o+512,0);g.stroke();});});
   t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(rx||1,ry||1);return t;}
  // floors: concourse strip and the south hall
  plane(XE-X0,ZH-Z0,(X0+XE)/2,0.05,(Z0+ZH)/2,-Math.PI/2,0,floorTex(4,6),0.98).renderOrder=6;
@@ -9158,17 +9158,16 @@ function buildJrConcourse(grp0,direct){
  plane(16,14,46,y1+0.04,-852,-Math.PI/2,0,floorTex(3,3),0.98).renderOrder=6;
  plane(56,13,74,y1+0.04,-852,-Math.PI/2,0,floorTex(10,2),0.98).renderOrder=6;
  // ceiling with rows of lights
- plane(46,10,79,y1+4.15,-852,Math.PI/2,0,canvasTex(512,128,function(g){
+ plane(63,10,70.5,y1+4.15,-852,Math.PI/2,0,canvasTex(512,128,function(g){
   g.fillStyle='#efe9dc';g.fillRect(0,0,512,128);
   g.fillStyle='#fff6da';
   [26,64,102].forEach(function(ly){g.fillRect(0,ly-7,512,14);});
   g.strokeStyle='rgba(120,115,100,0.35)';
   for(var lx=0;lx<=512;lx+=64){g.beginPath();g.moveTo(lx,0);g.lineTo(lx,128);g.stroke();}}),0.95).renderOrder=6;
  // walls behind the shopfronts
- box(56,4.15,0.25,74,y1+2.07,-856.6,bw,7);
+ box(44,4.15,0.25,80,y1+2.07,-856.6,bw,7); // opening west: escalator foot enters here
  box(38,4.15,0.25,75,y1+2.07,-847.4,bw,7); // openings: foot doors west, turn south east
  box(0.25,4.15,10,39.5,y1+2.07,-852,bw,7); // west end (Daimaru side)
- box(0.25,4.15,10,103,y1+2.07,-852,bw,7); // east cap: no black void past the bend
  // shopfronts: lit glass + plain sign band, both sides
  var shopGlass=canvasTex(256,128,function(g){
   var gr=g.createLinearGradient(0,0,0,128);
@@ -9187,7 +9186,7 @@ function buildJrConcourse(grp0,direct){
  var shopX=[58,66,74,82,90,97];
  shopX.forEach(function(x,k){
   b1shop(x,-856.42,0,7.4,k,k===2?'APIA':'');
-  if(k!==0&&k<5)b1shop(x,-847.58,Math.PI,7.4,k+3,k===4?'APIA':'');});
+  if(k<5)b1shop(x,-847.58,Math.PI,7.4,k+3,k===4?'APIA':'');});
  // advertisement pillars in the passage (APIA reference photo)
  [[64,-848.7],[84,-855.3]].forEach(function(pp,k){
   var pil=new THREE.Mesh(new THREE.CylinderGeometry(0.55,0.55,2.9,16),
@@ -9223,7 +9222,7 @@ function buildJrConcourse(grp0,direct){
  // tall white wall over the doors with the blue APIA logo (orange dot)
  box(17,13.85,0.3,46,-4.93,-846.75,M(0xd6c9ae,0.97),7);
  box(2.65,4.15,0.3,38.82,y1+2.07,-846.75,M(0xd6c9ae,0.97),7);
- for(var ws2=0;ws2<5;ws2++)box(17,0.14,0.06,46,-10.5+ws2*2.6,-846.92,M(0x9a8a6c,0.97),7);
+ for(var ws2=0;ws2<5;ws2++)box(17,0.22,0.06,46,-10.5+ws2*2.6,-846.92,M(0x8a7a5c,0.97),7);
  for(var ws3=0;ws3<6;ws3++)box(0.12,13.85,0.06,38.5+ws3*3,-4.93,-846.92,M(0x9a8a6c,0.97),7);
  // concourse beyond the glass doors (bench/pillar/board sit in it)
  plane(17,7,46,y1+0.04,-843.5,-Math.PI/2,0,floorTex(3,2),0.98).renderOrder=6;
@@ -9242,14 +9241,14 @@ function buildJrConcourse(grp0,direct){
  // the black Toho / Namboku signs over them
  for(var di=0;di<5;di++){
   var dx2=41.5+di*2.9;
-  box(2.7,2.5,0.08,dx2,y1+1.25,-847.35,M(0xcfe0ea,0.35),8);
+  if(di!==1&&di!==2)box(2.7,2.5,0.08,dx2,y1+1.25,-847.35,M(0xcfe0ea,0.16),8); // centre doors open: concourse beyond reads as an opening
   box(0.09,2.5,0.12,dx2-1.35,y1+1.25,-847.35,M(0x8e949b,0.95),8);
   box(0.5,0.07,0.07,dx2+0.9,y1+1.05,-847.45,M(0x55585e),8);}
- plane(6.2,0.8,43.6,y1+2.95,-847.5,0,Math.PI,canvasTex(1024,132,function(g){
+ plane(4.8,0.8,43.6,y1+2.95,-847.5,0,Math.PI,canvasTex(1024,132,function(g){
   g.fillStyle='#14161a';g.fillRect(0,0,1024,132);
   g.fillStyle='#fff';g.textAlign='center';g.font='800 54px sans-serif';
   g.fillText(L3('← 地下鉄東豊線','← 地鐵東豐線'),512,86);})).material.side=THREE.FrontSide;
- plane(6.2,0.8,50.2,y1+2.95,-847.5,0,Math.PI,canvasTex(1024,132,function(g){
+ plane(4.8,0.8,48.9,y1+2.95,-847.5,0,Math.PI,canvasTex(1024,132,function(g){
   g.fillStyle='#14161a';g.fillRect(0,0,1024,132);
   g.fillStyle='#fff';g.textAlign='center';g.font='800 54px sans-serif';
   g.fillText(L3('地下鉄南北線 ↓','地鐵南北線 ↓'),512,86);})).material.side=THREE.FrontSide;
@@ -12427,10 +12426,10 @@ function animate(){
      var ride=smooth01((arc-e0)/10);          // mouth -> riding down
      var out=smooth01((arc-(e1-2))/14);       // foot -> passage
      var out2=smooth01((arc-(e1+10))/14);     // passage -> usual 8 m
-     var back=(2.5+4.5*(tour.handT||0))*(1-ride)+9*ride;
+     var back=(2.5+4.5*(tour.handT||0))*(1-ride)+7.5*ride;
      back=back*(1-out)+6*out;
      back=back*(1-out2)+8*out2;
-     var lookUp=(1.5*(1-ride)+0.7*ride)*(1-out)+1.3*out;
+     var lookUp=(1.5*(1-ride)-1.6*ride)*(1-out)+1.3*out;
      lookUp=lookUp*(1-out2)+1.1*out2;
      var jrCam=behindArrowCam(arc,back,lookUp);
      // out of the West Gates, look left into the south concourse
@@ -12446,8 +12445,8 @@ function animate(){
       jrCam.look.x+=(gx-jrCam.look.x)*glance;
       jrCam.look.z+=(gz-jrCam.look.z)*glance;
       jrCam.look.y+=((nearP.y+1.5)-jrCam.look.y)*glance;}
-     jrCam.pos.y+=0.15*ride*(1-out);
-     tour.fov=58;
+     jrCam.pos.y+=0.55*ride*(1-out);
+     tour.fov=58+9*ride*(1-out);
      camOverride=jrCam;}
    }else if(tf<EXIT_END){tour.phase='exit';
     // Close up on the exit: the arrow rises from underground to the street.
