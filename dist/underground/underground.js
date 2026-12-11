@@ -195,7 +195,7 @@ EXITS.forEach(function(ex){var m=/^C(\d+)$/.exec(ex[2]);if(!m)return;
 var STATIONS=[['jr','stJR'],['sapporoSta','stSapporo'],['odori','stOdori'],['susukino','stSusukino'],['hosui','stHosui'],['nakajima','stNakajima'],['bcSta','stBusCenter']];
 var FACILITY_LABELS=[ // [x,y,z,text] shown only when zoomed in; real positions
  [94,44,27,'PARCO'],[83,50,-44,'三越'],[245,52,-74,'丸井今井'],
- [124,120,152,'moyuk SAPPORO'],[-40,22,145,'狸小路商店街'],
+ [124,120,152,'moyuk SAPPORO'],[-40,22,213,'狸小路商店街'],
  [132,26,-394,'時計台'],[46,46,-991,'ステラプレイス'],[-215,58,-961,'大丸'],[25,88,425,'COCONO SUSUKINO'],
  [34,46,236,'MEGAドン・キホーテ狸小路本店'],[190,46,470,'ドン・キホーテすすきの店'],
  [-327,42,-546,'赤れんが庁舎'],[-419,62,-586,'北海道庁'],[65,18,-224,'大通公園 噴水'],[412,16,-176,'創成川公園'],[-1080,16,-380,'大通公園西12丁目 バラ園'],
@@ -348,7 +348,7 @@ var DESTS=[
  {id:'mystaysAnnex',area:'nakajima',node:'nakajima',pos:[427,1445],addr:'南11条西1丁目4-3',exJa:'中島公園駅1番出口',exZh:'中島公園站1號出口',wJa:'徒歩7分',wZh:'步行7分鐘'},
  {id:'mystaysNakajima',area:'nakajima',node:'nakajima',pos:[405,1826],addr:'南14条西1丁目1-20',exJa:'幌平橋駅',exZh:'幌平橋站',wJa:'徒歩3分',wZh:'步行3分鐘'},
  {id:'maki',area:'nakajima',node:'nakajima',pos:[-241,1778],addr:'南13条西7丁目1-20',exJa:'幌平橋駅方面',exZh:'幌平橋站方向',wJa:'徒歩分は公式記載なし',wZh:'官方未載步行分鐘'},
- {id:'tanukikoji',area:'spot',node:'tanuki',pos:[-40,145],addr:'',exJa:'ポールタウン狸小路4丁目出口',exZh:'Pole Town狸小路4丁目出口',wJa:'上がればアーケード',wZh:'上去就是拱廊商店街'},
+ {id:'tanukikoji',area:'spot',node:'tanuki',pos:[-40,213],addr:'',exJa:'ポールタウン狸小路4丁目出口',exZh:'Pole Town狸小路4丁目出口',wJa:'上がればアーケード',wZh:'上去就是拱廊商店街'},
  {id:'odoripark',area:'spot',node:'odori',pos:[65,-224],addr:'大通公園西3丁目',exJa:'大通駅5番出口から大通公園西3丁目',exZh:'從大通站5號出口到大通公園西3丁目',wJa:'上がれば噴水',wZh:'上去就是噴水池'},
  {id:'busTerminal',area:'spot',node:'bcW',pos:[485,-283],addr:'大通東1丁目',exJa:'バスセンター前駅2番出口',exZh:'巴士中心前站2號出口',wJa:'上がれば中央バス札幌ターミナル',wZh:'上去就是中央巴士札幌總站'},
  {id:'tvtower',area:'spot',node:'aurora1',pos:[358,-230],addr:'',exJa:'オーロラタウン東端・大通公園1丁目',exZh:'Aurora Town東端・大通公園1丁目',wJa:'上がればテレビ塔',wZh:'上去就是電視塔'},
@@ -3695,52 +3695,60 @@ function gridP(cx,cz,lx,lz){
  // facing Ekimae-dori (west)
  donkiBuilding(48,34,40,190,468,0.24,CFG.lang==='ja'?'ドン・キホーテ':'DON QUIJOTE');
  // Tanukikoji arcade: rounded translucent roof over the shopping
- // street, as in the photos (barrel vault, warm light inside)
+ // street, as in the photos (barrel vault, warm light inside).
+ // Centreline measured on the map data (dist/sky/city2.json): the
+ // pedestrian street runs at z=202-0.186*(x-20), with building
+ // frontages about 5.5 m either side. It was drawn at z=145, on
+ // Minami-2-jo, about 57 m north of the real street (2026-12-11).
+ function tanukiZ(x){return 202-0.186*(x-20);}
  var arcade=new THREE.Mesh(
-  new THREE.CylinderGeometry(13,13,860,20,1,true,0,Math.PI),
+  new THREE.CylinderGeometry(13,13,900,20,1,true,0,Math.PI),
   new THREE.MeshLambertMaterial({color:0xd8e2ea,transparent:true,opacity:0.5,
    depthWrite:false,side:THREE.DoubleSide}));
- arcade.scale.y=1;arcade.scale.z=0.42;
+ arcade.scale.x=0.75;arcade.scale.y=1;arcade.scale.z=0.42;
  arcade.rotation.z=Math.PI/2;arcade.rotation.y=0.184;
- arcade.position.set(20,13,145);arcade.renderOrder=8;scene.add(arcade);
- lmBox(860,1,10,20,18.6,145,0xd4dee8,0.55);           // snow on arcade ridge
- // rows of small shop signs under the arcade, both sides
+ arcade.position.set(20,7.5,202);arcade.renderOrder=8;scene.add(arcade);
+ lmBox(900,0.6,3,20,17.4,202,0xd4dee8,0.4);           // snow on arcade ridge
+ // rows of small shop signs under the arcade, both sides, on the
+ // building frontages (about 5.2 m from the centreline)
  (function(){
   var cols=['#c0272d','#2456a8','#f5c400','#1e7a4c','#e7549a','#ffffff'];
-  for(var sx=-400;sx<=440;sx+=28){
+  for(var sx=-420;sx<=450;sx+=28){
    [-1,1].forEach(function(sd,si){
-    var sz=145-0.186*(sx-20)+sd*12.4;
+    var sz=tanukiZ(sx)+sd*5.2;
     var sign=new THREE.Mesh(new THREE.PlaneGeometry(9,3.4),
      new THREE.MeshBasicMaterial({color:new THREE.Color(cols[Math.abs(sx/28+si*3)%6]),
       transparent:true,opacity:0.92,depthWrite:false,side:THREE.DoubleSide}));
-    sign.position.set(sx,7.5,sz);sign.rotation.y=0.184;
+    sign.position.set(sx,5.5,sz);sign.rotation.y=0.184;
     sign.renderOrder=9;scene.add(sign);});}
  })();
  // warm shop light strip under the arcade, both sides
  [-1,1].forEach(function(sd){
-  var strip=new THREE.Mesh(new THREE.PlaneGeometry(880,5),
+  var strip=new THREE.Mesh(new THREE.PlaneGeometry(900,5),
    new THREE.MeshBasicMaterial({color:0xffd9a0,transparent:true,opacity:0.55,depthWrite:false,side:THREE.DoubleSide}));
-  strip.position.set(20-0.183*sd*12,4.5,145+0.983*sd*12);strip.rotation.y=0.184;strip.renderOrder=8;scene.add(strip);});
- for(var ax=-400;ax<=440;ax+=55)lmBox(2,14,2,ax,7,145-0.186*(ax-20)-13,0x7c8794,0.9);
+  strip.position.set(20-0.183*sd*5,4.5,202+0.983*sd*5);strip.rotation.y=0.184;strip.renderOrder=8;scene.add(strip);});
+ for(var ax=-420;ax<=450;ax+=55)lmBox(1.2,8,1.2,ax,4,tanukiZ(ax)-5.2,0x7c8794,0.9);
  // gates at each chome boundary (1-chome east end to 7-chome west end)
  var tanukiGates=[[465,'1'],[332,'2'],[198,'3'],[55,'4'],[-66,'5'],[-198,'6'],[-329,'7']];
  tanukiGates.forEach(function(gt){
   // From photos: a glowing blue-white double arch, purple inside,
   // blue letters over a dark news board, stone-clad pillars.
-  var gx=gt[0],gz=145-0.186*(gx-20);
-  lmBox(3.4,17,3.4,gx+2.7,8.5,gz-14.7,0x8a7a68,0.97);
-  lmBox(3.4,17,3.4,gx-2.7,8.5,gz+14.7,0x8a7a68,0.97);
-  [[15.5,1.5,0xbfe0f2],[12.6,1.2,0xe8f4fc],[14,0.8,0x7a5aa8]].forEach(function(ar){
+  // The arch spans the street between the frontages (about 11 m);
+  // it was drawn 31 m wide, with the pillars inside the buildings.
+  var gx=gt[0],gz=tanukiZ(gx);
+  lmBox(1.8,11,1.8,gx-1.0,5.5,gz-5.5,0x8a7a68,0.97);
+  lmBox(1.8,11,1.8,gx+1.0,5.5,gz+5.5,0x8a7a68,0.97);
+  [[6.5,0.8,0xbfe0f2],[5.4,0.65,0xe8f4fc],[5.95,0.45,0x7a5aa8]].forEach(function(ar){
    var arch=new THREE.Mesh(new THREE.TorusGeometry(ar[0],ar[1],8,28,Math.PI),
     new THREE.MeshBasicMaterial({color:ar[2],transparent:true,opacity:0.97,depthWrite:false}));
-   arch.position.set(gx,13.5,gz);arch.rotation.y=Math.PI/2+0.184;
+   arch.position.set(gx,10.5,gz);arch.rotation.y=Math.PI/2+0.184;
    arch.renderOrder=9;scene.add(arch);});
   var gname=(CFG.lang==='ja'?'狸小路':'TANUKIKOJI ')+gt[1];
-  signPlane(gname,24,6,gx+1.8,19,gz,Math.PI/2+0.184,'#241a3a','#7ab8ff');
-  signPlane(gname,24,6,gx-1.8,19,gz,-Math.PI/2+0.184,'#241a3a','#7ab8ff');
-  signPlane(CFG.lang==='ja'?'狸小路商店街':'TANUKIKOJI',22,3.6,gx+1.8,14.6,gz,
+  signPlane(gname,12,3,gx+1.2,14.8,gz,Math.PI/2+0.184,'#241a3a','#7ab8ff');
+  signPlane(gname,12,3,gx-1.2,14.8,gz,-Math.PI/2+0.184,'#241a3a','#7ab8ff');
+  signPlane(CFG.lang==='ja'?'狸小路商店街':'TANUKIKOJI',11,2.2,gx+1.2,11.6,gz,
    Math.PI/2+0.184,'#101216','#ffd76a');
-  signPlane(CFG.lang==='ja'?'狸小路商店街':'TANUKIKOJI',22,3.6,gx-1.8,14.6,gz,
+  signPlane(CFG.lang==='ja'?'狸小路商店街':'TANUKIKOJI',11,2.2,gx-1.2,11.6,gz,
    -Math.PI/2+0.184,'#101216','#ffd76a');});
 
  // --- Sapporo Park Hotel (Nakajima Park, Minami 10 Nishi 3): Junzo
