@@ -64,7 +64,7 @@
 ## 2026-12-11 3D自動撮影（Muse）
 - アニキ指示（Claude提案の実装）。GitHub Actions の別ワークフロー `.github/workflows/screenshots.yml` が、main への push のたびに日本語トップと日本語地下街3Dをスマホ幅390×844で撮影し、`screenshots/latest/`（top-ja.png／underground-ja.png）に上書き保存する。**Claudeは screenshots/latest/ の写真を開けば3Dが見られる。公開のたびに自動更新**（写真に変化が無い回は更新なし。screenshots/README.md に元コミットと日時）。
 - 公開フロー（deploy.yml）とは独立で、撮影が失敗しても公開は止まらない。`dist/` 不変・版番号なし。撮影の中身は `tools/screenshot_3d.js`（runner標準Chrome＋SwiftShader、真っ黒・単色なら失敗扱い）。
-- **未完了（2026-12-11時点）**：`.github/workflows/screenshots.yml` だけ、MuseのGitHub Appに workflows 権限が無く 403 で置けなかった（push_files・create_or_update_file とも）。スクリプト・README・この記録は push 済み。Claudeかアニキが下の全文を `.github/workflows/screenshots.yml` として置けば、その push 自体で初回撮影が走る。置いたらこの項を「完了」に直してほしい。
+- **完了（2026-12-11 22:08 JST、Claude）**：`.github/workflows/screenshots.yml` を置いた（8bb7b21）。初回撮影成功（1cd6479）、2枚とも3Dが描けている（建物・道路・ラベル・下メニュー）。SwiftShaderの既定フラグ（--use-angle=swiftshader --enable-unsafe-swiftshader）でそのまま動いた。撮影コミットは [skip ci] なので公開・撮影の無限ループは起きない。
 
 <details><summary>screenshots.yml 全文</summary>
 
