@@ -1194,7 +1194,9 @@ function makeHotelBuilding(dest){
 // ---------- scene ----------
 var scene=new THREE.Scene();
 scene.fog=new THREE.Fog(0x141c30,2200,5600);
-var camera=new THREE.PerspectiveCamera(46,innerWidth/innerHeight,1,9000);
+// near 0.35, not 1: at walking eye level signs and walls pass within
+// a metre, and a 1 m near plane clipped through them (owner 2026-12-12)
+var camera=new THREE.PerspectiveCamera(46,innerWidth/innerHeight,0.35,9000);
 var renderer=new THREE.WebGLRenderer({antialias:innerWidth>=700});
 renderer.setPixelRatio(IS_PHONE?1:Math.min(devicePixelRatio,1.8));
 renderer.setSize(innerWidth,innerHeight);
@@ -11623,6 +11625,15 @@ window.__UG_STATE=function(){return{
  dist:Math.round(orbit.dist),targetDist:Math.round(targetDist),
  tour:tour?tour.phase:null,cut:cutMode,ptrs:Object.keys(pointers).length,
  camY:Math.round(camera.position.y)};};
+// tour camera readout for headless continuity checks (wall clipping /
+// judder at the escalator mouth and foot)
+window.__UG_TOUR=function(){if(!tour)return null;return{
+ phase:tour.phase,arc:tour.arc,esc:tour.esc,underLen:tour.underLen,
+ total:tour.total,dur:tour.dur,arc0:tour.arc0,fov:camera.fov,
+ cam:[camera.position.x,camera.position.y,camera.position.z],
+ tgt:[target.x,target.y,target.z],
+ path:tour.path.map(function(p){return[p.x,p.y,p.z];}),
+ camPath:tour.camPath.map(function(p){return[p.x,p.y,p.z];})};};
 
 // ---------- cutaway (断面) view ----------
 // NY-block style cut-open earth blocks at Susukino and Odori, shown
@@ -12388,33 +12399,44 @@ function animate(){
     // the 26 m orbit camera clipped pillars and the glass wall
     if(tour.gate&&tour.gate.style==='jr'&&!tour.esc&&arc<tour.exitArc)
      camOverride=behindArrowCam(arc,7,1.5);
-    // JR start: out of the West Gates, look left into the south
-    // concourse before turning, so the left turn reads as one move
-    // (owner 2026-12-11: the turn was not visible at all).
-    if(tour.esc&&arc<tour.esc[0]-2){
-     var jrCam=behindArrowCam(arc,2.5+4.5*(tour.handT||0),1.5);
-     var aheadP=tourPoint(Math.min(tour.total,arc+16)).pos;
-     var nearP=tourPoint(Math.min(tour.total,arc+9)).pos;
-     var turnF=0.6*smooth01((arc-10)/14)*(1-smooth01((arc-(tour.esc[0]-14))/8));
-     // look straight out of the gates first (the left sign is in
-     // frame), then swing the gaze left into the south concourse
-     jrCam.look.x=nearP.x+(aheadP.x-nearP.x)*turnF;
-     jrCam.look.z=nearP.z+(aheadP.z-nearP.z)*turnF;
-     jrCam.look.y=nearP.y+1.5;
+    // JR start through the escalator and out of its foot: ONE camera
+    // for the whole stretch, with back distance, look height and fov
+    // all smooth functions of arc. The old code switched cameras at
+    // esc[0]-8 (7 m behind -> 16 m behind, look 1.5 -> 2.7, fov
+    // 58 -> 64): measured an 8.1 m one-frame jump at the mouth,
+    // the judder the owner reported 2026-12-12. After the foot the
+    // camera also stayed 8 m back, still descending the shaft while
+    // the gaze was already in the passage, reading as passing
+    // through the foot wall/doors; it now closes to 6 m through
+    // the foot turn and only opens back to 8 m in the passage.
+    if(tour.esc&&arc<tour.esc[1]+24){
+     var e0=tour.esc[0],e1=tour.esc[1];
+     var ride=smooth01((arc-e0)/10);          // mouth -> riding down
+     var out=smooth01((arc-(e1-2))/14);       // foot -> passage
+     var out2=smooth01((arc-(e1+10))/14);     // passage -> usual 8 m
+     var back=(2.5+4.5*(tour.handT||0))*(1-ride)+9*ride;
+     back=back*(1-out)+6*out;
+     back=back*(1-out2)+8*out2;
+     var lookUp=(1.5*(1-ride)+2.0*ride)*(1-out)+1.3*out;
+     lookUp=lookUp*(1-out2)+1.1*out2;
+     var jrCam=behindArrowCam(arc,back,lookUp);
+     // out of the West Gates, look left into the south concourse
+     // before turning, so the left turn reads as one move (owner
+     // 2026-12-11); the glance blends out well before the mouth
+     var glance=1-smooth01((arc-(e0-16))/10);
+     if(glance>0){
+      var aheadP=tourPoint(Math.min(tour.total,arc+16)).pos;
+      var nearP=tourPoint(Math.min(tour.total,arc+9)).pos;
+      var turnF=0.6*smooth01((arc-10)/14)*(1-smooth01((arc-(e0-14))/8));
+      var gx=nearP.x+(aheadP.x-nearP.x)*turnF;
+      var gz=nearP.z+(aheadP.z-nearP.z)*turnF;
+      jrCam.look.x+=(gx-jrCam.look.x)*glance;
+      jrCam.look.z+=(gz-jrCam.look.z)*glance;
+      jrCam.look.y+=((nearP.y+1.5)-jrCam.look.y)*glance;}
+     jrCam.pos.y+=0.15*ride*(1-out);
+     jrCam.look.y+=0.3*ride*(1-out);
+     tour.fov=58;
      camOverride=jrCam;}
-    // On the JR escalator, ride close behind the arrow and look down
-    // the steps: handrails, yellow step edges and the black sign over
-    // the mouth stay in frame instead of a fast drop through the floor.
-    if(tour.esc&&arc>tour.esc[0]-8&&arc<tour.esc[1]+12){
-     var escRide=smooth01((arc-tour.esc[0])/9); // 0 at mouth, 1 riding
-     var escOut=smooth01((arc-(tour.esc[1]+2))/8);
-     var escBack=(16-6*escRide)*(1-escOut)+8*escOut;
-     camOverride=behindArrowCam(arc,escBack,
-      (2.7-0.8*escRide)*(1-escOut)+1.4*escOut);
-     camOverride.look.x+=0.4*(1-escRide)*(1-escOut); // sign + sculpture
-     camOverride.pos.y+=0.15*escRide*(1-escOut);
-     camOverride.look.y+=0.3*escRide*(1-escOut);
-     tour.fov=58+6*(1-escRide)*(1-escOut);}
    }else if(tf<EXIT_END){tour.phase='exit';
     // Close up on the exit: the arrow rises from underground to the street.
     var xf=(tf-FOLLOW_END)/(EXIT_END-FOLLOW_END);
