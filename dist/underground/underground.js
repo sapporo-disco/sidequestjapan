@@ -7688,13 +7688,16 @@ function buildJrConcourse(grp0,direct){
  var bow=shaded(new THREE.TorusGeometry(1.15,0.045,6,20,Math.PI*0.9),woodD,0.97,10,sx-0.25,3.0,sz-0.75,Math.PI/2);bow.rotation.z=Math.PI*0.55;
  shaded(new THREE.BoxGeometry(0.28,1.0,0.22),woodD,0.97,10,sx+0.35,3.6,sz+0.25);
  for(var a2=0;a2<3;a2++)shaded(new THREE.CylinderGeometry(0.02,0.02,0.9,4),0xe8dcc0,0.97,10,sx+0.3+a2*0.05,4.4,sz+0.2);
- plane(4.4,0.7,sx,5.35,sz,0,-Math.PI/2,sign(4.4,'#2a2622','#f4ecd8',ja?'イランカラプテ像':'Irankarapte像','Welcome statue'));
- // bronze mermaid on a rock in front of the coffee shop (north end)
- var rock=shaded(new THREE.DodecahedronGeometry(1.0,1),0x4b4842,0.97,8,X0+4.2,0.45,-913,0,1.4,0.55,1.1);
- shaded(new THREE.SphereGeometry(0.32,12,10),0x8a6a3a,0.97,9,X0+4.2,1.12,-913);
- shaded(new THREE.CylinderGeometry(0.17,0.24,0.75,12),0x8a6a3a,0.97,9,X0+4.25,1.55,-913);
- shaded(new THREE.SphereGeometry(0.15,12,10),0x8a6a3a,0.97,10,X0+4.3,2.05,-913);
- shaded(new THREE.ConeGeometry(0.16,0.9,10),0x7a5c30,0.97,9,X0+3.65,0.95,-913,0,1,1,1).rotation.z=1.2;
+ plane(4.4,0.7,sx,5.35,sz,0,Math.PI/2,sign(4.4,'#2a2622','#f4ecd8',ja?'イランカラプテ像':'Irankarapte像','Welcome statue')); // faces the gates (east)
+ // bronze statue of the Little Mermaid on a rock (人魚姫の像), almost straight ahead of the
+ // West Gates, in the West Exit waiting corner (Muse research 2026-12-11)
+ var mz=-907,mx=X0+4.2;
+ var rock=shaded(new THREE.DodecahedronGeometry(1.0,1),0x4b4842,0.97,8,mx,0.45,mz,0,1.4,0.55,1.1);
+ shaded(new THREE.SphereGeometry(0.32,12,10),0x8a6a3a,0.97,9,mx,1.12,mz);
+ shaded(new THREE.CylinderGeometry(0.17,0.24,0.75,12),0x8a6a3a,0.97,9,mx+0.05,1.55,mz);
+ shaded(new THREE.SphereGeometry(0.15,12,10),0x8a6a3a,0.97,10,mx+0.1,2.05,mz);
+ shaded(new THREE.ConeGeometry(0.16,0.9,10),0x7a5c30,0.97,9,mx-0.55,0.95,mz,0,1,1,1).rotation.z=1.2;
+ plane(3.6,0.6,mx+0.2,3.1,mz,0,Math.PI/2,sign(3.6,'#2a2622','#f4ecd8',ja?'人魚姫の像':'小美人魚像','Little Mermaid'));
  // South Exit: tall glass curtain wall with steel mullions and a truss band
  box(X1-X0,HA,0.1,(X0+X1)/2,HA/2,Z1,M(0xdff0ff,0.3),8);
  var steel=M(0x8e949b,0.95);
