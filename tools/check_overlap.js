@@ -15,6 +15,9 @@
 //              through the translucent ground in the normal view.
 //  (f) LABEL   labels drawn on top of each other on a phone-size screen
 //              (opening view and around the three stations).
+//  (g) DRIFT   a landmark of tools/landmarks.json that is not drawn on its
+//              real footprint (PLATEAU / OSM): less than cover_min (default
+//              60%) of the footprint is covered by hand-drawn bodies.
 //  (c) PIN     a hotel / spot pin or a facility label whose anchor is in the
 //              middle of a road (>= 2 m inside the carriageway).
 // What PLATEAU / fill pieces are hidden is taken from the code itself
@@ -215,10 +218,25 @@ function margin(h,x,z){let m=1e9;for(let i=0;i<h.length;i++){const a=h[i],b=h[(i
     if(a.x0<b.x1&&b.x0<a.x1&&a.y0<b.y1&&b.y0<a.y1){const k=[a.t,b.t].sort().join('|');if(seenL.has(k))continue;seenL.add(k);
      out.push(['LABEL',0,'"'+a.t+'" and "'+b.t+'" drawn on top of each other ('+v[0]+')',a.t,Math.round(a.wx)+','+Math.round(a.wz),latlon(a.wx,a.wz),'labels']);}}});
   ctx.innerWidth=W0;ctx.innerHeight=H0;cam.aspect=asp;cam.updateProjectionMatrix();}
- const order={SEE:0,DOUBLE:1,ROAD:2,PIN:3,UNDER:4,LABEL:5};out.sort((a,b)=>order[a[0]]-order[b[0]]||b[1]-a[1]);
- const cnt={SEE:0,DOUBLE:0,ROAD:0,PIN:0,UNDER:0,LABEL:0};out.forEach(o=>cnt[o[0]]++);
+ // (g) DRIFT: landmarks of tools/landmarks.json must stand on their
+ // real footprint (LM_BUILT, written by tools/build_landmarks.js)
+ {const src=require('fs').readFileSync(path.join(__dirname,'../dist/underground/underground.js'),'utf8');
+  const m=src.match(/var LM_BUILT=([\s\S]*?);\n\/\/ ==== END LANDMARKS BUILT/);const LMB=m?JSON.parse(m[1]):{};
+  const reg=JSON.parse(require('fs').readFileSync(path.join(__dirname,'landmarks.json'),'utf8')).landmarks||[];
+  reg.forEach(r=>{if(!LMB[r.id])out.push(['DRIFT',100,'"'+r.id+'" is in tools/landmarks.json but not built: run node tools/build_landmarks.js',r.name,'','','landmarks.json']);});
+  const inPoly=(p,x,z)=>{let c=false;for(let i=0,j=p.length-1;i<p.length;j=i++){const a=p[i],b=p[j];if((a[1]>z)!==(b[1]>z)&&x<(b[0]-a[0])*(z-a[1])/(b[1]-a[1])+a[0])c=!c;}return c;};
+  Object.keys(LMB).forEach(id=>{const f=LMB[id],pts=[].concat(...f.parts.map(p=>p.poly));
+   const xs=pts.map(p=>p[0]),zs=pts.map(p=>p[1]);let tot=0,inn=0;
+   const near=bodies.filter(b=>b.h.some(p=>p[0]>Math.min(...xs)-60&&p[0]<Math.max(...xs)+60&&p[1]>Math.min(...zs)-60&&p[1]<Math.max(...zs)+60));
+   for(let z=Math.floor(Math.min(...zs))+0.5;z<Math.max(...zs);z++)for(let x=Math.floor(Math.min(...xs))+0.5;x<Math.max(...xs);x++){
+    if(!f.parts.some(p=>inPoly(p.poly,x,z)))continue;tot++;if(near.some(b=>margin(b.h,x,z)>0))inn++;}
+   const cov=tot?inn/tot:0,need=f.cover_min!==undefined?f.cover_min:0.6;
+   if(cov<need)out.push(['DRIFT',Math.round((need-cov)*100),'"'+id+'" covers '+Math.round(cov*100)+'% of its real footprint (needs '+Math.round(need*100)+'%): drawn off its building, or not drawn',f.name,Math.round(f.cx)+','+Math.round(f.cz),latlon(f.cx,f.cz),'landmarks.json']);
+   else if(ALL)console.log('  DRIFT ok',id,Math.round(cov*100)+'%');});}
+ const order={SEE:0,DOUBLE:1,ROAD:2,PIN:3,UNDER:4,LABEL:5,DRIFT:6};out.sort((a,b)=>order[a[0]]-order[b[0]]||b[1]-a[1]);
+ const cnt={SEE:0,DOUBLE:0,ROAD:0,PIN:0,UNDER:0,LABEL:0,DRIFT:0};out.forEach(o=>cnt[o[0]]++);
  console.log('hand bodies:',bodies.length,' PLATEAU/OSM buildings drawn:',comps.length-1);
- console.log('SEE (solid body drawn through buildings):',cnt.SEE,' DOUBLE (data building inside a hand-drawn one):',cnt.DOUBLE,' ROAD (building on a road):',cnt.ROAD,' PIN (pin/label in a road):',cnt.PIN,' UNDER (underground seen from above):',cnt.UNDER,' LABEL (labels on top of each other):',cnt.LABEL);
+ console.log('SEE (solid body drawn through buildings):',cnt.SEE,' DOUBLE (data building inside a hand-drawn one):',cnt.DOUBLE,' ROAD (building on a road):',cnt.ROAD,' PIN (pin/label in a road):',cnt.PIN,' UNDER (underground seen from above):',cnt.UNDER,' LABEL (labels on top of each other):',cnt.LABEL,' DRIFT (landmark off its real footprint):',cnt.DRIFT);
  out.forEach(o=>console.log(' ',o[0].padEnd(6),'|',o[3],'|',o[4],'|',o[5],'|',o[2],ALL||o[6]?'| '+o[6]:''));
  process.exit(out.length?1:0);
 })().catch(e=>{console.error(e);process.exit(2);});

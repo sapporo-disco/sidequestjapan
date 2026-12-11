@@ -1,0 +1,207 @@
+{
+ "landmarks": [
+  {
+   "id": "zepp",
+   "name": "Zepp Sapporo",
+   "parts": [
+    {
+     "plateau": [
+      97,
+      1075
+     ]
+    },
+    {
+     "plateau": [
+      103,
+      1050
+     ]
+    }
+   ],
+   "model": "hand",
+   "photos": [],
+   "photos_note": "v113 (2026-12-11 Claude): position and size were checked against PLATEAU/OSM; photo source was not recorded"
+  },
+  {
+   "id": "crossHotel",
+   "name": "クロスホテル札幌",
+   "parts": [
+    {
+     "plateau": [
+      105,
+      -563
+     ]
+    }
+   ],
+   "model": "hand",
+   "photos": [],
+   "photos_note": "v113 (2026-12-11 Claude): position and size were checked against PLATEAU/OSM; photo source was not recorded"
+  },
+  {
+   "id": "cityHall",
+   "name": "札幌市役所",
+   "parts": [
+    {
+     "plateau": [
+      194,
+      -337
+     ]
+    }
+   ],
+   "model": "hand",
+   "photos": [],
+   "photos_note": "v113 (2026-12-11 Claude): position and size were checked against PLATEAU/OSM; only the high-rise is drawn by hand (47x42 m), the lower part of the PLATEAU building stays as data, so cover_min 0.5; photo source was not recorded",
+   "cover_min": 0.5
+  },
+  {
+   "id": "prince",
+   "name": "札幌プリンスホテル",
+   "parts": [
+    {
+     "plateau": [
+      -912,
+      350
+     ]
+    }
+   ],
+   "model": "hand",
+   "photos": [],
+   "photos_note": "v113 (2026-12-11 Claude): position and size were checked against PLATEAU/OSM; photo source was not recorded"
+  },
+  {
+   "id": "asty45",
+   "name": "アスティ45",
+   "parts": [
+    {
+     "plateau": [
+      -306,
+      -786
+     ]
+    }
+   ],
+   "model": "hand",
+   "photos": [],
+   "photos_note": "v113 (2026-12-11 Claude): position and size were checked against PLATEAU/OSM; photo source was not recorded"
+  },
+  {
+   "id": "yodobashi",
+   "name": "ヨドバシカメラ札幌",
+   "parts": [
+    {
+     "plateau": [
+      -354,
+      -1034
+     ]
+    }
+   ],
+   "model": "hand",
+   "photos": [],
+   "photos_note": "v113 (2026-12-11 Claude): position and size were checked against PLATEAU/OSM; photo source was not recorded"
+  },
+  {
+   "id": "northBldg",
+   "name": "札幌北ビル",
+   "parts": [
+    {
+     "osm": [
+      121,
+      -1203
+     ]
+    }
+   ],
+   "model": "hand",
+   "photos": [],
+   "photos_note": "v113 (2026-12-11 Claude): position and size were checked against PLATEAU/OSM; photo source was not recorded"
+  },
+  {
+   "id": "elPlaza",
+   "name": "札幌エルプラザ",
+   "parts": [
+    {
+     "osm": [
+      -7,
+      -1331
+     ]
+    }
+   ],
+   "model": "hand",
+   "photos": [],
+   "photos_note": "v113 (2026-12-11 Claude): position and size were checked against PLATEAU/OSM; photo source was not recorded"
+  },
+  {
+   "id": "megaDonki",
+   "name": "MEGAドン・キホーテ狸小路本店",
+   "parts": [
+    {
+     "plateau": [
+      45,
+      228
+     ]
+    }
+   ],
+   "model": "hand",
+   "photos": [],
+   "photos_note": "v113 (2026-12-11 Claude): position and size were checked against PLATEAU/OSM; photo source was not recorded"
+  },
+  {
+   "id": "kaniShogun",
+   "name": "かに将軍 札幌本店",
+   "parts": [
+    {
+     "osm": [
+      251,
+      307
+     ],
+     "h": 27
+    }
+   ],
+   "model": "hand",
+   "photos": [],
+   "photos_note": "v113 (2026-12-11 Claude): footprint from OSM (PLATEAU has a gap at this point), height 27 m from the PLATEAU roofs around it (26-28 m); photo source was not recorded"
+  },
+  {
+   "id": "norbesa",
+   "name": "ノルベサ",
+   "parts": [
+    {
+     "plateau": [
+      -80,
+      320
+     ]
+    }
+   ],
+   "model": "hand",
+   "photos": [],
+   "photos_note": "v113 (2026-12-11 Claude): position and size were checked against PLATEAU/OSM; photo source was not recorded"
+  },
+  {
+   "id": "yomiuri",
+   "name": "読売北海道ビル（ホテルグレイスリー）",
+   "parts": [
+    {
+     "plateau": [
+      -204,
+      -809
+     ]
+    }
+   ],
+   "model": "hand",
+   "photos": [],
+   "photos_note": "v113 (2026-12-11 Claude): position and size were checked against PLATEAU/OSM; photo source was not recorded"
+  },
+  {
+   "id": "gate",
+   "name": "ザ ゲートホテル（仮）",
+   "parts": [
+    {
+     "plateau": [
+      -49,
+      -699
+     ]
+    }
+   ],
+   "model": "hand",
+   "photos": [],
+   "photos_note": "v113 (2026-12-11 Claude): position and size were checked against PLATEAU/OSM; photo source was not recorded"
+  }
+ ]
+}
