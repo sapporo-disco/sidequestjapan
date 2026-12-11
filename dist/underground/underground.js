@@ -8500,13 +8500,13 @@ function buildGateScene(sc){
  flat(2*W-2,0.4,T(tactB),0,0.014,1.35);
  // hanging direction sign on rods, with thickness, both faces
  function hangGate(z,main,sub,backMain,backSub){
-  bx(5.6,0.62,0.09,M(0x14161a),0,H-0.62,z);
-  [-2.4,2.4].forEach(function(rx){bx(0.045,0.34,0.045,M(0x6d7076),rx,H-0.16,z);});
-  pl(5.5,0.56,T(gateSceneTex('band',{w:1024,h:104,bg:'#14161a',a:main,b:sub})),
-   0,H-0.62,z-0.055,Math.PI);
-  pl(5.5,0.56,T(gateSceneTex('band',{w:1024,h:104,bg:'#14161a',a:backMain,b:backSub})),
-   0,H-0.62,z+0.055,0);}
- if(jr){hangGate(4.4,'↓ 南口・地下鉄 南北線・東豊線・アピア','South Exit / Subway / APIA',
+  bx(4.8,0.56,0.09,M(0x14161a),0,H-0.42,z);
+  [-2.0,2.0].forEach(function(rx){bx(0.045,0.16,0.045,M(0x6d7076),rx,H-0.08,z);});
+  pl(4.7,0.5,T(gateSceneTex('band',{w:1024,h:104,bg:'#14161a',a:main,b:sub})),
+   0,H-0.42,z-0.055,Math.PI);
+  pl(4.7,0.5,T(gateSceneTex('band',{w:1024,h:104,bg:'#14161a',a:backMain,b:backSub})),
+   0,H-0.42,z+0.055,0);}
+ if(jr){hangGate(6.4,'↓ 南口・地下鉄 南北線・東豊線・アピア','South Exit / Subway / APIA',
    'JR線 西改札口','JR Line, West Gates');
   hangGate(7.6,'北口・東改札口','North Exit / East Gates','西改札口','West Gates');}
  else hangGate(7.4,'出口・地下街','Exits / Underground Mall',sc.name,sc.nameEn);
@@ -8593,7 +8593,11 @@ function startTour(dense,dest,meters){
  for(var j=1;j<=lastUnder;j++)underLen+=path[j].distanceTo(path[j-1]);
  var preLen=0;for(var pj=1;pj<=NP&&pj<path.length;pj++)preLen+=path[pj].distanceTo(path[pj-1]);
  // Smoothed copy for the camera only, so corners never snap the view.
- var camPath=chaikin(path,3),cpl=pathLens(camPath);
+ var camBase=[path[0]];
+ for(var cbi=1;cbi<path.length;cbi++){
+  var cbL=path[cbi].distanceTo(path[cbi-1]),cbN=Math.max(1,Math.ceil(cbL/8));
+  for(var cbj=1;cbj<=cbN;cbj++)camBase.push(path[cbi-1].clone().lerp(path[cbi],cbj/cbN));}
+ var camPath=chaikin(camBase,2),cpl=pathLens(camPath);
  var endTarget=new THREE.Vector3((np[0]+dest.pos[0])/2,0,(np[1]+dest.pos[1])/2);
  var exitArc=underLen+path[lastUnder].distanceTo(path[lastUnder+1]); // stair bottom -> street
  // Final overview framing: fit departure -> underground -> exit -> hotel.
@@ -8652,7 +8656,7 @@ function startTour(dense,dest,meters){
  for(var wi=0;wi<=WN;wi++){
   var wa=underLen*wi/WN,w=1;
   gateArcs.forEach(function(ga){var gd=(wa-ga)/60;w+=4.2*Math.exp(-gd*gd);});
-  cornerArcs.forEach(function(ca){var cd=(wa-ca)/7;w+=16*Math.exp(-cd*cd);});
+  cornerArcs.forEach(function(ca){var cd=(wa-ca)/7;w+=10*Math.exp(-cd*cd);});
   var gs=wa/80,ge=(underLen-wa)/80;
   w+=1.4*Math.exp(-gs*gs)+1.4*Math.exp(-ge*ge);
   if(escArc){ // pause at the escalator mouth, then ride down slowly:
@@ -8662,11 +8666,11 @@ function startTour(dense,dest,meters){
    var ea0=escArc[0]-4,ea1=escArc[1]-4; // warp arc runs from arc0
    var sig=function(x){return 1/(1+Math.exp(-x));};
    w+=20*sig((wa-(ea0-4))/3)*sig(((ea1+2)-wa)/3);
-   var ed=(wa-(ea0-2))/4;w+=24*Math.exp(-ed*ed);
-   var bd=(wa-(ea1+7))/5;w+=11*Math.exp(-bd*bd); // pause at the foot
+   var ed=(wa-(ea0-2))/4;w+=12*Math.exp(-ed*ed);
+   var bd=(wa-(ea1+7))/5;w+=6*Math.exp(-bd*bd); // pause at the foot
    // pause after the West Gates so the left turn south can be read:
    // the turn is about 19 m of warp arc before the escalator mouth
-   var td=(wa-(ea0-19))/3.5;w+=34*Math.exp(-td*td);}
+   var td=(wa-(ea0-19))/3.5;w+=14*Math.exp(-td*td);}
   wAcc+=w;warp.push(wAcc);}
  warp=warp.map(function(v){return v/wAcc;});
  // The opening walk through the ticket gate: where the gate line is
@@ -8912,8 +8916,8 @@ function buildJrConcourse(grp0,direct){
    g.fillStyle=gr;g.fillRect(0,0,256,128);
    var cols=['#b3121a','#2e5a44','#33505e','#c98a2e','#71563a','#54486b'];
    for(var sh=0;sh<3;sh++){g.fillStyle='rgba(110,84,54,0.55)';g.fillRect(8,44+sh*34,240,5);
-    for(var it=0;it<10;it++){g.fillStyle=cols[(it+sh*3)%6];
-     g.fillRect(14+it*24,20+sh*34,16,22);}}
+    for(var it=0;it<10;it++){g.globalAlpha=0.55;g.fillStyle=cols[(it+sh*3)%6];
+     g.fillRect(14+it*24,20+sh*34,16,22);g.globalAlpha=1;}}
    g.fillStyle='rgba(255,255,255,0.30)';g.beginPath();
    g.moveTo(30,128);g.lineTo(110,0);g.lineTo(150,0);g.lineTo(70,128);g.closePath();g.fill();
    g.fillStyle='rgba(70,58,44,0.9)';
@@ -8985,13 +8989,13 @@ function buildJrConcourse(grp0,direct){
  plane(7,0.9,52,4.2,Z0+0.3,0,0,sign(7,'#f2d21b','#1d1d1d',L3('北口','北口'),'North Exit'));
  plane(6.5,0.8,X0+0.25,4.3,-906.5,0,Math.PI/2,sign(6.5,'#1a6b3a','#ffffff',L3('西みどりの窓口','西綠色窗口'),'JR ticket office'));
  // overhead sign over the concourse: south exit / subway ahead, gates behind
- box(13,0.9,0.12,52,4.8,-890,M(0x14233f),9);
+ box(8.6,0.8,0.12,52,5.25,-890,M(0x14233f),9);
  // FrontSide only: the two faces are 0.14 m apart and DoubleSide let the
  // back text show through, overlapping the front (screen check #12)
- plane(12.6,0.8,52,4.8,-890.07,0,Math.PI,sign(12.6,'#14233f','#ffffff',L3('南口・地下鉄 南北線・東豊線・アピア','南口・地鐵 南北線・東豐線・APIA'),'South Exit / Subway','↓')).material.side=THREE.FrontSide;
- plane(12.6,0.8,52,4.8,-889.93,0,0,sign(12.6,'#14233f','#ffffff',L3('JR線 西改札口','JR線 西剪票口'),'JR Line, West Gates','→')).material.side=THREE.FrontSide;
+ plane(8.2,0.7,52,5.25,-890.07,0,Math.PI,sign(12.6,'#14233f','#ffffff',L3('南口・地下鉄 南北線・東豊線・アピア','南口・地鐵 南北線・東豐線・APIA'),'South Exit / Subway','↓')).material.side=THREE.FrontSide;
+ plane(8.2,0.7,52,5.25,-889.93,0,0,sign(12.6,'#14233f','#ffffff',L3('JR線 西改札口','JR線 西剪票口'),'JR Line, West Gates','→')).material.side=THREE.FrontSide;
  // Ainu wood statue in front of the gates (イランカラプテ像): carved figure with bow and quiver
- var wood=0xb98a52,woodD=0x7d5532,sx=55.5,sz=-910.5,sy=0;
+ var wood=0xd0a468,woodD=0x9a7444,sx=55.5,sz=-910.5,sy=0;
  shaded(new THREE.CylinderGeometry(1.35,1.5,0.28,18),0x4a4540,0.97,8,sx,0.14,sz);
  shaded(new THREE.CylinderGeometry(1.0,1.12,0.55,18),0x3a3633,0.97,8,sx,0.55,sz);
  shaded(new THREE.CylinderGeometry(0.42,0.62,2.0,14),wood,0.97,9,sx,1.7,sz);
@@ -9009,10 +9013,10 @@ function buildJrConcourse(grp0,direct){
  var mz=-907,mx=X0+4.2;
  shaded(new THREE.CylinderGeometry(1.5,1.65,0.24,18),0x55504a,0.97,8,mx,0.12,mz);
  var rock=shaded(new THREE.DodecahedronGeometry(1.0,1),0x4b4842,0.97,8,mx,0.55,mz,0,1.4,0.55,1.1);
- shaded(new THREE.SphereGeometry(0.32,12,10),0x8a6a3a,0.97,9,mx,1.12,mz);
- shaded(new THREE.CylinderGeometry(0.17,0.24,0.75,12),0x8a6a3a,0.97,9,mx+0.05,1.55,mz);
- shaded(new THREE.SphereGeometry(0.15,12,10),0x8a6a3a,0.97,10,mx+0.1,2.05,mz);
- shaded(new THREE.ConeGeometry(0.16,0.9,10),0x7a5c30,0.97,9,mx-0.55,0.95,mz,0,1,1,1).rotation.z=1.2;
+ shaded(new THREE.SphereGeometry(0.32,12,10),0xb08a52,0.97,9,mx,1.12,mz);
+ shaded(new THREE.CylinderGeometry(0.17,0.24,0.75,12),0xb08a52,0.97,9,mx+0.05,1.55,mz);
+ shaded(new THREE.SphereGeometry(0.15,12,10),0xb08a52,0.97,10,mx+0.1,2.05,mz);
+ shaded(new THREE.ConeGeometry(0.16,0.9,10),0x9a7a48,0.97,9,mx-0.55,0.95,mz,0,1,1,1).rotation.z=1.2;
  plane(3.6,0.6,mx+0.2,3.1,mz,0,Math.PI/2,sign(3.6,'#2a2622','#f4ecd8',L3('人魚姫の像','小美人魚像'),'Little Mermaid'));
  // South Exit: tall glass curtain wall with steel mullions and a truss band
  box(X1-X0,HA,0.1,(X0+X1)/2,HA/2,Z1,M(0x9fc3d8,0.42),8);
@@ -9103,9 +9107,9 @@ function buildJrConcourse(grp0,direct){
  plane(0.45,7,43.2,0.065,top[2]-5.2,-Math.PI/2,0,tactTex,0.95).renderOrder=7;
  // shaft walls either side of the escalator bank (warm white panels)
  [40.15,51.25].forEach(function(wx){
-  box(0.2,17.5,31,wx,-8.2,-872.5,M(0xece5d8,0.97),7);
+  box(0.2,17.5,31,wx,-8.2,-872.5,M(0xded2bc,0.97),7);
   for(var wp=0;wp<6;wp++)box(0.06,17.5,0.08,wx+(wx<45?0.13:-0.13),-8.2,-885+wp*5.2,M(0xcfc6b4,0.97),7);});
- var shaftCeil=box(11.2,0.15,19,45.7,midY+1.4,-868.5,M(0xf0ece2,0.97),7);
+ var shaftCeil=box(11.2,0.15,19,45.7,midY+4.8,-868.5,M(0xf0ece2,0.97),7);
  shaftCeil.rotation.x=ang;
  // staircase beside the escalators, descending the same way
  for(var qi=0;qi<40;qi++){
@@ -9210,8 +9214,9 @@ function buildJrConcourse(grp0,direct){
   g.fillText('WEST AVENUE / APIA',512,112);})).material.side=THREE.FrontSide;
  plane(8,0.8,94,y1+2.7,-852,0,-Math.PI/2,sign(8,'#1c2a3a','#ffffff',L3('地下鉄 南北線 さっぽろ駅','地鐵 南北線 札幌站'),'Subway Namboku Line','↓'));
  // tall white wall over the doors with the blue APIA logo (orange dot)
- box(17,18,0.3,46,-7,-846.75,M(0xf2efe9,0.97),7);
- plane(6.4,1.3,46,y1+5.6,-847.0,0,Math.PI,canvasTex(640,128,function(g){
+ box(17,18,0.3,46,-7,-846.75,M(0xe6ddcb,0.97),7);
+ for(var ws2=0;ws2<6;ws2++)box(17,0.09,0.06,46,-13.5+ws2*2.6,-846.92,M(0xc9bda2,0.97),7);
+ plane(9.2,1.9,46,y1+4.6,-847.0,0,Math.PI,canvasTex(640,128,function(g){
   g.fillStyle='#f6f4ef';g.fillRect(0,0,640,128);
   g.strokeStyle='rgba(120,125,130,0.5)';g.lineWidth=2;
   for(var ly=14;ly<128;ly+=14){g.beginPath();g.moveTo(0,ly);g.lineTo(640,ly);g.stroke();}
@@ -9285,12 +9290,12 @@ function buildJrConcourse(grp0,direct){
   cb.position.set(cx,0.15,-875.5);cb.renderOrder=8;grp.add(cb);});
  // hanging signs on rods over the walk, both faces, with thickness
  function hangJr(x,z,ry,main,sub,back,backSub,y){
-  y=y||4.55;var sg=box(7.6,0.85,0.1,M(0x14233f),x,y,z,9);sg.rotation.y=ry;
+  y=y||5.2;var sg=box(5.6,0.72,0.1,M(0x14233f),x,y,z,9);sg.rotation.y=ry;
   [-3.2,3.2].forEach(function(rd){
    box(0.05,H-y-0.4,0.05,M(0x6d7076),x+Math.cos(ry)*rd,(H+y+0.42)/2,z-Math.sin(ry)*rd,8);});
-  var f1=plane(7.4,0.78,x-Math.sin(ry)*0.07,y,z-Math.cos(ry)*0.07,0,ry+Math.PI,
+  var f1=plane(5.4,0.64,x-Math.sin(ry)*0.07,y,z-Math.cos(ry)*0.07,0,ry+Math.PI,
    sign(7.4,'#14233f','#ffffff',main,sub));f1.material.side=THREE.FrontSide;
-  var f2=plane(7.4,0.78,x+Math.sin(ry)*0.07,y,z+Math.cos(ry)*0.07,0,ry,
+  var f2=plane(5.4,0.64,x+Math.sin(ry)*0.07,y,z+Math.cos(ry)*0.07,0,ry,
    sign(7.4,'#14233f','#ffffff',back,backSub));f2.material.side=THREE.FrontSide;}
  hangJr(52,-902,0,L3('↓ 南口・地下鉄 南北線・東豊線・アピア','↓ 南口・地鐵 南北線・東豐線・APIA'),
   'South Exit / Subway / APIA',L3('北口・東改札口','北口・東剪票口'),'North Exit / East Gates');
@@ -9361,8 +9366,6 @@ function buildJrConcourse(grp0,direct){
  var leftBack=plane(5.2,0.88,51.43,3.35,-904.9,0,-Math.PI/2,
   sign(5.2,'#14233f','#ffffff',L3('JR線 西改札口','JR線 西剪票口'),'JR Line, West Gates'));
  leftBack.material.side=THREE.FrontSide;
- hangJr(52,-893,0,L3('↓ 南口・地下鉄 南北線・東豊線・アピア','↓ 南口・地鐵 南北線・東豐線・APIA'),
-  'South Exit / Subway / APIA',L3('西改札口・北口','西剪票口・北口'),'West Gates / North Exit');
  // floor arrows: west out of the gates, then turning left (south)
  var turnArrow=canvasTex(96,96,function(g){g.clearRect(0,0,96,96);
   g.strokeStyle='rgba(242,196,28,0.95)';g.lineWidth=15;g.lineCap='round';
@@ -9629,10 +9632,10 @@ function shopWallTex(st){
     g.fillStyle=gr;g.fillRect(x+14,72,228,168);
     g.fillStyle='rgba(90,64,40,0.55)';
     for(var sh=0;sh<3;sh++)g.fillRect(x+26,120+sh*40,204,7);
-    for(var it=0;it<14;it++){g.fillStyle=st.sign[(b+it)%st.sign.length];
-     g.fillRect(x+32+((it*53)%190),96+((it*37)%120),16,22);}
+    for(var it=0;it<14;it++){g.globalAlpha=0.5;g.fillStyle=st.sign[(b+it)%st.sign.length];
+     g.fillRect(x+32+((it*53)%190),96+((it*37)%120),16,22);g.globalAlpha=1;}
     g.fillStyle='rgba(70,48,28,0.35)';g.fillRect(x+14,196,228,44);
-    g.fillStyle='rgba(255,255,255,0.20)';
+    g.fillStyle='rgba(255,255,255,0.34)';
     g.beginPath();g.moveTo(x+40,240);g.lineTo(x+150,72);g.lineTo(x+196,72);
     g.lineTo(x+86,240);g.closePath();g.fill();
     g.fillStyle='rgba(40,34,28,0.9)';
@@ -10589,6 +10592,12 @@ function buildCorridor(dense,segTags){
   for(var j0=1;j0<=n0;j0++){
    pts.push([a0[0]+(b0[0]-a0[0])*j0/n0,a0[1]+(b0[1]-a0[1])*j0/n0]);
    tags.push((segTags&&segTags[i0])||'chikaho');}}
+ var origN=pts.length;
+ (function(){ // extend 33 m past the end, same segment style
+  var a=pts[pts.length-2],b=pts[pts.length-1];
+  var dx=b[0]-a[0],dz=b[1]-a[1],ln=Math.hypot(dx,dz)||1;
+  for(var e=1;e<=6;e++){pts.push([b[0]+dx/ln*11*e,b[1]+dz/ln*11*e]);
+   tags.push(tags[tags.length-1]);}})();
  // passage half-width by place: wide concourses and Chi-ka-ho, narrower
  // Pole Town shop rows, pinching down at the exit stairs. Real relative
  // widths, smoothed so the space breathes as you walk.
@@ -10688,7 +10697,7 @@ function buildCorridor(dense,segTags){
   // twin ceiling light strips, following the width
   (m.st.chikaho?[]:[-0.42,0.42]).forEach(function(f){
    var strip=offsetRibbon(rp,rw.map(function(w){return w*f;}),0.9,
-    idx.map(function(i){return ceilYs[i]-0.35;}),lightMat);
+    idx.map(function(i){return ceilYs[i]-0.07;}),lightMat);
    strip.renderOrder=9;grp.add(strip);});
   for(var j=1;j<idx.length-1;j++){
    var gi2=idx[j],a=pts[idx[j-1]],b=pts[idx[j+1]];
@@ -10722,14 +10731,14 @@ function buildCorridor(dense,segTags){
     band.position.set(px+nx*off,Math.min(ceilYs[gi2]-0.6,DEPTH+3.9),pz+nz*off);band.renderOrder=9;grp.add(band);});
    if(!chk){
    var bar=new THREE.Mesh(new THREE.BoxGeometry(hw*2-2,0.35,1.1),lightMat);
-   bar.position.set(px,ceilYs[gi2]-0.7,pz);bar.rotation.y=ang;bar.renderOrder=9;grp.add(bar);}
+   bar.position.set(px,ceilYs[gi2]-0.19,pz);bar.rotation.y=ang;bar.renderOrder=9;grp.add(bar);}
    if(m.st.shop&&j%2===0){
     var side2=(j%4===0)?1:-1;
-    var blade=new THREE.Mesh(new THREE.PlaneGeometry(1.7,1.05),
+    var blade=new THREE.Mesh(new THREE.PlaneGeometry(1.15,0.72),
      cMat(new THREE.MeshBasicMaterial({
       color:new THREE.Color(m.st.sign[(j>>1)%m.st.sign.length]),
       depthWrite:false,side:THREE.DoubleSide}),0.92));
-    blade.position.set(px+nx*side2*(hw-1.2),DEPTH+3.15,pz+nz*side2*(hw-1.2));
+    blade.position.set(px+nx*side2*(hw-0.35),DEPTH+3.35,pz+nz*side2*(hw-0.35));
     blade.material.depthTest=true;
     blade.rotation.y=ang;blade.renderOrder=10;grp.add(blade);}
    // quiet silhouettes of other walkers, kept to the sides
@@ -10738,7 +10747,7 @@ function buildCorridor(dense,segTags){
     var per=new THREE.Mesh(new THREE.PlaneGeometry(0.55,1.7),personMat);
     per.position.set(px+nx*ps*(hw-2.2),DEPTH+0.85,pz+nz*ps*(hw-2.2));
     per.rotation.y=ang+(ps>0?Math.PI:0);per.renderOrder=9;grp.add(per);}
-   if(j%4===1){
+   if(j%4===1||(m.st.shop&&j%2===1)){
     var segName=S[run.tag]||run.tag;
     var nearSt=null,nearD=1e18;
     STATIONS.forEach(function(st2){var q=N[st2[0]];
@@ -10748,10 +10757,10 @@ function buildCorridor(dense,segTags){
      if(d<nearED){nearED=d;nearEx=S[ex[2]]||ex[2];}});
     var sub=(nearSt||'')+(nearEx?'　'+nearEx:'');
     var gsW=chk?hw*2-1.2:Math.min(5.6,hw*0.8);
-    var gs=new THREE.Mesh(new THREE.PlaneGeometry(gsW,chk?1.15:gsW/6.4),
+    var gs=new THREE.Mesh(new THREE.PlaneGeometry(gsW,chk?1.15:gsW/7.6),
      cMat(new THREE.MeshBasicMaterial({map:chk?chikahoSignTex(dz>0?(L3('大通・すすきの','大通・薄野')):(L3('札幌駅','札幌站')),nearEx||''):guideSignTex(segName,sub,'up'),
       depthWrite:false,side:THREE.FrontSide}),0.96));
-    gs.position.set(px,DEPTH+(chk?3.75:3.05),pz);gs.rotation.y=ang+Math.PI;gs.renderOrder=10;
+    gs.position.set(px,DEPTH+(chk?3.75:3.4),pz);gs.rotation.y=ang+Math.PI;gs.renderOrder=10;
     gs.material.depthTest=true;grp.add(gs);
     var gs2=new THREE.Mesh(gs.geometry,chk?cMat(new THREE.MeshBasicMaterial({
       map:chikahoSignTex(dz>0?(L3('札幌駅','札幌站')):(L3('大通・すすきの','大通・薄野')),nearEx||''),
@@ -10760,15 +10769,15 @@ function buildCorridor(dense,segTags){
     gs2.position.copy(gs.position);gs2.rotation.y=ang;gs2.renderOrder=10;
     grp.add(gs2);
     [-1.9,1.9].forEach(function(off){
-     var rodH=Math.max(0.3,ceilYs[gi2]-(DEPTH+3.68));
+     var rodH=Math.max(0.3,ceilYs[gi2]-(DEPTH+(chk?4.32:3.48)));
      var rod=new THREE.Mesh(new THREE.BoxGeometry(0.09,rodH,0.09),pillarMat);
-     rod.position.set(px+nx*off,DEPTH+3.68+rodH/2,pz+nz*off);rod.renderOrder=9;grp.add(rod);});}
+     rod.position.set(px+nx*off,DEPTH+(chk?4.32:3.48)+rodH/2,pz+nz*off);rod.renderOrder=9;grp.add(rod);});}
   }});
  // stair shaft cover at the exit end: ceiling rises with the stairs
  (function(){
-  var n=pts.length;if(n<3)return;
+  var n=origN;if(n<3)return;
   var m2=styleMats(tags[n-1]);
-  var tail=pts.slice(Math.max(0,n-3));
+  var tail=pts.slice(Math.max(0,n-3),n);
   var hw2=halfW[n-1];
   var cover=offsetRibbon(tail,0,hw2*2+2.4,
    tail.map(function(q,i){return ceilY+(2.2-ceilY)*(i/(tail.length-1));}),m2.ceil,0.45);
@@ -10778,6 +10787,13 @@ function buildCorridor(dense,segTags){
     tail.map(function(q,i){return ceilY+(2.2-ceilY)*(i/(tail.length-1));}),m2.wall);
    w.renderOrder=8;grp.add(w);});
  })();
+ (function(){ // lit end cap far past the exit: passage continues, no black hole
+  var a=pts[pts.length-2],b=pts[pts.length-1];
+  var ang=Math.atan2(b[0]-a[0],b[1]-a[1]);
+  var m2=styleMats(tags[tags.length-1]);
+  var cap=new THREE.Mesh(new THREE.PlaneGeometry(halfW[halfW.length-1]*2+2,4.6),m2.wall);
+  cap.position.set(b[0],DEPTH+2.3,b[1]);cap.rotation.y=ang+Math.PI;
+  cap.renderOrder=8;grp.add(cap);})();
  buildChikahoPlazas(grp,pts,tags);
  buildChikahoExits(grp,pts,tags,halfW);
  buildSapporoConcourse(grp,pts,tags,halfW);
@@ -11172,15 +11188,15 @@ function drawRoute(startKey,dest){
   walk=gw.pts.map(function(q){return [q[0],q[2]];}).concat(gw.dense||dense.slice(gw.cut));
  if(gw&&gw.direct)walk=null;
  if(walk){
- var halo=ribbon(walk,2.0,DEPTH+0.18,new THREE.MeshBasicMaterial({color:0xffffff,
+ var halo=ribbon(walk,1.25,DEPTH+0.18,new THREE.MeshBasicMaterial({color:0xffffff,
   transparent:true,opacity:0.92,depthWrite:false,depthTest:false,side:THREE.DoubleSide}));
  halo.material.userData.baseOpacity=0.92;
  var ugg=ugApply(new THREE.Group());routeGroup.add(ugg);
  halo.renderOrder=9;ugg.add(halo);routeHalo=halo;
- var line=ribbon(walk,1.3,DEPTH+0.28,new THREE.MeshBasicMaterial({color:0xe60012,transparent:true,depthWrite:false,depthTest:false,side:THREE.DoubleSide}));
+ var line=ribbon(walk,0.85,DEPTH+0.28,new THREE.MeshBasicMaterial({color:0xe60012,transparent:true,depthWrite:false,depthTest:false,side:THREE.DoubleSide}));
  line.material.userData.baseOpacity=1;
  line.renderOrder=10;ugg.add(line);routeLine=line;
- ugChev=routeChevrons(walk,55,DEPTH+0.38,1.1,1.9,false);
+ ugChev=routeChevrons(walk,40,DEPTH+0.38,0.7,1.25,false);
  ugChevCount=ugChev.geometry.index?ugChev.geometry.index.count:0;
  ugChev.renderOrder=11;ugg.add(ugChev);
  revealMeshes=[halo,line].map(function(m){
@@ -11842,7 +11858,7 @@ function showRoute(){
   ? L3(exSt.ja+ex.num+'番出口から地上へ','由'+exSt.zh+ex.num+'號出口上地面','Up to street level at '+exSt.en+' Exit '+ex.num)
   : L3(curDest.exJa,curDest.exZh);
  var exSpan=document.createElement('span');
- exSpan.textContent=exitText+' → ';
+ exSpan.textContent=(S['start_'+curStart]||curStart)+' → '+exitText+' → ';
  exSpan.style.cssText='color:#ff9d8f;font-size:15px;font-weight:700';
  big.appendChild(exSpan);
  big.appendChild(document.createTextNode(destNm+'　'+(ex
@@ -12290,7 +12306,7 @@ function animate(){
    // steps before the gate line, walks up at a walking pace, the IC pad
    // lights, the flap doors open, it steps through, and the usual walk
    // takes over just past the gate (the arrow is waiting ahead).
-   var G=tour.gate,WALK0=0.8,WALKD=5.4,S0=-7.5,S1=2.0;
+   var G=tour.gate,WALK0=0.6,WALKD=4.2,S0=-7.5,S1=2.0;
    var INTRO_OUT=0.30,INTRO_BLACK=0.45,INTRO_IN=1.05,INTRO_END=G?WALK0+WALKD:2.0;
    if(tour.introT===undefined)tour.introT=tour.freeze?INTRO_END:0;
    if(tour.introT<INTRO_END){tour.phase='approach';
@@ -12333,7 +12349,7 @@ function animate(){
      applyCam(st0.target,smoothAz(laneAz,2.0),1.565,26);}}
    }else{
    // after the gate walk-through the walk picks up speed gradually
-   if(!tour.freeze){var tsc=1;if(tour.beatPos){tour.followT=(tour.followT||0)+dt;tsc=0.3+0.7*smooth01(tour.followT/2.2);}
+   if(!tour.freeze){var tsc=1;if(tour.beatPos){tour.followT=(tour.followT||0)+dt;tsc=0.55+0.45*smooth01(tour.followT/1.2);}
     tour.t+=dt*tsc;}
    var tf=Math.min(1,tour.t/tour.dur);
    if(tf<FOLLOW_END){tour.phase='follow';
@@ -12367,7 +12383,7 @@ function animate(){
     // #9-11/#13/#15-20). Short walks (Susukino exit 5) and the JR
     // ground-floor start keep the orbit camera: 18 m behind would
     // clamp to the gate lane and fill the screen with the route band.
-    if((tour.underLen>120||tour.esc)&&arc>30)camOverride=behindArrowCam(arc,18);
+    if(tour.underLen>120&&arc>30)camOverride=behindArrowCam(arc,tour.esc?8:18);
     // JR ground-floor start (south hall): eye camera on the centre line,
     // the 26 m orbit camera clipped pillars and the glass wall
     if(tour.gate&&tour.gate.style==='jr'&&!tour.esc&&arc<tour.exitArc)
@@ -12376,7 +12392,7 @@ function animate(){
     // concourse before turning, so the left turn reads as one move
     // (owner 2026-12-11: the turn was not visible at all).
     if(tour.esc&&arc<tour.esc[0]-2){
-     var jrCam=behindArrowCam(arc,7,1.5);
+     var jrCam=behindArrowCam(arc,2.5+4.5*(tour.handT||0),1.5);
      var aheadP=tourPoint(Math.min(tour.total,arc+16)).pos;
      var nearP=tourPoint(Math.min(tour.total,arc+9)).pos;
      var turnF=0.6*smooth01((arc-10)/14)*(1-smooth01((arc-(tour.esc[0]-14))/8));
@@ -12392,12 +12408,12 @@ function animate(){
     if(tour.esc&&arc>tour.esc[0]-8&&arc<tour.esc[1]+12){
      var escRide=smooth01((arc-tour.esc[0])/9); // 0 at mouth, 1 riding
      var escOut=smooth01((arc-(tour.esc[1]+2))/8);
-     var escBack=(20-8*escRide)*(1-escOut)+18*escOut;
+     var escBack=(16-6*escRide)*(1-escOut)+8*escOut;
      camOverride=behindArrowCam(arc,escBack,
-      (2.2-1.05*escRide)*(1-escOut)+1.1*escOut);
-     camOverride.look.x+=1.2*(1-escRide)*(1-escOut); // sign + sculpture
-     camOverride.pos.y+=0.35*escRide*(1-escOut);
-     camOverride.look.y-=0.15*escRide*(1-escOut);
+      (2.7-0.8*escRide)*(1-escOut)+1.4*escOut);
+     camOverride.look.x+=0.4*(1-escRide)*(1-escOut); // sign + sculpture
+     camOverride.pos.y+=0.15*escRide*(1-escOut);
+     camOverride.look.y+=0.3*escRide*(1-escOut);
      tour.fov=58+6*(1-escRide)*(1-escOut);}
    }else if(tf<EXIT_END){tour.phase='exit';
     // Close up on the exit: the arrow rises from underground to the street.
@@ -12409,7 +12425,8 @@ function animate(){
     placeArrow(exitHeadArc);
     if(bigExitLabel)bigExitLabel.fade=Math.max(
      bigExitLabel.fade,smooth01(xf/0.25));
-    corridorTarget=1-xe;
+    corridorTarget=1-0.85*smooth01((xe-0.78)/0.22);
+    if(pulse)pulse.visible=xe>0.85;
     tour.fov=58-6*xe;
     // climb the stairs at eye level, easing up to the oblique
     // above-ground view as the arrow reaches the street
@@ -12425,8 +12442,8 @@ function animate(){
     placeArrow(surfArc);
     // exit sign stays up on the street: look back and it is still there
     if(bigExitLabel)bigExitLabel.fade=0.95;
-    tour.fov=52;
-    corridorTarget=1-smooth01((surfArc-tour.exitArc)/20);
+    tour.fov=52;if(pulse)pulse.visible=true;
+    corridorTarget=0.15*(1-smooth01((surfArc-tour.exitArc)/20));
     camOverride=obliqueCam(surfArc,52,30);
    }else if(tf<ARRIVE_END){tour.phase='arrival';
     // Arrival: push in close on the hotel itself, name readable, one move.
@@ -12494,7 +12511,7 @@ function animate(){
  // still at the start until the arrow is 24 m ahead.
  if(tour&&tour.camPath&&(tour.phase==='follow'||tour.phase==='approach')){
   var pullF=tour.phase==='approach'?0.97*(tour.approachF||0):0.97;
-  var b0=tour.startBack||12,backArc=tour.arc-(b0+(24-b0)*smooth01((tour.arc-(tour.arc0||0))/90));
+  var b0=tour.startBack||12,backArc=tour.arc-(b0+(14-b0)*smooth01((tour.arc-(tour.arc0||0))/90));
   var backPt;
   if(backArc>=0)backPt=camPoint(backArc).pos;
   else{var c0=tour.path[0],c1=tour.path[1]; // straight back out of the gate lane
@@ -12631,7 +12648,7 @@ function animate(){
  if(pulse){
   var walking=tour&&(tour.phase==='approach'||tour.phase==='follow'||
    tour.phase==='exit'||tour.phase==='surface');
-  var ps=walking?0.019 // smaller dart at eye level (screen check: red band too big)
+  var ps=walking?(tour.phase==='exit'?0.008:0.013) // smaller dart at eye level (screen check: red band too big)
    :Math.max(0.055,Math.min(0.60,
      camera.position.distanceTo(pulse.position)*0.0017));
   ps*=1+Math.sin(t*5)*0.05;pulse.scale.set(ps,1,ps);}
