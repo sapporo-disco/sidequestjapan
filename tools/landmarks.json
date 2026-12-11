@@ -202,6 +202,25 @@
    "model": "hand",
    "photos": [],
    "photos_note": "v113 (2026-12-11 Claude): position and size were checked against PLATEAU/OSM; photo source was not recorded"
+  },
+  {
+   "id": "chitosetsuru",
+   "name": "千歳鶴酒ミュージアム",
+   "label": "千歳鶴酒ミュージアム",
+   "label_zh": "千歲鶴酒博物館",
+   "parts": [
+    {
+     "plateau": [
+      1025,
+      -32
+     ]
+    }
+   ],
+   "model": "block",
+   "color": "#d8cbb2",
+   "photos": [
+    "https://nipponseishu.co.jp/chitosetsuru/museum/"
+   ]
   }
  ]
 }

@@ -2380,7 +2380,10 @@ var LM_BUILT={"zepp":{"name":"Zepp Sapporo","model":"hand","cx":100.7,"cz":1066.
 "yomiuri":{"name":"読売北海道ビル（ホテルグレイスリー）","model":"hand","cx":-203.8,"cz":-809,"w":43,"d":39.1,"rot":0.1762,"h":69.8,"parts":[{"poly":[[-186,-832],[-184,-820],[-189,-819],[-186,-805],[-182,-805.5],[-180.5,-796.5],[-185.5,-795.5],[-185,-792.5],[-221.5,-786],[-228,-824.5]],
 "h":69.8,"src":"PLATEAU"}]},
 "gate":{"name":"ザ ゲートホテル（仮）","model":"hand","cx":-46.2,"cz":-712.5,"w":44.8,"d":26.7,"rot":0.1707,"h":46.2,"parts":[{"poly":[[-29,-729],[-27,-729],[-24.5,-712.5],[-23.5,-712.5],[-22.5,-703],[-66,-695.5]],
-"h":46.2,"src":"PLATEAU"}]}};
+"h":46.2,"src":"PLATEAU"}]},
+"chitosetsuru":{"name":"千歳鶴酒ミュージアム","model":"block","cx":1027,"cz":-29.5,"w":35.5,"d":22.6,"rot":0.1816,"h":13.1,"parts":[{"poly":[[1042.5,-43.5],[1045,-28.5],[1018.5,-24],[1019,-16.5],[1011.5,-15.5],[1008,-37.5],[1030,-41.5],[1030.5,-37.5],[1032,-38.5],[1032.5,-42]],
+"h":13.1,"src":"PLATEAU"}],
+"label":"千歳鶴酒ミュージアム","label_zh":"千歲鶴酒博物館","color":"#d8cbb2"}};
 // ==== END LANDMARKS BUILT ====
 function LM(id){var f=LM_BUILT[id];if(!f)throw new Error('landmark "'+id+'" is not in tools/landmarks.json (run node tools/build_landmarks.js)');return f;}
 // point on a built landmark: lx east-west, lz north-south of its centre,
@@ -9333,7 +9336,7 @@ function clampOrbit(){
  // above ground (dist*cos(pol) >= ~8m at the closest range)
  var polMax=cutMode?1.42:(targetDist<300?1.30:1.18);
  orbit.pol=Math.max(0.62,Math.min(polMax,orbit.pol));
- target.x=Math.max(-800,Math.min(950,target.x));
+ target.x=Math.max(-800,Math.min(1080,target.x));
  target.z=Math.max(-1150,Math.min(1950,target.z));
  target.y=Math.max(cutMode?-34:0,Math.min(120,target.y));
 }
