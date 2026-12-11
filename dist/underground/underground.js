@@ -8046,6 +8046,7 @@ var pulse=null,pulsePts=[],pulseLen=0,routeActive=false;
 var revealMeshes=[],surfaceParts=[],tour=null,fadingRoutes=[];
 var shaftPart=null,surfLine=null,surfLineCount=41,surfCase=null,surfCaseCount=0,surfChev=null,surfChevCount=0,surfGhost=null,surfGhostCount=0,ugChev=null,ugChevCount=0,destPinParts=[],destPinMark=[],exitRing=null,bigExitLabel=null,routeHalo=null,routeLine=null;
 var corridorMats=[],corridorFade=0,corridorTarget=0,labelDim=1;
+var escTexs=[]; // escalator step textures, scrolled in animate()
 function smooth01(x){x=Math.max(0,Math.min(1,x));return x*x*x*(x*(x*6-15)+10);}
 // No cuts: the old route fades out while the camera keeps moving.
 function clearRoute(){
@@ -8058,7 +8059,7 @@ function clearRoute(){
   fadingRoutes.push({group:old,t:0});
   routeGroup=new THREE.Group();scene.add(routeGroup);}
  pulse=null;pulsePts=[];routeActive=false;revealMeshes=[];surfaceParts=[];tour=null;gateScene=null;
- shaftPart=null;surfLine=null;surfCase=null;surfChev=null;surfGhost=null;ugChev=null;destPinParts=[];destPinMark=[];exitRing=null;routeHalo=null;routeLine=null;corridorMats=[];corridorTarget=0;}
+ shaftPart=null;surfLine=null;surfCase=null;surfChev=null;surfGhost=null;ugChev=null;destPinParts=[];destPinMark=[];exitRing=null;routeHalo=null;routeLine=null;corridorMats=[];corridorTarget=0;escTexs=[];}
 function subdivide(pts,step){
  var out=[pts[0]];
  for(var i=1;i<pts.length;i++){
@@ -8539,12 +8540,27 @@ function startTour(dense,dest,meters){
    if(dd<bd){bd=dd;best=acc+segL/2;}
    acc+=segL;}
   if(best!==null&&bd<70)gateArcs.push(best+preLen);});
+ // The JR Sapporo escalator down to B1: where the path first drops
+ // from the station floor to underground depth, near the start.
+ var escArc=null;
+ for(var ei=1;ei<path.length;ei++){
+  if(path[ei-1].y>-2&&path[ei].y<DEPTH+2){
+   if(lens[ei-1]<90)escArc=[lens[ei-1],lens[ei]];
+   break;}}
  var warp=[],wAcc=0,WN=480;
  for(var wi=0;wi<=WN;wi++){
   var wa=underLen*wi/WN,w=1;
   gateArcs.forEach(function(ga){var gd=(wa-ga)/60;w+=4.2*Math.exp(-gd*gd);});
   var gs=wa/80,ge=(underLen-wa)/80;
   w+=1.4*Math.exp(-gs*gs)+1.4*Math.exp(-ge*ge);
+  if(escArc){ // pause at the escalator mouth, then ride down slowly:
+   // dwell ~1 s over the last metres before the comb plate and
+   // stretch the 32 m descent from under a second to about 2.5 s
+   var ea0=escArc[0]-4,ea1=escArc[1]-4; // warp arc runs from arc0
+   var sig=function(x){return 1/(1+Math.exp(-x));};
+   w+=4*sig((wa-(ea0-4))/3)*sig(((ea1+2)-wa)/3);
+   var ed=(wa-(ea0-2))/4;w+=24*Math.exp(-ed*ed);
+   var bd=(wa-(ea1+7))/5;w+=11*Math.exp(-bd*bd);} // pause at the foot
   wAcc+=w;warp.push(wAcc);}
  warp=warp.map(function(v){return v/wAcc;});
  // The opening walk through the ticket gate: where the gate line is
@@ -8563,7 +8579,7 @@ function startTour(dense,dest,meters){
   gateInfo=Object.assign({},gsGate,{y:e0.y-0.3,az:Math.atan2(ex,ez),dx:ex,dz:ez,
    lx:e0.x+ex*sg,lz:e0.z+ez*sg,side:side});}
  tour={t:0,dur:Math.max(19,Math.min(34,15+meters/52)),fov:46,path:path,lens:lens,total:total,exitArc:exitArc,exitPos:new THREE.Vector3(np[0],6,np[1]),
-  gateArcs:gateArcs,warp:warp,
+  gateArcs:gateArcs,warp:warp,esc:escArc,
   overviewTarget:ovTarget,overviewAz:ovAz,overviewPol:ovPol,overviewDist:ovDist,phase:'approach',
   camPath:camPath,camLens:cpl.lens,camTotal:cpl.total,
   underLen:underLen,dest:dest,arc:0,reveal:0,skip:null,startBack:startBack,arc0:arc0,gate:gateInfo,
@@ -8741,7 +8757,7 @@ function stnZ(y){return ugZ(-760+(y-770)*0.209);}
 // wall (x=64), the walk heads west out of the lane, turns left (south) down
 // the concourse and, just before the South Exit, takes the escalator on the
 // right down to B1 (Apia side), then on to the subway.
-var JR_PRE_RAW=[[61.4,0.3,-904.9],[57,0.3,-904.9],[53,0.3,-900.5],[53,0.3,-892],[47,0.3,-889.5],[44,0.3,-886.5],[44,DEPTH+0.3,-858.8],[48,DEPTH+0.3,-852],[100,DEPTH+0.3,-852]];
+var JR_PRE_RAW=[[61.4,0.3,-904.9],[57,0.3,-904.9],[53,0.3,-900.5],[53,0.3,-892],[47.5,0.3,-889.5],[44.9,0.3,-886.5],[44.9,DEPTH+0.3,-858.8],[48,DEPTH+0.3,-852],[100,DEPTH+0.3,-852]];
 var JR_PRE=JR_PRE_RAW.map(function(q){return [q[0],q[1],ugZ(q[2])];});
 // Hotels at the station itself (exit = the station): out of the West
 // Gates, down the concourse and out of the South Exit onto the plaza,
@@ -8783,20 +8799,21 @@ function buildJrConcourse(grp0,direct){
   plane(w,2.6,x,1.4,z,0,ry,canvasTex(256,96,function(g){g.fillStyle='#f6ead0';g.fillRect(0,0,256,96);
    g.fillStyle='rgba(120,90,60,0.35)';for(var i=0;i<256;i+=32)g.fillRect(i,0,3,96);}),0.9);
   plane(w,0.75,x,3.2,z,0,ry,sign(w,bg,fg,main,sub));}
- function floorTex(){return canvasTex(512,512,function(g){g.fillStyle='#e6e0d2';g.fillRect(0,0,512,512);
+ function floorTex(){return canvasTex(512,512,function(g){g.fillStyle='#ddc9ab';g.fillRect(0,0,512,512);
   g.strokeStyle='rgba(120,115,100,0.3)';g.lineWidth=1;
   for(var i=0;i<=32;i++){g.beginPath();g.moveTo(i*16,0);g.lineTo(i*16,512);g.stroke();g.beginPath();g.moveTo(0,i*16);g.lineTo(512,i*16);g.stroke();}
   g.strokeStyle='#4d5056';g.lineWidth=14;[-256,0,256].forEach(function(o){g.beginPath();g.moveTo(o,512);g.lineTo(o+512,0);g.stroke();});});}
  // floors: concourse strip and the south hall
  plane(XE-X0,ZH-Z0,(X0+XE)/2,0.05,(Z0+ZH)/2,-Math.PI/2,0,floorTex(),0.98).renderOrder=6;
- plane(X1-X0,Z1-ZH,(X0+X1)/2,0.05,(ZH+Z1)/2,-Math.PI/2,0,floorTex(),0.98).renderOrder=6;
+ plane(40.5-X0,Z1-ZH,(X0+40.5)/2,0.05,(ZH+Z1)/2,-Math.PI/2,0,floorTex(),0.98).renderOrder=6;
+ plane(X1-50.9,Z1-ZH,(50.9+X1)/2,0.05,(ZH+Z1)/2,-Math.PI/2,0,floorTex(),0.98).renderOrder=6;
  plane(6,7,67,0.05,-889.5,-Math.PI/2,0,floorTex(),0.98).renderOrder=6; // the cut corner
  // ceilings: white panels with light lines over the strip, steel and glass over the atrium
  plane(XE-X0,ZH-Z0,(X0+XE)/2,H,(Z0+ZH)/2,Math.PI/2,0,canvasTex(256,256,function(g){
   g.fillStyle='#eceae4';g.fillRect(0,0,256,256);g.fillStyle='#fffbea';[42,128,214].forEach(function(x){g.fillRect(x-4,0,8,256);});
   g.fillStyle='rgba(0,0,0,0.08)';for(var y=0;y<256;y+=32)g.fillRect(0,y,256,2);}),0.95);
  plane(X1-X0,Z1-ZH,(X0+X1)/2,HA,(ZH+Z1)/2,Math.PI/2,0,canvasTex(512,128,function(g){
-  g.fillStyle='#c9dbe6';g.fillRect(0,0,512,128);g.strokeStyle='#5d636b';g.lineWidth=5;
+  g.fillStyle='#f0eee8';g.fillRect(0,0,512,128);g.strokeStyle='#a8adb2';g.lineWidth=5;
   for(var x=0;x<=512;x+=32){g.beginPath();g.moveTo(x,0);g.lineTo(x,128);g.stroke();}
   g.lineWidth=3;for(x=0;x<512;x+=32){g.beginPath();g.moveTo(x,0);g.lineTo(x+32,128);g.stroke();}
   g.lineWidth=6;g.beginPath();g.moveTo(0,64);g.lineTo(512,64);g.stroke();}),0.9);
@@ -8871,38 +8888,240 @@ function buildJrConcourse(grp0,direct){
  for(var gx=X0+1.5;gx<X1;gx+=3)box(0.18,HA,0.18,gx,HA/2,Z1-0.15,steel,9);
  [2.8,HA-1.6].forEach(function(y){box(X1-X0,0.16,0.2,(X0+X1)/2,y,Z1-0.15,steel,9);});
  for(gx=X0+1.5;gx<X1-3;gx+=3){var tr=box(0.08,1.9,0.08,gx+1.5,HA-0.85,Z1-0.2,steel,9);tr.rotation.z=((gx-X0)/3)%2?0.9:-0.9;}
+ box(X1-X0,2.3,0.18,(X0+X1)/2,5.55,Z1-0.3,M(0x9aa0a3,0.97),8); // grey panel band
+ for(var px=X0+3;px<X1;px+=4.5)box(0.07,2.3,0.05,px,5.55,Z1-0.42,M(0x7d8387,0.97),8);
  box(8,2.6,0.12,53,1.3,Z1-0.25,M(0x9fb4c4,0.45),9); // the doors
  plane(9,1.0,53,3.6,Z1-0.4,0,Math.PI,sign(9,'#f2d21b','#1d1d1d',L3('南口　大通公園・すすきの方面','南口　大通公園・薄野方向'),'South Exit'));
 
  // the white stone sculpture at the Daimaru corner (famous meeting point)
- var sh=new THREE.Shape();sh.moveTo(0.25,0);sh.lineTo(4.45,0);
- sh.splineThru([new THREE.Vector2(4.7,0.9),new THREE.Vector2(4.6,2.4),new THREE.Vector2(4.15,3.25),new THREE.Vector2(3.45,3.45),
-  new THREE.Vector2(2.6,3.15),new THREE.Vector2(1.55,2.35),new THREE.Vector2(0.55,1.55),new THREE.Vector2(0.05,0.85),new THREE.Vector2(0.25,0)]);
- var hole=new THREE.Path();hole.absellipse(2.95,1.8,0.85,0.72,0,Math.PI*2,false,0);sh.holes.push(hole);
- var og=new THREE.ExtrudeGeometry(sh,{depth:0.8,bevelEnabled:true,bevelThickness:0.3,bevelSize:0.28,bevelSegments:3,curveSegments:18});
- og.translate(-2.35,0,-0.4);
- shaded(og,0xf2f0ea,0.98,9,50,0.02,-876.5);
- plane(4.6,0.6,50,4.4,-876.5,0,Math.PI,sign(4.6,'#2a2622','#f4ecd8',L3('白いオブジェ「妙夢」','白色雕塑「妙夢」'),'Meeting point'),0.9);
- // escalator down to B1 (Apia side): on the right just before the South Exit
- var top=[44,0,-886.5],bot=[44,DEPTH,-858.8];
+ var og=new THREE.TorusGeometry(1.55,0.78,14,28);
+ [shaded(og,0xd8cfbc,0.98,9,55,1.85,-880,0.35,1.25,1.05,0.62),
+  shaded(new THREE.SphereGeometry(1.15,16,12),0xd8cfbc,0.98,9,55,0.35,-880,0,1.7,0.42,0.8)]
+  .forEach(function(m){m.material.side=THREE.FrontSide;m.material.depthTest=true;});
+ plane(4.2,0.55,55,3.8,-880,0,Math.PI,sign(4.2,'#2a2622','#f4ecd8',L3('白いオブジェ「妙夢」','白色雕塑「妙夢」'),'Meeting point'),0.9);
+ // curved balconies with glass rails, two layers over the east hall
+ [4.3,7.3].forEach(function(by){
+  for(var bk=0;bk<5;bk++){
+   var bx2=74+bk*8.4,bz2=-884.6+Math.sin(bk/4*Math.PI)*2.6;
+   var brot=Math.cos(bk/4*Math.PI)*0.30;
+   var slab=box(8.8,0.38,2.6,bx2,by,bz2,M(0xf4f2ec,0.97),8);slab.rotation.y=brot;
+   var rail=box(8.8,1.05,0.07,bx2,by+0.72,bz2+1.28,M(0xcfe2ec,0.38),9);rail.rotation.y=brot;
+   var lip=box(8.8,0.09,0.14,bx2,by+1.28,bz2+1.28,M(0x9aa0a3,0.95),9);lip.rotation.y=brot;}});
+ // escalator down to B1 (Apia side): on the right just before the South
+ // Exit, past the white sculpture, under the black sign (owner photos).
+ // Built as a real escalator: separate grooved steps with yellow
+ // demarcation edges scrolling downward, black handrail belts with
+ // return curves, glass balustrades, comb plates at both landings.
+ var top=[44.9,0,-886.5],bot=[44.9,DEPTH,-858.8];
  var run=Math.hypot(bot[2]-top[2],bot[1]-top[1]),ang=Math.atan2(top[1]-bot[1],bot[2]-top[2]);
- [-1.3,1.3].forEach(function(o){
-  var e=box(1.2,0.6,run,top[0]+o,(top[1]+bot[1])/2-0.2,(top[2]+bot[2])/2,M(0x7c7f84),9);e.rotation.x=ang;
-  var r=box(0.15,0.9,run,top[0]+o+(o>0?0.7:-0.7),(top[1]+bot[1])/2+0.6,(top[2]+bot[2])/2,M(0x2d2f33),9);r.rotation.x=ang;});
- box(5.2,0.1,6,top[0],0.06,top[2]+3,M(0x202226),8); // floor opening
- [-2.7,2.7].forEach(function(o){box(0.08,1.1,6,top[0]+o,0.55,top[2]+3,M(0xbfdcea,0.35),9);}); // glass balustrades
- // black sign over it, as at the station: ↓ 地下鉄 南北線・東豊線 エスタ アピア ↓
- plane(10,0.95,47,5.25,ZH-0.4,0,Math.PI,canvasTex(1024,92,function(g){g.fillStyle='#111';g.fillRect(0,0,1024,92);
-  g.fillStyle='#fff';g.font='800 50px sans-serif';g.textAlign='center';
-  g.fillText('↓  '+(L3('地下鉄 南北線・東豊線　エスタ　アピア','地鐵 南北線・東豐線　ESTA　APIA'))+'  ↓',512,62,1000);}));
- // B1 below: a short passage (Apia side) from the escalator foot to the subway
- var y1=DEPTH,bw=M(0xd9d3c6,0.85);
- plane(10,10,46,y1+0.04,-855,-Math.PI/2,0,floorTex(),0.95).renderOrder=6;
- plane(56,6,74,y1+0.04,-852,-Math.PI/2,0,floorTex(),0.95).renderOrder=6;
- box(52,3.2,0.25,76,y1+1.6,-855,bw,7);box(56,3.2,0.25,74,y1+1.6,-849,bw,7);
- plane(56,6,74,y1+3.2,-852,Math.PI/2,0,canvasTex(256,64,function(g){g.fillStyle='#efe9dc';g.fillRect(0,0,256,64);
-  g.fillStyle='#fff8e0';for(var x=8;x<256;x+=32)g.fillRect(x,26,16,12);}),0.9);
- plane(8,0.8,56,2.7,-852,0,-Math.PI/2,sign(8,'#1c2a3a','#ffffff',L3('地下鉄 南北線 さっぽろ駅・アピア','地鐵 南北線 札幌站・APIA'),'Subway Namboku Line','↑'));
+ var midY=(top[1]+bot[1])/2,midZ=(top[2]+bot[2])/2;
+ var LANES=[42.2,44.9,47.6],DIVS=[40.85,43.55,46.25,48.95];
+ // truss / side skirts under the steps
+ DIVS.forEach(function(dx){
+  var sk=box(0.18,0.85,run,dx,midY-0.25,midZ,M(0x6d7076),9);sk.rotation.x=ang;
+  var dk=box(0.42,0.09,run+0.6,dx,midY+0.30,midZ,M(0x83868a),9);dk.rotation.x=ang;});
+ var belly=box(8.0,0.35,run,top[0],midY-0.55,midZ,M(0x55585e),8);belly.rotation.x=ang;
+ // steps: flat treads, grooved texture, yellow edges, scrolling down.
+ // One InstancedMesh for all three lanes (180 steps, one draw call).
+ var stepTex=canvasTex(256,64,function(g){
+  g.fillStyle='#45484b';g.fillRect(0,0,256,64);
+  g.fillStyle='rgba(190,195,200,0.35)';
+  for(var gx=14;gx<242;gx+=9)g.fillRect(gx,0,3,64); // tread grooves
+  g.fillStyle='#f2c41c';g.fillRect(0,0,9,64);g.fillRect(247,0,9,64); // side demarcation
+  g.fillRect(0,56,256,8);}); // yellow front edge
+ stepTex.wrapS=stepTex.wrapT=THREE.RepeatWrapping;escTexs.push(stepTex);
+ var stepMat=cMat(new THREE.MeshBasicMaterial({map:stepTex,depthWrite:false,side:THREE.DoubleSide}),0.98);
+ var NST=60,steps=new THREE.InstancedMesh(
+  new THREE.BoxGeometry(2.25,0.27,0.52),stepMat,NST*LANES.length);
+ var dummy=new THREE.Object3D(),sIdx=0;
+ LANES.forEach(function(lx){
+  for(var si2=0;si2<NST;si2++){
+   var sf2=si2/(NST-1);
+   dummy.position.set(lx,top[1]+(bot[1]-top[1])*sf2-0.10,
+    top[2]+(bot[2]-top[2])*sf2);
+   dummy.rotation.set(0,0,0);dummy.updateMatrix();
+   steps.setMatrixAt(sIdx++,dummy.matrix);}});
+ steps.renderOrder=9;grp.add(steps);
+ // glass balustrades + black handrail belts + newel housings
+ DIVS.forEach(function(dx){
+  var gl=box(0.06,0.82,run-1.5,dx,midY+0.78,midZ,M(0xbfdcea,0.32),9);gl.rotation.x=ang;
+  var hr=box(0.15,0.08,run+1.6,dx,midY+1.24,midZ,M(0x1c1d1f),10);hr.rotation.x=ang;
+  [[top[1],top[2]-1.35,-1],[bot[1],bot[2]+1.35,1]].forEach(function(e){
+   var nw=new THREE.Mesh(new THREE.CylinderGeometry(0.30,0.35,0.98,14),
+    cMat(new THREE.MeshBasicMaterial({color:0xa9adb2,depthWrite:false,side:THREE.DoubleSide}),0.97));
+   nw.position.set(dx,e[0]+0.49,e[1]);nw.renderOrder=9;grp.add(nw);
+   var cap=box(0.16,0.08,1.15,dx,e[0]+1.02,e[1]-e[2]*0.42,M(0x1c1d1f),10);
+   cap.rotation.x=e[2]*0.62;});}); // handrail return into the newel
+ // comb plates + yellow caution lines at both landings, flush with floor
+ var combTex=canvasTex(256,64,function(g){
+  g.fillStyle='#b5b8bb';g.fillRect(0,0,256,64);
+  g.fillStyle='rgba(50,52,56,0.7)';
+  for(var cx=6;cx<256;cx+=10)g.fillRect(cx,0,4,64);});
+ LANES.forEach(function(lx){
+  plane(2.5,1.7,lx,0.07,top[2]-1.15,-Math.PI/2,0,combTex,0.98).renderOrder=8;
+  plane(2.5,1.7,lx,DEPTH+0.07,bot[2]+1.15,-Math.PI/2,0,combTex,0.98).renderOrder=8;});
+ box(8.6,0.03,0.14,top[0],0.08,top[2]-1.95,M(0xf2c41c),8);
+ box(8.6,0.03,0.14,bot[0],DEPTH+0.08,bot[2]+1.95,M(0xf2c41c),8);
+ // tactile paving strip leading to the mouth (reference photo)
+ var tactTex=canvasTex(64,64,function(g){g.fillStyle='#e8c832';g.fillRect(0,0,64,64);
+  g.fillStyle='rgba(120,90,0,0.55)';
+  for(var ty=8;ty<64;ty+=16)for(var tx=8;tx<64;tx+=16){
+   g.beginPath();g.arc(tx,ty,4.5,0,7);g.fill();}});
+ tactTex.wrapS=tactTex.wrapT=THREE.RepeatWrapping;tactTex.repeat.set(1,14);
+ plane(0.45,7,43.2,0.065,top[2]-5.2,-Math.PI/2,0,tactTex,0.95).renderOrder=7;
+ // shaft walls either side of the escalator bank (warm white panels)
+ [40.15,51.25].forEach(function(wx){
+  box(0.2,17.5,31,wx,-8.2,-872.5,M(0xece5d8,0.97),7);
+  for(var wp=0;wp<6;wp++)box(0.06,17.5,0.08,wx+(wx<45?0.13:-0.13),-8.2,-885+wp*5.2,M(0xcfc6b4,0.97),7);});
+ var shaftCeil=box(11.2,0.15,19,45.7,midY+1.4,-868.5,M(0xf0ece2,0.97),7);
+ shaftCeil.rotation.x=ang;
+ // staircase beside the escalators, descending the same way
+ for(var qi=0;qi<40;qi++){
+  var qf=qi/39;
+  box(1.5,0.24,0.78,50.05,top[1]+(bot[1]-top[1])*qf-0.12,
+   top[2]+(bot[2]-top[2])*qf,M(0x8f9296),9);}
+ var qrail=box(0.07,0.75,run-1,50.85,midY+0.7,midZ,M(0xbfdcea,0.32),9);qrail.rotation.x=ang;
+ var qhr=box(0.13,0.07,run+0.8,50.85,midY+1.15,midZ,M(0x1c1d1f),10);qhr.rotation.x=ang;
+ // the opening in the wall: grey header band + side pillars, black sign
+ // over it as at the station: ↓ 地下鉄 南北線・東豊線 エスタ アピア ↓
+ box(12.5,2.7,0.35,46,4.95,ZH-0.55,M(0x9aa0a3,0.97),8);
+ for(var hx=40.6;hx<52;hx+=2.85)box(0.07,2.7,0.06,hx,4.95,ZH-0.75,M(0x7d8387,0.97),8);
+ box(0.55,3.6,0.55,40.55,1.8,ZH-0.55,M(0x8b9094,0.97),8);
+ box(0.55,3.6,0.55,51.45,1.8,ZH-0.55,M(0x8b9094,0.97),8);
+ plane(8.8,0.95,46,4.15,ZH-0.78,0,Math.PI,canvasTex(1400,132,function(g){
+  g.fillStyle='#111';g.fillRect(0,0,1400,132);
+  // escalator pictogram at the left end
+  g.strokeStyle='#fff';g.lineWidth=7;g.beginPath();
+  g.moveTo(36,96);g.lineTo(72,96);g.lineTo(72,72);g.lineTo(104,72);
+  g.lineTo(104,48);g.lineTo(140,48);g.stroke();
+  g.fillStyle='#fff';g.beginPath();g.arc(96,34,11,0,7);g.fill();
+  g.fillRect(88,44,15,34);
+  g.font='800 62px sans-serif';g.textAlign='center';
+  g.fillText('↓  '+(L3('地下鉄 南北線・東豊線　アピア','地鐵 南北線・東豐線　APIA'))+'  ↓',790,86,1180);})).material.side=THREE.FrontSide;
+ // yellow information board just inside the opening (owner photos)
+ plane(2.2,1.6,51.45,1.7,-887.0,0,Math.PI,canvasTex(512,288,function(g){
+  g.fillStyle='#f7d117';g.fillRect(0,0,512,288);
+  g.fillStyle='#1a1a1a';g.textAlign='center';
+  g.font='800 54px sans-serif';
+  g.fillText(L3('地下鉄・アピア','地鐵・APIA'),256,84);
+  g.font='700 34px sans-serif';
+  g.fillText(L3('南北線・東豊線','南北線・東豐線'),256,150);
+  g.font='800 64px sans-serif';g.fillText('↓',256,238);})).material.side=THREE.FrontSide;
+ // B1 below: West Avenue at the escalator foot, then the Apia passage
+ // east to the subway concourse (floor plan from the owner: West Avenue
+ // runs north-south at the west end, Daimaru to the left, subway/Apia
+ // ahead; shop units line both sides). No invented shop names: lit
+ // glass fronts with plain sign bands, APIA only where the plan says so.
+ var y1=DEPTH,bw=M(0xe3dac8,0.92);
+ plane(16,14,46,y1+0.04,-852,-Math.PI/2,0,floorTex(),0.98).renderOrder=6;
+ plane(56,9,74,y1+0.04,-852,-Math.PI/2,0,floorTex(),0.98).renderOrder=6;
+ // ceiling with rows of lights
+ plane(62,10,71,y1+4.15,-852,Math.PI/2,0,canvasTex(512,128,function(g){
+  g.fillStyle='#efe9dc';g.fillRect(0,0,512,128);
+  g.fillStyle='#fff6da';
+  [26,64,102].forEach(function(ly){g.fillRect(0,ly-7,512,14);});
+  g.strokeStyle='rgba(120,115,100,0.35)';
+  for(var lx=0;lx<=512;lx+=64){g.beginPath();g.moveTo(lx,0);g.lineTo(lx,128);g.stroke();}}),0.95).renderOrder=6;
+ // walls behind the shopfronts
+ box(56,4.15,0.25,74,y1+2.07,-856.6,bw,7);
+ box(56,4.15,0.25,74,y1+2.07,-847.4,bw,7);
+ box(0.25,4.15,10,39.5,y1+2.07,-852,bw,7); // west end (Daimaru side)
+ // shopfronts: lit glass + plain sign band, both sides
+ var shopGlass=canvasTex(256,128,function(g){
+  var gr=g.createLinearGradient(0,0,0,128);
+  gr.addColorStop(0,'#f7ecd2');gr.addColorStop(1,'#d9c9a8');
+  g.fillStyle=gr;g.fillRect(0,0,256,128);
+  g.fillStyle='rgba(90,75,55,0.5)';
+  for(var mx=0;mx<=256;mx+=42)g.fillRect(mx,0,4,128);
+  g.fillStyle='rgba(255,255,255,0.35)';g.fillRect(0,10,256,16);});
+ var bandCols=['#2e4a5a','#6b3a2a','#3a5a44','#54486b','#71563a','#33505e'];
+ function b1shop(x,z,ry,w,ci,label){
+  plane(w,2.15,x,y1+1.12,z,0,ry,shopGlass,0.92);
+  plane(w,0.62,x,y1+2.62,z,0,ry,canvasTex(512,64,function(g){
+   g.fillStyle=bandCols[ci%bandCols.length];g.fillRect(0,0,512,64);
+   if(label){g.fillStyle='#fff';g.font='700 34px sans-serif';
+    g.textAlign='center';g.fillText(label,256,44);}}),0.95);}
+ var shopX=[58,66,74,82,90,97];
+ shopX.forEach(function(x,k){
+  b1shop(x,-856.42,0,7.4,k,k===2?'APIA':'');
+  if(k!==0)b1shop(x,-847.58,Math.PI,7.4,k+3,k===4?'APIA':'');});
+ // advertisement pillars in the passage (APIA reference photo)
+ [[64,-848.7],[84,-855.3]].forEach(function(pp,k){
+  var pil=new THREE.Mesh(new THREE.CylinderGeometry(0.55,0.55,2.9,16),
+   cMat(new THREE.MeshBasicMaterial({map:canvasTex(256,256,function(g){
+    g.fillStyle=k?'#274b63':'#7a3b2e';g.fillRect(0,0,256,256);
+    g.fillStyle='#f4ecd8';g.fillRect(28,36,200,120);
+    g.fillStyle='#fff';g.font='800 44px sans-serif';g.textAlign='center';
+    g.fillText('APIA',128,222);}),depthWrite:false,side:THREE.DoubleSide}),0.95));
+  pil.position.set(pp[0],y1+1.45,pp[1]);pil.renderOrder=8;grp.add(pil);});
+ // hanging signs: West Avenue at the foot, directions along the passage
+ function hangSign(x,z,ry,main,sub){
+  box(0.08,0.5,0.08,x-2.6,y1+3.2,z,M(0x55585e),8);
+  box(0.08,0.5,0.08,x+2.6,y1+3.2,z,M(0x55585e),8);
+  plane(5.4,0.75,x,y1+3.05,z,0,ry,canvasTex(1024,136,function(g){
+   g.fillStyle='#14161a';g.fillRect(0,0,1024,136);
+   g.fillStyle='#fff';g.textAlign='center';
+   g.font='800 52px sans-serif';g.fillText(main,512,62,980);
+   g.font='600 30px sans-serif';g.fillStyle='#c8ccd2';
+   g.fillText(sub,512,112,980);})).material.side=THREE.FrontSide;}
+ hangSign(51,-852,-Math.PI/2,L3('ウエストアベニュー','West Avenue'),'WEST AVENUE');
+ hangSign(70,-852,-Math.PI/2,
+  L3('↓ 地下鉄 南北線・東豊線　→ アピア','↓ 地鐵 南北線・東豐線　→ APIA'),
+  L3('← 大丸','← 大丸'));
+ // sign facing the descending camera at the foot of the escalators
+ plane(7.5,1.0,44.9,y1+2.8,-846.9,0,Math.PI,canvasTex(1024,136,function(g){
+  g.fillStyle='#14161a';g.fillRect(0,0,1024,136);
+  g.fillStyle='#fff';g.textAlign='center';
+  g.font='800 50px sans-serif';
+  g.fillText(L3('ウエストアベニュー　地下鉄 南北線・アピア','West Avenue　地鐵 南北線・APIA'),512,64,980);
+  g.font='600 30px sans-serif';g.fillStyle='#c8ccd2';
+  g.fillText('WEST AVENUE / APIA',512,112);})).material.side=THREE.FrontSide;
+ plane(8,0.8,94,y1+2.7,-852,0,-Math.PI/2,sign(8,'#1c2a3a','#ffffff',L3('地下鉄 南北線 さっぽろ駅','地鐵 南北線 札幌站'),'Subway Namboku Line','↓'));
+ // tall white wall over the doors with the blue APIA logo (orange dot)
+ box(17,18,0.3,46,-7,-846.75,M(0xf2efe9,0.97),7);
+ plane(6.4,1.3,46,y1+5.6,-847.0,0,Math.PI,canvasTex(640,128,function(g){
+  g.fillStyle='#f6f4ef';g.fillRect(0,0,640,128);
+  g.strokeStyle='rgba(120,125,130,0.5)';g.lineWidth=2;
+  for(var ly=14;ly<128;ly+=14){g.beginPath();g.moveTo(0,ly);g.lineTo(640,ly);g.stroke();}
+  g.fillStyle='#2b3a8f';g.font='700 84px Georgia,serif';g.textAlign='center';
+  g.fillText('APIA',320,96);
+  g.fillStyle='#e8821e';g.beginPath();g.arc(368,26,9,0,7);g.fill();})).material.side=THREE.FrontSide;
+ // glass doors across the south side at the foot (owner video), with
+ // the black Toho / Namboku signs over them
+ for(var di=0;di<5;di++){
+  var dx2=41.5+di*2.9;
+  box(2.7,2.5,0.08,dx2,y1+1.25,-847.35,M(0xcfe0ea,0.35),8);
+  box(0.09,2.5,0.12,dx2-1.35,y1+1.25,-847.35,M(0x8e949b,0.95),8);
+  box(0.5,0.07,0.07,dx2+0.9,y1+1.05,-847.45,M(0x55585e),8);}
+ plane(6.2,0.8,43.6,y1+2.95,-847.5,0,Math.PI,canvasTex(1024,132,function(g){
+  g.fillStyle='#14161a';g.fillRect(0,0,1024,132);
+  g.fillStyle='#fff';g.textAlign='center';g.font='800 54px sans-serif';
+  g.fillText(L3('← 地下鉄東豊線','← 地鐵東豐線'),512,86);})).material.side=THREE.FrontSide;
+ plane(6.2,0.8,50.2,y1+2.95,-847.5,0,Math.PI,canvasTex(1024,132,function(g){
+  g.fillStyle='#14161a';g.fillRect(0,0,1024,132);
+  g.fillStyle='#fff';g.textAlign='center';g.font='800 54px sans-serif';
+  g.fillText(L3('地下鉄南北線 ↓','地鐵南北線 ↓'),512,86);})).material.side=THREE.FrontSide;
+ // tactile paving from the comb plate to the doors and east along B1
+ var tact2=canvasTex(64,64,function(g){g.fillStyle='#e8c832';g.fillRect(0,0,64,64);
+  g.fillStyle='rgba(120,90,0,0.55)';
+  for(var ty2=8;ty2<64;ty2+=16)for(var tx2=8;tx2<64;tx2+=16){
+   g.beginPath();g.arc(tx2,ty2,4.5,0,7);g.fill();}});
+ tact2.wrapS=tact2.wrapT=THREE.RepeatWrapping;tact2.repeat.set(1,16);
+ plane(0.45,8,44.9,y1+0.065,-852.5,-Math.PI/2,0,tact2,0.95).renderOrder=7;
+ var tact3=tact2.clone();tact3.repeat.set(40,1);tact3.needsUpdate=true;
+ plane(22,0.45,56,y1+0.065,-848.6,-Math.PI/2,0,tact3,0.95).renderOrder=7;
+ // round bench, pillar and pink information board beyond the glass
+ var bench=new THREE.Mesh(new THREE.CylinderGeometry(1.5,1.5,0.45,20),
+  cMat(new THREE.MeshBasicMaterial({color:0xb9a888,depthWrite:false,side:THREE.DoubleSide}),0.95));
+ bench.position.set(47,y1+0.23,-845.2);bench.renderOrder=8;grp.add(bench);
+ var bpil=new THREE.Mesh(new THREE.CylinderGeometry(0.5,0.5,3.4,16),
+  cMat(new THREE.MeshBasicMaterial({color:0xd8d2c4,depthWrite:false,side:THREE.DoubleSide}),0.95));
+ bpil.position.set(52.5,y1+1.7,-845.2);bpil.renderOrder=8;grp.add(bpil);
+ plane(2.2,2.4,55.5,y1+1.5,-845.4,0,Math.PI,canvasTex(256,288,function(g){
+  g.fillStyle='#e58bb0';g.fillRect(0,0,256,288);
+  g.fillStyle='#fff';g.fillRect(18,18,220,60);
+  g.fillStyle='rgba(255,255,255,0.85)';
+  for(var ry2=100;ry2<260;ry2+=26)g.fillRect(18,ry2,220,14);}),0.95);
  // red route line on the station floor and the escalator
  // (hall-frame points: the hall group is already shifted, so the raw
  // numbers are used; the remapped ones put the line 75 m north of the hall)
@@ -11540,15 +11759,15 @@ function animate(){
   // the camera walks the route itself behind the arrow at eye level,
   // so it cannot swing through a ceiling, wall or building the way
   // an orbit camera pulled back from the arrow head did.
-  function behindArrowCam(arc,backDist){
-   var back=tourPoint(Math.max(0,arc-(backDist||16)));
+  function behindArrowCam(arc,backDist,lookUp){
+   var back=camPoint(Math.max(0,arc-(backDist||16)));
    var pos=back.pos.clone();pos.y=back.pos.y+1.4; // eye level
    var head=tourPoint(arc);
    var ahead=tourPoint(Math.min(tour.total,arc+9));
    var look=head.pos.clone();
    look.x+=(ahead.pos.x-head.pos.x)*0.6;
    look.z+=(ahead.pos.z-head.pos.z)*0.6;
-   look.y=head.pos.y+1.1;
+   look.y=head.pos.y+(lookUp===undefined?1.1:lookUp);
    return{pos:pos,look:look};}
   // Above ground the camera leaves walking eye level and watches
   // from斜め上 (obliquely above, behind the arrow along the road):
@@ -11693,6 +11912,19 @@ function animate(){
     // ground-floor start keep the orbit camera: 18 m behind would
     // clamp to the gate lane and fill the screen with the route band.
     if(tour.underLen>120&&arc>30)camOverride=behindArrowCam(arc,18);
+    // On the JR escalator, ride close behind the arrow and look down
+    // the steps: handrails, yellow step edges and the black sign over
+    // the mouth stay in frame instead of a fast drop through the floor.
+    if(tour.esc&&arc>tour.esc[0]-18&&arc<tour.esc[1]+12){
+     var escRide=smooth01((arc-tour.esc[0])/9); // 0 at mouth, 1 riding
+     var escOut=smooth01((arc-(tour.esc[1]+2))/8);
+     var escBack=(20-8*escRide)*(1-escOut)+18*escOut;
+     camOverride=behindArrowCam(arc,escBack,
+      (1.9-1.35*escRide)*(1-escOut)+1.1*escOut);
+     camOverride.look.x+=1.2*(1-escRide)*(1-escOut); // sign + sculpture
+     camOverride.pos.y+=0.85*escRide*(1-escOut);
+     camOverride.look.y-=0.45*escRide*(1-escOut);
+     tour.fov=58+6*(1-escRide)*(1-escOut);}
    }else if(tf<EXIT_END){tour.phase='exit';
     // Close up on the exit: the arrow rises from underground to the street.
     var xf=(tf-FOLLOW_END)/(EXIT_END-FOLLOW_END);
@@ -11913,6 +12145,7 @@ function animate(){
    :Math.max(0.055,Math.min(0.60,
      camera.position.distanceTo(pulse.position)*0.0017));
   ps*=1+Math.sin(t*5)*0.05;pulse.scale.set(ps,1,ps);}
+ escTexs.forEach(function(tx){tx.offset.y=(tx.offset.y-dt*0.9)%1;});
  renderer.render(scene,camera);
  updateLabels();
  if(qp.get('debug')){
