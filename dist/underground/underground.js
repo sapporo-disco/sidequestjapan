@@ -8224,7 +8224,11 @@ function gateStart(dense,from){
   var j=join(exitP);if(!j)return null;
   var pts=[[lane[0],DEPTH+0.3,lane[1]],[exitP[0],DEPTH+0.3,exitP[1]]];
   if(Math.hypot(j.q[0]-dense[j.cut][0],j.q[1]-dense[j.cut][1])>0.5)pts.push([j.q[0],DEPTH+0.3,j.q[1]]);
-  if(j.cut>dense.length-2)return null;
+  // a short walk ending just past the gate (Susukino exit 5 / COCONO):
+  // the join point is the route end itself, so hand over there instead
+  // of giving up on the gate scene
+  if(j.cut>dense.length-2)return{pts:pts,cut:0,dense:[exitP,dense[dense.length-1]],
+   back:back,d:j.d,gate:gate};
   return{pts:pts,cut:j.cut,back:back,d:j.d,gate:gate};}
  var p;
  if(from==='susukino'){
@@ -8233,12 +8237,20 @@ function gateStart(dense,from){
   // COCONO SUSUKINO B2 direct, and the south-side exits) leave the
   // gate southward instead of starting on the Pole Town side.
   p=N.susukino;
+  // Official station map (Sapporo City Transportation Bureau): three
+  // gate rows - the main (south) gate on B1 south, and north gates on
+  // the east (Makomanai-bound) and west (Asabu-bound) sides. Walks to
+  // Pole Town / exits 1-4 leave by a north gate; walks ending south
+  // (exit 5 / COCONO SUSUKINO B2 direct, south-side exits) leave by
+  // the south gate. Positions are schematic, as elsewhere underground.
   var southbound=dense[dense.length-1][1]>p[1]+29;
-  var sN={style:'subway',wallCol:0x8b5e45,roundPil:true,name:'すすきの駅 改札口',nameEn:'Susukino, Ticket Gate',badges:[['N08','#2e9e5e']]};
+  var sN={style:'subway',wallCol:0x8b5e45,roundPil:true,badges:[['N08','#2e9e5e']]};
   if(southbound)return lead([p[0]+0.75,p[1]+31.2],[p[0]+0.75,p[1]+40],5,Object.assign({p:[p[0]+0.75,p[1]+33],d:[0,1],
+   name:'すすきの駅 南改札口',nameEn:'Susukino, South Ticket Gate',
    exitA:'5番出口 COCONO SUSUKINO',exitB:'Exit 5'},sN));
-  return lead([p[0]+0.75,p[1]+31.2],[p[0]+0.75,p[1]+22],5,Object.assign({p:[p[0]+0.75,p[1]+29],d:[0,-1],
-   exitA:'出口 1〜5・ポールタウン',exitB:'Exits 1-5 / Pole Town'},sN));}
+  return lead([p[0]+0.75,p[1]-15.8],[p[0]+0.75,p[1]-25],5,Object.assign({p:[p[0]+0.75,p[1]-18],d:[0,-1],
+   name:'すすきの駅 北改札口',nameEn:'Susukino, North Ticket Gate',
+   exitA:'出口 1〜4・ポールタウン',exitB:'Exits 1-4 / Pole Town'},sN));}
  if(from==='odori'){
   // Namboku Line north gate (west wall, z -24..-17) or south gate
   // (z 10..16): whichever lets the walk join the route sooner
@@ -8822,8 +8834,10 @@ function buildJrConcourse(grp0,direct){
  plane(6.5,0.8,X0+0.25,4.3,-906.5,0,Math.PI/2,sign(6.5,'#1a6b3a','#ffffff',L3('西みどりの窓口','西綠色窗口'),'JR ticket office'));
  // overhead sign over the concourse: south exit / subway ahead, gates behind
  box(13,0.9,0.12,52,4.8,-890,M(0x14233f),9);
- plane(12.6,0.8,52,4.8,-890.07,0,Math.PI,sign(12.6,'#14233f','#ffffff',L3('南口・地下鉄 南北線・東豊線・アピア','南口・地鐵 南北線・東豐線・APIA'),'South Exit / Subway','↓'));
- plane(12.6,0.8,52,4.8,-889.93,0,0,sign(12.6,'#14233f','#ffffff',L3('JR線 西改札口','JR線 西剪票口'),'JR Line, West Gates','→'));
+ // FrontSide only: the two faces are 0.14 m apart and DoubleSide let the
+ // back text show through, overlapping the front (screen check #12)
+ plane(12.6,0.8,52,4.8,-890.07,0,Math.PI,sign(12.6,'#14233f','#ffffff',L3('南口・地下鉄 南北線・東豊線・アピア','南口・地鐵 南北線・東豐線・APIA'),'South Exit / Subway','↓')).material.side=THREE.FrontSide;
+ plane(12.6,0.8,52,4.8,-889.93,0,0,sign(12.6,'#14233f','#ffffff',L3('JR線 西改札口','JR線 西剪票口'),'JR Line, West Gates','→')).material.side=THREE.FrontSide;
  // Ainu wood statue in front of the gates (イランカラプテ像): carved figure with bow and quiver
  var wood=0xb98a52,woodD=0x7d5532,sx=55.5,sz=-910.5,sy=0;
  shaded(new THREE.CylinderGeometry(1.05,1.15,0.7,18),0x3a3633,0.97,8,sx,0.35,sz);
@@ -8923,8 +8937,8 @@ function buildSapporoConcourse(grp,pts,tags,halfW){
    box(0.28,1.0,1.6,gx,DEPTH+0.5,z,grey);
    var lt=box(0.3,0.08,0.3,gx,DEPTH+1.02,z-0.6,M(k%2?0x3fd27a:0xff5a4a,0.95,true));}
   box(6.6,0.5,0.2,x0+sd*2.6,DEPTH+2.9,z,dark);
-  plate(6.4,0.6,x0+sd*2.6,DEPTH+2.9,z-0.12,0,blackSign(gt[2],'Namboku Line ticket gate'));
-  plate(6.4,0.6,x0+sd*2.6,DEPTH+2.9,z+0.12,Math.PI,blackSign(gt[2],'Namboku Line ticket gate'));});
+  plate(6.4,0.6,x0+sd*2.6,DEPTH+2.9,z-0.12,0,blackSign(gt[2],'Namboku Line ticket gate')).material.side=THREE.FrontSide;
+  plate(6.4,0.6,x0+sd*2.6,DEPTH+2.9,z+0.12,Math.PI,blackSign(gt[2],'Namboku Line ticket gate')).material.side=THREE.FrontSide;});
  // exits along the concourse walls
  STN_EXITS.forEach(function(ex){
   var z=stnZ(ex.y),hw=halfAt(z),wx=100+ex.side*(hw+0.3),ry=ex.side>0?-Math.PI/2:Math.PI/2;
@@ -8934,7 +8948,7 @@ function buildSapporoConcourse(grp,pts,tags,halfW){
   plate(5.2,1.3,wx-ex.side*0.05,DEPTH+4.6,z,ry,blackSign(L3(ex.ja,ex.zh),'',ex.n));});
  // exit 2 at the north end: stairs up to Apia / JR Sapporo
  var e2=blackSign(L3('アピア・JR札幌駅・中央郵便局','APIA・JR札幌站・中央郵局'),'',2);
- [0,Math.PI].forEach(function(r){var pm=plate(9,1.1,100,DEPTH+4.4,stnZ(770)+0.5+(r?-0.05:0.05),r,e2);
+ [0,Math.PI].forEach(function(r){var pm=plate(9,1.1,100,DEPTH+4.4,stnZ(770)-3.5+(r?-0.05:0.05),r,e2); // 4 m north of the guide signs (screen check #14)
   pm.material.side=THREE.FrontSide;});
  // Ainu culture space (purple on the map) on the west side
  var az0=stnZ(1000),az1=stnZ(1130),ax=100-11.5;
@@ -10165,7 +10179,45 @@ function buildCorridor(dense,segTags){
  buildTohoSapporo(grp,pts,tags);
  buildDeptEntrances(grp,pts);
  buildHinode(grp,pts);
+ buildOdoriDome(grp,pts);
  return grp;}
+// Odori Station central plaza (大通交流拠点地下広場, Odori Nishi 3-4 /
+// Minami-1 Nishi 3, opened 2015-02-04, Sapporo City): a gently rounded
+// canopy ceiling lit by full-colour LED indirect light (Sirius Lighting
+// Office, the lighting designer), with the concourse widening between
+// the north and south gates. Drawn as one flattened shell, an LED ring
+// and eight columns - light enough for phones, schematic like the rest
+// of the underground.
+function buildOdoriDome(grp,pts){
+ var od=N.odori;
+ if(!pts.some(function(q){return Math.hypot(q[0]-od[0],q[1]-od[1])<70;}))return;
+ var g=new THREE.Group();grp.add(g);
+ function M(c,o,add){return cMat(new THREE.MeshBasicMaterial({color:c,depthWrite:false,
+  side:THREE.DoubleSide,blending:add?THREE.AdditiveBlending:THREE.NormalBlending}),
+  o===undefined?0.95:o);}
+ var canopy=new THREE.Mesh(new THREE.SphereGeometry(27,36,14,0,Math.PI*2,0,Math.PI/2),
+  M(0xf3ead8,0.92));
+ canopy.scale.set(1,0.17,0.78);canopy.position.set(od[0],DEPTH+4.9,od[1]);
+ canopy.renderOrder=8;g.add(canopy);
+ var glow=new THREE.Mesh(new THREE.TorusGeometry(19,0.22,8,64),M(0xbfd9ff,0.75,true));
+ glow.rotation.x=Math.PI/2;glow.scale.set(1,0.78,1);
+ glow.position.set(od[0],DEPTH+6.55,od[1]);glow.renderOrder=10;g.add(glow);
+ var glow2=new THREE.Mesh(new THREE.TorusGeometry(11,0.16,8,48),M(0xffe3b0,0.7,true));
+ glow2.rotation.x=Math.PI/2;glow2.scale.set(1,0.78,1);
+ glow2.position.set(od[0],DEPTH+7.35,od[1]);glow2.renderOrder=10;g.add(glow2);
+ var colM=M(0xe9e4d8,0.95),baseM=M(0x4a4d52,0.95);
+ for(var i=0;i<8;i++){var a=i*Math.PI/4+Math.PI/8;
+  var cx=od[0]+Math.cos(a)*20,cz=od[1]+Math.sin(a)*15.6;
+  var col=new THREE.Mesh(new THREE.CylinderGeometry(0.55,0.55,5.6,14),colM);
+  col.position.set(cx,DEPTH+2.8,cz);col.renderOrder=9;g.add(col);
+  var bs=new THREE.Mesh(new THREE.CylinderGeometry(0.72,0.72,0.5,14),baseM);
+  bs.position.set(cx,DEPTH+0.25,cz);bs.renderOrder=9;g.add(bs);}
+ // low wooden benches in the staying space, clear of the walking line
+ var benchM=M(0xb08a5e,0.94);
+ [[-13,-8],[13,-8],[-13,9],[13,9]].forEach(function(o){
+  var bn=new THREE.Mesh(new THREE.BoxGeometry(4.2,0.45,0.8),benchM);
+  bn.position.set(od[0]+o[0],DEPTH+0.45,od[1]+o[1]);bn.renderOrder=9;g.add(bn);});
+}
 // Hinode Building front, Odori Station B1 (owner's photo 2026-12-11):
 // Minami-1 Nishi-4, Odori Sta. exit 10 is inside the building (official
 // tenant list: Bunkyodo B1/B2, Gyokkodo B1, standing soba Hinode B2,
@@ -10661,6 +10713,11 @@ function updateLabels(){
  var placed=[],seenText=[];
  var maxLabels=orbit.dist>1400?10:(orbit.dist>900?16:26);
  cands.forEach(function(c){
+  // keep labels off the top-right button column (reset / cutaway / find,
+  // ~150 px wide, ~190 px tall) and fully inside the screen edges
+  // (screen check #1/#4/#5/#6); the destination card still names it
+  if(c.sx-c.w/2<4||c.sx+c.w/2>innerWidth-4||
+     (c.sx+c.w/2>innerWidth-160&&c.cy-c.h/2<196)){c.l.el.style.display='none';return;}
   if(placed.length>=maxLabels&&c.pri>0){c.l.el.style.display='none';return;}
   var txt=c.l.el.textContent;
   // never show the same name twice (station vs area vs facility)
@@ -11159,7 +11216,7 @@ if(panelBtn)panelBtn.addEventListener('click',function(){
 var listWrapEl=document.getElementById('listWrap');
 if(listWrapEl){var listClose=document.createElement('button');
  listClose.id='listClose';listClose.type='button';
- listClose.textContent=L3('⌄ 引っ込める','⌄ 收起');
+ listClose.textContent=''; // drag handle only; the bottom button says retract (screen check #8)
  listClose.setAttribute('aria-label',L3('ホテルリストを閉じる','關閉飯店清單'));
  var sheetDrag=null,sheetDragged=false;
  listClose.addEventListener('click',function(){
@@ -11598,6 +11655,13 @@ function animate(){
     // distance where the sign and machines read without wall-filling.
     applyCam(st.target,smoothAz(st.az,2.0),1.565,
      26+3*Math.sin(Math.PI*ff));
+    // eye camera on the route itself, 18 m behind the arrow, on long
+    // underground walks: the orbit camera pulled sideways through
+    // walls, ceilings and hanging signs at bends (screen check
+    // #9-11/#13/#15-20). Short walks (Susukino exit 5) and the JR
+    // ground-floor start keep the orbit camera: 18 m behind would
+    // clamp to the gate lane and fill the screen with the route band.
+    if(tour.underLen>120&&arc>30)camOverride=behindArrowCam(arc,18);
    }else if(tf<EXIT_END){tour.phase='exit';
     // Close up on the exit: the arrow rises from underground to the street.
     var xf=(tf-FOLLOW_END)/(EXIT_END-FOLLOW_END);
@@ -11704,6 +11768,8 @@ function animate(){
  // hand-over from the gate walk-through to the follow camera
  if(tour&&tour.beatPos&&tour.phase==='follow'&&tour.handT<1){
   tour.handT=Math.min(1,tour.handT+dt/0.9);var hk=smooth01(tour.handT);
+  if(camOverride){camOverride.pos=tour.beatPos.clone().lerp(camOverride.pos,hk);
+   camOverride.look=tour.beatLook.clone().lerp(camOverride.look,hk);}
   camera.position.lerpVectors(tour.beatPos,camera.position,hk);
   target.lerpVectors(tour.beatLook,target,hk);}
  if(camOverride){
@@ -11812,7 +11878,7 @@ function animate(){
  if(pulse){
   var walking=tour&&(tour.phase==='approach'||tour.phase==='follow'||
    tour.phase==='exit'||tour.phase==='surface');
-  var ps=walking?0.046
+  var ps=walking?0.032 // smaller dart at eye level (screen check: red band too big)
    :Math.max(0.055,Math.min(0.60,
      camera.position.distanceTo(pulse.position)*0.0017));
   ps*=1+Math.sin(t*5)*0.05;pulse.scale.set(ps,1,ps);}
