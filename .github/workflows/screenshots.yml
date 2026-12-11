@@ -1,0 +1,58 @@
+name: Screenshots (3D for Claude)
+
+# 公開フロー(deploy.yml)とは別。撮影が失敗しても公開は止まらない。
+# main への push のたびに 3D ページを撮影し、screenshots/latest/ に上書き保存する。
+# Claude はこの写真を開けば 3D の見た目を確認できる。
+on:
+  push:
+    branches: [main]
+    paths-ignore:
+      - 'screenshots/**'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: screenshots
+  cancel-in-progress: false
+
+jobs:
+  shoot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install puppeteer-core + pngjs (no browser download)
+        run: npm install --prefix /tmp/shot --no-save puppeteer-core pngjs
+
+      - name: Shoot 3D pages (390x844, SwiftShader WebGL)
+        env:
+          NODE_PATH: /tmp/shot/node_modules
+        run: node tools/screenshot_3d.js
+
+      - name: Commit screenshots if changed
+        run: |
+          if git diff --quiet -- screenshots/latest/ && [ -z "$(git status --porcelain -- screenshots/latest/)" ]; then
+            echo "no change in screenshots; skip commit"
+            exit 0
+          fi
+          cat > screenshots/README.md <<EOF
+          # screenshots/latest — 3Dページの自動撮影
+
+          Claude はこのフォルダの写真を開けば、3Dの見た目を確認できる。
+          main への push のたびに GitHub Actions（.github/workflows/screenshots.yml）が
+          スマホ幅 390×844 で撮影して上書きする。写真に変化が無い回は更新されない。
+
+          - top-ja.png … 日本語トップ（3D全景） https://sidequestjapan.com/ja/
+          - underground-ja.png … 日本語地下街3D https://sidequestjapan.com/ja/underground/
+
+          最終更新: $(TZ=Asia/Tokyo date '+%Y-%m-%d %H:%M JST')（元コミット ${GITHUB_SHA::7}）
+          EOF
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add screenshots/
+          git commit -m "screenshots: update 3D shots from ${GITHUB_SHA::7} [skip ci]"
+          git pull --rebase origin main || true
+          git push origin HEAD:main
