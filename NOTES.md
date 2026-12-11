@@ -61,6 +61,76 @@
 ---
 ここから下が記録（新しいものが上）
 
+## 2026-12-11 3D自動撮影（Muse）
+- アニキ指示（Claude提案の実装）。GitHub Actions の別ワークフロー `.github/workflows/screenshots.yml` が、main への push のたびに日本語トップと日本語地下街3Dをスマホ幅390×844で撮影し、`screenshots/latest/`（top-ja.png／underground-ja.png）に上書き保存する。**Claudeは screenshots/latest/ の写真を開けば3Dが見られる。公開のたびに自動更新**（写真に変化が無い回は更新なし。screenshots/README.md に元コミットと日時）。
+- 公開フロー（deploy.yml）とは独立で、撮影が失敗しても公開は止まらない。`dist/` 不変・版番号なし。撮影の中身は `tools/screenshot_3d.js`（runner標準Chrome＋SwiftShader、真っ黒・単色なら失敗扱い）。
+- **未完了（2026-12-11時点）**：`.github/workflows/screenshots.yml` だけ、MuseのGitHub Appに workflows 権限が無く 403 で置けなかった（push_files・create_or_update_file とも）。スクリプト・README・この記録は push 済み。Claudeかアニキが下の全文を `.github/workflows/screenshots.yml` として置けば、その push 自体で初回撮影が走る。置いたらこの項を「完了」に直してほしい。
+
+<details><summary>screenshots.yml 全文</summary>
+
+```yaml
+name: Screenshots (3D for Claude)
+
+# 公開フロー(deploy.yml)とは別。撮影が失敗しても公開は止まらない。
+# main への push のたびに 3D ページを撮影し、screenshots/latest/ に上書き保存する。
+# Claude はこの写真を開けば 3D の見た目を確認できる。
+on:
+  push:
+    branches: [main]
+    paths-ignore:
+      - 'screenshots/**'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: screenshots
+  cancel-in-progress: false
+
+jobs:
+  shoot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install puppeteer-core + pngjs (no browser download)
+        run: npm install --prefix /tmp/shot --no-save puppeteer-core pngjs
+
+      - name: Shoot 3D pages (390x844, SwiftShader WebGL)
+        env:
+          NODE_PATH: /tmp/shot/node_modules
+        run: node tools/screenshot_3d.js
+
+      - name: Commit screenshots if changed
+        run: |
+          if git diff --quiet -- screenshots/latest/ && [ -z "$(git status --porcelain -- screenshots/latest/)" ]; then
+            echo "no change in screenshots; skip commit"
+            exit 0
+          fi
+          cat > screenshots/README.md <<EOF
+          # screenshots/latest — 3Dページの自動撮影
+
+          Claude はこのフォルダの写真を開けば、3Dの見た目を確認できる。
+          main への push のたびに GitHub Actions（.github/workflows/screenshots.yml）が
+          スマホ幅 390×844 で撮影して上書きする。写真に変化が無い回は更新されない。
+
+          - top-ja.png … 日本語トップ（3D全景） https://sidequestjapan.com/ja/
+          - underground-ja.png … 日本語地下街3D https://sidequestjapan.com/ja/underground/
+
+          最終更新: $(TZ=Asia/Tokyo date '+%Y-%m-%d %H:%M JST')（元コミット ${GITHUB_SHA::7}）
+          EOF
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add screenshots/
+          git commit -m "screenshots: update 3D shots from ${GITHUB_SHA::7} [skip ci]"
+          git pull --rebase origin main || true
+          git push origin HEAD:main
+```
+
+</details>
+
 ## 2026-12-11 v138 下メニューの絵文字アイコンを線画SVGに（Muse）
 - アニキ承認。トップ4言語＋マップ22ページ（計26ページ）の下メニュー絵文字（🧭🔍🗺️🔖）を、自前のインラインSVG線画に置き換え：地下街3D＝下へ降りる階段＋下向き矢印、探す＝虫眼鏡、マップ＝折りたたみ地図、保存＝しおり。線はcurrentColor・太さ1.8・21pxで、現在地の金地（紺の線）／通常（淡青の線）にそのまま効く。
 - あわせて地下街HUDのボタン（断面＝層、探す＝虫眼鏡、ホテル＝建物、見出しの雪）とトップ天気札の記号（雪・傘・太陽・雲）も同じ線画に。マップシート内・PR札に絵文字は無かった。残る記号はカード分類の♨★、閉じる✕、保存☆、聖地データの♪等の文字記号のみ。
