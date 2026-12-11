@@ -7618,6 +7618,138 @@ function loveFacade(id,f){
   }
  })();
 
+ // --- Munich Christmas Market in Odori W1/W2 + W1/W2 illumination ---
+ // Official (sapporo.travel/white-illumination/event/munich, checked
+ // 2026-12-11): 2026-11-20..12-25, 11:00-21:00, Odori W1-W2. W1
+ // "Lichterbogen": symbol tree (Lichterbaum) ringed by four wooden
+ // arches; German wooden huts (Hutte) in rows. W2 "Twinkle Market":
+ // food/goods huts around the central Twinkle Lounge. Same date gate
+ // as the Odori illumination (WI.odori), so both vanish after 12-25.
+ // W1 gold "Wish Birds" wings and the W2 gift object are drawn with
+ // the market, smaller, so the blocks read as both venues at once.
+ if(WI.odori)(function munichMarket(){
+  var g=new THREE.Group();g.position.set(0,0,-176);g.rotation.y=0.184;
+  scene.add(g);
+  var W1=299,W2=170,L=[];
+  function crown(x,y,z,rx,ry,rz,n,seed,colors){
+   for(var i=0;i<n;i++){
+    var a=wiRnd(seed+i*3)*6.283,f=wiRnd(seed+i*3+1),e=wiRnd(seed+i*3+2);
+    var r=Math.sqrt(f);
+    L.push([x+Math.cos(a)*r*rx,y+(e-0.5)*2*ry,z+Math.sin(a)*r*rz,
+     colors[i%colors.length]]);}}
+  function tube(pts,r,color,op){
+   var curve=new THREE.CatmullRomCurve3(pts.map(function(p){
+    return new THREE.Vector3(p[0],p[1],p[2]);}));
+   var m=new THREE.Mesh(new THREE.TubeGeometry(curve,24,r,5,false),
+    new THREE.MeshBasicMaterial({color:color,transparent:true,
+     opacity:op===undefined?0.95:op,blending:THREE.AdditiveBlending,
+     depthWrite:false}));
+   m.renderOrder=11;g.add(m);return m;}
+  function arch(cx,y0,cz,span,h,r,color,ry){
+   var pts=[];
+   for(var i=0;i<=10;i++){var a=Math.PI*i/10;
+    pts.push([cx-Math.cos(a)*span/2,y0+Math.sin(a)*h,cz]);}
+   var m=tube(pts,r,color);
+   if(ry){m.geometry.translate(-cx,0,-cz);m.rotation.y=ry;
+    m.position.set(cx,0,cz);}
+   return m;}
+  function star(x,y,z,r,color){
+   var pts=[];
+   for(var i=0;i<8;i++){var a=i*Math.PI/4;
+    pts.push(x,y,z,x+Math.cos(a)*r,y+Math.sin(a)*r,z);}
+   var geo=new THREE.BufferGeometry();
+   geo.setAttribute('position',new THREE.Float32BufferAttribute(pts,3));
+   var l=new THREE.LineSegments(geo,new THREE.LineBasicMaterial({
+    color:color,transparent:true,opacity:0.98,
+    blending:THREE.AdditiveBlending,depthWrite:false}));
+   l.renderOrder=12;g.add(l);}
+  var GOLD=[0xffc95e,0xffe3ae],WARM=[0xffe3ae,0xffc95e,0xffffff];
+  // W1 Wish Birds: pair of gold wings + garland gate at the east end
+  [-1,1].forEach(function(sd){
+   for(var w=0;w<4;w++)
+    arch(W1+18+sd*(5+w*3.2),2.2,sd*2,14-w*2,10.5-w*1.5,0.34,0xffc95e,sd*0.5);
+   crown(W1+18+sd*8,7.5,sd*2,6.5,4.2,3.6,110,sd*7+1,GOLD);});
+  arch(W1+48,2.2,0,19,12.5,0.4,0xffc95e,Math.PI/2);
+  crown(W1+48,11.5,0,2.2,2.2,9.5,90,31,GOLD);
+  star(W1+18,15.8,0,3.0,0xffc95e);
+  // wooden huts (Hutte): brown walls, steep roof with snow, warm
+  // serving window and a red awning, facing the central path
+  var hutWall=new THREE.MeshLambertMaterial({color:0x7a5233,
+   transparent:true,opacity:0.98,depthWrite:false});
+  var hutRoof=new THREE.MeshLambertMaterial({color:0x5a3a26,
+   transparent:true,opacity:0.98,depthWrite:false});
+  var hutWin=new THREE.MeshBasicMaterial({color:0xffd9a0,
+   transparent:true,opacity:0.97,depthWrite:false});
+  var snowTop=new THREE.MeshBasicMaterial({color:0xeef3f8,
+   transparent:true,opacity:0.92,depthWrite:false});
+  var awnMat=new THREE.MeshLambertMaterial({color:0x8e2f38,
+   transparent:true,opacity:0.98,depthWrite:false});
+  function hut(x,z,ry){
+   var h=new THREE.Group();h.position.set(x,2.1,z);h.rotation.y=ry;
+   var body=new THREE.Mesh(new THREE.BoxGeometry(7.5,4.6,5.5),hutWall);
+   body.position.y=2.3;body.renderOrder=8;h.add(body);
+   var roof=new THREE.Mesh(new THREE.ConeGeometry(5.6,2.8,4),hutRoof);
+   roof.position.y=6.0;roof.rotation.y=Math.PI/4;
+   roof.scale.set(1.18,1,0.88);roof.renderOrder=8;h.add(roof);
+   var cap=new THREE.Mesh(new THREE.ConeGeometry(5.0,2.2,4),snowTop);
+   cap.position.y=6.55;cap.rotation.y=Math.PI/4;
+   cap.scale.set(1.18,1,0.88);cap.renderOrder=9;h.add(cap);
+   var win=new THREE.Mesh(new THREE.PlaneGeometry(6.4,2.6),hutWin);
+   win.position.set(0,2.6,2.78);win.renderOrder=9;h.add(win);
+   var awn=new THREE.Mesh(new THREE.BoxGeometry(7.8,0.35,2.2),awnMat);
+   awn.position.set(0,4.35,3.4);awn.rotation.x=0.35;
+   awn.renderOrder=8;h.add(awn);
+   g.add(h);}
+  // W2 Twinkle Market: hut rows both sides, Twinkle Lounge centre,
+  // gift object at the west end of the block
+  for(var hx=-44;hx<=44;hx+=11){
+   if(Math.abs(hx)>9){hut(W2+hx,-19,0);hut(W2+hx,19,Math.PI);}}
+  var lounge=new THREE.Mesh(
+   new THREE.SphereGeometry(8.5,16,8,0,Math.PI*2,0,Math.PI/2),
+   new THREE.MeshBasicMaterial({color:0xffc98a,transparent:true,
+    opacity:0.26,blending:THREE.AdditiveBlending,depthWrite:false,
+    side:THREE.DoubleSide}));
+  lounge.position.set(W2,6.4,0);lounge.renderOrder=10;g.add(lounge);
+  crown(W2,5.5,0,7.5,3.5,7.5,180,55,WARM);
+  var gift=new THREE.Mesh(new THREE.BoxGeometry(11,8.5,11),
+   new THREE.MeshBasicMaterial({color:0xdfe9f5,transparent:true,
+    opacity:0.34,blending:THREE.AdditiveBlending,depthWrite:false}));
+  gift.position.set(W2-56,6.4,0);gift.renderOrder=10;g.add(gift);
+  [[11.4,8.9,1.3],[1.3,8.9,11.4]].forEach(function(s){
+   var rib=new THREE.Mesh(new THREE.BoxGeometry(s[0],s[1],s[2]),
+    new THREE.MeshBasicMaterial({color:0xe63a5e,transparent:true,
+     opacity:0.72,depthWrite:false}));
+   rib.position.set(W2-56,6.4,0);rib.renderOrder=11;g.add(rib);});
+  [-1,1].forEach(function(sd){
+   var bow=new THREE.Mesh(new THREE.TorusGeometry(2.7,0.7,6,18),
+    new THREE.MeshBasicMaterial({color:0xe63a5e,transparent:true,
+     opacity:0.95,depthWrite:false}));
+   bow.position.set(W2-56+sd*2.9,12.4,0);bow.rotation.y=sd*0.7;
+   bow.renderOrder=11;g.add(bow);});
+  crown(W2-56,7,0,7.5,4.5,7.5,150,77,[0xffffff,0xff9ad5]);
+  // W1 Lichterbogen: symbol tree + four wooden arches + hutte rows
+  var tree=new THREE.Mesh(new THREE.ConeGeometry(6.5,19,12),
+   new THREE.MeshLambertMaterial({color:0x2e5238,transparent:true,
+    opacity:0.98,depthWrite:false}));
+  tree.position.set(W1-30,11.6,0);tree.renderOrder=8;g.add(tree);
+  crown(W1-30,11,0,5.8,8.8,5.8,520,401,[0xffc95e,0xffe3ae,0xff9a5a]);
+  star(W1-30,22.6,0,3.0,0xffc95e);
+  for(var ai=0;ai<4;ai++){
+   var aa=ai*Math.PI/2+0.4;
+   arch(W1-30+Math.cos(aa)*13,2.2,Math.sin(aa)*13,
+    11,9.5,0.55,0xa8763e,aa+Math.PI/2);}
+  for(var hx2=-52;hx2<=8;hx2+=11){
+   if(Math.abs(hx2+30)>12){hut(W1+hx2,-19,0);hut(W1+hx2,19,Math.PI);}}
+  // string lights over both market blocks + lit tree rows
+  [W1,W2].forEach(function(cx){
+   for(var sx=-52;sx<=52;sx+=3){
+    L.push([cx+sx,8.6-Math.abs(Math.sin(sx*0.24))*1.1,-13,0xffe3ae]);
+    L.push([cx+sx,8.6-Math.abs(Math.cos(sx*0.24))*1.1,13,0xffe3ae]);}
+   for(var tx=-48;tx<=48;tx+=16){[-26,26].forEach(function(tz){
+    wiTree(L,cx+tx,tz,15,WARM,cx+tx+tz,60);});}});
+  wiPoints(L,g,4.2);
+ })();
+
  // --- Koban (police boxes) in range. Addresses: Hokkaido Police (Chuo
  // Police Station) official list; positions from OSM. Red lamp + sign.
  (function koban(){
