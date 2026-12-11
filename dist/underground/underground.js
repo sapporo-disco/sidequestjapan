@@ -7085,6 +7085,65 @@ function loveFacade(id,f){
   signPlane(CFG.lang==='ja'?'北海道庁':'HOKKAIDO GOV.',28,8,cx,46,cz+48.4,Math.PI+0.184,'#24303c','#ffffff');
  })();
 
+ // --- Sapporo White Illumination 2026 (seasonal, date-gated) ---
+ // Official (Sapporo City / event site, checked 2026-12-11):
+ // Odori Park W3-W5 2026-11-20..12-25; Ekimae-dori (Kita 4 - Minami 4)
+ // ..2027-02-11; Minami-1-jo W1-W3, Kita-3-jo Plaza (Akapura) and
+ // Sapporo Station south plaza ..2027-03-14; Akarenga gov. building
+ // ..2027-02-28; Nakajima Park 2027-01-09..01-28. Lit 16:30-22:00
+ // (station plaza to 24:00, Nakajima 10:00-20:00). The map is a night
+ // scene, so only the dates gate the display (JST). ?wi=YYYYMMDD
+ // overrides the date for checking other days.
+ var WI=(function(){
+  var q=/[?&]wi=(\d{8})/.exec(location.search||''),today;
+  if(q)today=+q[1];
+  else{var n=new Date(Date.now()+9*3600000);
+   today=n.getUTCFullYear()*10000+(n.getUTCMonth()+1)*100+n.getUTCDate();}
+  function on(a,b){return today>=a&&today<=b;}
+  return {today:today,
+   odori:on(20261120,20261225), ekimae:on(20261120,20270211),
+   minami1:on(20261120,20270314), akapla:on(20261120,20270314),
+   akarenga:on(20261120,20270228), station:on(20261120,20270314),
+   nakajima:on(20270109,20270128)};
+ })();
+ window.__WI=WI;
+ // One Points cloud per venue: vertex colours, additive, no per-bulb
+ // meshes, so phones stay light (a few thousand points in total).
+ function wiPoints(list,parent,size){
+  if(!list.length)return;
+  var pos=new Float32Array(list.length*3),col=new Float32Array(list.length*3);
+  var c=new THREE.Color();
+  list.forEach(function(p,i){
+   pos[i*3]=p[0];pos[i*3+1]=p[1];pos[i*3+2]=p[2];
+   c.set(p[3]);col[i*3]=c.r;col[i*3+1]=c.g;col[i*3+2]=c.b;});
+  var geo=new THREE.BufferGeometry();
+  geo.setAttribute('position',new THREE.BufferAttribute(pos,3));
+  geo.setAttribute('color',new THREE.BufferAttribute(col,3));
+  if(!wiPoints.tex){var cv=document.createElement('canvas');
+   cv.width=cv.height=64;var cg=cv.getContext('2d');
+   var gr=cg.createRadialGradient(32,32,2,32,32,30);
+   gr.addColorStop(0,'rgba(255,255,255,1)');
+   gr.addColorStop(0.35,'rgba(255,255,255,0.85)');
+   gr.addColorStop(1,'rgba(255,255,255,0)');
+   cg.fillStyle=gr;cg.fillRect(0,0,64,64);
+   wiPoints.tex=new THREE.CanvasTexture(cv);}
+  var pts=new THREE.Points(geo,new THREE.PointsMaterial({size:size||4.5,
+   map:wiPoints.tex,sizeAttenuation:true,vertexColors:true,transparent:true,
+   opacity:0.95,blending:THREE.AdditiveBlending,depthWrite:false}));
+  pts.renderOrder=11;pts.frustumCulled=false;
+  (parent||scene).add(pts);return pts;}
+ function wiRnd(seed){var v=Math.sin(seed*127.1)*43758.5453;return v-Math.floor(v);}
+ // LEDs wrapped through one tree crown + a spiral up the trunk
+ function wiTree(list,x,z,h,colors,seed,n){
+  n=n||90;
+  for(var i=0;i<n;i++){
+   var f=wiRnd(seed+i*3.7),a=i*2.39996+seed;
+   var y=2.2+f*(h-2.6),r=(1-f*0.72)*h*0.30*(0.45+wiRnd(seed+i*7.3)*0.75);
+   list.push([x+Math.cos(a)*r,y,z+Math.sin(a)*r,colors[i%colors.length]]);}
+  for(var m=0;m<14;m++){var ta=m*0.85+seed;
+   list.push([x+Math.cos(ta)*0.8,0.8+m*0.32,z+Math.sin(ta)*0.8,
+    colors[m%colors.length]]);}}
+
  // --- Kita 3-jo Plaza (Akapura): red-brick paved square between
  // Akarenga Terrace (south) and the Nissei Sapporo Building (north),
  // ginkgo rows both sides, benches and planters, Akarenga dome at the
@@ -7141,8 +7200,9 @@ function loveFacade(id,f){
    var head=new THREE.Mesh(new THREE.SphereGeometry(1.15,10,8),lampMat2);
    head.position.set(lx,10.6,lz);head.renderOrder=6;g.add(head);});}
   // winter-night illumination: purple LEDs wrapped through the
-  // ginkgo branches, warm lamp glow, pale sheen on the snowy brick
-  (function(){
+  // ginkgo branches, warm lamp glow, pale sheen on the snowy brick.
+  // White Illumination Akapura venue: only in season (WI.akapla).
+  if(WI.akapla)(function(){
    var pts=[];
    for(var tx=-105;tx<=105;tx+=17.5){[-16.5,16.5].forEach(function(tz,i){
     var cx2=tx+(i?4:0);
@@ -7186,6 +7246,126 @@ function loveFacade(id,f){
    new THREE.MeshBasicMaterial({color:0x7fb5ad,transparent:true,opacity:0.8,depthWrite:false}));
   nfront.position.set(20,7.5,-23.4);nfront.renderOrder=6;g.add(nfront);
  })();
+ // --- White Illumination venues (see WI dates above) ---
+ (function whiteIllumination(){
+  var WHITE=[0xffffff,0xdceeff,0xa8d4ff,0xfff2cc];
+  var COLOR=[0xff5a7a,0xffd76a,0x54c8ff,0x7affa0,0xc89aff,0xff9a5a,0xffffff];
+  // Odori Park W3-W5, in the park's own tilted frame (centre z -176,
+  // blocks every 129m: W3 x 41, W4 x -88, W5 x -217)
+  if(WI.odori){
+   var g=new THREE.Group();g.position.set(0,0,-176);g.rotation.y=0.184;
+   scene.add(g);
+   var L=[];
+   // tree rows of W3-W5 lit white/blue
+   [41,-88,-217].forEach(function(cx,bi){
+    for(var tx=-48;tx<=48;tx+=16){[-26,26].forEach(function(tz){
+     wiTree(L,cx+tx,tz,15,WHITE,cx+tx+tz,70);});}
+    for(var tx2=-40;tx2<=40;tx2+=20){[-13,13].forEach(function(tz){
+     wiTree(L,cx+tx2,tz,12,WHITE,cx-tx2+tz,55);});}});
+   // W3 "Wonder Streams": light jets rising from the fountain plaza
+   for(var k=0;k<28;k++){
+    var ang=k/28*Math.PI*2;
+    for(var t=0;t<=1.001;t+=0.055){
+     var r=3+27*t,y=2.5+30*Math.sin(Math.PI*Math.pow(t,0.85));
+     L.push([41+Math.cos(ang)*r,y,Math.sin(ang)*r*0.82,
+      [0xffffff,0x9fdcff,0x54c8ff,0xffc8e8][k%4]]);}}
+   for(var ring=0;ring<72;ring++){var ra=ring/72*Math.PI*2;
+    L.push([41+Math.cos(ra)*31,2.2,Math.sin(ra)*25.5,0x9fdcff]);}
+   // W4 "Snow Fantasia": tunnel of light arches along the central path
+   for(var ax=-132;ax<=-44;ax+=8){
+    for(var s=0;s<=1.001;s+=0.06){
+     var th=Math.PI*s;
+     L.push([ax,1.5+Math.sin(th)*11.5,Math.cos(th)*11,
+      (Math.round(ax/8)%3===0)?0xc89aff:0xffffff]);}}
+   // snowflake stars over the tunnel
+   [-116,-88,-60].forEach(function(sx){
+    for(var arm=0;arm<6;arm++){var aa=arm*Math.PI/3;
+     for(var d=1;d<=4;d++)
+      L.push([sx+Math.cos(aa)*d*1.6,16.5+Math.sin(aa)*d*1.6,0,0xdceeff]);}
+    L.push([sx,16.5,0,0xffffff]);});
+   // W5 "Cosmic Square": transparent dome of stars + light spheres
+   for(var i=0;i<420;i++){
+    var u=wiRnd(i*3.1),v=wiRnd(i*7.7),phi=u*Math.PI*2;
+    var pol=Math.acos(1-v*0.92),rr=17;
+    L.push([-217+rr*Math.sin(pol)*Math.cos(phi),1.5+rr*Math.cos(pol),
+     rr*Math.sin(pol)*Math.sin(phi)*0.85,
+     [0xffffff,0xa8d4ff,0xffd76a,0xc89aff][i%4]]);}
+   for(var b=0;b<26;b++){
+    var ba=b/26*Math.PI*2;
+    wiTree(L,-217+Math.cos(ba)*24,Math.sin(ba)*19,4.5,COLOR,b*9.1,26);}
+   wiPoints(L,g,5.5);
+   var dome=new THREE.Mesh(new THREE.SphereGeometry(17,24,12,0,Math.PI*2,0,Math.PI/2),
+    new THREE.MeshBasicMaterial({color:0xa8d4ff,transparent:true,opacity:0.10,
+     blending:THREE.AdditiveBlending,depthWrite:false,side:THREE.DoubleSide}));
+   dome.position.set(-217,1.5,0);dome.scale.z=0.85;dome.renderOrder=10;g.add(dome);
+   signPlane(CFG.lang==='ja'?'ホワイトイルミネーション 大通会場':'WHITE ILLUMINATION ODORI',
+    62,7,41-0,40,-176-8,Math.PI+0.184,'#14233f','#dceeff');
+  }
+  // Ekimae-dori: median + sidewalk trees, Kita 4 to Minami 4.
+  // North of Odori white/blue; Odori-Susukino colour programme (official).
+  if(WI.ekimae){
+   var pts=[[-112,-830],[-78,-700],[-44,-540],[-24,-390],[-2,-250],
+    [24,-120],[40,20],[48,180],[54,325]];
+   var E=[];
+   for(var i2=1;i2<pts.length;i2++){
+    var a=pts[i2-1],b2=pts[i2],len=Math.hypot(b2[0]-a[0],b2[1]-a[1]);
+    var nx=(b2[1]-a[1])/len,nz=-(b2[0]-a[0])/len;
+    for(var d2=18;d2<len-10;d2+=36){
+     var f2=d2/len,x=a[0]+(b2[0]-a[0])*f2,z=a[1]+(b2[1]-a[1])*f2;
+     var pal=z<-190?WHITE:COLOR;
+     wiTree(E,x+nx*16.5,z+nz*16.5,11,pal,x+z,60);
+     wiTree(E,x-nx*16.5,z-nz*16.5,10.5,pal,x-z,60);}
+    for(var td=30;td<len-24;td+=36){
+     var tf=td/len,tx3=a[0]+(b2[0]-a[0])*tf,tz3=a[1]+(b2[1]-a[1])*tf;
+     wiTree(E,tx3,tz3,13,tz3<-190?WHITE:COLOR,tx3*2+tz3,70);}}
+   wiPoints(E,scene,4.5);
+  }
+  // Minami-1-jo W1-W3: 46 ginkgo both sides, about 300m (official).
+  // Street centre from the road data: z = 7 - 0.186x at Ekimae-dori.
+  if(WI.minami1){
+   var M=[];
+   for(var mx=340;mx>=-260;mx-=26){
+    var mz=7-0.186*mx;
+    wiTree(M,mx,mz-13,13,[0xfff2cc,0xffffff,0xffd76a],mx,80);
+    wiTree(M,mx-13,mz+13+2.4,13,[0xfff2cc,0xffffff,0xffd76a],mx+5,80);}
+   wiPoints(M,scene,4.5);
+  }
+  // Akarenga government building: garden trees + east roofline.
+  // (Akapura's purple ginkgo LEDs are gated by WI.akapla in place.)
+  if(WI.akarenga){
+   var A=[];
+   [[-296,-560],[-282,-540],[-296,-503],[-262,-492],[-270,-552],
+    [-240,-470],[-228,-455],[-320,-610],[-345,-580],[-300,-640]
+   ].forEach(function(tp,i3){wiTree(A,tp[0],tp[1],15,
+    [0xffd76a,0xfff2cc,0xffffff],i3*13.7,80);});
+   for(var rz=-572;rz<=-520;rz+=4)
+    A.push([-308,19.5,rz,0xffd76a]);
+   wiPoints(A,scene,4.5);
+  }
+  // Sapporo Station south plaza: light trees along the plaza lamps
+  if(WI.station){
+   var CS=Math.cos(0.184),SN=Math.sin(0.184),S=[];
+   function P(lx,lz){return[-90+CS*lx+SN*lz,-1010-SN*lx+CS*lz];}
+   for(var lx=-150;lx<=150;lx+=30){
+    var p=P(lx,98);wiTree(S,p[0],p[1],10,WHITE,lx*1.3,70);
+    var p2=P(lx+15,74);wiTree(S,p2[0],p2[1],8,COLOR,lx*2.1,50);}
+   wiPoints(S,scene,4.5);
+  }
+  // Nakajima Park "SNOWFISH" balloon over Shobugaike pond (Jan only)
+  if(WI.nakajima){
+   var N=[];
+   for(var i4=0;i4<520;i4++){
+    var u2=wiRnd(i4*3.3)*2-1,v2=wiRnd(i4*7.9)*Math.PI*2;
+    var rr2=Math.sqrt(Math.max(0,1-u2*u2));
+    N.push([196+u2*34,26+rr2*Math.cos(v2)*9,1433+rr2*Math.sin(v2)*11,
+     [0xffffff,0x9fdcff,0xc89aff][i4%3]]);}
+   for(var t2=0;t2<90;t2++){var ft=t2/90;
+    N.push([196-34-ft*20,26+(ft-0.5)*22*Math.sin(ft*Math.PI),
+     1433+(wiRnd(t2)-0.5)*6,0x9fdcff]);}
+   wiPoints(N,scene,6.0);
+  }
+ })();
+
  // --- Koban (police boxes) in range. Addresses: Hokkaido Police (Chuo
  // Police Station) official list; positions from OSM. Red lamp + sign.
  (function koban(){
