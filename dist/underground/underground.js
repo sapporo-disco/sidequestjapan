@@ -9752,7 +9752,7 @@ AREA_LABELS.forEach(function(a){var q=[a[0],a[1]];
  if(a[2]==='nishi2')q=ugW(a);
  var areaTxt=S[a[2]]||a[2];
  if(a[2]==='chikaho')areaTxt+=' 5:45–0:30';
- if(a[2]==='pole'||a[2]==='aurora')areaTxt+=(CFG.lang==='ja'?' 店舗10–20時':' 店舖10–20時');
+ if(a[2]==='pole'||a[2]==='aurora')areaTxt+=(CFG.lang==='ja'?' 通路5:40–0:30':' 通道5:40–0:30');
  addLabel(q[0],DEPTH-6,q[1],areaTxt,'area');});
 // Underground range endpoints + direct-connection markers: the answer
 // to "how far can I walk underground" at a glance.
@@ -9843,6 +9843,7 @@ function updateLabels(){
   var isBig=cls.indexOf('bigexit')>=0,isDest=cls.indexOf('dest')>=0;
   var isExit=cls.indexOf('exit')>=0&&!isBig,isArea=cls.indexOf('area')>=0;
   var isStation=cls.indexOf('station')>=0,isFac=cls.indexOf('facility')>=0;
+  var isFind=cls.indexOf('find')>=0; // 探す pins stay bright and win over most labels
   if(routeOverview&&(isArea||isFac||isExit)){l.el.style.display='none';return;}
   if(tour&&!isBig&&!isDest&&(tour.phase==='follow'||tour.phase==='exit'||
      tour.phase==='surface'||tour.phase==='arrival')){
@@ -9861,6 +9862,7 @@ function updateLabels(){
   else if(isArea){
    if(areaFade<=0.01||corridorFade>0.6){l.el.style.display='none';return;}
    l.el.style.opacity=(areaFade*labelDim).toFixed(2);}
+  else if(isFind)l.el.style.opacity='1';
   else if(!isDest)l.el.style.opacity=(labelDim).toFixed(2);
   V.set(l.x,l.y,l.z).project(camera);
   if(V.z>1||V.x<-0.94||V.x>0.94||V.y<-0.96||V.y>0.96){l.el.style.display='none';return;}
@@ -9869,10 +9871,10 @@ function updateLabels(){
   var dCam=camera.position.distanceTo(new THREE.Vector3(l.x,l.y,l.z));
   // exits far from the view centre drop out first when zoomed in
   if(isExit&&orbit.dist<500&&dCam>orbit.dist*2.6){l.el.style.display='none';return;}
-  var pri=isDest?-1:(isBig?0:(isStation?1:(isFac?2:(isExit?3:4))));
-  var fs=isBig?14:(isDest?13:(isStation?parseFloat(l.el.style.fontSize)||15:(isArea?14:(isFac?12:11))));
+  var pri=isDest?-1:(isBig?0:(isFind?0.5:(isStation?1:(isFac?2:(isExit?3:4)))));
+  var fs=isBig?14:(isDest||isFind?13:(isStation?parseFloat(l.el.style.fontSize)||15:(isArea?14:(isFac?12:11))));
   var w=Math.max(labelTextW(l.el.textContent,fs)+(isExit?16:22),l.ow||0),h=Math.max(fs*1.4+8,l.oh||0);
-  var stem0=isFac||isDest||isStation;
+  var stem0=isFac||isDest||isStation||isFind;
   cands.push({l:l,sx:sx,sy:sy,cy:stem0?sy-16-h/2:sy,pri:pri,d:dCam,w:w,h:h});});
  cands.sort(function(a,b){return a.pri-b.pri||a.d-b.d;});
  var placed=[],seenText=[];
@@ -9881,7 +9883,7 @@ function updateLabels(){
   if(placed.length>=maxLabels&&c.pri>0){c.l.el.style.display='none';return;}
   var txt=c.l.el.textContent;
   // never show the same name twice (station vs area vs facility)
-  for(var j=0;j<seenText.length;j++){var t2=seenText[j];
+  if(c.l.el.className.indexOf('find')<0)for(var j=0;j<seenText.length;j++){var t2=seenText[j];
    if(txt===t2||(txt.length>=3&&t2.indexOf(txt)>=0)||(t2.length>=3&&txt.indexOf(t2)>=0)){
     c.l.el.style.display='none';return;}}
   for(var i=0;i<placed.length;i++){var q=placed[i];
@@ -9892,7 +9894,7 @@ function updateLabels(){
   c.l.el.style.display='block';
   // remember the drawn size (font sizes differ per kind) for the next frame
   if(c.l.el.offsetWidth){c.l.ow=c.l.el.offsetWidth;c.l.oh=c.l.el.offsetHeight;}
-  var stem=(c.l.el.className.indexOf('facility')>=0||
+  var stem=(c.l.el.className.indexOf('facility')>=0||c.l.el.className.indexOf('find')>=0||
    c.l.el.className.indexOf('dest')>=0||
    c.l.el.className.indexOf('station')>=0);
   c.l.el.style.transform=stem?
@@ -10429,6 +10431,157 @@ if(resetBtn)resetBtn.addEventListener('click',function(){
   fromPol:orbit.pol,fromDist:orbit.dist,
   endTarget:new THREE.Vector3(HOME.x,0,HOME.z),endAz:AZ0,endPol:HOME.pol,
   endDist:HOME.dist};});
+
+// ---------- 探す / 尋找: ATM, coin lockers, toilets, elevators, drugstores ----------
+// From official pages collected by Muse on 2026-12-11 (bank ATM finders,
+// Sapporo subway lockers, Sapporo Chikagai, Chi-ka-ho, JR Tower, chain store
+// pages). Places marked unconfirmed there are left off. One pin per area and
+// kind; the list gives each place.
+(function(){
+ var ja=CFG.lang==='ja';
+ function T(j,z){return ja?j:z;}
+ var btn=document.getElementById('findBtn'),box=document.getElementById('findBox');
+ if(!btn||!box||!box.querySelector)return;
+ // n: node in N, or p: a point in the underground local frame (for shops above ground)
+ var AREAS=[
+  {id:'jr',n:'jr',ja:'JR札幌駅・アピア',zh:'JR札幌站・APIA'},
+  {id:'sap',n:'sapporoSta',ja:'さっぽろ駅（地下鉄）',zh:'札幌站（地鐵）'},
+  {id:'chikaho',n:'k2',ja:'チ・カ・ホ',zh:'チ・カ・ホ（站前通地下步行空間）'},
+  {id:'odori',n:'odori',ja:'大通駅',zh:'大通站'},
+  {id:'odoriW',n:'odoriW',ja:'大通西5丁目',zh:'大通西5丁目'},
+  {id:'aurora',n:'aurora3',ja:'オーロラタウン',zh:'Aurora Town'},
+  {id:'east',p:[800,-430],ja:'サッポロファクトリー・北6条東3丁目',zh:'札幌工廠・北6條東3丁目'},
+  {id:'pole',n:'nan2',ja:'ポールタウン',zh:'Pole Town'},
+  {id:'tanuki',n:'tanuki',ja:'南1条〜狸小路',zh:'南1條〜狸小路'},
+  {id:'susu',n:'susukino',ja:'すすきの',zh:'薄野'},
+  {id:'south',p:[-420,850],ja:'南6条〜南11条（西7〜10丁目）',zh:'南6條〜南11條（西7〜10丁目）'}];
+ var ok=T('大きなスーツケース可','可放大型行李箱'),unk=T('大きなスーツケースが入るかは未確認','大型行李箱可否未確認');
+ var mp=T('多目的トイレ（車いす・オストメイト）','多功能廁所（輪椅・人工肛門設備）');
+ var tf=T('免税あり','可免稅');
+ var KINDS={
+  atm:{label:T('ATM','ATM'),title:T('ATM（海外のカードが使える）','ATM（可用海外卡）'),pin:'ATM',rows:[
+   ['jr','セブン銀行　'+T('JR札幌駅 西口改札の近く','JR札幌站 西口剪票口附近'),'5:10–24:00'],
+   ['jr','セブン銀行　'+T('アピア キャッシュサービスコーナー','APIA 自動提款區'),'8:00–21:00'],
+   ['jr',T('ゆうちょ銀行　アピア 地下1階 ATMコーナー','郵局銀行　APIA 地下1樓 ATM區'),T('7:00–21:00','7:00–21:00')],
+   ['sap',T('イオン銀行　南北線 地下1階 JR側改札口の横','AEON銀行　南北線 地下1樓 JR側剪票口旁'),''],
+   ['sap',T('セブン銀行　南北線 改札の外のコンコース','7-Eleven銀行　南北線 剪票口外大廳'),'6:00–24:00'],
+   ['sap',T('北洋銀行　南北線改札と東豊線改札の間','北洋銀行　南北線與東豐線剪票口之間'),'6:00–24:00'],
+   ['sap',T('ゆうちょ銀行　東豊線 地下コンコース','郵局銀行　東豐線 地下大廳'),'8:00–21:00'],
+   ['sap',T('イオン銀行　東豊線 地下3階 ATMコーナー','AEON銀行　東豐線 地下3樓 ATM區'),''],
+   ['odori',T('イオン銀行　東西線 地下1階 3番出入口の改札付近','AEON銀行　東西線 地下1樓 3號出入口剪票口附近'),'6:00–24:00'],
+   ['odori',T('セブン銀行　東豊線 東改札口付近（地下2階）・東西線 4番出入口付近（地下1階）','7-Eleven銀行　東豐線東剪票口附近（地下2樓）・東西線4號出入口附近（地下1樓）'),'6:00–24:00'],
+   ['odori',T('ゆうちょ銀行　18番出口の付近','郵局銀行　18號出口附近'),T('平日・土曜 7:00–23:00／日曜・休日 7:00–21:00','平日・週六 7:00–23:00／週日・假日 7:00–21:00')],
+   ['aurora',T('三菱UFJ銀行　オーロラタウン ATMコーナー（大通西1丁目）','三菱UFJ銀行　Aurora Town ATM區（大通西1丁目）'),'7:00–24:00'],
+   ['aurora',T('ローソン銀行　ローソン札幌オーロラタウン店（大通西3丁目）','LAWSON銀行　LAWSON札幌Aurora Town店（大通西3丁目）'),'7:00–22:00'],
+   ['pole',T('セブン銀行　ポールタウン ATMコーナー','7-Eleven銀行　Pole Town ATM區'),'5:40–24:00'],
+   ['pole',T('北洋銀行　ポールタウン 総合案内所の隣','北洋銀行　Pole Town 綜合服務台旁'),'6:00–24:00'],
+   ['susu',T('セブン銀行　ココノ ススキノ 地下1階 エスカレーター付近','7-Eleven銀行　COCONO SUSUKINO 地下1樓 手扶梯附近'),'5:30–24:30'],
+   ['susu',T('北洋銀行　ココノ ススキノ 地下2階','北洋銀行　COCONO SUSUKINO 地下2樓'),'10:00–21:00']],
+   src:[['セブン銀行','https://www.sevenbank.co.jp/intlcard'],[T('ゆうちょ銀行','郵局銀行'),'https://www.jp-bank.japanpost.jp/kojin/access/atm/kj_acs_atm_ias.html'],[T('北洋銀行','北洋銀行'),'https://www.hokuyobank.co.jp/pdf/person_service__h__overseas_atmlist.pdf'],[T('イオン銀行','AEON銀行'),'https://www.aeonbank.co.jp/atm/card/securities-credit/oversea/']]},
+  lock:{label:T('ロッカー','置物櫃'),title:T('コインロッカー','投幣置物櫃'),pin:T('ロッカー','置物櫃'),rows:[
+   ['jr',T('JR札幌駅　西・東コンコースと改札内','JR札幌站　西・東大廳與剪票口內'),T('大サイズ 700・800円、'+ok+'（目安）','大型 700・800日圓，'+ok+'（參考）')],
+   ['sap',T('北側連絡通路　大18口','北側連絡通道　大18個'),ok],
+   ['sap',T('南北線 北改札の南側　特大10口','南北線 北剪票口南側　特大10個'),ok],
+   ['sap',T('南北線 南連絡通路　大10口','南北線 南連絡通道　大10個'),ok],
+   ['sap',T('南連絡通路　大8口','南連絡通道　大8個'),ok],
+   ['sap',T('19番出口の付近　大4口','19號出口附近　大4個'),ok],
+   ['odori',T('西側改札の付近　大14口','西側剪票口附近　大14個'),ok],
+   ['odori',T('三越前　特大4口','三越前　特大4個'),ok],
+   ['odori',T('みずほ銀行の横　特大4口','瑞穗銀行旁　特大4個'),ok],
+   ['odori',T('駅事務室前　特大3口','站務室前　特大3個'),ok],
+   ['odori',T('大通定期券発売所の横　大4口','大通定期票售票處旁　大4個'),ok],
+   ['aurora',T('防災センターの横　LL3・L12','防災中心旁　LL3・L12'),T('6:00–24:00、','6:00–24:00，')+unk],
+   ['aurora',T('小鳥の広場　L6・M6・S30','小鳥廣場　L6・M6・S30'),T('6:00–24:00、','6:00–24:00，')+unk],
+   ['pole',T('総合案内所の横（ドン・キホーテ入口の手前）　LL5・L6','綜合服務台旁（唐吉訶德入口前）　LL5・L6'),T('6:00–24:00、','6:00–24:00，')+unk],
+   ['pole',T('4プラ前　LL2・L2','4PLA前　LL2・L2'),T('6:00–24:00、','6:00–24:00，')+unk],
+   ['susu',T('1番出口の付近（ポールタウン側）　特大12口','1號出口附近（Pole Town側）　特大12個'),ok],
+   ['susu',T('3番出口の付近　特大4口','3號出口附近　特大4個'),ok]],
+   src:[[T('札幌市交通事業振興公社','札幌市交通事業振興公社'),'https://www.stsp.or.jp/business/subway/coinlocker/'],[T('さっぽろ地下街','札幌地下街'),'https://www.sapporo-chikagai.jp/coin-locker/'],['JR北海道','https://www.jrhokkaido.co.jp/network/locker/locker.pdf']]},
+  wc:{label:T('トイレ','廁所'),title:T('トイレ（改札の外）','廁所（剪票口外）'),pin:T('トイレ','廁所'),rows:[
+   ['chikaho',T('北3条の付近　男女別と多目的トイレ2か所','北3條附近　男女廁與多功能廁所2間'),T('通れる時間 5:45–0:30','通行時間 5:45–0:30')],
+   ['chikaho',T('北1条の付近　男女別と多目的トイレ2か所','北1條附近　男女廁與多功能廁所2間'),T('通れる時間 5:45–0:30','通行時間 5:45–0:30')],
+   ['jr',T('アピア ウエスト　','APIA West　')+mp,''],
+   ['jr',T('アピア センター 木漏れ日の広場の横　','APIA Center 木漏れ日廣場旁　')+mp,''],
+   ['odori',T('地下1階 改札の外に3か所（バリアフリー）','地下1樓 剪票口外3處（無障礙）'),''],
+   ['aurora',T('オーロラスクエアの東側　','Aurora Square東側　')+mp,''],
+   ['pole',T('ギャラリーステラの横　','Gallery Stella旁　')+mp,''],
+   ['susu',T('改札の外、4番出口の方（車いす・オストメイト・ベビーベッド）','剪票口外，往4號出口方向（輪椅・人工肛門設備・嬰兒床）'),'']],
+   src:[[T('チ・カ・ホ','チ・カ・ホ'),'https://www.sapporo-chikamichi.jp/about/'],[T('さっぽろ地下街','札幌地下街'),'https://sapporo-chikagai.jp/floorguide/facility'],['JRタワー','https://www.jr-tower.jp/physically_challenged'],[T('らくらくおでかけネット','らくらくおでかけネット'),'https://www.ecomo-rakuraku.jp/ja/station/%E5%A4%A7%E9%80%9A']]},
+  ev:{label:T('エレベーター','電梯'),title:T('エレベーター（地上と地下）','電梯（地面⇔地下）'),pin:T('エレベーター','電梯'),rows:[
+   ['jr',T('アピア S-10・S-23出口（南口広場）','APIA S-10・S-23出口（南口廣場）'),''],
+   ['sap',T('2番出口（JR南口・アピア側）','2號出口（JR南口・APIA側）'),''],
+   ['sap',T('23番出口（北農ビル前）','23號出口（北農大樓前）'),''],
+   ['chikaho',T('さっぽろ駅連絡口の前','札幌站連絡口前'),T('通れる時間 5:45–0:30','通行時間 5:45–0:30')],
+   ['chikaho',T('1番出口（ミレド）','1號出口（miredo）'),'7:00–23:00'],
+   ['chikaho',T('8番出口（札幌グランドホテル前）','8號出口（札幌大飯店前）'),''],
+   ['chikaho',T('9番出口・12番出口','9號・12號出口'),''],
+   ['odori',T('8番出口（大通公園3丁目の中）','8號出口（大通公園3丁目內）'),''],
+   ['odori',T('14番・14B番出口','14號・14B號出口'),''],
+   ['odori',T('18番出口','18號出口'),''],
+   ['odori',T('大通公園1丁目のエレベーター','大通公園1丁目電梯'),''],
+   ['susu',T('4番出口（すすきの駅で地上に出るエレベーターはここだけ）','4號出口（薄野站唯一通往地面的電梯）'),'']],
+   foot:T('オーロラタウンとポールタウンには、地上に出るエレベーターがありません（さっぽろ地下街公式）。','Aurora Town與Pole Town沒有通往地面的電梯（札幌地下街官方）。'),
+   src:[[T('チ・カ・ホ','チ・カ・ホ'),'https://www.sapporo-chikamichi.jp/about/'],[T('さっぽろ地下街','札幌地下街'),'https://www.sapporo-chikagai.jp/qa'],[T('札幌市交通局','札幌市交通局'),'https://www.city.sapporo.jp/st/faq/barrierfree.html']]},
+  drug:{label:T('ドラッグストア','藥妝店'),title:T('ドラッグストア','藥妝店'),pin:T('ドラッグストア','藥妝店'),rows:[
+   ['jr','サツドラ 札幌ステラプレイス店'+T('（イースト地下1階）','（East 地下1樓）'),T('8:00–20:00（土日10:00–）・','8:00–20:00（週六日10:00–）・')+tf],
+   ['jr','KoKuMiN 札幌アピア店',T('7:30–22:00（土日祝8:00–）','7:30–22:00（週六日假日8:00–）')],
+   ['jr','CityDrug シティドラッグ アピア店',T('7:45–22:00（日祝8:00–）','7:45–22:00（週日假日8:00–）')],
+   ['aurora','KoKuMiN 札幌オーロラ店',T('9:00–20:00','9:00–20:00')],
+   ['aurora','KoKuMiN 札幌地下店',T('8:00–21:00（日祝9:00–）','8:00–21:00（週日假日9:00–）')],
+   ['odoriW','コクミンドラッグ 札幌大通西5丁目店','8:00–21:00'],
+   ['tanuki','薬マツモトキヨシ 札幌南1条店'+T('（南1条西3丁目）','（南1條西3丁目）'),'10:00–21:00'],
+   ['tanuki','薬マツモトキヨシ 札幌狸小路店'+T('（南2条西3丁目）','（南2條西3丁目）'),'10:00–22:00'],
+   ['tanuki','薬マツモトキヨシ 札幌狸小路Part2店'+T('（南3条西3丁目）','（南3條西3丁目）'),'10:00–23:00'],
+   ['tanuki','サツドラ moyuk SAPPORO'+T('（南2条西3丁目）','（南2條西3丁目）'),'10:00–22:00・'+tf],
+   ['tanuki','コクミンドラッグ 狸小路店'+T('（南3条西3丁目）','（南3條西3丁目）'),'10:00–23:00'],
+   ['tanuki','サツドラ 狸小路大王ビル店'+T('（南2条西5丁目）','（南2條西5丁目）'),'10:00–23:00・'+tf],
+   ['tanuki','サツドラ 狸小路5丁目店'+T('（南3条西5丁目）','（南3條西5丁目）'),'12:00–23:00・'+tf],
+   ['tanuki','ツルハドラッグ 狸小路5丁目店'+T('（南2条西5丁目）','（南2條西5丁目）'),'10:00–23:00'],
+   ['tanuki','コクミンドラッグ 狸小路5丁目店'+T('（南2条西5丁目）','（南2條西5丁目）'),'10:00–23:00'],
+   ['susu','サツドラ すすきの店'+T('（南4条西3丁目）','（南4條西3丁目）'),'13:00–0:00・'+tf],
+   ['susu','薬マツモトキヨシ 札幌すすきの店'+T('（南4条西3丁目）','（南4條西3丁目）'),'10:00–22:00'],
+   ['south','ツルハドラッグ 南6条店'+T('（南6条西9丁目）','（南6條西9丁目）'),T('24時間','24小時')],
+   ['south','ツルハドラッグ 南8条店'+T('（南8条西7丁目）','（南8條西7丁目）'),T('24時間','24小時')],
+   ['south','サツドラ 南11条店'+T('（南11条西10丁目）','（南11條西10丁目）'),'9:00–0:00・'+tf],
+   ['east','サツドラ ファクトリー店'+T('（サッポロファクトリー フロンティア館2階）','（札幌工廠 Frontier館2樓）'),'10:00–20:00・'+tf],
+   ['east','ツルハドラッグ 北6条店'+T('（北6条東3丁目）','（北6條東3丁目）'),'8:00–23:00']],
+   foot:T('「免税あり」はサツドラ公式に書いてある店です。ほかのチェーンの免税は、お店で確認してください。','「可免稅」為SATUDORA官網有標示的店。其他連鎖店是否可免稅請在店內確認。'),
+   src:[['サツドラ','https://shop.satudora.co.jp/all/'],[T('ツルハ','鶴羽'),'https://shop.tsuruha-g.com/hokkaido/sapporoshi'],[T('マツキヨ','松本清'),'https://www.matsukiyococokara-online.com/map?kid=15106911'],[T('コクミン','KOKUMIN'),'https://www.kokumin.co.jp/service/line']]}};
+ var ORDER=['atm','lock','wc','ev','drug'],cur=null,pins=[];
+ function areaOf(id){for(var i=0;i<AREAS.length;i++)if(AREAS[i].id===id)return AREAS[i];}
+ function posOf(a){return ugW(a.p||N[a.n]);}
+ function flyTo(a){var p=posOf(a);
+  if(tour)finishTour();setPanelOpen(false);vel.az=vel.pol=vel.x=vel.z=0;
+  focusAnim={t:0,dur:1.1,fromTarget:target.clone(),fromAz:orbit.az,fromPol:orbit.pol,fromDist:orbit.dist,
+   endTarget:new THREE.Vector3(p[0],0,p[1]),endAz:orbit.az,endPol:0.95,endDist:innerWidth<600?440:400};}
+ var seg=box.querySelector('.seg');
+ if(!seg||!box.querySelector('.flist')||!box.querySelector('.fsrc'))return;
+ seg.innerHTML=ORDER.map(function(k){return '<button data-kind="'+k+'">'+KINDS[k].label+'</button>';}).join('');
+ function show(kind){cur=kind;pins.forEach(function(l){l.hidden=true;});pins=[];
+  Array.prototype.forEach.call(seg.querySelectorAll('button'),function(b){b.classList.toggle('on',b.dataset.kind===kind);});
+  var K=KINDS[kind],html='<div class="ftitle">'+K.title+'</div>';
+  AREAS.forEach(function(a){var rows=K.rows.filter(function(r){return r[0]===a.id;});if(!rows.length)return;
+   var p=posOf(a);
+   var el=addLabel(p[0],14,p[1],K.pin+' ×'+rows.length,'find');pins.push(labels[labels.length-1]);
+   el.style.pointerEvents='auto';el.style.cursor='pointer';
+   el.addEventListener('click',function(){flyTo(a);});
+   html+='<div class="fa"><button data-area="'+a.id+'">'+(ja?a.ja:a.zh)+' ›</button>';
+   rows.forEach(function(r){html+='<div class="fi">'+r[1]+(r[2]?'<span>'+r[2]+'</span>':'')+'</div>';});
+   html+='</div>';});
+  if(K.foot)html+='<div class="ffoot">'+K.foot+'</div>';
+  box.querySelector('.flist').innerHTML=html;
+  box.querySelector('.fsrc').innerHTML=T('出典（公式）：','資料來源（官方）：')+K.src.map(function(s){
+   return '<a href="'+s[1]+'" target="_blank" rel="noopener">'+s[0]+'</a>';}).join('・');
+  Array.prototype.forEach.call(box.querySelectorAll('.fa button'),function(b){
+   b.addEventListener('click',function(){flyTo(areaOf(b.dataset.area));});});}
+ Array.prototype.forEach.call(seg.querySelectorAll('button'),function(b){
+  b.addEventListener('click',function(){show(b.dataset.kind);});});
+ function setOpen(o){box.style.display=o?'block':'none';btn.classList.toggle('on',o);
+  if(o){if(helpBox)helpBox.style.display='none';if(!cur)show('atm');}}
+ btn.addEventListener('click',function(){setOpen(box.style.display!=='block');});
+ var cl=box.querySelector('.fclose');if(cl)cl.addEventListener('click',function(){setOpen(false);});
+ if(qp.get('find')){setOpen(true);if(KINDS[qp.get('find')])show(qp.get('find'));}
+})();
 
 // query presets for screenshots / deep links: ?from=odori&to=richmond
 if(qp.get('from')&&STARTS[qp.get('from')]){curStart=qp.get('from');
