@@ -1780,7 +1780,7 @@ function handDropPlateau(wPos,wIdx,rPos,rIdx){
 function tryFillBuildings(){
  if(fillDone||!plateauOcc||!cityBuildings||!fillExtra)return;fillDone=true;
  cityBuildings=cityBuildings.concat(fillExtra);
- var wallPos=[],wallCol=[],roofPos=[],roofCol=[];
+ var wallPos=[],wallCol=[],roofPos=[],roofCol=[],roofStarts=[];
  var pal=[[0.44,0.41,0.37],[0.48,0.43,0.38],[0.40,0.41,0.45],[0.50,0.45,0.40],[0.42,0.45,0.50]];
  cityBuildings.forEach(function(b,bi){
   var poly=b.p;if(!poly||poly.length<3)return;
@@ -1808,13 +1808,27 @@ function tryFillBuildings(){
   var col=pal[bi%pal.length];
   var pts=poly.slice();
   if(pts.length>1&&pts[0][0]===pts[pts.length-1][0]&&pts[0][1]===pts[pts.length-1][1])pts.pop();
+  // Faces are drawn from one side only. OSM outlines come in either
+  // direction, and south of the PLATEAU data most are the other way,
+  // so walls faced inward and roofs faced down (broken shells near
+  // Kitara, 2026-12-11 photo). Turn every outline the same way, and
+  // cut the roof properly: a fan from the centre broke on L- and
+  // zig-zag-shaped houses.
+  var sa=0;for(var si=0;si<pts.length;si++){var s0=pts[si],s1=pts[(si+1)%pts.length];sa+=s0[0]*s1[1]-s1[0]*s0[1];}
+  if(sa>0)pts.reverse();
   for(var i=0;i<pts.length;i++){
    var a=pts[i],c=pts[(i+1)%pts.length];
    wallPos.push(a[0],0,a[1],c[0],0,c[1],c[0],h,c[1],a[0],0,a[1],c[0],h,c[1],a[0],h,a[1]);
    for(var k=0;k<6;k++)wallCol.push(col[0],col[1],col[2]);
-   roofPos.push(cx,h,cz,a[0],h,a[1],c[0],h,c[1]);
-   for(var k2=0;k2<3;k2++)roofCol.push(col[0]+0.08,col[1]+0.08,col[2]+0.08);
   }
+  roofStarts.push(roofPos.length/9);   // first roof triangle of this building (tools/check_overlap.js)
+  var rt=THREE.ShapeUtils.triangulateShape(pts.map(function(q){return new THREE.Vector2(q[0],q[1]);}),[]);
+  rt.forEach(function(t){
+   var A=pts[t[0]],B=pts[t[1]],C=pts[t[2]];
+   // up-facing: (B-A)x(C-A) must have y > 0
+   if((B[1]-A[1])*(C[0]-A[0])-(B[0]-A[0])*(C[1]-A[1])<0){var T=B;B=C;C=T;}
+   roofPos.push(A[0],h,A[1],B[0],h,B[1],C[0],h,C[1]);
+   for(var k2=0;k2<3;k2++)roofCol.push(col[0]+0.08,col[1]+0.08,col[2]+0.08);});
  });
  function mesh(pos,col,isRoof){
   if(!pos.length)return;
@@ -1823,6 +1837,7 @@ function tryFillBuildings(){
   g.setAttribute('aCol',new THREE.Float32BufferAttribute(col,3));
   var m=buildingMaterial(isRoof);buildingMats.push(m);
   var mm=new THREE.Mesh(g,m);mm.renderOrder=8;buildingGroup.add(mm);
+  if(isRoof)mm.userData.starts=roofStarts;
  }
  mesh(wallPos,wallCol,false);mesh(roofPos,roofCol,true);
 }
@@ -3949,19 +3964,39 @@ function lmP(f,lx,lz){var c=Math.cos(f.rot),s=Math.sin(f.rot);return[f.cx+c*lx+s
  // frontages about 5.5 m either side. It was drawn at z=145, on
  // Minami-2-jo, about 57 m north of the real street (2026-12-11).
  function tanukiZ(x){return 202-0.186*(x-20);}
- var arcade=new THREE.Mesh(
-  new THREE.CylinderGeometry(13,13,900,20,1,true,0,Math.PI),
-  new THREE.MeshLambertMaterial({color:0xd8e2ea,transparent:true,opacity:0.5,
-   depthWrite:false,side:THREE.DoubleSide}));
- arcade.scale.x=0.75;arcade.scale.y=1;arcade.scale.z=0.42;
- arcade.rotation.z=Math.PI/2;arcade.rotation.y=0.184;
- arcade.position.set(20,7.5,202);arcade.renderOrder=8;scene.add(arcade);
- lmBox(900,0.6,3,20,17.4,202,0xd4dee8,0.4);           // snow on arcade ridge
+ // The roof is cut at every street that crosses it: each chome has its
+ // own roof, and the crossings are open crosswalks (owner's screenshot
+ // 2026-12-11: one 900 m roof ran over Ekimae-dori and the other
+ // streets). Ends = edge of the crossing carriageway (city2 roads)
+ // + 3 m of open sidewalk; tools/check_overlap.js (ROOF) checks it.
+ // [west x, east x, chome, gate at west end, gate at east end]
+ // 1-chome is cut at the 7 m lane at x=398 (a car road in the data;
+ // whether the real roof is open there is 未確認).
+ var TANUKI_SEG=[[404.5,448,'1',0,1],[343,391.5,'1',1,0],[214,321,'2',1,1],[95,192,'3',1,1],
+  [-40.8,54,'4',1,1],[-170,-59,'5',1,1],[-298,-192,'6',1,1],[-426.5,-316,'7',1,1]];
+ var CS184=Math.cos(0.184);
+ var arcMat=new THREE.MeshLambertMaterial({color:0xd8e2ea,transparent:true,opacity:0.5,
+   depthWrite:false,side:THREE.DoubleSide});
+ TANUKI_SEG.forEach(function(sg){
+  var mx=(sg[0]+sg[1])/2,len=(sg[1]-sg[0])/CS184;
+  var arcade=new THREE.Mesh(new THREE.CylinderGeometry(13,13,len,20,1,true,0,Math.PI),arcMat);
+  arcade.scale.x=0.75;arcade.scale.y=1;arcade.scale.z=0.42;
+  arcade.rotation.z=Math.PI/2;arcade.rotation.y=0.184;
+  arcade.position.set(mx,7.5,tanukiZ(mx));arcade.renderOrder=8;arcade.userData.roof='tanukikoji'+sg[2];scene.add(arcade);
+  lmBox(len,0.6,3,mx,17.4,tanukiZ(mx),0xd4dee8,0.4);   // snow on arcade ridge
+  // warm shop light strip under the arcade, both sides
+  [-1,1].forEach(function(sd){
+   var strip=new THREE.Mesh(new THREE.PlaneGeometry(len,5),
+    new THREE.MeshBasicMaterial({color:0xffd9a0,transparent:true,opacity:0.55,depthWrite:false,side:THREE.DoubleSide}));
+   strip.position.set(mx-0.183*sd*5,4.5,tanukiZ(mx)+0.983*sd*5);strip.rotation.y=0.184;strip.renderOrder=8;scene.add(strip);});
+  for(var ax=sg[0]+6;ax<=sg[1]-6;ax+=55)lmBox(1.2,8,1.2,ax,4,tanukiZ(ax)-5.2,0x7c8794,0.9);});
+ function inTanukiSeg(x,m){for(var i=0;i<TANUKI_SEG.length;i++)if(x>=TANUKI_SEG[i][0]+m&&x<=TANUKI_SEG[i][1]-m)return true;return false;}
  // rows of small shop signs under the arcade, both sides, on the
  // building frontages (about 5.2 m from the centreline)
  (function(){
   var cols=['#c0272d','#2456a8','#f5c400','#1e7a4c','#e7549a','#ffffff'];
   for(var sx=-420;sx<=450;sx+=28){
+   if(!inTanukiSeg(sx,5))continue;
    [-1,1].forEach(function(sd,si){
     var sz=tanukiZ(sx)+sd*5.2;
     var sign=new THREE.Mesh(new THREE.PlaneGeometry(9,3.4),
@@ -3970,19 +4005,14 @@ function lmP(f,lx,lz){var c=Math.cos(f.rot),s=Math.sin(f.rot);return[f.cx+c*lx+s
     sign.position.set(sx,5.5,sz);sign.rotation.y=0.184;
     sign.renderOrder=9;scene.add(sign);});}
  })();
- // warm shop light strip under the arcade, both sides
- [-1,1].forEach(function(sd){
-  var strip=new THREE.Mesh(new THREE.PlaneGeometry(900,5),
-   new THREE.MeshBasicMaterial({color:0xffd9a0,transparent:true,opacity:0.55,depthWrite:false,side:THREE.DoubleSide}));
-  strip.position.set(20-0.183*sd*5,4.5,202+0.983*sd*5);strip.rotation.y=0.184;strip.renderOrder=8;scene.add(strip);});
- for(var ax=-420;ax<=450;ax+=55)lmBox(1.2,8,1.2,ax,4,tanukiZ(ax)-5.2,0x7c8794,0.9);
- // gates at each chome boundary (1-chome east end to 7-chome west end)
- var tanukiGates=[[465,'1'],[332,'2'],[198,'3'],[55,'4'],[-66,'5'],[-198,'6'],[-329,'7']];
+ // gates at both ends of each chome's roof (they stood in the middle
+ // of the crossing streets before)
+ var tanukiGates=[];
+ TANUKI_SEG.forEach(function(sg){if(sg[3])tanukiGates.push([sg[0]+1.5,sg[2]]);if(sg[4])tanukiGates.push([sg[1]-1.5,sg[2]]);});
  tanukiGates.forEach(function(gt){
   // From photos: a glowing blue-white double arch, purple inside,
   // blue letters over a dark news board, stone-clad pillars.
-  // The arch spans the street between the frontages (about 11 m);
-  // it was drawn 31 m wide, with the pillars inside the buildings.
+  // The arch spans the street between the frontages (about 11 m).
   var gx=gt[0],gz=tanukiZ(gx);
   lmBox(1.8,11,1.8,gx-1.0,5.5,gz-5.5,0x8a7a68,0.97);
   lmBox(1.8,11,1.8,gx+1.0,5.5,gz+5.5,0x8a7a68,0.97);
@@ -5999,19 +6029,24 @@ function lmP(f,lx,lz){var c=Math.cos(f.rot),s=Math.sin(f.rot);return[f.cx+c*lx+s
  // B2 + 1-4F retail, white large-tile monolithic volume). Bank facade
  // is an open curtain wall with green terraces and accent openings.
  (function shinkin(){
+  // The bank block stood 40 m deep across the Tanukikoji arcade
+  // (owner's screenshot 2026-12-11). The block runs from Minami-2-jo
+  // (south edge z~118 here) to the arcade frontage (z~171): the bank
+  // block now ends at the frontage. Real footprint of the head office
+  // in the data: 未確認 (PLATEAU / OSM show older buildings here).
   var cx=153,cz=154;
   var bankTex=facadeTex(52,38,'#a8bcc8','rgba(30,52,74,0.94)',12,10,0.45);
-  texBox(52,38,40,cx,19,cz+16,bankTex,0x39434e);
-  lmBox(54,1.4,42,cx,38.7,cz+16,0x39434e,0.97);
-  lmBox(54,0.7,42,cx,39.7,cz+16,0xdfe7ef,0.9);
+  texBox(52,38,22,cx,19,cz+6,bankTex,0x39434e);
+  lmBox(54,1.4,24,cx,38.7,cz+6,0x39434e,0.97);
+  lmBox(54,0.7,24,cx,39.7,cz+6,0xdfe7ef,0.9);
   // green terraces / accent openings on the south face
   [12,20,28].forEach(function(ty,i){
-   lmBox(16,1.0,3,cx-12+i*12,ty,cz+37.5,0x4e7a52,0.95);});
+   lmBox(16,1.0,2,cx-12+i*12,ty,cz+18,0x4e7a52,0.95);});
   // banking hall glass at street level + entrance canopy
-  lmBox(44,7,1.2,cx,3.5,cz+36.6,0xffd9a0,0.85);
-  lmBox(30,1.2,6,cx,8.2,cz+39,0x2e3944,0.97);
+  lmBox(44,7,1.2,cx,3.5,cz+17.6,0xffd9a0,0.85);
+  lmBox(30,1.2,1.6,cx,8.2,cz+18.4,0x2e3944,0.97);
   signPlane(CFG.lang==='ja'?'北海道信用金庫':'HOKKAIDO SHINKIN BANK',
-   48,6.5,cx,33,cz+36.6,Math.PI,'#1d3a5c','#ffffff');
+   48,6.5,cx,33,cz+17.6,Math.PI,'#1d3a5c','#ffffff');
   signPlane(CFG.lang==='ja'?'北海道信用金庫':'HOKKAIDO SHINKIN BANK',
    48,6.5,cx,33,cz-4.6,0,'#1d3a5c','#ffffff');
   // commercial block (Zero Gate) north side: white tile, display openings

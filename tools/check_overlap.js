@@ -18,6 +18,12 @@
 //  (g) DRIFT   a landmark of tools/landmarks.json that is not drawn on its
 //              real footprint (PLATEAU / OSM): less than cover_min (default
 //              60%) of the footprint is covered by hand-drawn bodies.
+//  (h) ROOF    an arcade / canopy roof (mesh tagged userData.roof) over a
+//              car road, or a hand-drawn building standing on a covered
+//              shopping street (Tanukikoji).
+//  (i) SHELL   data buildings drawn as broken shells: roof faces turned
+//              down (not drawn from above), walls turned inward, or walls
+//              with no roof inside them.
 //  (c) PIN     a hotel / spot pin or a facility label whose anchor is in the
 //              middle of a road (>= 2 m inside the carriageway).
 // What PLATEAU / fill pieces are hidden is taken from the code itself
@@ -120,10 +126,10 @@ function margin(h,x,z){let m=1e9;for(let i=0;i<h.length;i++){const a=h[i],b=h[(i
     [a,b,q].forEach(k=>{c.mnx=Math.min(c.mnx,pos[k]);c.mxx=Math.max(c.mxx,pos[k]);c.mnz=Math.min(c.mnz,pos[k+2]);c.mxz=Math.max(c.mxz,pos[k+2]);});
     c.h=Math.max(c.h,y);
     raster(pos[a],pos[a+2],pos[b],pos[b+2],pos[q],pos[q+2],y,id);}
-  }else{ // OSM fill: roof fans from the centre, one fan per building
-   let cur=null,key='';
-   for(let t=0;t<pos.length;t+=9){const k=pos[t]+','+pos[t+2];
-    if(k!==key){key=k;cur=comps.length;comps.push({src:'OSM',mnx:1e9,mxx:-1e9,mnz:1e9,mxz:-1e9,h:pos[t+1],cells:0});}
+  }else{ // OSM fill: userData.starts = first roof triangle of each building
+   const starts=new Set(o.userData.starts||[]);let cur=null;
+   for(let t=0;t<pos.length;t+=9){
+    if(cur===null||starts.has(t/9)){cur=comps.length;comps.push({src:'OSM',mnx:1e9,mxx:-1e9,mnz:1e9,mxz:-1e9,h:pos[t+1],cells:0});}
     const c=comps[cur];for(let s=0;s<9;s+=3){c.mnx=Math.min(c.mnx,pos[t+s]);c.mxx=Math.max(c.mxx,pos[t+s]);c.mnz=Math.min(c.mnz,pos[t+s+2]);c.mxz=Math.max(c.mxz,pos[t+s+2]);}
     raster(pos[t],pos[t+2],pos[t+3],pos[t+5],pos[t+6],pos[t+8],pos[t+1],cur);}}}
  for(let k=0;k<cid.length;k++)if(cid[k]&&chg[k]>=3)comps[cid[k]].cells++;
@@ -233,10 +239,45 @@ function margin(h,x,z){let m=1e9;for(let i=0;i<h.length;i++){const a=h[i],b=h[(i
    const cov=tot?inn/tot:0,need=f.cover_min!==undefined?f.cover_min:0.6;
    if(cov<need)out.push(['DRIFT',Math.round((need-cov)*100),'"'+id+'" covers '+Math.round(cov*100)+'% of its real footprint (needs '+Math.round(need*100)+'%): drawn off its building, or not drawn',f.name,Math.round(f.cx)+','+Math.round(f.cz),latlon(f.cx,f.cz),'landmarks.json']);
    else if(ALL)console.log('  DRIFT ok',id,Math.round(cov*100)+'%');});}
- const order={SEE:0,DOUBLE:1,ROAD:2,PIN:3,UNDER:4,LABEL:5,DRIFT:6};out.sort((a,b)=>order[a[0]]-order[b[0]]||b[1]-a[1]);
- const cnt={SEE:0,DOUBLE:0,ROAD:0,PIN:0,UNDER:0,LABEL:0,DRIFT:0};out.forEach(o=>cnt[o[0]]++);
+ // (h) ROOF: arcade / canopy roofs over car roads, buildings on covered streets
+ {const COVERED=[{name:'狸小路',z:x=>202-0.186*(x-20),x0:-430,x1:450,hw:4}];
+  scene.traverse(o=>{if(!o.isMesh||!o.userData.roof||!o.visible)return;const g=o.geometry;if(!g.boundingBox)g.computeBoundingBox();const bb=g.boundingBox;
+   o.updateMatrixWorld(true);const pts=[];for(const x of [bb.min.x,bb.max.x])for(const y of [bb.min.y,bb.max.y])for(const z of [bb.min.z,bb.max.z]){v.set(x,y,z).applyMatrix4(o.matrixWorld);pts.push([v.x,v.z]);}
+   const hl=hull(pts);let n=0,wx=0,wz=0;const xs=hl.map(p=>p[0]),zs=hl.map(p=>p[1]);
+   for(let z=Math.floor(Math.min(...zs))+0.5;z<Math.max(...zs);z++)for(let x=Math.floor(Math.min(...xs))+0.5;x<Math.max(...xs);x++)if(margin(hl,x,z)>0&&carriage(x,z)>=1.5){n++;wx=x;wz=z;}
+   if(n>=5)out.push(['ROOF',n,'roof "'+o.userData.roof+'" covers '+n+' m2 of a car road',nameAt(wx,wz),Math.round(wx)+','+Math.round(wz),latlon(wx,wz),frames(o.userData.st)]);});
+  COVERED.forEach(c=>bodies.forEach(b=>{let n=0,wx=0,wz=0;for(let x=c.x0;x<=c.x1;x+=1)for(let d=-c.hw;d<=c.hw;d+=1){const z=c.z(x)+d;if(margin(b.h,x,z)>0.5){n++;wx=x;wz=z;}}
+   if(n>=6)out.push(['ROOF',n,'building body stands on the covered street '+c.name+' ('+n+' m2)',nameAt(wx,wz),Math.round(wx)+','+Math.round(wz),latlon(wx,wz),b.st]);}));}
+ // (i) SHELL: data buildings drawn as broken shells (faces are drawn
+ // from one side only: a roof turned down or a wall turned inward is
+ // not drawn, and the building reads as a hollow zig-zag of walls)
+ {const RX0=-1800,RZ0=-1700,RNX=2800*2,RNZ=3700*2,cov=new Uint8Array(RNX*RNZ);
+  const shellCells=new Map();const bad=(x,z,why)=>{const k=Math.floor(x/15)+','+Math.floor(z/15);const e=shellCells.get(k)||{n:0,x,z,why:new Set()};e.n++;e.why.add(why);shellCells.set(k,e);};
+  const meshes=[];scene.traverse(o=>{if(o.isMesh&&o.visible&&o.material.type==='ShaderMaterial'&&o.material.uniforms&&o.material.uniforms.uRoof)meshes.push(o);});
+  const triOf=(o,t)=>{const g=o.geometry,p=g.attributes.position.array,idx=g.index?g.index.array:null;const v=k=>idx?idx[t*3+k]*3:t*9+k*3;const a=v(0),b=v(1),c=v(2);
+   return[[p[a],p[a+1],p[a+2]],[p[b],p[b+1],p[b+2]],[p[c],p[c+1],p[c+2]]];};
+  const nT=o=>o.geometry.index?o.geometry.index.count/3:o.geometry.attributes.position.count/3;
+  // roofs: facing down = hole; mark covered cells (fill roofs only, for the wall test)
+  meshes.filter(o=>o.material.uniforms.uRoof.value===1).forEach(o=>{const flat=!o.geometry.index;for(let t=0;t<nT(o);t++){const [A,B,C]=triOf(o,t);
+   const ny=(B[2]-A[2])*(C[0]-A[0])-(B[0]-A[0])*(C[2]-A[2]);if(ny<-1e-6&&Math.abs(ny)/2>=2)bad((A[0]+B[0]+C[0])/3,(A[2]+B[2]+C[2])/3,'roof face turned down');
+   if(!flat||ny<=0)continue;
+   const mnx=Math.floor((Math.min(A[0],B[0],C[0])-RX0)*2),mxx=Math.ceil((Math.max(A[0],B[0],C[0])-RX0)*2),mnz=Math.floor((Math.min(A[2],B[2],C[2])-RZ0)*2),mxz=Math.ceil((Math.max(A[2],B[2],C[2])-RZ0)*2);
+   const d=(B[2]-C[2])*(A[0]-C[0])+(C[0]-B[0])*(A[2]-C[2]);
+   for(let j=Math.max(0,mnz);j<=Math.min(RNZ-1,mxz);j++)for(let i=Math.max(0,mnx);i<=Math.min(RNX-1,mxx);i++){const x=RX0+(i+0.5)/2,z=RZ0+(j+0.5)/2;
+    const l1=((B[2]-C[2])*(x-C[0])+(C[0]-B[0])*(z-C[2]))/d,l2=((C[2]-A[2])*(x-C[0])+(A[0]-C[0])*(z-C[2]))/d;if(l1>=-1e-6&&l2>=-1e-6&&l1+l2<=1+1e-6)cov[j*RNX+i]=1;}}});
+  const covAt=(x,z)=>{const i=Math.floor((x-RX0)*2),j=Math.floor((z-RZ0)*2);return i>=0&&j>=0&&i<RNX&&j<RNZ&&cov[j*RNX+i];};
+  // fill walls: the drawn side must face out of the building, and the
+  // building must have a roof inside its walls
+  meshes.filter(o=>o.material.uniforms.uRoof.value===0&&!o.geometry.index).forEach(o=>{for(let t=0;t<nT(o);t+=2){const [A,B,C]=triOf(o,t);
+   if(Math.abs(A[1])>0.01||Math.abs(B[1])>0.01)continue;const ex=B[0]-A[0],ez=B[2]-A[2],L=Math.hypot(ex,ez);if(L<2)continue;
+   // drawn side normal of triangle A,B,C: (-ez, ex) horizontally
+   const nx=-ez/L,nz=ex/L,mx=(A[0]+B[0])/2,mz=(A[2]+B[2])/2;const out_=covAt(mx+nx*0.8,mz+nz*0.8),in_=covAt(mx-nx*0.8,mz-nz*0.8);
+   if(out_&&!in_)bad(mx,mz,'wall turned inward');else if(!out_&&!in_)bad(mx,mz,'wall with no roof inside');}});
+  shellCells.forEach(e=>{if(e.n<3)return;out.push(['SHELL',e.n,'data building drawn as a broken shell: '+[...e.why].join(', ')+' ('+e.n+' faces)',nameAt(e.x,e.z),Math.round(e.x)+','+Math.round(e.z),latlon(e.x,e.z),'']);});}
+ const order={SEE:0,DOUBLE:1,ROAD:2,PIN:3,UNDER:4,LABEL:5,DRIFT:6,ROOF:7,SHELL:8};out.sort((a,b)=>order[a[0]]-order[b[0]]||b[1]-a[1]);
+ const cnt={SEE:0,DOUBLE:0,ROAD:0,PIN:0,UNDER:0,LABEL:0,DRIFT:0,ROOF:0,SHELL:0};out.forEach(o=>cnt[o[0]]++);
  console.log('hand bodies:',bodies.length,' PLATEAU/OSM buildings drawn:',comps.length-1);
- console.log('SEE (solid body drawn through buildings):',cnt.SEE,' DOUBLE (data building inside a hand-drawn one):',cnt.DOUBLE,' ROAD (building on a road):',cnt.ROAD,' PIN (pin/label in a road):',cnt.PIN,' UNDER (underground seen from above):',cnt.UNDER,' LABEL (labels on top of each other):',cnt.LABEL,' DRIFT (landmark off its real footprint):',cnt.DRIFT);
+ console.log('SEE (solid body drawn through buildings):',cnt.SEE,' DOUBLE (data building inside a hand-drawn one):',cnt.DOUBLE,' ROAD (building on a road):',cnt.ROAD,' PIN (pin/label in a road):',cnt.PIN,' UNDER (underground seen from above):',cnt.UNDER,' LABEL (labels on top of each other):',cnt.LABEL,' DRIFT (landmark off its real footprint):',cnt.DRIFT,' ROOF (arcade over a road / building on a covered street):',cnt.ROOF,' SHELL (data building drawn as a broken shell):',cnt.SHELL);
  out.forEach(o=>console.log(' ',o[0].padEnd(6),'|',o[3],'|',o[4],'|',o[5],'|',o[2],ALL||o[6]?'| '+o[6]:''));
  process.exit(out.length?1:0);
 })().catch(e=>{console.error(e);process.exit(2);});
