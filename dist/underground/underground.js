@@ -839,6 +839,10 @@ var renderer=new THREE.WebGLRenderer({antialias:innerWidth>=700});
 renderer.setPixelRatio(IS_PHONE?1:Math.min(devicePixelRatio,1.8));
 renderer.setSize(innerWidth,innerHeight);
 document.getElementById('scene').appendChild(renderer.domElement);
+// black cover for the tour opening (fade out, place at the gate, fade in)
+var tourFadeEl=document.createElement('div'),tourFadeOp=0,tourFadeShown=0;
+tourFadeEl.style.cssText='position:absolute;inset:0;background:#000;opacity:0;display:none;pointer-events:none';
+document.getElementById('scene').appendChild(tourFadeEl);
 var hemi=new THREE.HemisphereLight(0xbdd0ee,0x2c3448,1.05);scene.add(hemi);
 var sun=new THREE.DirectionalLight(0xffc9a0,0.55);sun.position.set(-800,900,600);scene.add(sun);
 var skyUni={top:{value:new THREE.Color(0x101a33)},mid:{value:new THREE.Color(0x27355c)},low:{value:new THREE.Color(0x4c4258)}};
@@ -6553,6 +6557,59 @@ function surfaceRoute(a,b){
  simp.push(out[out.length-1]);
  return simp;
 }
+// Where the walk begins. Returns the lead-in points ([x,y,z], un-warped
+// frame), how many route points it replaces, and how far the camera
+// stands behind the arrow at the first step (inside the gate line).
+function gateStart(dense,from){
+ var d0=dense[0],dL=dense[dense.length-1];
+ function near(a,k){return N[k]&&Math.hypot(a[0]-N[k][0],a[1]-N[k][1])<3;}
+ if(near(d0,'jr'))return{pts:JR_PRE,cut:0,back:4.5};
+ // a hotel at the departure station itself: the route is only a short
+ // approach that ends at the station (exit = the station)
+ if(from==='jr'&&near(dL,'jr'))return{pts:JR_GROUND,direct:true,back:4.5};
+ // join the route at the point nearest the gate exit, within its first 120 m
+ function join(e){var best=null,acc=0;
+  for(var i=k0+1;i<dense.length&&acc<120;i++){var a=dense[i-1],b=dense[i];
+   var dx=b[0]-a[0],dz=b[1]-a[1],L2=dx*dx+dz*dz||1;
+   var f=Math.max(0,Math.min(1,((e[0]-a[0])*dx+(e[1]-a[1])*dz)/L2));
+   var q=[a[0]+dx*f,a[1]+dz*f],d=Math.hypot(q[0]-e[0],q[1]-e[1]);
+   if(!best||d<best.d)best={d:d,q:q,cut:i};
+   acc+=Math.sqrt(L2);}
+  return best;}
+ var home=(from==='susukino'||from==='odori')&&near(dL,from)?from:null;
+ // a hotel near the station reached through it (Susukino -> Nakajima
+ // side exits): the drawn route comes in from the passage and passes the
+ // station; the walk from the gate joins it after the station
+ var k0=0;
+ if(!home&&from&&!near(d0,from)){
+  for(var k=1;k<dense.length&&k<8;k++)if(near(dense[k],from)){k0=k;break;}
+  if(!k0)return null;}
+ function lead(lane,exitP,back){
+  if(home){var hp=N[home]; // station hotel: gate -> across the concourse -> up at the station
+   return{pts:[[lane[0],DEPTH+0.3,lane[1]]],dense:[[exitP[0],exitP[1]],[hp[0],hp[1]]],back:back,
+    d:Math.hypot(exitP[0]-hp[0],exitP[1]-hp[1])};}
+  var j=join(exitP);if(!j)return null;
+  var pts=[[lane[0],DEPTH+0.3,lane[1]],[exitP[0],DEPTH+0.3,exitP[1]]];
+  if(Math.hypot(j.q[0]-dense[j.cut][0],j.q[1]-dense[j.cut][1])>0.5)pts.push([j.q[0],DEPTH+0.3,j.q[1]]);
+  if(j.cut>dense.length-2)return null;
+  return{pts:pts,cut:j.cut,back:back,d:j.d};}
+ var p;
+ if(from==='susukino'){
+  // main gate row (z=+29, machines 1.5 m apart): out through the
+  // middle lane, north across the concourse toward Pole Town
+  p=N.susukino;
+  return lead([p[0]+0.75,p[1]+31.2],[p[0]+0.75,p[1]+22],5);}
+ if(from==='odori'){
+  // Namboku Line north gate (west wall, z -24..-17) or south gate
+  // (z 10..16): whichever lets the walk join the route sooner
+  p=N.odori;
+  var nG=lead([p[0]-5.7,p[1]-20.525],[p[0]-2.5,p[1]-20.525],3.6),
+      sG=lead([p[0]-1.2,p[1]+13.475],[p[0]+0.5,p[1]+13.475],3.6);
+  // (a hotel at Odori itself: the gate farther from the stairs, so the
+  // walk across the concourse is not over in a few steps)
+  if(nG&&sG)return (home?nG.d>=sG.d:nG.d<=sG.d)?nG:sG;
+  return nG||sG;}
+ return null;}
 function startTour(dense,dest,meters){
  // 3D path: underground -> up the exit shaft -> along streets to hotel
  var npS=exitPointOf(dest),np=ugW(npS),path=[];
@@ -6565,12 +6622,26 @@ function startTour(dense,dest,meters){
  // From JR Sapporo the walk starts on the station's ground floor: out of
  // the West Gates, past the Iran Karapte statue, to the South Exit and
  // down the escalator to B1 (owner's photos / johnny88.jp route).
- var pre=[];
- if(Math.hypot(dense[0][0]-N.jr[0],dense[0][1]-N.jr[1])<3)
-  pre=JR_PRE.map(function(q){var w=ugW([q[0],q[2]]);return new THREE.Vector3(w[0],q[1],w[1]);});
+ // Every walk starts at a ticket gate: the camera stands just inside
+ // the gate line and the arrow steps out of a gate lane (JR West Gates,
+ // or the subway gates at Odori and Susukino), then joins the route.
+ var pre=[],gs=gateStart(dense,STARTS[curStart]),startBack=12,direct=false;
+ if(gs){pre=gs.pts.map(function(q){var w=ugW([q[0],q[2]]);return new THREE.Vector3(w[0],q[1],w[1]);});
+  startBack=gs.back;direct=!!gs.direct;
+  if(gs.dense)dense=gs.dense;else if(gs.cut)dense=dense.slice(gs.cut);
+  if(gs.dense||gs.cut){ // the stairs follow the walk's own last stretch
+   apA=dense[Math.max(0,dense.length-2)];apB=dense[dense.length-1];
+   apDx=apB[0]-apA[0];apDz=apB[1]-apA[1];apLn=Math.hypot(apDx,apDz)||1;
+   stairBottom=ugW([npS[0]-apDx/apLn*12,npS[1]-apDz/apLn*12]);}}
  pre.forEach(function(q){path.push(q);});
+ // last point before the climb to the street (the stair foot, or for a
+ // hotel at JR Sapporo itself the South Exit door at ground level)
+ var lastUnder;
+ if(direct)lastUnder=pre.length-1;
+ else{
  dense.slice(0,-1).forEach(function(p){var w=ugW(p);path.push(new THREE.Vector3(w[0],DEPTH+0.3,w[1]));});
  path.push(new THREE.Vector3(stairBottom[0],DEPTH+0.3,stairBottom[1]));
+ lastUnder=path.length-1;}
  path.push(new THREE.Vector3(np[0],0.3,np[1]));
  // Stop in front of the entrance, never inside the hotel: the
  // arrow ends on the street side of the building, facade in view.
@@ -6588,12 +6659,12 @@ function startTour(dense,dest,meters){
   path.push(new THREE.Vector3(surf[si][0],0.3,surf[si][1]));
  var pl=pathLens(path),lens=pl.lens,total=pl.total;
  var underLen=0,NP=pre.length;
- for(var j=1;j<NP+dense.length;j++)underLen+=path[j].distanceTo(path[j-1]);
+ for(var j=1;j<=lastUnder;j++)underLen+=path[j].distanceTo(path[j-1]);
  var preLen=0;for(var pj=1;pj<=NP&&pj<path.length;pj++)preLen+=path[pj].distanceTo(path[pj-1]);
  // Smoothed copy for the camera only, so corners never snap the view.
  var camPath=chaikin(path,3),cpl=pathLens(camPath);
  var endTarget=new THREE.Vector3((np[0]+dest.pos[0])/2,0,(np[1]+dest.pos[1])/2);
- var exitArc=underLen+path[NP+dense.length-1].distanceTo(path[NP+dense.length]); // stair bottom -> street
+ var exitArc=underLen+path[lastUnder].distanceTo(path[lastUnder+1]); // stair bottom -> street
  // Final overview framing: fit departure -> underground -> exit -> hotel.
  var ovAz=AZ0,ovPol=0.94,minX=1e9,maxX=-1e9,minZ=1e9,maxZ=-1e9;
  path.forEach(function(q){minX=Math.min(minX,q.x);maxX=Math.max(maxX,q.x);
@@ -6613,7 +6684,7 @@ function startTour(dense,dest,meters){
  // the arrow slows right down in front of each ticket gate (and at the
  // start/end of the passage), where there is something to read.
  var gateArcs=[];
- if(typeof GATES!=='undefined')GATES.forEach(function(gt){
+ if(typeof GATES!=='undefined'&&!direct)GATES.forEach(function(gt){
   var gp=N[gt.node],best=null,bd=1e18,acc=0;
   for(var gi=1;gi<dense.length;gi++){
    var segL=Math.hypot(dense[gi][0]-dense[gi-1][0],dense[gi][1]-dense[gi-1][1]);
@@ -6634,7 +6705,7 @@ function startTour(dense,dest,meters){
   gateArcs:gateArcs,warp:warp,
   overviewTarget:ovTarget,overviewAz:ovAz,overviewPol:ovPol,overviewDist:ovDist,phase:'approach',
   camPath:camPath,camLens:cpl.lens,camTotal:cpl.total,
-  underLen:underLen,dest:dest,arc:0,reveal:0,skip:null,
+  underLen:underLen,dest:dest,arc:0,reveal:0,skip:null,startBack:startBack,
   // Capture the exact current framing: the move starts from what is on
   // screen right now, with no jump to the departure point.
   fromTarget:target.clone(),fromAz:orbit.az,fromPol:orbit.pol,fromDist:orbit.dist,
@@ -6804,8 +6875,18 @@ function stnZ(y){return ugZ(-760+(y-770)*0.209);}
 // JR Sapporo station ground floor, placed at the start of this map's
 // passage (the underground here is drawn schematically, so the hall sits
 // over the route start rather than over the real station footprint).
-var JR_PRE=[[54,0.3,-905],[90,0.3,-905],[100,0.3,-893],[100,0.3,-879],[100,DEPTH+0.3,-852]].map(function(q){return [q[0],q[1],ugZ(q[2])];});
-function buildJrConcourse(grp0){
+// The tour starts at the West Gates: the arrow steps out of a gate lane
+// (machines at x=43, lanes between them) and walks south of the
+// Iran Karapte statue, never through it, to the South Exit escalator.
+var JR_PRE_RAW=[[45.6,0.3,-904.9],[51,0.3,-904.9],[57,0.3,-900.6],[88,0.3,-900.6],[100,0.3,-890],[100,0.3,-879],[100,DEPTH+0.3,-852]];
+var JR_PRE=JR_PRE_RAW.map(function(q){return [q[0],q[1],ugZ(q[2])];});
+// Hotels at the station itself (exit = the station): out of the West
+// Gates, through the hall and out of the South Exit onto the plaza,
+// at ground level (no escalator down and stairs back up). x=95 passes
+// between the column at x=92 and the escalator opening.
+var JR_GROUND_RAW=JR_PRE_RAW.slice(0,4).concat([[95,0.3,-888],[95,0.3,-870.5]]);
+var JR_GROUND=JR_GROUND_RAW.map(function(q){return [q[0],q[1],ugZ(q[2])];});
+function buildJrConcourse(grp0,direct){
  var ja=CFG.lang==='ja';
  // the hall is laid out in the old schematic numbers: shift it with the
  // rest of the station end (same offset ugZ applies north of JR)
@@ -6872,10 +6953,13 @@ function buildJrConcourse(grp0){
  box(5.4,0.1,6,100,0.06,-876,M(0x202226),8); // floor opening
  plane(10,1.0,100,4.2,-881,0,Math.PI,sign(10,'#1c2a3a','#ffffff',ja?'地下鉄 南北線・東豊線　アピア':'地鐵 南北線・東豐線　APIA','↓',''));
  // red route line on the station floor and the escalator
- var red=M(0xe00012,0.95);
- for(var q=1;q<JR_PRE.length;q++){var a=JR_PRE[q-1],b=JR_PRE[q];
+ // (hall-frame points: the hall group is already shifted, so the raw
+ // numbers are used; the remapped ones put the line 75 m north of the hall)
+ var red=M(0xe00012,0.95),redPts=(direct?JR_GROUND_RAW:JR_PRE_RAW).slice();
+ redPts[0]=[44.2,redPts[0][1],redPts[0][2]]; // begin past the gate machines
+ for(var q=1;q<redPts.length;q++){var a=redPts[q-1],b=redPts[q];
   var dx=b[0]-a[0],dy=b[1]-a[1],dz=b[2]-a[2],L=Math.hypot(dx,dy,dz);
-  var seg=box(2.6,0.06,L,(a[0]+b[0])/2,(a[1]+b[1])/2-0.15,(a[2]+b[2])/2,red,10);
+  var seg=box(2.6,0.06,L,(a[0]+b[0])/2,(a[1]+b[1])/2-0.15,(a[2]+b[2])/2,red,6.5);
   seg.rotation.order='YXZ';seg.rotation.y=Math.atan2(dx,dz);seg.rotation.x=-Math.atan2(dy,Math.hypot(dx,dz));}
 }
 function buildSapporoConcourse(grp,pts,tags,halfW){
@@ -7265,6 +7349,12 @@ function buildGates(grp,routePts){
    plane(g,12.5,2.0,0,DEPTH+3.65,26.8,
     cMat(new THREE.MeshBasicMaterial({map:gateSignTex(S[gt.key]||gt.key,gt.lines,lnS),
      depthWrite:false,side:THREE.FrontSide}),0.98),Math.PI,11);
+   // the same gate seen from inside (the tour starts here): exit sign
+   plane(g,10,1.4,0,DEPTH+3.4,27.3,
+    cMat(new THREE.MeshBasicMaterial({map:guideSignTex(
+     CFG.lang==='ja'?'出口':'出口',
+     CFG.lang==='ja'?'ポールタウン・すすきの交差点':'POLE TOWN・薄野十字路口','up'),
+     depthWrite:false,side:THREE.FrontSide}),0.98),0,11);
    // north-east gate (Makomanai-bound) and north-west gate
    // (Odori / Sapporo / Asabu-bound), beside the Pole Town mouth
    gateRow(14.6,1,false,5);
@@ -8134,7 +8224,9 @@ function buildCorridor(dense,segTags){
  buildChikahoPlazas(grp,pts,tags);
  buildChikahoExits(grp,pts,tags,halfW);
  buildSapporoConcourse(grp,pts,tags,halfW);
- if(Math.hypot(pts[0][0]-N.jr[0],pts[0][1]-N.jr[1])<3)buildJrConcourse(grp);
+ if(Math.hypot(pts[0][0]-N.jr[0],pts[0][1]-N.jr[1])<3)buildJrConcourse(grp,false);
+ else{var pz=pts[pts.length-1];
+  if(Math.hypot(pz[0]-N.jr[0],pz[1]-N.jr[1])<3)buildJrConcourse(grp,true);}
  buildEntrances(grp,pts);
  buildGates(grp,pts);
  buildTohoOdori(grp,pts,tags);
@@ -8301,19 +8393,28 @@ function drawRoute(startKey,dest){
  // underground route band: same strength as the surface band (white
  // casing + thick dark-red core + white direction triangles), so the
  // whole route reads at a glance even in the overview.
- var halo=ribbon(dense,4.0,DEPTH+0.18,new THREE.MeshBasicMaterial({color:0xffffff,
+ // the band follows the walk itself: out of the ticket gate at Odori
+ // and Susukino; none under a hotel at JR Sapporo itself (the walk
+ // stays on the ground floor and the hall has its own red line)
+ var walk=dense,gw=gateStart(dense,STARTS[startKey]);
+ if(gw&&!gw.direct&&gw.pts!==JR_PRE)
+  walk=gw.pts.map(function(q){return [q[0],q[2]];}).concat(gw.dense||dense.slice(gw.cut));
+ if(gw&&gw.direct)walk=null;
+ if(walk){
+ var halo=ribbon(walk,4.0,DEPTH+0.18,new THREE.MeshBasicMaterial({color:0xffffff,
   transparent:true,opacity:0.92,depthWrite:false,depthTest:false,side:THREE.DoubleSide}));
  halo.material.userData.baseOpacity=0.92;
  var ugg=ugApply(new THREE.Group());routeGroup.add(ugg);
  halo.renderOrder=9;ugg.add(halo);routeHalo=halo;
- var line=ribbon(dense,2.8,DEPTH+0.28,new THREE.MeshBasicMaterial({color:0xe60012,transparent:true,depthWrite:false,depthTest:false,side:THREE.DoubleSide}));
+ var line=ribbon(walk,2.8,DEPTH+0.28,new THREE.MeshBasicMaterial({color:0xe60012,transparent:true,depthWrite:false,depthTest:false,side:THREE.DoubleSide}));
  line.material.userData.baseOpacity=1;
  line.renderOrder=10;ugg.add(line);routeLine=line;
- ugChev=routeChevrons(dense,55,DEPTH+0.38,1.9,3.0,false);
+ ugChev=routeChevrons(walk,55,DEPTH+0.38,1.9,3.0,false);
  ugChevCount=ugChev.geometry.index?ugChev.geometry.index.count:0;
  ugChev.renderOrder=11;ugg.add(ugChev);
  revealMeshes=[halo,line].map(function(m){
   return{geo:m.geometry,total:m.geometry.index.count};});
+ }else{var ugg=ugApply(new THREE.Group());routeGroup.add(ugg);}
  ugg.add(buildCorridor(dense,segTags));
  // exit shaft at destination node + surface dashed walk to hotel
  var np=ugW(exitPointOf(dest));
@@ -9054,8 +9155,9 @@ function animate(){
  startRing.scale.set(pulseS,1,pulseS);
  startRing.material.opacity=0.65+Math.sin(t*3.2)*0.25;
  var camOverride=null;
+ tourFadeOp=0;
  if(tour){
-  var APPROACH=0.05,FOLLOW_END=0.48,EXIT_END=0.66,SURF_END=0.77,ARRIVE_END=0.86;
+  var APPROACH=0,FOLLOW_END=0.48,EXIT_END=0.66,SURF_END=0.77,ARRIVE_END=0.86;
   var endAz=null;
   // The camera target is the arrow head itself (nudged a little ahead),
   // so the dart stays near screen centre through every phase. Direction
@@ -9167,26 +9269,37 @@ function animate(){
     destLabel.el.style.opacity=String(smooth01((sf2-0.2)/0.5));}
    if(sfRaw>=1)finishTour();
   }else{
+   // Opening: no glide down from the sky. The view fades to black,
+   // the camera is placed at the ticket gate while the screen is dark
+   // (the passage geometry is drawn for the first time here, out of
+   // sight), fades back in standing at the gate, holds a moment, then
+   // the walk starts. ?tourT= freezes skip the opening.
+   var INTRO_OUT=0.30,INTRO_BLACK=0.45,INTRO_IN=1.05,INTRO_END=2.0;
+   if(tour.introT===undefined)tour.introT=tour.freeze?INTRO_END:0;
+   if(tour.introT<INTRO_END){tour.phase='approach';
+    tour.introT+=Math.min(dt,1/30); // a slow first frame cannot skip the fade
+    var it=tour.introT;
+    placeArrow(0);
+    if(it<INTRO_OUT){
+     tourFadeOp=smooth01(it/INTRO_OUT);
+     tour.approachF=0;
+     applyCam(tour.fromTarget,tour.fromAz,tour.fromPol,tour.fromDist);
+    }else{
+     if(!tour.atGate){tour.atGate=true;tour.camAz=undefined;
+      corridorTarget=corridorFade=1;camera.fov=58;camera.updateProjectionMatrix();}
+     tourFadeOp=it<INTRO_BLACK?1:1-smooth01((it-INTRO_BLACK)/(INTRO_IN-INTRO_BLACK));
+     corridorTarget=1;tour.fov=58;tour.approachF=1;
+     // look straight out along the gate lane; the walk then turns the
+     // view toward the route at its usual easing
+     var st0=followState(0),l0=tour.path[0],l1=tour.path[1];
+     var laneAz=Math.atan2(-(l1.x-l0.x),-(l1.z-l0.z));
+     st0.target.copy(l0);st0.target.x+=Math.sin(laneAz)*-10;st0.target.z+=Math.cos(laneAz)*-10;
+     st0.target.y=l0.y-0.3+1.6;
+     applyCam(st0.target,smoothAz(laneAz,2.0),1.565,26);}
+   }else{
    if(!tour.freeze)tour.t+=dt;
    var tf=Math.min(1,tour.t/tour.dur);
-   if(tf<APPROACH){tour.phase='approach';
-    // Glide from the current framing to the departure framing.
-    var af=smooth01(tf/APPROACH),st0=followState(0);
-    placeArrow(0);
-    corridorTarget=af;
-    tour.fov=46+9*af;
-    tour.camAz=angleLerp(tour.fromAz,st0.az,af);
-    // End the glide exactly where the walk begins: the follow camera's
-    // eye height at the first point (ground floor for JR Sapporo, the
-    // passage elsewhere). DEPTH+1.6 here dropped the JR start 16 m
-    // underground and the first walking frame jumped back up.
-    var apT=st0.target.clone();apT.y=tourPoint(0).pos.y-0.3+1.6;
-    tour.approachF=af;
-    applyCam(tour.fromTarget.clone().lerp(apT,af),
-     tour.camAz,
-     tour.fromPol+(1.565-tour.fromPol)*af,
-     tour.fromDist+(26-tour.fromDist)*af);
-   }else if(tf<FOLLOW_END){tour.phase='follow';
+   if(tf<FOLLOW_END){tour.phase='follow';
     var ff=(tf-APPROACH)/(FOLLOW_END-APPROACH);
     // time-warp lookup: slow in front of gates, steady between them
     var arcFrac=ff;
@@ -9269,10 +9382,14 @@ function animate(){
      look:tour.endTarget.clone().lerp(tour.overviewTarget,oe)};
    }
    if(tf>=1)finishTour();
+   }
   }
  }else{
   orbit.dist+=(targetDist-orbit.dist)*Math.min(1,dt*7);
  }
+ if(tourFadeEl&&tourFadeOp!==tourFadeShown){tourFadeShown=tourFadeOp;
+  tourFadeEl.style.opacity=String(tourFadeOp);
+  tourFadeEl.style.display=tourFadeOp>0?'block':'none';}
  var wantFov=tour?(tour.fov||46):46;
  if(Math.abs(camera.fov-wantFov)>0.01){
   camera.fov+=(wantFov-camera.fov)*Math.min(1,dt*3.5);
@@ -9283,17 +9400,18 @@ function animate(){
   target.y+orbit.dist*cp,target.z+orbit.dist*sp*Math.cos(orbit.az));
  // Keep the camera on the route itself behind the arrow underground,
  // so bends cannot swing it into a wall, pillar or sign.
- // The approach eases into the same pull, so the hand-over to the
- // walk has no jump. Near the start the camera trails 12 m, growing
+ // The opening (at the gate) uses the same pull, so the hand-over to
+ // the walk has no jump. At the start the camera trails a few metres
+ // (tour.startBack: standing just inside the ticket gate), growing
  // to 24 m, from a point extended back along the first stretch: it
  // moves with the arrow from the first step instead of standing
  // still at the start until the arrow is 24 m ahead.
  if(tour&&tour.camPath&&(tour.phase==='follow'||tour.phase==='approach')){
   var pullF=tour.phase==='approach'?0.97*(tour.approachF||0):0.97;
-  var backArc=tour.arc-(12+12*smooth01(tour.arc/40));
+  var b0=tour.startBack||12,backArc=tour.arc-(b0+(24-b0)*smooth01(tour.arc/40));
   var backPt;
   if(backArc>=0)backPt=camPoint(backArc).pos;
-  else{var c0=tour.camPath[0],c1=tour.camPath[Math.min(tour.camPath.length-1,4)];
+  else{var c0=tour.path[0],c1=tour.path[1]; // straight back out of the gate lane
    var bx=c1.x-c0.x,bz=c1.z-c0.z,bl=Math.hypot(bx,bz)||1;
    backPt={x:c0.x+bx/bl*backArc,z:c0.z+bz/bl*backArc};}
   camera.position.x+=(backPt.x-camera.position.x)*pullF;
