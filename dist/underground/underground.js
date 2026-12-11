@@ -200,7 +200,7 @@ var FACILITY_LABELS=[ // [x,y,z,text] shown only when zoomed in; real positions
  [34,46,236,'MEGAドン・キホーテ狸小路本店'],[190,46,470,'ドン・キホーテすすきの店'],
  [-327,42,-546,'赤れんが庁舎'],[-419,62,-586,'北海道庁'],[65,18,-224,'大通公園 噴水'],[412,16,-176,'創成川公園'],[-1080,16,-380,'大通公園西12丁目 バラ園'],
  [162,10,393,'薄野交番'],[346,10,-255,'大通交番'],[-173,10,-863,'札幌駅前交番'],[-307,10,343,'南三条交番'],
- [46,32,1411,'豊平館'],[24,34,1628,'Kitara'],[36,22,1520,'札幌市天文台'],[196,16,1433,'菖蒲池'],
+ [46,24,1411,'豊平館'],[606,16,165,'二条市場'],[24,34,1628,'Kitara'],[36,22,1520,'札幌市天文台'],[196,16,1433,'菖蒲池'],
  [293,40,115,'ベガスベガス'],[36,38,160,'ベガスベガス狸小路店'],[244,44,-885,'ベガスベガス札幌店'],
  [32,60,-859,'ひまわりタワー'],[95,52,-845,'東急百貨店'],[240,56,-600,'ニューオータニイン札幌'],
  [-136,110,-545,'赤れんがテラス'],[-165,110,-666,'日本生命札幌ビル'],[-185,24,-597,'北3条広場'],[-309,38,-925,'紀伊國屋書店'],[-297,18,-854,'旧住友生命札幌ビル跡地'],
@@ -3773,6 +3773,50 @@ function gridP(cx,cz,lx,lz){
   signPlane(CFG.lang==='ja'?'狸小路商店街':'TANUKIKOJI',11,2.2,gx-1.2,11.6,gz,
    -Math.PI/2+0.184,'#101216','#ffd76a');});
 
+ // --- Nijo Market (Minami 2-3 Higashi 1-2): shops along the south
+ // side of Minami-2-jo with the arcade over the sidewalk, ultramarine
+ // noren curtains lettered 二条市場 / Welcome, glass-float lights and
+ // crab/salmon sign plates (official market + Sapporo tourism pages,
+ // entrance photos). It was not drawn at all. Road centreline from
+ // city2.json: (496,179) to (763,129); shops sit south of it.
+ (function nijoMarket(){
+  var cx=606,cz=165; // canopy centre, south of the centreline
+  function shopTex(){
+   return canvasTex(1024,128,function(g){
+    g.fillStyle='#3a332c';g.fillRect(0,0,1024,128);
+    for(var i=0;i<10;i++){var x=i*102;
+     g.fillStyle=i%2?'rgba(255,214,150,0.96)':'rgba(255,196,120,0.96)';
+     g.fillRect(x+8,34,86,78);
+     g.fillStyle='#1d2f7a';g.fillRect(x+8,8,86,26);       // noren band
+     g.fillStyle='#c0272d';g.beginPath();g.arc(x+51,21,9,0,7);g.fill();
+     g.fillStyle='rgba(90,60,40,0.9)';
+     for(var k=0;k<4;k++)g.fillRect(x+14+k*20,86,16,22);}  // crates
+    g.fillStyle='#f4ead2';g.font='700 20px sans-serif';g.textAlign='center';
+    g.fillText('二条市場',256,27);g.fillText('Welcome',768,27);});}
+  faceBox(128,7.5,7,606,3.75,170,shopTex(),shopTex(),shopTex(),shopTex(),0x4a4238);
+  // translucent blue glass canopy over the sidewalk
+  var canopyTex=canvasTex(512,64,function(g){
+   g.fillStyle='rgba(120,175,215,0.85)';g.fillRect(0,0,512,64);
+   g.strokeStyle='rgba(30,45,70,0.9)';g.lineWidth=4;
+   for(var x=0;x<=512;x+=42){g.beginPath();g.moveTo(x,0);g.lineTo(x,64);g.stroke();}
+   g.beginPath();g.moveTo(0,32);g.lineTo(512,32);g.stroke();});
+  var canopy=new THREE.Mesh(new THREE.BoxGeometry(130,0.5,8),
+   new THREE.MeshBasicMaterial({map:canopyTex,transparent:true,opacity:0.82,depthWrite:false}));
+  canopy.position.set(cx,8.6,cz);canopy.rotation.y=0.184;canopy.renderOrder=9;scene.add(canopy);
+  lmBox(130,1.0,1.4,cx,8.1,cz-3.6,0x2c3a4e,0.97);       // canopy edge beam
+  for(var px=-60;px<=60;px+=15){var pp=gridP(cx,cz,px,-3.4);
+   lmBox(0.7,8.4,0.7,pp[0],4.2,pp[1],0x5a646e,0.95);}     // posts
+  // glass-float lights + crab crates along the frontage
+  var floatMat=new THREE.MeshBasicMaterial({color:0xffe2b0,transparent:true,opacity:0.95,depthWrite:false});
+  for(var fx=-60;fx<=60;fx+=12){var fp=gridP(cx,cz,fx,1.5);
+   var fl=new THREE.Mesh(new THREE.SphereGeometry(1.1,10,8),floatMat);
+   fl.position.set(fp[0],6.8,fp[1]);fl.renderOrder=9;scene.add(fl);
+   if(fx%24===0)lmBox(4.5,1.6,2.2,fp[0],0.8,fp[1]-3.4,0xd96a2a,0.97);}
+  // the ultramarine noren at the west entrance, facing the street
+  var n1=gridP(cx,cz,-52,-4.2),n2=gridP(cx,cz,-30,-4.2);
+  signPlane('二条市場',22,6.5,n1[0],4.8,n1[1],Math.PI+0.184,'#1d2f7a','#ffffff');
+  signPlane('Welcome',22,6.5,n2[0],4.8,n2[1],Math.PI+0.184,'#1d2f7a','#ffffff');
+ })();
  // --- Sapporo Park Hotel (Nakajima Park, Minami 10 Nishi 3): Junzo
  // Sakakura, 1964. The slab is turned diagonally to the street grid,
  // toward Shobu Pond and Mt Moiwa; walls are Arita celadon tile in six
@@ -6183,14 +6227,59 @@ function gridP(cx,cz,lx,lz){
    var pd=Math.hypot((tx-196)/115,(tz-1433)/80);
    if(pd<1.15)continue;
    winterTree(scene,tx,tz,13+(ti%5)*2.2,ti*3.7,ti%3===0);}
-  // Toyohirakan (1880, white walls, ultramarine trim) at (46,1411)
-  var toyTex=facadeTex(40,12,'#eef1f4','rgba(38,64,140,0.95)',11,2,0.2);
-  texBox(40,12,24,46,6,1411,toyTex,0x2e4a8a);
-  lmBox(44,1.6,28,46,12.8,1411,0x2e4a8a,0.95);       // ultramarine trim / eaves
-  lmBox(44,1,28,46,13.9,1411,0xdfe7ef,0.9);
-  lmBox(13,6,11,46,16.5,1411,0xeef1f4,0.95);
-  lmBox(15,1.6,13,46,20.2,1411,0x2e4a8a,0.95);
-  signPlane(CFG.lang==='ja'?'豊平館':'HOHEIKAN',28,6,46,9.5,1398.6,0,'#2e4a8a','#ffffff');
+  // Toyohirakan (1880) at (46,1411), from front photos: cream-white
+  // clapboard, pale ultramarine trim and roof, symmetrical tall windows
+  // with blue frames, semicircular entrance portico with the balcony
+  // above it, dark plaque and red star at the centre. Building area
+  // 528.8 m2 (Agency for Cultural Affairs), so about 34 x 18 m, not
+  // the old 40 x 24 m box with a 28 m sign.
+  function toyTex(bays,door){
+   return canvasTex(1024,384,function(g){
+    g.fillStyle='#f2efe4';g.fillRect(0,0,1024,384);
+    g.strokeStyle='rgba(150,160,170,0.35)';g.lineWidth=2;
+    for(var y=18;y<384;y+=18){g.beginPath();g.moveTo(0,y);g.lineTo(1024,y);g.stroke();}
+    g.fillStyle='#7fa8c8';g.fillRect(0,0,1024,20);g.fillRect(0,356,1024,28);
+    for(var r=0;r<2;r++)for(var c=0;c<bays;c++){
+     var x=42+c*(940/(bays-1)),yy=r?58:212;
+     if(door&&r===1&&c===Math.floor(bays/2))continue;
+     g.fillStyle='#5b8ab5';g.fillRect(x-27,yy-8,54,112);
+     g.fillStyle=(c+r)%3?'rgba(255,214,150,0.95)':'rgba(70,100,135,0.95)';
+     g.fillRect(x-19,yy,38,96);
+     g.strokeStyle='#eef3f6';g.lineWidth=4;
+     g.beginPath();g.moveTo(x,yy);g.lineTo(x,yy+96);g.moveTo(x-19,yy+48);g.lineTo(x+19,yy+48);g.stroke();}
+    if(door){g.fillStyle='#31517e';g.fillRect(462,196,100,160);
+     g.fillStyle='rgba(255,220,165,0.95)';g.fillRect(478,214,68,74);}});}
+  faceBox(34,10.5,18,46,5.85,1411,toyTex(5,false),toyTex(5,false),
+   toyTex(9,true),toyTex(9,false),0x7fa8c8);
+  lmBox(35,1.2,19,46,0.6,1411,0x8a8d90,0.97);          // stone base
+  lmBox(35.6,0.8,19.6,46,11.4,1411,0x7fa8c8,0.97);     // pale-blue cornice
+  // pale-blue hip roof: two slabs to an east-west ridge + end hips
+  [-1,1].forEach(function(sd){
+   var slab=lmBoxMesh(36,0.7,11.5,46,13.6,1411+sd*4.4,0x87aec9,0.97);
+   slab.rotation.x=sd*0.46;
+   var hip=new THREE.Mesh(new THREE.ConeGeometry(7.5,4.6,4),
+    new THREE.MeshLambertMaterial({color:0x87aec9,transparent:true,opacity:0.97,depthWrite:true}));
+   hip.scale.set(1,1,1.35);hip.position.set(46+sd*15.5,13.4,1411);
+   hip.rotation.y=Math.PI/4;hip.renderOrder=8;scene.add(hip);});
+  lmBox(30,0.7,1.6,46,16.0,1411,0xdfe9f2,0.95);        // snow on the ridge
+  lmBox(2.4,5,2.4,34,15.5,1406,0x9a6a58,0.97);         // brick chimneys
+  lmBox(2.4,5,2.4,58,15.5,1416,0x9a6a58,0.97);
+  // semicircular portico + balcony on the south front
+  var balc=new THREE.Mesh(new THREE.CylinderGeometry(7.2,7.2,0.8,24,1,false,0,Math.PI),
+   new THREE.MeshLambertMaterial({color:0xf2efe4,transparent:true,opacity:0.97,depthWrite:true}));
+  balc.rotation.y=Math.PI/2;balc.position.set(46,6.1,1420);balc.renderOrder=8;scene.add(balc);
+  var rail=new THREE.Mesh(new THREE.TorusGeometry(7.0,0.28,8,28,Math.PI),
+   new THREE.MeshBasicMaterial({color:0x5b8ab5,transparent:true,opacity:0.97,depthWrite:false}));
+  rail.rotation.x=Math.PI/2;rail.rotation.z=Math.PI;rail.position.set(46,7.6,1420);
+  rail.renderOrder=9;scene.add(rail);
+  for(var ci=0;ci<4;ci++){var ca=Math.PI*(0.18+ci*0.21);
+   lmBox(0.9,6,0.9,46+Math.cos(ca)*6.6,3,1420+Math.sin(ca)*6.6,0xf6f3ea,0.97);}
+  for(var bi=0;bi<=10;bi++){var ba=Math.PI*bi/10;
+   lmBox(0.28,1.3,0.28,46+Math.cos(ba)*7.0,6.9,1420+Math.sin(ba)*7.0,0x5b8ab5,0.95);}
+  signPlane(CFG.lang==='ja'?'豊平館':'HOHEIKAN',9,2.4,46,9.3,1420.7,0,'#24365e','#e8c87a');
+  lmBox(0.4,2.0,0.4,46,13.8,1419.2,0xc0272d,0.97);     // red star at the peak
+  lmBox(2.0,0.4,0.4,46,13.8,1419.2,0xc0272d,0.97);
+  lmBox(24,0.5,12,46,0.25,1432,0xd8d2c2,0.9);          // stone plaza
   // Kitara concert hall at (24,1628): low wide hall, sloped roof
   var kitTex=facadeTex(90,20,'#a89c8c','rgba(44,58,72,0.92)',22,3,0.4);
   texBox(95,20,70,24,10,1628,kitTex,0x5a5248);
@@ -6292,18 +6381,7 @@ function gridP(cx,cz,lx,lz){
    var mound=new THREE.Mesh(new THREE.SphereGeometry(6+((mi*13)%9),10,6),moundMat);
    mound.scale.y=0.32;mound.position.set(mx,0.6,mz);
    mound.renderOrder=4;scene.add(mound);}
-  // Toyohirakan porch: columns, balcony, hip-roof slabs, chimneys
-  for(var cx2=-16;cx2<=16;cx2+=8)
-   lmBox(1.4,9,1.4,46+cx2,4.5,1425.5,0xeef1f4,0.96);
-  lmBox(40,1.2,6,46,9.6,1425.5,0x2e4a8a,0.95);
-  lmBox(38,0.9,4,46,5.6,1426.5,0xdfe7ef,0.9);
-  [-1,1].forEach(function(sd){
-   var hip=new THREE.Mesh(new THREE.BoxGeometry(24,1.1,30),
-    new THREE.MeshLambertMaterial({color:0x44586e,transparent:true,opacity:0.96,depthWrite:false}));
-   hip.position.set(46+sd*10,15.5,1411);hip.rotation.z=-sd*0.42;
-   hip.renderOrder=8;scene.add(hip);});
-  lmBox(3,6,3,32,18,1402,0xb8b0a4,0.95);
-  lmBox(3,6,3,60,18,1420,0xb8b0a4,0.95);
+  // Toyohirakan portico/roof are drawn with the building above.
   // Kitara foyer: glass band, entrance canopy, steps
   var foyer=new THREE.Mesh(new THREE.BoxGeometry(70,9,8),
    new THREE.MeshBasicMaterial({color:0x9fc4de,transparent:true,opacity:0.55,depthWrite:false}));
