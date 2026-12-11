@@ -469,19 +469,19 @@ var CHIKAHO_EXITS=[
 // Chi-ka-ho exits for routing = the stairs drawn from the official map
 // (sidewalk, about 14 m off the street centre), not the old guesses.
 EXITS.forEach(function(ex){var m=/^C(\d+)$/.exec(ex[2]);if(!m)return;
- CHIKAHO_EXITS.forEach(function(c){if(c.n===+m[1]){ex[0]=100+c.side*14;ex[1]=chikahoZ(c.y);}});});
+ CHIKAHO_EXITS.forEach(function(c){if(c.n===+m[1]){ex[0]=100+c.side*18;ex[1]=chikahoZ(c.y);}});});
 var STATIONS=[['jr','stJR'],['sapporoSta','stSapporo'],['odori','stOdori'],['susukino','stSusukino'],['hosui','stHosui'],['nakajima','stNakajima'],['bcSta','stBusCenter']];
 var FACILITY_LABELS=[ // [x,y,z,text] shown only when zoomed in; real positions
  [94,44,27,'PARCO'],[83,50,-44,'三越'],[245,52,-74,'丸井今井'],
  [122,120,144,'moyuk SAPPORO'],[-40,22,213,'狸小路商店街'],
  [132,26,-394,'時計台'],[46,46,-991,'ステラプレイス'],[-215,58,-961,'大丸'],[25,88,425,'COCONO SUSUKINO'],
  [34,46,236,'MEGAドン・キホーテ狸小路本店'],[190,46,470,'ドン・キホーテすすきの店'],
- [-327,42,-546,'赤れんが庁舎'],[-419,62,-586,'北海道庁'],[65,18,-224,'大通公園 噴水'],[423,16,-176,'創成川公園'],[-1071,16,-380,'大通公園西12丁目 バラ園'],
+ [-327,42,-546,'赤れんが庁舎'],[-419,62,-586,'北海道庁'],[41,14,-172,'大通公園 噴水'],[423,16,-176,'創成川公園'],[-1071,16,-380,'大通公園西12丁目 バラ園'],
  [162,10,393,'薄野交番'],[346,10,-255,'大通交番'],[-173,10,-863,'札幌駅前交番'],[-307,10,343,'南三条交番'],
  [46,24,1411,'豊平館'],[606,16,165,'二条市場'],[24,34,1628,'Kitara'],[36,22,1520,'札幌市天文台'],[196,16,1433,'菖蒲池'],
  [293,40,115,'ベガスベガス'],[36,38,160,'ベガスベガス狸小路店'],[244,44,-885,'ベガスベガス札幌店'],
  [32,60,-859,'ひまわりタワー'],[95,52,-845,'東急百貨店'],[240,56,-600,'ニューオータニイン札幌'],
- [-136,110,-545,'赤れんがテラス'],[-165,110,-666,'日本生命札幌ビル'],[-185,24,-597,'北3条広場'],[-309,38,-925,'紀伊國屋書店'],[-297,18,-854,'旧住友生命札幌ビル跡地'],
+ [-136,110,-545,'赤れんがテラス'],[-165,110,-666,'日本生命札幌ビル'],[-149,16,-604,'北3条広場'],[-309,38,-925,'紀伊國屋書店'],[-297,18,-854,'旧住友生命札幌ビル跡地'],
  [-306,80,-784,'アスティ45'],[-78,58,-372,'札幌グランドホテル'],[-185,36,-350,'中央警察署'],
  [-75,24,-65,'道銀ビル跡地（再開発中）'],[165,42,530,'ラウンドワンすすきの'],[254,48,311,'かに将軍 札幌本店'],[561,56,197,'フェアフィールド・バイ・マリオット札幌'],[254,124,-438,'さっぽろ創世スクエア・hitaru'],[288,30,-363,'カナモトホール'],[428,70,1232,'インターコンチネンタル札幌'],[244,38,-812,'共済ホール'],[290,104,-603,'ホテルモントレエーデルホフ札幌'],[194,88,-337,'札幌市役所'],[488,36,-282,'中央バス札幌ターミナル'],[855,50,-693,'サッポロファクトリー'],
  [97,26,1074,'Zepp Sapporo'],[300,16,880,'鴨々川'],
@@ -502,8 +502,8 @@ var FACILITY_LABELS=[ // [x,y,z,text] shown only when zoomed in; real positions
  // no building above the shop for the registry tool to stand on, so
  // the label sits at the shop's own point (Google Maps, name and
  // official URL matched). Other drugstores are in the registry.
- [-107,10,-948,'KoKuMiN札幌アピア店'],[-178,10,-880,'CityDrugシティドラッグアピア店'],
- [324,10,-225,'KoKuMiN札幌オーロラ店'],[145,10,-189,'KoKuMiN札幌地下店']];
+]; // underground drugstores get no surface label (v146: the
+ // KoKuMiN Chika label sat in Odori Park; list data is elsewhere)
 var AREA_LABELS=[ // [x,z,key]
  [-45,-770,'apia'],[205,-435,'chikaho'],[195,125,'pole'],[295,-105,'aurora'],
  [-170,-970,'daimaru'],[-15,245,'tanukiA'],[368,-340,'nishi2']];
@@ -648,7 +648,7 @@ var DESTS=[
  {id:'maki',area:'nakajima',node:'nakajima',pos:[-241,1778],addr:'南13条西7丁目1-20',exJa:'幌平橋駅方面',exZh:'幌平橋站方向',wJa:'徒歩分は公式記載なし',wZh:'官方未載步行分鐘'},
  {id:'soseiSquare',area:'spot',node:'soseiSq',pos:[254,-438],addr:'北1条西1丁目6',exJa:'大通駅30番出口・西2丁目地下歩道から直結',exZh:'大通站30號出口・西2丁目地下步道直達',wJa:'外に出ずに着く',wZh:'不用到地面即可抵達'},
  {id:'tanukikoji',area:'spot',node:'tanuki',pos:[-40,213],addr:'',exJa:'ポールタウン狸小路4丁目出口',exZh:'Pole Town狸小路4丁目出口',wJa:'上がればアーケード',wZh:'上去就是拱廊商店街'},
- {id:'odoripark',area:'spot',node:'odori',pos:[65,-224],addr:'大通公園西3丁目',exJa:'大通駅5番出口から大通公園西3丁目',exZh:'從大通站5號出口到大通公園西3丁目',wJa:'上がれば噴水',wZh:'上去就是噴水池'},
+ {id:'odoripark',area:'spot',node:'odori',pos:[41,-172],addr:'大通公園西3丁目',exJa:'大通駅5番出口から大通公園西3丁目',exZh:'從大通站5號出口到大通公園西3丁目',wJa:'上がれば噴水',wZh:'上去就是噴水池'},
  {id:'busTerminal',area:'spot',node:'bcW',pos:[485,-283],addr:'大通東1丁目',exJa:'バスセンター前駅2番出口',exZh:'巴士中心前站2號出口',wJa:'上がれば中央バス札幌ターミナル',wZh:'上去就是中央巴士札幌總站'},
  {id:'tvtower',area:'spot',node:'aurora1',pos:[358,-230],addr:'',exJa:'オーロラタウン東端・大通公園1丁目',exZh:'Aurora Town東端・大通公園1丁目',wJa:'上がればテレビ塔',wZh:'上去就是電視塔'},
  {id:'nakajimapark',area:'spot',node:'nakajima',pos:[180,1230],addr:'中島公園',exJa:'中島公園駅',exZh:'中島公園站',wJa:'上がれば公園',wZh:'上去就是公園'}
@@ -1361,10 +1361,10 @@ function osmPolygon(pts,color,op,y,order){
 // Local x: W1 centre 299, blocks every 129m westward; group tilted
 // -10.54deg like the street grid.
 (function(){
- osmPolygon([[-1260,32],[-1247,99],[-1142,77],[-991,50],[125,-159],[153,-169],[178,-171],[183,-178],[219,-184],[220,-180],[256,-187],[285,-188],[336,-196],[347,-201],[384,-208],[388,-214],[378,-267],[330,-258],[329,-260],[275,-250],[245,-242],[221,-237],[217,-229],[177,-222],[176,-229],[-866,-41],[-1260,32]],0x6f9e7e,0.9,0.45,3); // OSM way 64733385 outline
- var g=new THREE.Group();g.position.set(0,0,-176);g.rotation.y=0.184;
- var lawnMat=new THREE.MeshLambertMaterial({color:0x7fae8e,transparent:true,opacity:0.88,depthWrite:false});
- var snowMat=new THREE.MeshBasicMaterial({color:0xeef3f8,transparent:true,opacity:0.75,depthWrite:false});
+ osmPolygon([[-1260,32],[-1247,99],[-1142,77],[-991,50],[125,-159],[153,-169],[178,-171],[183,-178],[219,-184],[220,-180],[256,-187],[285,-188],[336,-196],[347,-201],[384,-208],[388,-214],[378,-267],[330,-258],[329,-260],[275,-250],[245,-242],[221,-237],[217,-229],[177,-222],[176,-229],[-866,-41],[-1260,32]],0x9db8a4,0.55,0.45,3); // OSM way 64733385 outline
+ var g=new THREE.Group();g.position.set(0,0,-164.5);g.rotation.y=0.184; // park centre line z=-164.6-0.186x (road data)
+ var lawnMat=new THREE.MeshLambertMaterial({color:0xa9c2ae,transparent:true,opacity:0.88,depthWrite:false});
+ var snowMat=new THREE.MeshBasicMaterial({color:0xeef3f8,transparent:true,opacity:0.9,depthWrite:false});
  var pathMat=new THREE.MeshBasicMaterial({color:0xd8c9a8,transparent:true,opacity:0.9,depthWrite:false});
  var treeMat=new THREE.MeshLambertMaterial({color:0xdfe9e2,transparent:true,opacity:0.9,depthWrite:false});
  var trunkMat=new THREE.MeshLambertMaterial({color:0x6b5a48,transparent:true,opacity:0.95,depthWrite:false});
@@ -1448,7 +1448,7 @@ function osmPolygon(pts,color,op,y,order){
  batchAdd('cone8',darkStone,6,gm,cxOf(5),18.2,0,5.2,3.4,5.2); // top ~16.3m + cap
  // W6: outdoor stage (west end), seating lawn, sundial, monument
  box(20,2.0,34,cxOf(6)-38,3.0,0,stoneMat,6);
- box(3,10,36,cxOf(6)-49,7.0,0,darkStone,6);
+ box(3,7,36,cxOf(6)-49,5.5,0,stoneMat,6);
  for(var sr=0;sr<5;sr++)box(4,0.8+sr*0.55,40,cxOf(6)-22+sr*6,2.4+sr*0.28,0,pathMat,5);
  cyl(4.2,0.8,cxOf(6)+28,2.6,14,stoneMat);
  box(0.5,3.4,2.6,cxOf(6)+28,4.4,14,bronzeMat,6);       // sundial gnomon
@@ -5013,9 +5013,9 @@ function loveFacade(id,f){
    lmBox(1.4,38,1.4,cx+gx,19,cz+gz,0x7c8794,0.95);
   lmBox(46,2,38,cx,39,cz,0x9aa6b2,0.9);
   // tower crane
-  lmBox(2,74,2,cx+24,37,cz-18,0xf2c230,0.97);
-  lmBox(52,1.6,1.6,cx+2,73,cz-18,0xf2c230,0.97);
-  lmBox(1.6,10,1.6,cx+24,79,cz-18,0xf2c230,0.97);
+  lmBox(2,74,2,cx+24,37,cz-18,0xc9a227,0.97);
+  lmBox(52,1.6,1.6,cx+2,73,cz-18,0xc9a227,0.97);
+  lmBox(1.6,10,1.6,cx+24,79,cz-18,0xc9a227,0.97);
   lmBox(0.4,26,0.4,cx-18,60,cz-18,0x39424e,0.95);
   lmBox(6,3,4,cx-18,45.5,cz-18,0x8a929a,0.95);
  })();
@@ -5216,7 +5216,7 @@ function loveFacade(id,f){
    g.font='700 44px sans-serif';g.fillText('Akarenga',36,34);
    g.font='700 26px sans-serif';g.fillText('T E R R A C E',330,34);});
   faceBox(92,16,58,-136,8,-545,podTex,podTex,podTex,podTex,0x6a7a84);
-  lmBox(94,1.2,60,-136,16.6,-545,0xdfe7ef,0.85);
+  lmBox(92,1.2,58,-136,16.6,-545,0xdfe7ef,0.85);
   var towerTex=canvasTex(640,1024,function(g){
    var gr=g.createLinearGradient(0,0,0,1024);
    gr.addColorStop(0,'#7fa8c4');gr.addColorStop(1,'#3d6484');
@@ -5227,7 +5227,7 @@ function loveFacade(id,f){
    g.fillStyle='rgba(40,70,100,0.9)';g.fillRect(288,0,64,1024);
    g.fillStyle='#4a90d8';g.fillRect(0,0,640,12);});
   faceBox(70,84,48,-146,16+42,-545,towerTex,towerTex,towerTex,towerTex,0x5a7a94);
-  lmBox(72,1.4,50,-146,100.7,-545,0xdfe7ef,0.9);
+  lmBox(70,1.4,48,-146,100.7,-545,0xdfe7ef,0.9);
  })();
  // Nissei Sapporo Building (Kita 3 Nishi 4, 23F, 99.879m):
  // office tower west, 4F commercial podium east to Ekimae-dori.
@@ -5242,7 +5242,7 @@ function loveFacade(id,f){
     g.fillRect(c*47+6,r*78+16,35,58);}
    g.fillStyle='#f4f2ec';g.fillRect(0,0,1024,14);});
   faceBox(96,16,54,-151,8,-643,podTex,podTex,podTex,podTex,0xb9c2ca);
-  lmBox(98,1.2,56,-165,16.6,-640,0xdfe7ef,0.85);
+  lmBox(96,1.2,54,-151,16.6,-643,0xdfe7ef,0.85);
   var towerTex=canvasTex(640,1024,function(g){
    g.fillStyle='#eceae4';g.fillRect(0,0,640,1024);
    for(var r=0;r<20;r++)for(var c=0;c<13;c++){
@@ -5254,7 +5254,7 @@ function loveFacade(id,f){
    g.fillStyle='rgba(255,255,255,0.5)';
    for(var s2=0;s2<20;s2++)g.fillRect(0,s2*50,52,5);});
   faceBox(64,84,72,-171,16+42,-669,towerTex,towerTex,towerTex,towerTex,0xb9c2ca);
-  lmBox(66,1.4,74,-185,100.7,-666,0xdfe7ef,0.9);
+  lmBox(64,1.4,72,-171,100.7,-669,0xdfe7ef,0.9);
   signPlane(L3('日本生命札幌ビル','NISSEI SAPPORO'),36,6,-171,94,-706,Math.PI+0.184,'#eceae4','#39434e');
  })();
  // Daimaru Sapporo (west block of JR Tower, store B1-8F): detailed
@@ -5822,8 +5822,8 @@ function loveFacade(id,f){
   for(var fl=0;fl<4;fl++)lmBox(52,1.2,40,cx,4+fl*5.2,cz,0xb9c4ce,0.95);
   for(var gx=-24;gx<=24;gx+=12)for(var gz=-16;gz<=16;gz+=16)
    lmBox(1.4,22,1.4,cx+gx,11,cz+gz,0x7c8794,0.95);
-  lmBox(2,64,2,cx+28,32,cz-16,0xf2c230,0.97);
-  lmBox(56,1.6,1.6,cx+2,63,cz-16,0xf2c230,0.97);
+  lmBox(2,64,2,cx+28,32,cz-16,0xc9a227,0.97);
+  lmBox(56,1.6,1.6,cx+2,63,cz-16,0xc9a227,0.97);
   lmBox(0.4,22,0.4,cx-20,52,cz-16,0x39424e,0.95);
  })();
  // Round One Sapporo Susukino (Minami 5 Nishi 3-6-1, 9F). From the
@@ -6601,8 +6601,8 @@ function loveFacade(id,f){
    for(var gx=-40;gx<=56;gx+=16)for(var gz=-28;gz<=28;gz+=18)
     lmBox(1.6,19,1.6,cx+gx,9.5,cz+gz,0x7c8794,0.95);
    [[-34,-26],[44,24]].forEach(function(cr){
-    lmBox(2.2,72,2.2,cx+cr[0],36,cz+cr[1],0xf2c230,0.97);
-    lmBox(58,1.8,1.8,cx+cr[0]+16,71,cz+cr[1],0xf2c230,0.97);
+    lmBox(2.2,72,2.2,cx+cr[0],36,cz+cr[1],0xc9a227,0.97);
+    lmBox(58,1.8,1.8,cx+cr[0]+16,71,cz+cr[1],0xc9a227,0.97);
     lmBox(0.4,30,0.4,cx+cr[0]+38,55,cz+cr[1],0x39424e,0.95);
     lmBox(6,4,6,cx+cr[0]+38,38,cz+cr[1],0x8a949e,0.95);});
   })();
@@ -7382,7 +7382,7 @@ function loveFacade(id,f){
    wiPoints.tex=new THREE.CanvasTexture(cv);}
   var pts=new THREE.Points(geo,new THREE.PointsMaterial({size:size||4.5,
    map:wiPoints.tex,sizeAttenuation:true,vertexColors:true,transparent:true,
-   opacity:0.95,blending:THREE.AdditiveBlending,depthWrite:false}));
+   opacity:0.8,blending:THREE.AdditiveBlending,depthWrite:false}));
   pts.renderOrder=11;pts.frustumCulled=false;
   (parent||scene).add(pts);return pts;}
  function wiRnd(seed){var v=Math.sin(seed*127.1)*43758.5453;return v-Math.floor(v);}
@@ -7415,32 +7415,32 @@ function loveFacade(id,f){
    c.fillRect(col*42+(row%2)*21+1,row*16+1,40,14);}
   var btex=new THREE.CanvasTexture(cv);
   btex.wrapS=btex.wrapT=THREE.RepeatWrapping;btex.repeat.set(20,4);btex.anisotropy=4;
-  var slab=new THREE.Mesh(new THREE.BoxGeometry(236,0.9,46),
+  var slab=new THREE.Mesh(new THREE.BoxGeometry(94,0.9,42),
    new THREE.MeshLambertMaterial({map:btex,transparent:true,opacity:0.98,depthWrite:false}));
-  slab.position.set(0,0.45,0);slab.renderOrder=4;g.add(slab);
+  slab.position.set(37,0.45,0);slab.renderOrder=4;g.add(slab);
   var snowMat=new THREE.MeshBasicMaterial({color:0xeef3f8,transparent:true,opacity:0.85,depthWrite:false});
   var greyMat=new THREE.MeshBasicMaterial({color:0xb9bcb8,transparent:true,opacity:0.9,depthWrite:false});
   // snow lying along both edges and in patches; brick stays readable
-  box(236,0.35,4.5,0,1.0,-20.5,snowMat);
-  box(236,0.35,4.5,0,1.0,20.5,snowMat);
-  [[-80,-8,34,7],[-25,11,26,6],[38,-12,30,6],[88,8,24,7],[5,-3,20,5]].forEach(function(pa){
+  box(94,0.35,4.5,37,1.0,-18.5,snowMat);
+  box(94,0.35,4.5,37,1.0,18.5,snowMat);
+  [[0,-8,30,7],[30,11,26,6],[55,-12,28,6],[75,8,18,7],[18,-3,20,5]].forEach(function(pa){
    var m=box(pa[2],0.22,pa[3],pa[0],0.98,pa[1],snowMat);m.material=snowMat;});
   // pale stone bands crossing the brick, as in the photo
-  for(var bx=-88.5;bx<=88.5;bx+=29.5)box(1.6,0.25,41,bx,0.98,0,greyMat);
+  for(var bx=-2;bx<=80;bx+=20.5)box(1.6,0.25,38,bx,0.98,0,greyMat);
   // ginkgo rows (bare in winter) along both sides
-  for(var tx=-105;tx<=105;tx+=17.5){[-16.5,16.5].forEach(function(tz,i){
+  for(var tx=-4;tx<=80;tx+=16.8){[-15.5,15.5].forEach(function(tz,i){
    winterTree(g,tx+(i?4:0),tz,16+((tx+105)/17.5%3)*2,tx*3+tz,false);});}
   // low brick bench walls with wooden seats and snow on top
   var benchMat=new THREE.MeshLambertMaterial({color:0x8a4030,transparent:true,opacity:0.97,depthWrite:false});
   var seatMat=new THREE.MeshLambertMaterial({color:0x6e4a34,transparent:true,opacity:0.97,depthWrite:false});
-  for(var sx=-87;sx<=87;sx+=29){[-19.8,19.8].forEach(function(sz){
+  for(var sx=2;sx<=74;sx+=24){[-18.2,18.2].forEach(function(sz){
    box(17,1.1,2.2,sx,1.4,sz,benchMat,5);
    box(17,0.35,2.7,sx,2.1,sz,seatMat,5);
    box(17,0.25,2.2,sx,2.4,sz,snowMat,5);});}
   // black planters in two rows down the middle, snow-capped shrubs
   var plantMat=new THREE.MeshLambertMaterial({color:0x2c2c30,transparent:true,opacity:0.97,depthWrite:false});
   var shrubMat2=new THREE.MeshLambertMaterial({color:0x4e6b52,transparent:true,opacity:0.95,depthWrite:false});
-  for(var px=-87;px<=87;px+=29){[-9.5,9.5].forEach(function(pz){
+  for(var px=0;px<=72;px+=24){[-9.5,9.5].forEach(function(pz){
    box(7,1.7,3.2,px+8,1.7,pz,plantMat,5);
    var sh=new THREE.Mesh(new THREE.IcosahedronGeometry(2.1,0),shrubMat2);
    sh.scale.set(1.7,0.55,0.8);sh.position.set(px+8,2.9,pz);sh.renderOrder=5;g.add(sh);
@@ -7448,7 +7448,7 @@ function loveFacade(id,f){
   // black lamp posts
   var lampMat2=new THREE.MeshBasicMaterial({color:0xffe2b0,transparent:true,opacity:0.95,depthWrite:false});
   var poleMat=new THREE.MeshLambertMaterial({color:0x26262a,transparent:true,opacity:0.97,depthWrite:false});
-  for(var lx=-101.5;lx<=101.5;lx+=29){[-13,13].forEach(function(lz){
+  for(var lx=-2;lx<=78;lx+=20){[-13,13].forEach(function(lz){
    box(0.55,10,0.55,lx,5,lz,poleMat,5);
    var head=new THREE.Mesh(new THREE.SphereGeometry(1.15,10,8),lampMat2);
    head.position.set(lx,10.6,lz);head.renderOrder=6;g.add(head);});}
@@ -7457,7 +7457,7 @@ function loveFacade(id,f){
   // White Illumination Akapura venue: only in season (WI.akapla).
   if(WI.akapla)(function(){
    var pts=[];
-   for(var tx=-105;tx<=105;tx+=17.5){[-16.5,16.5].forEach(function(tz,i){
+   for(var tx=-4;tx<=80;tx+=16.8){[-15.5,15.5].forEach(function(tz,i){
     var cx2=tx+(i?4:0);
     for(var n=0;n<110;n++){
      var f=((n*37+tx*3+tz)%100)/100, a=n*2.39996;
@@ -7474,13 +7474,13 @@ function loveFacade(id,f){
    leds.renderOrder=8;g.add(leds);
    var glowMat=new THREE.MeshBasicMaterial({color:0xffb84a,transparent:true,opacity:0.30,
     blending:THREE.AdditiveBlending,depthWrite:false});
-   for(var lx=-101.5;lx<=101.5;lx+=29){[-13,13].forEach(function(lz){
+   for(var lx=-2;lx<=78;lx+=20){[-13,13].forEach(function(lz){
     var gl=new THREE.Mesh(new THREE.SphereGeometry(3.4,12,9),glowMat);
     gl.position.set(lx,10.6,lz);gl.renderOrder=7;g.add(gl);});}
-   var sheen=new THREE.Mesh(new THREE.PlaneGeometry(230,30),
+   var sheen=new THREE.Mesh(new THREE.PlaneGeometry(90,28),
     new THREE.MeshBasicMaterial({color:0xcbb8e8,transparent:true,opacity:0.16,
      blending:THREE.AdditiveBlending,depthWrite:false}));
-   sheen.rotation.x=-Math.PI/2;sheen.position.set(0,1.12,0);sheen.renderOrder=5;g.add(sheen);
+   sheen.rotation.x=-Math.PI/2;sheen.position.set(37,1.12,0);sheen.renderOrder=5;g.add(sheen);
   })();
   // Akarenga Terrace cafe front on the south side: warm glass,
   // red awning strip and the orange parasols from the photo
@@ -7506,7 +7506,7 @@ function loveFacade(id,f){
   // Odori Park W3-W5, in the park's own tilted frame (centre z -176,
   // blocks every 129m: W3 x 41, W4 x -88, W5 x -217)
   if(WI.odori){
-   var g=new THREE.Group();g.position.set(0,0,-176);g.rotation.y=0.184;
+   var g=new THREE.Group();g.position.set(0,0,-164.5);g.rotation.y=0.184;
    scene.add(g);
    var L=[];
    // tree rows of W3-W5 lit white/blue
@@ -7546,7 +7546,7 @@ function loveFacade(id,f){
    for(var b=0;b<26;b++){
     var ba=b/26*Math.PI*2;
     wiTree(L,-217+Math.cos(ba)*24,Math.sin(ba)*19,4.5,COLOR,b*9.1,26);}
-   wiPoints(L,g,5.5);
+   wiPoints(L,g,3.2);
    var dome=new THREE.Mesh(new THREE.SphereGeometry(17,24,12,0,Math.PI*2,0,Math.PI/2),
     new THREE.MeshBasicMaterial({color:0xa8d4ff,transparent:true,opacity:0.10,
      blending:THREE.AdditiveBlending,depthWrite:false,side:THREE.DoubleSide}));
@@ -7634,7 +7634,7 @@ function loveFacade(id,f){
  // W1 gold "Wish Birds" wings and the W2 gift object are drawn with
  // the market, smaller, so the blocks read as both venues at once.
  if(WI.odori)(function munichMarket(){
-  var g=new THREE.Group();g.position.set(0,0,-176);g.rotation.y=0.184;
+  var g=new THREE.Group();g.position.set(0,0,-164.5);g.rotation.y=0.184;
   scene.add(g);
   var W1=299,W2=170,L=[];
   function crown(x,y,z,rx,ry,rz,n,seed,colors){
@@ -7753,7 +7753,7 @@ function loveFacade(id,f){
     L.push([cx+sx,8.6-Math.abs(Math.cos(sx*0.24))*1.1,13,0xffe3ae]);}
    for(var tx=-48;tx<=48;tx+=16){[-26,26].forEach(function(tz){
     wiTree(L,cx+tx,tz,15,WARM,cx+tx+tz,60);});}});
-  wiPoints(L,g,4.2);
+  wiPoints(L,g,2.8);
  })();
 
  // --- Koban (police boxes) in range. Addresses: Hokkaido Police (Chuo
@@ -7795,7 +7795,7 @@ function loveFacade(id,f){
  // --- Odori Park fountain (Nishi 3-chome): circular pond 24.2m across,
  // frozen in winter, central nozzle; lawn and tree rows around it.
  (function fountain(){
-  var fx=45,fz=-198;
+  var fx=41,fz=-172; // W3 centre on the park axis (road data)
   var rim=new THREE.Mesh(new THREE.CylinderGeometry(13.2,13.6,1.6,36),
    new THREE.MeshLambertMaterial({color:0x9aa4ac,transparent:true,opacity:0.95,depthWrite:false}));
   rim.position.set(fx,0.8,fz);rim.renderOrder=7;scene.add(rim);
@@ -8376,7 +8376,7 @@ function buildGateScene(sc){
  if(!jr)flat(2*W,12,T(gateSceneTex('floor',{w:512,h:512,base:jr?'#e2e4e5':'#d9d0bf',grout:jr?'#c9cdd0':'#c8bea9',
   bands:jr?'#4f545a':null,fade:true,n:20})),0,0,7.05);
  // tactile paving: to the wide gate, and a warning line in front of the gates
- var yel=M(0xf2c230);
+ var yel=M(0xc9a227);
  flat(0.3,9.5,yel,wideX,0.012,-5.95);flat(2*W-2,0.3,yel,0,0.012,-1.6);
  if(!jr)flat(0.3,8,yel,wideX,0.012,5.2);
  // ceiling over the platform side and the gate line
@@ -8575,7 +8575,7 @@ function startTour(dense,dest,meters){
  dense.slice(0,-1).forEach(function(p){var w=ugW(p);path.push(new THREE.Vector3(w[0],DEPTH+0.3,w[1]));});
  path.push(new THREE.Vector3(stairBottom[0],DEPTH+0.3,stairBottom[1]));
  lastUnder=path.length-1;}
- path.push(new THREE.Vector3(np[0],0.3,np[1]));
+ if(!direct)path.push(new THREE.Vector3(np[0],0.3,np[1]));
  // Stop in front of the entrance, never inside the hotel: the
  // arrow ends on the street side of the building, facade in view.
  // The street side is the nearest road, so the final approach
@@ -8587,9 +8587,13 @@ function startTour(dense,dest,meters){
   eDz=nrp.point[1]-dest.pos[1];eLn=Math.hypot(eDx,eDz)||1;
   eDist=Math.min(36,nrp.dist);}
  var entrance=dest.entrance||[dest.pos[0]+eDx/eLn*eDist,dest.pos[1]+eDz/eLn*eDist];
- var surf=surfaceRoute(np,entrance);
- for(var si=1;si<surf.length;si++)
-  path.push(new THREE.Vector3(surf[si][0],0.3,surf[si][1]));
+ if(direct){ // station hotel: the walk ends in the south hall, at the
+  // hotel side; no underground node / surface leg (v146 black void)
+  entrance=[path[path.length-1].x,path[path.length-1].z];
+ }else{
+  var surf=surfaceRoute(np,entrance);
+  for(var si=1;si<surf.length;si++)
+   path.push(new THREE.Vector3(surf[si][0],0.3,surf[si][1]));}
  var pl=pathLens(path),lens=pl.lens,total=pl.total;
  var underLen=0,NP=pre.length;
  for(var j=1;j<=lastUnder;j++)underLen+=path[j].distanceTo(path[j-1]);
@@ -8601,7 +8605,7 @@ function startTour(dense,dest,meters){
   for(var cbj=1;cbj<=cbN;cbj++)camBase.push(path[cbi-1].clone().lerp(path[cbi],cbj/cbN));}
  var camPath=chaikin(camBase,2),cpl=pathLens(camPath);
  var endTarget=new THREE.Vector3((np[0]+dest.pos[0])/2,0,(np[1]+dest.pos[1])/2);
- var exitArc=underLen+path[lastUnder].distanceTo(path[lastUnder+1]); // stair bottom -> street
+ var exitArc=direct?underLen:underLen+path[lastUnder].distanceTo(path[lastUnder+1]); // stair bottom -> street
  // Final overview framing: fit departure -> underground -> exit -> hotel.
  var ovAz=AZ0,ovPol=0.94,minX=1e9,maxX=-1e9,minZ=1e9,maxZ=-1e9;
  path.forEach(function(q){minX=Math.min(minX,q.x);maxX=Math.max(maxX,q.x);
@@ -8877,7 +8881,7 @@ var JR_PRE=JR_PRE_RAW.map(function(q){return [q[0],q[1],ugZ(q[2])];});
 // Hotels at the station itself (exit = the station): out of the West
 // Gates, down the concourse and out of the South Exit onto the plaza,
 // at ground level, east along the South Exit hall.
-var JR_GROUND_RAW=JR_PRE_RAW.slice(0,4).concat([[57,0.3,-882],[92,0.3,-882],[95,0.3,-878],[95,0.3,-870.5]]);
+var JR_GROUND_RAW=JR_PRE_RAW.slice(0,4).concat([[57,0.3,-882],[92,0.3,-882],[95,0.3,-878]]);
 var JR_GROUND=JR_GROUND_RAW.map(function(q){return [q[0],q[1],ugZ(q[2])];});
 function buildJrConcourse(grp0,direct){
  var ja=CFG.lang==='ja';
@@ -9164,6 +9168,7 @@ function buildJrConcourse(grp0,direct){
  box(56,4.15,0.25,74,y1+2.07,-856.6,bw,7);
  box(56,4.15,0.25,74,y1+2.07,-847.4,bw,7);
  box(0.25,4.15,10,39.5,y1+2.07,-852,bw,7); // west end (Daimaru side)
+ box(0.25,4.15,10,103,y1+2.07,-852,bw,7); // east cap: no black void past the bend
  // shopfronts: lit glass + plain sign band, both sides
  var shopGlass=canvasTex(256,128,function(g){
   var gr=g.createLinearGradient(0,0,0,128);
@@ -9194,9 +9199,9 @@ function buildJrConcourse(grp0,direct){
   pil.position.set(pp[0],y1+1.45,pp[1]);pil.renderOrder=8;grp.add(pil);});
  // hanging signs: West Avenue at the foot, directions along the passage
  function hangSign(x,z,ry,main,sub){
-  box(0.08,0.5,0.08,x-2.6,y1+3.2,z,M(0x55585e),8);
-  box(0.08,0.5,0.08,x+2.6,y1+3.2,z,M(0x55585e),8);
-  plane(5.4,0.75,x,y1+3.05,z,0,ry,canvasTex(1024,136,function(g){
+  box(0.08,0.5,0.08,x-2.6,y1+3.9,z,M(0x55585e),8);
+  box(0.08,0.5,0.08,x+2.6,y1+3.9,z,M(0x55585e),8);
+  plane(5.4,0.75,x,y1+3.55,z,0,ry,canvasTex(1024,136,function(g){
    g.fillStyle='#14161a';g.fillRect(0,0,1024,136);
    g.fillStyle='#fff';g.textAlign='center';
    g.font='800 52px sans-serif';g.fillText(main,512,62,980);
@@ -9207,16 +9212,16 @@ function buildJrConcourse(grp0,direct){
   L3('↓ 地下鉄 南北線・東豊線　→ アピア','↓ 地鐵 南北線・東豐線　→ APIA'),
   L3('← 西口','← 西口'));
  // sign facing the descending camera at the foot of the escalators
- plane(7.5,1.0,44.9,y1+2.8,-846.9,0,Math.PI,canvasTex(1024,136,function(g){
+ plane(7.5,1.0,44.9,y1+3.75,-846.9,0,Math.PI,canvasTex(1024,136,function(g){
   g.fillStyle='#14161a';g.fillRect(0,0,1024,136);
   g.fillStyle='#fff';g.textAlign='center';
   g.font='800 50px sans-serif';
   g.fillText(L3('ウエストアベニュー　地下鉄 南北線・アピア','West Avenue　地鐵 南北線・APIA'),512,64,980);
   g.font='600 30px sans-serif';g.fillStyle='#c8ccd2';
   g.fillText('WEST AVENUE / APIA',512,112);})).material.side=THREE.FrontSide;
- plane(8,0.8,94,y1+2.7,-852,0,-Math.PI/2,sign(8,'#1c2a3a','#ffffff',L3('地下鉄 南北線 さっぽろ駅','地鐵 南北線 札幌站'),'Subway Namboku Line','↓'));
+ plane(8,0.8,94,y1+3.55,-849,0,-Math.PI/2,sign(8,'#1c2a3a','#ffffff',L3('地下鉄 南北線 さっぽろ駅','地鐵 南北線 札幌站'),'Subway Namboku Line','↓'));
  // tall white wall over the doors with the blue APIA logo (orange dot)
- box(17,18,0.3,46,-7,-846.75,M(0xe6ddcb,0.97),7);
+ box(17,18,0.3,46,-7,-846.75,M(0xd6c9ae,0.97),7);
  for(var ws2=0;ws2<6;ws2++)box(17,0.09,0.06,46,-13.5+ws2*2.6,-846.92,M(0xc9bda2,0.97),7);
  plane(9.2,1.9,46,y1+4.6,-847.0,0,Math.PI,canvasTex(640,128,function(g){
   g.fillStyle='#f6f4ef';g.fillRect(0,0,640,128);
@@ -9292,7 +9297,7 @@ function buildJrConcourse(grp0,direct){
   cb.position.set(cx,0.15,-875.5);cb.renderOrder=8;grp.add(cb);});
  // hanging signs on rods over the walk, both faces, with thickness
  function hangJr(x,z,ry,main,sub,back,backSub,y){
-  y=y||5.2;var sg=box(5.6,0.72,0.1,M(0x14233f),x,y,z,9);sg.rotation.y=ry;
+  y=y||5.55;var sg=box(5.6,0.72,0.1,M(0x14233f),x,y,z,9);sg.rotation.y=ry;
   [-3.2,3.2].forEach(function(rd){
    box(0.05,H-y-0.4,0.05,M(0x6d7076),x+Math.cos(ry)*rd,(H+y+0.42)/2,z-Math.sin(ry)*rd,8);});
   var f1=plane(5.4,0.64,x-Math.sin(ry)*0.07,y,z-Math.cos(ry)*0.07,0,ry+Math.PI,
@@ -9821,7 +9826,7 @@ function buildGates(grp,routePts){
   side:THREE.DoubleSide}),0.85);
  var floorMat=cMat(new THREE.MeshBasicMaterial({color:0x7d858d,depthWrite:false,
   side:THREE.DoubleSide}),0.92);
- var tactileMat=cMat(new THREE.MeshBasicMaterial({color:0xf2c230,depthWrite:false,
+ var tactileMat=cMat(new THREE.MeshBasicMaterial({color:0xc9a227,depthWrite:false,
   side:THREE.DoubleSide}),0.95);
  var railMat=cMat(new THREE.MeshBasicMaterial({color:0xd6dee6,depthWrite:false}),0.9);
  var screenMat=cMat(new THREE.MeshBasicMaterial({color:0x9fd8ff,
@@ -9965,7 +9970,7 @@ function buildGates(grp,routePts){
    var ja=CFG.lang==='ja';
    var greenS=cMat(new THREE.MeshBasicMaterial({color:0x2e9e5e,depthWrite:false}),0.95);
    var blueS=cMat(new THREE.MeshBasicMaterial({color:0x3a7bd5,depthWrite:false}),0.95);
-   var yellowS=cMat(new THREE.MeshBasicMaterial({color:0xf2c230,depthWrite:false}),0.96);
+   var yellowS=cMat(new THREE.MeshBasicMaterial({color:0xc9a227,depthWrite:false}),0.96);
    g.position.set(p[0],0,p[1]);
    var flP=plane(g,58,98,6,DEPTH+0.22,0,floorMat,0,8);
    flP.geometry.rotateX(-Math.PI/2);
@@ -10661,7 +10666,7 @@ function buildCorridor(dense,segTags){
  var pillarDark=cMat(new THREE.MeshBasicMaterial({color:0x3a352c,depthWrite:false}),0.92);
  var pillarBand=cMat(new THREE.MeshBasicMaterial({color:0xe8c25a,
   blending:THREE.AdditiveBlending,depthWrite:false}),0.5);
- var tactileMat=cMat(new THREE.MeshBasicMaterial({color:0xf2c230,depthWrite:false,
+ var tactileMat=cMat(new THREE.MeshBasicMaterial({color:0xc9a227,depthWrite:false,
   side:THREE.DoubleSide}),0.7);
  var personMat=cMat(new THREE.MeshBasicMaterial({map:PERSON_TEX,transparent:true,
   depthWrite:false,side:THREE.DoubleSide}),0.5);
@@ -10800,7 +10805,7 @@ function buildCorridor(dense,segTags){
  buildChikahoExits(grp,pts,tags,halfW);
  buildSapporoConcourse(grp,pts,tags,halfW);
  if(Math.hypot(pts[0][0]-N.jr[0],pts[0][1]-N.jr[1])<3)buildJrConcourse(grp,false);
- else{var pz=pts[pts.length-1];
+ else{var pz=pts[origN-1]; // route end before the 66m extension (Nikko: hall was never built)
   if(Math.hypot(pz[0]-N.jr[0],pz[1]-N.jr[1])<3)buildJrConcourse(grp,true);}
  buildEntrances(grp,pts);
  buildGates(grp,pts);
@@ -10939,7 +10944,7 @@ function buildHinode(grp,pts){
   c.font='800 64px sans-serif';c.fillText(main,w/2,sub?62:82,w-36);
   if(sub){c.font='700 34px sans-serif';c.fillText(sub,w/2,122,w-36);}});}
  var dark=M(0x232830),cream=M(0xe8e2d4),brown=M(0x7a5c40),glass=M(0xa8c8dc,0.45),
-     green=M(0x1e9e5a),red=M(0xc8262e),white=M(0xf2f0ea),yellow=M(0xf2c230,0.9),
+     green=M(0x1e9e5a),red=M(0xc8262e),white=M(0xf2f0ea),yellow=M(0xc9a227,0.9),
      ceilM=M(0x2e2c28),lightM=cMat(new THREE.MeshBasicMaterial({color:0xfff2d0,
       blending:THREE.AdditiveBlending,depthWrite:false,side:THREE.DoubleSide}),0.55);
  var cz=-134,wx=94; // entrance centre / west frontage, local frame
@@ -11268,7 +11273,7 @@ function addLabel(x,y,z,text,cls,r){
  var el=document.createElement('div');el.className='lab '+(cls||'');el.textContent=text;
  labelLayer.appendChild(el);labels.push({el:el,x:x,y:y,z:z,r:r||38,small:(r!==undefined&&r<=14)});return el;}
 STATIONS.forEach(function(st){var p=ugW(N[st[0]]);
- var ly=st[0]==='jr'?178:(st[0]==='susukino'?86:44);
+ var ly=st[0]==='jr'?178:(st[0]==='susukino'?86:18);
  var lx=st[0]==='jr'?35:p[0],lz=st[0]==='jr'?-1015:p[1];
  var elS=addLabel(lx,ly,lz,S[st[1]]||st[1],'station');
  elS.style.fontSize=st[0]==='jr'?'17px':'14px';elS.style.fontWeight='700';});
@@ -11336,9 +11341,9 @@ if(qp.get('embed')){
   var evPop=document.createElement('div');evPop.id='evPop';
   evPop.style.cssText='display:none;position:fixed;left:50%;bottom:76px;transform:translateX(-50%);z-index:14;max-width:86vw;color:#efe9df;background:rgba(20,24,36,.92);border:1px solid rgba(232,194,90,.7);border-radius:14px;padding:10px 14px;font-size:13px;line-height:1.6;text-align:center;backdrop-filter:blur(4px)';
   document.body.appendChild(evPop);
-  [[-80,34,-228,'✨ '+L3('イルミネーション','白色燈樹節','Illumination'),
+  [[40,12,-172,'✨ '+L3('イルミネーション','白色燈樹節','Illumination'),
     L3('ホワイトイルミネーション 大通<br><b>16:30〜22:00</b>・大通西1〜5丁目','札幌白色燈樹節 大通<br><b>16:30〜22:00</b>・大通西1〜5丁目','Sapporo White Illumination, Odori<br><b>16:30–22:00</b> · Odori W1–W5')],
-   [282,58,-228,'🎄 '+L3('クリスマス市','聖誕市集','Christmas Market'),
+   [167,12,-196,'🎄 '+L3('クリスマス市','聖誕市集','Christmas Market'),
     L3('ミュンヘン・クリスマス市<br><b>11:00〜21:00</b>・大通西1・2丁目','慕尼黑聖誕市集<br><b>11:00〜21:00</b>・大通西1・2丁目','Munich Christmas Market<br><b>11:00–21:00</b> · Odori W1–W2')]
   ].forEach(function(ev){
    var el=addLabel(ev[0],ev[1],ev[2],ev[3],'find eventpin',38);
@@ -11376,7 +11381,7 @@ function updateLabels(){
  if(nowMs-occLast>200){occLast=nowMs;
   labels.forEach(function(l){
    if(l.el.className.indexOf('facility')>=0)l.occluded=labelOccluded(l);});}
- var exitFade=Math.max(0,Math.min(1,(820-orbit.dist)/220));
+ var exitFade=Math.max(0,Math.min(1,(640-orbit.dist)/160));
  var areaFade=Math.max(0,Math.min(1,(1250-orbit.dist)/350))*
   Math.max(0,Math.min(1,(orbit.dist-620)/260)); // area names yield to facility names up close
  if(tour&&corridorFade<0.6&&tour.phase!=='overview')exitFade=Math.max(exitFade,0.9);
