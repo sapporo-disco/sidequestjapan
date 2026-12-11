@@ -637,6 +637,77 @@
     "https://www.meijiyasuda-bm.co.jp/business/introduction/hokkaido/",
     "https://www.nihonsekkei.co.jp/projects/1491/"
    ]
+  },
+  {
+   "id": "parco",
+   "name": "札幌PARCO",
+   "parts": [
+    {
+     "plateau": [
+      94,
+      27
+     ]
+    }
+   ],
+   "model": "hand",
+   "h": 36,
+   "photos": [
+    "https://sapporo.parco.jp/info/",
+    "https://www.parco.co.jp/parcomi/sapporo/media/"
+   ]
+  },
+  {
+   "id": "mitsukoshi",
+   "name": "札幌三越",
+   "parts": [
+    {
+     "osm": [
+      83,
+      -44
+     ]
+    }
+   ],
+   "model": "hand",
+   "h": 42,
+   "photos": [
+    "https://www.mitsukoshi.mistore.jp/sapporo.html"
+   ]
+  },
+  {
+   "id": "maruiImai",
+   "name": "丸井今井札幌本店",
+   "parts": [
+    {
+     "osm": [
+      245,
+      -74
+     ]
+    }
+   ],
+   "model": "hand",
+   "h": 44,
+   "photos": [
+    "https://www.maruiimai.mistore.jp/sapporo/access.html"
+   ]
+  },
+  {
+   "id": "pivotCross",
+   "name": "PIVOT CROSS",
+   "label": "PIVOT CROSS",
+   "label_zh": "PIVOT CROSS",
+   "parts": [
+    {
+     "osm": [
+      197,
+      13
+     ]
+    }
+   ],
+   "model": "hand",
+   "h": 32,
+   "photos": [
+    "https://www.pivot-clip.co.jp/access/"
+   ]
   }
  ]
 }
