@@ -61,6 +61,11 @@
 ---
 ここから下が記録（新しいものが上）
 
+## 2026-12-11 v137 トップの「3Dを開く」ボタンを削除（Muse）
+- アニキ決定。下メニューの「地下街3D」と同じ行き先で重複していたため、トップ4言語（dist/index.html・dist/ja/index.html・dist/en/index.html・dist/ko/index.html）の <a class="open"> と .map .open のCSSを削除。他は変更なし。
+- チェック：check_ground 0件。スマホ幅390pxで日本語トップを撮影し目視（ボタン消失、天気・PR札・下メニューの崩れなし。天気は手元環境で取得できず、実機確認が最後）。
+- 公開：GitHub経由（v137）。
+
 ## 2026-12-11 v136 全マップに下メニュー（Muse）
 - アニキ「他のマップに飛んだら下のメニューが隠れる。わざとか？」「悩むな」。トップだけだった下メニュー（地下街3D／探す／マップ／保存＋マップ一覧シート）を、実在する全マップ22ページ（繁中7・日本語6・英語6・韓国語3：hokkaido/stay/onsen/seichi/retro/underground/list）に、トップと同じ見た目・文言・リンクで追加（sqj-bottomnav / sqj-mapsheet）。現在地ハイライトは地下街3D／マップ／保存。韓国語の地下街はトップ通り /en/underground/、保存は /list/。
 - 単に重ねず調整：共通マップ（hokkaido/stay/onsen/seichi）は mapstage をメニュー分短くし、下部シート・詳細ビュー・トーストをメニューの上に。retro は地図・カードシート・詳細をメニューの上で止めた。underground は scene/labels/panel/attr/findBox をメニューの上にし、?embed=top ではメニューもシートも出さず場所も取らない（underground.js は不変、HTMLの版番号だけ v=136）。list は下余白でフッターが隠れない。
