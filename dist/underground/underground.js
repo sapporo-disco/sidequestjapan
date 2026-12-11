@@ -8448,6 +8448,90 @@ function buildGateScene(sc){
   var tm=M(0x2f6fb5);for(var t=0;t<3;t++){bx(0.7,1.7,0.9,tm,-R*(W-0.4),0.85,1.6+t*1.0);
    pl(0.6,0.35,M(0xcfe8ff),-R*(W-0.76),1.25,1.6+t*1.0,R*Math.PI/2);}
   pl(2.6,0.45,T(gateSceneTex('band',{w:640,h:110,bg:'#111',a:'きっぷうりば',b:'Tickets'})),-R*(W-0.05),2.3,2.6,R*Math.PI/2);}
+
+ // ---- after the gates: the concourse the walker steps into ----
+ // (owner 2026-12-11: this stretch was too bare once the gate scene
+ // faded). Floor tiles with grout and tone variation, ceiling grid
+ // and light fixtures, wall panels with seams and skirting, hanging
+ // signs on rods with thickness, tactile paving with dots, columns
+ // with bases, benches, ad pillars. Direction words only, no shops.
+ var concFloor=gateSceneTex('floor',{w:512,h:512,base:jr?'#e3ded2':'#ddd3bf',
+  grout:jr?'#b9b2a2':'#b3a888',n:16});
+ concFloor.wrapS=concFloor.wrapT=THREE.RepeatWrapping;concFloor.repeat.set(3,2);
+ flat(2*W,7.5,T(concFloor),0,0.008,4.6);
+ var concCeil=canvasTex(512,256,function(c,w,h){c.fillStyle=jr?'#f0eee8':'#e9e6dd';
+  c.fillRect(0,0,w,h);c.strokeStyle='rgba(140,135,120,0.55)';c.lineWidth=2;
+  for(var i=0;i<=8;i++){c.beginPath();c.moveTo(i*64,0);c.lineTo(i*64,h);c.stroke();}
+  for(var j=0;j<=4;j++){c.beginPath();c.moveTo(0,j*64);c.lineTo(w,j*64);c.stroke();}
+  c.fillStyle='rgba(255,250,230,0.9)';
+  [64,192].forEach(function(y){for(var x=32;x<w;x+=128)c.fillRect(x,y-14,64,28);});});
+ concCeil.wrapS=concCeil.wrapT=THREE.RepeatWrapping;concCeil.repeat.set(2,1);
+ flat(2*W,7.5,T(concCeil),0,H,4.6,true);
+ // light fixtures with housings under the ceiling
+ var fixM=M(0xfff6da),housM=M(0xb9bcc0);
+ [-4.2,0,4.2].forEach(function(lx){[2.2,4.6,7.0].forEach(function(lz){
+  bx(1.9,0.07,0.34,housM,lx,H-0.05,lz);bx(1.78,0.05,0.24,fixM,lx,H-0.09,lz);});});
+ // side walls: warm panels, seams, skirting, poster boards (colour only)
+ var panelTex=canvasTex(512,256,function(c,w,h){c.fillStyle=jr?'#eae4d6':'#e6ddca';
+  c.fillRect(0,0,w,h);
+  for(var i=0;i<8;i++){c.fillStyle=i%2?'rgba(255,255,255,0.10)':'rgba(120,105,80,0.07)';
+   c.fillRect(i*64,0,64,h);}
+  c.fillStyle='rgba(110,100,85,0.6)';
+  for(var j=0;j<=8;j++)c.fillRect(j*64-1,0,2,h);
+  c.fillRect(0,84,w,2);c.fillRect(0,168,w,2);
+  c.fillStyle='#8f887a';c.fillRect(0,h-18,w,18);});
+ panelTex.wrapS=THREE.RepeatWrapping;panelTex.repeat.set(2,1);
+ pl(7.5,H,T(panelTex),W,H/2,4.6,-Math.PI/2);
+ pl(7.5,H,T(panelTex),-W,H/2,4.6,Math.PI/2);
+ [[-1,2.6,'#7a4a3a'],[1,3.4,'#33505e'],[-1,6.2,'#3a5a44'],[1,6.8,'#54486b']].forEach(function(pb){
+  bx(0.08,1.5,1.05,M(0xd8d4cc),pb[0]*(W-0.06),1.55,pb[1]);
+  pl(0.9,1.34,T(gateSceneTex('ad',{w:128,h:190,c1:pb[2],c2:'#f2e9d6',a:'SAPPORO',b:''})),
+   pb[0]*(W-0.11),1.55,pb[1],pb[0]>0?-Math.PI/2:Math.PI/2);});
+ // tactile paving: dotted strip from our lane into the concourse,
+ // with a warning row across the gate line
+ var tactC=canvasTex(64,64,function(c){c.fillStyle='#e8c832';c.fillRect(0,0,64,64);
+  c.fillStyle='rgba(120,90,0,0.55)';
+  for(var ty=8;ty<64;ty+=16)for(var tx=8;tx<64;tx+=16){
+   c.beginPath();c.arc(tx,ty,4.5,0,7);c.fill();}});
+ tactC.wrapS=tactC.wrapT=THREE.RepeatWrapping;
+ var tactA=tactC.clone();tactA.repeat.set(1,18);tactA.needsUpdate=true;
+ flat(0.4,7.2,T(tactA),0,0.014,4.4);
+ var tactB=tactC.clone();tactB.repeat.set(24,1);tactB.needsUpdate=true;
+ flat(2*W-2,0.4,T(tactB),0,0.014,1.35);
+ // hanging direction sign on rods, with thickness, both faces
+ function hangGate(z,main,sub,backMain,backSub){
+  bx(5.6,0.62,0.09,M(0x14161a),0,H-0.62,z);
+  [-2.4,2.4].forEach(function(rx){bx(0.045,0.34,0.045,M(0x6d7076),rx,H-0.16,z);});
+  pl(5.5,0.56,T(gateSceneTex('band',{w:1024,h:104,bg:'#14161a',a:main,b:sub})),
+   0,H-0.62,z-0.055,Math.PI);
+  pl(5.5,0.56,T(gateSceneTex('band',{w:1024,h:104,bg:'#14161a',a:backMain,b:backSub})),
+   0,H-0.62,z+0.055,0);}
+ if(jr){hangGate(4.4,'↓ 南口・地下鉄 南北線・東豊線・アピア','South Exit / Subway / APIA',
+   'JR線 西改札口','JR Line, West Gates');
+  hangGate(7.6,'北口・東改札口','North Exit / East Gates','西改札口','West Gates');}
+ else hangGate(7.4,'出口・地下街','Exits / Underground Mall',sc.name,sc.nameEn);
+ // columns with bases and capitals, benches, ad pillars
+ var colM=M(jr?0xd9d3c4:0xf0ede6),baseM=M(0x8f887a);
+ [-5.4,5.4].forEach(function(cx){[3.2,6.4].forEach(function(cz2){
+  bx(0.62,H,0.62,colM,cx,H/2,cz2);bx(0.78,0.22,0.78,baseM,cx,0.11,cz2);
+  bx(0.78,0.16,0.78,baseM,cx,H-0.2,cz2);});});
+ var benchM=M(0xb08a5e),legM=M(0x55585e);
+ [-6.3,6.3].forEach(function(bx2){[4.8].forEach(function(bz){
+  bx(0.55,0.09,2.2,benchM,bx2,0.46,bz);bx(0.09,0.5,2.2,benchM,bx2+(bx2<0?-0.26:0.26),0.78,bz);
+  [-0.9,0.9].forEach(function(dz){bx(0.45,0.42,0.08,legM,bx2,0.21,bz+dz);});});});
+ [[-3.6,6.9,'#274b63'],[3.6,2.0,'#7a3b2e']].forEach(function(pp){
+  var pil=add(new THREE.CylinderGeometry(0.42,0.42,2.5,16),
+   T(gateSceneTex('ad',{w:256,h:256,c1:pp[2],c2:'#f4ecd8',a:'SAPPORO',b:''})),pp[0],1.25,pp[1]);
+  add(new THREE.CylinderGeometry(0.5,0.54,0.16,16),baseM,pp[0],0.08,pp[1]);
+  add(new THREE.CylinderGeometry(0.48,0.44,0.12,16),housM,pp[0],2.56,pp[1]);});
+ // floor arrows in every gate lane, pointing out
+ var arrowTex=canvasTex(64,96,function(c){c.clearRect(0,0,64,96);
+  c.fillStyle='rgba(240,240,235,0.92)';c.beginPath();
+  c.moveTo(32,4);c.lineTo(56,44);c.lineTo(40,44);c.lineTo(40,92);
+  c.lineTo(24,92);c.lineTo(24,44);c.lineTo(8,44);c.closePath();c.fill();});
+ for(var ai=0;ai<nL;ai++){var laneX=(gx[ai]+gx[ai+1])/2;
+  var ar=flat(0.34,0.52,T(arrowTex,{transparent:true}),laneX,0.016,1.85);
+  ar.rotation.y=Math.PI;}
  return{group:g,mats:mats,flaps:flaps,ic:icHot,lcd:lcdHot,
   update:function(s,op){ // s: eye position along the walk (m from the gate line)
    var tch=Math.max(0,Math.min(1,(s+1.75)/0.2)),open=tch*(1-Math.max(0,Math.min(1,(s-1.4)/0.5)));
@@ -8547,20 +8631,42 @@ function startTour(dense,dest,meters){
   if(path[ei-1].y>-2&&path[ei].y<DEPTH+2){
    if(lens[ei-1]<90)escArc=[lens[ei-1],lens[ei]];
    break;}}
+ // Corners on the walk: slow down before, turn slowly, speed up
+ // after (owner 2026-12-11). Sharp direction changes on the path,
+ // merged so one bend counts once; the escalator mouth/foot already
+ // have their own dwell and are skipped here.
+ var cornerArcs=[];
+ for(var ci=1;ci<path.length-1;ci++){
+  if(lens[ci]<8||lens[ci]>underLen-8)continue;
+  if(escArc&&lens[ci]>escArc[0]-8&&lens[ci]<escArc[1]+8)continue;
+  var v1x=path[ci].x-path[ci-1].x,v1z=path[ci].z-path[ci-1].z;
+  var v2x=path[ci+1].x-path[ci].x,v2z=path[ci+1].z-path[ci].z;
+  var l1=Math.hypot(v1x,v1z),l2=Math.hypot(v2x,v2z);
+  if(l1<3||l2<3)continue;
+  var cosA=(v1x*v2x+v1z*v2z)/(l1*l2);
+  if(cosA<0.82){var ca=lens[ci]-4; // warp arc runs from arc0
+   if(cornerArcs.length&&ca-cornerArcs[cornerArcs.length-1]<30)
+    cornerArcs[cornerArcs.length-1]=ca;
+   else cornerArcs.push(ca);}}
  var warp=[],wAcc=0,WN=480;
  for(var wi=0;wi<=WN;wi++){
   var wa=underLen*wi/WN,w=1;
   gateArcs.forEach(function(ga){var gd=(wa-ga)/60;w+=4.2*Math.exp(-gd*gd);});
+  cornerArcs.forEach(function(ca){var cd=(wa-ca)/7;w+=16*Math.exp(-cd*cd);});
   var gs=wa/80,ge=(underLen-wa)/80;
   w+=1.4*Math.exp(-gs*gs)+1.4*Math.exp(-ge*ge);
   if(escArc){ // pause at the escalator mouth, then ride down slowly:
    // dwell ~1 s over the last metres before the comb plate and
-   // stretch the 32 m descent from under a second to about 2.5 s
+   // stretch the 32 m descent to about 4.5 s (owner 2026-12-11:
+   // still too fast at 2.5 s; the real escalator takes ~30 s)
    var ea0=escArc[0]-4,ea1=escArc[1]-4; // warp arc runs from arc0
    var sig=function(x){return 1/(1+Math.exp(-x));};
-   w+=4*sig((wa-(ea0-4))/3)*sig(((ea1+2)-wa)/3);
+   w+=20*sig((wa-(ea0-4))/3)*sig(((ea1+2)-wa)/3);
    var ed=(wa-(ea0-2))/4;w+=24*Math.exp(-ed*ed);
-   var bd=(wa-(ea1+7))/5;w+=11*Math.exp(-bd*bd);} // pause at the foot
+   var bd=(wa-(ea1+7))/5;w+=11*Math.exp(-bd*bd); // pause at the foot
+   // pause after the West Gates so the left turn south can be read:
+   // the turn is about 19 m of warp arc before the escalator mouth
+   var td=(wa-(ea0-19))/3.5;w+=34*Math.exp(-td*td);}
   wAcc+=w;warp.push(wAcc);}
  warp=warp.map(function(v){return v/wAcc;});
  // The opening walk through the ticket gate: where the gate line is
@@ -8578,7 +8684,7 @@ function startTour(dense,dest,meters){
   var side=ahead&&((ahead.x-e0.x)*-ez+(ahead.z-e0.z)*ex)<0?'left':'right';
   gateInfo=Object.assign({},gsGate,{y:e0.y-0.3,az:Math.atan2(ex,ez),dx:ex,dz:ez,
    lx:e0.x+ex*sg,lz:e0.z+ez*sg,side:side});}
- tour={t:0,dur:Math.max(19,Math.min(34,15+meters/52)),fov:46,path:path,lens:lens,total:total,exitArc:exitArc,exitPos:new THREE.Vector3(np[0],6,np[1]),
+ tour={t:0,dur:Math.max(19,Math.min(34,15+meters/52))+(escArc?2.2:0)+Math.min(3,cornerArcs.length*0.3),fov:46,path:path,lens:lens,total:total,exitArc:exitArc,exitPos:new THREE.Vector3(np[0],6,np[1]),
   gateArcs:gateArcs,warp:warp,esc:escArc,
   overviewTarget:ovTarget,overviewAz:ovAz,overviewPol:ovPol,overviewDist:ovDist,phase:'approach',
   camPath:camPath,camLens:cpl.lens,camTotal:cpl.total,
@@ -8799,18 +8905,37 @@ function buildJrConcourse(grp0,direct){
   var m=new THREE.Mesh(geo,cMat(new THREE.MeshBasicMaterial({vertexColors:true,depthWrite:false,side:THREE.DoubleSide}),o||0.97));
   m.position.set(x,y,z);m.rotation.y=ry||0;if(sx)m.scale.set(sx,sy,sz);m.renderOrder=ord||9;grp.add(m);return m;}
  function shop(x,z,ry,w,bg,fg,main,sub){ // shopfront on a wall: lit glass, sign band above
-  plane(w,2.6,x,1.4,z,0,ry,canvasTex(256,96,function(g){g.fillStyle='#f6ead0';g.fillRect(0,0,256,96);
-   g.fillStyle='rgba(120,90,60,0.35)';for(var i=0;i<256;i+=32)g.fillRect(i,0,3,96);}),0.9);
+  plane(w,2.6,x,1.4,z,0,ry,canvasTex(256,128,function(g){
+   var gr=g.createLinearGradient(0,0,0,128);gr.addColorStop(0,'#f8ecd2');gr.addColorStop(1,'#dec9a4');
+   g.fillStyle=gr;g.fillRect(0,0,256,128);
+   var cols=['#b3121a','#2e5a44','#33505e','#c98a2e','#71563a','#54486b'];
+   for(var sh=0;sh<3;sh++){g.fillStyle='rgba(110,84,54,0.55)';g.fillRect(8,44+sh*34,240,5);
+    for(var it=0;it<10;it++){g.fillStyle=cols[(it+sh*3)%6];
+     g.fillRect(14+it*24,20+sh*34,16,22);}}
+   g.fillStyle='rgba(255,255,255,0.30)';g.beginPath();
+   g.moveTo(30,128);g.lineTo(110,0);g.lineTo(150,0);g.lineTo(70,128);g.closePath();g.fill();
+   g.fillStyle='rgba(70,58,44,0.9)';
+   for(var i=0;i<=256;i+=51)g.fillRect(i,0,4,128);g.fillRect(0,0,256,5);g.fillRect(0,122,256,6);}),0.9);
   plane(w,0.75,x,3.2,z,0,ry,sign(w,bg,fg,main,sub));}
- function floorTex(){return canvasTex(512,512,function(g){g.fillStyle='#ddc9ab';g.fillRect(0,0,512,512);
-  g.strokeStyle='rgba(120,115,100,0.3)';g.lineWidth=1;
-  for(var i=0;i<=32;i++){g.beginPath();g.moveTo(i*16,0);g.lineTo(i*16,512);g.stroke();g.beginPath();g.moveTo(0,i*16);g.lineTo(512,i*16);g.stroke();}
-  g.strokeStyle='#4d5056';g.lineWidth=14;[-256,0,256].forEach(function(o){g.beginPath();g.moveTo(o,512);g.lineTo(o+512,0);g.stroke();});});}
+ function floorTex(rx,ry){var t=canvasTex(512,512,function(g){
+  for(var i=0;i<8;i++)for(var j=0;j<8;j++){
+   g.fillStyle=['#e0cdb0','#dbc5a4','#e4d2b6','#d8c09c'][(i*3+j*5)%4];
+   g.fillRect(i*64,j*64,64,64);
+   var gr=g.createLinearGradient(i*64,j*64,i*64+64,j*64+64);
+   gr.addColorStop(0,'rgba(255,255,255,0.13)');gr.addColorStop(0.5,'rgba(255,255,255,0)');
+   gr.addColorStop(1,'rgba(90,70,45,0.10)');g.fillStyle=gr;g.fillRect(i*64,j*64,64,64);}
+  g.strokeStyle='rgba(110,100,82,0.55)';g.lineWidth=2;
+  for(var k=0;k<=8;k++){g.beginPath();g.moveTo(k*64,0);g.lineTo(k*64,512);g.stroke();
+   g.beginPath();g.moveTo(0,k*64);g.lineTo(512,k*64);g.stroke();}
+  for(var n=0;n<500;n++){g.fillStyle=n%3?'rgba(255,255,255,0.07)':'rgba(90,70,45,0.08)';
+   g.fillRect((n*197)%512,(n*311)%512,3,3);}
+  g.strokeStyle='#4d5056';g.lineWidth=14;[-256,0,256].forEach(function(o){g.beginPath();g.moveTo(o,512);g.lineTo(o+512,0);g.stroke();});});
+  t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(rx||1,ry||1);return t;}
  // floors: concourse strip and the south hall
- plane(XE-X0,ZH-Z0,(X0+XE)/2,0.05,(Z0+ZH)/2,-Math.PI/2,0,floorTex(),0.98).renderOrder=6;
- plane(40.5-X0,Z1-ZH,(X0+40.5)/2,0.05,(ZH+Z1)/2,-Math.PI/2,0,floorTex(),0.98).renderOrder=6;
- plane(X1-50.9,Z1-ZH,(50.9+X1)/2,0.05,(ZH+Z1)/2,-Math.PI/2,0,floorTex(),0.98).renderOrder=6;
- plane(6,7,67,0.05,-889.5,-Math.PI/2,0,floorTex(),0.98).renderOrder=6; // the cut corner
+ plane(XE-X0,ZH-Z0,(X0+XE)/2,0.05,(Z0+ZH)/2,-Math.PI/2,0,floorTex(4,6),0.98).renderOrder=6;
+ plane(40.5-X0,Z1-ZH,(X0+40.5)/2,0.05,(ZH+Z1)/2,-Math.PI/2,0,floorTex(1,3),0.98).renderOrder=6;
+ plane(X1-50.9,Z1-ZH,(50.9+X1)/2,0.05,(ZH+Z1)/2,-Math.PI/2,0,floorTex(11,3),0.98).renderOrder=6;
+ plane(6,7,67,0.05,-889.5,-Math.PI/2,0,floorTex(1,1),0.98).renderOrder=6; // the cut corner
  // ceilings: white panels with light lines over the strip, steel and glass over the atrium
  plane(XE-X0,ZH-Z0,(X0+XE)/2,H,(Z0+ZH)/2,Math.PI/2,0,canvasTex(256,256,function(g){
   g.fillStyle='#eceae4';g.fillRect(0,0,256,256);g.fillStyle='#fffbea';[42,128,214].forEach(function(x){g.fillRect(x-4,0,8,256);});
@@ -8848,9 +8973,9 @@ function buildJrConcourse(grp0,direct){
  [74,88,108].forEach(function(x){var c=new THREE.Mesh(new THREE.CylinderGeometry(0.55,0.55,HA,16),M(0xd6d6d2));
   c.position.set(x,HA/2,-875.5);c.renderOrder=8;grp.add(c);});
  // west wall shops (north to south): 宮越屋珈琲 / PASEO WEST, わかさいも, ステラ is east; 大丸 at the south corner
- shop(X0+0.2,-913,Math.PI/2,7,'#b3121a','#ffffff','宮越屋珈琲','Coffee');
- plane(7,0.6,X0+0.2,4.3,-913,0,Math.PI/2,sign(7,'#ffffff','#202020','PASEO WEST',''));
- shop(X0+0.2,-903,Math.PI/2,6,'#7a3b1c','#fff4dc','わかさいも','Hokkaido sweets');
+ shop(X0+0.2,-913,Math.PI/2,7,'#b3121a','#ffffff','','');
+ plane(7,0.6,X0+0.2,4.3,-913,0,Math.PI/2,sign(7,'#ffffff','#202020',L3('西口・大丸方面','西口・大丸方向'),'West Exit'));
+ shop(X0+0.2,-903,Math.PI/2,6,'#7a3b1c','#fff4dc','','');
  shop(X0+0.2,-876,Math.PI/2,7,'#141414','#ffffff',L3('大丸 札幌店','大丸 札幌店'),'DAIMARU');
  plane(8,0.8,X1-0.2,4.6,-879,0,-Math.PI/2,sign(8,'#ffffff','#1d1d1d',L3('ステラプレイス','Stellar Place 購物中心'),'STELLAR PLACE'));
  // north end: exit doors and the ticket / tourist offices
@@ -9016,8 +9141,8 @@ function buildJrConcourse(grp0,direct){
  // ahead; shop units line both sides). No invented shop names: lit
  // glass fronts with plain sign bands, APIA only where the plan says so.
  var y1=DEPTH,bw=M(0xe3dac8,0.92);
- plane(16,14,46,y1+0.04,-852,-Math.PI/2,0,floorTex(),0.98).renderOrder=6;
- plane(56,9,74,y1+0.04,-852,-Math.PI/2,0,floorTex(),0.98).renderOrder=6;
+ plane(16,14,46,y1+0.04,-852,-Math.PI/2,0,floorTex(3,3),0.98).renderOrder=6;
+ plane(56,9,74,y1+0.04,-852,-Math.PI/2,0,floorTex(10,2),0.98).renderOrder=6;
  // ceiling with rows of lights
  plane(62,10,71,y1+4.15,-852,Math.PI/2,0,canvasTex(512,128,function(g){
   g.fillStyle='#efe9dc';g.fillRect(0,0,512,128);
@@ -9125,6 +9250,125 @@ function buildJrConcourse(grp0,direct){
   g.fillStyle='#fff';g.fillRect(18,18,220,60);
   g.fillStyle='rgba(255,255,255,0.85)';
   for(var ry2=100;ry2<260;ry2+=26)g.fillRect(18,ry2,220,14);}),0.95);
+
+ // ---- after the West Gates, denser (owner 2026-12-11): wall panel
+ // seams and skirting, ceiling light fixtures, column bases, hanging
+ // signs on rods, tactile paving along the walk, benches, ad pillars,
+ // gate-machine tops/lamps/arrows from the concourse side, glass
+ // reflection streaks. Direction words only, no shop names.
+ var seamM=M(0xcabfa8,0.95),skirtM=M(0x8f887a,0.95);
+ for(var wz=Z0+2;wz<ZH;wz+=4)box(0.06,H,0.09,X0+0.18,H/2,wz,seamM,7);
+ [1.1,2.2,3.3,4.4,5.5].forEach(function(wy){box(0.06,0.07,ZH-Z0,X0+0.18,wy,(Z0+ZH)/2,seamM,7);});
+ box(0.1,0.24,ZH-Z0,X0+0.2,0.12,(Z0+ZH)/2,skirtM,7);
+ box(0.1,0.24,Z1-ZH,X1-0.2,0.12,(ZH+Z1)/2,skirtM,7);
+ for(var ez=ZH+2;ez<Z1;ez+=4)box(0.06,HA,0.09,X1-0.18,HA/2,ez,seamM,7);
+ // poster boards on the west wall between the shopfronts (colour only)
+ [[-908,'#33505e'],[-898,'#7a4a3a'],[-881,'#3a5a44']].forEach(function(pb){
+  box(0.1,1.9,1.3,M(0xd8d4cc),X0+0.22,1.9,pb[0],8);
+  plane(1.14,1.74,X0+0.29,1.9,pb[0],0,Math.PI/2,canvasTex(128,192,function(g){
+   g.fillStyle=pb[1];g.fillRect(0,0,128,192);g.fillStyle='#f4ecd8';
+   g.fillRect(14,16,100,84);g.fillStyle='rgba(255,255,255,0.85)';
+   g.fillRect(14,118,100,12);g.fillRect(14,140,72,12);g.fillRect(14,162,88,12);}),0.95);});
+ // ceiling light fixtures with housings over the concourse strip
+ var fixM2=M(0xfff6da),housM2=M(0xb9bcc0);
+ [45,52,59].forEach(function(lx){for(var lz=-914;lz<ZH-2;lz+=6){
+  box(0.4,0.09,2.6,housM2,lx,H-0.07,lz,8);box(0.3,0.06,2.44,fixM2,lx,H-0.12,lz,8);}});
+ // column bases and capitals (strip columns and atrium columns)
+ [-915,-897].forEach(function(cz){[46.5,59.5].forEach(function(cx){
+  box(1.62,0.26,1.62,skirtM,cx,0.13,cz,8);box(1.62,0.2,1.62,skirtM,cx,H-0.28,cz,8);});});
+ [74,88,108].forEach(function(cx){
+  var cb=new THREE.Mesh(new THREE.CylinderGeometry(0.72,0.78,0.3,16),skirtM);
+  cb.position.set(cx,0.15,-875.5);cb.renderOrder=8;grp.add(cb);});
+ // hanging signs on rods over the walk, both faces, with thickness
+ function hangJr(x,z,ry,main,sub,back,backSub,y){
+  y=y||4.55;var sg=box(7.6,0.85,0.1,M(0x14233f),x,y,z,9);sg.rotation.y=ry;
+  [-3.2,3.2].forEach(function(rd){
+   box(0.05,H-y-0.4,0.05,M(0x6d7076),x+Math.cos(ry)*rd,(H+y+0.42)/2,z-Math.sin(ry)*rd,8);});
+  var f1=plane(7.4,0.78,x-Math.sin(ry)*0.07,y,z-Math.cos(ry)*0.07,0,ry+Math.PI,
+   sign(7.4,'#14233f','#ffffff',main,sub));f1.material.side=THREE.FrontSide;
+  var f2=plane(7.4,0.78,x+Math.sin(ry)*0.07,y,z+Math.cos(ry)*0.07,0,ry,
+   sign(7.4,'#14233f','#ffffff',back,backSub));f2.material.side=THREE.FrontSide;}
+ hangJr(52,-902,0,L3('↓ 南口・地下鉄 南北線・東豊線・アピア','↓ 南口・地鐵 南北線・東豐線・APIA'),
+  'South Exit / Subway / APIA',L3('北口・東改札口','北口・東剪票口'),'North Exit / East Gates');
+ hangJr(52,-912,0,L3('西改札口','西剪票口'),'West Gates',
+  L3('南口・地下鉄方面','南口・地鐵方向'),'South Exit / Subway');
+ // tactile paving from the gates south to the escalator mouth
+ var tactJ=canvasTex(64,64,function(g){g.fillStyle='#e8c832';g.fillRect(0,0,64,64);
+  g.fillStyle='rgba(120,90,0,0.55)';
+  for(var ty=8;ty<64;ty+=16)for(var tx=8;tx<64;tx+=16){
+   g.beginPath();g.arc(tx,ty,4.5,0,7);g.fill();}});
+ tactJ.wrapS=tactJ.wrapT=THREE.RepeatWrapping;
+ var tactJ1=tactJ.clone();tactJ1.repeat.set(1,30);tactJ1.needsUpdate=true;
+ plane(0.45,15,50.6,0.07,-897.5,-Math.PI/2,0,tactJ1,0.95).renderOrder=7;
+ var tactJ2=tactJ.clone();tactJ2.repeat.set(16,1);tactJ2.needsUpdate=true;
+ plane(8,0.45,54,0.07,-904.9,-Math.PI/2,0,tactJ2,0.95).renderOrder=7;
+ // benches and ad pillars along the concourse and hall
+ var benchM2=M(0xb08a5e),legM2=M(0x55585e);
+ [[42.6,-899,0],[42.6,-891,0],[66,-874.2,1],[96,-874.2,1]].forEach(function(bn){
+  var horiz=bn[2]===1;
+  box(horiz?2.4:0.6,0.1,horiz?0.6:2.4,benchM2,bn[0],0.46,bn[1],8);
+  box(horiz?2.4:0.1,0.55,horiz?0.1:2.4,benchM2,
+   bn[0]+(horiz?0:-0.28),0.8,bn[1]+(horiz?-0.28:0),8);
+  [-0.95,0.95].forEach(function(d){box(horiz?0.09:0.5,0.42,horiz?0.5:0.09,legM2,
+   bn[0]+(horiz?d:0),0.21,bn[1]+(horiz?0:d),8);});});
+ [[58.5,-894,'#274b63'],[70,-880,'#7a3b2e']].forEach(function(pp){
+  var pil=new THREE.Mesh(new THREE.CylinderGeometry(0.5,0.5,2.9,16),
+   cMat(new THREE.MeshBasicMaterial({map:canvasTex(256,256,function(g){
+    g.fillStyle=pp[2];g.fillRect(0,0,256,256);g.fillStyle='#f4ecd8';
+    g.fillRect(28,30,200,130);g.fillStyle='rgba(255,255,255,0.9)';
+    g.fillRect(28,182,200,16);g.fillRect(28,210,140,16);}),depthWrite:false,
+    side:THREE.DoubleSide}),0.95));
+  pil.position.set(pp[0],1.45,pp[1]);pil.renderOrder=8;grp.add(pil);
+  var pb2=new THREE.Mesh(new THREE.CylinderGeometry(0.6,0.64,0.18,16),skirtM);
+  pb2.position.set(pp[0],0.09,pp[1]);pb2.renderOrder=8;grp.add(pb2);});
+ // gate machines from the concourse side: stainless tops, IC pads,
+ // lamps, lane arrows, glass fences to the walls
+ for(var gk=0;gk<14;gk++){var gz2=-911+gk*0.86;
+  box(1.5,0.06,0.3,M(0xd6dade),XE-0.6,1.01,gz2,8);
+  if(gk<13){box(0.24,0.03,0.24,M(0x2d6fb3),XE-1.05,1.05,gz2+0.43,8);
+   box(0.05,0.16,0.16,M(gk%5===4?0xff5a4a:0x3fd27a,0.95,true),XE-1.38,0.82,gz2+0.43,8);}}
+ var arrowJ=canvasTex(64,96,function(g){g.clearRect(0,0,64,96);
+  g.fillStyle='rgba(240,240,235,0.92)';g.beginPath();
+  g.moveTo(32,4);g.lineTo(56,44);g.lineTo(40,44);g.lineTo(40,92);
+  g.lineTo(24,92);g.lineTo(24,44);g.lineTo(8,44);g.closePath();g.fill();});
+ for(var ga=0;ga<13;ga++)plane(0.36,0.55,XE-2.1,0.07,-910.57+ga*0.86,-Math.PI/2,-Math.PI/2,arrowJ,0.9).renderOrder=7;
+ box(0.06,1.1,5.5,M(0xbfdcea,0.3),XE-0.6,0.55,-914.2,8);
+ box(0.06,1.1,4.5,M(0xbfdcea,0.3),XE-0.6,0.55,-895.2,8);
+ // information desk window mullions and counter
+ for(var im=0;im<4;im++)box(0.05,1.0,0.06,M(0x8e949b),XE-3.54,1.5,-895.5+im*0.65,8);
+ box(0.5,0.08,2.6,M(0xd6dade),XE-3.6,0.98,-894.6,8);
+ // reflection streaks on the south glass wall
+ [48,64,82,100].forEach(function(rx){
+  var rf=plane(3.2,HA-1,rx,HA/2,Z1-0.32,0,Math.PI,canvasTex(64,256,function(g){
+   var gr=g.createLinearGradient(0,0,64,0);
+   gr.addColorStop(0,'rgba(255,255,255,0)');gr.addColorStop(0.5,'rgba(255,255,255,0.35)');
+   gr.addColorStop(1,'rgba(255,255,255,0)');g.fillStyle=gr;g.fillRect(0,0,64,256);}),0.5);
+  rf.rotation.z=0.18;});
+
+ // ---- the left turn after the West Gates, signed so it can be read
+ // (owner 2026-12-11): a hanging sign facing the walker coming out
+ // of the gates, a second sign after the turn, and floor arrows.
+ box(0.1,0.95,5.4,M(0x14233f),51.5,3.35,-904.9,9);
+ [-2.2,2.2].forEach(function(rd){box(0.05,H-3.8,0.05,M(0x6d7076),51.5,(H+3.82)/2,-904.9+rd,8);});
+ var leftSign=plane(5.2,0.88,51.57,3.35,-904.9,0,Math.PI/2,
+  sign(5.2,'#14233f','#ffffff',L3('← 南口・地下鉄は左','← 南口・地鐵往左'),
+   'South Exit / Subway: turn left'));
+ leftSign.material.side=THREE.FrontSide;
+ var leftBack=plane(5.2,0.88,51.43,3.35,-904.9,0,-Math.PI/2,
+  sign(5.2,'#14233f','#ffffff',L3('JR線 西改札口','JR線 西剪票口'),'JR Line, West Gates'));
+ leftBack.material.side=THREE.FrontSide;
+ hangJr(52,-893,0,L3('↓ 南口・地下鉄 南北線・東豊線・アピア','↓ 南口・地鐵 南北線・東豐線・APIA'),
+  'South Exit / Subway / APIA',L3('西改札口・北口','西剪票口・北口'),'West Gates / North Exit');
+ // floor arrows: west out of the gates, then turning left (south)
+ var turnArrow=canvasTex(96,96,function(g){g.clearRect(0,0,96,96);
+  g.strokeStyle='rgba(242,196,28,0.95)';g.lineWidth=15;g.lineCap='round';
+  g.beginPath();g.moveTo(84,18);g.lineTo(34,18);g.quadraticCurveTo(18,18,18,38);
+  g.lineTo(18,66);g.stroke();
+  g.fillStyle='rgba(242,196,28,0.95)';g.beginPath();
+  g.moveTo(18,90);g.lineTo(2,60);g.lineTo(34,60);g.closePath();g.fill();});
+ plane(2.6,2.6,54.5,0.08,-902.8,-Math.PI/2,0,turnArrow,0.95).renderOrder=7;
+ plane(1.8,1.8,52,0.08,-897,-Math.PI/2,Math.PI,arrowJ,0.9).renderOrder=7;
+ plane(1.8,1.8,49,0.08,-890.5,-Math.PI/2,Math.PI*0.75,arrowJ,0.9).renderOrder=7;
  // red route line on the station floor and the escalator
  // (hall-frame points: the hall group is already shifted, so the raw
  // numbers are used; the remapped ones put the line 75 m north of the hall)
@@ -9202,6 +9446,68 @@ function buildSapporoConcourse(grp,pts,tags,halfW){
   var glow=new THREE.Mesh(new THREE.CylinderGeometry(0.85,0.85,0.18,14),M(0x3a6cff,0.9,true));
   glow.position.set(cx,DEPTH+0.12,cz);glow.renderOrder=9;grp.add(glow);
   box(1.8,0.45,0.6,cx-2.2,DEPTH+0.45,cz,M(0xb08a5e));}
+
+ // ---- after the subway gates, denser (owner 2026-12-11): lane
+ // arrows and glass fences at the gate rows, hanging signs on rods,
+ // exit handrails and tactile paving, poster boards, benches.
+ var arrowS=canvasTex(64,96,function(g){g.clearRect(0,0,64,96);
+  g.fillStyle='rgba(240,240,235,0.92)';g.beginPath();
+  g.moveTo(32,4);g.lineTo(56,44);g.lineTo(40,44);g.lineTo(40,92);
+  g.lineTo(24,92);g.lineTo(24,44);g.lineTo(8,44);g.closePath();g.fill();});
+ [[stnZ(848),1],[stnZ(1215),-1]].forEach(function(gt){
+  var z=gt[0],sd=gt[1],x0=100+sd*7.5;
+  for(var k=0;k<5;k++){var lx=x0+sd*(k*1.05+0.52);
+   var ap=new THREE.Mesh(new THREE.PlaneGeometry(0.36,0.55),
+    cMat(new THREE.MeshBasicMaterial({map:arrowS,transparent:true,depthWrite:false,
+     side:THREE.DoubleSide}),0.9));
+   ap.rotation.set(-Math.PI/2,0,sd>0?Math.PI/2:-Math.PI/2);
+   ap.position.set(lx,DEPTH+0.06,z+2.2);ap.renderOrder=8;grp.add(ap);
+   box(0.24,0.04,0.24,M(0x1b7be0),x0+sd*k*1.05,DEPTH+1.04,z-0.35);}
+  box(0.06,1.1,3.4,glass,x0-sd*1.2,DEPTH+0.55,z,8);
+  box(0.06,1.1,3.4,glass,x0+sd*6.6,DEPTH+0.55,z,8);
+  [-2.6,2.6].forEach(function(rd){box(0.05,0.8,0.05,M(0x6d7076),
+   x0+sd*2.6+rd,DEPTH+3.55,z,8);});});
+ // hanging direction signs over the concourse, rods and thickness
+ [[stnZ(920),L3('↓ 大通・すすきの方面','↓ 大通・薄野方向'),'Odori / Susukino',
+   L3('JR札幌駅・アピア','JR札幌站・APIA'),'JR Sapporo / APIA'],
+  [stnZ(1150),L3('出口 11・チ・カ・ホ','出口 11・Chi-Ka-Ho'),'Exit 11 / Chi-Ka-Ho',
+   L3('南北線 さっぽろ駅','南北線 札幌站'),'Namboku Line Sapporo']].forEach(function(hs){
+  box(7.8,0.85,0.1,dark,100,DEPTH+3.6,hs[0],9);
+  [-3.3,3.3].forEach(function(rd){box(0.05,0.9,0.05,M(0x6d7076),100+rd,DEPTH+4.45,hs[0],8);});
+  plate(7.6,0.78,100,DEPTH+3.6,hs[0]-0.07,0,blackSign(hs[1],hs[2])).material.side=THREE.FrontSide;
+  plate(7.6,0.78,100,DEPTH+3.6,hs[0]+0.07,Math.PI,blackSign(hs[3],hs[4])).material.side=THREE.FrontSide;});
+ // exit stairs: handrails and tactile warning at each mouth
+ var tactS=canvasTex(64,64,function(g){g.fillStyle='#e8c832';g.fillRect(0,0,64,64);
+  g.fillStyle='rgba(120,90,0,0.55)';
+  for(var ty=8;ty<64;ty+=16)for(var tx=8;tx<64;tx+=16){
+   g.beginPath();g.arc(tx,ty,4.5,0,7);g.fill();}});
+ tactS.wrapS=tactS.wrapT=THREE.RepeatWrapping;tactS.repeat.set(10,1);
+ STN_EXITS.forEach(function(ex){
+  if(ex.closed)return;
+  var z=stnZ(ex.y),hw=halfAt(z),wx=100+ex.side*hw;
+  [-2.0,2.0].forEach(function(dz){
+   var rail=box(6.4,0.07,0.07,M(0x9aa0a3),wx+ex.side*3.1,DEPTH+2.35,z+dz,9);
+   rail.rotation.z=ex.side*0.55;
+   for(var rp=0;rp<4;rp++)box(0.06,1.0,0.06,M(0x9aa0a3),
+    wx+ex.side*(0.7+rp*1.7),DEPTH+0.7+rp*0.85,z+dz,9);});
+  var tp=new THREE.Mesh(new THREE.PlaneGeometry(4.4,0.42),
+   cMat(new THREE.MeshBasicMaterial({map:tactS,depthWrite:false,side:THREE.DoubleSide}),0.95));
+  tp.rotation.set(-Math.PI/2,0,Math.PI/2);
+  tp.position.set(wx-ex.side*0.7,DEPTH+0.06,z);tp.renderOrder=8;grp.add(tp);});
+ // poster boards and benches along the concourse walls
+ [[-1,stnZ(960),'#33505e'],[1,stnZ(1040),'#7a4a3a'],[-1,stnZ(1180),'#3a5a44']].forEach(function(pb){
+  var hw2=halfAt(pb[1]),wx2=100+pb[0]*(hw2-0.15);
+  box(0.1,1.9,1.3,M(0xd8d4cc),wx2,DEPTH+1.9,pb[1],8);
+  plate(1.14,1.74,wx2-pb[0]*0.08,DEPTH+1.9,pb[1],pb[0]>0?-Math.PI/2:Math.PI/2,
+   canvasTex(128,192,function(g){g.fillStyle=pb[2];g.fillRect(0,0,128,192);
+    g.fillStyle='#f4ecd8';g.fillRect(14,16,100,84);
+    g.fillStyle='rgba(255,255,255,0.85)';
+    g.fillRect(14,118,100,12);g.fillRect(14,140,72,12);g.fillRect(14,162,88,12);}));});
+ [[-8.6,stnZ(1010)],[8.6,stnZ(1090)],[-8.6,stnZ(1230)]].forEach(function(bn){
+  box(0.6,0.1,2.4,M(0xb08a5e),100+bn[0],DEPTH+0.46,bn[1],8);
+  box(0.1,0.55,2.4,M(0xb08a5e),100+bn[0]+(bn[0]<0?-0.28:0.28),DEPTH+0.8,bn[1],8);
+  [-0.95,0.95].forEach(function(dz){box(0.5,0.42,0.09,M(0x55585e),
+   100+bn[0],DEPTH+0.21,bn[1]+dz,8);});});
  // exit 11 glass doors across the passage = start of Chi-ka-ho
  var gz=stnZ(1345),ghw=10;
  for(var d=-4;d<=4;d++){var gx2=100+d*2.3;
@@ -12040,6 +12346,20 @@ function animate(){
     // ground-floor start keep the orbit camera: 18 m behind would
     // clamp to the gate lane and fill the screen with the route band.
     if(tour.underLen>120&&arc>30)camOverride=behindArrowCam(arc,18);
+    // JR start: out of the West Gates, look left into the south
+    // concourse before turning, so the left turn reads as one move
+    // (owner 2026-12-11: the turn was not visible at all).
+    if(tour.esc&&arc<tour.esc[0]-6){
+     var jrCam=behindArrowCam(arc,13,1.25);
+     var aheadP=tourPoint(Math.min(tour.total,arc+12)).pos;
+     var nearP=tourPoint(Math.min(tour.total,arc+4)).pos;
+     var turnF=smooth01((arc-7)/7)*(1-smooth01((arc-(tour.esc[0]-14))/8));
+     // look straight out of the gates first (the left sign is in
+     // frame), then swing the gaze left into the south concourse
+     jrCam.look.x=nearP.x+(aheadP.x-nearP.x)*turnF;
+     jrCam.look.z=nearP.z+(aheadP.z-nearP.z)*turnF;
+     jrCam.look.y=nearP.y+1.25;
+     camOverride=jrCam;}
     // On the JR escalator, ride close behind the arrow and look down
     // the steps: handrails, yellow step edges and the black sign over
     // the mouth stay in frame instead of a fast drop through the floor.
@@ -12273,7 +12593,7 @@ function animate(){
    :Math.max(0.055,Math.min(0.60,
      camera.position.distanceTo(pulse.position)*0.0017));
   ps*=1+Math.sin(t*5)*0.05;pulse.scale.set(ps,1,ps);}
- escTexs.forEach(function(tx){tx.offset.y=(tx.offset.y-dt*0.9)%1;});
+ escTexs.forEach(function(tx){tx.offset.y=(tx.offset.y-dt*0.45)%1;});
  renderer.render(scene,camera);
  updateLabels();
  if(qp.get('debug')){
