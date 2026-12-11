@@ -2408,42 +2408,42 @@ var LM_BUILT={"zepp":{"name":"Zepp Sapporo","model":"hand","cx":100.7,"cz":1066.
 "label":"千歳鶴酒ミュージアム","label_zh":"千歲鶴酒博物館"},
 "lovePharaoh":{"name":"HOTEL Pharaoh's","model":"block","cx":254.1,"cz":189.7,"w":16.4,"d":47.9,"rot":0.1582,"h":38.3,"parts":[{"poly":[[258.5,165],[266,212],[250.5,214.5],[246,191],[255,189.5],[250.5,166]],
 "h":38.3,"src":"PLATEAU"}],
-"label":"HOTEL Pharaoh's","label_zh":"HOTEL Pharaoh's","color":"#dfe8ee"},
+"label":"HOTEL Pharaoh's","label_zh":"HOTEL Pharaoh's","color":"#e8e4da"},
 "loveA1":{"name":"ホテルA-1","model":"block","cx":-662.3,"cz":442.3,"w":18.4,"d":14.1,"rot":0.0867,"h":19,"parts":[{"poly":[[-656,435.5],[-655.5,437],[-653.5,437],[-652.5,448.5],[-670.5,450],[-672,436.5],[-659.5,435]],
 "h":19,"src":"PLATEAU"}],
 "label":"ホテルA-1","label_zh":"A-1飯店","color":"#d8c8c4"},
 "loveEs":{"name":"HOTEL es'","model":"block","cx":770.4,"cz":437.5,"w":18.4,"d":17.6,"rot":0.1877,"h":8.3,"parts":[{"poly":[[777.6,427.2],[781.1,444.4],[763,447.7],[759.7,430.6]],
 "h":8.3,"src":"OSM city2"}],
-"label":"HOTEL es'","label_zh":"HOTEL es'","color":"#aeb6c2"},
+"label":"HOTEL es'","label_zh":"HOTEL es'","color":"#c3ccd6"},
 "loveWatergate":{"name":"ウォーターゲート札幌","model":"block","cx":-332.2,"cz":685.9,"w":33.8,"d":40.5,"rot":0.1992,"h":36.1,"parts":[{"poly":[[-320,666],[-315,695.5],[-329,698],[-330,690.5],[-336,691.5],[-337,687],[-348.5,689],[-350,680.5],[-348,680.5],[-349.5,671.5]],
 "h":36.1,"src":"PLATEAU"},{"poly":[[-347.8,686.4],[-349.3,686.7],[-351.1,677.8],[-349.7,677.5],[-351.4,669.1],[-319.7,662.7],[-315.7,682.7],[-320.9,683.7],[-321.3,681.5],[-347.8,686.9]],
 "h":19.3,"src":"OSM city2"},{"poly":[[-341.4,691.2],[-333.1,689.8],[-329,692.5],[-326.2,705.3],[-336.1,707.1],[-339.8,704.5],[-341.3,695.5],[-340.8,695.2]],
 "h":8.7,"src":"OSM city2"}],
-"label":"ウォーターゲート札幌","label_zh":"Watergate札幌","color":"#45413c"},
+"label":"ウォーターゲート札幌","label_zh":"Watergate札幌","color":"#4a4a4e"},
 "loveSjuprim":{"name":"Blue Hotel Sju(:)pri:m","model":"block","cx":322.5,"cz":690.4,"w":21.3,"d":23.9,"rot":0.1722,"h":36.4,"parts":[{"poly":[[331,678],[334,694.5],[327.5,695.5],[328.5,701.5],[314,704],[310,681],[330,677]],
 "h":36.4,"src":"PLATEAU"}],
-"label":"Blue Hotel Sju(:)pri:m","label_zh":"Blue Hotel Sju(:)pri:m","color":"#cfc4b8"},
+"label":"Blue Hotel Sju(:)pri:m","label_zh":"Blue Hotel Sju(:)pri:m","color":"#d8cbb8"},
 "loveAffetto":{"name":"C-HOTEL affetto","model":"block","cx":-30.8,"cz":834.5,"w":31.5,"d":38.9,"rot":0.1471,"h":36,"parts":[{"poly":[[-35.5,816],[-35.5,818],[-24,816],[-24,818],[-18.5,817],[-13,847.5],[-23,849],[-22.5,853],[-26.5,853.5],[-27.5,850.5],[-44,853],[-46,839.5],[-39.5,838.5],[-39.5,837.5],[-37.5,836.5],[-37.5,833],[-36.5,833],[-38.5,816]],
 "h":36,"src":"PLATEAU"}],
 "label":"C-HOTEL affetto","label_zh":"C-HOTEL affetto","color":"#c9d2d8"},
 "loveZ":{"name":"ラヴホテルZ","model":"block","cx":102.5,"cz":929,"w":15.1,"d":22.3,"rot":0.1326,"h":22.9,"parts":[{"poly":[[108,917],[111.5,939],[96.5,941],[96.5,923],[98,923],[97.5,918.5]],
 "h":22.9,"src":"PLATEAU"}],
-"label":"ラヴホテルZ","label_zh":"Love Hotel Z","color":"#a97a6d"},
+"label":"ラヴホテルZ","label_zh":"Love Hotel Z","color":"#e0cfc4"},
 "loveLaMer":{"name":"ラ・メール","model":"block","cx":174.7,"cz":911.3,"w":40.7,"d":16.5,"rot":0.1559,"h":39.5,"parts":[{"poly":[[193.5,900],[193,903],[192,903],[190,915],[169.5,916],[169.5,920.5],[155.5,920.5],[154.5,913.5],[159.5,913],[158.5,905.5]],
 "h":39.5,"src":"PLATEAU"}],
-"label":"ラ・メール","label_zh":"La Mer","color":"#b8a9a0"},
+"label":"ラ・メール","label_zh":"La Mer","color":"#2c2a55"},
 "loveLaMerJunior":{"name":"ラ・メールジュニア","model":"block","cx":87.8,"cz":872.3,"w":23.8,"d":11.6,"rot":0.1722,"h":22.9,"parts":[{"poly":[[98.5,864.5],[100,876],[77,880],[75.5,869.5]],
 "h":22.9,"src":"PLATEAU"}],
-"label":"ラ・メールジュニア","label_zh":"La Mer Junior","color":"#b8a9a0"},
+"label":"ラ・メールジュニア","label_zh":"La Mer Junior","color":"#8d9299"},
 "loveRimaLuxe":{"name":"Rima Style LUXE","model":"block","cx":121.5,"cz":990.5,"w":21,"d":30,"rot":0,"h":24.7,"parts":[{"poly":[[132,975.5],[132,985.5],[126,985.5],[126,1005.5],[111,1005.5],[111,977.5],[116.5,977.5],[116.5,975.5]],
 "h":24.7,"src":"PLATEAU"}],
-"label":"Rima Style LUXE","label_zh":"Rima Style LUXE","color":"#b8a9a0"},
+"label":"Rima Style LUXE","label_zh":"Rima Style LUXE","color":"#e8e6e2"},
 "loveSusukino1":{"name":"ススキノラヴホテル1","model":"block","cx":104.1,"cz":889.4,"w":11.4,"d":23.8,"rot":0.1932,"h":32.3,"parts":[{"poly":[[107.5,877],[112,900],[103.5,900],[103.5,897.5],[100,898],[103,877.5]],
 "h":32.3,"src":"PLATEAU"}],
-"label":"ススキノラヴホテル1","label_zh":"薄野Love Hotel 1","color":"#b8a9a0"},
+"label":"ススキノラヴホテル1","label_zh":"薄野Love Hotel 1","color":"#7a4a3a"},
 "loveSusukino2":{"name":"ススキノラヴホテル2","model":"block","cx":88.5,"cz":901.2,"w":18.1,"d":13,"rot":0.0768,"h":23.9,"parts":[{"poly":[[97,894],[98,907],[80,908],[79,895.5]],
 "h":23.9,"src":"PLATEAU"}],
-"label":"ススキノラヴホテル2","label_zh":"薄野Love Hotel 2","color":"#b8a9a0"},
+"label":"ススキノラヴホテル2","label_zh":"薄野Love Hotel 2","color":"#9aa0a6"},
 "loveLuminar":{"name":"ルミナール","model":"block","cx":88.2,"cz":921.5,"w":15.2,"d":8.7,"rot":0.1651,"h":22.5,"parts":[{"poly":[[95,916],[94,925],[81.5,927],[80,918.5]],
 "h":22.5,"src":"PLATEAU"}],
 "label":"ルミナール","label_zh":"Luminar","color":"#b8a9a0"},
@@ -2452,7 +2452,7 @@ var LM_BUILT={"zepp":{"name":"Zepp Sapporo","model":"hand","cx":100.7,"cz":1066.
 "label":"RIMA STYLE","label_zh":"RIMA STYLE","color":"#b8a9a0"},
 "loveLets":{"name":"HOTEL LET'S SUSUKINO","model":"block","cx":52.1,"cz":864.9,"w":17.7,"d":8,"rot":0.1371,"h":29.1,"parts":[{"poly":[[60.5,860.5],[60,865],[58.5,868],[44,870],[43,863.5],[51,861]],
 "h":29.1,"src":"PLATEAU"}],
-"label":"HOTEL LET'S SUSUKINO","label_zh":"HOTEL LET'S SUSUKINO","color":"#b8a9a0"},
+"label":"HOTEL LET'S SUSUKINO","label_zh":"HOTEL LET'S SUSUKINO","color":"#4c4a52"},
 "loveCrx":{"name":"CRX","model":"block","cx":-5.1,"cz":962.8,"w":11.7,"d":17.3,"rot":0.1489,"h":37.2,"parts":[{"poly":[[-8,954.5],[-8,956],[-0.5,955],[2,970.5],[-6,971.5],[-6,969.5],[-10,969.5],[-11.5,959.5],[-10,959.5],[-10.5,955]],
 "h":37.2,"src":"PLATEAU"}],
 "label":"CRX","label_zh":"CRX","color":"#b8a9a0"},
@@ -2464,6 +2464,77 @@ function LM(id){var f=LM_BUILT[id];if(!f)throw new Error('landmark "'+id+'" is n
 // point on a built landmark: lx east-west, lz north-south of its centre,
 // turned with the building
 function lmP(f,lx,lz){var c=Math.cos(f.rot),s=Math.sin(f.rot);return[f.cx+c*lx+s*lz,f.cz-s*lx+c*lz];}
+// Love-hotel facades (2026-12-11): the registry block alone was a plain
+// box, so each hotel gets facade planes on its four faces drawn from its
+// official exterior photo (wall colour, window pattern, bands, sign
+// colours, lit entrance). Position/shape/height stay the registry's.
+// win: 'grid' small windows, 'glass' glass curtain, 'slit' vertical
+// slits, 'few' almost no windows. band: lower-floor colour, bandH its
+// share of the height. stripe: vertical accent colour. sign: roof sign
+// [bg,fg,text]. Hotels whose official exterior photo could not be
+// confirmed (A-1, affetto, Luminar, RIMA STYLE, CRX, L&L) keep a neutral
+// wall but still get windows/entrance/sign; LUXE and Susukino 2 use the
+// supplementary photo noted in the work memo (official unconfirmed).
+var LOVE_FACADE={
+ lovePharaoh:{wall:'#e8e4da',win:'few',winC:'#3a3f4a',band:'#1e2430',bandH:0.30,stripe:'#33415e',sign:['#14181f','#e8c96a',"Pharaoh's Hotel"]},
+ loveA1:{wall:'#d8c8c4',win:'grid',winC:'#5a4a44',sign:['#7a3b3b','#ffffff','HOTEL A-1']},
+ loveEs:{wall:'#c3ccd6',win:'slit',winC:'#46525f',band:'#5a4a72',bandH:0.18,stripe:'#d83a2e',sign:['#2e3440','#ff5040','eS HOTEL']},
+ loveWatergate:{wall:'#4a4a4e',win:'grid',winC:'#d8c49a',band:'#2b2622',bandH:0.45,sign:['#23201d','#ffffff','HOTEL WATER GATE']},
+ loveSjuprim:{wall:'#d8cbb8',win:'slit',winC:'#5c554c',stripe:'#2e6fd8',sign:['#1e2a3a','#5aa2ff','Blue Hotel']},
+ loveAffetto:{wall:'#c9d2d8',win:'grid',winC:'#46545e',sign:['#33424e','#ffffff','C-HOTEL affetto']},
+ loveZ:{wall:'#e0cfc4',win:'few',winC:'#6a554c',band:'#4a3a36',bandH:0.20,sign:['#ffffff','#d81b7a','Z ♥']},
+ loveLaMer:{wall:'#2c2a55',win:'glass',winC:'#4a4a86',band:'#b08a4f',bandH:0.30,sign:['#f06423','#ffffff','HOTEL LaMer']},
+ loveLaMerJunior:{wall:'#8d9299',win:'few',winC:'#3e444c',stripe:'#d84f35',sign:['#2fa8a0','#e0342c','LaMer Jr']},
+ loveRimaLuxe:{wall:'#e8e6e2',win:'grid',winC:'#33383e',band:'#26262a',bandH:0.45,stripe:'#a08aa8',sign:['#26262a','#ffffff','Rima Style LUXE']},
+ loveSusukino1:{wall:'#7a4a3a',win:'few',winC:'#2e211c',band:'#a52a24',bandH:0.28,stripe:'#1c1c1e',sign:['#1c1c1e','#ffb02e','LOVE HOTEL ONE']},
+ loveSusukino2:{wall:'#9aa0a6',win:'grid',winC:'#40464e',stripe:'#c0272d',sign:['#33383e','#ff5a5a','LOVE HOTEL 2']},
+ loveLuminar:{wall:'#b8a9a0',win:'grid',winC:'#55483f',sign:['#3a2430','#ffd9e4','ルミナール']},
+ loveRimaStyle:{wall:'#b8a9a0',win:'grid',winC:'#55483f',sign:['#3a2430','#ffd9e4','RIMA STYLE']},
+ loveLets:{wall:'#4c4a52',win:'few',winC:'#2c2a30',stripe:'#3a7bd5',sign:['#2c2a30','#fff3c9',"HOTEL LET'S"]},
+ loveCrx:{wall:'#b8a9a0',win:'grid',winC:'#55483f',sign:['#3a2430','#ffd9e4','CRX']},
+ loveLL:{wall:'#b8a9a0',win:'grid',winC:'#55483f',sign:['#3a2430','#ffd9e4','L&L']}
+};
+function loveFacadeTex(st,fw,fh,front){
+ return canvasTex(512,512,function(g){
+  g.fillStyle=st.wall;g.fillRect(0,0,512,512);
+  if(st.band){g.fillStyle=st.band;
+   g.fillRect(0,512*(1-(st.bandH||0.25)),512,512*(st.bandH||0.25));}
+  if(st.stripe){g.fillStyle=st.stripe;g.fillRect(512*0.86,0,512*0.09,512);}
+  var floors=Math.max(2,Math.round(fh/3.1)),cols=Math.max(2,Math.round(fw/3.4));
+  var top=26,bottom=front?512*0.80:512*0.94;
+  for(var r=0;r<floors;r++)for(var c=0;c<cols;c++){
+   var x=18+c*(512-36)/cols,y=top+r*(bottom-top)/floors;
+   var cw=(512-36)/cols,ch=(bottom-top)/floors;
+   var lit=((r*31+c*17)%100)<22;
+   g.fillStyle=lit?'rgba(255,205,130,0.96)':st.winC;
+   if(st.win==='glass')g.fillRect(x+2,y+2,cw-4,ch-4);
+   else if(st.win==='slit')g.fillRect(x+cw*0.38,y+ch*0.12,cw*0.24,ch*0.76);
+   else if(st.win==='few'){if((r+c)%3===0)g.fillRect(x+cw*0.28,y+ch*0.24,cw*0.44,ch*0.5);}
+   else g.fillRect(x+cw*0.2,y+ch*0.2,cw*0.6,ch*0.58);}
+  g.fillStyle='rgba(0,0,0,0.28)';g.fillRect(0,0,512,14);
+  if(front){ // lit entrance with the hotel name over it
+   g.fillStyle='#241a1e';g.fillRect(512*0.22,512*0.80,512*0.56,512*0.20);
+   g.fillStyle='rgba(255,216,150,0.97)';
+   g.fillRect(512*0.27,512*0.845,512*0.46,512*0.155);
+   g.fillStyle='rgba(36,26,30,0.9)';g.fillRect(512*0.49,512*0.845,10,512*0.155);
+   g.fillStyle=st.sign[0];g.fillRect(512*0.22,512*0.80,512*0.56,512*0.04);
+   g.fillStyle=st.sign[1];g.textAlign='center';g.textBaseline='middle';
+   var fs=30;g.font='700 '+fs+'px sans-serif';
+   while(g.measureText(st.sign[2]).width>512*0.52&&fs>12){fs-=2;g.font='700 '+fs+'px sans-serif';}
+   g.fillText(st.sign[2],256,512*0.82);}
+ });}
+function loveFacade(id,f){
+ var st=LOVE_FACADE[id];if(!st)return;
+ var faces=[ // [local x, local z, plane width, rotation offset, front?]
+  [0,f.d/2+0.18,f.w,0,true],[0,-f.d/2-0.18,f.w,Math.PI,false],
+  [f.w/2+0.18,0,f.d,Math.PI/2,false],[-f.w/2-0.18,0,f.d,-Math.PI/2,false]];
+ faces.forEach(function(fc){
+  var p=lmP(f,fc[0],fc[1]);
+  texPlane(loveFacadeTex(st,fc[2],f.h,fc[4]),fc[2],f.h,p[0],f.h/2,p[1],f.rot+fc[3]);});
+ var sp=lmP(f,0,f.d/2-1);
+ signPlane(st.sign[2],Math.max(9,Math.min(f.w+6,32)),3.4,sp[0],f.h+2.2,sp[1],f.rot,st.sign[0],st.sign[1]);
+ [-1,1].forEach(function(sg){var pp=lmP(f,sg*Math.max(3,f.w/2-2),f.d/2-1);
+  lmBox(0.5,3.6,0.5,pp[0],f.h+0.6,pp[1],0x3a3f45,0.97);});}
 (function builtBlocks(){
  Object.keys(LM_BUILT).forEach(function(id){var f=LM_BUILT[id];if(f.model!=='block')return;
   f.parts.forEach(function(pt){
@@ -2475,19 +2546,7 @@ function lmP(f,lx,lz){var c=Math.cos(f.rot),s=Math.sin(f.rot);return[f.cx+c*lx+s
   // it is, so each gets a roof sign with its name (both sides). The
   // building itself is the PLATEAU outline from the registry; the
   // name label above it appears when zoomed in.
-  if(id.indexOf('love')===0){
-   var sp=lmP(f,0,f.d/2-1);
-   signPlane(f.name,Math.max(9,Math.min(f.w+6,32)),3.4,sp[0],f.h+2.2,sp[1],f.rot,'#3a2430','#ffd9e4');
-   [-1,1].forEach(function(sg){var pp=lmP(f,sg*Math.max(3,f.w/2-2),f.d/2-1);
-    lmBox(0.5,3.6,0.5,pp[0],f.h+0.6,pp[1],0x3a3f45,0.97);});
-   // lit entrance on the south face, as in the exterior photos
-   var ep=lmP(f,0,f.d/2+0.25);
-   texPlane(canvasTex(256,128,function(g){
-    g.fillStyle='#2a1c22';g.fillRect(0,0,256,128);
-    g.fillStyle='rgba(255,214,150,0.96)';g.fillRect(28,34,200,94);
-    g.fillStyle='rgba(42,28,34,0.9)';g.fillRect(122,34,12,94);
-    g.fillStyle='#ffd9e4';g.textAlign='center';g.font='700 26px sans-serif';
-    g.fillText('HOTEL',128,26);}),Math.min(f.w*0.62,14),5.2,ep[0],2.6,ep[1],f.rot);}
+  if(id.indexOf('love')===0)loveFacade(id,f);
  });})();
 // Kaikatsu CLUB signs on the host buildings' south faces
 // (label positions in FACILITY_LABELS; tenants, no second building).
