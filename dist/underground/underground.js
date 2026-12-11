@@ -8704,7 +8704,10 @@ var SEG_STYLE={
  gallery500:{half:4.5,wall:'#ebe8e2',floorA:'#cfc9bf',floorB:'#c5beb3',ceil:'#d9d5cd',shop:0,sign:['#8a3b2a','#3a3a3a']},
  busConc:{half:5.5,wall:'#ece6ec',floorA:'#d9d0d8',floorB:'#cec4cd',ceil:'#ddd8df',shop:0,sign:['#e8862e','#e8862e','#c89a2a']},
  tohoConc:{half:5,wall:'#e6e4df',floorA:'#cfcac0',floorB:'#c3bdb2',ceil:'#dcdad4',shop:0,sign:['#2a8fc8','#2a8fc8','#c89a2a']},
- pole:{half:5.5,wall:'#4c4238',floorA:'#8f7c62',floorB:'#71614c',ceil:'#2a2622',shop:1,sign:['#c04a3a','#2e7a8e','#c8a028','#5e8e5e','#7a5a9e']},
+ // Pole Town (owner's video + entrance photos): bright cream passage,
+ // white ceiling with light panels, cream tile floor with dark border
+ // strips, orange POLE TOWN letters over glass doors at both ends.
+ pole:{half:5.5,wall:'#e9e1d2',floorA:'#e8dfcc',floorB:'#dccfb4',ceil:'#f4f0e6',shop:1,pole:1,sign:['#e86a1e','#c04a3a','#2e7a8e','#c8a028','#5e8e5e','#7a5a9e']},
  odoriSta:{half:8,wall:'#46505a',floorA:'#8a929a',floorB:'#6e767e',ceil:'#2c3238',shop:0,sign:['#3e6e9e']},
  nishi2:{half:4,wall:'#ece8df',floorA:'#d9d1bf',floorB:'#cfc6b2',ceil:'#e8e5de',shop:0,sign:['#e65aa0','#3e8a6a']},
  namboku:{half:6,wall:'#44504a',floorA:'#87928a',floorB:'#6b766e',ceil:'#2a322e',shop:0,sign:['#2e7a4e']}};
@@ -9241,7 +9244,65 @@ function chikahoWallTex(st){
   }
   g.fillStyle='#9c968a';g.fillRect(0,236,1024,20);   // skirting
  });}
+
+// Pole Town shopfronts: no shop names (owner's rule) - coloured sign
+// bands, lit glass, shelves and goods as colour blocks, cream piers.
+function poleWallTex(st){
+ return canvasTex(1024,256,function(g){
+  g.fillStyle=st.wall;g.fillRect(0,0,1024,256);
+  for(var b=0;b<4;b++){var x=b*256;
+   g.fillStyle=st.sign[b%st.sign.length];g.fillRect(x+12,14,232,40);
+   g.fillStyle='rgba(255,250,238,0.92)';
+   for(var k=0;k<6;k++)g.fillRect(x+30+k*36,27,22,14);
+   var gr=g.createLinearGradient(0,60,0,248);
+   gr.addColorStop(0,'#fff6e2');gr.addColorStop(0.6,'#f3e3c2');gr.addColorStop(1,'#e0c9a0');
+   g.fillStyle=gr;g.fillRect(x+12,60,232,188);
+   for(var sh=0;sh<3;sh++){g.fillStyle='rgba(110,84,54,0.5)';
+    g.fillRect(x+22,116+sh*42,212,6);
+    for(var it=0;it<9;it++){g.fillStyle=st.sign[(b+it+sh)%st.sign.length];
+     g.fillRect(x+28+it*23,88+sh*42,15,26);}}
+   g.fillStyle='rgba(255,255,255,0.28)';
+   g.beginPath();g.moveTo(x+52,248);g.lineTo(x+150,60);g.lineTo(x+190,60);
+   g.lineTo(x+92,248);g.closePath();g.fill();
+   g.fillStyle='rgba(90,78,60,0.9)';
+   for(var m=0;m<=4;m++)g.fillRect(x+12+m*58,60,4,188);
+   g.fillRect(x+12,60,232,5);g.fillRect(x+12,242,232,6);
+   g.fillStyle='#d9cdb2';g.fillRect(x,0,10,256);g.fillRect(x+246,0,10,256);}});}
+function poleFloorTex(st){
+ return canvasTex(512,512,function(g){
+  g.fillStyle=st.floorA;g.fillRect(0,0,512,512);
+  for(var i=0;i<4;i++)for(var j=0;j<4;j++){
+   if((i+j)%2){g.fillStyle=st.floorB;g.fillRect(i*128,j*128,128,128);}
+   g.strokeStyle='rgba(120,104,78,0.45)';g.lineWidth=2;
+   g.strokeRect(i*128+1,j*128+1,126,126);}
+  // dark border strips along the shopfronts (entrance photo)
+  g.fillStyle='#5a4a38';g.fillRect(0,0,34,512);g.fillRect(478,0,34,512);
+  g.fillStyle='#8a7355';g.fillRect(34,0,8,512);g.fillRect(470,0,8,512);
+  for(var k=0;k<700;k++){g.fillStyle=k%3?'rgba(255,255,255,0.07)':'rgba(90,70,45,0.08)';
+   g.fillRect((k*197)%512,(k*311)%512,3,3);}
+  [150,362].forEach(function(x){
+   var rg=g.createLinearGradient(x-40,0,x+40,0);
+   rg.addColorStop(0,'rgba(255,244,214,0)');
+   rg.addColorStop(0.5,'rgba(255,244,214,0.22)');
+   rg.addColorStop(1,'rgba(255,244,214,0)');
+   g.fillStyle=rg;g.fillRect(x-40,0,80,512);});});}
+function poleCeilTex(st){
+ return canvasTex(512,512,function(g){
+  g.fillStyle=st.ceil;g.fillRect(0,0,512,512);
+  for(var i=0;i<4;i++)for(var j=0;j<4;j++){
+   g.strokeStyle='rgba(150,140,120,0.5)';g.lineWidth=2;
+   g.strokeRect(i*128+1,j*128+1,126,126);}
+  // two rows of bright light panels
+  [110,402].forEach(function(x){for(var y=32;y<512;y+=128){
+   var rg=g.createRadialGradient(x,y+32,0,x,y+32,70);
+   rg.addColorStop(0,'rgba(255,252,240,0.95)');
+   rg.addColorStop(1,'rgba(255,246,220,0)');
+   g.fillStyle=rg;g.fillRect(x-70,y-38,140,140);
+   g.fillStyle='#fffdf4';g.fillRect(x-44,y,88,64);
+   g.strokeStyle='rgba(160,148,124,0.7)';g.strokeRect(x-44,y,88,64);}});
+  g.fillStyle='rgba(120,110,92,0.55)';g.fillRect(248,0,16,512);});}
 function shopWallTex(st){
+ if(st.pole)return poleWallTex(st);
  if(st.stn)return stationWallTex(st);
  if(st.chikaho)return chikahoWallTex(st);
  return canvasTex(1024,256,function(g){
@@ -9279,6 +9340,7 @@ function shopWallTex(st){
    g.fillStyle='rgba(0,0,0,0.35)';g.fillRect(x,0,4,256);}
  });}
 function floorTex(st){
+ if(st.pole)return poleFloorTex(st);
  return canvasTex(512,512,function(g){
   for(var i=0;i<4;i++)for(var j=0;j<4;j++){
    g.fillStyle=(i+j)%2?st.floorA:st.floorB;g.fillRect(i*128,j*128,128,128);
@@ -9298,6 +9360,7 @@ function floorTex(st){
    rg.addColorStop(1,'rgba(255,240,205,0)');
    g.fillStyle=rg;g.fillRect(x-34,0,68,512);});});}
 function ceilTex(st){
+ if(st.pole)return poleCeilTex(st);
  if(st.chikaho)return canvasTex(512,512,function(g){
   // owner's photos: dark grey slatted ceiling, slats running across
   // the passage, with small round downlights in rows
@@ -10292,7 +10355,7 @@ function buildCorridor(dense,segTags){
    idx.map(function(i){return ceilYs[i];}),m.ceil,0.45);
   ceil.renderOrder=8;grp.add(ceil);
   // tactile paving line down one side of the passage
-  var tacOffs=m.st.chikaho?[-5.1,5.1]:null;
+  var tacOffs=m.st.chikaho?[-5.1,5.1]:(m.st.pole?[-3.4,3.4]:null);
   (tacOffs||[null]).forEach(function(to){
    var tac=offsetRibbon(rp,to===null?rw.map(function(w){return -w+2.3;}):to,0.6,DEPTH+0.32,tactileMat,2.2);
    tac.renderOrder=9;grp.add(tac);});
@@ -10341,9 +10404,9 @@ function buildCorridor(dense,segTags){
       var bo=side*8.3,bn=new THREE.Mesh(new THREE.BoxGeometry(0.7,0.45,3.4),chkBench);
       bn.position.set(px+nx*bo,DEPTH+0.45,pz+nz*bo);bn.rotation.y=ang;bn.renderOrder=9;grp.add(bn);}
      return;}
-    var pil=new THREE.Mesh(new THREE.BoxGeometry(1.6,pilH,1.6),pillarMat);
+    var pil=new THREE.Mesh(new THREE.BoxGeometry(1.6,pilH,1.6),m.st.pole?chkPillar:pillarMat);
     pil.position.set(px+nx*off,DEPTH+pilH/2,pz+nz*off);pil.renderOrder=9;grp.add(pil);
-    var base=new THREE.Mesh(new THREE.BoxGeometry(1.85,0.9,1.85),pillarDark);
+    var base=new THREE.Mesh(new THREE.BoxGeometry(1.85,0.9,1.85),m.st.pole?chkRing:pillarDark);
     base.position.set(px+nx*off,DEPTH+0.45,pz+nz*off);base.renderOrder=9;grp.add(base);
     var band=new THREE.Mesh(new THREE.BoxGeometry(1.8,0.35,1.8),pillarBand);
     band.position.set(px+nx*off,Math.min(ceilYs[gi2]-0.6,DEPTH+3.9),pz+nz*off);band.renderOrder=9;grp.add(band);});
@@ -10404,7 +10467,72 @@ function buildCorridor(dense,segTags){
  buildDeptEntrances(grp,pts);
  buildHinode(grp,pts);
  buildOdoriDome(grp,pts);
+ buildPoleTown(grp,pts,tags,halfW);
  return grp;}
+
+// Pole Town entrances and direction signs. Both ends have glass doors
+// under a white band with orange POLE TOWN letters (owner's video and
+// entrance photos). Direction signs only - no shop names. A kiosk is
+// NOT placed: its exact position was not confirmed.
+function buildPoleTown(grp,pts,tags,halfW){
+ var idx=[];for(var i=0;i<pts.length;i++)if(tags[i]==='pole')idx.push(i);
+ if(idx.length<3)return;
+ function M(c,o){return cMat(new THREE.MeshBasicMaterial({color:c,depthWrite:false,
+  side:THREE.DoubleSide}),o===undefined?0.96:o);}
+ function texPlane(w,h,tex){var m=new THREE.Mesh(new THREE.PlaneGeometry(w,h),
+  cMat(new THREE.MeshBasicMaterial({map:tex,depthWrite:false,side:THREE.DoubleSide}),0.97));
+  m.material.depthTest=true;m.renderOrder=10;grp.add(m);return m;}
+ var bandTex=canvasTex(1024,128,function(g){
+  g.fillStyle='#f7f3ea';g.fillRect(0,0,1024,128);
+  g.fillStyle='#e86a1e';g.font='800 84px sans-serif';g.textAlign='center';
+  g.fillText('POLE TOWN',512,92);});
+ var glassTex=canvasTex(512,256,function(g){
+  g.fillStyle='rgba(214,230,236,0.55)';g.fillRect(0,0,512,256);
+  var gr=g.createLinearGradient(0,0,512,256);
+  gr.addColorStop(0,'rgba(255,255,255,0.5)');gr.addColorStop(0.5,'rgba(255,255,255,0.05)');
+  gr.addColorStop(1,'rgba(255,244,214,0.35)');g.fillStyle=gr;g.fillRect(0,0,512,256);
+  g.fillStyle='rgba(70,76,80,0.9)';
+  for(var m=0;m<=6;m++)g.fillRect(m*85,0,5,256);
+  g.fillRect(0,0,512,6);g.fillRect(0,250,512,6);
+  for(var h=0;h<3;h++){g.fillRect(120+h*170,110,6,44);g.fillRect(150+h*170,110,6,44);}});
+ function gate(i,dir){
+  var p=pts[i],q=pts[i+dir];
+  var dx=q[0]-p[0],dz=q[1]-p[1],ln=Math.hypot(dx,dz)||1;
+  var ang=Math.atan2(dx,dz),hw=Math.min(halfW[i],7);
+  var band=texPlane(hw*2,1.15,bandTex);
+  band.position.set(p[0],DEPTH+3.85,p[1]);band.rotation.y=ang; 
+  var glass=texPlane(hw*2,3.2,glassTex);
+  glass.position.set(p[0],DEPTH+1.6,p[1]);glass.rotation.y=ang;
+  [-1,1].forEach(function(sd){
+   var post=new THREE.Mesh(new THREE.BoxGeometry(0.5,4.6,0.5),M(0xe6dcc6));
+   var nx=-dz/ln,nz=dx/ln;
+   post.position.set(p[0]+nx*sd*hw,DEPTH+2.3,p[1]+nz*sd*hw);
+   post.renderOrder=9;grp.add(post);});}
+ gate(idx[0],1);gate(idx[idx.length-1],-1);
+ // hanging direction signs along the passage
+ function dirSign(main,sub){
+  return canvasTex(1024,160,function(g){
+   g.fillStyle='#14202e';g.fillRect(0,0,1024,160);
+   g.fillStyle='#e86a1e';g.fillRect(0,0,1024,10);g.fillRect(0,150,1024,10);
+   g.fillStyle='#f4ecd8';g.font='700 62px sans-serif';g.textAlign='center';
+   g.fillText(main,512,74);
+   g.font='600 40px sans-serif';g.fillStyle='#bcd2e6';
+   g.fillText(sub,512,128);});}
+ for(var j=3;j<idx.length-2;j+=4){
+  var i2=idx[j],p2=pts[i2],a2=pts[idx[j-1]],b2=pts[idx[j+1]];
+  var ang2=Math.atan2(b2[0]-a2[0],b2[1]-a2[1]);
+  var south=b2[1]>a2[1];
+  var t1=dirSign(south?L3('すすきの方面','薄野方向'):L3('大通方面','大通方向'),
+   L3('ポールタウン','Pole Town'));
+  var t2=dirSign(south?L3('大通方面','大通方向'):L3('すすきの方面','薄野方向'),
+   L3('ポールタウン','Pole Town'));
+  var s1=texPlane(5.2,0.82,t1);
+  s1.position.set(p2[0],DEPTH+3.55,p2[1]);s1.rotation.y=ang2+Math.PI;
+  s1.material.side=THREE.FrontSide;
+  var s2=texPlane(5.2,0.82,t2);
+  s2.position.set(p2[0],DEPTH+3.55,p2[1]);s2.rotation.y=ang2;
+  s2.material.side=THREE.FrontSide;}}
+
 // Odori Station central plaza (大通交流拠点地下広場, Odori Nishi 3-4 /
 // Minami-1 Nishi 3, opened 2015-02-04, Sapporo City): a gently rounded
 // canopy ceiling lit by full-colour LED indirect light (Sirius Lighting
