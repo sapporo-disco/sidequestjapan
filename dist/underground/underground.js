@@ -1,20 +1,272 @@
 // Side Quest Japan - Sapporo underground 3D (prototype, noindex)
-// Shared by /underground/ (zh-Hant) and /ja/underground/ (ja). Config via window.UG_CFG.
+// Shared by /underground/ (zh-Hant), /ja/underground/ (ja) and /en/underground/ (en). Config via window.UG_CFG.
 // Coordinates: same system as /sky/ (origin 43.059,141.352; x east m, z south m).
 // Underground geometry is schematic along the real avenues; exit numbers only
 // where verified against official sources listed on the page.
 (function(){
 'use strict';
 var CFG=window.UG_CFG||{}, S=Object.assign({},CFG.strings||{},CFG), qp=new URLSearchParams(location.search);
-if(!S.gallery500)S.gallery500=CFG.lang==='ja'?'500m美術館':'500m美術館';
-if(!S.busConc)S.busConc=CFG.lang==='ja'?'バスセンター前駅':'巴士中心前站';
+// ---------- languages: ja / zh-Hant / en ----------
+// The map was built as Japanese vs Traditional Chinese. English is the
+// third branch: L3(ja,zh) picks ja, zh, or English. English comes from
+// the zh text when that is already an English sign, otherwise from
+// trEn(ja), a phrase table for station/exit/hotel wording. Facility
+// labels (Japanese only in the data) use exact tables for zh and en.
+var LANG=(CFG.lang==='ja'||CFG.lang==='en')?CFG.lang:'zh';
+var EN_EXACT={
+ 'ラウンドワン':'ROUND ONE','かに将軍':'KANI SHOGUN','千歳鶴':'CHITOSETSURU',
+ '六花亭':'ROKKATEI','明治安田生命':'MEIJI YASUDA','三越':'MITSUKOSHI',
+ '大丸札幌店':'DAIMARU SAPPORO','狸小路':'TANUKIKOJI','狸小路商店街':'TANUKIKOJI',
+ '地下直結':'Direct underground connection','地下直結・外に出ずに着く':'Direct underground connection - no need to go outside',
+ '地下で歩ける範囲を見る':'See where you can walk underground',
+ 'リストを引っ込める':'Hide the list','引っ込める':'Hide','ホテルリストを閉じる':'Close the hotel list',
+ '案内の詳細を開閉':'Show or hide route details','開關路線詳細':'Show or hide route details',
+ '500m美術館':'500m Museum','バスセンター前駅':'Bus Center-mae Station','バスセンター':'Bus Center',
+ '西2丁目地下歩道':'Nishi 2-chome Underground Walkway','大通30・西2丁目地下歩道':'Odori Exit 30 / Nishi 2-chome Walkway',
+ 'さっぽろ創世スクエア':'Sapporo Sosei Square','東豊線さっぽろ駅':'Sapporo Station (Toho Line)',
+ 'さっぽろ駅':'Sapporo Station','すすきの駅':'Susukino Station','大通駅':'Odori Station',
+ '出口':'Exit','地上へ':'To street level','のりば':'Platforms','改札':'Gates',
+ 'チ・カ・ホ':'Chi-Ka-Ho','オーロラタウン':'Aurora Town','ポールタウン':'Pole Town',
+ 'アピア':'APIA','札幌駅':'Sapporo Station','JR札幌駅':'JR Sapporo Station'};
+var FAC_ZH={
+ '三越':'三越','丸井今井':'丸井今井','狸小路商店街':'狸小路商店街','時計台':'時計台',
+ 'ステラプレイス':'Stellar Place','大丸':'大丸','MEGAドン・キホーテ狸小路本店':'MEGA唐吉訶德狸小路本店',
+ 'ドン・キホーテすすきの店':'唐吉訶德薄野店','赤れんが庁舎':'紅磚廳舍','北海道庁':'北海道廳',
+ '大通公園 噴水':'大通公園 噴泉','創成川公園':'創成川公園','大通公園西12丁目 バラ園':'大通公園西12丁目 玫瑰園',
+ '薄野交番':'薄野派出所','大通交番':'大通派出所','札幌駅前交番':'札幌站前派出所','南三条交番':'南三條派出所',
+ '豊平館':'豐平館','二条市場':'二條市場','札幌市天文台':'札幌市天文台','菖蒲池':'菖蒲池',
+ 'ベガスベガス':'Vegas Vegas','ベガスベガス狸小路店':'Vegas Vegas狸小路店','ベガスベガス札幌店':'Vegas Vegas札幌店',
+ 'ひまわりタワー':'Himawari Tower','東急百貨店':'東急百貨店','ニューオータニイン札幌':'新大谷Inn札幌',
+ '赤れんがテラス':'紅磚Terrace','日本生命札幌ビル':'日本生命札幌大樓','北3条広場':'北3條廣場',
+ '紀伊國屋書店':'紀伊國屋書店','旧住友生命札幌ビル跡地':'舊住友生命札幌大樓舊址','アスティ45':'ASTY 45',
+ '札幌グランドホテル':'札幌格蘭大飯店','中央警察署':'中央警察署','道銀ビル跡地（再開発中）':'道銀大樓舊址（再開發中）',
+ 'ラウンドワンすすきの':'ROUND ONE薄野','かに将軍 札幌本店':'螃蟹將軍 札幌本店',
+ 'フェアフィールド・バイ・マリオット札幌':'Fairfield by Marriott札幌','さっぽろ創世スクエア・hitaru':'札幌創世廣場・hitaru',
+ 'カナモトホール':'Kanamoto Hall','インターコンチネンタル札幌':'札幌洲際酒店','共済ホール':'共濟廳',
+ 'ホテルモントレエーデルホフ札幌':'Monterey Edelhof札幌飯店','札幌市役所':'札幌市政府',
+ '中央バス札幌ターミナル':'中央巴士札幌總站','サッポロファクトリー':'札幌工廠','鴨々川':'鴨鴨川',
+ 'JRタワー展望室T38':'JR塔展望室T38','北海道立文学館':'北海道立文學館','八窓庵・日本庭園':'八窓庵・日本庭園',
+ '北海道大学植物園':'北海道大學植物園','北海道立アイヌ総合センター':'北海道立愛奴綜合中心',
+ '道新ホール':'道新廳','シアターキノ':'Theater Kino','ブラック・スライド・マントラ':'Black Slide Mantra',
+ 'TOHOシネマズすすきの':'TOHO影城薄野','札幌シネマフロンティア':'札幌Cinema Frontier',
+ '快活CLUB 札幌狸小路店':'快活CLUB 札幌狸小路店','快活CLUB 札幌狸小路2号店':'快活CLUB 札幌狸小路2號店',
+ '快活CLUB すすきの店':'快活CLUB 薄野店','快活CLUB 札幌駅南口店':'快活CLUB 札幌站南口店',
+ '日之出ビル前（大通駅）':'日之出大樓前（大通站）'};
+var FAC_EN={
+ '三越':'Mitsukoshi','丸井今井':'Marui Imai','狸小路商店街':'Tanukikoji Shopping Arcade','時計台':'Clock Tower',
+ 'ステラプレイス':'Stellar Place','大丸':'Daimaru','MEGAドン・キホーテ狸小路本店':'MEGA Don Quijote Tanukikoji',
+ 'ドン・キホーテすすきの店':'Don Quijote Susukino','赤れんが庁舎':'Red Brick Government Building','北海道庁':'Hokkaido Government Office',
+ '大通公園 噴水':'Odori Park Fountain','創成川公園':'Sosei River Park','大通公園西12丁目 バラ園':'Odori Park Rose Garden (Nishi 12)',
+ '薄野交番':'Susukino Police Box','大通交番':'Odori Police Box','札幌駅前交番':'Sapporo Station Police Box','南三条交番':'Minami 3-jo Police Box',
+ '豊平館':'Hoheikan','二条市場':'Nijo Market','札幌市天文台':'Sapporo City Observatory','菖蒲池':'Shobu Pond',
+ 'ベガスベガス':'Vegas Vegas','ベガスベガス狸小路店':'Vegas Vegas Tanukikoji','ベガスベガス札幌店':'Vegas Vegas Sapporo',
+ 'ひまわりタワー':'Himawari Tower','東急百貨店':'Tokyu Department Store','ニューオータニイン札幌':'New Otani Inn Sapporo',
+ '赤れんがテラス':'Akarenga Terrace','日本生命札幌ビル':'Nissei Sapporo Building','北3条広場':'Kita 3-jo Plaza',
+ '紀伊國屋書店':'Kinokuniya Bookstore','旧住友生命札幌ビル跡地':'Former Sumitomo Life Building site','アスティ45':'ASTY 45',
+ '札幌グランドホテル':'Sapporo Grand Hotel','中央警察署':'Chuo Police Station','道銀ビル跡地（再開発中）':'Former Dogin Building site (redevelopment)',
+ 'ラウンドワンすすきの':'Round One Susukino','かに将軍 札幌本店':'Kani Shogun Sapporo',
+ 'フェアフィールド・バイ・マリオット札幌':'Fairfield by Marriott Sapporo','さっぽろ創世スクエア・hitaru':'Sapporo Sosei Square / hitaru',
+ 'カナモトホール':'Kanamoto Hall','インターコンチネンタル札幌':'InterContinental Sapporo','共済ホール':'Kyosai Hall',
+ 'ホテルモントレエーデルホフ札幌':'Hotel Monterey Edelhof Sapporo','札幌市役所':'Sapporo City Hall',
+ '中央バス札幌ターミナル':'Chuo Bus Sapporo Terminal','サッポロファクトリー':'Sapporo Factory','鴨々川':'Kamo-Kamo River',
+ 'JRタワー展望室T38':'JR Tower Observatory T38','北海道立文学館':'Hokkaido Museum of Literature','八窓庵・日本庭園':'Hassokan / Japanese Garden',
+ '北海道大学植物園':'Hokkaido University Botanic Garden','北海道立アイヌ総合センター':'Hokkaido Ainu Center',
+ '道新ホール':'Doshin Hall','シアターキノ':'Theater Kino','ブラック・スライド・マントラ':'Black Slide Mantra',
+ 'TOHOシネマズすすきの':'TOHO Cinemas Susukino','札幌シネマフロンティア':'Sapporo Cinema Frontier',
+ '快活CLUB 札幌狸小路店':'Kaikatsu CLUB Sapporo Tanukikoji','快活CLUB 札幌狸小路2号店':'Kaikatsu CLUB Sapporo Tanukikoji 2',
+ '快活CLUB すすきの店':'Kaikatsu CLUB Susukino','快活CLUB 札幌駅南口店':'Kaikatsu CLUB Sapporo Station South Exit',
+ '日之出ビル前（大通駅）':'Hinode Building (Odori Station)'};
+var EN_PHRASES=[
+ ['札幌駅前通地下歩行空間','Sapporo Ekimae-dori Underground Walkway'],['札幌站前通地下步行空間','Sapporo Ekimae-dori Underground Walkway'],
+ ['チ・カ・ホ','Chi-Ka-Ho'],['オーロラタウン','Aurora Town'],['ポールタウン','Pole Town'],['アピア','APIA'],
+ ['さっぽろ創世スクエア','Sapporo Sosei Square'],['札幌創世廣場','Sapporo Sosei Square'],
+ ['サッポロファクトリー','Sapporo Factory'],['札幌工廠','Sapporo Factory'],
+ ['ココノ ススキノ','COCONO SUSUKINO'],['ココノ','COCONO'],['ススキノ','Susukino'],['すすきの','Susukino'],['薄野','Susukino'],
+ ['狸小路商店街','Tanukikoji Shopping Arcade'],['狸小路','Tanukikoji'],
+ ['大通公園','Odori Park'],['中島公園','Nakajima Park'],['創成川','Sosei River'],['鴨々川','Kamo-Kamo River'],
+ ['南北線','Namboku Line'],['東西線','Tozai Line'],['東豊線','Toho Line'],['東豐線','Toho Line'],
+ ['さっぽろ駅','Sapporo Station'],['札幌站（地鐵）','Sapporo Station (subway)'],['札幌駅','Sapporo Station'],['札幌站','Sapporo Station'],
+ ['大通駅','Odori Station'],['大通站','Odori Station'],['すすきの駅','Susukino Station'],['薄野站','Susukino Station'],
+ ['バスセンター前駅','Bus Center-mae Station'],['巴士中心前站','Bus Center-mae Station'],['バスセンター前','Bus Center-mae'],['巴士中心前','Bus Center-mae'],
+ ['豊水すすきの','Hosui-Susukino'],['豐水薄野','Hosui-Susukino'],['西11丁目','Nishi 11-chome'],['麻生','Asabu'],['真駒内','Makomanai'],['真駒內','Makomanai'],['栄町','Sakaemachi'],['榮町','Sakaemachi'],['福住','Fukuzumi'],
+ ['札幌','Sapporo'],['大通','Odori'],
+ ['セブン銀行','Seven Bank'],['7-Eleven銀行','Seven Bank'],['ゆうちょ銀行','Japan Post Bank'],['郵局銀行','Japan Post Bank'],
+ ['北洋銀行','Hokuyo Bank'],['イオン銀行','AEON Bank'],['AEON銀行','AEON Bank'],['ローソン銀行','Lawson Bank'],['LAWSON銀行','Lawson Bank'],
+ ['三菱UFJ銀行','MUFG Bank'],['みずほ銀行','Mizuho Bank'],['瑞穗銀行','Mizuho Bank'],['北海道銀行','Hokkaido Bank'],
+ ['サツドラ','SATUDORA'],['ツルハドラッグ','Tsuruha Drug'],['ツルハ','Tsuruha'],['鶴羽','Tsuruha'],
+ ['薬マツモトキヨシ','Matsumoto Kiyoshi'],['マツモトキヨシ','Matsumoto Kiyoshi'],['松本清','Matsumoto Kiyoshi'],
+ ['コクミンドラッグ','Kokumin Drug'],['コクミン','Kokumin'],['シティドラッグ','City Drug'],
+ ['ドン・キホーテ','Don Quijote'],['唐吉訶德','Don Quijote'],['ステラプレイス','Stellar Place'],
+ ['グランドホテル','Grand Hotel'],['大飯店','Grand Hotel'],['シタッテ札幌','Sitatte Sapporo'],['木漏れ日','Komorebi'],['オーロラ','Aurora'],['ファクトリー','Factory'],['シティドラッグ','City Drug'],['ミレド','miredo'],
+ ['日之出ビル','Hinode Building'],['日之出大樓','Hinode Building'],['北農ビル','Hokuno Building'],['北農大樓','Hokuno Building'],
+ ['小鳥の広場','Kotori no Hiroba'],['小鳥廣場','Kotori no Hiroba'],['木漏れ日の広場','Komorebi Plaza'],['木漏れ日廣場','Komorebi Plaza'],
+ ['ギャラリーステラ','Gallery Stella'],['オーロラスクエア','Aurora Square'],['総合案内所','information desk'],['綜合服務台','information desk'],
+ ['防災センター','Disaster Prevention Center'],['防災中心','Disaster Prevention Center'],
+ ['定期券発売所','commuter pass office'],['定期票售票處','commuter pass office'],['駅事務室','station office'],['站務室','station office'],['駅員室','station office'],
+ ['きっぷうりば','Ticket office'],['售票處','Ticket office'],['精算機・ICチャージ','Fare adjustment / IC card charge'],['補票機・IC加值','Fare adjustment / IC card charge'],
+ ['お忘れ物・ご案内','Lost & found / Information'],['遺失物・詢問','Lost & found / Information'],
+ ['案内所','Information'],['詢問處','Information'],['みどりの窓口','JR ticket office'],['綠色窗口','JR ticket office'],
+ ['西改札口','West Gates'],['西剪票口','West Gates'],['北改札口','North Gates'],['北剪票口','North Gates'],['南改札口','South Gates'],['南剪票口','South Gates'],
+ ['東改札口','East Gates'],['東剪票口','East Gates'],['改札口','gates'],['剪票口','gates'],['改札','gates'],
+ ['のりば','platforms'],['月台','platforms'],['乗り場','stand'],['タクシー乗り場','TAXI'],
+ ['地下鉄','Subway'],['地鐵','Subway'],['地下街','underground mall'],['地下道','underground walkway'],['地下歩道','underground walkway'],['地下步道','underground walkway'],
+ ['連絡通路','connecting passage'],['連絡通道','connecting passage'],['連絡口','connecting entrance'],['出入口','entrance/exit'],
+ ['専用口','dedicated entrance'],['專用入口','dedicated entrance'],['入口','entrance'],['出口','Exit'],
+ ['南口広場','South Exit plaza'],['南口廣場','South Exit plaza'],['南口','South Exit'],['北口','North Exit'],['東口','East Exit'],['西口','West Exit'],
+ ['地上へ','to street level'],['往地面','to street level'],['地上','street level'],['地面','street level'],
+ ['直結','direct connection'],['直達','direct connection'],['直通','direct connection'],
+ ['徒歩','walk'],['步行','walk'],['約','about '],['分',' min'],['分鐘',' min'],['時間','hours'],['通行','open'],
+ ['大きなスーツケース可','large suitcases OK'],['可放大型行李箱','large suitcases OK'],
+ ['大きなスーツケースが入るかは未確認','large suitcase fit unconfirmed'],['大型行李箱可否未確認','large suitcase fit unconfirmed'],
+ ['多目的トイレ（車いす・オストメイト）','accessible toilet (wheelchair / ostomate)'],['多功能廁所（輪椅・人工肛門設備）','accessible toilet (wheelchair / ostomate)'],
+ ['免税あり','tax-free'],['可免稅','tax-free'],['免税','tax-free'],['免稅','tax-free'],
+ ['コインロッカー','Coin lockers'],['投幣置物櫃','Coin lockers'],['ロッカー','Lockers'],['置物櫃','Lockers'],
+ ['トイレ','Toilets'],['廁所','Toilets'],['エレベーター','Elevators'],['電梯','Elevators'],
+ ['ドラッグストア','Drugstores'],['藥妝店','Drugstores'],
+ ['海外のカードが使える','overseas cards accepted'],['可用海外卡','overseas cards accepted'],
+ ['改札の外','outside the gates'],['剪票口外','outside the gates'],['改札内','inside the gates'],['剪票口內','inside the gates'],
+ ['大きな','large '],['大型','large '],['特大','extra-large '],['大サイズ','large size'],['目安','guide'],
+ ['男女別と多目的トイレ','separate toilets and accessible toilets'],['男女廁與多功能廁所','separate toilets and accessible toilets'],
+ ['か所',' places'],['處',' places'],['個',''],
+ ['通れる時間','open'],['通行時間','open'],['平日・土曜','Mon-Sat'],['平日・週六','Mon-Sat'],['日曜・休日','Sun/holidays'],['週日・假日','Sun/holidays'],
+ ['土日祝','Sat/Sun/holidays'],['週六日假日','Sat/Sun/holidays'],['土日','Sat/Sun'],['週六日','Sat/Sun'],['日祝','Sun/holidays'],['週日假日','Sun/holidays'],
+ ['24時間','24 hours'],['24小時','24 hours'],['円',' yen'],['日圓',' yen'],
+ ['階段','Stairs'],['樓梯','Stairs'],['エスカレーター','Escalator'],['電扶梯','Escalator'],['手扶梯','escalator'],
+ ['方向','direction'],['方面','direction'],['行き','bound'],['往','for '],['へ',' '],['から',' from '],['まで',' to '],['経由','via '],['經','via '],
+ ['近く','nearby'],['附近','nearby'],['付近','nearby'],['横','beside'],['旁','beside'],['隣','next to'],['前','in front'],['の中','inside'],['內','inside'],
+ ['西側','west side'],['東側','east side'],['北側','north side'],['南側','south side'],['西端','west end'],['東端','east end'],
+ ['この先左','ahead on the left'],['前方左側','ahead on the left'],['この先右','ahead on the right'],['前方右側','ahead on the right'],['この先','ahead'],
+ ['先','ahead'],['交差点','intersection'],['十字路口','intersection'],['交番','police box'],['派出所','police box'],
+ ['ホテル','Hotel'],['飯店','Hotel'],['ビル','Building'],['大樓','Building'],['本店','Main Store'],['店','store'],
+ ['公園','Park'],['市場','Market'],['神社','Shrine'],['学校','School'],['病院','Hospital'],['銀行','Bank'],
+ ['郵便局','Post Office'],['中央郵便局','Central Post Office'],['中央郵局','Central Post Office'],
+ ['警察署','Police Station'],['市役所','City Hall'],['市政府','City Hall'],['図書館','Library'],['圖書館','Library'],
+ ['美術館','Museum'],['博物館','Museum'],['展望室','Observatory'],['展望台','Observatory'],['噴水','Fountain'],['噴泉','Fountain'],
+ ['バラ園','Rose Garden'],['玫瑰園','Rose Garden'],['庭園','Garden'],['植物園','Botanic Garden'],['文学館','Museum of Literature'],['文學館','Museum of Literature'],
+ ['天文台','Observatory'],['シネマ','Cinema'],['影城','Cinema'],['ホール','Hall'],['スクエア','Square'],['廣場','Plaza'],['広場','Plaza'],
+ ['タワー','Tower'],['センター','Center'],['中心','Center'],['ターミナル','Terminal'],['總站','Terminal'],
+ ['バスセンター','Bus Center'],['巴士中心','Bus Center'],['空港','Airport'],['庁舎','Government Building'],['廳舍','Government Building'],['庁','Government Office'],['廳','Government Office'],
+ ['百貨店','Department Store'],['書店','Bookstore'],['市場','Market'],['横丁','Yokocho'],['橫丁','Yokocho'],
+ ['地下','underground '],['通路','passage'],['通道','passage'],['店舗','shops'],['店舖','shops'],['飲食','restaurants'],['餐飲','restaurants'],
+ ['照明','lights'],['現地案内','see signs on site'],['現場告示為準','see signs on site'],['以現場告示為準','see signs on site'],
+ ['未確認','unconfirmed'],['未確認です','unconfirmed'],['公式','official'],['官網','official site'],
+ ['雪の日は','On snowy days, take '],['下雪天搭','On snowy days, take '],['雪なし','no snow'],['不用走雪地','no snow'],
+ ['出てすぐ','right outside'],['出口旁邊','right outside'],['すぐ','right there'],['頃','around '],['點左右',' or so'],
+ ['地下街通行は23時頃まで','underground mall open until around 23:00'],['地下街通行至23點左右','underground mall open until around 23:00'],
+ ['公式交通資訊','official access information'],['各飯店官方交通資訊（地址・最近出口）','Official hotel access pages (address / nearest exit)'],
+ ['出典（公式）：','Sources (official): '],['資料來源（官方）：','Sources (official): '],['出處（官方資料）','Sources (official)'],
+ ['札幌市交通事業振興公社','Sapporo City Transportation Promotion Corporation'],['さっぽろ地下街','Sapporo Chikagai'],['札幌地下街','Sapporo Chikagai'],
+ ['札幌市交通局','Sapporo City Transportation Bureau'],['札幌市','City of Sapporo'],['JR北海道','JR Hokkaido'],['JRタワー','JR Tower'],
+ ['らくらくおでかけネット','Rakuraku Odekake Net'],['セブン銀行','Seven Bank'],
+ ['マツキヨ','Matsukiyo'],['オーロラ','Aurora'],['大王','Daio'],['ファクトリー','Factory'],['シティドラッグ','City Drug'],['出口の方','exit direction'],
+ ['大丸','Daimaru'],['イランカラプテ像','Irankarapte statue'],['人魚姫の像','Little Mermaid statue'],
+ ['白いオブジェ「妙夢」','White sculpture "Myomu"'],['エスタ','ESTA'],['アイヌ空間','Ainu space'],['改 札','Gates'],
+ ['さっぽろ','Sapporo'],['市電','tram'],['停留場','stop'],['のりかえ','transfer'],['三越','Mitsukoshi'],
+ ['本館','main building'],['地下鉄口','subway entrance'],['丸井今井','Marui Imai'],['大通館','Odori Building'],
+ ['小鳥のひろば','Kotori no Hiroba'],['玄関','entrance'],['玉光堂','Gyokkodo'],['文教堂','Bunkyodo'],
+ ['すすきのの2次会に特化した公式LINEはじめました','Official LINE for second parties in Susukino'],
+ ['十字街','Jujigai'],['ホーム','platform'],['リスト','list'],['キャッシュサービスコーナー','cash service corner'],
+ ['ATMコーナー','ATM corner'],['コーナー','corner'],['ローソン','Lawson'],['手前','before'],['4プラ','4PLA'],
+ ['バリアフリー','barrier-free'],['車いす','wheelchair'],['オストメイト','ostomate'],['ベビーベッド','baby bed'],
+ ['地上に出るエレベーターはここだけ','the only elevator to street level at this station'],
+ ['地上に出るエレベーターがありません','have no elevator to street level'],
+ ['イースト','East'],['フロンティア館','Frontier Building'],['側','side'],['間','between'],['線','Line'],
+ ['「免税あり」はサツドラ公式に書いてある店です。ほかのチェーンの免税は、お店で確認してください。','"Tax-free" marks stores listed as tax-free on the official SATUDORA site. For other chains, please check in store.'],
+ ['⌄ リストを引っ込める','⌄ Hide the list'],['⌄ 引っ込める','⌄ Hide'],
+ ['地下で歩ける範囲を見る','Underground walking area'],['地下で歩ける範囲','Underground walking area'],
+ ['地下道はここまで（南は地上／地下鉄）','Underground walkway ends here (south: street level / subway)'],
+ ['地下道到此為止（往南走地面／搭地鐵）','Underground walkway ends here (south: street level / subway)'],
+ ['地下道はここまで','Underground walkway ends here'],['地下道到此為止','Underground walkway ends here'],
+ ['東豊線連絡','Toho Line connection'],['東豐線連絡','Toho Line connection'],['金色','Gold'],['緑破線','green dashed line'],['綠虛線','green dashed line'],
+ ['歩けない','cannot walk'],['不可步行','cannot walk'],['コンコース','concourse'],['大廳','concourse'],
+ ['創世スクエア','Sosei Square'],['創世廣場','Sosei Square'],['連絡','connection'],['連絡口','connecting entrance'],
+ ['から直結','direct connection'],['西側の階段から地上へ','west stairs up to street level'],['駅から徒歩','from the station, walk'],
+ ['シタッテ札幌経由','via Sitatte Sapporo'],['チ・カ・ホ経由','via Chi-Ka-Ho'],['ポールタウン経由','via Pole Town'],
+ ['上がればアーケード','up to the arcade'],['上がれば噴水','up to the fountain'],['上がれば公園','up to the park'],['上がればテレビ塔','up to the TV Tower'],
+ ['豊水すすきの駅','Hosui-Susukino Station'],['中島公園駅','Nakajima-koen Station'],['幌平橋駅','Horohirabashi Station'],['西11丁目駅','Nishi 11-chome Station'],
+ ['徒歩分は公式記載なし','walking time not stated on the official page'],['徒歩分は公式表記に差あり','official walking times differ'],
+ ['交差点を右折して直進','turn right at the intersection and go straight'],['館内エレベーターでロビーへ','elevator inside the building to the lobby'],
+ ['外に出ずに着く','arrive without going outside'],['上がれば','up to'],['アーケード','arcade'],['テレビ塔','TV Tower'],['中央バス','Chuo Bus'],
+ ['荷物は','luggage:'],['荷物','luggage'],['ピヴォ','PIVOT'],['右方向','to the right'],['左方向','to the left'],
+ ['駅','Station'],['東','East'],['西','West'],['南','South'],['北','North'],
+ ['より','from'],['は',' '],['を',' '],['に',' '],['で',' '],['の',' '],['が',' '],['も',' '],['と','and'],
+];
+EN_PHRASES.sort(function(a,b){return b[0].length-a[0].length;});
+function trEn(s){
+ if(s==null)return s;s=String(s);
+ if(EN_EXACT[s])return EN_EXACT[s];
+ if(FAC_EN[s])return FAC_EN[s];
+ s=s.replace(/地下(\d+)階/g,'B$1').replace(/地下(\d+)樓/g,'B$1')
+    .replace(/地上(\d+)階/g,'$1F').replace(/(\d+)階/g,'$1F').replace(/(\d+)樓/g,'$1F')
+    .replace(/(\d+)番出口の方/g,'towards Exit $1').replace(/(\d+B)番出口/g,'Exit $1').replace(/(\d+)番出口/g,'Exit $1').replace(/特大(\d+)口/g,'extra-large $1 lockers').replace(/大(\d+)口/g,'large $1 lockers').replace(/(\d+)號出口/g,'Exit $1')
+    .replace(/(\d+)番出入口/g,'Entrance/Exit $1').replace(/(\d+)號出入口/g,'Entrance/Exit $1')
+    .replace(/(\d+)番/g,'No. $1').replace(/(\d+)號/g,'No. $1')
+    .replace(/へ徒歩約(\d+)分/g,', about $1 min walk').replace(/へ徒歩(\d+)分/g,', $1 min walk').replace(/徒歩約(\d+)〜(\d+)分/g,'about $1-$2 min walk').replace(/徒歩約(\d+)分/g,'about $1 min walk').replace(/徒歩(\d+)分/g,'$1 min walk')
+    .replace(/步行約(\d+)分鐘/g,'about $1 min walk').replace(/步行(\d+)分鐘/g,'$1 min walk')
+    .replace(/約(\d+)分/g,'about $1 min').replace(/約(\d+)分鐘/g,'about $1 min')
+    .replace(/北(\d+)条西(\d+)丁目/g,'Kita $1-jo Nishi $2-chome').replace(/北(\d+)條西(\d+)丁目/g,'Kita $1-jo Nishi $2-chome')
+    .replace(/南(\d+)条西(\d+)丁目/g,'Minami $1-jo Nishi $2-chome').replace(/南(\d+)條西(\d+)丁目/g,'Minami $1-jo Nishi $2-chome')
+    .replace(/北(\d+)条東(\d+)丁目/g,'Kita $1-jo Higashi $2-chome').replace(/北(\d+)條東(\d+)丁目/g,'Kita $1-jo Higashi $2-chome')
+    .replace(/南(\d+)条東(\d+)丁目/g,'Minami $1-jo Higashi $2-chome').replace(/南(\d+)條東(\d+)丁目/g,'Minami $1-jo Higashi $2-chome')
+    .replace(/北(\d+)条西(\d+)/g,'Kita $1-jo Nishi $2').replace(/南(\d+)条西(\d+)/g,'Minami $1-jo Nishi $2')
+    .replace(/北(\d+)条東(\d+)/g,'Kita $1-jo Higashi $2').replace(/南(\d+)条東(\d+)/g,'Minami $1-jo Higashi $2')
+    .replace(/大通西(\d+)丁目/g,'Odori Nishi $1-chome').replace(/大通西(\d+)/g,'Odori Nishi $1')
+    .replace(/西(\d+)丁目/g,'Nishi $1-chome').replace(/東(\d+)丁目/g,'Higashi $1-chome')
+    .replace(/北(\d+)条/g,'Kita $1-jo').replace(/南(\d+)条/g,'Minami $1-jo')
+    .replace(/北(\d+)條/g,'Kita $1-jo').replace(/南(\d+)條/g,'Minami $1-jo')
+    .replace(/(\d+)丁目/g,'$1-chome').replace(/(\d+)条/g,'$1-jo').replace(/(\d+)條/g,'$1-jo');
+ for(var i=0;i<EN_PHRASES.length;i++)s=s.split(EN_PHRASES[i][0]).join(' '+EN_PHRASES[i][1]+' ');
+ s=s.replace(/・/g,' / ').replace(/（/g,' (').replace(/）/g,') ')
+    .replace(/\s+/g,' ').replace(/ ([,.])/g,'$1').replace(/\( /g,'(').replace(/ \)/g,')').trim();
+ if(/^[a-z]/.test(s))s=s.charAt(0).toUpperCase()+s.slice(1);
+ return s;}
+var ZH_PHRASES=[
+ ['木漏れ日','Komorebi'],['オーロラ','Aurora'],['ファクトリー','Factory'],['シティドラッグ','City Drug'],
+ ['チ・カ・ホ','Chi-Ka-Ho'],['オーロラタウン','Aurora Town'],['ポールタウン','Pole Town'],['アピア','APIA'],
+ ['さっぽろ創世スクエア','札幌創世廣場'],['サッポロファクトリー','札幌工廠'],['すすきの','薄野'],['ススキノ','薄野'],
+ ['さっぽろ駅','札幌站'],['札幌駅','札幌站'],['大通駅','大通站'],['バスセンター前駅','巴士中心前站'],['バスセンター','巴士中心'],
+ ['南北線','南北線'],['東西線','東西線'],['東豊線','東豐線'],['地下鉄','地鐵'],['改札口','剪票口'],['改札','剪票口'],['のりば','月台'],
+ ['ホテル','飯店'],['ビル','大樓'],['スクエア','廣場'],['プラザ','廣場'],['タワー','塔'],['センター','中心'],['ターミナル','總站'],
+ ['ステラプレイス','Stellar Place'],['ドン・キホーテ','唐吉訶德'],['サツドラ','SATUDORA'],['ツルハドラッグ','鶴羽藥妝'],['ツルハ','鶴羽'],
+ ['マツモトキヨシ','松本清'],['コクミンドラッグ','KOKUMIN藥妝'],['コクミン','KOKUMIN'],['セブン銀行','7-Eleven銀行'],
+ ['ゆうちょ銀行','郵局銀行'],['イオン銀行','AEON銀行'],['ローソン銀行','LAWSON銀行'],['ローソン','LAWSON'],
+ ['シタッテ札幌','Sitatte Sapporo'],['木漏れ日','Komorebi'],['オーロラ','Aurora'],['ファクトリー','Factory'],['シティドラッグ','City Drug'],['ミレド','miredo'],['グランドホテル','格蘭大飯店'],
+ ['庁舎','廳舍'],['庁','廳'],['広場','廣場'],['図書館','圖書館'],['文学館','文學館'],['噴水','噴泉'],['バラ園','玫瑰園'],
+ ['シネマ','影城'],['ホール','廳'],['交番','派出所'],['駅','站'],['条','條'],['徒歩','步行'],['分','分鐘'],
+ ['直結','直達'],['専用口','專用入口'],['階段','樓梯'],['エスカレーター','電扶梯'],['タクシー乗り場','計程車招呼站'],
+ ['大きなスーツケース可','可放大型行李箱'],['多目的トイレ','多功能廁所'],['トイレ','廁所'],['エレベーター','電梯'],
+ ['コインロッカー','投幣置物櫃'],['ロッカー','置物櫃'],['ドラッグストア','藥妝店'],['免税あり','可免稅'],
+ ['地下歩道','地下步道'],['連絡通路','連絡通道'],['総合案内所','綜合服務台'],['案内所','詢問處'],['駅事務室','站務室'],['駅員室','站務室'],
+ ['きっぷうりば','售票處'],['精算機・ICチャージ','補票機・IC加值'],['お忘れ物・ご案内','遺失物・詢問'],
+ ['みどりの窓口','綠色窗口'],['方向','方向'],['方面','方向'],['地上へ','往地面'],['交差点','十字路口'],
+ ['出てすぐ','出口旁邊'],['未確認','未確認'],['公式','官方'],['札幌','札幌'],['大通','大通']];
+ZH_PHRASES.sort(function(a,b){return b[0].length-a[0].length;});
+function trZh(s){
+ if(s==null)return s;s=String(s);
+ if(FAC_ZH[s])return FAC_ZH[s];
+ s=s.replace(/(\d+)番出口/g,'$1號出口').replace(/(\d+)番出入口/g,'$1號出入口').replace(/(\d+)番/g,'$1號')
+    .replace(/地下(\d+)階/g,'地下$1樓').replace(/(\d+)階/g,'$1樓')
+    .replace(/徒歩約(\d+)分/g,'步行約$1分鐘').replace(/徒歩(\d+)分/g,'步行$1分鐘').replace(/約(\d+)分/g,'約$1分鐘');
+ for(var i=0;i<ZH_PHRASES.length;i++)s=s.split(ZH_PHRASES[i][0]).join(ZH_PHRASES[i][1]);
+ return s;}
+function hasCJK(s){return /[぀-ヿ㐀-鿿]/.test(String(s));}
+function L3(ja,zh,en){
+ if(LANG==='ja')return ja;
+ if(LANG==='zh')return (zh==null?trZh(ja):zh);
+ if(en!=null)return en;
+ if(zh==='')return '';
+ if(ja!=null&&EN_EXACT[ja])return EN_EXACT[ja];
+ if(zh!=null&&!hasCJK(zh))return zh;
+ return trEn(ja!=null?ja:zh);}
+if(!S.gallery500)S.gallery500=L3('500m美術館','500m美術館');
+if(!S.busConc)S.busConc=L3('バスセンター前駅','巴士中心前站');
 if(!S.stBusCenter)S.stBusCenter=S.busConc;
-for(var bci=1;bci<=10;bci++)if(!S['BC'+bci])S['BC'+bci]=(CFG.lang==='ja'?'バスセンター':'巴士中心')+bci;
-if(!S.nishi2)S.nishi2=CFG.lang==='ja'?'西2丁目地下歩道':'西2丁目地下步道';
-if(!S.O30)S.O30=CFG.lang==='ja'?'大通30・西2丁目地下歩道':'大通30・西2丁目地下步道';
-CFG.destNames=CFG.destNames||{};if(!CFG.destNames.soseiSquare)CFG.destNames.soseiSquare=CFG.lang==='ja'?'さっぽろ創世スクエア':'札幌創世廣場';
-if(!S.tohoConc)S.tohoConc=CFG.lang==='ja'?'東豊線さっぽろ駅':'東豐線 札幌站';
-if(!S.sapporoConc)S.sapporoConc=S.stSapporo||(CFG.lang==='ja'?'さっぽろ駅':'札幌站（地鐵）');
+for(var bci=1;bci<=10;bci++)if(!S['BC'+bci])S['BC'+bci]=(L3('バスセンター','巴士中心'))+bci;
+if(!S.nishi2)S.nishi2=L3('西2丁目地下歩道','西2丁目地下步道');
+if(!S.O30)S.O30=L3('大通30・西2丁目地下歩道','大通30・西2丁目地下步道');
+CFG.destNames=CFG.destNames||{};if(!CFG.destNames.soseiSquare)CFG.destNames.soseiSquare=L3('さっぽろ創世スクエア','札幌創世廣場');
+if(!S.tohoConc)S.tohoConc=L3('東豊線さっぽろ駅','東豐線 札幌站');
+if(!S.sapporoConc)S.sapporoConc=S.stSapporo||(L3('さっぽろ駅','札幌站（地鐵）'));
 var IS_PHONE=innerWidth<700||(innerWidth<1100&&matchMedia('(pointer:coarse)').matches);
 if(IS_PHONE&&window.THREE){
  var OrigCanvasTexture=THREE.CanvasTexture;
@@ -104,13 +356,13 @@ function exitNodeOf(dest){return isSouth(dest)?'susukino':dest.node;}
 // Nakajima-koen / Horohirabashi). The drawn route surfaces at the end
 // of the walkway; the subway is offered too, on the correct line.
 var WEST11={grandMercure:1,apaOdoriWest:1,livemaxPremiumOdori:1,prince:1,fungate:1,tetra:1,granbellTanuki:1};
-var LINE_NAME={tozai:{ja:'東西線',zh:'東西線'},toho:{ja:'東豊線',zh:'東豐線'},namboku:{ja:'南北線',zh:'南北線'}};
+var LINE_NAME={tozai:{ja:'東西線',zh:'東西線',en:'Tozai Line'},toho:{ja:'東豊線',zh:'東豐線',en:'Toho Line'},namboku:{ja:'南北線',zh:'南北線',en:'Namboku Line'}};
 function altLine(dest){
  if(WEST11[dest.id])return 'tozai';
  if(dest.node==='hosui')return 'toho';
  if(dest.node==='nakajima')return 'namboku';
  return null;}
-var EXIT_ST={S:{ja:'すすきの駅',zh:'薄野站'},O:{ja:'大通駅',zh:'大通站'}};
+var EXIT_ST={S:{ja:'すすきの駅',zh:'薄野站',en:'Susukino Station'},O:{ja:'大通駅',zh:'大通站',en:'Odori Station'}};
 // Where the walkway ends for those hotels: the verified exit (EXITS)
 // of the end station with the shortest walk on the surface. Computed
 // from the road data, never guessed from the hotel's position.
@@ -2222,7 +2474,7 @@ fetch('/sky/city2.json').then(function(r){return r.json();}).then(function(city)
     batchAdd('box',bMat(0x9aa2a8,0.97,true),7,null,x,0.45,z,2.2,0.3,18,0,a+Math.PI/2,0);
     batchAdd('box',shelterRoof,7,null,x+n[0]*sd*0.6,3.3,z+n[1]*sd*0.6,2.0,0.25,9,0,a+Math.PI/2,0);
     batchAdd('box',shelterGlass,8,null,x+n[0]*sd*1.4,1.7,z+n[1]*sd*1.4,0.1,2.8,8,0,a+Math.PI/2,0);});
-   signPlane(CFG.lang==='ja'?st[2]:st[3],CFG.lang==='ja'?8:12,1.6,c0[0],4.6,c0[1],a,'#1e7a4c','#ffffff');});
+   signPlane(L3(st[2],st[3]),CFG.lang==='ja'?8:12,1.6,c0[0],4.6,c0[1],a,'#1e7a4c','#ffffff');});
   flushBatches();
   // the cars: low-floor body, white with a green band, one per track,
   // running opposite ways and stopping at each stop
@@ -2426,72 +2678,72 @@ var LM_BUILT={"zepp":{"name":"Zepp Sapporo","model":"hand","cx":100.7,"cz":1066.
 "h":46.2,"src":"PLATEAU"}]},
 "chitosetsuru":{"name":"千歳鶴酒ミュージアム","model":"hand","cx":1027,"cz":-29.5,"w":35.5,"d":22.6,"rot":0.1816,"h":13.1,"parts":[{"poly":[[1042.5,-43.5],[1045,-28.5],[1018.5,-24],[1019,-16.5],[1011.5,-15.5],[1008,-37.5],[1030,-41.5],[1030.5,-37.5],[1032,-38.5],[1032.5,-42]],
 "h":13.1,"src":"PLATEAU"}],
-"label":"千歳鶴酒ミュージアム","label_zh":"千歲鶴酒博物館"},
+"label":"千歳鶴酒ミュージアム","label_zh":"千歲鶴酒博物館","label_en":"Chitosetsuru Sake Museum"},
 "lovePharaoh":{"name":"HOTEL Pharaoh's","model":"block","cx":254.1,"cz":189.7,"w":16.4,"d":47.9,"rot":0.1582,"h":38.3,"parts":[{"poly":[[258.5,165],[266,212],[250.5,214.5],[246,191],[255,189.5],[250.5,166]],
 "h":38.3,"src":"PLATEAU"}],
-"label":"HOTEL Pharaoh's","label_zh":"HOTEL Pharaoh's","color":"#e8e4da"},
+"label":"HOTEL Pharaoh's","label_zh":"HOTEL Pharaoh's","label_en":"HOTEL Pharaoh's","color":"#e8e4da"},
 "loveA1":{"name":"ホテルA-1","model":"block","cx":-662.3,"cz":442.3,"w":18.4,"d":14.1,"rot":0.0867,"h":19,"parts":[{"poly":[[-656,435.5],[-655.5,437],[-653.5,437],[-652.5,448.5],[-670.5,450],[-672,436.5],[-659.5,435]],
 "h":19,"src":"PLATEAU"}],
-"label":"ホテルA-1","label_zh":"A-1飯店","color":"#d8c8c4"},
+"label":"ホテルA-1","label_zh":"A-1飯店","label_en":"Hotel A-1","color":"#d8c8c4"},
 "loveEs":{"name":"HOTEL es'","model":"block","cx":770.4,"cz":437.5,"w":18.4,"d":17.6,"rot":0.1877,"h":8.3,"parts":[{"poly":[[777.6,427.2],[781.1,444.4],[763,447.7],[759.7,430.6]],
 "h":8.3,"src":"OSM city2"}],
-"label":"HOTEL es'","label_zh":"HOTEL es'","color":"#c3ccd6"},
+"label":"HOTEL es'","label_zh":"HOTEL es'","label_en":"HOTEL es'","color":"#c3ccd6"},
 "loveWatergate":{"name":"ウォーターゲート札幌","model":"block","cx":-332.2,"cz":685.9,"w":33.8,"d":40.5,"rot":0.1992,"h":36.1,"parts":[{"poly":[[-320,666],[-315,695.5],[-329,698],[-330,690.5],[-336,691.5],[-337,687],[-348.5,689],[-350,680.5],[-348,680.5],[-349.5,671.5]],
 "h":36.1,"src":"PLATEAU"},{"poly":[[-347.8,686.4],[-349.3,686.7],[-351.1,677.8],[-349.7,677.5],[-351.4,669.1],[-319.7,662.7],[-315.7,682.7],[-320.9,683.7],[-321.3,681.5],[-347.8,686.9]],
 "h":19.3,"src":"OSM city2"},{"poly":[[-341.4,691.2],[-333.1,689.8],[-329,692.5],[-326.2,705.3],[-336.1,707.1],[-339.8,704.5],[-341.3,695.5],[-340.8,695.2]],
 "h":8.7,"src":"OSM city2"}],
-"label":"ウォーターゲート札幌","label_zh":"Watergate札幌","color":"#4a4a4e"},
+"label":"ウォーターゲート札幌","label_zh":"Watergate札幌","label_en":"Watergate Sapporo","color":"#4a4a4e"},
 "loveSjuprim":{"name":"Blue Hotel Sju(:)pri:m","model":"block","cx":322.5,"cz":690.4,"w":21.3,"d":23.9,"rot":0.1722,"h":36.4,"parts":[{"poly":[[331,678],[334,694.5],[327.5,695.5],[328.5,701.5],[314,704],[310,681],[330,677]],
 "h":36.4,"src":"PLATEAU"}],
-"label":"Blue Hotel Sju(:)pri:m","label_zh":"Blue Hotel Sju(:)pri:m","color":"#d8cbb8"},
+"label":"Blue Hotel Sju(:)pri:m","label_zh":"Blue Hotel Sju(:)pri:m","label_en":"Blue Hotel Sju(:)pri:m","color":"#d8cbb8"},
 "loveAffetto":{"name":"C-HOTEL affetto","model":"block","cx":-30.8,"cz":834.5,"w":31.5,"d":38.9,"rot":0.1471,"h":36,"parts":[{"poly":[[-35.5,816],[-35.5,818],[-24,816],[-24,818],[-18.5,817],[-13,847.5],[-23,849],[-22.5,853],[-26.5,853.5],[-27.5,850.5],[-44,853],[-46,839.5],[-39.5,838.5],[-39.5,837.5],[-37.5,836.5],[-37.5,833],[-36.5,833],[-38.5,816]],
 "h":36,"src":"PLATEAU"}],
-"label":"C-HOTEL affetto","label_zh":"C-HOTEL affetto","color":"#c9d2d8"},
+"label":"C-HOTEL affetto","label_zh":"C-HOTEL affetto","label_en":"C-HOTEL affetto","color":"#c9d2d8"},
 "loveZ":{"name":"ラヴホテルZ","model":"block","cx":102.5,"cz":929,"w":15.1,"d":22.3,"rot":0.1326,"h":22.9,"parts":[{"poly":[[108,917],[111.5,939],[96.5,941],[96.5,923],[98,923],[97.5,918.5]],
 "h":22.9,"src":"PLATEAU"}],
-"label":"ラヴホテルZ","label_zh":"Love Hotel Z","color":"#e0cfc4"},
+"label":"ラヴホテルZ","label_zh":"Love Hotel Z","label_en":"Love Hotel Z","color":"#e0cfc4"},
 "loveLaMer":{"name":"ラ・メール","model":"block","cx":174.7,"cz":911.3,"w":40.7,"d":16.5,"rot":0.1559,"h":39.5,"parts":[{"poly":[[193.5,900],[193,903],[192,903],[190,915],[169.5,916],[169.5,920.5],[155.5,920.5],[154.5,913.5],[159.5,913],[158.5,905.5]],
 "h":39.5,"src":"PLATEAU"}],
-"label":"ラ・メール","label_zh":"La Mer","color":"#2c2a55"},
+"label":"ラ・メール","label_zh":"La Mer","label_en":"La Mer","color":"#2c2a55"},
 "loveLaMerJunior":{"name":"ラ・メールジュニア","model":"block","cx":87.8,"cz":872.3,"w":23.8,"d":11.6,"rot":0.1722,"h":22.9,"parts":[{"poly":[[98.5,864.5],[100,876],[77,880],[75.5,869.5]],
 "h":22.9,"src":"PLATEAU"}],
-"label":"ラ・メールジュニア","label_zh":"La Mer Junior","color":"#8d9299"},
+"label":"ラ・メールジュニア","label_zh":"La Mer Junior","label_en":"La Mer Junior","color":"#8d9299"},
 "loveRimaLuxe":{"name":"Rima Style LUXE","model":"block","cx":121.5,"cz":990.5,"w":21,"d":30,"rot":0,"h":24.7,"parts":[{"poly":[[132,975.5],[132,985.5],[126,985.5],[126,1005.5],[111,1005.5],[111,977.5],[116.5,977.5],[116.5,975.5]],
 "h":24.7,"src":"PLATEAU"}],
-"label":"Rima Style LUXE","label_zh":"Rima Style LUXE","color":"#e8e6e2"},
+"label":"Rima Style LUXE","label_zh":"Rima Style LUXE","label_en":"Rima Style LUXE","color":"#e8e6e2"},
 "loveSusukino1":{"name":"ススキノラヴホテル1","model":"block","cx":104.1,"cz":889.4,"w":11.4,"d":23.8,"rot":0.1932,"h":32.3,"parts":[{"poly":[[107.5,877],[112,900],[103.5,900],[103.5,897.5],[100,898],[103,877.5]],
 "h":32.3,"src":"PLATEAU"}],
-"label":"ススキノラヴホテル1","label_zh":"薄野Love Hotel 1","color":"#7a4a3a"},
+"label":"ススキノラヴホテル1","label_zh":"薄野Love Hotel 1","label_en":"Susukino Love Hotel 1","color":"#7a4a3a"},
 "loveSusukino2":{"name":"ススキノラヴホテル2","model":"block","cx":88.5,"cz":901.2,"w":18.1,"d":13,"rot":0.0768,"h":23.9,"parts":[{"poly":[[97,894],[98,907],[80,908],[79,895.5]],
 "h":23.9,"src":"PLATEAU"}],
-"label":"ススキノラヴホテル2","label_zh":"薄野Love Hotel 2","color":"#9aa0a6"},
+"label":"ススキノラヴホテル2","label_zh":"薄野Love Hotel 2","label_en":"Susukino Love Hotel 2","color":"#9aa0a6"},
 "loveLuminar":{"name":"ルミナール","model":"block","cx":88.2,"cz":921.5,"w":15.2,"d":8.7,"rot":0.1651,"h":22.5,"parts":[{"poly":[[95,916],[94,925],[81.5,927],[80,918.5]],
 "h":22.5,"src":"PLATEAU"}],
-"label":"ルミナール","label_zh":"Luminar","color":"#b8a9a0"},
+"label":"ルミナール","label_zh":"Luminar","label_en":"Luminar","color":"#b8a9a0"},
 "loveRimaStyle":{"name":"RIMA STYLE","model":"block","cx":64.1,"cz":945.5,"w":21.1,"d":21.8,"rot":0.1698,"h":23.2,"parts":[{"poly":[[72.5,933],[74.5,944.5],[72,944.5],[72,946.5],[75,946.5],[76,954.5],[58.5,957],[57,947.5],[54.5,948],[54.5,946],[53.5,946],[52.5,939],[55,939],[55,936]],
 "h":23.2,"src":"PLATEAU"}],
-"label":"RIMA STYLE","label_zh":"RIMA STYLE","color":"#b8a9a0"},
+"label":"RIMA STYLE","label_zh":"RIMA STYLE","label_en":"RIMA STYLE","color":"#b8a9a0"},
 "loveLets":{"name":"HOTEL LET'S SUSUKINO","model":"block","cx":52.1,"cz":864.9,"w":17.7,"d":8,"rot":0.1371,"h":29.1,"parts":[{"poly":[[60.5,860.5],[60,865],[58.5,868],[44,870],[43,863.5],[51,861]],
 "h":29.1,"src":"PLATEAU"}],
-"label":"HOTEL LET'S SUSUKINO","label_zh":"HOTEL LET'S SUSUKINO","color":"#4c4a52"},
+"label":"HOTEL LET'S SUSUKINO","label_zh":"HOTEL LET'S SUSUKINO","label_en":"HOTEL LET'S SUSUKINO","color":"#4c4a52"},
 "loveCrx":{"name":"CRX","model":"block","cx":-5.1,"cz":962.8,"w":11.7,"d":17.3,"rot":0.1489,"h":37.2,"parts":[{"poly":[[-8,954.5],[-8,956],[-0.5,955],[2,970.5],[-6,971.5],[-6,969.5],[-10,969.5],[-11.5,959.5],[-10,959.5],[-10.5,955]],
 "h":37.2,"src":"PLATEAU"}],
-"label":"CRX","label_zh":"CRX","color":"#b8a9a0"},
+"label":"CRX","label_zh":"CRX","label_en":"CRX","color":"#b8a9a0"},
 "loveLL":{"name":"L&L","model":"block","cx":29.5,"cz":991.5,"w":17.4,"d":25.5,"rot":0.1651,"h":25.4,"parts":[{"poly":[[36,977.5],[38.5,992.5],[35,993],[36.5,1001],[31.5,1002],[31.5,1004],[23,1005.5],[19,980.5]],
 "h":25.4,"src":"PLATEAU"}],
-"label":"L&L","label_zh":"L&L","color":"#b8a9a0"},
+"label":"L&L","label_zh":"L&L","label_en":"L&L","color":"#b8a9a0"},
 "rokkatei":{"name":"六花亭 札幌本店","model":"hand","cx":-441.6,"cz":-773.9,"w":18.9,"d":28.5,"rot":0.1587,"h":48.8,"parts":[{"poly":[[-434.5,-789.5],[-430.5,-764.5],[-436,-763.5],[-435.5,-760.5],[-448,-758.5],[-448,-760.5],[-449,-760.5],[-452.5,-786.5]],
 "h":48.8,"src":"PLATEAU"}],
-"label":"六花亭 札幌本店","label_zh":"六花亭札幌本店"},
+"label":"六花亭 札幌本店","label_zh":"六花亭札幌本店","label_en":"Rokkatei Sapporo Main Store"},
 "ramenYokocho":{"name":"元祖さっぽろラーメン横丁","model":"block","cx":178.5,"cz":470,"w":15.2,"d":41.2,"rot":0.1711,"h":36.2,"parts":[{"poly":[[182.5,448.5],[189.5,489],[174.5,491.5],[167.5,451]],
 "h":36.2,"src":"PLATEAU"}],
-"label":"元祖さっぽろラーメン横丁","label_zh":"元祖札幌拉麵橫丁","color":"#9a948a"},
+"label":"元祖さっぽろラーメン横丁","label_zh":"元祖札幌拉麵橫丁","label_en":"Ganso Sapporo Ramen Yokocho","color":"#9a948a"},
 "linkTower":{"name":"アーバンネット札幌リンクタワー","model":"hand","cx":-242.9,"cz":-365.6,"w":76.3,"d":99.8,"rot":0.1912,"h":110.9,"parts":[{"poly":[[-215.9,-320],[-234.6,-316.6],[-246.8,-376.2],[-282.4,-369.6],[-289.8,-407.3],[-214.8,-421.3],[-205.1,-371.2],[-224.4,-367.3]],
 "h":110.9,"src":"OSM city2"}],
-"label":"アーバンネット札幌リンクタワー","label_zh":"Urban Net札幌Link Tower"},
+"label":"アーバンネット札幌リンクタワー","label_zh":"Urban Net札幌Link Tower","label_en":"Urban Net Sapporo Link Tower"},
 "meijiYasuda":{"name":"明治安田生命札幌大通ビル","model":"hand","cx":56.3,"cz":-115,"w":38.5,"d":17.3,"rot":0.1845,"h":60,"parts":[{"poly":[[73.5,-127],[75.5,-112],[76.5,-112],[76.5,-110],[39,-103],[37.5,-112.5],[42.5,-113],[41.5,-121]],
 "h":60,"src":"PLATEAU"}],
-"label":"明治安田生命ビル","label_zh":"明治安田生命大樓"},
+"label":"明治安田生命ビル","label_zh":"明治安田生命大樓","label_en":"Meiji Yasuda Life Building"},
 "parco":{"name":"札幌PARCO","model":"hand","cx":93.5,"cz":27.6,"w":60.9,"d":46.4,"rot":0.192,"h":36,"parts":[{"poly":[[119,-1],[126.5,38],[127,44.5],[79,53],[79,54],[68,56],[62.5,15],[63.5,15],[62.5,14.5],[65,9.5]],
 "h":42.5,"src":"PLATEAU"}]},
 "mitsukoshi":{"name":"札幌三越","model":"hand","cx":82.7,"cz":-43.9,"w":64.5,"d":45.9,"rot":0.1788,"h":42,"parts":[{"poly":[[110.3,-72.2],[118.4,-27],[60.3,-16.5],[54,-21.1],[47.1,-60.2]],
@@ -2500,7 +2752,7 @@ var LM_BUILT={"zepp":{"name":"Zepp Sapporo","model":"hand","cx":100.7,"cz":1066.
 "h":28.8,"src":"OSM city2"}]},
 "pivotCross":{"name":"PIVOT CROSS","model":"hand","cx":196.6,"cz":7.5,"w":26.9,"d":44.8,"rot":0.1872,"h":32,"parts":[{"poly":[[214,27],[187.6,32],[181.1,-4],[185.4,-4.8],[183.9,-12.9],[205.6,-17]],
 "h":25.6,"src":"OSM city2"}],
-"label":"PIVOT CROSS","label_zh":"PIVOT CROSS"},
+"label":"PIVOT CROSS","label_zh":"PIVOT CROSS","label_en":"PIVOT CROSS"},
 "drugSatudoraUGStellar":{"name":"サツドラ札幌ステラプレイス店","model":"hand","cx":81,"cz":-1025.7,"w":17.4,"d":56.4,"rot":0.1783,"h":44.1,"parts":[{"poly":[[84.5,-1055],[94.5,-999.5],[92.5,-999.5],[92.5,-1000.5],[77.5,-996.5],[67.5,-1051.5]],
 "h":44.1,"src":"PLATEAU"}],
 "label":"サツドラ札幌ステラプレイス店","color":"#174ea6","cover_min":0},
@@ -2651,9 +2903,9 @@ function loveFacade(id,f){
     g.strokeStyle='#c8102e';g.lineWidth=6;g.strokeRect(70,150,884,130);
     g.textAlign='center';
     g.fillStyle='#0a7a3d';g.font='900 84px sans-serif';
-    g.fillText(CFG.lang==='ja'?'元祖 さっぽろ':'GANSO SAPPORO',512,112);
+    g.fillText(L3('元祖 さっぽろ','GANSO SAPPORO'),512,112);
     g.fillStyle='#c8102e';g.font='900 118px sans-serif';
-    g.fillText(CFG.lang==='ja'?'ラーメン横丁':'RAMEN YOKOCHO',512,262);});
+    g.fillText(L3('ラーメン横丁','RAMEN YOKOCHO'),512,262);});
    var rp=lmP(f,5,f.d/2+0.4);
    texPlane(rTex,22,6.9,rp[0],7.5,rp[1],f.rot);
    texPlane(rTex,22,6.9,rp[0],7.5,rp[1],Math.PI+f.rot);}
@@ -2825,7 +3077,7 @@ function loveFacade(id,f){
    // the long banners in the dark strip beside the tower
    face(canvasTex(64,512,function(g){g.fillStyle='#2b3138';g.fillRect(0,0,64,512);
     g.fillStyle='#f0e7c8';g.fillRect(8,10,22,480);g.fillStyle='#3a5a9a';g.fillRect(34,10,22,480);}),5.5,30,-63,-1341.6,27,0);
-   face(txt(ja?'大丸札幌店':'DAIMARU SAPPORO','#2b6f5c','#ece6da'),24,3,-95,-1341.6,49,0);
+   face(txt(L3('大丸札幌店','DAIMARU SAPPORO'),'#2b6f5c','#ece6da'),24,3,-95,-1341.6,49,0);
   })();
   // Station building and Stellar Place podium, south faces from the
   // owner's photos, in bands from the street up: lit shop glass; big tan
@@ -2890,8 +3142,8 @@ function loveFacade(id,f){
   var ja=CFG.lang==='ja';
   function nameTex(t,bg,fg){return canvasTex(512,128,function(g,w,h){g.fillStyle=bg;g.fillRect(0,0,w,h);
    g.fillStyle=fg;g.textAlign='center';g.textBaseline='middle';g.font='800 64px sans-serif';g.fillText(t,w/2,h/2+4,w-40);});}
-  plate(nameTex(ja?'JR 札幌駅':'JR SAPPORO STATION','#1d2733','#ffffff'),30,7.5,60,-1375.1,6.5);
-  plate(nameTex(ja?'ステラプレイス':'STELLAR PLACE','#24303c','#ffffff'),40,7,188,-1341.6,32);
+  plate(nameTex(L3('JR 札幌駅','JR SAPPORO STATION'),'#1d2733','#ffffff'),30,7.5,60,-1375.1,6.5);
+  plate(nameTex(L3('ステラプレイス','STELLAR PLACE'),'#24303c','#ffffff'),40,7,188,-1341.6,32);
   plate(nameTex('JR TOWER','#ece8de','#39434e'),26,6,175,-1384.4,166);
  })();
  // elevated platforms, canopies, tracks and trains (north side)
@@ -2949,8 +3201,8 @@ function loveFacade(id,f){
   texBox(42,13,34,cx,23.5,cz,baseTex,0x0f5a66);           // teal base block
   lmBox(44,1.6,36,cx,30.6,cz,0x0f5a66,0.97);
   lmBox(44,1.2,36,cx,17.2,cz,0xdfe7ef,0.9);               // snow line under block
-  signPlane(CFG.lang==='ja'?'さっぽろテレビ塔':'SAPPORO TV TOWER',30,6,cx,23.5,cz+17.4,Math.PI,'#0f5a66','#ffffff');
-  signPlane(CFG.lang==='ja'?'さっぽろテレビ塔':'SAPPORO TV TOWER',30,6,cx,23.5,cz-17.4,0,'#0f5a66','#ffffff');
+  signPlane(L3('さっぽろテレビ塔','SAPPORO TV TOWER'),30,6,cx,23.5,cz+17.4,Math.PI,'#0f5a66','#ffffff');
+  signPlane(L3('さっぽろテレビ塔','SAPPORO TV TOWER'),30,6,cx,23.5,cz-17.4,0,'#0f5a66','#ffffff');
   // red lattice from the base roof to the observatory
   var levels=7,yBot=30,topY=84;
   function halfW(y){return 12-(12-5)*((y-yBot)/(topY-yBot));}
@@ -4219,7 +4471,7 @@ function loveFacade(id,f){
   lmBox(w+2,1.4,d+2,x,h+0.7,z,0xc4d0dc,0.88);         // snow roof
   var sy=h*donkiRatio+3;
   signPlane(sign,Math.min(w*0.8,58),8,x,sy,z-d/2-1.6,Math.PI,'#f5c400','#1c1c1e');
-  signPlane(CFG.lang==='ja'?'驚安の殿堂':'DON QUIJOTE',Math.min(w*0.55,40),6.5,x,sy-8,z-d/2-1.6,Math.PI,'#c8102e','#ffffff');
+  signPlane(L3('驚安の殿堂','DON QUIJOTE'),Math.min(w*0.55,40),6.5,x,sy-8,z-d/2-1.6,Math.PI,'#c8102e','#ffffff');
   signPlane(sign,Math.min(d*0.8,48),8,x+w/2+1.6,sy,z,Math.PI/2,'#f5c400','#1c1c1e');
   signPlane(sign,Math.min(d*0.8,48),8,x-w/2-1.6,sy,z,-Math.PI/2,'#f5c400','#1c1c1e');
   // glowing entrance, north face
@@ -4316,7 +4568,7 @@ function loveFacade(id,f){
   entM.position.set(ent[0],2.9,ent[1]);entM.rotation.y=Math.PI+0.184;
   entM.renderOrder=9;scene.add(entM);
   var es=P(-10,-d/2-0.45);
-  signPlane(CFG.lang==='ja'?'MEGAドンキ':'MEGA DONKI',24,4.5,es[0],8.6,es[1],
+  signPlane(L3('MEGAドンキ','MEGA DONKI'),24,4.5,es[0],8.6,es[1],
    Math.PI+0.184,'#1d1d20','#f5c400');
   // rooftop board: black, Donpen disc + yellow letters, facing Ekimae-dori
   var roofTex=canvasTex(1024,384,function(g){
@@ -4341,7 +4593,7 @@ function loveFacade(id,f){
  })();
  // Susukino store: B1+1F only, under the 8F Mimatsu Building,
  // facing Ekimae-dori (west)
- donkiBuilding(48,34,40,190,468,0.24,CFG.lang==='ja'?'ドン・キホーテ':'DON QUIJOTE');
+ donkiBuilding(48,34,40,190,468,0.24,L3('ドン・キホーテ','DON QUIJOTE'));
  // Tanukikoji arcade: rounded translucent roof over the shopping
  // street, as in the photos (barrel vault, warm light inside).
  // Centreline measured on the map data (dist/sky/city2.json): the
@@ -4406,12 +4658,12 @@ function loveFacade(id,f){
     new THREE.MeshBasicMaterial({color:ar[2],transparent:true,opacity:0.97,depthWrite:false}));
    arch.position.set(gx,10.5,gz);arch.rotation.y=Math.PI/2+0.184;
    arch.renderOrder=9;scene.add(arch);});
-  var gname=(CFG.lang==='ja'?'狸小路':'TANUKIKOJI ')+gt[1];
+  var gname=(L3('狸小路','TANUKIKOJI '))+gt[1];
   signPlane(gname,12,3,gx+1.2,14.8,gz,Math.PI/2+0.184,'#241a3a','#7ab8ff');
   signPlane(gname,12,3,gx-1.2,14.8,gz,-Math.PI/2+0.184,'#241a3a','#7ab8ff');
-  signPlane(CFG.lang==='ja'?'狸小路商店街':'TANUKIKOJI',11,2.2,gx+1.2,11.6,gz,
+  signPlane(L3('狸小路商店街','TANUKIKOJI'),11,2.2,gx+1.2,11.6,gz,
    Math.PI/2+0.184,'#101216','#ffd76a');
-  signPlane(CFG.lang==='ja'?'狸小路商店街':'TANUKIKOJI',11,2.2,gx-1.2,11.6,gz,
+  signPlane(L3('狸小路商店街','TANUKIKOJI'),11,2.2,gx-1.2,11.6,gz,
    -Math.PI/2+0.184,'#101216','#ffd76a');});
 
  // --- Nijo Market (Minami 2-3 Higashi 1-2): shops along the south
@@ -4650,7 +4902,7 @@ function loveFacade(id,f){
   for(var gt=-1;gt<=1;gt+=2){                              // gate pillars
    lmBox(3,7,3,cx-84,3.5,cz+6+gt*18,0x8a948c,0.98);
    lmBox(4,1.2,4,cx-84,7.6,cz+6+gt*18,0xdfe7ef,0.95);}
-  signPlane(CFG.lang==='ja'?'札幌パークホテル':'SAPPORO PARK HOTEL',
+  signPlane(L3('札幌パークホテル','SAPPORO PARK HOTEL'),
    34,5,cx-86,5.5,cz+6,-Math.PI/2,'#24303c','#ffd76a');
   // entrance canopy on columns, glowing glass behind (west front)
   lmBox(13,1.6,36,cx-45,7.2,cz+6,0x2e3944);
@@ -4658,7 +4910,7 @@ function loveFacade(id,f){
   var ent=new THREE.Mesh(new THREE.PlaneGeometry(32,6.5),
    new THREE.MeshBasicMaterial({color:0xffd9a0,transparent:true,opacity:0.88,depthWrite:false}));
   ent.position.set(cx-39.6,3.4,cz+6);ent.rotation.y=-Math.PI/2;ent.renderOrder=9;scene.add(ent);
-  signPlane(CFG.lang==='ja'?'札幌パークホテル':'SAPPORO PARK HOTEL',42,6,cx-40.2,11,cz+6,-Math.PI/2,'#24303c','#ffd76a');
+  signPlane(L3('札幌パークホテル','SAPPORO PARK HOTEL'),42,6,cx-40.2,11,cz+6,-Math.PI/2,'#24303c','#ffd76a');
   // green dome on the north terrace, lawn to its east (aerial photo)
   lmBox(46,8,36,cx+30,4,cz-56,0xa8644e,0.96);              // red-brown terrace
   lmBox(20,0.8,52,cx+52,0.4,cz-40,0xb9d2c2,0.95);          // east lawn
@@ -4695,7 +4947,7 @@ function loveFacade(id,f){
   // vertical fins on the park-facing west wall
   for(var fz=-17;fz<=17;fz+=5)lmBox(1.2,46,1.2,cx-31,36,cz+fz,0xe4e8ec,0.95);
   signPlane('INTERCONTINENTAL',52,7,cx,54,cz-22.6,Math.PI,'#1d2733','#ffffff');
-  signPlane(CFG.lang==='ja'?'ライラックスクエア':'LILAC SQUARE',40,6,cx,10,cz-27.6,Math.PI,'#24303c','#ffd76a');
+  signPlane(L3('ライラックスクエア','LILAC SQUARE'),40,6,cx,10,cz-27.6,Math.PI,'#24303c','#ffd76a');
   // entrance canopy + glass on the west (park) side
   lmBox(8,1.6,30,cx-37,6.8,cz,0x2e3944);
   for(var pz=-14;pz<=14;pz+=7)lmBox(1.1,6.8,1.1,cx-40,3.4,cz+pz,0x5a6672,0.95);
@@ -4751,7 +5003,7 @@ function loveFacade(id,f){
   // hoarding around the site
   [[0,-26,62,1],[0,26,62,1],[-31,0,1,52],[31,0,1,52]].forEach(function(w){
    lmBox(w[2],4,w[3],cx+w[0],2,cz+w[1],0xd8dee6,0.97);});
-  signPlane(CFG.lang==='ja'?'札幌ダイビル（工事中）':'SAPPORO DAIBIRU (CONSTRUCTION)',
+  signPlane(L3('札幌ダイビル（工事中）','SAPPORO DAIBIRU (CONSTRUCTION)'),
    44,6,cx+32,5.5,cz,Math.PI/2+0.184,'#24303c','#ffd76a');
   // rising frame: columns and floor slabs, part-built
   for(var fl=0;fl<7;fl++)lmBox(46,1.2,38,cx,4+fl*5.2,cz,0xb9c4ce,0.95);
@@ -4947,7 +5199,7 @@ function loveFacade(id,f){
   texPlane(signTex,11,36,sp2[0],23,sp2[1],Math.PI/2+0.184);
  })();
  // New Otani Inn Sapporo (Kita 2 Nishi 1, 13F, 1982)
- lmBuilding(47,46,70,231,-598,'#b8a894','rgba(44,58,72,0.92)',12,13,ja?'ニューオータニイン札幌':'NEW OTANI INN','#24303c','#f4ead8');
+ lmBuilding(47,46,70,231,-598,'#b8a894','rgba(44,58,72,0.92)',12,13,L3('ニューオータニイン札幌','NEW OTANI INN'),'#24303c','#f4ead8');
  // Akarenga Terrace / Sapporo Mitsui JP Building (Kita 2 Nishi 4,
  // 20F, 99.95m): brick-red commercial podium, office tower above.
  // From photos: blue glass tower over a glass podium signed
@@ -5002,7 +5254,7 @@ function loveFacade(id,f){
    for(var s2=0;s2<20;s2++)g.fillRect(0,s2*50,52,5);});
   faceBox(64,84,72,-171,16+42,-669,towerTex,towerTex,towerTex,towerTex,0xb9c2ca);
   lmBox(66,1.4,74,-185,100.7,-666,0xdfe7ef,0.9);
-  signPlane(ja?'日本生命札幌ビル':'NISSEI SAPPORO',36,6,-171,94,-706,Math.PI+0.184,'#eceae4','#39434e');
+  signPlane(L3('日本生命札幌ビル','NISSEI SAPPORO'),36,6,-171,94,-706,Math.PI+0.184,'#eceae4','#39434e');
  })();
  // Daimaru Sapporo (west block of JR Tower, store B1-8F): detailed
  // facade panel on the station podium south face, no second box.
@@ -5055,9 +5307,9 @@ function loveFacade(id,f){
   lmBox(w+2,1.2,d+2,cx,30.6,cz,0xdfe7ef,0.9);
   // blue name letters, top of the south and east faces
   var sp=P(-16,d/2+0.5);
-  signPlane(ja?'紀伊國屋書店':'KINOKUNIYA',34,6,sp[0],27,sp[1],0.184,'#eef0ee','#1c3f9e');
+  signPlane(L3('紀伊國屋書店','KINOKUNIYA'),34,6,sp[0],27,sp[1],0.184,'#eef0ee','#1c3f9e');
   var sp2=P(w/2+0.5,-6);
-  signPlane(ja?'紀伊國屋書店':'KINOKUNIYA',30,6,sp2[0],27,sp2[1],Math.PI/2+0.184,'#eef0ee','#1c3f9e');
+  signPlane(L3('紀伊國屋書店','KINOKUNIYA'),30,6,sp2[0],27,sp2[1],Math.PI/2+0.184,'#eef0ee','#1c3f9e');
   var sp3=P(18,d/2+0.5);
   signPlane('sapporo55',22,4.5,sp3[0],12.6,sp3[1],0.184,'#f2f0e8','#39434e');
   // entrance canopy, south-east corner
@@ -5075,9 +5327,9 @@ function loveFacade(id,f){
   lmBox(60,0.5,38,cx,0.65,cz,0xe6edf4,0.85);
   [[0,-27,78,1],[0,27,78,1],[-39,0,1,54],[39,0,1,54]].forEach(function(w){
    lmBox(w[2],3.6,w[3],cx+w[0],1.8,cz+w[1],0xd8dee6,0.97);});
-  signPlane(ja?'旧住友生命札幌ビル跡地（再開発予定）':'OLD SUMITOMO LIFE SITE',
+  signPlane(L3('旧住友生命札幌ビル跡地（再開発予定）','OLD SUMITOMO LIFE SITE'),
    52,6,cx,5.2,cz+27.6,0.184,'#24303c','#ffd76a');
-  signPlane(ja?'旧住友生命札幌ビル跡地（再開発予定）':'OLD SUMITOMO LIFE SITE',
+  signPlane(L3('旧住友生命札幌ビル跡地（再開発予定）','OLD SUMITOMO LIFE SITE'),
    52,6,cx,5.2,cz-27.6,Math.PI+0.184,'#24303c','#ffd76a');
  })();
  // Sapporo Tokyu Rei Hotel (Minami 4 Nishi 5-1, 12F, 575 rooms).
@@ -5120,12 +5372,12 @@ function loveFacade(id,f){
    g.fillStyle='#9c4a3c';g.fillRect(0,0,192,1024);
    g.fillStyle='#ffffff';g.textAlign='center';
    g.font='900 84px sans-serif';
-   var word=ja?'札幌東急REIホテル':'TOKYU REI';
+   var word=L3('札幌東急REIホテル','TOKYU REI');
    for(var k=0;k<word.length;k++)g.fillText(word[k],96,110+k*96);});
   var sp=P(17,-22.6);
   texPlane(signTex,6,34,sp[0],30,sp[1],Math.PI+0.184);
   var sp2=P(-18,-24.6);
-  signPlane(ja?'札幌東急REIホテル':'SAPPORO TOKYU REI HOTEL',40,6,sp2[0],10.5,sp2[1],Math.PI+0.184,'#5c2c24','#ffffff');
+  signPlane(L3('札幌東急REIホテル','SAPPORO TOKYU REI HOTEL'),40,6,sp2[0],10.5,sp2[1],Math.PI+0.184,'#5c2c24','#ffffff');
  })();
  // Prominent hotels redrawn as permanent landmarks from photo
  // checks (2026-12-10). Each: real colour/form/sign, not the
@@ -5232,7 +5484,7 @@ function loveFacade(id,f){
  // Hotel Resol Trinity Sapporo (Odori Nishi 5, 14F): pale pink
  // beige slab, small grid windows, dark stone + brick podium.
  hotelBlock(-168,-60,46,34,46,'grid','#e3c8b8','#7a2e4a',
-  ja?'ホテルリソルトリニティ札幌':'HOTEL RESOL TRINITY','#4a3430','#ffffff',9);
+  L3('ホテルリソルトリニティ札幌','HOTEL RESOL TRINITY'),'#4a3430','#ffffff',9);
  // Mercure Sapporo (Minami 4 Nishi 2, 15F): dark wall with a
  // white grid, pink mercure sign, pale glass podium.
  hotelBlock(279,388,17,11,52,'darkgrid','#3a3230','#d81e7a',
@@ -5248,9 +5500,9 @@ function loveFacade(id,f){
  // main tower was drawn 50m north-west, wrapped in generic
  // buildings, so it looked enclosed (user check 2026-12-10).
  hotelBlock(-407,-838,26,31,46,'grid','#ece8e0','#7a5a44',
-  ja?'三井ガーデンホテル札幌':'MITSUI GARDEN HOTEL','#5c4632','#ffffff',8);
+  L3('三井ガーデンホテル札幌','MITSUI GARDEN HOTEL'),'#5c4632','#ffffff',8);
  hotelBlock(-435,-834,27,31,44,'vfin','#dcdcd8','#9a4a38',
-  ja?'三井ガーデンホテル札幌ウエスト':'MITSUI GARDEN HOTEL WEST','#5c4632','#ffffff',8);
+  L3('三井ガーデンホテル札幌ウエスト','MITSUI GARDEN HOTEL WEST'),'#5c4632','#ffffff',8);
  // Keio Plaza Hotel Sapporo (Kita 5 Nishi 7, 22F): white slab
  // tower with a small square-window grid behind a wide beige
  // podium signed KEIO PLAZA HOTEL.
@@ -5259,7 +5511,7 @@ function loveFacade(id,f){
  // Hotel Forza Sapporo Ekimae (Kita 3 Nishi 2, 19F): white
  // finned tower on Ekimae-dori.
  hotelBlock(68,-694,32,10,62,'fins','#f2f2ee','#2b2b2b',
-  ja?'ホテルフォルツァ札幌駅前':'HOTEL FORZA','#2b2b2b','#ffffff',8);
+  L3('ホテルフォルツァ札幌駅前','HOTEL FORZA'),'#2b2b2b','#ffffff',8);
  // ANA Crowne Plaza Sapporo (Kita 3 Nishi 1, 26F): white panel
  // slab, small square windows, red-brick podium, ANA sign.
  hotelBlock(270,-731,44,40,86,'grid','#e8e8e6','#c8102e',
@@ -5294,7 +5546,7 @@ function loveFacade(id,f){
  // Hotel Sapporo Garden Palace (Kita 1 Nishi 6, 14F): beige
  // upper facade, small square windows, curved roofline.
  hotelBlock(-350,-339,36,10,50,'grid','#c9b797','#5a4632',
-  ja?'札幌ガーデンパレス':'SAPPORO GARDEN PALACE','#5a4632','#ffffff',16);
+  L3('札幌ガーデンパレス','SAPPORO GARDEN PALACE'),'#5a4632','#ffffff',16);
  (function gardenCyl(){
   var cyl=new THREE.Mesh(new THREE.CylinderGeometry(9,9,20,20),
    new THREE.MeshBasicMaterial({color:0x7a5a44,transparent:true,opacity:0.97,depthWrite:true}));
@@ -5552,10 +5804,10 @@ function loveFacade(id,f){
   'SOLARIA HOTEL','#3a2e26','#ffffff',7);
  // Sapporo Grand Hotel (Kita 1 Nishi 4, 1934): east tower 17F,
  // main building 8F brown tile, 1934 tapestry at the entrance.
- lmBuilding(36,58,38,-67,-367,'#c4b8a4','rgba(44,58,72,0.92)',10,17,ja?'札幌グランドホテル':'SAPPORO GRAND HOTEL','#3c3430','#f4ead8');
+ lmBuilding(36,58,38,-67,-367,'#c4b8a4','rgba(44,58,72,0.92)',10,17,L3('札幌グランドホテル','SAPPORO GRAND HOTEL'),'#3c3430','#f4ead8');
  lmBuilding(50,28,30,-122,-353,'#7a5c44','rgba(255,226,180,0.95)',12,8,'1934','#8a4a38','#f4ead8');
  // Chuo Police Station (Kita 1 Nishi 5, 7F, 1998, old facade image)
- lmBuilding(51,26,45,-195,-349,'#c9bda6','rgba(44,58,72,0.92)',12,7,ja?'中央警察署':'CHUO POLICE','#24303c','#ffffff');
+ lmBuilding(51,26,45,-195,-349,'#c9bda6','rgba(44,58,72,0.92)',12,7,L3('中央警察署','CHUO POLICE'),'#24303c','#ffffff');
  // (a 16x16m box at the SE corner was removed: it stood on the
  // street outside the station's PLATEAU footprint, 51x46m)
  // Dogin Building site (Odori Nishi 4): demolished from autumn
@@ -5565,7 +5817,7 @@ function loveFacade(id,f){
   lmBox(72,0.6,56,cx,0.3,cz,0x8a929a,0.95);
   [[0,-28,72,1],[0,28,72,1],[-36,0,1,56],[36,0,1,56]].forEach(function(w){
    lmBox(w[2],4,w[3],cx+w[0],2,cz+w[1],0xd8dee6,0.97);});
-  signPlane(ja?'道銀ビル跡地（再開発中）':'DOGIN SITE (REDEVELOPMENT)',48,6,cx,5.5,cz-28.6,Math.PI+0.184,'#24303c','#ffd76a');
+  signPlane(L3('道銀ビル跡地（再開発中）','DOGIN SITE (REDEVELOPMENT)'),48,6,cx,5.5,cz-28.6,Math.PI+0.184,'#24303c','#ffd76a');
   for(var fl=0;fl<4;fl++)lmBox(52,1.2,40,cx,4+fl*5.2,cz,0xb9c4ce,0.95);
   for(var gx=-24;gx<=24;gx+=12)for(var gz=-16;gz<=16;gz+=16)
    lmBox(1.4,22,1.4,cx+gx,11,cz+gz,0x7c8794,0.95);
@@ -5604,7 +5856,7 @@ function loveFacade(id,f){
      g.fillStyle='#1c4a8a';g.font='900 92px sans-serif';g.textAlign='center';
      g.fillText('ROUND1',320,250);
      g.fillStyle='#c8102e';g.font='900 54px sans-serif';
-     g.fillText(ja?'ラウンドワン':'BOWLING',320,330);
+     g.fillText(L3('ラウンドワン','BOWLING'),320,330);
      g.fillStyle='#ffd76a';g.beginPath();g.arc(320,420,44,0,Math.PI*2);g.fill();
      g.fillStyle='#101216';g.fillRect(150,490,340,40);
      g.fillStyle='#ffffff';g.font='700 30px sans-serif';
@@ -5692,9 +5944,9 @@ function loveFacade(id,f){
     g.beginPath();g.ellipse(640,150,88,58,0.7,0,Math.PI*2);g.fill();
     g.fillStyle='#ffffff';g.textAlign='center';
     g.font='900 96px sans-serif';
-    g.fillText(ja?'かに将軍':'KANI SHOGUN',512,478);
+    g.fillText(L3('かに将軍','KANI SHOGUN'),512,478);
     g.font='700 44px sans-serif';
-    g.fillText(ja?'北海道':'Crab Restaurant',512,70);});}
+    g.fillText(L3('北海道','Crab Restaurant'),512,70);});}
   var bt=boardTex();
   var bs=P(0,d/2-4);
   texPlane(bt,w+8,15,bs[0],h+8.6,bs[1],0.184);
@@ -5707,10 +5959,10 @@ function loveFacade(id,f){
   var vTex=canvasTex(160,900,function(g){
    g.fillStyle='#f4f1e8';g.fillRect(0,0,160,900);
    g.fillStyle='#c8102e';g.textAlign='center';g.font='900 92px sans-serif';
-   var word=ja?'かに将軍':'KANI';
+   var word=L3('かに将軍','KANI');
    for(var k=0;k<word.length;k++)g.fillText(word[k],80,150+k*150);
    g.fillStyle='#1d1f24';g.font='700 44px sans-serif';
-   g.fillText(ja?'本店':'',80,830);});
+   g.fillText(L3('本店',''),80,830);});
   var vs=P(w/2+0.5,d/2-5);
   texPlane(vTex,5.5,24,vs[0],15,vs[1],Math.PI/2+0.184);
   // red crab over the entrance, south-east
@@ -5764,9 +6016,9 @@ function loveFacade(id,f){
      g.fillStyle='#1d2c52';g.fillRect(312,258,400,104);
      g.fillStyle='#f4f1e6';g.textAlign='center';
      g.font='900 62px sans-serif';
-     g.fillText(ja?'千歳鶴':'CHITOSETSURU',512,322);
+     g.fillText(L3('千歳鶴','CHITOSETSURU'),512,322);
      g.font='700 30px sans-serif';
-     g.fillText(ja?'酒ミュージアム':'SAKE MUSEUM',512,352);
+     g.fillText(L3('酒ミュージアム','SAKE MUSEUM'),512,352);
      // simple white crane mark above the name
      g.strokeStyle='#f4f1e6';g.lineWidth=7;g.lineCap='round';
      g.beginPath();g.moveTo(452,286);g.quadraticCurveTo(512,258,572,286);g.stroke();
@@ -5778,7 +6030,7 @@ function loveFacade(id,f){
   var signTex=canvasTex(1024,160,function(g){
    g.fillStyle='#1d2c52';g.fillRect(0,0,1024,160);
    g.fillStyle='#f4f1e6';g.textAlign='center';g.font='900 92px sans-serif';
-   g.fillText(ja?'千歳鶴 酒ミュージアム':'CHITOSETSURU SAKE MUSEUM',512,112);});
+   g.fillText(L3('千歳鶴 酒ミュージアム','CHITOSETSURU SAKE MUSEUM'),512,112);});
   var ss=P(0,d/2-2);
   texPlane(signTex,w-2,4.6,ss[0],h+2.4,ss[1],0.184);
   texPlane(signTex,w-2,4.6,ss[0],h+2.4,ss[1],Math.PI+0.184);
@@ -5840,7 +6092,7 @@ function loveFacade(id,f){
     // green vertical sign on the slats
     g.fillStyle='#e8dcc0';g.fillRect(648,852,52,138);
     g.fillStyle='#0a6a3d';g.textAlign='center';g.font='900 40px sans-serif';
-    (ja?'六花亭':'ROK').split('').forEach(function(ch,i){g.fillText(ch,674,896+i*44);});});}
+    (L3('六花亭','ROK')).split('').forEach(function(ch,i){g.fillText(ch,674,896+i*44);});});}
   function sideTex(){
    return canvasTex(1024,1024,function(g){
     upper(g,1024,1024,8);
@@ -5977,7 +6229,7 @@ function loveFacade(id,f){
     for(var y2=0;y2<1280;y2+=93){g.fillRect(0,y2,26,3);g.fillRect(W-26,y2,26,3);}
     if(sign){g.fillStyle='#1c2a34';g.textAlign='left';
      g.font='700 40px sans-serif';
-     g.fillText(ja?'明治安田生命':'MEIJI YASUDA',44,58);}
+     g.fillText(L3('明治安田生命','MEIJI YASUDA'),44,58);}
     // 1-2F retail glass, dark, warm inside, on columns
     g.fillStyle='#16202a';g.fillRect(0,1020,W,260);
     for(var c2=0;c2<W/92;c2++){
@@ -6009,9 +6261,9 @@ function loveFacade(id,f){
  lmBox(4,2,7,83,1,-69,0x8a7a5c,0.97);
  lmBox(2.4,2.6,5,83,3.2,-69,0xa8905c,0.97);
  lmBox(2,2,2,83,5.2,-71,0xa8905c,0.97);
- signPlane(ja?'三越':'MITSUKOSHI',18,5,83,10,-66.5,Math.PI+0.184,'#5a4632','#f4ead8');
+ signPlane(L3('三越','MITSUKOSHI'),18,5,83,10,-66.5,Math.PI+0.184,'#5a4632','#f4ead8');
  // Fairfield by Marriott Sapporo (Minami 4 Higashi 1, 13F, ex-Tobu)
- lmBuilding(47,46,44,548,201,'#c4b8a4','rgba(44,58,72,0.92)',14,13,ja?'フェアフィールド・バイ・マリオット札幌':'FAIRFIELD BY MARRIOTT','#24303c','#ffffff');
+ lmBuilding(47,46,44,548,201,'#c4b8a4','rgba(44,58,72,0.92)',14,13,L3('フェアフィールド・バイ・マリオット札幌','FAIRFIELD BY MARRIOTT'),'#24303c','#ffffff');
 
  // Chuo Bus Sapporo Terminal (Odori Higashi 1), from the user's photos:
  // a dark brown west block with the tall red vertical roof sign and a
@@ -6186,21 +6438,21 @@ function loveFacade(id,f){
  // the Sosei River, so the building looked as if it stood on the
  // water. Do not add another copy.
  // Kanamoto Hall / Sapporo Citizens Hall (Kita 1 Nishi 1, 4F, 1500 seats)
- lmBuilding(70,20,57,288,-351,'#b8a894','rgba(255,226,180,0.95)',14,4,ja?'カナモトホール':'KANAMOTO HALL','#5a4632','#f4ead8');
+ lmBuilding(70,20,57,288,-351,'#b8a894','rgba(255,226,180,0.95)',14,4,L3('カナモトホール','KANAMOTO HALL'),'#5a4632','#f4ead8');
  // InterContinental Sapporo sign detail (building drawn above)
- signPlane(ja?'インターコンチネンタル札幌':'INTERCONTINENTAL',44,7,412,54,1202,Math.PI+0.184,'#1c2a3a','#d8b25c');
+ signPlane(L3('インターコンチネンタル札幌','INTERCONTINENTAL'),44,7,412,54,1202,Math.PI+0.184,'#1c2a3a','#d8b25c');
  // Kyosai Hall (Kita 4 Nishi 1, Kyosai Building 6F, 650 seats, 1967)
- lmBuilding(31,28,29,244,-812,'#b0a89c','rgba(44,58,72,0.92)',12,7,ja?'共済ホール':'KYOSAI HALL','#24303c','#ffffff');
+ lmBuilding(31,28,29,244,-812,'#b0a89c','rgba(44,58,72,0.92)',12,7,L3('共済ホール','KYOSAI HALL'),'#24303c','#ffffff');
  // Hotel Monterey Edelhof Sapporo / Maruito Sapporo Building
  // (Kita 2 Nishi 1, 22F, 93.81m, hotel 12-22F, Vienna theme)
  lmBuilding(37,48,81,292,-595,'#cfc8ba','rgba(44,58,72,0.92)',12,11,null,'#3c3430','#f4ead8');
- lmBuilding(37,46,40,289,-610,'#d8d0c0','rgba(44,58,72,0.92)',10,11,ja?'ホテルモントレエーデルホフ札幌':'HOTEL MONTEREY EDELHOF','#3c3430','#f4ead8',48);
+ lmBuilding(37,46,40,289,-610,'#d8d0c0','rgba(44,58,72,0.92)',10,11,L3('ホテルモントレエーデルホフ札幌','HOTEL MONTEREY EDELHOF'),'#3c3430','#f4ead8',48);
  // Sapporo City Hall (Kita 1 Nishi 2, 19F, 84.86m, 1971, brown,
  // 19F observation corridor)
  // Footprint and height from PLATEAU (tower 47x42m, roof 78m,
  // centre 194,-337). The old box sat about 100m south, on the
  // street west of Sosei Square, and the real City Hall spot was empty.
- lmBuilding(47,78,42,194,-337,'#8a6a52','rgba(44,58,72,0.92)',16,19,ja?'札幌市役所':'SAPPORO CITY HALL','#3c3430','#f4ead8');
+ lmBuilding(47,78,42,194,-337,'#8a6a52','rgba(44,58,72,0.92)',16,19,L3('札幌市役所','SAPPORO CITY HALL'),'#3c3430','#f4ead8');
  // --- Ekimae-dori avenue detail: median, street trees, lamps and
  // underground entrance pavilions along the real avenue line (OSM),
  // from Sapporo Station through Odori to the Susukino crossing.
@@ -6261,7 +6513,7 @@ function loveFacade(id,f){
    glass.position.set(e[0],1.7,e[1]);glass.renderOrder=8;scene.add(glass);
    lmBox(8,0.7,13,e[0],3.7,e[1],0x2e3944,0.97);
    lmBox(8.4,0.5,13.4,e[0],4.25,e[1],0xdfe7ef,0.92);
-   signPlane(CFG.lang==='ja'?e[2]:(e[2]==='チ・カ・ホ'?'Chi-Ka-Ho':'Pole Town'),
+   signPlane(L3(e[2],e[2]==='チ・カ・ホ'?'Chi-Ka-Ho':'Pole Town',e[2]==='チ・カ・ホ'?'Chi-Ka-Ho':'Pole Town'),
     11,2.2,e[0],5.6,e[1],Math.PI,'#24303c','#ffd76a');});
  })();
  // --- Ekimae-dori frontage buildings, Sapporo Station to Odori ---
@@ -6314,22 +6566,22 @@ function loveFacade(id,f){
   // (Kita 4 Nishi 4, 16F, 69.4m, 2006): checker glass/PC facade.
   // Footprint and height from PLATEAU (43x39m, 70m, centre -204,-809).
   front(-204,-809,43,39,70,'checker',1,
-   ja?'読売北海道ビル':'YOMIURI HOKKAIDO BLDG','#24303c','#ffffff');
+   L3('読売北海道ビル','YOMIURI HOKKAIDO BLDG'),'#24303c','#ffffff');
   // D-LIFEPLACE Sapporo (Kita 3 Nishi 4, 13F, about 60m, 2023):
   // vertical slit windows, warm open space at the avenue base.
-  front(-132,-692,48,33,60,'slit',1,'D-LIFEPLACE '+ (ja?'札幌':'SAPPORO'),
+  front(-132,-692,48,33,60,'slit',1,'D-LIFEPLACE '+ (L3('札幌','SAPPORO')),
    '#5a4632','#f4ead8');
   lmBox(1.6,11,26,-107.4,5.5,-692,0xc8a878,0.9);      // timber open space
   // Daido Seimei Sapporo Building / miredo (Kita 3 Nishi 3,
   // 14F, 60m, 2020): icoi Lounge large glass on the 2nd floor.
   front(-37,-633,49,40,60,'bands',-1,
-   ja?'大同生命札幌ビル miredo':'miredo','#3a3430','#f4ead8');
+   L3('大同生命札幌ビル miredo','miredo'),'#3a3430','#f4ead8');
   lmBox(1.6,7,30,-62.1,9.5,-633,0xa8c8dc,0.75);       // icoi Lounge glass
   // Sapporo Fukoku Seimei Koshiyama Building / sitatte sapporo
   // (Kita 2 Nishi 3, 13F, 59m, 2017): snow-white large windows,
   // step garden stair rising from the avenue into the building.
   front(-25,-564,50,44,59,'snowwin',-1,
-   ja?'札幌フコク生命越山ビル':'FUKOKU SEIMEI BLDG','#24303c','#ffffff');
+   L3('札幌フコク生命越山ビル','FUKOKU SEIMEI BLDG'),'#24303c','#ffffff');
   signPlane('sitatte sapporo',30,5,-50.8,12,-564,-Math.PI/2+0.184,
    '#7a5c44','#ffffff');
   for(var st=0;st<5;st++)
@@ -6342,7 +6594,7 @@ function loveFacade(id,f){
    lmBox(150,0.6,104,cx,0.3,cz,0x9aa2a8,0.95);
    [[0,-52,150,1],[0,52,150,1],[-75,0,1,104],[75,0,1,104]].forEach(function(f){
     lmBox(f[2],4.5,f[3],cx+f[0],2.25,cz+f[1],0xd8dee6,0.97);});
-   signPlane(ja?'北4西3再開発（工事中）':'KITA 4 NISHI 3 (UNDER CONSTRUCTION)',
+   signPlane(L3('北4西3再開発（工事中）','KITA 4 NISHI 3 (UNDER CONSTRUCTION)'),
     62,7,cx-75.8,8,cz,-Math.PI/2+0.184,'#24303c','#ffd76a');
    for(var fl=0;fl<3;fl++)lmBox(96,1.6,64,cx+8,5+fl*6.5,cz,0x8a949e,0.97);
    for(var gx=-40;gx<=56;gx+=16)for(var gz=-28;gz<=28;gz+=18)
@@ -6392,7 +6644,7 @@ function loveFacade(id,f){
    lamp.position.set(lp[0],9.3,lp[1]);lamp.renderOrder=9;scene.add(lamp);
    box(7,1,2.2,lx+22,0.9,98,0x6b5a48,0.95);}
   var tp=P(108,100);
-  signPlane(CFG.lang==='ja'?'タクシー乗り場':'TAXI',26,4,
+  signPlane(L3('タクシー乗り場','TAXI'),26,4,
    tp[0],7,tp[1],Math.PI+0.184,'#24303c','#ffd76a');
  })();
  // --- Sapporo Station north exit plaza ---
@@ -6478,7 +6730,7 @@ function loveFacade(id,f){
     new THREE.MeshLambertMaterial({color:0x2e3944,transparent:true,opacity:0.97,depthWrite:false}));
    cap.position.set(gp[0],4.9,gp[1]);cap.renderOrder=8;scene.add(cap);});
   var np=P(0,-168);
-  signPlane(CFG.lang==='ja'?'札幌駅北口':'SAPPORO STATION NORTH EXIT',64,7,
+  signPlane(L3('札幌駅北口','SAPPORO STATION NORTH EXIT'),64,7,
    np[0],12,np[1],0.184,'#24303c','#ffffff');
   // Yodobashi Camera (west, Kita 6 Nishi 5). Measured building
   // (PLATEAU roof data): north face at local lz=-108, roof about
@@ -6540,7 +6792,7 @@ function loveFacade(id,f){
     g.fillStyle='#f6f5f1';g.fillRect(0,0,1024,192);
     g.fillStyle='#c0272d';g.textAlign='center';
     g.font='900 118px sans-serif';
-    g.fillText(CFG.lang==='ja'?'ヨドバシカメラ':'YODOBASHI CAMERA',512,138);});
+    g.fillText(L3('ヨドバシカメラ','YODOBASHI CAMERA'),512,138);});
    var rp=P(-257,-93);
    texPlane(boardTex,64,12,rp[0],37,rp[1],Math.PI+0.184);
    texPlane(boardTex,64,12,rp[0],37,rp[1],0.184);
@@ -6555,7 +6807,7 @@ function loveFacade(id,f){
   texBox(48,54,44,nb[0],27,nb[1],nbTex,0x39434e);
   for(var fx=-21;fx<=21;fx+=6){
    var fp=P(243+fx,-128.5);lmBox(0.9,52,0.9,fp[0],27,fp[1],0xd8e0e8,0.9);}
-  signPlane(CFG.lang==='ja'?'札幌北ビル':'SAPPORO NORTH BUILDING',44,7,
+  signPlane(L3('札幌北ビル','SAPPORO NORTH BUILDING'),44,7,
    nb[0],48,nb[1]+23,0.184,'#24303c','#ffffff');
   // Sapporo El Plaza (north-east, Kita 8 Nishi 3): public hall block
   // Footprint from OSM (91x38m, centre -7,-1331); height kept (OSM
@@ -6563,7 +6815,7 @@ function loveFacade(id,f){
   var el=P(140,-300);
   var elTex=facadeTex(90,30,'#c8b8a4','rgba(52,64,78,0.9)',20,7,0.4);
   texBox(90,30,38,el[0],15,el[1],elTex,0x5a4a3c);
-  signPlane(CFG.lang==='ja'?'札幌エルプラザ':'SAPPORO EL PLAZA',54,7,
+  signPlane(L3('札幌エルプラザ','SAPPORO EL PLAZA'),54,7,
    el[0],25,el[1]+21,0.184,'#5a4a3c','#ffffff');
  })();
  // --- Shiseikan Elementary School (Minami 3 Nishi 7) ---
@@ -6595,7 +6847,7 @@ function loveFacade(id,f){
    lmBox(7.5,0.5,18,cx+22+px*8.5,9.6,cz+40,0x2a4a6e,0.95);
   // entrance canopy + sign, front garden with the old maple
   lmBox(26,1.2,7,cx,5.2,cz-19,0x2e3944,0.97);
-  signPlane(CFG.lang==='ja'?'資生館小学校':'SHISEIKAN ELEMENTARY SCHOOL',
+  signPlane(L3('資生館小学校','SHISEIKAN ELEMENTARY SCHOOL'),
    46,6,cx,15.5,cz-2.6,Math.PI,'#3a4a3c','#ffffff');
   winterTree(scene,cx+34,cz+12,17,7.7,false);
   winterTree(scene,cx-46,cz-14,14,3.1,false);
@@ -6629,9 +6881,9 @@ function loveFacade(id,f){
   // banking hall glass at street level + entrance canopy
   lmBox(44,7,1.2,cx,3.5,cz+17.6,0xffd9a0,0.85);
   lmBox(30,1.2,1.6,cx,8.2,cz+18.4,0x2e3944,0.97);
-  signPlane(CFG.lang==='ja'?'北海道信用金庫':'HOKKAIDO SHINKIN BANK',
+  signPlane(L3('北海道信用金庫','HOKKAIDO SHINKIN BANK'),
    48,6.5,cx,33,cz+17.6,Math.PI,'#1d3a5c','#ffffff');
-  signPlane(CFG.lang==='ja'?'北海道信用金庫':'HOKKAIDO SHINKIN BANK',
+  signPlane(L3('北海道信用金庫','HOKKAIDO SHINKIN BANK'),
    48,6.5,cx,33,cz-4.6,0,'#1d3a5c','#ffffff');
   // commercial block (Zero Gate) north side: white tile, display openings
   var comTex=facadeTex(52,17,'#eceae4','rgba(40,56,72,0.9)',10,4,0.35);
@@ -6657,11 +6909,11 @@ function loveFacade(id,f){
   // Footprints and heights snapped to the PLATEAU building at each
   // spot (2026-12-11); the old boxes were larger and overlapped.
   tower(51,-461,44,23,10,'#b8c0c8','rgba(38,56,74,0.92)',
-   CFG.lang==='ja'?'札幌MNビル':'SAPPORO MN BUILDING','#24303c');
+   L3('札幌MNビル','SAPPORO MN BUILDING'),'#24303c');
   tower(16,-452,26,25,12,'#cbbfa8','rgba(52,64,78,0.9)',
-   CFG.lang==='ja'?'ばらと北一条ビル':'BARATO KITA-ICHIJO BLDG','#5a4a3c');
+   L3('ばらと北一条ビル','BARATO KITA-ICHIJO BLDG'),'#5a4a3c');
   tower(-16,-444,19,20,10,'#9fb2c0','rgba(30,52,74,0.94)',
-   CFG.lang==='ja'?'桂和北1条ビル':'KEIWA KITA-ICHIJO BLDG','#24303c');
+   L3('桂和北1条ビル','KEIWA KITA-ICHIJO BLDG'),'#24303c');
   // The Kita-ichijo Ekimae-dori Bldg box (34,-408) and its Lawson sign
   // were taken out: the box stood on the street between the blocks
   // and the PLATEAU building there is an 11m one. Its real spot is
@@ -6713,7 +6965,7 @@ function loveFacade(id,f){
   lmBox(68,3,62,cx-28,125.5,cz,0x39434e,0.97);
   lmBox(68,0.8,62,cx-28,127.4,cz,0xdfe7ef,0.9);
   signPlane('HTB',30,10,cx-28,112,cz+30.4,Math.PI,'#ffffff','#e8384f');
-  signPlane(CFG.lang==='ja'?'さっぽろ創世スクエア':'SAPPORO SOSEI SQUARE',
+  signPlane(L3('さっぽろ創世スクエア','SAPPORO SOSEI SQUARE'),
    56,7,cx-28,18,cz+30.4,Math.PI,'#24303c','#ffffff');
   // low-rise plaza: full glass south face, warm interior glow
   var plazaTex=facadeTex(58,66,'#7d97a8','rgba(255,220,170,0.95)',14,9,0.72);
@@ -6722,7 +6974,7 @@ function loveFacade(id,f){
   lmBox(62,2.6,58,cx+34,67.3,cz+2,0x4a5a66,0.97);
   lmBox(62,0.8,58,cx+34,69,cz+2,0xdfe7ef,0.9);
   signPlane('hitaru',34,9,cx+34,54,cz+30.4,Math.PI,'#1c2c3c','#ffffff');
-  signPlane(CFG.lang==='ja'?'札幌市図書・情報館 / SCARTS':'LIBRARY / SCARTS',
+  signPlane(L3('札幌市図書・情報館 / SCARTS','LIBRARY / SCARTS'),
    52,6.5,cx+34,12,cz+30.4,Math.PI,'#ffffff','#24303c');
   // entrance canopy + on-chan terrace yellow sphere (generic form)
   lmBox(70,1.4,10,cx,7.5,cz+34,0x2e3944,0.97);
@@ -6760,12 +7012,12 @@ function loveFacade(id,f){
    board(aveX(zW)-21,11+((i+2)%4)*3.5,zW,2.0,9,Math.PI/2+0.184,neon[(i+3)%neon.length]);}
   // taxi stand row east of the crossing
   for(var tx=0;tx<5;tx++)lmBox(7,2,3,150+tx*11,1.25,404,0x2e3944,0.95);
-  signPlane(CFG.lang==='ja'?'タクシー乗り場':'TAXI',18,3.4,172,6.4,404,Math.PI,'#24303c','#ffd76a');
+  signPlane(L3('タクシー乗り場','TAXI'),18,3.4,172,6.4,404,Math.PI,'#24303c','#ffd76a');
  })();
  // underground mall entrances (sign pylons at the concourse nodes)
  signPlane('APIA',34,8,100,13,-752,Math.PI,'#24303c','#ffd76a');
- signPlane(CFG.lang==='ja'?'オーロラタウン':'AURORA TOWN',44,8,300,13,-120,Math.PI,'#24303c','#ffd76a');
- signPlane(CFG.lang==='ja'?'ポールタウン':'POLE TOWN',44,8,100,13,172,Math.PI,'#24303c','#ffd76a');
+ signPlane(L3('オーロラタウン','AURORA TOWN'),44,8,300,13,-120,Math.PI,'#24303c','#ffd76a');
+ signPlane(L3('ポールタウン','POLE TOWN'),44,8,100,13,172,Math.PI,'#24303c','#ffd76a');
  // Sapporo Clock Tower (Kita 1 Nishi 2, north of Odori Park): white
  // wooden hall, red roof, 19.825m to the finial. Label when close.
  (function clockTower(){
@@ -7081,8 +7333,8 @@ function loveFacade(id,f){
   texBox(32,53,96,cx,26.5,cz,tex,0x4c5864);
   lmBox(34,1.6,98,cx,53.8,cz,0xdfe7ef,0.9);
   lmBox(22,6,30,cx,56.5,cz,0x8a949e,0.95);            // rooftop plant
-  signPlane(CFG.lang==='ja'?'北海道庁':'HOKKAIDO GOV.',44,8,cx+16.4,46,cz,Math.PI/2+0.184,'#24303c','#ffffff');
-  signPlane(CFG.lang==='ja'?'北海道庁':'HOKKAIDO GOV.',28,8,cx,46,cz+48.4,Math.PI+0.184,'#24303c','#ffffff');
+  signPlane(L3('北海道庁','HOKKAIDO GOV.'),44,8,cx+16.4,46,cz,Math.PI/2+0.184,'#24303c','#ffffff');
+  signPlane(L3('北海道庁','HOKKAIDO GOV.'),28,8,cx,46,cz+48.4,Math.PI+0.184,'#24303c','#ffffff');
  })();
 
  // --- Sapporo White Illumination 2026 (seasonal, date-gated) ---
@@ -7298,7 +7550,7 @@ function loveFacade(id,f){
     new THREE.MeshBasicMaterial({color:0xa8d4ff,transparent:true,opacity:0.10,
      blending:THREE.AdditiveBlending,depthWrite:false,side:THREE.DoubleSide}));
    dome.position.set(-217,1.5,0);dome.scale.z=0.85;dome.renderOrder=10;g.add(dome);
-   signPlane(CFG.lang==='ja'?'ホワイトイルミネーション 大通会場':'WHITE ILLUMINATION ODORI',
+   signPlane(L3('ホワイトイルミネーション 大通会場','WHITE ILLUMINATION ODORI'),
     62,7,41-0,40,-176-8,Math.PI+0.184,'#14233f','#dceeff');
   }
   // Ekimae-dori: median + sidewalk trees, Kita 4 to Minami 4.
@@ -7389,9 +7641,9 @@ function loveFacade(id,f){
     new THREE.MeshBasicMaterial({color:0xffe2b0,transparent:true,opacity:0.85,depthWrite:false}));
    glass.position.set(x,3.2,z+6.1);glass.rotation.y=Math.PI;glass.renderOrder=9;scene.add(glass);
    // sign band: 交番 / POLICE, both faces
-   signPlane(CFG.lang==='ja'?'交番':'POLICE',15,3.4,x,7.6,z+6.15,Math.PI,'#123a6e','#ffffff');
-   signPlane(CFG.lang==='ja'?'交番':'POLICE',15,3.4,x,7.6,z-6.15,0,'#123a6e','#ffffff');
-   signPlane(CFG.lang==='ja'?k[2]:k[3],20,3.2,x,11.6,z+4,Math.PI,'#ffffff','#123a6e');
+   signPlane(L3('交番','POLICE'),15,3.4,x,7.6,z+6.15,Math.PI,'#123a6e','#ffffff');
+   signPlane(L3('交番','POLICE'),15,3.4,x,7.6,z-6.15,0,'#123a6e','#ffffff');
+   signPlane(L3(k[2],k[3]),20,3.2,x,11.6,z+4,Math.PI,'#ffffff','#123a6e');
    // red lamp on a pole at the corner, with glow
    lmBox(0.5,11,0.5,x+9.5,5.5,z+7,0x3a444e,0.95);
    var lamp=new THREE.Mesh(new THREE.SphereGeometry(1.7,14,10),
@@ -7528,7 +7780,7 @@ function loveFacade(id,f){
    lmBox(0.9,6,0.9,46+Math.cos(ca)*6.6,3,1420+Math.sin(ca)*6.6,0xf6f3ea,0.97);}
   for(var bi=0;bi<=10;bi++){var ba=Math.PI*bi/10;
    lmBox(0.28,1.3,0.28,46+Math.cos(ba)*7.0,6.9,1420+Math.sin(ba)*7.0,0x5b8ab5,0.95);}
-  signPlane(CFG.lang==='ja'?'豊平館':'HOHEIKAN',9,2.4,46,9.3,1420.7,0,'#24365e','#e8c87a');
+  signPlane(L3('豊平館','HOHEIKAN'),9,2.4,46,9.3,1420.7,0,'#24365e','#e8c87a');
   lmBox(0.4,2.0,0.4,46,13.8,1419.2,0xc0272d,0.97);     // red star at the peak
   lmBox(2.0,0.4,0.4,46,13.8,1419.2,0xc0272d,0.97);
   lmBox(24,0.5,12,46,0.25,1432,0xd8d2c2,0.9);          // stone plaza
@@ -7545,7 +7797,7 @@ function loveFacade(id,f){
   var dome=new THREE.Mesh(new THREE.SphereGeometry(4.5,18,10,0,Math.PI*2,0,Math.PI/2),
    new THREE.MeshLambertMaterial({color:0xe8edf2,transparent:true,opacity:0.97,depthWrite:false}));
   dome.position.set(36,8,1520);dome.renderOrder=8;scene.add(dome);
-  signPlane(CFG.lang==='ja'?'札幌市天文台':'OBSERVATORY',30,6,36,6,1512.6,Math.PI,'#2e3c4a','#ffffff');
+  signPlane(L3('札幌市天文台','OBSERVATORY'),30,6,36,6,1512.6,Math.PI,'#2e3c4a','#ffffff');
  })();
  // --- Nakajima Park detail pass: irregular frozen Shobugaike with its
  // wisteria-trellis bridge and boat house, Kamokamo River on the east
@@ -7588,7 +7840,7 @@ function loveFacade(id,f){
   var bhTex=facadeTex(26,8,'#cbb99a','rgba(52,64,80,0.92)',6,1,0.3);
   texBox(26,8,16,72,4,1436,bhTex,0x5a4a38);
   lmBox(29,1.2,19,72,8.6,1436,0xdfe7ef,0.92);
-  signPlane(CFG.lang==='ja'?'ボートハウス':'BOAT HOUSE',24,4.5,72,6,1444.4,Math.PI,'#4a3c2c','#ffffff');
+  signPlane(L3('ボートハウス','BOAT HOUSE'),24,4.5,72,6,1444.4,Math.PI,'#4a3c2c','#ffffff');
   // Kamokamo River along the east side, frozen, with two small bridges
   var river=new THREE.Mesh(new THREE.PlaneGeometry(30,640),
    new THREE.MeshBasicMaterial({color:0xaecbe4,transparent:true,opacity:0.9,depthWrite:false}));
@@ -8303,10 +8555,10 @@ function chikahoSignTex(st,ex){
   g.fillStyle='#2a2d33';g.fillRect(0,0,2048,6);g.fillRect(0,122,2048,6);
   g.fillStyle='#ffffff';g.beginPath();
   g.moveTo(820,26);g.lineTo(850,62);g.lineTo(832,62);g.lineTo(832,104);g.lineTo(808,104);g.lineTo(808,62);g.lineTo(790,62);g.closePath();g.fill();
-  g.textAlign='left';g.font='800 60px sans-serif';g.fillText(st+(ja?'方面':'方向'),880,80);
+  g.textAlign='left';g.font='800 60px sans-serif';g.fillText(st+(L3('方面','方向')),880,80);
   g.font='600 22px sans-serif';g.fillStyle='#c8ccd2';g.fillText('Sapporo Ekimae-dori Underground Walkway',882,110);
   g.fillStyle='#2e9e5e';g.fillRect(300,30,64,64);g.fillStyle='#2f6fd0';g.fillRect(372,30,64,64);
-  g.fillStyle='#ffffff';g.font='700 34px sans-serif';g.fillText(ja?'地下鉄':'地鐵',456,74);
+  g.fillStyle='#ffffff';g.font='700 34px sans-serif';g.fillText(L3('地下鉄','地鐵'),456,74);
   if(ex){g.fillStyle='#d9e05a';g.font='800 50px sans-serif';g.fillText(ex,1420,80);}});}
 // Station wall: white panels, lit ad boxes, a band of route colours.
 function stationWallTex(st){
@@ -8417,11 +8669,11 @@ function buildJrConcourse(grp0,direct){
   g.fillStyle='#0a0a0a';g.fillRect(0,0,1024,136);
   for(var r=0;r<3;r++)for(var c2=0;c2<4;c2++){g.fillStyle=c2===0?'#3fd27a':'#ffb000';
    g.fillRect(20+c2*250,20+r*40,c2===0?90:200,18);}}));
- plane(5,0.8,XE-0.25,3.2,-904.9,0,-Math.PI/2,sign(5,'#f2d21b','#1d1d1d',ja?'西改札口':'西剪票口','West Gates  JR'));
+ plane(5,0.8,XE-0.25,3.2,-904.9,0,-Math.PI/2,sign(5,'#f2d21b','#1d1d1d',L3('西改札口','西剪票口'),'West Gates  JR'));
  // 案内所 (Question & Answer) by the gates, south side
  box(3.2,2.4,2.4,XE-1.9,1.2,-894.6,M(0xf3f1ec),8);
  plane(2.6,1.0,XE-3.52,1.5,-894.6,0,-Math.PI/2,M(0x223344,0.8));
- plane(3.2,0.55,XE-3.55,2.75,-894.6,0,-Math.PI/2,sign(3.2,'#1d3f7a','#ffffff',ja?'? 案内所':'? 詢問處','Question & Answer'));
+ plane(3.2,0.55,XE-3.55,2.75,-894.6,0,-Math.PI/2,sign(3.2,'#1d3f7a','#ffffff',L3('? 案内所','? 詢問處'),'Question & Answer'));
  // square columns clad in cream tile (clear of the walking line at x=53)
  [-915,-897].forEach(function(z){[46.5,59.5].forEach(function(x){box(1.4,H,1.4,x,H/2,z,M(0xd9d3c4),8);});});
  [74,88,108].forEach(function(x){var c=new THREE.Mesh(new THREE.CylinderGeometry(0.55,0.55,HA,16),M(0xd6d6d2));
@@ -8430,16 +8682,16 @@ function buildJrConcourse(grp0,direct){
  shop(X0+0.2,-913,Math.PI/2,7,'#b3121a','#ffffff','宮越屋珈琲','Coffee');
  plane(7,0.6,X0+0.2,4.3,-913,0,Math.PI/2,sign(7,'#ffffff','#202020','PASEO WEST',''));
  shop(X0+0.2,-903,Math.PI/2,6,'#7a3b1c','#fff4dc','わかさいも','Hokkaido sweets');
- shop(X0+0.2,-876,Math.PI/2,7,'#141414','#ffffff',ja?'大丸 札幌店':'大丸 札幌店','DAIMARU');
- plane(8,0.8,X1-0.2,4.6,-879,0,-Math.PI/2,sign(8,'#ffffff','#1d1d1d',ja?'ステラプレイス':'Stellar Place 購物中心','STELLAR PLACE'));
+ shop(X0+0.2,-876,Math.PI/2,7,'#141414','#ffffff',L3('大丸 札幌店','大丸 札幌店'),'DAIMARU');
+ plane(8,0.8,X1-0.2,4.6,-879,0,-Math.PI/2,sign(8,'#ffffff','#1d1d1d',L3('ステラプレイス','Stellar Place 購物中心'),'STELLAR PLACE'));
  // north end: exit doors and the ticket / tourist offices
  box(8,3.2,0.1,52,1.6,Z0+0.2,M(0xdff0ff,0.4),8);
- plane(7,0.9,52,4.2,Z0+0.3,0,0,sign(7,'#f2d21b','#1d1d1d',ja?'北口':'北口','North Exit'));
- plane(6.5,0.8,X0+0.25,4.3,-906.5,0,Math.PI/2,sign(6.5,'#1a6b3a','#ffffff',ja?'西みどりの窓口':'西綠色窗口','JR ticket office'));
+ plane(7,0.9,52,4.2,Z0+0.3,0,0,sign(7,'#f2d21b','#1d1d1d',L3('北口','北口'),'North Exit'));
+ plane(6.5,0.8,X0+0.25,4.3,-906.5,0,Math.PI/2,sign(6.5,'#1a6b3a','#ffffff',L3('西みどりの窓口','西綠色窗口'),'JR ticket office'));
  // overhead sign over the concourse: south exit / subway ahead, gates behind
  box(13,0.9,0.12,52,4.8,-890,M(0x14233f),9);
- plane(12.6,0.8,52,4.8,-890.07,0,Math.PI,sign(12.6,'#14233f','#ffffff',ja?'南口・地下鉄 南北線・東豊線・アピア':'南口・地鐵 南北線・東豐線・APIA','South Exit / Subway','↓'));
- plane(12.6,0.8,52,4.8,-889.93,0,0,sign(12.6,'#14233f','#ffffff',ja?'JR線 西改札口':'JR線 西剪票口','JR Line, West Gates','→'));
+ plane(12.6,0.8,52,4.8,-890.07,0,Math.PI,sign(12.6,'#14233f','#ffffff',L3('南口・地下鉄 南北線・東豊線・アピア','南口・地鐵 南北線・東豐線・APIA'),'South Exit / Subway','↓'));
+ plane(12.6,0.8,52,4.8,-889.93,0,0,sign(12.6,'#14233f','#ffffff',L3('JR線 西改札口','JR線 西剪票口'),'JR Line, West Gates','→'));
  // Ainu wood statue in front of the gates (イランカラプテ像): carved figure with bow and quiver
  var wood=0xb98a52,woodD=0x7d5532,sx=55.5,sz=-910.5,sy=0;
  shaded(new THREE.CylinderGeometry(1.05,1.15,0.7,18),0x3a3633,0.97,8,sx,0.35,sz);
@@ -8452,7 +8704,7 @@ function buildJrConcourse(grp0,direct){
  var bow=shaded(new THREE.TorusGeometry(1.15,0.045,6,20,Math.PI*0.9),woodD,0.97,10,sx-0.25,3.0,sz-0.75,Math.PI/2);bow.rotation.z=Math.PI*0.55;
  shaded(new THREE.BoxGeometry(0.28,1.0,0.22),woodD,0.97,10,sx+0.35,3.6,sz+0.25);
  for(var a2=0;a2<3;a2++)shaded(new THREE.CylinderGeometry(0.02,0.02,0.9,4),0xe8dcc0,0.97,10,sx+0.3+a2*0.05,4.4,sz+0.2);
- plane(4.4,0.7,sx,5.35,sz,0,Math.PI/2,sign(4.4,'#2a2622','#f4ecd8',ja?'イランカラプテ像':'Irankarapte像','Welcome statue')); // faces the gates (east)
+ plane(4.4,0.7,sx,5.35,sz,0,Math.PI/2,sign(4.4,'#2a2622','#f4ecd8',L3('イランカラプテ像','Irankarapte像'),'Welcome statue')); // faces the gates (east)
  // bronze statue of the Little Mermaid on a rock (人魚姫の像), almost straight ahead of the
  // West Gates, in the West Exit waiting corner (Muse research 2026-12-11)
  var mz=-907,mx=X0+4.2;
@@ -8461,7 +8713,7 @@ function buildJrConcourse(grp0,direct){
  shaded(new THREE.CylinderGeometry(0.17,0.24,0.75,12),0x8a6a3a,0.97,9,mx+0.05,1.55,mz);
  shaded(new THREE.SphereGeometry(0.15,12,10),0x8a6a3a,0.97,10,mx+0.1,2.05,mz);
  shaded(new THREE.ConeGeometry(0.16,0.9,10),0x7a5c30,0.97,9,mx-0.55,0.95,mz,0,1,1,1).rotation.z=1.2;
- plane(3.6,0.6,mx+0.2,3.1,mz,0,Math.PI/2,sign(3.6,'#2a2622','#f4ecd8',ja?'人魚姫の像':'小美人魚像','Little Mermaid'));
+ plane(3.6,0.6,mx+0.2,3.1,mz,0,Math.PI/2,sign(3.6,'#2a2622','#f4ecd8',L3('人魚姫の像','小美人魚像'),'Little Mermaid'));
  // South Exit: tall glass curtain wall with steel mullions and a truss band
  box(X1-X0,HA,0.1,(X0+X1)/2,HA/2,Z1,M(0xdff0ff,0.3),8);
  var steel=M(0x8e949b,0.95);
@@ -8469,7 +8721,7 @@ function buildJrConcourse(grp0,direct){
  [2.8,HA-1.6].forEach(function(y){box(X1-X0,0.16,0.2,(X0+X1)/2,y,Z1-0.15,steel,9);});
  for(gx=X0+1.5;gx<X1-3;gx+=3){var tr=box(0.08,1.9,0.08,gx+1.5,HA-0.85,Z1-0.2,steel,9);tr.rotation.z=((gx-X0)/3)%2?0.9:-0.9;}
  box(8,2.6,0.12,53,1.3,Z1-0.25,M(0x9fb4c4,0.45),9); // the doors
- plane(9,1.0,53,3.6,Z1-0.4,0,Math.PI,sign(9,'#f2d21b','#1d1d1d',ja?'南口　大通公園・すすきの方面':'南口　大通公園・薄野方向','South Exit'));
+ plane(9,1.0,53,3.6,Z1-0.4,0,Math.PI,sign(9,'#f2d21b','#1d1d1d',L3('南口　大通公園・すすきの方面','南口　大通公園・薄野方向'),'South Exit'));
 
  // the white stone sculpture at the Daimaru corner (famous meeting point)
  var sh=new THREE.Shape();sh.moveTo(0.25,0);sh.lineTo(4.45,0);
@@ -8479,7 +8731,7 @@ function buildJrConcourse(grp0,direct){
  var og=new THREE.ExtrudeGeometry(sh,{depth:0.8,bevelEnabled:true,bevelThickness:0.3,bevelSize:0.28,bevelSegments:3,curveSegments:18});
  og.translate(-2.35,0,-0.4);
  shaded(og,0xf2f0ea,0.98,9,50,0.02,-876.5);
- plane(4.6,0.6,50,4.4,-876.5,0,Math.PI,sign(4.6,'#2a2622','#f4ecd8',ja?'白いオブジェ「妙夢」':'白色雕塑「妙夢」','Meeting point'),0.9);
+ plane(4.6,0.6,50,4.4,-876.5,0,Math.PI,sign(4.6,'#2a2622','#f4ecd8',L3('白いオブジェ「妙夢」','白色雕塑「妙夢」'),'Meeting point'),0.9);
  // escalator down to B1 (Apia side): on the right just before the South Exit
  var top=[44,0,-886.5],bot=[44,DEPTH,-858.8];
  var run=Math.hypot(bot[2]-top[2],bot[1]-top[1]),ang=Math.atan2(top[1]-bot[1],bot[2]-top[2]);
@@ -8491,7 +8743,7 @@ function buildJrConcourse(grp0,direct){
  // black sign over it, as at the station: ↓ 地下鉄 南北線・東豊線 エスタ アピア ↓
  plane(10,0.95,47,5.25,ZH-0.4,0,Math.PI,canvasTex(1024,92,function(g){g.fillStyle='#111';g.fillRect(0,0,1024,92);
   g.fillStyle='#fff';g.font='800 50px sans-serif';g.textAlign='center';
-  g.fillText('↓  '+(ja?'地下鉄 南北線・東豊線　エスタ　アピア':'地鐵 南北線・東豐線　ESTA　APIA')+'  ↓',512,62,1000);}));
+  g.fillText('↓  '+(L3('地下鉄 南北線・東豊線　エスタ　アピア','地鐵 南北線・東豐線　ESTA　APIA'))+'  ↓',512,62,1000);}));
  // B1 below: a short passage (Apia side) from the escalator foot to the subway
  var y1=DEPTH,bw=M(0xd9d3c6,0.85);
  plane(10,10,46,y1+0.04,-855,-Math.PI/2,0,floorTex(),0.95).renderOrder=6;
@@ -8499,7 +8751,7 @@ function buildJrConcourse(grp0,direct){
  box(52,3.2,0.25,76,y1+1.6,-855,bw,7);box(56,3.2,0.25,74,y1+1.6,-849,bw,7);
  plane(56,6,74,y1+3.2,-852,Math.PI/2,0,canvasTex(256,64,function(g){g.fillStyle='#efe9dc';g.fillRect(0,0,256,64);
   g.fillStyle='#fff8e0';for(var x=8;x<256;x+=32)g.fillRect(x,26,16,12);}),0.9);
- plane(8,0.8,56,2.7,-852,0,-Math.PI/2,sign(8,'#1c2a3a','#ffffff',ja?'地下鉄 南北線 さっぽろ駅・アピア':'地鐵 南北線 札幌站・APIA','Subway Namboku Line','↑'));
+ plane(8,0.8,56,2.7,-852,0,-Math.PI/2,sign(8,'#1c2a3a','#ffffff',L3('地下鉄 南北線 さっぽろ駅・アピア','地鐵 南北線 札幌站・APIA'),'Subway Namboku Line','↑'));
  // red route line on the station floor and the escalator
  // (hall-frame points: the hall group is already shifted, so the raw
  // numbers are used; the remapped ones put the line 75 m north of the hall)
@@ -8533,7 +8785,7 @@ function buildSapporoConcourse(grp,pts,tags,halfW){
   if(sub){g.font='600 26px sans-serif';g.fillStyle='#c8ccd2';g.fillText(sub,num?252:42,108,num?740:940);}});}
  var grey=M(0x9a9894),dark=M(0x3a3a3c),step=M(0xcfc9bc),glass=M(0xbfd8e6,0.35);
  // ticket gates: north gate (east side) and south gate (west side)
- [[stnZ(848),1,ja?'南北線 北改札口':'南北線 北剪票口'],[stnZ(1215),-1,ja?'南北線 南改札口':'南北線 南剪票口']].forEach(function(gt){
+ [[stnZ(848),1,L3('南北線 北改札口','南北線 北剪票口')],[stnZ(1215),-1,L3('南北線 南改札口','南北線 南剪票口')]].forEach(function(gt){
   var z=gt[0],sd=gt[1],x0=100+sd*7.5;
   for(var k=0;k<6;k++){var gx=x0+sd*k*1.05;
    box(0.28,1.0,1.6,gx,DEPTH+0.5,z,grey);
@@ -8547,9 +8799,9 @@ function buildSapporoConcourse(grp,pts,tags,halfW){
   box(0.2,4.2,5.2,wx+ex.side*0.15,DEPTH+2.1,z,dark,8);
   if(ex.closed){box(0.3,3.6,4.8,wx-ex.side*0.1,DEPTH+1.8,z,M(0xd8d4cc),9);}
   else for(var k=0;k<7;k++)box(1.0,0.28,4.4,wx+ex.side*(0.6+k*0.9),DEPTH+0.2+k*0.55,z,step,9);
-  plate(5.2,1.3,wx-ex.side*0.05,DEPTH+4.6,z,ry,blackSign(ja?ex.ja:ex.zh,'',ex.n));});
+  plate(5.2,1.3,wx-ex.side*0.05,DEPTH+4.6,z,ry,blackSign(L3(ex.ja,ex.zh),'',ex.n));});
  // exit 2 at the north end: stairs up to Apia / JR Sapporo
- var e2=blackSign(ja?'アピア・JR札幌駅・中央郵便局':'APIA・JR札幌站・中央郵局','',2);
+ var e2=blackSign(L3('アピア・JR札幌駅・中央郵便局','APIA・JR札幌站・中央郵局'),'',2);
  [0,Math.PI].forEach(function(r){var pm=plate(9,1.1,100,DEPTH+4.4,stnZ(770)+0.5+(r?-0.05:0.05),r,e2);
   pm.material.side=THREE.FrontSide;});
  // Ainu culture space (purple on the map) on the west side
@@ -8558,13 +8810,13 @@ function buildSapporoConcourse(grp,pts,tags,halfW){
  box(4.4,0.1,az1-az0,ax,DEPTH+0.22,(az0+az1)/2,M(0x8a5aa8,0.35,true),8);
  plate(5,0.9,ax+2.3,DEPTH+3.6,(az0+az1)/2,Math.PI/2,canvasTex(512,96,function(g){
   g.fillStyle='#4a2a66';g.fillRect(0,0,512,96);g.fillStyle='#ffffff';g.font='800 44px sans-serif';
-  g.textAlign='center';g.fillText(ja?'アイヌ空間':'愛奴文化空間',256,62);}));
+  g.textAlign='center';g.fillText(L3('アイヌ空間','愛奴文化空間'),256,62);}));
  // passage east to the Toho Line (map: from beside the south gate)
  var tz=stnZ(1248),thw=halfAt(tz),tx=100+thw;
  box(30,0.2,6,tx+15,DEPTH+0.12,tz,M(0xcfc6b2),7);
  box(30,0.2,6,tx+15,DEPTH+4.2,tz,M(0xe2ded6),7);
  box(30,4.2,0.2,tx+15,DEPTH+2.1,tz-3,M(0xece8df),7);box(30,4.2,0.2,tx+15,DEPTH+2.1,tz+3,M(0xece8df),7);
- plate(6,0.7,tx+0.2,DEPTH+4.5,tz,-Math.PI/2,blackSign(ja?'東豊線 370m先':'東豐線 370m','Toho Line'));
+ plate(6,0.7,tx+0.2,DEPTH+4.5,tz,-Math.PI/2,blackSign(L3('東豊線 370m先','東豐線 370m'),'Toho Line'));
  // wooden columns with blue light at their feet and seats, between the
  // south gate and exit 11 (owner's photo), west side
  var wood=cMat(new THREE.MeshBasicMaterial({map:canvasTex(64,128,function(g){
@@ -8583,7 +8835,7 @@ function buildSapporoConcourse(grp,pts,tags,halfW){
   if(Math.abs(d)<=1)continue; // doors held open in the middle
   var gp=new THREE.Mesh(new THREE.PlaneGeometry(2.2,2.9),glass);gp.position.set(gx2,DEPTH+1.45,gz);gp.renderOrder=10;grp.add(gp);
   box(0.12,3.0,0.12,gx2+1.15,DEPTH+1.5,gz,grey,10);}
- plate(ghw*2-2,0.9,100,DEPTH+3.4,gz-0.1,Math.PI,blackSign(ja?'札幌駅前通地下歩行空間 大通・すすきの方面':'札幌站前通地下步行空間 大通・薄野方向','Sapporo Ekimae-dori Underground Walkway',11));
+ plate(ghw*2-2,0.9,100,DEPTH+3.4,gz-0.1,Math.PI,blackSign(L3('札幌駅前通地下歩行空間 大通・すすきの方面','札幌站前通地下步行空間 大通・薄野方向'),'Sapporo Ekimae-dori Underground Walkway',11));
 }
 function chikahoWallTex(st){
  // light wall panels with lit poster boxes, digital signage and the
@@ -8734,7 +8986,7 @@ function ceilTex(st){
   g.textAlign='left';g.fillStyle='#f6efdc';
   g.font='700 104px sans-serif';g.fillText(name,56,138);
   g.textAlign='right';g.fillStyle='#ffd9a0';g.font='700 118px sans-serif';
-  g.fillText(CFG.lang==='ja'?'改 札':'驗 票 口',1480,146);
+  g.fillText(L3('改 札','驗 票 口'),1480,146);
   // line name chips along the bottom, in each line's colour
   var cx=56;g.textAlign='left';g.font='700 52px sans-serif';
   (lineNames||[]).forEach(function(ln,i){
@@ -8744,7 +8996,7 @@ function ceilTex(st){
    g.fill();g.fillStyle='#ffffff';g.fillText(ln,cx+28,238);cx+=w+24;});
   g.fillStyle='rgba(255,255,255,0.75)';g.font='600 44px sans-serif';
   g.textAlign='right';
-  g.fillText(CFG.lang==='ja'?'のりば・出口 ↑':'月台・出口 ↑',1480,240);});}
+  g.fillText(L3('のりば・出口 ↑','月台・出口 ↑'),1480,240);});}
 function concourseTex(lines,lineNames){
  // back wall of the concourse: platforms sign, stairs and escalator beyond
  return canvasTex(1536,512,function(g){
@@ -8757,7 +9009,7 @@ function concourseTex(lines,lineNames){
   var x=288;lines.forEach(function(c){g.fillStyle=c;
    g.fillRect(x,36,960/lines.length,18);x+=960/lines.length;});
   g.fillStyle='#f6efdc';g.textAlign='center';g.font='700 72px sans-serif';
-  g.fillText((CFG.lang==='ja'?'のりば　':'月台　')+(lineNames||[]).join('・'),768,128);
+  g.fillText((L3('のりば　','月台　'))+(lineNames||[]).join('・'),768,128);
   // stairs down (left) and escalator (right), seen from the concourse
   function stairs(sx,w,esc){
    g.fillStyle='#20262e';g.fillRect(sx,196,w,256);
@@ -8772,8 +9024,8 @@ function concourseTex(lines,lineNames){
     g.beginPath();g.moveTo(sx+w-26,206);g.lineTo(sx+w*0.56,452);g.stroke();}}
   stairs(120,520,false);stairs(896,520,true);
   g.fillStyle='#ffd9a0';g.font='700 46px sans-serif';
-  g.fillText(CFG.lang==='ja'?'階段':'樓梯',380,190);
-  g.fillText(CFG.lang==='ja'?'エスカレーター':'電扶梯',1156,190);});}
+  g.fillText(L3('階段','樓梯'),380,190);
+  g.fillText(L3('エスカレーター','電扶梯'),1156,190);});}
 function laneArrowTex(ok){
  return canvasTex(128,128,function(g){
   g.clearRect(0,0,128,128);
@@ -8849,7 +9101,7 @@ function buildGates(grp,routePts){
    // lines (main gate south, Makomanai-bound east, Odori/Sapporo/
    // Asabu-bound west) and exits 1-5 around the intersection.
    // The passage must not pinch shut or end in a blank wall.
-   var lnS=CFG.lang==='ja'?gt.lnJa:gt.lnZh;
+   var lnS=L3(gt.lnJa,gt.lnZh);
    var stripeS=cMat(new THREE.MeshBasicMaterial({
     color:new THREE.Color(gt.lines[0]),depthWrite:false}),0.95);
    g.position.set(p[0],0,p[1]);
@@ -8871,8 +9123,8 @@ function buildGates(grp,routePts){
    [0,Math.PI].forEach(function(ry){
     plane(g,10,1.15,0,DEPTH+3.85,-10+(ry?0.35:-0.35),
      cMat(new THREE.MeshBasicMaterial({map:guideSignTex(
-      CFG.lang==='ja'?'すすきの駅':'薄野站',
-      CFG.lang==='ja'?'ポールタウン連絡口・南北線のりば':'POLE TOWN連絡口・南北線月台','up'),
+      L3('すすきの駅','薄野站'),
+      L3('ポールタウン連絡口・南北線のりば','POLE TOWN連絡口・南北線月台'),'up'),
       depthWrite:false,side:THREE.FrontSide}),0.98),ry,11);});
    // columns
    [[-11,6],[11,6],[-11,22],[11,22]].forEach(function(cp){
@@ -8900,8 +9152,8 @@ function buildGates(grp,routePts){
    // the same gate seen from inside (the tour starts here): exit sign
    plane(g,10,1.4,0,DEPTH+3.4,27.3,
     cMat(new THREE.MeshBasicMaterial({map:guideSignTex(
-     CFG.lang==='ja'?'出口':'出口',
-     CFG.lang==='ja'?'ポールタウン・すすきの交差点':'POLE TOWN・薄野十字路口','up'),
+     L3('出口','出口'),
+     L3('ポールタウン・すすきの交差点','POLE TOWN・薄野十字路口'),'up'),
      depthWrite:false,side:THREE.FrontSide}),0.98),0,11);
    // north-east gate (Makomanai-bound) and north-west gate
    // (Odori / Sapporo / Asabu-bound), beside the Pole Town mouth
@@ -8909,24 +9161,24 @@ function buildGates(grp,routePts){
    gateRow(-14.6,1,false,5);
    plane(g,7.5,1.25,13.2,DEPTH+3.6,1,
     cMat(new THREE.MeshBasicMaterial({map:guideSignTex(
-     CFG.lang==='ja'?'真駒内方面改札':'往真駒內方向剪票口',
-     CFG.lang==='ja'?'のりば':'月台'),
+     L3('真駒内方面改札','往真駒內方向剪票口'),
+     L3('のりば','月台')),
      depthWrite:false,side:THREE.FrontSide}),0.98),-Math.PI/2,11);
    plane(g,8.5,1.25,-13.2,DEPTH+3.6,1,
     cMat(new THREE.MeshBasicMaterial({map:guideSignTex(
-     CFG.lang==='ja'?'大通・さっぽろ・麻生方面改札':'往大通・札幌・麻生方向剪票口',
-     CFG.lang==='ja'?'のりば':'月台'),
+     L3('大通・さっぽろ・麻生方面改札','往大通・札幌・麻生方向剪票口'),
+     L3('のりば','月台')),
      depthWrite:false,side:THREE.FrontSide}),0.98),Math.PI/2,11);
    // exit direction signs over the concourse
    plane(g,8,1.25,8.5,DEPTH+3.7,13,
     cMat(new THREE.MeshBasicMaterial({map:guideSignTex(
-     CFG.lang==='ja'?'1・3番出口':'1・3號出口',
-     CFG.lang==='ja'?'すすきの交差点・薄野交番':'薄野十字路口・薄野交番','right'),
+     L3('1・3番出口','1・3號出口'),
+     L3('すすきの交差点・薄野交番','薄野十字路口・薄野交番'),'right'),
      depthWrite:false,side:THREE.FrontSide}),0.98),Math.PI,11);
    plane(g,8.5,1.25,-8.5,DEPTH+3.7,13,
     cMat(new THREE.MeshBasicMaterial({map:guideSignTex(
-     CFG.lang==='ja'?'2・4・5番出口':'2・4・5號出口',
-     CFG.lang==='ja'?'市電すすきの停留場・COCONO SUSUKINO':'市電薄野站・COCONO SUSUKINO','left'),
+     L3('2・4・5番出口','2・4・5號出口'),
+     L3('市電すすきの停留場・COCONO SUSUKINO','市電薄野站・COCONO SUSUKINO'),'left'),
      depthWrite:false,side:THREE.FrontSide}),0.98),Math.PI,11);
    // stairs up at the east and west sides, with exit numbers
    [[15.2,'1・3'],[-15.2,'2・4・5']].forEach(function(sd){
@@ -8934,8 +9186,8 @@ function buildGates(grp,routePts){
      box(g,3.2,0.32,1.1,sd[0],DEPTH+0.5+s2*0.62,17+s2*1.05,wallMat,9);
     plane(g,4.6,1.1,sd[0],DEPTH+3.9,15.4,
      cMat(new THREE.MeshBasicMaterial({map:guideSignTex(
-      (CFG.lang==='ja'?'出口 ':'出口 ')+sd[1],
-      CFG.lang==='ja'?'地上へ':'往地面'),
+      (L3('出口 ','出口 '))+sd[1],
+      L3('地上へ','往地面')),
       depthWrite:false,side:THREE.FrontSide}),0.98),Math.PI,11);});
    // ticket machines and staff window along the south wall
    for(var t2=0;t2<3;t2++){var tx=-13.5+t2*3.4;
@@ -8979,7 +9231,7 @@ function buildGates(grp,routePts){
    plane(g,98,5.4,-23,DEPTH+2.7,0,wallMat,Math.PI/2,8);
    plane(g,98,5.4,35,DEPTH+2.7,0,
     cMat(new THREE.MeshBasicMaterial({map:concourseTex(['#2e9e5e'],
-     [ja?'南北線':'南北線']),depthWrite:false,side:THREE.FrontSide}),0.96),
+     [L3('南北線','南北線')]),depthWrite:false,side:THREE.FrontSide}),0.96),
     -Math.PI/2,8);
    // columns with line-colour bands (green west, blue east)
    [-32,0,32].forEach(function(z){
@@ -9014,40 +9266,40 @@ function buildGates(grp,routePts){
     box(g,30,0.3,0.3,13,DEPTH+4.85,cz,topMat,9);});
    plane(g,15,3.0,10,DEPTH+3.95,-29.6,
     cMat(new THREE.MeshBasicMaterial({map:gateSignTex(
-     ja?'さっぽろ駅':'札幌站（地鐵）',gt.lines,ja?gt.lnJa:gt.lnZh),
+     L3('さっぽろ駅','札幌站（地鐵）'),gt.lines,L3(gt.lnJa,gt.lnZh)),
      depthWrite:false,side:THREE.FrontSide}),0.98),Math.PI,11);
    plane(g,15,3.0,10,DEPTH+3.95,29.6,
     cMat(new THREE.MeshBasicMaterial({map:gateSignTex(
-     ja?'さっぽろ駅':'札幌站（地鐵）',gt.lines,ja?gt.lnJa:gt.lnZh),
+     L3('さっぽろ駅','札幌站（地鐵）'),gt.lines,L3(gt.lnJa,gt.lnZh)),
      depthWrite:false,side:THREE.FrontSide}),0.98),0,11);
    plane(g,12,1.9,10,DEPTH+3.9,-24.2,
     cMat(new THREE.MeshBasicMaterial({map:guideSignTex(
-     ja?'南北線 北改札口':'南北線 北剪票口',
-     ja?'JR札幌駅・アピア方面':'往JR札幌站・APIA方向'),
+     L3('南北線 北改札口','南北線 北剪票口'),
+     L3('JR札幌駅・アピア方面','往JR札幌站・APIA方向')),
      depthWrite:false,side:THREE.FrontSide}),0.98),0,11);
    plane(g,12,1.9,10,DEPTH+3.9,24.2,
     cMat(new THREE.MeshBasicMaterial({map:guideSignTex(
-     ja?'南北線 南改札口':'南北線 南剪票口',
-     ja?'東豊線のりかえ・チ・カ・ホ方面':'東豐線轉乘・往Chi-Ka-Ho方向'),
+     L3('南北線 南改札口','南北線 南剪票口'),
+     L3('東豊線のりかえ・チ・カ・ホ方面','東豐線轉乘・往Chi-Ka-Ho方向')),
      depthWrite:false,side:THREE.FrontSide}),0.98),Math.PI,11);
    // Toho Line direction: separate concourse east via Kita-4 passage
    box(g,1.2,5.4,16,34.4,DEPTH+2.7,0,topMat,9);
    plane(g,15,2.3,33.7,DEPTH+3.95,0,
     cMat(new THREE.MeshBasicMaterial({map:guideSignTex(
-     ja?'東豊線 さっぽろ駅':'東豐線 札幌站',
-     ja?'北4条地下連絡通路 約250m先':'北4條地下連絡通道 約250m','right'),
+     L3('東豊線 さっぽろ駅','東豐線 札幌站'),
+     L3('北4条地下連絡通路 約250m先','北4條地下連絡通道 約250m'),'right'),
      depthWrite:false,side:THREE.FrontSide}),0.98),-Math.PI/2,11);
    box(g,0.5,0.5,16,33.8,DEPTH+2.55,0,blueS,9);
    // JR / Apia direction sign at the north mouth, Chikaho at south
    plane(g,14,2.2,0,DEPTH+4.1,-44,
     cMat(new THREE.MeshBasicMaterial({map:guideSignTex(
-     ja?'JR札幌駅・アピア':'JR札幌站・APIA',
-     ja?'地下街アピア連絡口':'地下街APIA連絡口','up'),
+     L3('JR札幌駅・アピア','JR札幌站・APIA'),
+     L3('地下街アピア連絡口','地下街APIA連絡口'),'up'),
      depthWrite:false,side:THREE.FrontSide}),0.98),0,11);
    plane(g,14,2.2,0,DEPTH+4.1,44,
     cMat(new THREE.MeshBasicMaterial({map:guideSignTex(
-     ja?'チ・カ・ホ':'Chi-Ka-Ho',
-     ja?'大通駅・すすきの方面':'往大通站・薄野方向','up'),
+     L3('チ・カ・ホ','Chi-Ka-Ho'),
+     L3('大通駅・すすきの方面','往大通站・薄野方向'),'up'),
      depthWrite:false,side:THREE.FrontSide}),0.98),Math.PI,11);
    // ticket machines along the west wall + fare adjustment
    for(var t3=0;t3<6;t3++){var tz2=-20+t3*4.4;
@@ -9056,8 +9308,8 @@ function buildGates(grp,routePts){
     box(g,0.16,0.22,1.0,-21.0,DEPTH+0.68,tz2,topMat,10);}
    plane(g,11,1.7,-22.4,DEPTH+3.9,-9,
     cMat(new THREE.MeshBasicMaterial({map:guideSignTex(
-     ja?'きっぷうりば':'售票處',
-     ja?'精算機・ICチャージ':'補票機・IC加值'),
+     L3('きっぷうりば','售票處'),
+     L3('精算機・ICチャージ','補票機・IC加值')),
      depthWrite:false,side:THREE.FrontSide}),0.96),Math.PI/2,10);
    // staff window beside the south gates
    box(g,12,3.6,3,-15,DEPTH+1.8,33,wallMat,9);
@@ -9065,8 +9317,8 @@ function buildGates(grp,routePts){
    box(g,11,0.18,1.4,-15,DEPTH+1.05,31.2,topMat,10);
    plane(g,8,1.25,-15,DEPTH+3.95,31.4,
     cMat(new THREE.MeshBasicMaterial({map:guideSignTex(
-     ja?'駅員室':'站務室',
-     ja?'お忘れ物・ご案内':'遺失物・詢問'),
+     L3('駅員室','站務室'),
+     L3('お忘れ物・ご案内','遺失物・詢問')),
      depthWrite:false,side:THREE.FrontSide}),0.96),Math.PI,10);
    // tactile lines along the route, branching to both gate lines
    [-2.2,2.2].forEach(function(x){
@@ -9117,24 +9369,24 @@ function buildGates(grp,routePts){
     box(g,0.7,1.7,1.0,xw+0.35,DEPTH+0.85,z0+k*1.1,blue,9);
     box(g,0.05,0.5,0.7,xw+0.72,DEPTH+1.25,z0+k*1.1,sm(0xe8f4ff,0.9),10);}}
    // north gate + ticket machines + station office + exit 5 (west wall)
-   gateRow(-9.8,-24,6,ja?'南北線 北改札口':'南北線 北剪票口');
+   gateRow(-9.8,-24,6,L3('南北線 北改札口','南北線 北剪票口'));
    machines(-9.8,-31,4);
    box(g,0.3,2.6,6,-9.85,DEPTH+1.3,-38,brown,9);
    box(g,0.06,1.0,3.6,-9.65,DEPTH+1.6,-38,glass,10);
-   plane(g,5.6,0.6,-9.6,DEPTH+2.95,-38,cMat(new THREE.MeshBasicMaterial({map:stTex(ja?'駅事務室':'站務室','Station Office','#2e9e5e'),depthWrite:false,side:THREE.FrontSide}),0.98),Math.PI/2,11);
+   plane(g,5.6,0.6,-9.6,DEPTH+2.95,-38,cMat(new THREE.MeshBasicMaterial({map:stTex(L3('駅事務室','站務室'),'Station Office','#2e9e5e'),depthWrite:false,side:THREE.FrontSide}),0.98),Math.PI/2,11);
    box(g,0.2,4.2,5.2,-10.05,DEPTH+2.1,-46,dark,8);
    for(var k=0;k<7;k++)box(g,1.0,0.28,4.4,-10.6-k*0.9,DEPTH+0.2+k*0.55,-46,step,9);
-   plane(g,5.2,0.8,-9.9,DEPTH+4.4,-46,cMat(new THREE.MeshBasicMaterial({map:stTex(ja?'出口5 大通公園（西4丁目）':'5號出口 大通公園（西4丁目）','Exit 5','#d9e05a'),depthWrite:false,side:THREE.FrontSide}),0.98),Math.PI/2,11);
+   plane(g,5.2,0.8,-9.9,DEPTH+4.4,-46,cMat(new THREE.MeshBasicMaterial({map:stTex(L3('出口5 大通公園（西4丁目）','5號出口 大通公園（西4丁目）'),'Exit 5','#d9e05a'),depthWrite:false,side:THREE.FrontSide}),0.98),Math.PI/2,11);
    // south gate where Pole Town starts (west wall of the narrower passage)
-   gateRow(-5.3,10,5,ja?'南北線 南改札口':'南北線 南剪票口');
+   gateRow(-5.3,10,5,L3('南北線 南改札口','南北線 南剪票口'));
    machines(-5.3,17,2);
    // Tozai Line: stairs down to the B2 concourse on the west arm
    for(var k=0;k<8;k++)box(g,1.0,0.2,5,-24-k*0.9,DEPTH+0.1-k*0.42,-5.5,step,9);
    box(g,8.5,0.9,0.2,-27.5,DEPTH+0.45,-8.1,sm(0x8a8f96),9);
    box(g,8.5,0.9,0.2,-27.5,DEPTH+0.45,-2.9,sm(0x8a8f96),9);
-   sign2(8,0.8,-27.5,DEPTH+3.5,-5.5,Math.PI/2,stTex(ja?'東西線のりば（地下2階）':'東西線月台（地下2樓）','Tozai Line ↓','#e8862e'));
+   sign2(8,0.8,-27.5,DEPTH+3.5,-5.5,Math.PI/2,stTex(L3('東西線のりば（地下2階）','東西線月台（地下2樓）'),'Tozai Line ↓','#e8862e'));
    // hanging signs at the crossing, readable from every arm
-   var tN=stTex(ja?'大通駅 南北線のりば':'大通站 南北線月台',ja?'札幌駅・すすきの方面':'往札幌站・薄野','#2e9e5e');
+   var tN=stTex(L3('大通駅 南北線のりば','大通站 南北線月台'),L3('札幌駅・すすきの方面','往札幌站・薄野'),'#2e9e5e');
    // two-way sign: walking south, east (Toho) is on the left and west
    // (Tozai) on the right; walking north it is the other way round
    function pairTex(l,lc,r,rc){return canvasTex(1536,160,function(c,w,h){
@@ -9147,20 +9399,20 @@ function buildGates(grp,routePts){
     c.font='600 28px sans-serif';c.fillStyle='#c7d0da';
     c.textAlign='left';c.fillText(l[1],104,124,w/2-130);
     c.textAlign='right';c.fillText(r[1],w-104,124,w/2-130);});}
-   var TZ=[ja?'東西線のりば':'東西線月台','Tozai Line · B2'],
-       TH=[ja?'東豊線のりば 約300m':'東豐線月台 約300m','Toho Line · Aurora Town'],
+   var TZ=[L3('東西線のりば','東西線月台'),'Tozai Line · B2'],
+       TH=[L3('東豊線のりば 約300m','東豐線月台 約300m'),'Toho Line · Aurora Town'],
        southView=pairTex(TH,'#3a7bd5',TZ,'#e8862e'),northView=pairTex(TZ,'#e8862e',TH,'#3a7bd5');
    box(g,0.25,1.5,0.25,0,DEPTH+4.2,-11,dark,9);
    sign2(13,0.95,0,DEPTH+3.4,-11,0,southView,tN);
    sign2(13,0.95,0,DEPTH+3.4,11,0,
-    stTex(ja?'すすきの方面 ポールタウン':'往薄野 POLE TOWN','Pole Town','#2e9e5e'),northView);
+    stTex(L3('すすきの方面 ポールタウン','往薄野 POLE TOWN'),'Pole Town','#2e9e5e'),northView);
    sign2(9,0.9,-11,DEPTH+3.4,0,Math.PI/2,tN);
    [[-3,-16],[4,-6],[-2,6],[6,14],[-4,-30]].forEach(function(pp){
     plane(g,0.55,1.7,pp[0],DEPTH+0.85,pp[1],personMat,Math.PI,9);});
    grp.add(g);return;
   }
   var perp=[gt.dir[1],-gt.dir[0]]; // east side of the passage
-  var ln=CFG.lang==='ja'?gt.lnJa:gt.lnZh;
+  var ln=L3(gt.lnJa,gt.lnZh);
   g.position.set(p[0],0,p[1]);
   g.rotation.y=Math.atan2(-perp[1],perp[0]);
   var stripeMat=cMat(new THREE.MeshBasicMaterial({
@@ -9236,8 +9488,8 @@ function buildGates(grp,routePts){
    box(g,0.15,0.2,0.9,36.1,DEPTH+0.7,tz,topMat,10);}
   plane(g,7,1.15,36.8,DEPTH+3.55,-13,
    cMat(new THREE.MeshBasicMaterial({map:guideSignTex(
-    CFG.lang==='ja'?'きっぷうりば':'售票處',
-    CFG.lang==='ja'?'精算機・ICチャージ':'補票機・IC加值'),
+    L3('きっぷうりば','售票處'),
+    L3('精算機・ICチャージ','補票機・IC加值')),
     depthWrite:false,side:THREE.FrontSide}),0.96),-Math.PI/2,10);
   // staff window beside the gates
   box(g,3,3.4,11,36.4,DEPTH+1.7,17.5,wallMat,9);
@@ -9245,8 +9497,8 @@ function buildGates(grp,routePts){
   box(g,1.6,0.18,10,34.6,DEPTH+1.05,17.5,topMat,10);
   plane(g,5.5,1.05,35.2,DEPTH+3.55,17.5,
    cMat(new THREE.MeshBasicMaterial({map:guideSignTex(
-    CFG.lang==='ja'?'駅員室':'站務室',
-    CFG.lang==='ja'?'お忘れ物・ご案内':'遺失物・詢問'),
+    L3('駅員室','站務室'),
+    L3('お忘れ物・ご案内','遺失物・詢問')),
     depthWrite:false,side:THREE.FrontSide}),0.96),-Math.PI/2,10);
   // a few people beyond the gates, kept quiet
   [[27,-9],[29,4],[26,13]].forEach(function(pp){
@@ -9297,7 +9549,7 @@ function buildEntrances(grp,routePts){
  (function(){
   var g=new THREE.Group();grp.add(g);
   var cx=188,cz=-102;
-  signBand(g,CFG.lang==='ja'?'オーロラタウン':'AURORA TOWN',17,cx,DEPTH+3.75,cz,-Math.PI/2);
+  signBand(g,L3('オーロラタウン','AURORA TOWN'),17,cx,DEPTH+3.75,cz,-Math.PI/2);
   glassDoors(g,cx,cz,-Math.PI/2,24);
   // grid of ceiling light panels in front of the entrance
   for(var i=0;i<5;i++)for(var j=0;j<7;j++){
@@ -9315,7 +9567,7 @@ function buildEntrances(grp,routePts){
  (function(){
   var g=new THREE.Group();grp.add(g);
   var cx=100,cz=58;
-  signBand(g,CFG.lang==='ja'?'ポールタウン':'POLE TOWN',16,cx,DEPTH+3.75,cz,Math.PI);
+  signBand(g,L3('ポールタウン','POLE TOWN'),16,cx,DEPTH+3.75,cz,Math.PI);
   glassDoors(g,cx,cz,Math.PI,22);
   // striped ceiling: long light strips running into the mall
   for(var i=0;i<9;i++){
@@ -9390,13 +9642,13 @@ function buildDeptEntrances(grp,routePts){
  var ja=CFG.lang==='ja';
  // East wall of Pole Town (corridor centre x=100, half-width ~7-10
  // near the plaza): Mitsukoshi by Pole Square, PARCO further south.
- entrance(110,2,0,ja?'札幌三越':'札幌三越',
-  ja?'本館B2 地下鉄口・12番出口':'本館B2 地下鐵口・12號出口');
- entrance(109,42,0,ja?'札幌PARCO':'札幌PARCO',
-  ja?'地下2階・ポールタウン直結':'地下2階・POLE TOWN直達');
+ entrance(110,2,0,L3('札幌三越','札幌三越'),
+  L3('本館B2 地下鉄口・12番出口','本館B2 地下鐵口・12號出口'));
+ entrance(109,42,0,L3('札幌PARCO','札幌PARCO'),
+  L3('地下2階・ポールタウン直結','地下2樓・POLE TOWN直達'));
  // South wall of Aurora Town near Kotori-no-hiroba: Marui Imai.
- entrance(252,-102,-Math.PI/2,ja?'丸井今井 札幌本店':'丸井今井 札幌本店',
-  ja?'大通館B2・小鳥のひろば側玄関':'大通館B2・小鳥廣場側玄關');
+ entrance(252,-102,-Math.PI/2,L3('丸井今井 札幌本店','丸井今井 札幌本店'),
+  L3('大通館B2・小鳥のひろば側玄関','大通館B2・小鳥廣場側玄關'));
 }
 // Chi-ka-ho intersection plazas (official: three, at Kita-3, Kita-2 and
 // Kita-Odori, wider than the rest spaces). Nicknames from the city
@@ -9454,7 +9706,7 @@ function buildChikahoPlazas(grp,pts,tags){
   var nt=canvasTex(1024,256,function(g){g.fillStyle='#f6f4ee';g.fillRect(0,0,1024,256);
    g.fillStyle='#2f6f9e';g.fillRect(0,0,1024,18);
    g.fillStyle='#1d2a3a';g.textAlign='center';g.font='800 96px sans-serif';g.fillText(pl.nick,512,128);
-   g.font='700 52px sans-serif';g.fillStyle='#4a5a6a';g.fillText(ja?pl.ja:pl.zh,512,212);});
+   g.font='700 52px sans-serif';g.fillStyle='#4a5a6a';g.fillText(L3(pl.ja,pl.zh),512,212);});
   [0,Math.PI].forEach(function(r){
    var sg=new THREE.Mesh(new THREE.PlaneGeometry(9,2.25),cMat(new THREE.MeshBasicMaterial({map:nt,
     depthWrite:false,side:THREE.FrontSide}),0.97));
@@ -9564,8 +9816,8 @@ function buildChikahoExits(grp,pts,tags,halfW){
    g.font='600 20px sans-serif';g.fillText('Exit',20,96);
    g.font='800 92px sans-serif';g.fillText(String(ex.n),112,98);
    g.fillStyle='#ffffff';g.textAlign='left';g.font='700 40px sans-serif';
-   g.fillText(ja?'出口':'出口',-999,-999);
-   g.font='700 32px sans-serif';g.fillStyle='#ffffff';g.fillText(ja?ex.ja:ex.zh,224,76,280);});
+   g.fillText(L3('出口','出口'),-999,-999);
+   g.font='700 32px sans-serif';g.fillStyle='#ffffff';g.fillText(L3(ex.ja,ex.zh),224,76,280);});
   plate(5.2,1.3,wx-ex.side*0.05,DEPTH+4.6,ex.z,ry,t);});
  CHIKAHO_DOORS.forEach(function(dr){
   dr.z=chikahoZ(dr.y);var hw=halfAt(dr.z);if(hw===null)return;
@@ -9578,8 +9830,8 @@ function buildChikahoExits(grp,pts,tags,halfW){
    box(0.12,3.0,0.12,wx,DEPTH+1.5,dr.z+d*2.35+1.17,railMat,10);}
   var t=canvasTex(512,96,function(g){g.fillStyle='#2a2622';g.fillRect(0,0,512,96);
    g.fillStyle='#f4ecd8';g.font='700 44px sans-serif';g.textAlign='center';
-   g.fillText(ja?dr.ja:dr.zh,256,52,480);
-   g.font='600 24px sans-serif';g.fillStyle='#e8c25a';g.fillText(ja?'地下直結':'地下直通',256,84);});
+   g.fillText(L3(dr.ja,dr.zh),256,52,480);
+   g.font='600 24px sans-serif';g.fillStyle='#e8c25a';g.fillText(L3('地下直結','地下直通'),256,84);});
   plate(6.4,1.2,wx-dr.side*0.05,DEPTH+3.6,dr.z,ry,t);});}
 function buildCorridor(dense,segTags){
  var grp=new THREE.Group();
@@ -9754,12 +10006,12 @@ function buildCorridor(dense,segTags){
     var sub=(nearSt||'')+(nearEx?'　'+nearEx:'');
     var gsW=chk?hw*2-1.2:Math.min(5.6,hw*0.8);
     var gs=new THREE.Mesh(new THREE.PlaneGeometry(gsW,chk?1.15:gsW/6.4),
-     cMat(new THREE.MeshBasicMaterial({map:chk?chikahoSignTex(dz>0?(CFG.lang==='ja'?'大通・すすきの':'大通・薄野'):(CFG.lang==='ja'?'札幌駅':'札幌站'),nearEx||''):guideSignTex(segName,sub,'up'),
+     cMat(new THREE.MeshBasicMaterial({map:chk?chikahoSignTex(dz>0?(L3('大通・すすきの','大通・薄野')):(L3('札幌駅','札幌站')),nearEx||''):guideSignTex(segName,sub,'up'),
       depthWrite:false,side:THREE.FrontSide}),0.96));
     gs.position.set(px,DEPTH+(chk?3.75:3.05),pz);gs.rotation.y=ang+Math.PI;gs.renderOrder=10;
     gs.material.depthTest=true;grp.add(gs);
     var gs2=new THREE.Mesh(gs.geometry,chk?cMat(new THREE.MeshBasicMaterial({
-      map:chikahoSignTex(dz>0?(CFG.lang==='ja'?'札幌駅':'札幌站'):(CFG.lang==='ja'?'大通・すすきの':'大通・薄野'),nearEx||''),
+      map:chikahoSignTex(dz>0?(L3('札幌駅','札幌站')):(L3('大通・すすきの','大通・薄野')),nearEx||''),
       depthWrite:false,side:THREE.FrontSide}),0.96):gs.material);
     if(chk)gs2.material.depthTest=true;
     gs2.position.copy(gs.position);gs2.rotation.y=ang;gs2.renderOrder=10;
@@ -9827,16 +10079,16 @@ function buildHinode(grp,pts){
  // tenant signs over the entrance, left to right in the photo
  // (south to north for a walker facing the entrance)
  plate(6.6,1.35,wx+0.35,DEPTH+3.25,cz-6.8,Math.PI/2,
-  signTex(ja?'玉光堂':'玉光堂','CD/DVD・楽器 B1F','#f6f2ea','#c8262e'));
+  signTex(L3('玉光堂','玉光堂'),L3('CD/DVD・楽器 B1F','CD/DVD・樂器 B1F','CD/DVD / Instruments B1F'),'#f6f2ea','#c8262e'));
  plate(6.6,1.35,wx+0.35,DEPTH+3.25,cz,Math.PI/2,
-  signTex('BUNKYODO',ja?'文教堂 B1・B2':'文教堂 B1・B2','#1c4f9c','#ffffff'));
+  signTex('BUNKYODO',L3('文教堂 B1・B2','文教堂 B1・B2'),'#1c4f9c','#ffffff'));
  plate(6.6,1.35,wx+0.35,DEPTH+3.25,cz+6.8,Math.PI/2,
-  signTex(ja?'日之出ビル':'日之出大樓','10番出口','#f6f2ea','#c8262e'));
+  signTex(L3('日之出ビル','日之出大樓'),'10番出口','#f6f2ea','#c8262e'));
  // lit wall signs on the south stretch, as in the photo
  plate(5.4,0.95,wx+0.35,DEPTH+2.5,cz-12.6,Math.PI/2,
-  signTex(ja?'アデランス':'Aderans',ja?'日之出ビル1F':'日之出大樓1F','#ffffff','#33404c'));
+  signTex(L3('アデランス','Aderans'),L3('日之出ビル1F','日之出大樓1F'),'#ffffff','#33404c'));
  plate(5.4,0.95,wx+0.35,DEPTH+1.35,cz-12.6,Math.PI/2,
-  signTex('SUIT SQUARE',ja?'日之出ビル1F':'日之出大樓1F','#ffffff','#33404c'));
+  signTex('SUIT SQUARE',L3('日之出ビル1F','日之出大樓1F'),'#ffffff','#33404c'));
  // big video sign standing in front of the entrance (Hanabi vision),
  // readable from both walking directions, poster wrap on the sides
  box(1.2,3.6,4.6,105,DEPTH+1.8,cz,dark,9);
@@ -9848,10 +10100,10 @@ function buildHinode(grp,pts){
   for(var i=0;i<26;i++){var a=i*2.4,r=30+(i%7)*22;
    c.beginPath();c.arc(w/2+Math.cos(a)*r,190+Math.sin(a)*r*0.7,4+(i%3)*2,0,6.29);c.fill();}
   c.fillStyle='#ffffff';c.textAlign='center';c.font='900 92px sans-serif';
-  c.fillText(ja?'ハナビ':'HANABI',w/2,215);
+  c.fillText(L3('ハナビ','HANABI'),w/2,215);
   c.fillStyle='#14161a';c.fillRect(0,h-92,w,92);c.fillStyle='#ffffff';
   c.font='700 30px sans-serif';
-  c.fillText(ja?'すすきのの2次会に特化した公式LINEはじめました':'薄野二次會官方LINE開通',w/2,h-38,w-30);});
+  c.fillText(L3('すすきのの2次会に特化した公式LINEはじめました','薄野二次會官方LINE開通'),w/2,h-38,w-30);});
  plate(4.2,3.0,105,DEPTH+2.0,cz-2.38,Math.PI,vidTex);
  plate(4.2,3.0,105,DEPTH+2.0,cz+2.38,0,vidTex);
  // two green public phones on a stand + the red post box (south side)
@@ -9871,17 +10123,17 @@ function buildHinode(grp,pts){
  // north-east in the photo: 4-chome crossroads exit sign, a vertical
  // digital sign, and the Hokkaido Bank glass doors behind it
  plate(7.5,1.15,107,DEPTH+3.7,cz-13,0,
-  signTex(ja?'4丁目十字街出入口':'4丁目十字街出入口','↑','#14161a','#f2d23a'));
+  signTex(L3('4丁目十字街出入口','4丁目十字街出入口'),'↑','#14161a','#f2d23a'));
  var digTex=canvasTex(256,640,function(c,w,h){
   var gr=c.createLinearGradient(0,0,0,h);gr.addColorStop(0,'#2a8fc8');gr.addColorStop(1,'#f2f6fa');
   c.fillStyle=gr;c.fillRect(0,0,w,h);c.fillStyle='#ffffff';c.textAlign='center';
-  c.font='800 44px sans-serif';c.fillText(ja?'大通':'大通',w/2,120);
+  c.font='800 44px sans-serif';c.fillText(L3('大通','大通'),w/2,120);
   c.font='700 30px sans-serif';c.fillText('ODORI',w/2,175);});
  plate(1.7,4.0,110.5,DEPTH+2.0,cz-9,-Math.PI/2,digTex);
  var bank=new THREE.Mesh(new THREE.PlaneGeometry(9,3.4),glass);
  bank.position.set(112,DEPTH+1.7,cz-15);bank.rotation.y=-Math.PI/2;bank.renderOrder=9;g.add(bank);
  plate(6.5,0.95,111.8,DEPTH+3.85,cz-15,-Math.PI/2,
-  signTex(ja?'北海道銀行':'北海道銀行','ATM','#f6f2ea','#1c6e4a'));
+  signTex(L3('北海道銀行','北海道銀行'),'ATM','#f6f2ea','#1c6e4a'));
  // a couple of quiet figures waiting, as a meeting place reads
  var personM=cMat(new THREE.MeshBasicMaterial({map:PERSON_TEX,transparent:true,
   depthWrite:false,side:THREE.DoubleSide}),0.55);
@@ -9920,7 +10172,7 @@ function buildTohoSapporo(grp,pts,tags){
   c.textAlign='left';c.fillText(l[1],104,124,w/2-130);
   c.textAlign='right';c.fillText(r[1],w-104,124,w/2-130);});}
  var dark=M(0x232e3a),blue=M(0x3a7bd5),tvm=M(0x3a7bd5),scr=M(0xe8f4ff,0.9);
- var A=ja?'北':'北',J=function(a,b){return ja?a:b;};
+ var A=L3('北','北'),J=function(a,b){return L3(a,b);};
  // passage walls: north z = -750.3, south z = -739.7 (half 5 around -745);
  // Toho concourse walls: x = 354.7 / 365.3
  var E=[
@@ -9973,14 +10225,14 @@ function buildTohoOdori(grp,pts,tags){
  var e=box(4.0,0.25,12.5,2.6,DEPTH-2.6,zw-6.2,esc,9);e.rotation.x=-0.43;
  [-4.9,-0.3,0.3,4.9].forEach(function(x){var r=box(0.12,0.9,12.5,x,DEPTH-2.0,zw-6.2,rail,9);r.rotation.x=-0.43;});
  plate(9.6,1.5,0,DEPTH+3.5,zw+0.16,0,
-  tex(ja?'東豊線 改札口（地下3階）':'東豐線 剪票口（地下3樓）',ja?'Toho Line · さっぽろ・栄町 / 福住 方面':'Toho Line · 往札幌・榮町 / 福住','#3a7bd5',' ↓'));
+  tex(L3('東豊線 改札口（地下3階）','東豐線 剪票口（地下3樓）'),L3('Toho Line · さっぽろ・栄町 / 福住 方面','Toho Line · 往札幌・榮町 / 福住'),'#3a7bd5',' ↓'));
  // hanging signs across the passage, one face for each walking direction
- [[-26,ja?'東豊線のりば この先左':'東豐線月台 前方左側'],[26,ja?'東豊線のりば この先右':'東豐線月台 前方右側']].forEach(function(sg){
+ [[-26,L3('東豊線のりば この先左','東豐線月台 前方左側')],[26,L3('東豊線のりば この先右','東豐線月台 前方右側')]].forEach(function(sg){
   var x=sg[0],face=x<0?-Math.PI/2:Math.PI/2;
   box(0.2,1.2,9,x,DEPTH+3.6,0,dark,9);
   plate(9,1.15,x+(x<0?-0.12:0.12),DEPTH+3.6,0,face,tex(sg[1],'Toho Line · B3','#3a7bd5'));});
  plate(6,0.95,12,DEPTH+3.6,zw+0.16,0,
-  tex(ja?'東西線 バスセンター前方面':'東西線 往巴士中心前','Tozai Line · B2','#e8862e',' ↓'));}
+  tex(L3('東西線 バスセンター前方面','東西線 往巴士中心前'),'Tozai Line · B2','#e8862e',' ↓'));}
 // White direction triangles laid on the red route band, in travel order
 // (index order = arc order, so setReveal can uncover them progressively).
 function routeChevrons(dense,step,y,w,len,depthTest){
@@ -10147,30 +10399,28 @@ AREA_LABELS.forEach(function(a){var q=[a[0],a[1]];
  if(a[2]==='nishi2')q=ugW(a);
  var areaTxt=S[a[2]]||a[2];
  if(a[2]==='chikaho')areaTxt+=' 5:45–0:30';
- if(a[2]==='pole'||a[2]==='aurora')areaTxt+=(CFG.lang==='ja'?' 通路5:40–0:30':' 通道5:40–0:30');
+ if(a[2]==='pole'||a[2]==='aurora')areaTxt+=(L3(' 通路5:40–0:30',' 通道5:40–0:30'));
  addLabel(q[0],DEPTH-6,q[1],areaTxt,'area');});
 // Underground range endpoints + direct-connection markers: the answer
 // to "how far can I walk underground" at a glance.
 (function(){
  var ja=CFG.lang==='ja';
- var ends=[[N.susukino,ja?'地下道はここまで（南は地上／地下鉄）':'地下道到此為止（往南走地面／搭地鐵）'],
-  [N.bcE,ja?'地下道はここまで（バスセンター前 東6丁目）':'地下道到此為止（巴士中心前 東6丁目）'],
-  [N.odoriW,ja?'大通駅西側コンコース':'大通站西側大廳'],
-  [N.soseiSq,ja?'西2丁目地下歩道・創世スクエア直結':'西2丁目地下步道・創世廣場直達']];
+ var ends=[[N.susukino,L3('地下道はここまで（南は地上／地下鉄）','地下道到此為止（往南走地面／搭地鐵）')],
+  [N.bcE,L3('地下道はここまで（バスセンター前 東6丁目）','地下道到此為止（巴士中心前 東6丁目）')],
+  [N.odoriW,L3('大通駅西側コンコース','大通站西側大廳')],
+  [N.soseiSq,L3('西2丁目地下歩道・創世スクエア直結','西2丁目地下步道・創世廣場直達')]];
  ends.forEach(function(e){var w=ugW(e[0]);var el=addLabel(w[0],10,w[1],e[1],'exit');
   el.style.background='rgba(120,20,60,.88)';el.style.borderColor='#ff9ecb';el.style.fontWeight='700';});
  DESTS.forEach(function(d){if(!DIRECT_DEST[d.id])return;
-  var el=addLabel(d.pos[0],16,d.pos[1],ja?'地下直結・外に出ずに着く':'地下直達・不用到地面','facility');
+  var el=addLabel(d.pos[0],16,d.pos[1],L3('地下直結・外に出ずに着く','地下直達・不用到地面'),'facility');
   el.style.background='rgba(120,84,0,.92)';el.style.borderColor='#ffd76a';});
  // legend: folded to one small button by default (the open panel
  // covered the upper-left of the phone screen); a tap opens it and
  // shows the underground range in the city, a second tap closes both.
  var lg=document.createElement('div');
  lg.style.cssText='position:fixed;left:10px;top:64px;z-index:9;color:#efe9df;background:rgba(20,24,36,.72);border:1px solid rgba(239,233,223,.35);border-radius:12px;padding:5px 10px;font-size:11px;line-height:1.6;max-width:64vw;backdrop-filter:blur(4px);cursor:pointer;user-select:none;-webkit-user-select:none';
- var lgOpen=ja
-  ?'<b>地下で歩ける範囲 ▴</b><br><span style="color:#19b8a6">■</span>チ・カ・ホ 5:45–0:30　<span style="color:#35b56a">■</span>ポールタウン<br><span style="color:#f09a2e">■</span>オーロラタウン　<span style="color:#e65aa0">■</span>西2丁目地下歩道<br><span style="color:#9a6ad8">■</span>アピア　<span style="color:#2a8fc8">■</span>東豊線連絡　<span style="color:#d65a7a">■</span>500m美術館<br>金色＝地下直結　緑破線＝地下鉄（歩けない）'
-  :'<b>地下可步行範圍 ▴</b><br><span style="color:#19b8a6">■</span>Chi-Ka-Ho 5:45–0:30　<span style="color:#35b56a">■</span>Pole Town<br><span style="color:#f09a2e">■</span>Aurora Town　<span style="color:#e65aa0">■</span>西2丁目地下步道<br><span style="color:#9a6ad8">■</span>APIA　<span style="color:#2a8fc8">■</span>東豐線連絡　<span style="color:#d65a7a">■</span>500m美術館<br>金色＝地下直達　綠虛線＝地鐵（不可步行）';
- var lgShut=ja?'<b>地下で歩ける範囲を見る ▾</b>':'<b>看地下可步行範圍 ▾</b>';
+ var lgOpen=L3('<b>地下で歩ける範囲 ▴</b><br><span style="color:#19b8a6">■</span>チ・カ・ホ 5:45–0:30　<span style="color:#35b56a">■</span>ポールタウン<br><span style="color:#f09a2e">■</span>オーロラタウン　<span style="color:#e65aa0">■</span>西2丁目地下歩道<br><span style="color:#9a6ad8">■</span>アピア　<span style="color:#2a8fc8">■</span>東豊線連絡　<span style="color:#d65a7a">■</span>500m美術館<br>金色＝地下直結　緑破線＝地下鉄（歩けない）','<b>地下可步行範圍 ▴</b><br><span style="color:#19b8a6">■</span>Chi-Ka-Ho 5:45–0:30　<span style="color:#35b56a">■</span>Pole Town<br><span style="color:#f09a2e">■</span>Aurora Town　<span style="color:#e65aa0">■</span>西2丁目地下步道<br><span style="color:#9a6ad8">■</span>APIA　<span style="color:#2a8fc8">■</span>東豐線連絡　<span style="color:#d65a7a">■</span>500m美術館<br>金色＝地下直達　綠虛線＝地鐵（不可步行）');
+ var lgShut=L3('<b>地下で歩ける範囲を見る ▾</b>','<b>看地下可步行範圍 ▾</b>');
  lg.innerHTML=lgShut;
  lg.addEventListener('click',function(ev){ev.stopPropagation();rangeShow=!rangeShow;lg.innerHTML=rangeShow?lgOpen:lgShut;});
  lg.addEventListener('pointerdown',function(ev){ev.stopPropagation();});
@@ -10178,15 +10428,15 @@ AREA_LABELS.forEach(function(a){var q=[a[0],a[1]];
  // Hinode Building front (Odori Sta. exit 10, Minami-1 Nishi-4):
  // a meeting-place landmark underground, labelled when zoomed in.
  var hw=ugW([90,-134]);
- addLabel(hw[0],2,hw[1],ja?'日之出ビル前（大通駅）':'日之出大樓前（大通站）','facility',14);
+ addLabel(hw[0],2,hw[1],L3('日之出ビル前（大通駅）','日之出大樓前（大通站）'),'facility',14);
 })();
 FACILITY_LABELS.forEach(function(a){
  // anchor on the building body: a label floating above the roof
  // projects onto the building behind it at an oblique angle and
  // reads as shifted (Monterey / New Otani, 2026-12-10 photo)
- addLabel(a[0],Math.min(a[1],14+a[1]*0.38),a[2],a[3],'facility',a[1]<=30?14:(a[1]>90?90:38));});
+ addLabel(a[0],Math.min(a[1],14+a[1]*0.38),a[2],L3(a[3],trZh(a[3])),'facility',a[1]<=30?14:(a[1]>90?90:38));});
 // labels of the landmarks built from tools/landmarks.json
-Object.keys(LM_BUILT).forEach(function(id){var f=LM_BUILT[id],t=CFG.lang==='ja'?f.label:(f.label_zh||f.label);
+Object.keys(LM_BUILT).forEach(function(id){var f=LM_BUILT[id],t=f.label?L3(f.label,f.label_zh||trZh(f.label),f.label_en):null;
  if(!t)return;
  // drugstore labels are small: they appear only when zoomed right in,
  // so 21 of them do not cover the centre at the opening view
@@ -10552,9 +10802,9 @@ function cutShops(cx,y,cz,w){
   cutBox(2.2,6.5,2.2,px1,-12.7,sz-16+(p1%3)*9,0x2b3440,0.92);}
  for(var p2=0;p2<7;p2++){var px2=sx-54+p2*18;
   cutBox(2.2,6.5,2.2,px2,-22.2,sz-24,0x2b3440,0.92);}
- cutText(ja?'すすきの交差点':'薄野十字路口',sx,10,sz-44,62);
- cutText(ja?'地下1階 ポールタウン・改札':'地下1樓 Pole Town・剪票口',sx+52,-6.5,sz-46,56);
- cutText(ja?'地下2階 南北線ホーム':'地下2樓 南北線月台',sx+52,-18.5,sz-46,50);
+ cutText(L3('すすきの交差点','薄野十字路口'),sx,10,sz-44,62);
+ cutText(L3('地下1階 ポールタウン・改札','地下1樓 Pole Town・剪票口'),sx+52,-6.5,sz-46,56);
+ cutText(L3('地下2階 南北線ホーム','地下2樓 南北線月台'),sx+52,-18.5,sz-46,50);
  // --- Odori: B1 plaza/mall, B2 Namboku, B3 Tozai ---
  var ox=100,oz=ugZ(-95);
  cutBlock(ox,oz,195,86,-44,[{y:-16,h:9},{y:-27,h:9},{y:-38,h:9}]);
@@ -10581,11 +10831,10 @@ function cutShops(cx,y,cz,w){
   cutBox(7,7,7,tx2,11,oz-20,0x3f5c38,0.9);}
  for(var p3=0;p3<9;p3++){var px3=ox-70+p3*17;
   cutBox(2.2,6.5,2.2,px3,-12.7,oz-18+(p3%3)*9,0x2b3440,0.92);}
- cutText(ja?'大通地下広場':'大通地下廣場',ox,10,oz-48,62);
- cutText(ja?'地下1階 地下街・改札':'地下1樓 地下街・剪票口',ox+58,-6.5,oz-50,56);
- cutText(ja?'地下2階 南北線':'地下2樓 南北線',ox+58,-17.5,oz-50,44);
- cutText(ja?'地下3階 東西線（東豊線は東へ約300m・地下4階）':
-            '地下3樓 東西線（東豐線在東邊約300m・地下4樓）',ox+44,-28.5,oz-50,68);
+ cutText(L3('大通地下広場','大通地下廣場'),ox,10,oz-48,62);
+ cutText(L3('地下1階 地下街・改札','地下1樓 地下街・剪票口'),ox+58,-6.5,oz-50,56);
+ cutText(L3('地下2階 南北線','地下2樓 南北線'),ox+58,-17.5,oz-50,44);
+ cutText(L3('地下3階 東西線（東豊線は東へ約300m・地下4階）','地下3樓 東西線（東豐線在東邊約300m・地下4樓）'),ox+44,-28.5,oz-50,68);
 })();
 function setCutMode(on,instant){
  cutMode=!!on;cutGroup.visible=cutMode;
@@ -10645,7 +10894,7 @@ function renderDestList(){
   if(curDest&&curDest.id===d.id)b.classList.add('on');
   var n=document.createElement('span');n.className='h-name';n.textContent=destName(d);
   var a=document.createElement('span');a.className='h-addr';
-  a.textContent=(d.via?(S['via_'+d.via]||d.via)+'・':'')+(S['area_'+d.area]||d.area)+(d.addr?'・'+d.addr:'');
+  a.textContent=(d.via?(S['via_'+d.via]||d.via)+'・':'')+(S['area_'+d.area]||d.area)+(d.addr?'・'+L3(d.addr,trZh(d.addr)):'');
   b.appendChild(n);b.appendChild(a);
   b.addEventListener('click',function(){
    if(curDest&&curDest.id===d.id){curDest=null;clearRoute();
@@ -10684,37 +10933,38 @@ function showRoute(){
  var destNm=(CFG.destNames||{})[curDest.id]||curDest.id;
  var head=document.createElement('button');head.type='button';head.className='ri-head';
  head.setAttribute('aria-expanded','false');
- head.setAttribute('aria-label',CFG.lang==='ja'?'案内の詳細を開閉':'開關路線詳細');
+ head.setAttribute('aria-label',L3('案内の詳細を開閉','開關路線詳細'));
  var big=document.createElement('span');big.className='ri-big';
- var walkFull=CFG.lang==='ja'?curDest.wJa:curDest.wZh;
- var walkShort=(walkFull.match(/徒歩約?\d+分|步行約?\d+分鐘|直結|直達/)||[walkFull])[0];
- if(DIRECT_DEST[curDest.id])walkShort=CFG.lang==='ja'?'地下直結・外に出ずに着く':'地下直達・不用到地面';
- var ex=curDest._exit,isJa=CFG.lang==='ja';
+ var walkFull=L3(curDest.wJa,curDest.wZh);
+ var walkShort=(walkFull.match(/徒歩約?\d+分|步行約?\d+分鐘|about \d+ min walk|\d+ min walk|直結|直達|Direct connection/i)||[walkFull])[0];
+ if(DIRECT_DEST[curDest.id])walkShort=L3('地下直結・外に出ずに着く','地下直達・不用到地面');
+ var ex=curDest._exit,isJa=LANG==='ja';
  var surfMin=Math.max(1,Math.round((r.surfMeters||0)/80));
  // The exit number leads the card and stays on screen for the whole
  // ride. For hotels past the walkway it is the exit the drawn route
  // really climbs (picked from the verified exits by shortest walk).
  var exSt=ex?EXIT_ST[ex.st]:null;
  var exitText=ex
-  ? (isJa?exSt.ja+ex.num+'番出口から地上へ':'由'+exSt.zh+ex.num+'號出口上地面')
-  : (isJa?curDest.exJa:curDest.exZh);
+  ? L3(exSt.ja+ex.num+'番出口から地上へ','由'+exSt.zh+ex.num+'號出口上地面','Up to street level at '+exSt.en+' Exit '+ex.num)
+  : L3(curDest.exJa,curDest.exZh);
  var exSpan=document.createElement('span');
  exSpan.textContent=exitText+' → ';
  exSpan.style.cssText='color:#ff9d8f;font-size:15px;font-weight:700';
  big.appendChild(exSpan);
  big.appendChild(document.createTextNode(destNm+'　'+(ex
-  ? (isJa?'地上 約'+Math.round(r.surfMeters||0)+'m・約'+surfMin+'分':'走地面約'+Math.round(r.surfMeters||0)+'m・約'+surfMin+'分鐘')
+  ? L3('地上 約'+Math.round(r.surfMeters||0)+'m・約'+surfMin+'分','走地面約'+Math.round(r.surfMeters||0)+'m・約'+surfMin+'分鐘','then about '+Math.round(r.surfMeters||0)+' m on the street, about '+surfMin+' min')
   : walkShort+(!DIRECT_DEST[curDest.id]&&(r.surfMeters||0)>25
-     ? (isJa?'（地上 約'+Math.round(r.surfMeters)+'m）':'（走地面約'+Math.round(r.surfMeters)+'m）'):' '))));
+     ? L3('（地上 約'+Math.round(r.surfMeters)+'m）','（走地面約'+Math.round(r.surfMeters)+'m）',' (about '+Math.round(r.surfMeters)+' m on the street)'):' '))));
  // Past the walkway the snow walk can be long: the subway on the
  // hotel's own line is shown up front, not hidden in the detail.
  var alt=altLine(curDest);
  if(ex&&alt){
   var altSpan=document.createElement('span');
   altSpan.style.cssText='display:block;margin-top:3px;color:#9fd8ff;font-size:12.5px;font-weight:600';
-  altSpan.textContent=isJa
-   ? '雪の日は地下鉄'+LINE_NAME[alt].ja+'で '+curDest.exJa+'（'+curDest.wJa+'）'
-   : '下雪天搭地鐵'+LINE_NAME[alt].zh+'到 '+curDest.exZh+'（'+curDest.wZh+'）';
+  altSpan.textContent=L3(
+   '雪の日は地下鉄'+LINE_NAME[alt].ja+'で '+curDest.exJa+'（'+curDest.wJa+'）',
+   '下雪天搭地鐵'+LINE_NAME[alt].zh+'到 '+curDest.exZh+'（'+curDest.wZh+'）',
+   'On snowy days, take the subway '+LINE_NAME[alt].en+' to '+trEn(curDest.exJa)+' ('+trEn(curDest.wJa)+')');
   big.appendChild(altSpan);}
  big.style.whiteSpace='normal';big.style.fontSize='14px';
  var chev=document.createElement('span');chev.className='ri-chev';chev.textContent='⌄';
@@ -10725,22 +10975,24 @@ function showRoute(){
  var detail=document.createElement('div');detail.className='ri-detail';
  var t=document.createElement('div');t.className='ri-title';
  t.textContent=(S['start_'+curStart]||curStart)+' → '+(ex
-  ? exitText+' → '+(isJa?'地上を歩く → ':'走地面 → ')
-  : (isJa?curDest.exJa:curDest.exZh)+' → ')+destNm;
+  ? exitText+' → '+L3('地上を歩く → ','走地面 → ','walk on the street → ')
+  : L3(curDest.exJa,curDest.exZh)+' → ')+destNm;
  var b=document.createElement('div');b.className='ri-body';
  var underMin=Math.max(1,Math.round(r.meters/80));
  var surfM=Math.round(r.surfMeters||0);
  b.textContent=(S.under||'')+' '+segs.join(' → ')+'（'+(S.about||'')+r.meters+'m・'+
-   (isJa?'地下 約'+underMin+'分':'地下約'+underMin+'分鐘')+'）'+
-   (ex?(isJa
-     ? '　※地下道は'+exSt.ja+'まで。そこから先は地上を歩きます（約'+surfM+'m）。'+
-       (alt?'地下鉄'+LINE_NAME[alt].ja+'で'+curDest.exJa+'へ行く方法もあります。':'')
-     : '　※地下道只到'+exSt.zh+'，之後走地面（約'+surfM+'m）。'+
-       (alt?'也可搭'+LINE_NAME[alt].zh+'到'+curDest.exZh+'。':'')):'')+
-   (curDest.addr?'　'+curDest.addr:'')+
+   L3('地下 約'+underMin+'分','地下約'+underMin+'分鐘','about '+underMin+' min underground')+'）'+
+   (ex?L3(
+     '　※地下道は'+exSt.ja+'まで。そこから先は地上を歩きます（約'+surfM+'m）。'+
+       (alt?'地下鉄'+LINE_NAME[alt].ja+'で'+curDest.exJa+'へ行く方法もあります。':''),
+     '　※地下道只到'+exSt.zh+'，之後走地面（約'+surfM+'m）。'+
+       (alt?'也可搭'+LINE_NAME[alt].zh+'到'+curDest.exZh+'。':''),
+     ' Note: the underground walkway ends at '+exSt.en+'; from there you walk on the street (about '+surfM+' m).'+
+       (alt?' You can also take the subway '+LINE_NAME[alt].en+' to '+trEn(curDest.exJa)+'.':'')):'')+
+   (curDest.addr?'　'+L3(curDest.addr,trZh(curDest.addr)):'')+
    (function(){var seen={},hs=[];segs.forEach(function(nm){
      Object.keys(SEG_HOURS).forEach(function(k){
-      if((S[k]||k)===nm&&!seen[k]){seen[k]=1;hs.push(isJa?SEG_HOURS[k].ja:SEG_HOURS[k].zh);}});});
+      if((S[k]||k)===nm&&!seen[k]){seen[k]=1;hs.push(L3(SEG_HOURS[k].ja,SEG_HOURS[k].zh));}});});
     return hs.length?'　'+hs.join('／'):'';})();
  detail.appendChild(t);detail.appendChild(b);
  info.appendChild(head);info.appendChild(detail);
@@ -10768,15 +11020,15 @@ var panelBtnLabel=panelBtn?panelBtn.textContent:'';
 function setPanelOpen(open){
  panelEl.classList.toggle('open',!!open);
  if(panelBtn){panelBtn.setAttribute('aria-expanded',open?'true':'false');
-  panelBtn.textContent=open?(CFG.lang==='ja'?'⌄ リストを引っ込める':'⌄ 收起清單'):panelBtnLabel;}}
+  panelBtn.textContent=open?(L3('⌄ リストを引っ込める','⌄ 收起清單')):panelBtnLabel;}}
 if(panelBtn)panelBtn.addEventListener('click',function(){
  setPanelOpen(!panelEl.classList.contains('open'));});
 // close bar at the top of the list
 var listWrapEl=document.getElementById('listWrap');
 if(listWrapEl){var listClose=document.createElement('button');
  listClose.id='listClose';listClose.type='button';
- listClose.textContent=CFG.lang==='ja'?'⌄ 引っ込める':'⌄ 收起';
- listClose.setAttribute('aria-label',CFG.lang==='ja'?'ホテルリストを閉じる':'關閉飯店清單');
+ listClose.textContent=L3('⌄ 引っ込める','⌄ 收起');
+ listClose.setAttribute('aria-label',L3('ホテルリストを閉じる','關閉飯店清單'));
  var sheetDrag=null,sheetDragged=false;
  listClose.addEventListener('click',function(){
   if(sheetDragged){sheetDragged=false;return;}
@@ -10838,14 +11090,14 @@ if(resetBtn)resetBtn.addEventListener('click',function(){
 // kind; the list gives each place.
 (function(){
  var ja=CFG.lang==='ja';
- function T(j,z){return ja?j:z;}
+ function T(j,z){var r=L3(j,z);return (LANG==='en'&&r&&r.charAt(0)==='(')?' '+r:r;}
  var btn=document.getElementById('findBtn'),box=document.getElementById('findBox');
  if(!btn||!box||!box.querySelector)return;
  // n: node in N, or p: a point in the underground local frame (for shops above ground)
  var AREAS=[
   {id:'jr',n:'jr',ja:'JR札幌駅・アピア',zh:'JR札幌站・APIA'},
   {id:'sap',n:'sapporoSta',ja:'さっぽろ駅（地下鉄）',zh:'札幌站（地鐵）'},
-  {id:'chikaho',n:'k2',ja:'チ・カ・ホ',zh:'チ・カ・ホ（站前通地下步行空間）'},
+  {id:'chikaho',n:'k2',ja:'チ・カ・ホ',zh:'Chi-Ka-Ho（站前通地下步行空間）'},
   {id:'odori',n:'odori',ja:'大通駅',zh:'大通站'},
   {id:'odoriW',n:'odoriW',ja:'大通西5丁目',zh:'大通西5丁目'},
   {id:'aurora',n:'aurora3',ja:'オーロラタウン',zh:'Aurora Town'},
@@ -10859,8 +11111,8 @@ if(resetBtn)resetBtn.addEventListener('click',function(){
  var tf=T('免税あり','可免稅');
  var KINDS={
   atm:{label:T('ATM','ATM'),title:T('ATM（海外のカードが使える）','ATM（可用海外卡）'),pin:'ATM',rows:[
-   ['jr','セブン銀行　'+T('JR札幌駅 西口改札の近く','JR札幌站 西口剪票口附近'),'5:10–24:00'],
-   ['jr','セブン銀行　'+T('アピア キャッシュサービスコーナー','APIA 自動提款區'),'8:00–21:00'],
+   ['jr',T('セブン銀行　',null)+T('JR札幌駅 西口改札の近く','JR札幌站 西口剪票口附近'),'5:10–24:00'],
+   ['jr',T('セブン銀行　',null)+T('アピア キャッシュサービスコーナー','APIA 自動提款區'),'8:00–21:00'],
    ['jr',T('ゆうちょ銀行　アピア 地下1階 ATMコーナー','郵局銀行　APIA 地下1樓 ATM區'),T('7:00–21:00','7:00–21:00')],
    ['sap',T('イオン銀行　南北線 地下1階 JR側改札口の横','AEON銀行　南北線 地下1樓 JR側剪票口旁'),''],
    ['sap',T('セブン銀行　南北線 改札の外のコンコース','7-Eleven銀行　南北線 剪票口外大廳'),'6:00–24:00'],
@@ -10876,9 +11128,9 @@ if(resetBtn)resetBtn.addEventListener('click',function(){
    ['pole',T('北洋銀行　ポールタウン 総合案内所の隣','北洋銀行　Pole Town 綜合服務台旁'),'6:00–24:00'],
    ['susu',T('セブン銀行　ココノ ススキノ 地下1階 エスカレーター付近','7-Eleven銀行　COCONO SUSUKINO 地下1樓 手扶梯附近'),'5:30–24:30'],
    ['susu',T('北洋銀行　ココノ ススキノ 地下2階','北洋銀行　COCONO SUSUKINO 地下2樓'),'10:00–21:00']],
-   src:[['セブン銀行','https://www.sevenbank.co.jp/intlcard'],[T('ゆうちょ銀行','郵局銀行'),'https://www.jp-bank.japanpost.jp/kojin/access/atm/kj_acs_atm_ias.html'],[T('北洋銀行','北洋銀行'),'https://www.hokuyobank.co.jp/pdf/person_service__h__overseas_atmlist.pdf'],[T('イオン銀行','AEON銀行'),'https://www.aeonbank.co.jp/atm/card/securities-credit/oversea/']]},
+   src:[[T('セブン銀行',null),'https://www.sevenbank.co.jp/intlcard'],[T('ゆうちょ銀行','郵局銀行'),'https://www.jp-bank.japanpost.jp/kojin/access/atm/kj_acs_atm_ias.html'],[T('北洋銀行','北洋銀行'),'https://www.hokuyobank.co.jp/pdf/person_service__h__overseas_atmlist.pdf'],[T('イオン銀行','AEON銀行'),'https://www.aeonbank.co.jp/atm/card/securities-credit/oversea/']]},
   lock:{label:T('ロッカー','置物櫃'),title:T('コインロッカー','投幣置物櫃'),pin:T('ロッカー','置物櫃'),rows:[
-   ['jr',T('JR札幌駅　西・東コンコースと改札内','JR札幌站　西・東大廳與剪票口內'),T('大サイズ 700・800円、'+ok+'（目安）','大型 700・800日圓，'+ok+'（參考）')],
+   ['jr',T('JR札幌駅　西・東コンコースと改札内','JR札幌站　西・東大廳與剪票口內'),T('大サイズ 700・800円、','大型 700・800日圓，')+ok+T('（目安）','（參考）')],
    ['sap',T('北側連絡通路　大18口','北側連絡通道　大18個'),ok],
    ['sap',T('南北線 北改札の南側　特大10口','南北線 北剪票口南側　特大10個'),ok],
    ['sap',T('南北線 南連絡通路　大10口','南北線 南連絡通道　大10個'),ok],
@@ -10895,7 +11147,7 @@ if(resetBtn)resetBtn.addEventListener('click',function(){
    ['pole',T('4プラ前　LL2・L2','4PLA前　LL2・L2'),T('6:00–24:00、','6:00–24:00，')+unk],
    ['susu',T('1番出口の付近（ポールタウン側）　特大12口','1號出口附近（Pole Town側）　特大12個'),ok],
    ['susu',T('3番出口の付近　特大4口','3號出口附近　特大4個'),ok]],
-   src:[[T('札幌市交通事業振興公社','札幌市交通事業振興公社'),'https://www.stsp.or.jp/business/subway/coinlocker/'],[T('さっぽろ地下街','札幌地下街'),'https://www.sapporo-chikagai.jp/coin-locker/'],['JR北海道','https://www.jrhokkaido.co.jp/network/locker/locker.pdf']]},
+   src:[[T('札幌市交通事業振興公社','札幌市交通事業振興公社'),'https://www.stsp.or.jp/business/subway/coinlocker/'],[T('さっぽろ地下街','札幌地下街'),'https://www.sapporo-chikagai.jp/coin-locker/'],[T('JR北海道',null),'https://www.jrhokkaido.co.jp/network/locker/locker.pdf']]},
   wc:{label:T('トイレ','廁所'),title:T('トイレ（改札の外）','廁所（剪票口外）'),pin:T('トイレ','廁所'),rows:[
    ['chikaho',T('北3条の付近　男女別と多目的トイレ2か所','北3條附近　男女廁與多功能廁所2間'),T('通れる時間 5:45–0:30','通行時間 5:45–0:30')],
    ['chikaho',T('北1条の付近　男女別と多目的トイレ2か所','北1條附近　男女廁與多功能廁所2間'),T('通れる時間 5:45–0:30','通行時間 5:45–0:30')],
@@ -10905,7 +11157,7 @@ if(resetBtn)resetBtn.addEventListener('click',function(){
    ['aurora',T('オーロラスクエアの東側　','Aurora Square東側　')+mp,''],
    ['pole',T('ギャラリーステラの横　','Gallery Stella旁　')+mp,''],
    ['susu',T('改札の外、4番出口の方（車いす・オストメイト・ベビーベッド）','剪票口外，往4號出口方向（輪椅・人工肛門設備・嬰兒床）'),'']],
-   src:[[T('チ・カ・ホ','チ・カ・ホ'),'https://www.sapporo-chikamichi.jp/about/'],[T('さっぽろ地下街','札幌地下街'),'https://sapporo-chikagai.jp/floorguide/facility'],['JRタワー','https://www.jr-tower.jp/physically_challenged'],[T('らくらくおでかけネット','らくらくおでかけネット'),'https://www.ecomo-rakuraku.jp/ja/station/%E5%A4%A7%E9%80%9A']]},
+   src:[[T('チ・カ・ホ','Chi-Ka-Ho'),'https://www.sapporo-chikamichi.jp/about/'],[T('さっぽろ地下街','札幌地下街'),'https://sapporo-chikagai.jp/floorguide/facility'],[T('JRタワー',null),'https://www.jr-tower.jp/physically_challenged'],[T('らくらくおでかけネット','Rakuraku Odekake Net'),'https://www.ecomo-rakuraku.jp/ja/station/%E5%A4%A7%E9%80%9A']]},
   ev:{label:T('エレベーター','電梯'),title:T('エレベーター（地上と地下）','電梯（地面⇔地下）'),pin:T('エレベーター','電梯'),rows:[
    ['jr',T('アピア S-10・S-23出口（南口広場）','APIA S-10・S-23出口（南口廣場）'),''],
    ['sap',T('2番出口（JR南口・アピア側）','2號出口（JR南口・APIA側）'),''],
@@ -10920,31 +11172,31 @@ if(resetBtn)resetBtn.addEventListener('click',function(){
    ['odori',T('大通公園1丁目のエレベーター','大通公園1丁目電梯'),''],
    ['susu',T('4番出口（すすきの駅で地上に出るエレベーターはここだけ）','4號出口（薄野站唯一通往地面的電梯）'),'']],
    foot:T('オーロラタウンとポールタウンには、地上に出るエレベーターがありません（さっぽろ地下街公式）。','Aurora Town與Pole Town沒有通往地面的電梯（札幌地下街官方）。'),
-   src:[[T('チ・カ・ホ','チ・カ・ホ'),'https://www.sapporo-chikamichi.jp/about/'],[T('さっぽろ地下街','札幌地下街'),'https://www.sapporo-chikagai.jp/qa'],[T('札幌市交通局','札幌市交通局'),'https://www.city.sapporo.jp/st/faq/barrierfree.html']]},
+   src:[[T('チ・カ・ホ','Chi-Ka-Ho'),'https://www.sapporo-chikamichi.jp/about/'],[T('さっぽろ地下街','札幌地下街'),'https://www.sapporo-chikagai.jp/qa'],[T('札幌市交通局','札幌市交通局'),'https://www.city.sapporo.jp/st/faq/barrierfree.html']]},
   drug:{label:T('ドラッグストア','藥妝店'),title:T('ドラッグストア','藥妝店'),pin:T('ドラッグストア','藥妝店'),rows:[
-   ['jr','サツドラ 札幌ステラプレイス店'+T('（イースト地下1階）','（East 地下1樓）'),T('8:00–20:00（土日10:00–）・','8:00–20:00（週六日10:00–）・')+tf],
-   ['jr','KoKuMiN 札幌アピア店',T('7:30–22:00（土日祝8:00–）','7:30–22:00（週六日假日8:00–）')],
-   ['jr','CityDrug シティドラッグ アピア店',T('7:45–22:00（日祝8:00–）','7:45–22:00（週日假日8:00–）')],
-   ['aurora','KoKuMiN 札幌オーロラ店',T('9:00–20:00','9:00–20:00')],
-   ['aurora','KoKuMiN 札幌地下店',T('8:00–21:00（日祝9:00–）','8:00–21:00（週日假日9:00–）')],
-   ['tanuki','薬マツモトキヨシ 札幌南1条店'+T('（南1条西3丁目）','（南1條西3丁目）'),'10:00–21:00'],
-   ['tanuki','薬マツモトキヨシ 札幌狸小路店'+T('（南2条西3丁目）','（南2條西3丁目）'),'10:00–22:00'],
-   ['tanuki','薬マツモトキヨシ 札幌狸小路Part2店'+T('（南3条西3丁目）','（南3條西3丁目）'),'10:00–23:00'],
-   ['tanuki','サツドラ moyuk SAPPORO'+T('（南2条西3丁目）','（南2條西3丁目）'),'10:00–22:00・'+tf],
-   ['tanuki','コクミンドラッグ 狸小路店'+T('（南3条西3丁目）','（南3條西3丁目）'),'10:00–23:00'],
-   ['tanuki','サツドラ 狸小路大王ビル店'+T('（南2条西5丁目）','（南2條西5丁目）'),'10:00–23:00・'+tf],
-   ['tanuki','サツドラ 狸小路5丁目店'+T('（南3条西5丁目）','（南3條西5丁目）'),'12:00–23:00・'+tf],
-   ['tanuki','ツルハドラッグ 狸小路5丁目店'+T('（南2条西5丁目）','（南2條西5丁目）'),'10:00–23:00'],
-   ['tanuki','コクミンドラッグ 狸小路5丁目店'+T('（南2条西5丁目）','（南2條西5丁目）'),'10:00–23:00'],
-   ['susu','サツドラ すすきの店'+T('（南4条西3丁目）','（南4條西3丁目）'),'13:00–0:00・'+tf],
-   ['susu','薬マツモトキヨシ 札幌すすきの店'+T('（南4条西3丁目）','（南4條西3丁目）'),'10:00–22:00'],
-   ['south','ツルハドラッグ 南6条店'+T('（南6条西9丁目）','（南6條西9丁目）'),T('24時間','24小時')],
-   ['south','ツルハドラッグ 南8条店'+T('（南8条西7丁目）','（南8條西7丁目）'),T('24時間','24小時')],
-   ['south','サツドラ 南11条店'+T('（南11条西10丁目）','（南11條西10丁目）'),'9:00–0:00・'+tf],
-   ['east','サツドラ ファクトリー店'+T('（サッポロファクトリー フロンティア館2階）','（札幌工廠 Frontier館2樓）'),'10:00–20:00・'+tf],
-   ['east','ツルハドラッグ 北6条店'+T('（北6条東3丁目）','（北6條東3丁目）'),'8:00–23:00']],
+   ['jr',T('サツドラ 札幌ステラプレイス店',null)+T('（イースト地下1階）','（East 地下1樓）'),T('8:00–20:00（土日10:00–）・','8:00–20:00（週六日10:00–）・')+tf],
+   ['jr',T('KoKuMiN 札幌アピア店',null),T('7:30–22:00（土日祝8:00–）','7:30–22:00（週六日假日8:00–）')],
+   ['jr',T('CityDrug シティドラッグ アピア店',null),T('7:45–22:00（日祝8:00–）','7:45–22:00（週日假日8:00–）')],
+   ['aurora',T('KoKuMiN 札幌オーロラ店',null),T('9:00–20:00','9:00–20:00')],
+   ['aurora',T('KoKuMiN 札幌地下店',null),T('8:00–21:00（日祝9:00–）','8:00–21:00（週日假日9:00–）')],
+   ['tanuki',T('薬マツモトキヨシ 札幌南1条店',null)+T('（南1条西3丁目）','（南1條西3丁目）'),'10:00–21:00'],
+   ['tanuki',T('薬マツモトキヨシ 札幌狸小路店',null)+T('（南2条西3丁目）','（南2條西3丁目）'),'10:00–22:00'],
+   ['tanuki',T('薬マツモトキヨシ 札幌狸小路Part2店',null)+T('（南3条西3丁目）','（南3條西3丁目）'),'10:00–23:00'],
+   ['tanuki',T('サツドラ moyuk SAPPORO',null)+T('（南2条西3丁目）','（南2條西3丁目）'),T('10:00–22:00・',null)+tf],
+   ['tanuki',T('コクミンドラッグ 狸小路店',null)+T('（南3条西3丁目）','（南3條西3丁目）'),'10:00–23:00'],
+   ['tanuki',T('サツドラ 狸小路大王ビル店',null)+T('（南2条西5丁目）','（南2條西5丁目）'),T('10:00–23:00・',null)+tf],
+   ['tanuki',T('サツドラ 狸小路5丁目店',null)+T('（南3条西5丁目）','（南3條西5丁目）'),T('12:00–23:00・',null)+tf],
+   ['tanuki',T('ツルハドラッグ 狸小路5丁目店',null)+T('（南2条西5丁目）','（南2條西5丁目）'),'10:00–23:00'],
+   ['tanuki',T('コクミンドラッグ 狸小路5丁目店',null)+T('（南2条西5丁目）','（南2條西5丁目）'),'10:00–23:00'],
+   ['susu',T('サツドラ すすきの店',null)+T('（南4条西3丁目）','（南4條西3丁目）'),T('13:00–0:00・',null)+tf],
+   ['susu',T('薬マツモトキヨシ 札幌すすきの店',null)+T('（南4条西3丁目）','（南4條西3丁目）'),'10:00–22:00'],
+   ['south',T('ツルハドラッグ 南6条店',null)+T('（南6条西9丁目）','（南6條西9丁目）'),T('24時間','24小時')],
+   ['south',T('ツルハドラッグ 南8条店',null)+T('（南8条西7丁目）','（南8條西7丁目）'),T('24時間','24小時')],
+   ['south',T('サツドラ 南11条店',null)+T('（南11条西10丁目）','（南11條西10丁目）'),T('9:00–0:00・',null)+tf],
+   ['east',T('サツドラ ファクトリー店',null)+T('（サッポロファクトリー フロンティア館2階）','（札幌工廠 Frontier館2樓）'),T('10:00–20:00・',null)+tf],
+   ['east',T('ツルハドラッグ 北6条店',null)+T('（北6条東3丁目）','（北6條東3丁目）'),'8:00–23:00']],
    foot:T('「免税あり」はサツドラ公式に書いてある店です。ほかのチェーンの免税は、お店で確認してください。','「可免稅」為SATUDORA官網有標示的店。其他連鎖店是否可免稅請在店內確認。'),
-   src:[['サツドラ','https://shop.satudora.co.jp/all/'],[T('ツルハ','鶴羽'),'https://shop.tsuruha-g.com/hokkaido/sapporoshi'],[T('マツキヨ','松本清'),'https://www.matsukiyococokara-online.com/map?kid=15106911'],[T('コクミン','KOKUMIN'),'https://www.kokumin.co.jp/service/line']]}};
+   src:[[T('サツドラ',null),'https://shop.satudora.co.jp/all/'],[T('ツルハ','鶴羽'),'https://shop.tsuruha-g.com/hokkaido/sapporoshi'],[T('マツキヨ','松本清'),'https://www.matsukiyococokara-online.com/map?kid=15106911'],[T('コクミン','KOKUMIN'),'https://www.kokumin.co.jp/service/line']]}};
  var ORDER=['atm','lock','wc','ev','drug'],cur=null,pins=[];
  function areaOf(id){for(var i=0;i<AREAS.length;i++)if(AREAS[i].id===id)return AREAS[i];}
  function posOf(a){return ugW(a.p||N[a.n]);}
@@ -10963,7 +11215,7 @@ if(resetBtn)resetBtn.addEventListener('click',function(){
    var el=addLabel(p[0],14,p[1],K.pin+' ×'+rows.length,'find');pins.push(labels[labels.length-1]);
    el.style.pointerEvents='auto';el.style.cursor='pointer';
    el.addEventListener('click',function(){flyTo(a);});
-   html+='<div class="fa"><button data-area="'+a.id+'">'+(ja?a.ja:a.zh)+' ›</button>';
+   html+='<div class="fa"><button data-area="'+a.id+'">'+(L3(a.ja,a.zh))+' ›</button>';
    rows.forEach(function(r){html+='<div class="fi">'+r[1]+(r[2]?'<span>'+r[2]+'</span>':'')+'</div>';});
    html+='</div>';});
   if(K.foot)html+='<div class="ffoot">'+K.foot+'</div>';

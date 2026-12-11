@@ -84,6 +84,7 @@ rows.forEach((row,ri)=>{
  const e={name:row.name,model:row.model,cx:r.cx,cz:r.cz,w:r.w,d:r.d,rot:r.rot,h:+(+h).toFixed(1),parts};
  if(row.label)e.label=row.label;
  if(row.label_zh)e.label_zh=row.label_zh;
+ if(row.label_en)e.label_en=row.label_en;
  if(row.color)e.color=row.color;
  if(row.cover_min!==undefined)e.cover_min=row.cover_min;
  out[id]=e;

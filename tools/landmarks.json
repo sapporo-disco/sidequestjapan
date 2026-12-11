@@ -208,6 +208,7 @@
    "name": "千歳鶴酒ミュージアム",
    "label": "千歳鶴酒ミュージアム",
    "label_zh": "千歲鶴酒博物館",
+   "label_en": "Chitosetsuru Sake Museum",
    "parts": [
     {
      "plateau": [
@@ -226,6 +227,7 @@
    "name": "HOTEL Pharaoh's",
    "label": "HOTEL Pharaoh's",
    "label_zh": "HOTEL Pharaoh's",
+   "label_en": "HOTEL Pharaoh's",
    "parts": [
     {
      "latlon": [
@@ -245,6 +247,7 @@
    "name": "ホテルA-1",
    "label": "ホテルA-1",
    "label_zh": "A-1飯店",
+   "label_en": "Hotel A-1",
    "parts": [
     {
      "latlon": [
@@ -264,6 +267,7 @@
    "name": "HOTEL es'",
    "label": "HOTEL es'",
    "label_zh": "HOTEL es'",
+   "label_en": "HOTEL es'",
    "parts": [
     {
      "latlon": [
@@ -284,6 +288,7 @@
    "name": "ウォーターゲート札幌",
    "label": "ウォーターゲート札幌",
    "label_zh": "Watergate札幌",
+   "label_en": "Watergate Sapporo",
    "parts": [
     {
      "latlon": [
@@ -316,6 +321,7 @@
    "name": "Blue Hotel Sju(:)pri:m",
    "label": "Blue Hotel Sju(:)pri:m",
    "label_zh": "Blue Hotel Sju(:)pri:m",
+   "label_en": "Blue Hotel Sju(:)pri:m",
    "parts": [
     {
      "latlon": [
@@ -335,6 +341,7 @@
    "name": "C-HOTEL affetto",
    "label": "C-HOTEL affetto",
    "label_zh": "C-HOTEL affetto",
+   "label_en": "C-HOTEL affetto",
    "parts": [
     {
      "latlon": [
@@ -354,6 +361,7 @@
    "name": "ラヴホテルZ",
    "label": "ラヴホテルZ",
    "label_zh": "Love Hotel Z",
+   "label_en": "Love Hotel Z",
    "parts": [
     {
      "latlon": [
@@ -373,6 +381,7 @@
    "name": "ラ・メール",
    "label": "ラ・メール",
    "label_zh": "La Mer",
+   "label_en": "La Mer",
    "parts": [
     {
      "latlon": [
@@ -392,6 +401,7 @@
    "name": "ラ・メールジュニア",
    "label": "ラ・メールジュニア",
    "label_zh": "La Mer Junior",
+   "label_en": "La Mer Junior",
    "parts": [
     {
      "latlon": [
@@ -411,6 +421,7 @@
    "name": "Rima Style LUXE",
    "label": "Rima Style LUXE",
    "label_zh": "Rima Style LUXE",
+   "label_en": "Rima Style LUXE",
    "parts": [
     {
      "latlon": [
@@ -430,6 +441,7 @@
    "name": "ススキノラヴホテル1",
    "label": "ススキノラヴホテル1",
    "label_zh": "薄野Love Hotel 1",
+   "label_en": "Susukino Love Hotel 1",
    "parts": [
     {
      "latlon": [
@@ -449,6 +461,7 @@
    "name": "ススキノラヴホテル2",
    "label": "ススキノラヴホテル2",
    "label_zh": "薄野Love Hotel 2",
+   "label_en": "Susukino Love Hotel 2",
    "parts": [
     {
      "latlon": [
@@ -468,6 +481,7 @@
    "name": "ルミナール",
    "label": "ルミナール",
    "label_zh": "Luminar",
+   "label_en": "Luminar",
    "parts": [
     {
      "latlon": [
@@ -487,6 +501,7 @@
    "name": "RIMA STYLE",
    "label": "RIMA STYLE",
    "label_zh": "RIMA STYLE",
+   "label_en": "RIMA STYLE",
    "parts": [
     {
      "latlon": [
@@ -506,6 +521,7 @@
    "name": "HOTEL LET'S SUSUKINO",
    "label": "HOTEL LET'S SUSUKINO",
    "label_zh": "HOTEL LET'S SUSUKINO",
+   "label_en": "HOTEL LET'S SUSUKINO",
    "parts": [
     {
      "latlon": [
@@ -525,6 +541,7 @@
    "name": "CRX",
    "label": "CRX",
    "label_zh": "CRX",
+   "label_en": "CRX",
    "parts": [
     {
      "latlon": [
@@ -544,6 +561,7 @@
    "name": "L&L",
    "label": "L&L",
    "label_zh": "L&L",
+   "label_en": "L&L",
    "parts": [
     {
      "latlon": [
@@ -563,6 +581,7 @@
    "name": "六花亭 札幌本店",
    "label": "六花亭 札幌本店",
    "label_zh": "六花亭札幌本店",
+   "label_en": "Rokkatei Sapporo Main Store",
    "parts": [
     {
      "latlon": [
@@ -582,6 +601,7 @@
    "name": "元祖さっぽろラーメン横丁",
    "label": "元祖さっぽろラーメン横丁",
    "label_zh": "元祖札幌拉麵橫丁",
+   "label_en": "Ganso Sapporo Ramen Yokocho",
    "parts": [
     {
      "plateau": [
@@ -602,6 +622,7 @@
    "name": "アーバンネット札幌リンクタワー",
    "label": "アーバンネット札幌リンクタワー",
    "label_zh": "Urban Net札幌Link Tower",
+   "label_en": "Urban Net Sapporo Link Tower",
    "parts": [
     {
      "latlon": [
@@ -623,6 +644,7 @@
    "name": "明治安田生命札幌大通ビル",
    "label": "明治安田生命ビル",
    "label_zh": "明治安田生命大樓",
+   "label_en": "Meiji Yasuda Life Building",
    "parts": [
     {
      "latlon": [
@@ -695,6 +717,7 @@
    "name": "PIVOT CROSS",
    "label": "PIVOT CROSS",
    "label_zh": "PIVOT CROSS",
+   "label_en": "PIVOT CROSS",
    "parts": [
     {
      "osm": [

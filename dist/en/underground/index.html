@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="robots" content="noindex">
+<title>Reach your hotel without walking in the snow | Sapporo Underground 3D (prototype)</title>
+<link rel="stylesheet" href="/assets/fonts.css" media="print" onload="this.media='all'">
+<style>
+html,body{margin:0;padding:0;height:100%;overflow:hidden;overscroll-behavior:none;position:fixed;inset:0;width:100%;background:#141c30;font-family:Georgia,"Noto Serif TC",serif}
+#scene{position:fixed;inset:0;touch-action:none}
+#scene canvas{touch-action:none;display:block}
+#labels{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:5}
+.lab{position:absolute;left:0;top:0;white-space:nowrap;color:#efe9df;text-shadow:0 1px 4px rgba(0,0,0,.8);font-size:11px;letter-spacing:.04em}
+.lab.station{font-size:15px;font-weight:700;background:rgba(20,24,36,.62);padding:3px 10px;border-radius:999px;border:1px solid rgba(305,217,160,.65)}
+.lab.area{font-size:14px;font-weight:700;color:#ffd9a0;background:rgba(20,24,36,.55);padding:2px 9px;border-radius:999px;border:1px solid rgba(305,217,160,.4)}
+.lab.facility{font-size:12px;font-weight:700;color:#fff3d6;background:rgba(58,44,8,.72);padding:2px 9px;border-radius:999px;border:1px solid rgba(232,194,90,.65)}
+.lab.facility::after,.lab.dest::after,.lab.station::after{content:'';position:absolute;left:50%;top:100%;width:2px;height:16px;margin-left:-1px;background:rgba(232,194,90,.9)}
+.lab.facility::before,.lab.dest::before,.lab.station::before{content:'';position:absolute;left:50%;top:calc(100% + 13px);width:7px;height:7px;margin-left:-4.5px;border-radius:50%;background:#e8c25a;border:1.5px solid rgba(20,24,36,.85)}
+.lab.exit{font-size:11px;background:rgba(24,40,66,.72);padding:1.5px 6px;border-radius:999px;border:1px solid rgba(160,205,255,.55)}
+.lab.bigexit{font-size:14px;max-width:86vw;white-space:normal;text-align:center;line-height:1.35;font-weight:700;color:#fff;background:rgba(140,10,5,.90);padding:8px 18px;border-radius:999px;border:2px solid #ff2a1a;letter-spacing:.06em;box-shadow:0 6px 24px rgba(0,0,0,.5)}
+.lab.dest{font-size:13px;font-weight:700;background:rgba(58,44,8,.9);border:2px solid #e8c25a;color:#fff3d6;padding:4px 10px;border-radius:999px;transition:opacity .5s ease}
+.hud{position:fixed;left:10px;top:10px;z-index:10;color:#efe9df;background:rgba(20,24,36,.58);padding:7px 8px 7px 13px;border-radius:999px;backdrop-filter:blur(4px);max-width:calc(100vw - 20px);display:flex;align-items:center;gap:8px;box-sizing:border-box}
+.hud h1{min-width:0;font-size:13px;margin:0;letter-spacing:.05em;white-space:nowrap;font-weight:600;overflow:hidden;text-overflow:ellipsis}
+.langlink{color:#efe9df;font-size:11.5px;opacity:.85;text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
+#helpBtn{flex:none;width:26px;height:26px;border-radius:50%;border:1px solid rgba(239,233,223,.5);background:transparent;color:#efe9df;font-family:inherit;font-size:13px;cursor:pointer;padding:0}
+#help{display:none;position:fixed;left:10px;top:56px;z-index:12;max-width:min(340px,86vw);max-height:62vh;overflow:auto;color:#efe9df;background:rgba(20,24,36,.85);padding:11px 14px;border-radius:12px;backdrop-filter:blur(4px);font-size:12px;line-height:1.7}
+#help a{color:#ffd9a0}
+#cutBtn{position:fixed;right:10px;top:96px;z-index:10;color:#efe9df;background:rgba(20,24,36,.62);border:1px solid rgba(239,233,223,.4);border-radius:999px;padding:7px 12px;font-family:inherit;font-size:12px;cursor:pointer;backdrop-filter:blur(4px)}
+#cutBtn.on{background:#9a3b25}
+#findBtn{position:fixed;right:10px;top:136px;z-index:10;color:#efe9df;background:rgba(20,24,36,.62);border:1px solid rgba(239,233,223,.4);border-radius:999px;padding:7px 12px;font-family:inherit;font-size:12px;cursor:pointer;backdrop-filter:blur(4px)}
+#findBtn.on{background:#0a5a78}
+#findBox{display:none;position:fixed;right:10px;top:176px;z-index:12;width:min(340px,92vw);max-height:56vh;overflow:auto;color:#efe9df;background:rgba(20,24,36,.9);padding:10px 12px;border-radius:12px;backdrop-filter:blur(4px);font-size:12.5px;line-height:1.6}
+#findBox .seg{margin:0 0 8px;flex-wrap:wrap;justify-content:center;border-radius:16px}
+#findBox .ftitle{font-weight:700;font-size:13.5px;margin:0 0 6px}
+#findBox .ffoot{color:#c9d6de;font-size:11.5px;margin:4px 0}
+#findBox .seg button{font-size:12.5px;padding:6px 11px;min-height:36px}
+#findBox .seg button.on{background:#0a5a78}
+#findBox .fhours{color:#ffd9a0;margin:0 0 8px}
+#findBox .fa{margin:0 0 8px}
+#findBox .fa button{display:block;border:0;background:transparent;color:#8fe3ff;font-family:inherit;font-size:13px;font-weight:700;padding:4px 0;cursor:pointer;text-align:left}
+#findBox .fi{padding:3px 0 3px 10px;border-left:2px solid rgba(143,227,255,.35)}
+#findBox .fi span{display:block;color:#c9d6de;font-size:11.5px}
+#findBox .fsrc{color:#aab4bc;font-size:11px;margin-top:6px}
+#findBox .fsrc a{color:#ffd9a0}
+#findBox .fclose{float:right;border:0;background:transparent;color:#efe9df;font-size:18px;cursor:pointer;line-height:1}
+.lab.find{font-size:13px;font-weight:700;color:#fff;background:rgba(10,90,120,.94);padding:3px 10px;border-radius:999px;border:1.5px solid #8fe3ff}
+.lab.find::after{content:'';position:absolute;left:50%;top:100%;width:2px;height:16px;margin-left:-1px;background:#8fe3ff}
+.lab.find::before{content:'';position:absolute;left:50%;top:calc(100% + 13px);width:7px;height:7px;margin-left:-4.5px;border-radius:50%;background:#8fe3ff;border:1.5px solid rgba(20,24,36,.85)}
+#resetBtn{position:fixed;right:10px;top:56px;z-index:10;color:#efe9df;background:rgba(20,24,36,.62);border:1px solid rgba(239,233,223,.4);border-radius:999px;padding:7px 12px;font-family:inherit;font-size:12px;cursor:pointer;backdrop-filter:blur(4px)}
+#panel{position:fixed;left:50%;bottom:12px;transform:translateX(-50%);z-index:10;width:min(460px,96vw);display:flex;flex-direction:column;gap:8px;align-items:stretch}
+#routeInfo{visibility:hidden;opacity:0;transform:translateY(10px);max-height:0;overflow:hidden;background:rgba(20,24,36,.78);color:#efe9df;border:1px solid rgba(212,175,55,.55);border-radius:14px;padding:0 14px;backdrop-filter:blur(5px);transition:max-height .5s ease,opacity .5s ease,transform .5s ease,padding .5s ease,visibility 0s linear .5s}
+#routeInfo.open{visibility:visible;opacity:1;transform:none;max-height:260px;padding:5px 12px;transition:max-height .5s ease,opacity .5s ease,transform .5s ease,padding .5s ease}
+.ri-head{display:flex;align-items:center;gap:8px;width:100%;box-sizing:border-box;background:none;border:0;color:inherit;font-family:inherit;text-align:left;cursor:pointer;padding:5px 0;min-height:36px}
+.ri-chev{flex:none;font-size:16px;color:#f0d488;transition:transform .35s ease}
+#routeInfo.expanded .ri-chev{transform:rotate(180deg)}
+.ri-detail{display:none;padding:2px 0 7px}
+#routeInfo.expanded .ri-detail{display:block}
+.ri-title{font-size:13.5px;font-weight:700;color:#f0d488;line-height:1.5}
+.ri-big{flex:1;min-width:0;font-size:13.5px;letter-spacing:0;font-weight:700;color:#fff;line-height:1.4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ri-body{font-size:12px;line-height:1.6;margin-top:3px}
+.seg{display:flex;background:rgba(20,24,36,.66);border:1px solid rgba(239,233,223,.35);border-radius:999px;padding:3px;backdrop-filter:blur(4px);align-self:center}
+.seg button{white-space:nowrap;border:0;background:transparent;color:#efe9df;font-family:inherit;font-size:13.5px;padding:9px 14px;border-radius:999px;cursor:pointer;letter-spacing:.04em;min-height:42px}
+.seg button.on{background:#9a3b25;color:#fff7ea}
+#panelBtn{align-self:center;color:#fff7ea;background:#14685e;border:0;border-radius:999px;padding:12px 22px;font-family:inherit;font-size:15px;cursor:pointer;box-shadow:0 6px 20px rgba(0,0,0,.45);min-height:48px}
+#panel.open #panelBtn{background:#9a3b25}
+#listClose{position:relative;display:block;width:100%;box-sizing:border-box;border:0;background:transparent;color:#ffd9a0;font-family:inherit;font-size:13px;letter-spacing:.08em;padding:16px 0 8px;cursor:grab;min-height:44px;touch-action:none}
+#listClose::before{content:'';position:absolute;left:50%;top:6px;transform:translateX(-50%);width:44px;height:5px;border-radius:999px;background:rgba(239,233,223,.45)}
+#listWrap.dragging{transition:none}
+#listWrap{visibility:hidden;opacity:0;transform:translateY(14px);max-height:0;overflow:hidden;background:rgba(20,24,36,.88);border:1px solid rgba(239,233,223,.3);border-radius:16px;padding:0 10px;backdrop-filter:blur(6px);transition:max-height .45s ease,opacity .45s ease,transform .45s ease,padding .45s ease,visibility 0s linear .45s}
+#panel.open #listWrap{visibility:visible;opacity:1;transform:none;max-height:72vh;padding:10px;transition:max-height .45s ease,opacity .45s ease,transform .45s ease,padding .45s ease}
+#hotelSearch{width:100%;box-sizing:border-box;border:1px solid rgba(239,233,223,.4);background:rgba(305,255,255,.08);color:#efe9df;border-radius:999px;padding:10px 14px;font-family:inherit;font-size:14px;outline:none}
+#startSeg button{padding:9px 10px;font-size:12.5px}
+#areaSeg{margin:8px auto;flex-wrap:wrap;justify-content:center;border-radius:18px}
+#areaSeg button{font-size:12px;padding:7px 9px;min-height:36px}
+#destList{max-height:38vh;overflow:auto;display:flex;flex-direction:column;gap:5px;-webkit-overflow-scrolling:touch}
+.hotel{display:flex;flex-direction:column;align-items:flex-start;gap:1px;text-align:left;background:rgba(305,255,255,.06);border:1px solid rgba(239,233,223,.22);border-radius:11px;padding:9px 12px;cursor:pointer;font-family:inherit;color:#efe9df;min-height:48px}
+.hotel.on{background:#8a6d1f;border-color:#f0d488}
+.h-name{font-size:14.5px;font-weight:600}
+.h-addr{font-size:11px;opacity:.75}
+.h-empty{color:#efe9df;font-size:13px;padding:10px;text-align:center;opacity:.8}
+#loading{position:fixed;left:50%;top:44%;transform:translate(-50%,-50%);z-index:9;color:#efe9df;font-size:13px;letter-spacing:.15em;text-shadow:0 1px 6px #000}
+#attr{position:fixed;right:8px;bottom:4px;z-index:4;color:rgba(239,233,223,.55);font-size:9.5px;text-shadow:0 1px 3px #000;pointer-events:none}
+</style>
+</head>
+<body>
+<div id="scene"></div>
+<div id="labels"></div>
+<div class="hud"><h1>❄ To your hotel, no snow</h1><a class="langlink" href="/ja/underground/">日本語</a><a class="langlink" href="/underground/">繁體中文</a><button id="helpBtn" aria-label="help">?</button></div>
+<div id="help">Drag to move, pinch to zoom, twist with two fingers to rotate, and slide two fingers up or down to change the tilt. Buildings fade automatically. Pick a hotel and the underground route lights up.<br><br><b>Sources (official)</b><br>
+・City of Sapporo, Sapporo Ekimae-dori Underground Walkway (Chi-Ka-Ho) overview <a href="https://www.city.sapporo.jp/s362/22277.html">city.sapporo.jp</a><br>
+・Chi-Ka-Ho official overall map <a href="https://sapporo-chikamichi.jp/files/download/52/%E3%83%81%E3%82%AB%E3%83%9B%E5%85%A8%E4%BD%93%E5%9B%B3_202411.pdf">sapporo-chikamichi.jp</a><br>
+・Sapporo Chikagai official floor guide (Pole Town / Aurora Town) <a href="https://www.sapporo-chikagai.jp/">sapporo-chikagai.jp</a><br>
+・Sapporo City Transportation Bureau station maps <a href="https://www.city.sapporo.jp/st/s110/23641.html">city.sapporo.jp</a><br>
+・Sapporo Sosei Square official access (Odori Station Exit 30, direct via the Nishi 2-chome underground walkway) <a href="https://www.sapporo-sosei-square.jp/">sapporo-sosei-square.jp</a><br>
+・Official hotel access pages (address / nearest exit)<br>
+・3D city model Project PLATEAU Sapporo / roads © OpenStreetMap contributors<br>
+The coloured bands show where you can walk underground. Sapporo Station (APIA) - Chi-Ka-Ho - Odori - Pole Town - Susukino Station is the north-south main line; from Odori you can also walk through Aurora Town and the 500m Museum to Bus Center-mae Station (to Higashi 6-chome), or through the Nishi 2-chome underground walkway directly to Sapporo Sosei Square. South of Susukino Station (towards Hosui-Susukino and Nakajima Park) there is no underground walkway: walk on the street or take the Namboku Line (green dashed line). Gold labels are hotels and facilities with a direct underground connection, no need to go outside. Chi-Ka-Ho is open 5:45-0:30. The Pole Town and Aurora Town passages are open 5:40-0:30 (shops 10:00-20:00, etc.). The exact closing times of the APIA passage and the subway concourses are not confirmed on official pages; see the signs on site. The Find button at the top right shows ATMs that accept overseas cards, coin lockers, toilets, elevators and drugstores. Underground passages are drawn schematically under the real streets. Exit numbers are shown only where confirmed.</div>
+<button id="resetBtn">⌂ Back to start</button>
+<button id="cutBtn">⛏ Cutaway view</button>
+<button id="findBtn" aria-controls="findBox">🔍 Find</button>
+<div id="findBox"><button class="fclose" aria-label="close">×</button><div class="seg"><button data-kind="atm" class="on">ATM (overseas cards)</button><button data-kind="lock">Coin lockers</button></div><div class="fhours">Underground opening hours: Chi-Ka-Ho 5:45-0:30. Aurora Town and Pole Town passages 5:40-0:30 (shops 10:00-20:00, etc.). Subway concourses open before 5:45 and close after the last train.</div><div class="flist"></div><div class="fsrc">Sources (official): <a href="https://www.sevenbank.co.jp/intlcard">Seven Bank</a>・<a href="https://www.jp-bank.japanpost.jp/kojin/access/atm/kj_acs_atm_ias.html">Japan Post Bank</a>・<a href="https://www.hokuyobank.co.jp/pdf/person_service__h__overseas_atmlist.pdf">Hokuyo Bank</a>・<a href="https://www.stsp.or.jp/business/subway/coinlocker/">Sapporo City Transportation Promotion Corporation</a>・<a href="https://www.sapporo-chikagai.jp/coin-locker/">Sapporo Chikagai</a>・<a href="https://www.jrhokkaido.co.jp/network/locker/locker.pdf">JR Hokkaido</a>・<a href="https://www.sapporo-chikamichi.jp/about/">Chi-Ka-Ho</a>・<a href="https://www.callcenter.city.sapporo.jp/sapporo/cc/web/knowledge12062.html">City of Sapporo</a></div></div>
+<div id="loading">Loading…</div>
+<div id="panel">
+ <div id="routeInfo"></div>
+ <div class="seg" id="startSeg">
+  <button data-start="sapporo" class="on">Sapporo Station</button><button data-start="odori">Odori Station</button><button data-start="susukino">Susukino Station</button>
+ </div>
+ <button id="panelBtn" aria-expanded="false" aria-controls="listWrap">🏨 Choose a hotel (136)</button>
+ <div id="listWrap">
+  <input id="hotelSearch" type="search" placeholder="Search hotel names">
+  <div class="seg" id="areaSeg"><button data-area="all" class="on">All</button><button data-area="sapporo" class="">Sapporo Station</button><button data-area="odori" class="">Odori</button><button data-area="chikaho" class="">Chi-Ka-Ho</button><button data-area="aurora" class="">Aurora Town</button><button data-area="pole" class="">Pole Town</button><button data-area="susukino" class="">Susukino</button><button data-area="nakajima" class="">Nakajima Park</button><button data-area="spot" class="">Sights</button></div>
+  <div id="destList"></div>
+ </div>
+</div>
+<div id="attr">PLATEAU／© OpenStreetMap contributors</div>
+<script>
+(function(){function show(msg){var l=document.getElementById('loading');
+ if(l){l.style.letterSpacing='0';l.style.maxWidth='86vw';l.style.textAlign='center';
+  l.textContent='Loading error: '+msg;}}
+ window.addEventListener('error',function(e){
+  if(e.target&&e.target.tagName==='SCRIPT')show((e.target.src||'')+' could not be loaded');
+  else show((e.message||'')+(e.lineno?' (line '+e.lineno+')':''));},true);
+ window.addEventListener('load',function(){if(!window.THREE)show('three.min.js could not be loaded');});})();
+</script>
+<script src="/walk/three.min.js"></script>
+<script>window.UG_CFG={"lang": "en", "strings": {"stJR": "JR Sapporo Station", "stSapporo": "Sapporo Station (subway)", "stOdori": "Odori Station", "stSusukino": "Susukino Station", "apia": "APIA", "chikaho": "Chi-Ka-Ho", "pole": "Pole Town", "aurora": "Aurora Town", "odoriSta": "Odori Station", "daimaru": "Daimaru / Stellar Place", "graceryB": "", "tower": "TV Tower", "tanukiA": "Tanukikoji", "C1": "Chi-1", "C2": "Chi-2", "C3": "Chi-3", "C4": "Chi-4", "C5": "Chi-5", "C7": "Chi-7", "C8": "Chi-8", "C9": "Chi-9", "C11": "Chi-11", "C13": "Chi-13", "C14": "Chi-14", "O2": "Odori 2", "O5": "Odori 5", "park3": "Odori Park 3-chome Exit", "park2": "Odori Park 2-chome Exit", "parco": "PARCO", "plaza4": "4PLA (Sapporo 4-chome Place)", "tanuki4": "Tanukikoji 4-chome", "moyuk": "moyuk", "S1": "Susukino 1", "S3": "Susukino 3", "S4": "Susukino 4", "S5": "Susukino 5", "SP22": "Sapporo 22", "start_sapporo": "Sapporo Station", "start_odori": "Odori Station", "start_susukino": "Susukino Station", "under": "Underground:", "about": "about ", "area_all": "All", "area_sapporo": "Sapporo Station", "area_odori": "Odori", "area_susukino": "Susukino", "area_spot": "Sights", "area_aurora": "Aurora Town", "viaAurora": "via Aurora Town", "via_chikaho": "via Chi-Ka-Ho", "via_aurora": "via Aurora Town", "area_chikaho": "Chi-Ka-Ho", "noMatch": "No matches", "via_pole": "via Pole Town", "area_pole": "Pole Town", "SP21": "Sapporo 21", "SP23": "Sapporo 23", "SP24": "Sapporo 24", "SP13": "Sapporo 13", "C12": "Chi-12", "C6": "Chi-6", "O36": "Odori 36", "tanuki3": "Tanukikoji 3-chome", "S2": "Susukino 2", "gallery500": "500m Museum", "busConc": "Bus Center-mae Station", "stBusCenter": "Bus Center-mae Station", "nishi2": "Nishi 2-chome Underground Walkway", "O30": "Odori Exit 30 / Nishi 2-chome Walkway", "tohoConc": "Sapporo Station (Toho Line)", "sapporoConc": "Sapporo Station (subway)", "BC1": "Bus Center 1", "BC2": "Bus Center 2", "BC3": "Bus Center 3", "BC4": "Bus Center 4", "BC5": "Bus Center 5", "BC6": "Bus Center 6", "BC7": "Bus Center 7", "BC8": "Bus Center 8", "BC9": "Bus Center 9", "BC10": "Bus Center 10"}, "stHosui": "Hosui-Susukino Station", "stNakajima": "Nakajima-koen Station", "namboku": "Namboku Line", "area_nakajima": "Nakajima Park", "destNames": {"nikko": "JR Tower Hotel Nikko Sapporo", "gracery": "Hotel Gracery Sapporo", "solaria": "Solaria Nishitetsu Hotel Sapporo", "mitsui": "Mitsui Garden Hotel Sapporo", "keio": "Keio Plaza Hotel Sapporo", "forza": "Hotel Forza Sapporo Ekimae", "richEkimae": "Richmond Hotel Sapporo Ekimae", "monterey": "Hotel Monterey Edelhof Sapporo", "cross": "Cross Hotel Sapporo", "grand": "Sapporo Grand Hotel", "kokoEkimae": "KOKO HOTEL Sapporo Ekimae", "tokeidai": "HOTEL Tokeidai", "hokke": "Hotel Hokke Club Sapporo", "apaTkp": "APA Hotel (TKP Sapporo Ekimae)", "gate": "The Gate Hotel Sapporo by HULIC", "resol": "Hotel Resol Trinity Sapporo", "kokoOdori": "KOKO HOTEL Sapporo Odori", "tokyuStaySapporo": "Tokyu Stay Sapporo", "royalCanvas": "The Royal Park Canvas Sapporo Odori Park", "wbfChuo": "Hotel WBF Sapporo Chuo", "hashimoto": "Hotel Hashimoto", "sosei": "Hotel Sosei Sapporo - MGallery Collection", "richmond": "Richmond Hotel Sapporo Odori", "tokyuStayOdori": "Tokyu Stay Sapporo Odori", "lagent": "La'gent Stay Sapporo Odori", "dormy": "Dormy Inn PREMIUM Sapporo", "stream": "SAPPORO STREAM HOTEL", "tokurei": "Sapporo Tokyu REI Hotel", "apa": "APA Hotel Sapporo Susukino Ekimae", "daiwa": "Daiwa Roynet Hotel Sapporo Susukino", "kokoSusukino": "KOKO HOTEL Sapporo Susukino", "ana": "ANA Crowne Plaza Sapporo", "pearl": "Hotel Pearl City Sapporo", "rb": "Washington R&B Hotel Sapporo Kita 3 Nishi 2", "regionia": "Regionia by Quintessa Sapporo Ekimae", "newotani": "New Otani Inn Sapporo", "sangran": "SAN GRAN HOTEL", "gardenpalace": "Hotel Sapporo Garden Palace", "jrinnSouth": "JR Inn Sapporo Station South Exit", "jrinnNorth2": "JR Inn Sapporo Kita 2-jo", "toyokoSouth": "Toyoko Inn Sapporo Station South Exit", "jrinn": "JR Inn Sapporo", "mitsuiWest": "Mitsui Garden Hotel Sapporo West", "polestar": "Hotel Polestar Sapporo", "nakatono": "Nakatono Hotel", "abest": "Hotel Abest Sapporo", "lamplight": "Lamp Light Books Hotel Sapporo", "viainn": "Via Inn Prime Sapporo Odori Suzuran-no-Yu", "knot": "THE KNOT Sapporo", "vista": "Hotel Vista Sapporo Odori", "theb": "the b Sapporo", "karaksa": "Karaksa Hotel Sapporo", "newbudget": "Hotel New Budget Sapporo", "smilePremium": "Smile Hotel Premium Sapporo Susukino", "mercure": "Mercure Sapporo", "toyokoSusukino": "Toyoko Inn Sapporo Susukino Intersection", "apaWest": "APA Hotel Sapporo Susukino Ekimae West", "comfort": "Comfort Hotel Sapporo Susukino", "granbell": "Susukino Granbell Hotel", "sotetsu": "Sotetsu Fresa Inn Sapporo Susukino", "anaHoliday": "ANA Holiday Inn Sapporo Susukino", "routeinn": "Hotel Route Inn Sapporo Chuo", "vessel": "Vessel Hotel Campana Susukino", "holidayExpress": "Holiday Inn Express Sapporo Susukino", "frame": "Frame Hotel Sapporo", "super": "Super Hotel Sapporo Susukino", "quintessa63": "Quintessa Hotel Sapporo Susukino 63 Relax & Spa", "quintessa": "Quintessa Hotel Sapporo Susukino", "axia": "Hotel Axia Inn Sapporo Susukino", "koko2nd": "KOKO HOTEL Sapporo Susukino 2nd", "swanky": "Swanky Hotel Otomo", "nets": "Hotel Nets Sapporo", "keikyu": "Keikyu EX Hotel Sapporo", "keihan": "Hotel Keihan Sapporo", "livemaxBudgetEkimae": "Hotel LiveMax BUDGET Sapporo Ekimae", "washingtonPlaza": "Sapporo Washington Hotel Plaza", "toyokoNorth": "Toyoko Inn Sapporo Station North Exit", "granbellBy": "Sapporo Hotel by Granbell", "nakamuraya": "Nakamuraya Ryokan", "hyattCentric": "Hyatt Centric Sapporo", "yuen": "ONSEN RYOKAN YUEN Sapporo", "grandMercure": "Grand Mercure Sapporo Odori Park", "apaOdoriWest": "APA Hotel Sapporo Odori Ekimae West", "viewOdori": "Sapporo View Hotel Odori Park", "bespoke": "Bespoke Hotel Sapporo", "apaOdoriSouth": "APA Hotel Sapporo Odori Ekimae South", "bougainvillea": "Hotel Bougainvillea Sapporo", "tmarkOdori": "T Mark City Hotel Sapporo Odori", "wyndham": "Wyndham Garden Sapporo Odori", "holidaySuites": "Holiday Inn & Suites Sapporo Odori Park", "livemaxPremiumOdori": "Natural Hot Spring Hotel LiveMax PREMIUM Sapporo Odori Park", "prince": "Sapporo Prince Hotel", "fungate": "Sapporo Fungate Hotel", "tetra": "Hotel Tetra Spirit Sapporo", "granbellTanuki": "Sapporo Granbell Hotel Tanukikoji", "cabin": "Premier Hotel CABIN Sapporo", "dansetsu": "Dansetsu Sapporo", "favlux": "FAV LUX Sapporo Susukino", "globalview": "Hotel Global View Sapporo", "mystaysSusukino": "Hotel MyStays Sapporo Susukino", "rembrandt": "Rembrandt Style Sapporo", "annex": "Hotel Annex", "livemaxSusukino": "Hotel LiveMax Sapporo Susukino", "intercontinental": "InterContinental Sapporo", "line": "Business Hotel Line", "norte": "Business Inn Norte Nakajima Park", "mystaysAnnex": "Hotel MyStays Sapporo Nakajima Park Annex", "mystaysNakajima": "Hotel MyStays Sapporo Nakajima Park", "maki": "Hotel Maki", "tanukikoji": "Tanukikoji Shopping Arcade", "odoripark": "Odori Park", "dormyAnnex": "Tanuki-no-Yu Dormy Inn Sapporo ANNEX", "fairfield": "Fairfield by Marriott Sapporo", "ronshan": "Hotel Ronshan Sapporo", "androoms": "Hotel androoms Sapporo Susukino", "apaSouth": "APA Hotel Sapporo Susukino Ekimae South", "smileSouth": "Smile Hotel Sapporo Susukino South", "jasmac": "Jasmac Plaza Hotel", "jalcity": "Hotel JAL City Sapporo Nakajima Park", "ibis": "ibis Styles Sapporo", "relief": "Hotel Relief Sapporo Susukino", "tiara": "Tiara Hotel Sapporo Susukino", "oriental": "Sapporo Oriental Hotel", "excel": "Sapporo Excel Hotel Tokyu", "quintessaNakajima": "Quintessa Hotel Sapporo", "unwind": "UNWIND HOTEL & BAR Sapporo", "classe": "Hotel Classe Stay Sapporo", "northcity": "Hotel North City", "mystaysPremier": "Hotel MyStays Premier Sapporo Park", "livemax": "Hotel LiveMax Sapporo Nakajima Park GRANDE", "vesselInn": "Vessel Inn Sapporo Nakajima Park", "resolNakajima": "Hotel Resol Sapporo Nakajima Park", "vistaNakajima": "Hotel Vista Sapporo Nakajima Park", "daiwaNakajima": "Daiwa Roynet Hotel Sapporo Nakajima Park", "lifort": "Hotel Lifort Sapporo", "courtyard": "Courtyard by Marriott Sapporo", "parkHotel": "Sapporo Park Hotel", "premierNakajima": "Premier Hotel Nakajima Park Sapporo", "nakajimapark": "Nakajima Park", "tvtower": "Sapporo TV Tower", "busTerminal": "Chuo Bus Sapporo Terminal"}};</script>
+<script src="/underground/underground.js?v=131"></script>
+</body>
+</html>
