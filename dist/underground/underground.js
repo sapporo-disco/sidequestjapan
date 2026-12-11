@@ -231,7 +231,14 @@ var FACILITY_LABELS=[ // [x,y,z,text] shown only when zoomed in; real positions
  [32,60,-859,'ひまわりタワー'],[95,52,-845,'東急百貨店'],[240,56,-600,'ニューオータニイン札幌'],
  [-136,110,-545,'赤れんがテラス'],[-165,110,-666,'日本生命札幌ビル'],[-185,24,-597,'北3条広場'],[-309,38,-925,'紀伊國屋書店'],[-297,18,-854,'旧住友生命札幌ビル跡地'],
  [-306,80,-784,'アスティ45'],[-78,58,-372,'札幌グランドホテル'],[-185,36,-350,'中央警察署'],
- [-75,24,-65,'道銀ビル跡地（再開発中）'],[165,42,530,'ラウンドワンすすきの'],[254,48,311,'かに将軍 札幌本店'],[561,56,197,'フェアフィールド・バイ・マリオット札幌'],[254,124,-438,'さっぽろ創世スクエア・hitaru'],[288,30,-363,'カナモトホール'],[428,70,1232,'インターコンチネンタル札幌'],[244,38,-812,'共済ホール'],[290,104,-603,'ホテルモントレエーデルホフ札幌'],[244,95,-419,'札幌市役所'],[488,36,-282,'中央バス札幌ターミナル'],[855,50,-693,'サッポロファクトリー']];
+ [-75,24,-65,'道銀ビル跡地（再開発中）'],[165,42,530,'ラウンドワンすすきの'],[254,48,311,'かに将軍 札幌本店'],[561,56,197,'フェアフィールド・バイ・マリオット札幌'],[254,124,-438,'さっぽろ創世スクエア・hitaru'],[288,30,-363,'カナモトホール'],[428,70,1232,'インターコンチネンタル札幌'],[244,38,-812,'共済ホール'],[290,104,-603,'ホテルモントレエーデルホフ札幌'],[244,95,-419,'札幌市役所'],[488,36,-282,'中央バス札幌ターミナル'],[855,50,-693,'サッポロファクトリー'],
+ [97,24,1068,'Zepp Sapporo'],[300,16,880,'鴨々川'],
+ [124,44,152,'AOAO SAPPORO'],[-40,182,-990,'JRタワー展望室T38'],
+ [-70,24,1750,'北海道立文学館'],[170,20,1330,'八窓庵・日本庭園'],
+ [-980,24,-520,'北海道大学植物園'],[-560,42,-470,'北海道立アイヌ総合センター'],
+ [55,40,-170,'道新ホール'],[-190,30,270,'シアターキノ'],
+ [-680,18,-180,'ブラック・スライド・マントラ'],[25,62,425,'TOHOシネマズすすきの'],
+ [80,66,-991,'札幌シネマフロンティア']];
 var AREA_LABELS=[ // [x,z,key]
  [-45,-770,'apia'],[205,-435,'chikaho'],[195,125,'pole'],[295,-105,'aurora'],
  [-170,-970,'daimaru'],[358,-230,'tower'],[-15,245,'tanukiA'],[368,-340,'nishi2']];
@@ -768,7 +775,7 @@ HOTEL_PERM.forEach(function(p){LANDMARK_HOTEL[p[0]]={h:p[5],w:p[3],d:p[4]};});
 // Hand-drawn ground landmarks that replace generic city/PLATEAU bodies:
 // [cx,cz,w,d] on the street grid, sized from dist/sky/city2.json
 // footprints (Chuo Bus terminal; Sapporo Factory north and south blocks).
-var HAND_GROUND=[[488,-282,88,74],[855,-693,198,98],[880,-578,196,112]];
+var HAND_GROUND=[[488,-282,88,74],[855,-693,198,98],[880,-578,196,112],[97,1068,42,56],[97,1112,58,44],[-70,1750,56,40],[170,1330,76,56]];
 function inHandGround(x,z){
  var CS=0.9831,SN=0.1830;
  for(var i=0;i<HAND_GROUND.length;i++){var p=HAND_GROUND[i];
@@ -3849,6 +3856,129 @@ function gridP(cx,cz,lx,lz){
   var n1=gridP(cx,cz,-52,-4.2),n2=gridP(cx,cz,-30,-4.2);
   signPlane('二条市場',22,6.5,n1[0],4.8,n1[1],Math.PI+0.184,'#1d2f7a','#ffffff');
   signPlane('Welcome',22,6.5,n2[0],4.8,n2[1],Math.PI+0.184,'#1d2f7a','#ffffff');
+ })();
+ // --- Zepp Sapporo (Minami 9 Nishi 4): dark-green corrugated hall,
+ // huge white ZP letters with red Zepp Sapporo script over the
+ // entrance canopy and red doors (official access + exterior photos).
+ // Footprint from fill_buildings.json: about 35x51m centred 97,1068,
+ // height about 12m; the generic bodies there are suppressed above.
+ (function zeppSapporo(){
+  function corrugated(g,w,h){
+   g.fillStyle='#173f3a';g.fillRect(0,0,w,h);
+   for(var x=0;x<w;x+=18){g.fillStyle=(x/18)%2?'rgba(255,255,255,0.10)':'rgba(0,0,0,0.22)';
+    g.fillRect(x,0,9,h);}}
+  var front=canvasTex(1024,384,function(g){
+   corrugated(g,1024,384);
+   g.textAlign='center';g.textBaseline='middle';
+   g.fillStyle='rgba(130,220,235,0.55)';g.font='900 250px sans-serif';
+   g.fillText('ZP',520,150);
+   g.fillStyle='#f2f5f4';g.fillText('ZP',512,142);
+   g.fillStyle='#d92323';g.font='italic 700 92px cursive,sans-serif';
+   g.fillText('Zepp Sapporo',512,150);
+   g.fillStyle='#10181c';g.fillRect(150,292,724,92);      // entrance recess
+   g.fillStyle='#ffd9a0';for(var i=0;i<12;i++)g.fillRect(190+i*56,306,28,8);
+   g.fillStyle='#b51f24';for(var d=0;d<6;d++)g.fillRect(300+d*74,326,52,58);});
+  var side=canvasTex(1024,384,function(g){
+   corrugated(g,1024,384);
+   g.fillStyle='rgba(240,244,240,0.92)';
+   g.beginPath();g.moveTo(620,384);g.lineTo(820,120);g.lineTo(1024,220);g.lineTo(1024,384);g.closePath();g.fill();
+   g.fillStyle='rgba(35,120,82,0.9)';
+   g.beginPath();g.moveTo(720,384);g.lineTo(900,180);g.lineTo(1024,280);g.lineTo(1024,384);g.closePath();g.fill();
+   g.fillStyle='rgba(255,214,150,0.95)';g.fillRect(90,300,300,84);
+   g.fillStyle='#20303a';for(var i=0;i<5;i++)g.fillRect(110+i*56,312,38,72);});
+  var back=canvasTex(512,256,function(g){corrugated(g,512,256);});
+  faceBox(35,15,50,97,7.5,1068,side,front,back,front,0x24423c);
+  lmBox(36,0.6,51,97,15.3,1068,0xe8eef2,0.9);             // thin snow roof
+  var cp=gridP(97,1068,0,-27);
+  lmBox(30,1.0,6,cp[0],6.4,cp[1],0x2b3438,0.98);          // entrance canopy
+  for(var px=-13;px<=13;px+=6.5){var pp=gridP(97,1068,px,-29.5);
+   lmBox(0.8,6.2,0.8,pp[0],3.1,pp[1],0x59636a,0.95);}
+  // outdoor lockers along the west wall (official floor guide)
+  for(var lz=-16;lz<=16;lz+=8){var lp=gridP(97,1068,-19.5,lz);
+   lmBox(2.2,2.4,6.5,lp[0],1.2,lp[1],0x77828a,0.97);}
+ })();
+ // --- Kamokamo River: the Sosei River's upstream name from about
+ // Minami-7 through Susukino to Nakajima Park. Centreline traced from
+ // the OSM water polygons / waterway in dist/sky/city2.json (the drawn
+ // Sosei channel ended at 562,573); narrow water between stone banks,
+ // riverside promenade, willows and small bridges (city river pages
+ // and photos). It joins the existing channel at its south end.
+ (function kamokamoRiver(){
+  var pts=[[562,573],[540,600],[500,625],[475,650],[480,690],[450,710],
+   [360,735],[355,790],[360,840],[300,870],[235,915],[190,955],[176,1000],
+   [172,1055],[155,1105],[165,1160],[180,1210],[175,1260],[145,1295],
+   [105,1305],[65,1320],[35,1360],[15,1410],[-25,1470],[-38,1550],
+   [-25,1620],[0,1690],[45,1735],[85,1785],[130,1805],[175,1845],[195,1900]];
+  function strip(width,y,color,op,order){
+   var m=ribbon(pts,width,y,new THREE.MeshBasicMaterial({color:color,
+    transparent:true,opacity:op,depthWrite:false,side:THREE.DoubleSide}));
+   m.renderOrder=order;scene.add(m);return m;}
+  strip(19,0.42,0x8b949c,0.96,4);       // stone banks / revetment
+  strip(15,0.58,0xb9c6d4,0.95,5);       // snowy promenade edges
+  strip(10,0.82,0x1e4258,0.98,6);       // water, about 10m wide
+  strip(4.5,0.98,0x356a86,0.9,6);       // lighter centre flow
+  // bridges where avenues / park paths cross (deck + pale rails)
+  [[475,650],[360,840],[176,1000],[180,1210],[105,1305],[15,1410],[-38,1550]]
+   .forEach(function(bp){
+    lmBox(26,1.3,8,bp[0],2.0,bp[1],0x6a747e,0.97);
+    [-3.6,3.6].forEach(function(off){
+     lmBox(26,0.9,0.7,bp[0]+Math.sin(0.184)*off,3.2,bp[1]+Math.cos(0.184)*off,
+      0xd6dee6,0.95);});});
+  // willows / winter trees and lamps along the banks, sparse so the
+  // water stays readable and phones stay light
+  for(var i=1;i<pts.length-1;i+=2){
+   var p=pts[i],q=pts[i+1],o=pts[i-1];
+   var dx=q[0]-o[0],dz=q[1]-o[1],ln=Math.hypot(dx,dz)||1;
+   var nx=-dz/ln,nz=dx/ln,sd=(i%4===1)?1:-1;
+   winterTree(scene,p[0]+nx*sd*11,p[1]+nz*sd*11,10+(i%3),p[0]+p[1],false);
+   if(i%4===1){
+    batchAdd('box',bMat(0x3a444e,0.97,true),6,null,
+     p[0]-nx*sd*9,3.4,p[1]-nz*sd*9,0.4,6.8,0.4);
+    batchAdd('sph86',bMat(0xffe2b0,0.95,false,true),8,null,
+     p[0]-nx*sd*9,7.2,p[1]-nz*sd*9,1.8,1.8,1.8);}}
+ })();
+ // --- Tourist facilities added 2026-12-11 (official addresses checked).
+ // Most sit inside buildings already drawn, so only a sign / label is
+ // added, never a second building: AOAO SAPPORO (moyuk 4-6F), JR Tower
+ // Observatory T38 (38F, 160m), Ainu Center (Kaderu 2.7 7F), Doshin
+ // Hall (Doshin Bldg 8F), Theater Kino (Minami-3 Grand Bldg 2F), TOHO
+ // Cinemas Susukino (COCONO 5F), Sapporo Cinema Frontier (Stellar
+ // Place 7F). Standalone: Museum of Literature and Hassouan tea house
+ // in Nakajima Park, Hokkaido Univ. Botanic Garden (west of the former
+ // government building), Black Slide Mantra in Odori Park 8-chome
+ // (Isamu Noguchi's black slide sculpture). Old Nagayama House
+ // (Kita-2 Higashi-6) is east of the drawn area: not placed.
+ (function touristFacilities(){
+  var S=Math.PI+0.184;
+  signPlane('AOAO SAPPORO',34,6,124,34,128,S,'#0b3d5c','#bfeaff');
+  signPlane('T38',16,7,-40,168,-1018,S,'#24303c','#ffffff');
+  signPlane('TOHOシネマズ',30,6,25,52,398,S,'#1a1a22','#ffffff');
+  signPlane('札幌シネマフロンティア',36,6,80,56,-1018,S,'#24303c','#ffffff');
+  signPlane('道新ホール',24,6,55,30,-196,S,'#24303c','#ffffff');
+  signPlane('シアターキノ',24,6,-190,20,244,S,'#3a2c20','#ffe9c4');
+  signPlane('アイヌ総合センター',30,6,-560,32,-496,S,'#2c3a2e','#ffffff');
+  // Museum of Literature: low concrete block in the park, sunken garden
+  lmBox(48,11,32,-70,5.5,1750,0xb9b2a4,0.97);
+  lmBox(50,1,34,-70,11.5,1750,0xe8eef2,0.92);
+  signPlane('北海道立文学館',30,6,-70,8,1732,S,'#3a3630','#ffffff');
+  // Hassouan: small tea house with dark tiled roof in the Japanese garden
+  lmBox(70,0.8,50,170,1.2,1330,0x9db8a4,0.9);              // garden ground
+  lmBox(14,6,11,170,3,1330,0xd8cbb2,0.97);
+  lmBox(17,2.2,14,170,7.1,1330,0x333a40,0.98);             // roof
+  signPlane('八窓庵',16,5,170,5,1318,S,'#33302a','#ffffff');
+  // Botanic Garden: green ground, museum house, winter trees
+  lmBox(240,0.8,300,-980,1.2,-520,0xa9c2ae,0.9);
+  lmBox(26,10,18,-940,5,-560,0xcbbfa8,0.97);
+  lmBox(29,2.4,21,-940,11.2,-560,0x4a4238,0.98);
+  signPlane('北海道大学植物園',36,7,-900,9,-430,S,'#2c4632','#ffffff');
+  for(var i=0;i<14;i++)winterTree(scene,-1060+(i%5)*42,-640+Math.floor(i/5)*95,
+   12+(i%3),i*37,false);
+  // Black Slide Mantra: black spiral slide mound in Odori Park
+  lmBox(34,2,26,-680,1,-180,0xdfe7ef,0.95);
+  for(var s2=0;s2<7;s2++){var a2=s2/7*Math.PI*1.6;
+   lmBox(10-s2*0.7,3.2,7,-680+Math.cos(a2)*(11-s2),2.6+s2*1.5,
+    -180+Math.sin(a2)*(8-s2*0.7),0x15181c,0.98);}
+  lmBox(9,12,9,-680,8,-180,0x15181c,0.98);
  })();
  // --- Sapporo Park Hotel (Nakajima Park, Minami 10 Nishi 3): Junzo
  // Sakakura, 1964. The slab is turned diagonally to the street grid,
