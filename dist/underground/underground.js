@@ -506,7 +506,7 @@ var FACILITY_LABELS=[ // [x,y,z,text] shown only when zoomed in; real positions
  [324,10,-225,'KoKuMiN札幌オーロラ店'],[145,10,-189,'KoKuMiN札幌地下店']];
 var AREA_LABELS=[ // [x,z,key]
  [-45,-770,'apia'],[205,-435,'chikaho'],[195,125,'pole'],[295,-105,'aurora'],
- [-170,-970,'daimaru'],[358,-230,'tower'],[-15,245,'tanukiA'],[368,-340,'nishi2']];
+ [-170,-970,'daimaru'],[-15,245,'tanukiA'],[368,-340,'nishi2']];
 
 // destinations: node = nearest underground node; pos = surface position
 var DESTS=[
@@ -10606,7 +10606,7 @@ AREA_LABELS.forEach(function(a){var q=[a[0],a[1]];
  // legend: folded to one small button by default (the open panel
  // covered the upper-left of the phone screen); a tap opens it and
  // shows the underground range in the city, a second tap closes both.
- var lg=document.createElement('div');
+ var lg=document.createElement('div');lg.id='rangeLegend';
  lg.style.cssText='position:fixed;left:10px;top:64px;z-index:9;color:#efe9df;background:rgba(20,24,36,.72);border:1px solid rgba(239,233,223,.35);border-radius:12px;padding:5px 10px;font-size:11px;line-height:1.6;max-width:64vw;backdrop-filter:blur(4px);cursor:pointer;user-select:none;-webkit-user-select:none';
  var lgOpen=L3('<b>地下で歩ける範囲 ▴</b><br><span style="color:#19b8a6">■</span>チ・カ・ホ 5:45–0:30　<span style="color:#35b56a">■</span>ポールタウン<br><span style="color:#f09a2e">■</span>オーロラタウン　<span style="color:#e65aa0">■</span>西2丁目地下歩道<br><span style="color:#9a6ad8">■</span>アピア　<span style="color:#2a8fc8">■</span>東豊線連絡　<span style="color:#d65a7a">■</span>500m美術館<br>金色＝地下直結　緑破線＝地下鉄（歩けない）','<b>地下可步行範圍 ▴</b><br><span style="color:#19b8a6">■</span>Chi-Ka-Ho 5:45–0:30　<span style="color:#35b56a">■</span>Pole Town<br><span style="color:#f09a2e">■</span>Aurora Town　<span style="color:#e65aa0">■</span>西2丁目地下步道<br><span style="color:#9a6ad8">■</span>APIA　<span style="color:#2a8fc8">■</span>東豐線連絡　<span style="color:#d65a7a">■</span>500m美術館<br>金色＝地下直達　綠虛線＝地鐵（不可步行）');
  var lgShut=L3('<b>地下で歩ける範囲を見る ▾</b>','<b>看地下可步行範圍 ▾</b>');
@@ -10619,6 +10619,7 @@ AREA_LABELS.forEach(function(a){var q=[a[0],a[1]];
  var hw=ugW([90,-134]);
  addLabel(hw[0],2,hw[1],L3('日之出ビル前（大通駅）','日之出大樓前（大通站）'),'facility',14);
 })();
+addLabel(358,152,-230,L3('さっぽろテレビ塔','札幌電視塔','Sapporo TV Tower'),'facility towerlab',90);
 FACILITY_LABELS.forEach(function(a){
  // anchor on the building body: a label floating above the roof
  // projects onto the building behind it at an oblique angle and
@@ -10640,6 +10641,26 @@ DESTS.forEach(function(d){if(d.area==='nakajima'&&d.id!=='nakajimapark'){
  addLabel(d.pos[0],Math.max(9,lh*0.5),d.pos[1],
   (CFG.destNames||{})[d.id]||d.id,'facility');}});
 EXITS.forEach(function(ex){var w=ugW(ex);addLabel(w[0],7,w[1],S[ex[2]]||ex[2],'exit');});
+if(qp.get('embed')){
+ document.body.classList.add('embed');
+ if(window.__WI&&window.__WI.odori){
+  var evPop=document.createElement('div');evPop.id='evPop';
+  evPop.style.cssText='display:none;position:fixed;left:50%;bottom:76px;transform:translateX(-50%);z-index:14;max-width:86vw;color:#efe9df;background:rgba(20,24,36,.92);border:1px solid rgba(232,194,90,.7);border-radius:14px;padding:10px 14px;font-size:13px;line-height:1.6;text-align:center;backdrop-filter:blur(4px)';
+  document.body.appendChild(evPop);
+  [[-80,34,-228,'✨ '+L3('イルミネーション','白色燈樹節','Illumination'),
+    L3('ホワイトイルミネーション 大通<br><b>16:30〜22:00</b>・大通西1〜5丁目','札幌白色燈樹節 大通<br><b>16:30〜22:00</b>・大通西1〜5丁目','Sapporo White Illumination, Odori<br><b>16:30–22:00</b> · Odori W1–W5')],
+   [282,58,-228,'🎄 '+L3('クリスマス市','聖誕市集','Christmas Market'),
+    L3('ミュンヘン・クリスマス市<br><b>11:00〜21:00</b>・大通西1・2丁目','慕尼黑聖誕市集<br><b>11:00〜21:00</b>・大通西1・2丁目','Munich Christmas Market<br><b>11:00–21:00</b> · Odori W1–W2')]
+  ].forEach(function(ev){
+   var el=addLabel(ev[0],ev[1],ev[2],ev[3],'find eventpin',38);
+   el.style.pointerEvents='auto';el.style.cursor='pointer';
+   el.addEventListener('pointerdown',function(e){e.stopPropagation();});
+   el.addEventListener('click',function(e){e.stopPropagation();
+    if(evPop.dataset.open===ev[3]){evPop.style.display='none';evPop.dataset.open='';}
+    else{evPop.innerHTML=ev[4];evPop.style.display='block';evPop.dataset.open=ev[3];}});
+  });
+ }
+}
 var destLabel=null;
 var V=new THREE.Vector3();
 // A facility label whose building is hidden behind a nearer building
@@ -10681,6 +10702,7 @@ function updateLabels(){
   var isBig=cls.indexOf('bigexit')>=0,isDest=cls.indexOf('dest')>=0;
   var isExit=cls.indexOf('exit')>=0&&!isBig,isArea=cls.indexOf('area')>=0;
   var isStation=cls.indexOf('station')>=0,isFac=cls.indexOf('facility')>=0;
+  var isTower=cls.indexOf('towerlab')>=0;
   var isFind=cls.indexOf('find')>=0; // 探す pins stay bright and win over most labels
   if(routeOverview&&(isArea||isFac||isExit)){l.el.style.display='none';return;}
   if(tour&&!isBig&&!isDest&&(tour.phase==='follow'||tour.phase==='exit'||
@@ -10693,10 +10715,12 @@ function updateLabels(){
    if(exitFade<=0.01||corridorFade>0.6){l.el.style.display='none';return;}
    l.el.style.opacity=(exitFade*labelDim).toFixed(2);}
   else if(isFac){
+   if(isTower){l.el.style.opacity=(labelDim).toFixed(2);}
+   else{
    if(l.occluded||(l.small&&orbit.dist>430)){l.el.style.display='none';return;}
    var facFade=Math.max(0,Math.min(1,(760-orbit.dist)/260));
    if(facFade<=0.01||corridorFade>0.6){l.el.style.display='none';return;}
-   l.el.style.opacity=(facFade*labelDim).toFixed(2);}
+   l.el.style.opacity=(facFade*labelDim).toFixed(2);}}
   else if(isArea){
    if(areaFade<=0.01||corridorFade>0.6){l.el.style.display='none';return;}
    l.el.style.opacity=(areaFade*labelDim).toFixed(2);}
@@ -10709,7 +10733,7 @@ function updateLabels(){
   var dCam=camera.position.distanceTo(new THREE.Vector3(l.x,l.y,l.z));
   // exits far from the view centre drop out first when zoomed in
   if(isExit&&orbit.dist<500&&dCam>orbit.dist*2.6){l.el.style.display='none';return;}
-  var pri=isDest?-1:(isBig?0:(isFind?0.5:(isStation?1:(isFac?2:(isExit?3:4)))));
+  var pri=isDest?-1:(isBig?0:(isFind?0.4:(isTower?0.6:(isStation?1:(isFac?2:(isExit?3:4))))));
   var fs=isBig?14:(isDest||isFind?13:(isStation?parseFloat(l.el.style.fontSize)||15:(isArea?14:(isFac?12:11))));
   var w=Math.max(labelTextW(l.el.textContent,fs)+(isExit?16:22),l.ow||0),h=Math.max(fs*1.4+8,l.oh||0);
   var stem0=isFac||isDest||isStation||isFind;
@@ -10721,8 +10745,10 @@ function updateLabels(){
   // keep labels off the top-right button column (reset / cutaway / find,
   // ~150 px wide, ~190 px tall) and fully inside the screen edges
   // (screen check #1/#4/#5/#6); the destination card still names it
+  var pinLab=c.l.el.className.indexOf('eventpin')>=0||c.l.el.className.indexOf('towerlab')>=0;
+  if(pinLab)c.sx=Math.max(c.w/2+4,Math.min(innerWidth-c.w/2-4,c.sx));
   if(c.sx-c.w/2<4||c.sx+c.w/2>innerWidth-4||
-     (c.sx+c.w/2>innerWidth-160&&c.cy-c.h/2<196)){c.l.el.style.display='none';return;}
+     (!pinLab&&c.sx+c.w/2>innerWidth-160&&c.cy-c.h/2<196)){c.l.el.style.display='none';return;}
   if(placed.length>=maxLabels&&c.pri>0){c.l.el.style.display='none';return;}
   var txt=c.l.el.textContent;
   // never show the same name twice (station vs area vs facility)
