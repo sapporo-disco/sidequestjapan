@@ -6792,7 +6792,7 @@ function clearRoute(){
      m.userData.baseOpacity=(m.opacity===undefined?1:m.opacity);});});
   fadingRoutes.push({group:old,t:0});
   routeGroup=new THREE.Group();scene.add(routeGroup);}
- pulse=null;pulsePts=[];routeActive=false;revealMeshes=[];surfaceParts=[];tour=null;
+ pulse=null;pulsePts=[];routeActive=false;revealMeshes=[];surfaceParts=[];tour=null;gateScene=null;
  shaftPart=null;surfLine=null;surfCase=null;surfChev=null;surfGhost=null;ugChev=null;destPinParts=[];destPinMark=[];exitRing=null;routeHalo=null;routeLine=null;corridorMats=[];corridorTarget=0;}
 function subdivide(pts,step){
  var out=[pts[0]];
@@ -6935,10 +6935,11 @@ function surfaceRoute(a,b){
 function gateStart(dense,from){
  var d0=dense[0],dL=dense[dense.length-1];
  function near(a,k){return N[k]&&Math.hypot(a[0]-N[k][0],a[1]-N[k][1])<3;}
- if(near(d0,'jr'))return{pts:JR_PRE,cut:0,back:4.5};
+ var jrG={p:[43,JR_PRE[0][2]],d:[1,0],style:'jr'};
+ if(near(d0,'jr'))return{pts:JR_PRE,cut:0,back:4.5,gate:jrG};
  // a hotel at the departure station itself: the route is only a short
  // approach that ends at the station (exit = the station)
- if(from==='jr'&&near(dL,'jr'))return{pts:JR_GROUND,direct:true,back:4.5};
+ if(from==='jr'&&near(dL,'jr'))return{pts:JR_GROUND,direct:true,back:4.5,gate:jrG};
  // join the route at the point nearest the gate exit, within its first 120 m
  function join(e){var best=null,acc=0;
   for(var i=k0+1;i<dense.length&&acc<120;i++){var a=dense[i-1],b=dense[i];
@@ -6956,15 +6957,15 @@ function gateStart(dense,from){
  if(!home&&from&&!near(d0,from)){
   for(var k=1;k<dense.length&&k<8;k++)if(near(dense[k],from)){k0=k;break;}
   if(!k0)return null;}
- function lead(lane,exitP,back){
+ function lead(lane,exitP,back,gate){
   if(home){var hp=N[home]; // station hotel: gate -> across the concourse -> up at the station
-   return{pts:[[lane[0],DEPTH+0.3,lane[1]]],dense:[[exitP[0],exitP[1]],[hp[0],hp[1]]],back:back,
+   return{pts:[[lane[0],DEPTH+0.3,lane[1]]],dense:[[exitP[0],exitP[1]],[hp[0],hp[1]]],back:back,gate:gate,
     d:Math.hypot(exitP[0]-hp[0],exitP[1]-hp[1])};}
   var j=join(exitP);if(!j)return null;
   var pts=[[lane[0],DEPTH+0.3,lane[1]],[exitP[0],DEPTH+0.3,exitP[1]]];
   if(Math.hypot(j.q[0]-dense[j.cut][0],j.q[1]-dense[j.cut][1])>0.5)pts.push([j.q[0],DEPTH+0.3,j.q[1]]);
   if(j.cut>dense.length-2)return null;
-  return{pts:pts,cut:j.cut,back:back,d:j.d};}
+  return{pts:pts,cut:j.cut,back:back,d:j.d,gate:gate};}
  var p;
  if(from==='susukino'){
   // main gate row (z=+29, machines 1.5 m apart). Northbound walks go
@@ -6973,19 +6974,195 @@ function gateStart(dense,from){
   // gate southward instead of starting on the Pole Town side.
   p=N.susukino;
   var southbound=dense[dense.length-1][1]>p[1]+29;
-  if(southbound)return lead([p[0]+0.75,p[1]+31.2],[p[0]+0.75,p[1]+40],5);
-  return lead([p[0]+0.75,p[1]+31.2],[p[0]+0.75,p[1]+22],5);}
+  var sN={style:'subway',wallCol:0x8b5e45,roundPil:true,name:'すすきの駅 改札口',nameEn:'Susukino, Ticket Gate',badges:[['N08','#2e9e5e']]};
+  if(southbound)return lead([p[0]+0.75,p[1]+31.2],[p[0]+0.75,p[1]+40],5,Object.assign({p:[p[0]+0.75,p[1]+33],d:[0,1],
+   exitA:'5番出口 COCONO SUSUKINO',exitB:'Exit 5'},sN));
+  return lead([p[0]+0.75,p[1]+31.2],[p[0]+0.75,p[1]+22],5,Object.assign({p:[p[0]+0.75,p[1]+29],d:[0,-1],
+   exitA:'出口 1〜5・ポールタウン',exitB:'Exits 1-5 / Pole Town'},sN));}
  if(from==='odori'){
   // Namboku Line north gate (west wall, z -24..-17) or south gate
   // (z 10..16): whichever lets the walk join the route sooner
   p=N.odori;
-  var nG=lead([p[0]-5.7,p[1]-20.525],[p[0]-2.5,p[1]-20.525],3.6),
-      sG=lead([p[0]-1.2,p[1]+13.475],[p[0]+0.5,p[1]+13.475],3.6);
+  var oB=[['N07','#2e9e5e'],['T09','#e8862e'],['H08','#3a7bd5']];
+  var nG=lead([p[0]-5.7,p[1]-20.525],[p[0]-2.5,p[1]-20.525],3.6,{p:[p[0]-9.0,p[1]-20.525],d:[1,0],style:'subway',
+    name:'大通駅 北改札口',nameEn:'Odori, North Ticket Gate',badges:oB,exitA:'出口 大通公園・地下街',exitB:'Exits / Odori Park・Underground Mall'}),
+      sG=lead([p[0]-1.2,p[1]+13.475],[p[0]+0.5,p[1]+13.475],3.6,{p:[p[0]-4.5,p[1]+13.475],d:[1,0],style:'subway',
+    name:'大通駅 南改札口',nameEn:'Odori, South Ticket Gate',badges:oB,info:true,exitA:'出口 ポールタウン・地下街',exitB:'Exits / Pole Town・Underground Mall'});
   // (a hotel at Odori itself: the gate farther from the stairs, so the
   // walk across the concourse is not over in a few steps)
   if(nG&&sG)return (home?nG.d>=sG.d:nG.d<=sG.d)?nG:sG;
   return nG||sG;}
  return null;}
+// Ticket-gate scene for the opening walk. JR West Gates from the owner's
+// photos (2026-12-11): silver gate ends, dark-green sides and green flap
+// doors (closed until a ticket is read), green arrow / red no-entry
+// lamps, blue-grey tops with the IC pad, dark floor under the gates,
+// yellow back-lit 西改札口 sign, red 南口 / 北口 signs in the concourse,
+// light floor with dark bands, low white ceiling with long tubes.
+// Subway: guide signs white on black and station names white on the
+// line colour (city sign spec); the Odori north gate look (owner's
+// photos): black band with line badges, dark gates with red-orange
+// ends, blue IC pads, white columns, beige floor, round downlights.
+// The passage model draws without depth; this scene clears depth and
+// draws over it while the walk is at the gate, then fades out.
+var gateScene=null,S1G=2;
+function gateSceneTex(kind,o){
+ return canvasTex(o.w||512,o.h||128,function(c,w,h){
+  c.textBaseline='middle';
+  if(kind==='yellow'){c.fillStyle='#1b1b1b';c.fillRect(0,0,w,h);
+   c.fillStyle='#ffd400';c.fillRect(6,6,w-12,h-12);
+   c.fillStyle='#111';c.font='900 '+(h*0.62)+'px sans-serif';c.fillText(o.arrow||'↑',w*0.05,h*0.52);
+   c.font='800 '+(h*0.4)+'px sans-serif';c.fillText(o.a,w*0.27,h*0.36,w*0.7);
+   c.font='600 '+(h*0.2)+'px sans-serif';c.fillText(o.b||'',w*0.27,h*0.75,w*0.7);}
+  else if(kind==='red'){c.fillStyle='#d4141c';c.fillRect(0,0,w,h);c.fillStyle='#fff';
+   c.font='800 '+(h*0.48)+'px sans-serif';c.textAlign='center';c.fillText(o.a,w/2,h*0.38,w*0.9);
+   c.font='600 '+(h*0.22)+'px sans-serif';c.fillText(o.b||'',w/2,h*0.78,w*0.9);}
+  else if(kind==='band'){c.fillStyle=o.bg||'#14233f';c.fillRect(0,0,w,h);c.fillStyle='#fff';
+   var x=h*0.25;
+   (o.badges||[]).forEach(function(bd){c.fillStyle='#fff';c.fillRect(x,h*0.1,h*0.64,h*0.8);
+    c.strokeStyle=bd[1];c.lineWidth=h*0.07;c.beginPath();c.arc(x+h*0.32,h*0.56,h*0.24,0,7);c.stroke();
+    c.fillStyle='#222';c.font='800 '+(h*0.17)+'px sans-serif';c.textAlign='center';c.fillText(bd[0],x+h*0.32,h*0.57);
+    c.textAlign='left';x+=h*0.75;});
+   c.fillStyle='#fff';c.font='800 '+(h*0.42)+'px sans-serif';c.fillText(o.a,x+h*0.15,h*0.36,w-x-h*0.3);
+   c.font='600 '+(h*0.22)+'px sans-serif';c.fillStyle='#d6dde6';c.fillText(o.b||'',x+h*0.15,h*0.77,w-x-h*0.3);}
+  else if(kind==='led'){c.fillStyle='#050505';c.fillRect(0,0,w,h);
+   var rows=o.rows,rh=h/(rows.length+0.6);c.font='700 '+(rh*0.62)+'px monospace';
+   rows.forEach(function(r,i){var y=rh*(i+0.9);c.fillStyle=r[0];c.fillText(r[1],10,y,w*0.5);
+    c.fillStyle='#ff9a1a';c.fillText(r[2],w*0.52,y,w*0.28);c.fillStyle='#7dff6a';c.fillText(r[3],w*0.82,y,w*0.16);});}
+  else if(kind==='lamp'){c.fillStyle='#202428';c.fillRect(0,0,w,h);
+   if(o.ok){c.fillStyle='#22e06b';c.beginPath();c.moveTo(w/2,h*0.12);c.lineTo(w*0.86,h*0.52);c.lineTo(w*0.62,h*0.52);
+    c.lineTo(w*0.62,h*0.88);c.lineTo(w*0.38,h*0.88);c.lineTo(w*0.38,h*0.52);c.lineTo(w*0.14,h*0.52);c.fill();}
+   else{c.fillStyle='#e3141c';c.beginPath();c.arc(w/2,h/2,w*0.4,0,7);c.fill();c.fillStyle='#fff';c.fillRect(w*0.2,h*0.42,w*0.6,h*0.16);}}
+  else if(kind==='ic'){c.fillStyle=o.bg;c.fillRect(0,0,w,h);c.strokeStyle='#fff';c.lineWidth=w*0.05;
+   for(var k=1;k<=3;k++){c.beginPath();c.arc(w*0.3,h*0.5,w*0.13*k,-0.8,0.8);c.stroke();}
+   c.fillStyle='#fff';c.font='800 '+(h*0.3)+'px sans-serif';c.fillText('IC',w*0.58,h*0.5);}
+  else if(kind==='floor'){c.fillStyle=o.base;c.fillRect(0,0,w,h);
+   c.strokeStyle=o.grout;c.lineWidth=2;var n=o.n||24;
+   for(var i=0;i<=n;i++){c.beginPath();c.moveTo(i*w/n,0);c.lineTo(i*w/n,h);c.stroke();
+    c.beginPath();c.moveTo(0,i*h/n);c.lineTo(w,i*h/n);c.stroke();}
+   if(o.bands){c.fillStyle=o.bands;[0.22,0.62].forEach(function(f){c.beginPath();
+    c.moveTo(0,h*f);c.lineTo(w,h*(f-0.18));c.lineTo(w,h*(f-0.12));c.lineTo(0,h*(f+0.06));c.fill();});
+    c.fillRect(0,h*0.9,w,h*0.04);}
+   if(o.fade){var g=c.createLinearGradient(0,h*0.55,0,h);g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(1,'rgba(0,0,0,1)');
+    c.globalCompositeOperation='destination-out';c.fillStyle=g;c.fillRect(0,0,w,h);c.globalCompositeOperation='source-over';}}
+  else if(kind==='ad'){var g2=c.createLinearGradient(0,0,0,h);g2.addColorStop(0,o.c1);g2.addColorStop(1,o.c2);
+   c.fillStyle=g2;c.fillRect(0,0,w,h);c.fillStyle='#fff';c.textAlign='center';
+   c.font='800 '+(w*0.22)+'px sans-serif';c.fillText(o.a,w/2,h*0.35,w*0.9);
+   c.font='600 '+(w*0.1)+'px sans-serif';c.fillText(o.b||'',w/2,h*0.55,w*0.9);}
+ });}
+function buildGateScene(sc){
+ // sc: {x,z,y (floor), az (walk direction), style 'jr'|'subway', name, nameEn,
+ //      badges, exitA, exitB, side 'right'|'left' (route turn, for signs)}
+ var jr=sc.style==='jr',g=new THREE.Group(),mats=[];
+ g.position.set(sc.x,sc.y,sc.z);g.rotation.y=sc.az;
+ function M(c,o){var m=new THREE.MeshBasicMaterial({color:c,transparent:true,opacity:1,side:THREE.DoubleSide});
+  if(o)for(var k in o)m[k]=o[k];m.userData.base=m.opacity;mats.push(m);return m;}
+ function T(tex,o){return M(0xffffff,Object.assign({map:tex,side:THREE.FrontSide},o||{}));}
+ function add(geo,mat,x,y,z,ry){var m=new THREE.Mesh(geo,mat);m.position.set(x,y,z);
+  if(ry)m.rotation.y=ry;m.renderOrder=50;g.add(m);return m;}
+ function bx(w,h,d,mat,x,y,z){return add(new THREE.BoxGeometry(w,h,d),mat,x,y,z);}
+ function pl(w,h,mat,x,y,z,ry){return add(new THREE.PlaneGeometry(w,h),mat,x,y,z,ry);}
+ function flat(w,d,mat,x,y,z,down){var geo=new THREE.PlaneGeometry(w,d);geo.rotateX(down?Math.PI/2:-Math.PI/2);
+  return add(geo,mat,x,y,z);}
+ // depth: the passage model has none, so clear it before this scene
+ var clr=new THREE.Mesh(new THREE.PlaneGeometry(0.01,0.01),new THREE.MeshBasicMaterial({transparent:true,
+  opacity:0,depthTest:false,depthWrite:false,colorWrite:false}));
+ clr.frustumCulled=false;clr.renderOrder=49;
+ clr.onBeforeRender=function(r){r.state.buffers.depth.setMask(true);r.clearDepth();};g.add(clr);
+ var W=7.5,H=jr?2.9:3.0,PITCH=jr?0.86:0.84,CL=jr?1.55:1.45,CW=jr?0.26:0.22,CH=jr?0.98:1.0;
+ var nL=jr?12:7,k=Math.floor(nL/2);
+ var gx=[];for(var j=0;j<=nL;j++)gx.push((j-k-0.5)*PITCH+(j===nL?0.34:0));
+ var wideX=(gx[nL-1]+gx[nL])/2;
+ // floors: platform side, the gate line, the concourse ahead (fades out)
+ flat(2*W,11.2,M(jr?0x8f9396:0xcfc5b2),0,0,-6.6);
+ flat(2*W,2.1,M(jr?0x3a3d41:0xbdb39f),0,0.005,0);
+ flat(2*W,12,T(gateSceneTex('floor',{w:512,h:512,base:jr?'#e2e4e5':'#d9d0bf',grout:jr?'#c9cdd0':'#c8bea9',
+  bands:jr?'#4f545a':null,fade:true,n:20})),0,0,7.05);
+ // tactile paving: to the wide gate, and a warning line in front of the gates
+ var yel=M(0xf2c230);
+ flat(0.3,9.5,yel,wideX,0.012,-5.95);flat(2*W-2,0.3,yel,0,0.012,-1.6);
+ flat(0.3,8,yel,wideX,0.012,5.2);
+ // ceiling over the platform side and the gate line
+ flat(2*W,12.6,M(jr?0xeef0f1:0x202327),0,H,-5.9,true);
+ if(!jr){var pil=M(sc.roundPil?0xc4c8cc:0xf3f3f0),pg=new THREE.CylinderGeometry(0.3,0.3,H,14);
+  [-1,1].forEach(function(s){if(sc.roundPil)add(pg,pil,s*4.6,H/2,-4.8);else bx(0.6,H,0.6,pil,s*4.6,H/2,-4.8);});}
+ if(jr){var tube=M(0xffffff);for(var lx=-6;lx<=6;lx+=2.4)bx(0.14,0.05,11,tube,lx,H-0.03,-6);}
+ else{var dl=M(0xfffbe8),dg=new THREE.CircleGeometry(0.13,14);dg.rotateX(Math.PI/2);
+  for(var dx=-6;dx<=6;dx+=2)for(var dz=-11;dz<=0;dz+=2)add(dg,dl,dx,H-0.01,dz);}
+ // side walls on the platform side
+ var wall=M(jr?0xd9dcdf:(sc.wallCol||0xe7e3da));
+ pl(11.2,H,wall,W,H/2,-6.6,-Math.PI/2);pl(11.2,H,wall,-W,H/2,-6.6,Math.PI/2);
+ // bulkhead over the gates
+ var fas=M(jr?0x2b2f35:0x15181c);bx(2*W,0.55,0.6,fas,0,H-0.275,0.2);
+ // gate cabinets
+ var endM=M(jr?0xc7ccd2:(0xd8452e)),sideM=M(jr?0x1f5a45:0x3c4046),topM=M(jr?0x7d93a6:0x22262b),
+     botM=M(0x222222),cabMats=[sideM,sideM,topM,botM,endM,endM],cabGeo=new THREE.BoxGeometry(CW,CH,CL);
+ var okTex=gateSceneTex('lamp',{w:64,h:64,ok:true}),noTex=gateSceneTex('lamp',{w:64,h:64,ok:false});
+ var lampGeo=new THREE.PlaneGeometry(0.15,0.15),okM=T(okTex),noM=T(noTex);
+ var icTex=gateSceneTex('ic',{w:128,h:128,bg:jr?'#2d6fb3':'#1b7be0'}),icGeo=new THREE.PlaneGeometry(0.2,0.2);
+ icGeo.rotateX(-Math.PI/2);var icM=T(icTex),icHot=null;
+ var lcdGeo=new THREE.PlaneGeometry(0.16,0.1);lcdGeo.rotateX(-Math.PI/2);var lcdM=M(0x0f2a1c),lcdHot=null;
+ var flapM=M(jr?0x1a4d3b:0x8a949e,jr?null:{opacity:0.85}),flaps=[];
+ for(var j2=0;j2<=nL;j2++){
+  var cx=gx[j2];var cab=new THREE.Mesh(cabGeo,cabMats);cab.position.set(cx,CH/2,0);cab.renderOrder=50;g.add(cab);
+  bx(CW+0.04,0.04,CL*0.92,topM,cx,CH+0.02,0);
+  if(j2<nL){var noEntry=jr?(j2===1||j2===nL-2):(j2===nL-2);
+   add(lampGeo,noEntry?noM:okM,cx+0.02,0.8,-CL/2-0.006,Math.PI);
+   var ic=add(icGeo,j2===k?(icHot=M(0x9fe0ff,{map:icTex,side:THREE.FrontSide})):icM,cx+0.03,CH+0.045,-0.42);
+   var lcd=add(lcdGeo,j2===k?(lcdHot=M(0x0f2a1c)):lcdM,cx+0.03,CH+0.045,-0.1);
+   if(jr){bx(0.12,0.012,0.03,botM,cx-0.05,CH+0.045,-0.66);}}}
+ // flap doors: closed across every lane; ours opens after the IC touch
+ for(var i=0;i<nL;i++){var a=gx[i]+CW/2,b=gx[i+1]-CW/2,hw=(b-a)/2;
+  [[a,1],[b,-1]].forEach(function(e){var fg=new THREE.PlaneGeometry(hw,0.5);fg.translate(e[1]*hw/2,0,0);
+   var f=add(fg,flapM,e[0],0.62,0.25);if(i===k)flaps.push(f);});}
+ // glass fences from the gate row to the walls
+ var glass=M(0xbfdcea,{opacity:0.28,depthWrite:false});
+ [[gx[nL]+CW/2,W],[-W,gx[0]-CW/2]].forEach(function(r){if(r[1]>r[0])pl(r[1]-r[0],1.1,glass,(r[0]+r[1])/2,0.55,0);});
+ // staffed window / fare adjustment on the right, ad column or machines
+ var R=-1; // the walker's right is -x in this frame
+ var st=M(jr?0xf4f4f2:0xe9e6df);bx(1.6,2.3,2.6,st,R*(W-0.8),1.15,-1.6);
+ pl(1.3,0.9,M(0x203040,{opacity:0.8}),R*(W-1.61),1.4,-1.6,-R*Math.PI/2);
+ pl(2.2,0.5,T(gateSceneTex('band',{w:512,h:116,bg:'#111',a:jr?'精算所':'精算機',b:'Fare Adjustment'})),
+  R*(W-0.4),2.2,-1.0,Math.PI);
+ if(jr){bx(0.55,2.1,0.55,M(0x111111),-R*6.4,1.05,-1.6);
+  pl(0.5,1.7,T(gateSceneTex('ad',{w:128,h:400,c1:'#6fb6ff',c2:'#ff7fbf',a:'3.25',b:'SAPPORO'})),-R*6.4,1.15,-1.88,Math.PI);}
+ // signs over the gate line, read walking out
+ if(jr){pl(1.9,0.6,T(gateSceneTex('yellow',{w:512,h:160,a:'西改札口',b:'West Gates'})),R*1.6,2.15,-0.12,Math.PI);
+  bx(0.03,0.4,0.03,fas,R*1.6,2.55,-0.12);
+  // departure board faces the concourse (seen looking back)
+  pl(2*W-1,0.5,T(gateSceneTex('led',{w:1024,h:128,rows:[['#ff4040','快速エアポート 新千歳空港','12:10','5'],
+   ['#7dff6a','普通 手稲・小樽','12:12','2'],['#ffd040','特急 岩見沢・旭川','12:30','7']]})),0,H-0.27,0.51);}
+ else{var bd=sc.badges||[['N','#2e9e5e']];
+  pl(5,0.5,T(gateSceneTex('band',{w:1024,h:104,bg:'#111',badges:bd,a:sc.name,b:sc.nameEn})),0,H-0.27,-0.11,Math.PI);
+  pl(5,0.5,T(gateSceneTex('band',{w:1024,h:104,bg:'#111',badges:bd,a:sc.name,b:sc.nameEn})),0,H-0.27,0.51);
+  pl(1.8,0.55,T(gateSceneTex('yellow',{w:512,h:156,a:'出口',b:'Exit'})),-R*3.4,H-0.27,-0.12,Math.PI);}
+ // the concourse ahead: low ceiling to a sign bulkhead
+ var cz=jr?5.2:4.6;
+ flat(2*W,cz-0.5,M(jr?0xeef0f1:0x202327),0,H,(cz+0.5)/2,true);
+ if(!jr){for(var dx2=-6;dx2<=6;dx2+=2)for(var dz2=1;dz2<cz;dz2+=2)add(dg,dl,dx2,H-0.01,dz2);}
+ if(sc.info){bx(1.9,2.2,1.5,M(0xeeeeea),R*(W-1.5),1.1,2.2);
+  pl(1.5,0.8,M(0x203040,{opacity:0.75}),R*(W-1.5),1.35,1.44,Math.PI);
+  pl(1.8,0.42,T(gateSceneTex('band',{w:512,h:116,bg:'#1d3f7a',a:'? 案内所',b:'Information'})),R*(W-1.5),2.45,1.43,Math.PI);}
+ bx(2*W,0.6,0.4,fas,0,H-0.3,cz);
+ var turnR=sc.side!=='left';
+ if(jr){pl(1.5,0.5,T(gateSceneTex('red',{w:384,h:128,a:'南口',b:'South Exit'})),(turnR?R:-R)*3.6,H-0.3,cz-0.21,Math.PI);
+  pl(1.5,0.5,T(gateSceneTex('red',{w:384,h:128,a:'北口',b:'North Exit'})),(turnR?-R:R)*3.6,H-0.3,cz-0.21,Math.PI);
+  pl(4.6,0.5,T(gateSceneTex('band',{w:1024,h:112,bg:'#14233f',a:turnR?'地下鉄 南北線・東豊線 →':'← 地下鉄 南北線・東豊線',
+   b:'Subway Namboku / Toho Line'})),0,H-0.3,cz-0.21,Math.PI);}
+ else{pl(4.2,0.5,T(gateSceneTex('yellow',{w:1024,h:124,arrow:turnR?'→':'←',a:sc.exitA,b:sc.exitB})),0,H-0.3,cz-0.21,Math.PI);
+  var col=M(0xf6f6f4);[-1,1].forEach(function(s){bx(0.6,H,0.6,col,s*3.4,H/2,3.0);
+   pl(0.5,0.9,T(gateSceneTex('ad',{w:128,h:230,c1:s<0?'#2e9e5e':'#3a7bd5',c2:'#10202f',a:'SAPPORO',b:'City Subway'})),s*3.4,1.4,2.69,Math.PI);});
+  var tm=M(0x2f6fb5);for(var t=0;t<3;t++){bx(0.7,1.7,0.9,tm,-R*(W-0.4),0.85,1.6+t*1.0);
+   pl(0.6,0.35,M(0xcfe8ff),-R*(W-0.76),1.25,1.6+t*1.0,R*Math.PI/2);}
+  pl(2.6,0.45,T(gateSceneTex('band',{w:640,h:110,bg:'#111',a:'きっぷうりば',b:'Tickets'})),-R*(W-0.05),2.3,2.6,R*Math.PI/2);}
+ return{group:g,mats:mats,flaps:flaps,ic:icHot,lcd:lcdHot,
+  update:function(s,op){ // s: eye position along the walk (m from the gate line)
+   var tch=Math.max(0,Math.min(1,(s+1.75)/0.2)),open=tch*(1-Math.max(0,Math.min(1,(s-1.4)/0.5)));
+   flaps.forEach(function(f){f.scale.x=Math.max(0.02,1-open);});
+   if(icHot)icHot.color.setRGB(0.62+0.38*tch,0.88+0.12*tch,1);
+   if(lcdHot)lcdHot.color.setRGB(0.06+0.2*tch,0.16+0.75*tch,0.11+0.3*tch);
+   mats.forEach(function(m){m.opacity=m.userData.base*op;m.depthWrite=op>0.98&&m.userData.base>0.5;});}};
+}
 function startTour(dense,dest,meters){
  // 3D path: underground -> up the exit shaft -> along streets to hotel
  var npS=exitPointOf(dest),np=ugW(npS),path=[];
@@ -7002,6 +7179,7 @@ function startTour(dense,dest,meters){
  // the gate line and the arrow steps out of a gate lane (JR West Gates,
  // or the subway gates at Odori and Susukino), then joins the route.
  var pre=[],gs=gateStart(dense,STARTS[curStart]),startBack=12,direct=false;
+ var gsGate=gs&&gs.gate; // (gs is reused as a number further down)
  if(gs){pre=gs.pts.map(function(q){var w=ugW([q[0],q[2]]);return new THREE.Vector3(w[0],q[1],w[1]);});
   startBack=gs.back;direct=!!gs.direct;
   if(gs.dense)dense=gs.dense;else if(gs.cut)dense=dense.slice(gs.cut);
@@ -7077,11 +7255,26 @@ function startTour(dense,dest,meters){
   w+=1.4*Math.exp(-gs*gs)+1.4*Math.exp(-ge*ge);
   wAcc+=w;warp.push(wAcc);}
  warp=warp.map(function(v){return v/wAcc;});
+ // The opening walk through the ticket gate: where the gate line is
+ // (world), which way the walk crosses it, and how far along the route
+ // the arrow starts so that the camera behind it ends up just past the
+ // gate when the walk-through hands over to the usual follow camera.
+ var gateInfo=null,arc0=0;
+ if(gsGate&&path.length>1){
+  var gw0=ugW(gsGate.p),gw1=ugW([gsGate.p[0]+gsGate.d[0],gsGate.p[1]+gsGate.d[1]]);
+  var gdx=gw1[0]-gw0[0],gdz=gw1[1]-gw0[1],gl=Math.hypot(gdx,gdz)||1;gdx/=gl;gdz/=gl;
+  var e0=path[0],e1=path[1],ex=e1.x-e0.x,ez=e1.z-e0.z,el=Math.hypot(ex,ez)||1;ex/=el;ez/=el;
+  var sg=(gw0[0]-e0.x)*ex+(gw0[1]-e0.z)*ez;
+  arc0=Math.max(0,Math.min(underLen*0.5,sg+2+startBack));
+  var ahead=null;for(var ai=1;ai<path.length;ai++)if(path[ai].distanceTo(e0)>30){ahead=path[ai];break;}
+  var side=ahead&&((ahead.x-e0.x)*-ez+(ahead.z-e0.z)*ex)<0?'left':'right';
+  gateInfo=Object.assign({},gsGate,{y:e0.y-0.3,az:Math.atan2(ex,ez),dx:ex,dz:ez,
+   lx:e0.x+ex*sg,lz:e0.z+ez*sg,side:side});}
  tour={t:0,dur:Math.max(19,Math.min(34,15+meters/52)),fov:46,path:path,lens:lens,total:total,exitArc:exitArc,exitPos:new THREE.Vector3(np[0],6,np[1]),
   gateArcs:gateArcs,warp:warp,
   overviewTarget:ovTarget,overviewAz:ovAz,overviewPol:ovPol,overviewDist:ovDist,phase:'approach',
   camPath:camPath,camLens:cpl.lens,camTotal:cpl.total,
-  underLen:underLen,dest:dest,arc:0,reveal:0,skip:null,startBack:startBack,
+  underLen:underLen,dest:dest,arc:0,reveal:0,skip:null,startBack:startBack,arc0:arc0,gate:gateInfo,
   // Capture the exact current framing: the move starts from what is on
   // screen right now, with no jump to the departure point.
   fromTarget:target.clone(),fromAz:orbit.az,fromPol:orbit.pol,fromDist:orbit.dist,
@@ -9812,30 +10005,55 @@ function animate(){
    // (the passage geometry is drawn for the first time here, out of
    // sight), fades back in standing at the gate, holds a moment, then
    // the walk starts. ?tourT= freezes skip the opening.
-   var INTRO_OUT=0.30,INTRO_BLACK=0.45,INTRO_IN=1.05,INTRO_END=2.0;
+   // With a gate scene: the camera stands on the platform side a few
+   // steps before the gate line, walks up at a walking pace, the IC pad
+   // lights, the flap doors open, it steps through, and the usual walk
+   // takes over just past the gate (the arrow is waiting ahead).
+   var G=tour.gate,WALK0=0.8,WALKD=5.4,S0=-6.0,S1=2.0;
+   var INTRO_OUT=0.30,INTRO_BLACK=0.45,INTRO_IN=1.05,INTRO_END=G?WALK0+WALKD:2.0;
    if(tour.introT===undefined)tour.introT=tour.freeze?INTRO_END:0;
    if(tour.introT<INTRO_END){tour.phase='approach';
     tour.introT+=Math.min(dt,1/30); // a slow first frame cannot skip the fade
     var it=tour.introT;
-    placeArrow(0);
+    placeArrow(tour.arc0||0);
     if(it<INTRO_OUT){
      tourFadeOp=smooth01(it/INTRO_OUT);
      tour.approachF=0;
      applyCam(tour.fromTarget,tour.fromAz,tour.fromPol,tour.fromDist);
     }else{
      if(!tour.atGate){tour.atGate=true;tour.camAz=undefined;
-      corridorTarget=corridorFade=1;camera.fov=58;camera.updateProjectionMatrix();}
+      corridorTarget=corridorFade=1;camera.fov=58;camera.updateProjectionMatrix();
+      if(G&&!gateScene){gateScene=buildGateScene({x:G.lx,z:G.lz,y:G.y,az:G.az,style:G.style,
+       name:G.name,nameEn:G.nameEn,badges:G.badges,exitA:G.exitA,exitB:G.exitB,side:G.side});
+       routeGroup.add(gateScene.group);}}
      tourFadeOp=it<INTRO_BLACK?1:1-smooth01((it-INTRO_BLACK)/(INTRO_IN-INTRO_BLACK));
      corridorTarget=1;tour.fov=58;tour.approachF=1;
+     if(G){
+      var u=Math.max(0,Math.min(1,(it-WALK0)/WALKD));
+      var ue=(u<0.2?u*u/0.4:u-0.1)/0.9; // ease in from standing, then steady
+      var sP=S0+(S1-S0)*ue;tour.gateS=sP;
+      var bob=Math.sin(sP*4.3)*0.025;
+      var gPos=new THREE.Vector3(G.lx+G.dx*sP,G.y+1.6+bob,G.lz+G.dz*sP);
+      // eyes drop to the IC pad and the doors as the gate comes close,
+      // with a small turn toward the pad on the right, then look up
+      var bell=Math.exp(-Math.pow((sP+1.8)/1.3,2));
+      var pitch=-(0.10+0.16*bell),yaw=0.07*bell;
+      var fx=G.dx*Math.cos(yaw)-(-G.dz)*Math.sin(yaw)*-1,fz=G.dz*Math.cos(yaw)-G.dx*Math.sin(yaw);
+      var gLook=new THREE.Vector3(gPos.x+fx*8,gPos.y+8*Math.tan(pitch),gPos.z+fz*8);
+      camOverride={pos:gPos,look:gLook};tour.beatPos=gPos;tour.beatLook=gLook;
+      if(pulse)pulse.visible=false;
+     }else{
      // look straight out along the gate lane; the walk then turns the
      // view toward the route at its usual easing
      var st0=followState(0),l0=tour.path[0],l1=tour.path[1];
      var laneAz=Math.atan2(-(l1.x-l0.x),-(l1.z-l0.z));
      st0.target.copy(l0);st0.target.x+=Math.sin(laneAz)*-10;st0.target.z+=Math.cos(laneAz)*-10;
      st0.target.y=l0.y-0.3+1.6;
-     applyCam(st0.target,smoothAz(laneAz,2.0),1.565,26);}
+     applyCam(st0.target,smoothAz(laneAz,2.0),1.565,26);}}
    }else{
-   if(!tour.freeze)tour.t+=dt;
+   // after the gate walk-through the walk picks up speed gradually
+   if(!tour.freeze){var tsc=1;if(tour.beatPos){tour.followT=(tour.followT||0)+dt;tsc=0.3+0.7*smooth01(tour.followT/2.2);}
+    tour.t+=dt*tsc;}
    var tf=Math.min(1,tour.t/tour.dur);
    if(tf<FOLLOW_END){tour.phase='follow';
     var ff=(tf-APPROACH)/(FOLLOW_END-APPROACH);
@@ -9847,7 +10065,8 @@ function animate(){
      var w1=tour.warp[lo],w0=lo>0?tour.warp[lo-1]:0;
      arcFrac=(lo-1+(w1>w0?(ff-w0)/(w1-w0):0))/(tour.warp.length-1);
      arcFrac=Math.max(0,Math.min(1,arcFrac));}
-    var arc=arcFrac*tour.underLen,st=followState(arc);
+    if(tour.beatPos&&tour.handT===undefined){tour.handT=0;tour.camAz=undefined;if(pulse)pulse.visible=true;}
+    var arc=(tour.arc0||0)+arcFrac*(tour.underLen-(tour.arc0||0)),st=followState(arc);
     if(bigExitLabel)bigExitLabel.fade=
      0.95*smooth01((160-(tour.underLen-arc))/160);
     placeArrow(arc);
@@ -9925,6 +10144,16 @@ function animate(){
  }else{
   orbit.dist+=(targetDist-orbit.dist)*Math.min(1,dt*7);
  }
+ // the gate scene: shown while the walk is at the gate, then faded
+ if(gateScene){var gop=1;
+  if(!tour||tour.skip)gop=0;
+  else if(tour.phase!=='approach'){tour.gateOut=(tour.gateOut||0)+dt;gop=1-smooth01((tour.gateOut-0.4)/1.0);}
+  gateScene.update(tour&&tour.gateS!==undefined?tour.gateS:S1G,gop);
+  if(pulse)pulse.renderOrder=gop>0?60:11;
+  if(gop<=0){routeGroup.remove(gateScene.group);
+   gateScene.group.traverse(function(o){if(o.geometry)o.geometry.dispose();});
+   gateScene.mats.forEach(function(m){if(m.map)m.map.dispose();m.dispose();});
+   gateScene=null;}}
  if(tourFadeEl&&tourFadeOp!==tourFadeShown){tourFadeShown=tourFadeOp;
   tourFadeEl.style.opacity=String(tourFadeOp);
   tourFadeEl.style.display=tourFadeOp>0?'block':'none';}
@@ -9946,7 +10175,7 @@ function animate(){
  // still at the start until the arrow is 24 m ahead.
  if(tour&&tour.camPath&&(tour.phase==='follow'||tour.phase==='approach')){
   var pullF=tour.phase==='approach'?0.97*(tour.approachF||0):0.97;
-  var b0=tour.startBack||12,backArc=tour.arc-(b0+(24-b0)*smooth01(tour.arc/40));
+  var b0=tour.startBack||12,backArc=tour.arc-(b0+(24-b0)*smooth01((tour.arc-(tour.arc0||0))/90));
   var backPt;
   if(backArc>=0)backPt=camPoint(backArc).pos;
   else{var c0=tour.path[0],c1=tour.path[1]; // straight back out of the gate lane
@@ -9954,6 +10183,11 @@ function animate(){
    backPt={x:c0.x+bx/bl*backArc,z:c0.z+bz/bl*backArc};}
   camera.position.x+=(backPt.x-camera.position.x)*pullF;
   camera.position.z+=(backPt.z-camera.position.z)*pullF;}
+ // hand-over from the gate walk-through to the follow camera
+ if(tour&&tour.beatPos&&tour.phase==='follow'&&tour.handT<1){
+  tour.handT=Math.min(1,tour.handT+dt/0.9);var hk=smooth01(tour.handT);
+  camera.position.lerpVectors(tour.beatPos,camera.position,hk);
+  target.lerpVectors(tour.beatLook,target,hk);}
  if(camOverride){
   camera.position.copy(camOverride.pos);
   target.copy(camOverride.look);
