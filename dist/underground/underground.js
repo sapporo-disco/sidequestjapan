@@ -8557,7 +8557,115 @@ function buildCorridor(dense,segTags){
  buildTohoOdori(grp,pts,tags);
  buildTohoSapporo(grp,pts,tags);
  buildDeptEntrances(grp,pts);
+ buildHinode(grp,pts);
  return grp;}
+// Hinode Building front, Odori Station B1 (owner's photo 2026-12-11):
+// Minami-1 Nishi-4, Odori Sta. exit 10 is inside the building (official
+// tenant list: Bunkyodo B1/B2, Gyokkodo B1, standing soba Hinode B2,
+// Hokkaido Bank ATM B2; Aderans / THE SUIT COMPANY on 1F). It stands
+// on the west side of Pole Town just south of the south gate, and is
+// used as a meeting place, so it is drawn as an underground landmark:
+// the row of tenant signs over the entrance, the big video sign in
+// front, lit wall signs, two green public phones, the red post box,
+// one thick white round column, brown floor tiles and the L-shaped
+// tactile paving. North-east: the 4-chome crossroads exit sign,
+// a vertical digital sign and the Hokkaido Bank glass doors.
+function buildHinode(grp,pts){
+ var od=N.odori;
+ if(!pts.some(function(q){return Math.hypot(q[0]-od[0],q[1]-od[1])<60;}))return;
+ if(!pts.some(function(q){return q[1]>od[1]+30;}))return; // Pole Town side only
+ var ja=CFG.lang==='ja',g=new THREE.Group();grp.add(g);
+ function M(c,o){return cMat(new THREE.MeshBasicMaterial({color:c,depthWrite:false,side:THREE.DoubleSide}),o||0.95);}
+ function box(w,h,d,x,y,z,mat,ord){var m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat);
+  m.position.set(x,y,z);m.renderOrder=ord||9;g.add(m);return m;}
+ function plate(w,h,x,y,z,ry,tex){var m=new THREE.Mesh(new THREE.PlaneGeometry(w,h),
+  cMat(new THREE.MeshBasicMaterial({map:tex,depthWrite:false,side:THREE.FrontSide}),0.98));
+  m.position.set(x,y,z);m.rotation.y=ry;m.renderOrder=11;g.add(m);return m;}
+ function signTex(main,sub,bg,fg){return canvasTex(768,160,function(c,w,h){
+  c.fillStyle=bg;c.fillRect(0,0,w,h);c.fillStyle=fg;c.textAlign='center';c.textBaseline='middle';
+  c.font='800 64px sans-serif';c.fillText(main,w/2,sub?62:82,w-36);
+  if(sub){c.font='700 34px sans-serif';c.fillText(sub,w/2,122,w-36);}});}
+ var dark=M(0x232830),cream=M(0xe8e2d4),brown=M(0x7a5c40),glass=M(0xa8c8dc,0.45),
+     green=M(0x1e9e5a),red=M(0xc8262e),white=M(0xf2f0ea),yellow=M(0xf2c230,0.9),
+     ceilM=M(0x2e2c28),lightM=cMat(new THREE.MeshBasicMaterial({color:0xfff2d0,
+      blending:THREE.AdditiveBlending,depthWrite:false,side:THREE.DoubleSide}),0.55);
+ var cz=-134,wx=94; // entrance centre / west frontage, local frame
+ // brown square floor tiles + low dark slatted ceiling with downlights
+ box(20,0.08,26,95,DEPTH+0.28,cz,M(0x8a6a4c,0.35),8);
+ for(var li=0;li<5;li++)box(1.1,0.1,1.1,92+li*3.6,DEPTH+4.46,cz-12+(li%2)*24,lightM,10);
+ // west frontage: pale wall, dark entrance opening, glass doors
+ var wall=new THREE.Mesh(new THREE.PlaneGeometry(30,4.6),cream);
+ wall.position.set(wx,DEPTH+2.3,cz);wall.rotation.y=Math.PI/2;wall.renderOrder=8;g.add(wall);
+ var open=new THREE.Mesh(new THREE.PlaneGeometry(15,3.5),dark);
+ open.position.set(wx+0.15,DEPTH+1.75,cz);open.rotation.y=Math.PI/2;open.renderOrder=9;g.add(open);
+ [-4.5,-1.5,1.5,4.5].forEach(function(dz){
+  var dr=new THREE.Mesh(new THREE.PlaneGeometry(2.7,3.1),glass);
+  dr.position.set(wx+0.3,DEPTH+1.55,cz+dz);dr.rotation.y=Math.PI/2;dr.renderOrder=10;g.add(dr);});
+ // tenant signs over the entrance, left to right in the photo
+ // (south to north for a walker facing the entrance)
+ plate(6.6,1.35,wx+0.35,DEPTH+3.25,cz-6.8,Math.PI/2,
+  signTex(ja?'玉光堂':'玉光堂','CD/DVD・楽器 B1F','#f6f2ea','#c8262e'));
+ plate(6.6,1.35,wx+0.35,DEPTH+3.25,cz,Math.PI/2,
+  signTex('BUNKYODO',ja?'文教堂 B1・B2':'文教堂 B1・B2','#1c4f9c','#ffffff'));
+ plate(6.6,1.35,wx+0.35,DEPTH+3.25,cz+6.8,Math.PI/2,
+  signTex(ja?'日之出ビル':'日之出大樓','10番出口','#f6f2ea','#c8262e'));
+ // lit wall signs on the south stretch, as in the photo
+ plate(5.4,0.95,wx+0.35,DEPTH+2.5,cz-12.6,Math.PI/2,
+  signTex(ja?'アデランス':'Aderans',ja?'日之出ビル1F':'日之出大樓1F','#ffffff','#33404c'));
+ plate(5.4,0.95,wx+0.35,DEPTH+1.35,cz-12.6,Math.PI/2,
+  signTex('SUIT SQUARE',ja?'日之出ビル1F':'日之出大樓1F','#ffffff','#33404c'));
+ // big video sign standing in front of the entrance (Hanabi vision),
+ // readable from both walking directions, poster wrap on the sides
+ box(1.2,3.6,4.6,105,DEPTH+1.8,cz,dark,9);
+ var vidTex=canvasTex(640,480,function(c,w,h){
+  var gr=c.createLinearGradient(0,0,w,h);gr.addColorStop(0,'#203a8c');
+  gr.addColorStop(0.55,'#7a2a8c');gr.addColorStop(1,'#e85a3a');
+  c.fillStyle=gr;c.fillRect(0,0,w,h);
+  c.fillStyle='rgba(255,240,180,0.9)';
+  for(var i=0;i<26;i++){var a=i*2.4,r=30+(i%7)*22;
+   c.beginPath();c.arc(w/2+Math.cos(a)*r,190+Math.sin(a)*r*0.7,4+(i%3)*2,0,6.29);c.fill();}
+  c.fillStyle='#ffffff';c.textAlign='center';c.font='900 92px sans-serif';
+  c.fillText(ja?'ハナビ':'HANABI',w/2,215);
+  c.fillStyle='#14161a';c.fillRect(0,h-92,w,92);c.fillStyle='#ffffff';
+  c.font='700 30px sans-serif';
+  c.fillText(ja?'すすきのの2次会に特化した公式LINEはじめました':'薄野二次會官方LINE開通',w/2,h-38,w-30);});
+ plate(4.2,3.0,105,DEPTH+2.0,cz-2.38,Math.PI,vidTex);
+ plate(4.2,3.0,105,DEPTH+2.0,cz+2.38,0,vidTex);
+ // two green public phones on a stand + the red post box (south side)
+ box(2.6,0.9,0.8,91,DEPTH+0.45,cz-13.5,cream,9);
+ [-0.65,0.65].forEach(function(dz){
+  box(0.55,0.85,0.5,91,DEPTH+1.35,cz-13.5+dz,green,10);
+  box(0.14,0.6,0.2,90.65,DEPTH+1.35,cz-13.5+dz,dark,10);});
+ var post=new THREE.Mesh(new THREE.CylinderGeometry(0.42,0.42,1.25,14),red);
+ post.position.set(92.5,DEPTH+0.63,cz-10.8);post.renderOrder=10;g.add(post);
+ box(0.9,0.14,0.9,92.5,DEPTH+1.3,cz-10.8,red,10);
+ // one thick white round column
+ var col=new THREE.Mesh(new THREE.CylinderGeometry(0.58,0.58,4.6,16),white);
+ col.position.set(95,DEPTH+2.3,cz+8.5);col.renderOrder=9;g.add(col);
+ // tactile paving: in from the entrance, then L-turn south
+ box(9,0.07,0.42,92.5,DEPTH+0.36,cz,yellow,10);
+ box(0.42,0.07,17,94.5,DEPTH+0.36,cz+8.5,yellow,10);
+ // north-east in the photo: 4-chome crossroads exit sign, a vertical
+ // digital sign, and the Hokkaido Bank glass doors behind it
+ plate(7.5,1.15,107,DEPTH+3.7,cz-13,0,
+  signTex(ja?'4丁目十字街出入口':'4丁目十字街出入口','↑','#14161a','#f2d23a'));
+ var digTex=canvasTex(256,640,function(c,w,h){
+  var gr=c.createLinearGradient(0,0,0,h);gr.addColorStop(0,'#2a8fc8');gr.addColorStop(1,'#f2f6fa');
+  c.fillStyle=gr;c.fillRect(0,0,w,h);c.fillStyle='#ffffff';c.textAlign='center';
+  c.font='800 44px sans-serif';c.fillText(ja?'大通':'大通',w/2,120);
+  c.font='700 30px sans-serif';c.fillText('ODORI',w/2,175);});
+ plate(1.7,4.0,110.5,DEPTH+2.0,cz-9,-Math.PI/2,digTex);
+ var bank=new THREE.Mesh(new THREE.PlaneGeometry(9,3.4),glass);
+ bank.position.set(112,DEPTH+1.7,cz-15);bank.rotation.y=-Math.PI/2;bank.renderOrder=9;g.add(bank);
+ plate(6.5,0.95,111.8,DEPTH+3.85,cz-15,-Math.PI/2,
+  signTex(ja?'北海道銀行':'北海道銀行','ATM','#f6f2ea','#1c6e4a'));
+ // a couple of quiet figures waiting, as a meeting place reads
+ var personM=cMat(new THREE.MeshBasicMaterial({map:PERSON_TEX,transparent:true,
+  depthWrite:false,side:THREE.DoubleSide}),0.55);
+ [[95,cz+4],[106,cz-5]].forEach(function(pp){
+  var per=new THREE.Mesh(new THREE.PlaneGeometry(0.55,1.7),personM);
+  per.position.set(pp[0],DEPTH+0.85,pp[1]);per.rotation.y=Math.PI;per.renderOrder=10;g.add(per);});
+}
 // Toho Line Sapporo, per the official station map (city.sapporo.jp): the
 // passage east under Kita-4-jo-dori from the Namboku concourse, and the
 // Toho concourse running north-south under the street between Nishi 1 and
@@ -8838,6 +8946,10 @@ AREA_LABELS.forEach(function(a){var q=[a[0],a[1]];
   ?'<b>地下で歩ける範囲</b><br><span style="color:#19b8a6">■</span>チ・カ・ホ 5:45–0:30　<span style="color:#35b56a">■</span>ポールタウン<br><span style="color:#f09a2e">■</span>オーロラタウン　<span style="color:#e65aa0">■</span>西2丁目地下歩道<br><span style="color:#9a6ad8">■</span>アピア　<span style="color:#2a8fc8">■</span>東豊線連絡　<span style="color:#d65a7a">■</span>500m美術館<br>金色＝地下直結　緑破線＝地下鉄（歩けない）'
   :'<b>地下可步行範圍</b><br><span style="color:#19b8a6">■</span>Chi-Ka-Ho 5:45–0:30　<span style="color:#35b56a">■</span>Pole Town<br><span style="color:#f09a2e">■</span>Aurora Town　<span style="color:#e65aa0">■</span>西2丁目地下步道<br><span style="color:#9a6ad8">■</span>APIA　<span style="color:#2a8fc8">■</span>東豐線連絡　<span style="color:#d65a7a">■</span>500m美術館<br>金色＝地下直達　綠虛線＝地鐵（不可步行）';
  document.body.appendChild(lg);
+ // Hinode Building front (Odori Sta. exit 10, Minami-1 Nishi-4):
+ // a meeting-place landmark underground, labelled when zoomed in.
+ var hw=ugW([90,-134]);
+ addLabel(hw[0],2,hw[1],ja?'日之出ビル前（大通駅）':'日之出大樓前（大通站）','facility',14);
 })();
 FACILITY_LABELS.forEach(function(a){
  // anchor on the building body: a label floating above the roof
