@@ -195,7 +195,7 @@ EXITS.forEach(function(ex){var m=/^C(\d+)$/.exec(ex[2]);if(!m)return;
 var STATIONS=[['jr','stJR'],['sapporoSta','stSapporo'],['odori','stOdori'],['susukino','stSusukino'],['hosui','stHosui'],['nakajima','stNakajima'],['bcSta','stBusCenter']];
 var FACILITY_LABELS=[ // [x,y,z,text] shown only when zoomed in; real positions
  [94,44,27,'PARCO'],[83,50,-44,'三越'],[245,52,-74,'丸井今井'],
- [124,120,152,'moyuk SAPPORO'],[-40,22,213,'狸小路商店街'],
+ [122,120,144,'moyuk SAPPORO'],[-40,22,213,'狸小路商店街'],
  [132,26,-394,'時計台'],[46,46,-991,'ステラプレイス'],[-215,58,-961,'大丸'],[25,88,425,'COCONO SUSUKINO'],
  [34,46,236,'MEGAドン・キホーテ狸小路本店'],[190,46,470,'ドン・キホーテすすきの店'],
  [-327,42,-546,'赤れんが庁舎'],[-419,62,-586,'北海道庁'],[65,18,-224,'大通公園 噴水'],[412,16,-176,'創成川公園'],[-1080,16,-380,'大通公園西12丁目 バラ園'],
@@ -3541,12 +3541,29 @@ function gridP(cx,cz,lx,lz){
   lmBox(17.6,0.8,17.6,tp[0],h+25.4,tp[1],0xdfe7ef,0.85);
  })();
  // moyuk SAPPORO (Minami 2 Nishi 3, 28F/111.55m, Pole Town B2 direct):
- // commercial podium to 7F, residential tower above
- shopBuilding(70,30,44,124,152,'#8e9aa4','rgba(34,50,68,0.94)',16,6,'moyuk','#24303c','#ffffff');
- var moyukTex=facadeTex(52,82,'#aeb8c0','rgba(36,54,74,0.92)',12,20,0.4);
- texBox(48,81.5,36,124,30+40.75,152,moyukTex,0x39434e); // top 111.5m
- lmBox(50,1.2,38,124,112.1,152,0xdfe7ef,0.9);
- signPlane('moyuk SAPPORO',42,8,120.6,104,133.4,Math.PI+0.184,'#24303c','#ffffff');
+ // commercial podium to 7F, residential tower above. The map
+ // footprint (city2.json) is about 73x47 m centred 124,152, with
+ // its south face about 8 m north of the Tanukikoji centreline.
+ // Drawn at that size, the 30 m podium and its overhanging snow
+ // roof covered the arcade in oblique views (owner's screenshot,
+ // 2026-12-11), so the podium is set back: depth 36 m with the
+ // north face on the map line, south face about 18 m clear of
+ // the arcade centreline, and no overhanging roof slab (the 7F
+ // roof is the Sky Garden terrace). The tower is set back too.
+ (function moyuk(){
+  var pc=gridP(124,152,0,-6),tc=gridP(124,152,0,-8);
+  var podTex=facadeTex(70,30,'#5f6a72','rgba(34,50,68,0.94)',16,6,0.55);
+  texBox(70,30,36,pc[0],15,pc[1],podTex,0x46524c);
+  lmBox(62,0.8,32,pc[0],30.4,pc[1],0x4e5a54,0.9);       // Sky Garden terrace
+  var moyukTex=facadeTex(52,82,'#aeb8c0','rgba(36,54,74,0.92)',12,20,0.4);
+  texBox(48,81.5,32,tc[0],30+40.75,tc[1],moyukTex,0x39434e); // top 111.5m
+  lmBox(50,1.2,34,tc[0],112.1,tc[1],0xdfe7ef,0.9);
+  var sn=gridP(124,152,0,-24.4),sw=gridP(124,152,-35.4,-6);
+  signPlane('moyuk',32,7,sn[0],25,sn[1],Math.PI+0.184,'#24303c','#ffffff');
+  signPlane('moyuk',20,7,sw[0],25,sw[1],-Math.PI/2+0.184,'#24303c','#ffffff');
+  var ts=gridP(124,152,0,-24.4);
+  signPlane('moyuk SAPPORO',42,8,ts[0],104,ts[1],Math.PI+0.184,'#24303c','#ffffff');
+ })();
  // Don Quijote, two central stores (official store pages):
  // MEGA Sapporo Tanukikoji Honten (Minami 3 Nishi 4-12-1, Arshe Bldg
  // B2-8F, store B2-4F, Pole Town direct) and Susukino store
