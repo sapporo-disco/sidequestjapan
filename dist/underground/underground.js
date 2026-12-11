@@ -7556,8 +7556,13 @@ function loveFacade(id,f){
   // Ekimae-dori: median + sidewalk trees, Kita 4 to Minami 4.
   // North of Odori white/blue; Odori-Susukino colour programme (official).
   if(WI.ekimae){
-   var pts=[[-112,-830],[-78,-700],[-44,-540],[-24,-390],[-2,-250],
-    [24,-120],[40,20],[48,180],[54,325]];
+   // Centre line = midpoint of the two carriageways in the road data
+   // (dist/sky/city2.json, primary/trunk pair) at each z. The street
+   // follows the city grid (dx/dz = 0.186); hand points that flattened
+   // south of Odori made the tree rows cut diagonally across the road
+   // (42m west of the centre by z=300). Do not flatten these.
+   var pts=[[-101,-750],[-92,-700],[-73,-600],[-45,-450],[-17,-300],
+    [2,-200],[21,-100],[40,0],[59,100],[76,200],[95,300],[106,360]];
    var E=[];
    for(var i2=1;i2<pts.length;i2++){
     var a=pts[i2-1],b2=pts[i2],len=Math.hypot(b2[0]-a[0],b2[1]-a[1]);
@@ -7565,8 +7570,8 @@ function loveFacade(id,f){
     for(var d2=18;d2<len-10;d2+=36){
      var f2=d2/len,x=a[0]+(b2[0]-a[0])*f2,z=a[1]+(b2[1]-a[1])*f2;
      var pal=z<-190?WHITE:COLOR;
-     wiTree(E,x+nx*16.5,z+nz*16.5,11,pal,x+z,60);
-     wiTree(E,x-nx*16.5,z-nz*16.5,10.5,pal,x-z,60);}
+     wiTree(E,x+nx*18.5,z+nz*18.5,11,pal,x+z,60);
+     wiTree(E,x-nx*18.5,z-nz*18.5,10.5,pal,x-z,60);}
     for(var td=30;td<len-24;td+=36){
      var tf=td/len,tx3=a[0]+(b2[0]-a[0])*tf,tz3=a[1]+(b2[1]-a[1])*tf;
      wiTree(E,tx3,tz3,13,tz3<-190?WHITE:COLOR,tx3*2+tz3,70);}}
