@@ -684,7 +684,6 @@ var HOTEL_PERM=[
  ['lifort',410,1324,40,26,56,'grid','#cbb99e','#2a5a8a','ホテルライフォート札幌','#2a5a8a','#ffffff',6],
  ['keihan',-470,-970,36,23,46,'brick','#c4a08e','#8c3a2e','HOTEL KEIHAN','#e8e8e8','#333333',7],
  ['toyokoNorth',175,-1149,26,30,45,'grid','#c2a37e','#00479d','toyoko inn','#ffffff','#00479d',4],
- ['hyattCentric',-242,-395,58,42,111,'glass','#4b5258','#c8ccd0','HYATT CENTRIC','#222222','#ffffff',10],
  ['apaOdoriWest',-655,86,10,24,44,'darkgrid','#2f3338','#f06414','APA HOTEL','#f06414','#ffffff',8],
  ['apaOdoriSouth',-407,179,33,48,36,'brick','#b0704f','#f06414','APA HOTEL','#e85a10','#ffffff',6],
  ['wyndham',-346,161,15,33,30,'grid','#aeb6bc','#222222','WYNDHAM GARDEN','#111111','#ffffff',4],
@@ -777,7 +776,7 @@ var LANDMARK_HOTEL={stream:{h:79,w:66,d:54},parkHotel:{h:42,w:84,d:96},
  intercontinental:{h:60,w:72,d:44},grand:{h:58,w:44,d:40},
  monterey:{h:94,w:58,d:52},newotani:{h:46,w:50,d:70},fairfield:{h:46,w:56,d:44},tokurei:{h:50,w:112,d:48},nikko:{h:173,w:60,d:60},cross:{h:66,w:35,d:22},resol:{h:46,w:46,d:34},mercure:{h:52,w:52,d:40},granbell:{h:44,w:48,d:38},gracery:{h:70,w:45,d:41},mitsui:{h:46,w:28,d:36},mitsuiWest:{h:44,w:28,d:36},keio:{h:85,w:64,d:48},forza:{h:62,w:34,d:34},ana:{h:86,w:44,d:40},
  richEkimae:{h:48,w:38,d:34},gate:{h:72,w:52,d:44},tokyuStaySapporo:{h:48,w:36,d:34},royalCanvas:{h:40,w:44,d:36},richmond:{h:40,w:42,d:34},tokyuStayOdori:{h:46,w:38,d:34},gardenpalace:{h:50,w:48,d:38},sotetsu:{h:46,w:42,d:36},anaHoliday:{h:34,w:46,d:36},super:{h:52,w:24,d:30},vessel:{h:48,w:42,d:36},polestar:{h:46,w:64,d:58},prince:{h:107,w:50,d:50},solaria:{h:50,w:44,d:36},
- dormy:{h:30,w:42,d:34},lagent:{h:48,w:44,d:36},viainn:{h:48,w:40,d:34},knot:{h:45,w:26,d:34},vista:{h:44,w:34,d:32},apa:{h:34,w:46,d:36},daiwa:{h:44,w:44,d:36},comfort:{h:42,w:40,d:34},routeinn:{h:48,w:46,d:38},quintessa:{h:47,w:40,d:34},jasmac:{h:38,w:56,d:44},jalcity:{h:44,w:42,d:36},excel:{h:82,w:48,d:40},courtyard:{h:44,w:52,d:40},sosei:{h:20,w:29,d:104}};
+ dormy:{h:30,w:42,d:34},lagent:{h:48,w:44,d:36},viainn:{h:48,w:40,d:34},knot:{h:45,w:26,d:34},vista:{h:44,w:34,d:32},apa:{h:34,w:46,d:36},daiwa:{h:44,w:44,d:36},comfort:{h:42,w:40,d:34},routeinn:{h:48,w:46,d:38},quintessa:{h:47,w:40,d:34},jasmac:{h:38,w:56,d:44},jalcity:{h:44,w:42,d:36},excel:{h:82,w:48,d:40},courtyard:{h:44,w:52,d:40},sosei:{h:20,w:29,d:104},hyattCentric:{h:111,w:58,d:42}};
 HOTEL_PERM.forEach(function(p){LANDMARK_HOTEL[p[0]]={h:p[5],w:p[3],d:p[4]};});
 // Hand-drawn ground landmarks that replace generic city/PLATEAU bodies:
 // [cx,cz,w,d] on the street grid, sized from dist/sky/city2.json
@@ -2458,7 +2457,19 @@ var LM_BUILT={"zepp":{"name":"Zepp Sapporo","model":"hand","cx":100.7,"cz":1066.
 "label":"CRX","label_zh":"CRX","color":"#b8a9a0"},
 "loveLL":{"name":"L&L","model":"block","cx":29.5,"cz":991.5,"w":17.4,"d":25.5,"rot":0.1651,"h":25.4,"parts":[{"poly":[[36,977.5],[38.5,992.5],[35,993],[36.5,1001],[31.5,1002],[31.5,1004],[23,1005.5],[19,980.5]],
 "h":25.4,"src":"PLATEAU"}],
-"label":"L&L","label_zh":"L&L","color":"#b8a9a0"}};
+"label":"L&L","label_zh":"L&L","color":"#b8a9a0"},
+"rokkatei":{"name":"六花亭 札幌本店","model":"hand","cx":-441.6,"cz":-773.9,"w":18.9,"d":28.5,"rot":0.1587,"h":48.8,"parts":[{"poly":[[-434.5,-789.5],[-430.5,-764.5],[-436,-763.5],[-435.5,-760.5],[-448,-758.5],[-448,-760.5],[-449,-760.5],[-452.5,-786.5]],
+"h":48.8,"src":"PLATEAU"}],
+"label":"六花亭 札幌本店","label_zh":"六花亭札幌本店"},
+"ramenYokocho":{"name":"元祖さっぽろラーメン横丁","model":"block","cx":178.5,"cz":470,"w":15.2,"d":41.2,"rot":0.1711,"h":36.2,"parts":[{"poly":[[182.5,448.5],[189.5,489],[174.5,491.5],[167.5,451]],
+"h":36.2,"src":"PLATEAU"}],
+"label":"元祖さっぽろラーメン横丁","label_zh":"元祖札幌拉麵橫丁","color":"#9a948a"},
+"linkTower":{"name":"アーバンネット札幌リンクタワー","model":"hand","cx":-242.9,"cz":-365.6,"w":76.3,"d":99.8,"rot":0.1912,"h":110.9,"parts":[{"poly":[[-215.9,-320],[-234.6,-316.6],[-246.8,-376.2],[-282.4,-369.6],[-289.8,-407.3],[-214.8,-421.3],[-205.1,-371.2],[-224.4,-367.3]],
+"h":110.9,"src":"OSM city2"}],
+"label":"アーバンネット札幌リンクタワー","label_zh":"Urban Net札幌Link Tower"},
+"meijiYasuda":{"name":"明治安田生命札幌大通ビル","model":"hand","cx":56.3,"cz":-115,"w":38.5,"d":17.3,"rot":0.1845,"h":60,"parts":[{"poly":[[73.5,-127],[75.5,-112],[76.5,-112],[76.5,-110],[39,-103],[37.5,-112.5],[42.5,-113],[41.5,-121]],
+"h":60,"src":"PLATEAU"}],
+"label":"明治安田生命ビル","label_zh":"明治安田生命大樓"}};
 // ==== END LANDMARKS BUILT ====
 function LM(id){var f=LM_BUILT[id];if(!f)throw new Error('landmark "'+id+'" is not in tools/landmarks.json (run node tools/build_landmarks.js)');return f;}
 // point on a built landmark: lx east-west, lz north-south of its centre,
@@ -2547,6 +2558,23 @@ function loveFacade(id,f){
   // building itself is the PLATEAU outline from the registry; the
   // name label above it appears when zoomed in.
   if(id.indexOf('love')===0)loveFacade(id,f);
+  // Ganso Sapporo Ramen Yokocho (Minami 5 Nishi 3, N-Grande Bldg 1F):
+  // the 42 m alley itself is too narrow to draw, so the yellow sign
+  // from the photos goes on the south end, over the alley mouth.
+  if(id==='ramenYokocho'){
+   var rTex=canvasTex(1024,320,function(g){
+    g.fillStyle='#f2c400';g.fillRect(0,0,1024,320);
+    g.strokeStyle='#c8102e';g.lineWidth=18;g.strokeRect(9,9,1006,302);
+    g.fillStyle='#ffffff';g.fillRect(70,150,884,130);
+    g.strokeStyle='#c8102e';g.lineWidth=6;g.strokeRect(70,150,884,130);
+    g.textAlign='center';
+    g.fillStyle='#0a7a3d';g.font='900 84px sans-serif';
+    g.fillText(CFG.lang==='ja'?'元祖 さっぽろ':'GANSO SAPPORO',512,112);
+    g.fillStyle='#c8102e';g.font='900 118px sans-serif';
+    g.fillText(CFG.lang==='ja'?'ラーメン横丁':'RAMEN YOKOCHO',512,262);});
+   var rp=lmP(f,5,f.d/2+0.4);
+   texPlane(rTex,22,6.9,rp[0],7.5,rp[1],f.rot);
+   texPlane(rTex,22,6.9,rp[0],7.5,rp[1],Math.PI+f.rot);}
  });})();
 // Kaikatsu CLUB signs on the host buildings' south faces
 // (label positions in FACILITY_LABELS; tenants, no second building).
@@ -5562,6 +5590,205 @@ function loveFacade(id,f){
    new THREE.MeshLambertMaterial({color:0x3d5c3a,transparent:true,opacity:0.98,depthWrite:true}));
   ball.position.set(gp[0],5.6,gp[1]);ball.renderOrder=7;scene.add(ball);
   lmBox(0.35,3.4,0.35,gp[0],8.6,gp[1],0x4a3b2c,0.97);
+ })();
+ // --- Rokkatei Sapporo Main Store (Kita 4 Nishi 6): 10-storey own
+ // building, shop 1F / cafe 2F (official page rokkatei.co.jp).
+ // Position/size/height from the landmark registry (PLATEAU). South
+ // face from the official photo: dark grey panels above, big glass
+ // 1-2F, wooden slats on the right with the green vertical sign,
+ // garden in front.
+ (function rokkatei(){
+  var f=LM('rokkatei'),cx=f.cx,cz=f.cz,w=f.w,h=f.h,d=f.d;
+  function P(lx,lz){return gridP(cx,cz,lx,lz);}
+  function upper(g,W,H,cols){
+   g.fillStyle='#4c565f';g.fillRect(0,0,W,H*0.76);
+   g.strokeStyle='rgba(30,36,42,0.55)';g.lineWidth=2;
+   for(var ty=0;ty<H*0.76;ty+=H*0.095){g.beginPath();g.moveTo(0,ty);g.lineTo(W,ty);g.stroke();}
+   for(var r=0;r<7;r++)for(var c=0;c<cols;c++){
+    var wx=W*0.06+c*(W*0.88/cols),wy=H*0.045+r*H*0.098;
+    g.fillStyle=((r*3+c)%6===0)?'rgba(255,224,170,0.96)':'rgba(150,175,195,0.92)';
+    g.fillRect(wx,wy,W*0.88/cols*0.52,H*0.058);}}
+  function southTex(){
+   return canvasTex(768,1024,function(g){
+    upper(g,768,1024,5);
+    g.fillStyle='#39424a';g.fillRect(0,778,768,246);
+    // 1-2F glass, warm inside
+    g.fillStyle='rgba(255,226,175,0.97)';g.fillRect(28,800,430,200);
+    g.fillStyle='rgba(120,160,175,0.55)';g.fillRect(28,800,430,86);
+    g.strokeStyle='rgba(240,244,246,0.9)';g.lineWidth=6;
+    for(var c=0;c<=4;c++){g.beginPath();g.moveTo(28+c*107,800);g.lineTo(28+c*107,1000);g.stroke();}
+    g.beginPath();g.moveTo(28,900);g.lineTo(458,900);g.stroke();
+    // wooden slats on the right, as in the photo
+    g.fillStyle='#c47f3a';g.fillRect(500,786,232,224);
+    g.fillStyle='rgba(120,66,24,0.85)';
+    for(var x=506;x<728;x+=16)g.fillRect(x,786,6,224);
+    // green vertical sign on the slats
+    g.fillStyle='#e8dcc0';g.fillRect(648,852,52,138);
+    g.fillStyle='#0a6a3d';g.textAlign='center';g.font='900 40px sans-serif';
+    (ja?'六花亭':'ROK').split('').forEach(function(ch,i){g.fillText(ch,674,896+i*44);});});}
+  function sideTex(){
+   return canvasTex(1024,1024,function(g){
+    upper(g,1024,1024,8);
+    g.fillStyle='#39424a';g.fillRect(0,778,1024,246);
+    g.fillStyle='rgba(255,226,175,0.96)';g.fillRect(40,806,944,186);
+    g.strokeStyle='rgba(240,244,246,0.85)';g.lineWidth=6;
+    for(var c=0;c<=8;c++){g.beginPath();g.moveTo(40+c*118,806);g.lineTo(40+c*118,992);g.stroke();}});}
+  faceBox(w,h,d,cx,h/2,cz,sideTex(),sideTex(),southTex(),sideTex(),0x39424a);
+  // garden strip and small trees on the south side (official photo)
+  var gp=P(0,d/2+3.2);
+  lmBox(w+2,0.5,6.4,gp[0],0.25,gp[1],0x4a7a44,0.97);
+  [-w/2+3,0,w/2-3].forEach(function(lx,i){
+   var tp=P(lx,d/2+3.4);
+   lmBox(0.4,2.6,0.4,tp[0],1.3,tp[1],0x5a4632,0.97);
+   var crown=new THREE.Mesh(new THREE.SphereGeometry(2.1-i*0.3,12,9),
+    new THREE.MeshLambertMaterial({color:0x3d6b38,transparent:true,opacity:0.97,depthWrite:true}));
+   crown.position.set(tp[0],4.4,tp[1]);crown.renderOrder=7;scene.add(crown);});
+ })();
+ // --- Urban Net Sapporo Link Tower (Kita 1 Nishi 5): North 26F /
+ // South 7F, completed 2026-06-30 (NTT Urban Development official
+ // release + exterior photos). Footprint/centre from the landmark
+ // registry (OSM outline of the whole complex, h 110.9). North:
+ // dense white vertical fins over dark glass (office floors), a
+ // dark band at the 17F hotel lobby signed HYATT CENTRIC, dark
+ // blue hotel glass with sparser white lines above, pale crown.
+ // South: glass lower floors signed HooK, white panels with
+ // vertical glass strips above.
+ (function linkTower(){
+  var f=LM('linkTower'),cx=f.cx,cz=f.cz;
+  function P(lx,lz){return gridP(cx,cz,lx,lz);}
+  function northTex(W,sign){
+   return canvasTex(W,1536,function(g){
+    // hotel glass (17-26F): dark blue, sparse white vertical lines
+    g.fillStyle='#22364a';g.fillRect(0,0,W,470);
+    for(var r=0;r<10;r++){
+     g.fillStyle=r%2?'rgba(52,84,112,0.55)':'rgba(30,52,74,0.55)';
+     g.fillRect(0,r*47,W,47);
+     for(var c=0;c<W/64;c++){
+      if((r*7+c*3)%9===0){g.fillStyle='rgba(255,220,165,0.95)';
+       g.fillRect(10+c*64,r*47+10,34,26);}}}
+    g.fillStyle='rgba(240,244,246,0.92)';
+    for(var x=0;x<=W;x+=64)g.fillRect(x-4,0,8,470);
+    g.fillStyle='rgba(12,20,30,0.65)';
+    for(var y=0;y<=470;y+=47)g.fillRect(0,y-2,W,4);
+    // 17F lobby band, dark, with the hotel name
+    g.fillStyle='#10161e';g.fillRect(0,470,W,96);
+    g.fillStyle='rgba(255,232,190,0.9)';g.fillRect(0,548,W,8);
+    if(sign){g.fillStyle='#f4f6f8';g.textAlign='left';
+     g.font='700 44px sans-serif';
+     g.fillText('HYATT CENTRIC',36,532);}
+    // office floors: dense white fins over dark glass
+    g.fillStyle='#3a5068';g.fillRect(0,566,W,1536-566);
+    for(var r2=0;r2<14;r2++){
+     g.fillStyle=r2%2?'rgba(70,98,124,0.5)':'rgba(40,60,80,0.5)';
+     g.fillRect(0,566+r2*62,W,62);
+     for(var c2=0;c2<W/28;c2++){
+      if((r2*11+c2*5)%13===0){g.fillStyle='rgba(255,224,170,0.95)';
+       g.fillRect(6+c2*28,566+r2*62+14,16,34);}}}
+    g.fillStyle='#eef1f3';
+    for(var x2=0;x2<=W;x2+=28)g.fillRect(x2-6,566,12,1536-566);
+    g.fillStyle='rgba(16,24,34,0.55)';
+    for(var y2=566;y2<=1536;y2+=62)g.fillRect(0,y2-2,W,4);
+    // dark glass ground floor with warm entrance light
+    g.fillStyle='#141a20';g.fillRect(0,1436,W,100);
+    g.fillStyle='rgba(255,230,185,0.96)';
+    g.fillRect(W*0.32,1452,W*0.36,84);
+    g.fillStyle='rgba(20,26,32,0.9)';
+    for(var d=0;d<=4;d++)g.fillRect(W*0.32+d*W*0.09-3,1452,6,84);});}
+  var nLong=northTex(768,true),nSide=northTex(512,false);
+  var np=P(6,-28);
+  faceBox(58,110.9,42,np[0],55.45,np[1],nSide,nSide,nLong,nLong,0xd8dee4);
+  // pale crown slab and the white fin wall at the east edge (photo)
+  lmBox(54,2.6,38,np[0],112.2,np[1],0xe8edf1,0.98);
+  var ep=P(34.5,-28);
+  lmBox(1.6,104,40,ep[0],52,ep[1],0xe2e8ec,0.98);
+  // entrance canopy on the south face of the North tower
+  var kp=P(6,-6.2);
+  lmBox(30,0.9,5,kp[0],6.4,kp[1],0x1c2126,0.98);
+  // South building (7F): glass lower floors, white panel upper
+  function southTex(W,sign){
+   return canvasTex(W,640,function(g){
+    g.fillStyle='#e6e8ea';g.fillRect(0,0,W,330);
+    for(var c=0;c<W/56;c++){
+     g.fillStyle=(c%4===1)?'rgba(255,224,170,0.9)':'rgba(52,78,100,0.94)';
+     g.fillRect(12+c*56,18,30,294);}
+    g.fillStyle='rgba(120,128,136,0.7)';
+    for(var y=0;y<=330;y+=82)g.fillRect(0,y-2,W,4);
+    g.fillStyle='#f2f3f4';g.fillRect(0,0,W,26);
+    // glass lower floors with warm interior
+    g.fillStyle='#1a2a36';g.fillRect(0,330,W,310);
+    for(var c2=0;c2<W/72;c2++){
+     g.fillStyle=(c2%3===0)?'rgba(255,230,185,0.95)':'rgba(96,138,162,0.9)';
+     g.fillRect(10+c2*72,352,52,268);}
+    g.fillStyle='rgba(230,236,240,0.9)';
+    for(var x=0;x<=W;x+=72)g.fillRect(x-3,330,6,310);
+    g.fillRect(0,462,W,6);
+    if(sign){g.fillStyle='#10161e';g.fillRect(W*0.58,368,190,74);
+     g.fillStyle='#ffffff';g.textAlign='center';
+     g.font='700 52px sans-serif';
+     g.fillText('HooK',W*0.58+95,422);}});}
+  var sLong=southTex(1024,true),sSide=southTex(640,false);
+  var sp=P(6,23);
+  faceBox(44,30,30,sp[0],15,sp[1],sSide,sSide,sLong,sLong,0xdde3e8);
+  lmBox(45,1.6,31,sp[0],30.8,sp[1],0xeef1f3,0.98);
+ })();
+ // --- Meiji Yasuda Life Sapporo Odori Building (Odori Nishi 3):
+ // 14F, 59.95 m, completed 2015 (official building page +
+ // Nihon Sekkei project page). Position/size from the landmark
+ // registry. Facade from the photo the user sent: full glass
+ // curtain wall with fine horizontal bands, pale stone frame at
+ // the edges, company name at the top of the north face, a narrow
+ // glass slit tower on the east side with a red vertical sign,
+ // dark 1-2F retail glass on columns.
+ (function meijiYasuda(){
+  var f=LM('meijiYasuda'),cx=f.cx,cz=f.cz,w=f.w,h=f.h,d=f.d;
+  function P(lx,lz){return gridP(cx,cz,lx,lz);}
+  function glassTex(W,sign){
+   return canvasTex(W,1280,function(g){
+    // upper office glass: blue-grey curtain, floor bands
+    g.fillStyle='#5d7d8c';g.fillRect(0,0,W,1020);
+    for(var r=0;r<11;r++){
+     g.fillStyle=r%2?'rgba(126,158,172,0.55)':'rgba(84,112,128,0.55)';
+     g.fillRect(0,r*93,W,93);
+     for(var c=0;c<W/46;c++){
+      if((r*13+c*7)%11===0){g.fillStyle='rgba(255,224,170,0.95)';
+       g.fillRect(8+c*46,r*93+16,30,58);}}}
+    g.fillStyle='rgba(228,236,240,0.9)';
+    for(var x=0;x<=W;x+=46)g.fillRect(x-2,0,4,1020);
+    g.fillStyle='rgba(30,44,54,0.75)';
+    for(var y=0;y<=1020;y+=93)g.fillRect(0,y-3,W,6);
+    // pale stone frame at both edges, as in the photo
+    g.fillStyle='#cfd4d6';g.fillRect(0,0,26,1280);g.fillRect(W-26,0,26,1280);
+    g.fillStyle='rgba(120,128,132,0.8)';
+    for(var y2=0;y2<1280;y2+=93){g.fillRect(0,y2,26,3);g.fillRect(W-26,y2,26,3);}
+    if(sign){g.fillStyle='#1c2a34';g.textAlign='left';
+     g.font='700 40px sans-serif';
+     g.fillText(ja?'明治安田生命':'MEIJI YASUDA',44,58);}
+    // 1-2F retail glass, dark, warm inside, on columns
+    g.fillStyle='#16202a';g.fillRect(0,1020,W,260);
+    for(var c2=0;c2<W/92;c2++){
+     g.fillStyle=(c2%3===1)?'rgba(255,230,185,0.96)':'rgba(70,104,124,0.92)';
+     g.fillRect(14+c2*92,1044,64,220);}
+    g.fillStyle='#e8ecec';
+    for(var x2=0;x2<=W;x2+=92)g.fillRect(x2-5,1020,10,260);
+    g.fillRect(0,1020,W,10);});}
+  var west=glassTex(384,false),east=glassTex(384,false),
+      north=glassTex(768,true),south=glassTex(768,false);
+  faceBox(w,h,d,cx,h/2,cz,east,west,south,north,0xb9c2c6);
+  // narrow glass slit tower on the east edge (photo right side),
+  // full height, with the red vertical sign low on it
+  var sp=P(w/2-2.2,0);
+  lmBox(4.4,h,Math.min(d*0.72,26),sp[0],h/2,sp[1],0x3d5a6a,0.98);
+  var rp=P(w/2-2.2,-d/2-0.4);
+  var redTex=canvasTex(128,512,function(g){
+   g.fillStyle='#20262c';g.fillRect(0,0,128,512);
+   g.fillStyle='#e03325';g.textAlign='center';
+   g.font='900 92px sans-serif';
+   g.fillText('i',64,150);g.fillText('e',64,262);});
+  texPlane(redTex,3.2,12.8,rp[0],14,rp[1],Math.PI+0.184);
+  // flat roof parapet and entrance canopy on the north face
+  lmBox(w+0.8,1.4,d+0.8,cx,h+0.5,cz,0xd4d9db,0.98);
+  var kp=P(-w*0.08,-d/2-2.4);
+  lmBox(w*0.72,0.8,4.8,kp[0],7.6,kp[1],0x2a343c,0.98);
  })();
  // Mitsukoshi lion statue at the central entrance (Minami 1 Nishi 3)
  lmBox(4,2,7,83,1,-69,0x8a7a5c,0.97);

@@ -557,6 +557,86 @@
    "photos": [
     "https://www.hotenavi.com/landl/"
    ]
+  },
+  {
+   "id": "rokkatei",
+   "name": "六花亭 札幌本店",
+   "label": "六花亭 札幌本店",
+   "label_zh": "六花亭札幌本店",
+   "parts": [
+    {
+     "latlon": [
+      43.0659401,
+      141.3465738
+     ]
+    }
+   ],
+   "model": "hand",
+   "photos": [
+    "https://www.rokkatei.co.jp/facilities/%e6%9c%ad%e5%b9%8c%e6%9c%ac%e5%ba%97-9/",
+    "https://www.rokkatei.co.jp/shop/sapporo/"
+   ]
+  },
+  {
+   "id": "ramenYokocho",
+   "name": "元祖さっぽろラーメン横丁",
+   "label": "元祖さっぽろラーメン横丁",
+   "label_zh": "元祖札幌拉麵橫丁",
+   "parts": [
+    {
+     "plateau": [
+      182,
+      470
+     ]
+    }
+   ],
+   "model": "block",
+   "color": "#9a948a",
+   "photos": [
+    "https://www.ganso-yokocho.com/rekishi/",
+    "https://www.sapporo.travel/gourmet/shop/ganso-ramen-yokocho/"
+   ]
+  },
+  {
+   "id": "linkTower",
+   "name": "アーバンネット札幌リンクタワー",
+   "label": "アーバンネット札幌リンクタワー",
+   "label_zh": "Urban Net札幌Link Tower",
+   "parts": [
+    {
+     "latlon": [
+      43.062551,
+      141.34902
+     ],
+     "from": "osm",
+     "h": 110.9
+    }
+   ],
+   "model": "hand",
+   "photos": [
+    "https://www.nttud.co.jp/news/detail/id/n27997.html",
+    "https://www.nttud.co.jp/sapporo_linktower/"
+   ]
+  },
+  {
+   "id": "meijiYasuda",
+   "name": "明治安田生命札幌大通ビル",
+   "label": "明治安田生命ビル",
+   "label_zh": "明治安田生命大樓",
+   "parts": [
+    {
+     "latlon": [
+      43.0600167,
+      141.3527583
+     ],
+     "h": 59.95
+    }
+   ],
+   "model": "hand",
+   "photos": [
+    "https://www.meijiyasuda-bm.co.jp/business/introduction/hokkaido/",
+    "https://www.nihonsekkei.co.jp/projects/1491/"
+   ]
   }
  ]
 }
