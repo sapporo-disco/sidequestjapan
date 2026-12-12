@@ -9031,8 +9031,9 @@ function buildJrConcourse(grp0,direct){
  for(var gx=X0+1.5;gx<X1;gx+=3)box(0.26,HA,0.26,gx,HA/2,Z1-0.15,steel,9);
  [2.8,HA-1.6].forEach(function(y){box(X1-X0,0.16,0.2,(X0+X1)/2,y,Z1-0.15,steel,9);});
  for(gx=X0+1.5;gx<X1-3;gx+=3){var tr=box(0.08,1.9,0.08,gx+1.5,HA-0.85,Z1-0.2,steel,9);tr.rotation.z=((gx-X0)/3)%2?0.9:-0.9;}
- box(X1-X0,2.3,0.18,(X0+X1)/2,5.55,Z1-0.3,M(0x9aa0a3,0.97),8); // grey panel band
- for(var px=X0+3;px<X1;px+=4.5)box(0.07,2.3,0.05,px,5.55,Z1-0.42,M(0x7d8387,0.97),8);
+ box(39-X0,2.3,0.18,(X0+39)/2,5.55,Z1-0.3,M(0x9aa0a3,0.97),8); // grey panel band
+ box(X1-54,2.3,0.18,(54+X1)/2,5.55,Z1-0.3,M(0x9aa0a3,0.97),8); // gap over the escalator: outside window (v152)
+ for(var px=X0+3;px<X1;px+=4.5){if(px>38&&px<55)continue;box(0.07,2.3,0.05,px,5.55,Z1-0.42,M(0x7d8387,0.97),8);}
  box(8,2.6,0.12,53,1.3,Z1-0.25,M(0x9fb4c4,0.45),9); // the doors
  plane(9,1.0,53,3.6,Z1-0.4,0,Math.PI,sign(9,'#f2d21b','#1d1d1d',L3('南口　大通公園・すすきの方面','南口　大通公園・薄野方向'),'South Exit'));
 
@@ -9131,8 +9132,21 @@ function buildJrConcourse(grp0,direct){
    top[2]+(bot[2]-top[2])*qf,M(0x5f646a),9);} // dark treads: stairs read through the glass
  // the opening in the wall: grey header band + side pillars, black sign
  // over it as at the station: ↓ 地下鉄 南北線・東豊線 エスタ アピア ↓
- box(12.5,2.7,0.35,46,4.95,ZH-0.55,M(0x9aa0a3,0.97),8);
- for(var hx=40.6;hx<52;hx+=2.85)box(0.07,2.7,0.06,hx,4.95,ZH-0.75,M(0x7d8387,0.97),8);
+ // big window behind/above the mouth: sky, snow and buildings outside
+ plane(12.5,2.7,46,4.95,ZH-0.40,0,Math.PI,canvasTex(1024,224,function(g){
+  var gr=g.createLinearGradient(0,0,0,224);
+  gr.addColorStop(0,'#7fb2d9');gr.addColorStop(0.65,'#cfe4f2');gr.addColorStop(1,'#ffffff');
+  g.fillStyle=gr;g.fillRect(0,0,1024,224);
+  g.fillStyle='rgba(70,95,120,0.75)';
+  [[40,70,150,154],[230,40,110,184],[700,55,170,169],[900,85,110,139]].forEach(function(b){
+   g.fillRect(b[0],b[1],b[2],b[3]);
+   g.fillStyle='rgba(240,248,252,0.8)';
+   for(var wy=b[1]+16;wy<210;wy+=26)for(var wx=b[0]+14;wx<b[0]+b[2]-18;wx+=30)g.fillRect(wx,wy,16,12);
+   g.fillStyle='rgba(120,140,160,0.55)';});
+  g.fillStyle='#ffffff';g.fillRect(0,196,1024,28);})).material.side=THREE.FrontSide;
+ box(12.5,0.18,0.3,46,6.32,ZH-0.55,M(0x7d8387,0.97),8);
+ box(12.5,0.18,0.3,46,3.58,ZH-0.55,M(0x7d8387,0.97),8);
+ for(var hx=40.6;hx<52;hx+=2.85)box(0.09,2.7,0.1,hx,4.95,ZH-0.62,M(0x6d757c,0.97),8);
  box(0.55,3.6,0.55,40.55,1.8,ZH-0.55,M(0x8b9094,0.97),8);
  box(0.55,3.6,0.55,51.45,1.8,ZH-0.55,M(0x8b9094,0.97),8);
  plane(8.8,0.95,46,4.15,ZH-0.78,0,Math.PI,canvasTex(1400,132,function(g){
@@ -9235,38 +9249,48 @@ function buildJrConcourse(grp0,direct){
  plane(8,0.8,94,y1+3.55,-849,0,-Math.PI/2,sign(8,'#1c2a3a','#ffffff',L3('地下鉄 南北線 さっぽろ駅','地鐵 南北線 札幌站'),'Subway Namboku Line','↓'));
  // tall white wall over the doors with the blue APIA logo (orange dot)
  var tallH=2-(y1+4.15),tallY=(2+y1+4.15)/2; // wall over doors: B1 ceiling to +2
- box(17,tallH,0.3,46,tallY,-846.75,M(0xd6c9ae,0.97),7);
- box(2.65,4.15,0.3,38.82,y1+2.07,-846.75,M(0xd6c9ae,0.97),7);
- for(var ws2=0;ws2<5;ws2++)box(17,0.22,0.06,46,y1+4.65+ws2*(tallH-0.5)/4,-846.92,M(0x8a7a5c,0.97),7);
- for(var ws3=0;ws3<6;ws3++)box(0.12,tallH,0.06,38.5+ws3*3,tallY,-846.92,M(0x9a8a6c,0.97),7);
+ box(17,tallH,0.3,46,tallY,-846.75,M(0xf6f4ef,0.97),7); // white wall the APIA logo sits on (real thing, v152)
+ box(2.65,4.15,0.3,38.82,y1+2.07,-846.75,M(0xf6f4ef,0.97),7);
+ for(var ws2=0;ws2<5;ws2++)box(17,0.05,0.03,46,y1+4.65+ws2*(tallH-0.5)/4,-846.92,M(0xdfdcd2,0.97),7);
+ for(var ws3=0;ws3<6;ws3++)box(0.05,tallH,0.03,38.5+ws3*3,tallY,-846.92,M(0xe4e1d6,0.97),7);
  // concourse beyond the glass doors (bench/pillar/board sit in it)
  plane(17,7,46,y1+0.04,-843.5,-Math.PI/2,0,floorTex(3,2),0.98).renderOrder=6;
  box(17,0.15,7,46,y1+4.2,-843.5,M(0xefe9dc,0.95),6);
  box(17,4.15,0.25,46,y1+2.07,-840,bw,7);
  box(0.25,4.15,7,37.6,y1+2.07,-843.5,bw,7);
  box(0.25,4.15,7,54.4,y1+2.07,-843.5,bw,7);
- plane(6.4,1.35,46,y1+4.95,-847.0,0,Math.PI,canvasTex(640,128,function(g){
-  g.fillStyle='#f6f4ef';g.fillRect(0,0,640,128);
-  g.strokeStyle='rgba(120,125,130,0.5)';g.lineWidth=2;
-  for(var ly=14;ly<128;ly+=14){g.beginPath();g.moveTo(0,ly);g.lineTo(640,ly);g.stroke();}
+ plane(6.4,1.35,46,y1+4.95,-846.93,0,Math.PI,canvasTex(640,128,function(g){
+  g.fillStyle='#f6f4ef';g.fillRect(0,0,640,128); // same white as the wall: logo reads as printed on it
   g.fillStyle='#2b3a8f';g.font='700 84px Georgia,serif';g.textAlign='center';
   g.fillText('APIA',320,96);
   g.fillStyle='#e8821e';g.beginPath();g.arc(368,26,9,0,7);g.fill();})).material.side=THREE.FrontSide;
- // glass doors across the south side at the foot (owner video), with
- // the black Toho / Namboku signs over them
+ // white tile floor at the foot (real thing): comb plate to glass doors
+ var whiteTile=canvasTex(256,256,function(g){
+  g.fillStyle='#f4f2ec';g.fillRect(0,0,256,256);
+  g.fillStyle='rgba(200,205,210,0.35)';
+  for(var i=0;i<4;i++)for(var j=0;j<4;j++)if((i+j)%2)g.fillRect(i*64,j*64,64,64);
+  g.strokeStyle='rgba(150,155,160,0.6)';g.lineWidth=2;
+  for(var k=0;k<=4;k++){g.beginPath();g.moveTo(k*64,0);g.lineTo(k*64,256);g.stroke();
+   g.beginPath();g.moveTo(0,k*64);g.lineTo(256,k*64);g.stroke();}});
+ whiteTile.wrapS=whiteTile.wrapT=THREE.RepeatWrapping;whiteTile.repeat.set(6,5);
+ plane(17,12.4,46,y1+0.055,-852.9,-Math.PI/2,0,whiteTile,0.98).renderOrder=6;
+ // glass doors across the south side at the foot (owner video): centre
+ // pair open, side panes transparent, header rail over the row
+ box(14.6,0.2,0.16,46,y1+2.6,-847.35,M(0x8e949b,0.97),8);
+ box(14.6,0.08,0.2,46,y1+0.04,-847.35,M(0xb5b8bb,0.97),8);
  for(var di=0;di<5;di++){
   var dx2=41.5+di*2.9;
-  if(di!==1&&di!==2)box(2.7,2.5,0.08,dx2,y1+1.25,-847.35,M(0xcfe0ea,0.16),8); // centre doors open: concourse beyond reads as an opening
+  if(di!==1&&di!==2)box(2.7,2.5,0.08,dx2,y1+1.25,-847.35,M(0xcfe0ea,0.24),8); // centre doors open: concourse beyond reads as an opening
   box(0.09,2.5,0.12,dx2-1.35,y1+1.25,-847.35,M(0x8e949b,0.95),8);
   box(0.5,0.07,0.07,dx2+0.9,y1+1.05,-847.45,M(0x55585e),8);}
- plane(4.8,0.8,43.6,y1+2.95,-847.5,0,Math.PI,canvasTex(1024,132,function(g){
-  g.fillStyle='#14161a';g.fillRect(0,0,1024,132);
-  g.fillStyle='#fff';g.textAlign='center';g.font='800 54px sans-serif';
-  g.fillText(L3('← 地下鉄東豊線','← 地鐵東豐線'),512,86);})).material.side=THREE.FrontSide;
- plane(4.8,0.8,48.9,y1+2.95,-847.5,0,Math.PI,canvasTex(1024,132,function(g){
-  g.fillStyle='#14161a';g.fillRect(0,0,1024,132);
-  g.fillStyle='#fff';g.textAlign='center';g.font='800 54px sans-serif';
-  g.fillText(L3('地下鉄南北線 ↓','地鐵南北線 ↓'),512,86);})).material.side=THREE.FrontSide;
+ // guidance inside Apia, past the doors, big enough to read (v152:
+ // the two black signs over the doors are gone, as in the real place)
+ plane(6.4,1.0,46,y1+3.25,-840.16,0,Math.PI,canvasTex(1024,160,function(g){
+  g.fillStyle='#ffffff';g.fillRect(0,0,1024,160);
+  g.fillStyle='#1d1d1d';g.textAlign='center';g.font='800 58px sans-serif';
+  g.fillText(L3('地下鉄 南北線・東豊線','地鐵 南北線・東豐線'),512,72);
+  g.font='700 40px sans-serif';g.fillStyle='#2b3a8f';
+  g.fillText(L3('アピア','APIA'),512,130);})).material.side=THREE.FrontSide;
  // tactile paving from the comb plate to the doors and east along B1
  var tact2=canvasTex(64,64,function(g){g.fillStyle='#e8c832';g.fillRect(0,0,64,64);
   g.fillStyle='rgba(120,90,0,0.55)';
