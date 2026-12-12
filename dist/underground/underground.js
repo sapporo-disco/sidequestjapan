@@ -8647,7 +8647,7 @@ function startTour(dense,dest,meters){
   halfH=Math.max(halfH,Math.abs(dx*fwd.x+dz*fwd.z));});
  var tanV=Math.tan(23*Math.PI/180),aspect=Math.max(0.35,innerWidth/innerHeight);
  var ovDist=Math.max((halfW+90)/(tanV*aspect),((halfH+90)*0.62)/tanV)*1.34;
- ovDist=Math.max(innerWidth<600?1000:900,Math.min(2600,ovDist));
+ ovDist=Math.max(direct?380:(innerWidth<600?1000:900),Math.min(2600,ovDist));
  // Shift the framing so the whole route sits above the bottom panel.
  ovTarget.z-=ovDist*0.10;
  // Walking pace, not a flyover: the underground leg is time-warped so
@@ -8939,7 +8939,7 @@ var JR_PRE=JR_PRE_RAW.map(function(q){return [q[0],q[1],ugZ(q[2])];});
 // Hotels at the station itself (exit = the station): out of the West
 // Gates, down the concourse and out of the South Exit onto the plaza,
 // at ground level, east along the South Exit hall.
-var JR_GROUND_RAW=JR_PRE_RAW.slice(0,4).concat([[57,0.3,-882],[92,0.3,-882],[95,0.3,-878]]);
+var JR_GROUND_RAW=JR_PRE_RAW.slice(0,4).concat([[57,0.3,-879],[64,0.3,-879],[104,0.3,-879]]); // south side, clear of balcony slabs; ends at East Mall / hotel entrance (official: south door, left, East Mall)
 var JR_GROUND=JR_GROUND_RAW.map(function(q){return [q[0],q[1],ugZ(q[2])];});
 function buildJrConcourse(grp0,direct){
  var ja=CFG.lang==='ja';
@@ -9048,6 +9048,7 @@ function buildJrConcourse(grp0,direct){
  shop(X0+0.2,-903,Math.PI/2,6,'#5a5148','#fff4dc','','');
  shop(X0+0.2,-876,Math.PI/2,7,'#141414','#ffffff','','');
  plane(8,0.8,X1-0.2,4.6,-879,0,-Math.PI/2,sign(8,'#ffffff','#1d1d1d','',''));
+ if(direct)plane(11,1.1,X1-0.25,3.4,-879,0,-Math.PI/2,sign(11,'#2a2622','#f4ecd8',L3('JRタワーホテル日航札幌 入口','JR Tower Hotel Nikko 入口'),'East Mall'));
  // north end: exit doors and the ticket / tourist offices
  box(8,3.2,0.1,52,1.6,Z0+0.2,M(0xdff0ff,0.4),8);
  plane(7,0.9,52,4.2,Z0+0.3,0,0,sign(7,'#f2d21b','#1d1d1d',L3('北口','北口'),'North Exit'));
@@ -11390,7 +11391,7 @@ AREA_LABELS.forEach(function(a){var q=[a[0],a[1]];
  ends.forEach(function(e){var w=ugW(e[0]);var el=addLabel(w[0],10,w[1],e[1],'exit');
   el.style.background='rgba(120,20,60,.88)';el.style.borderColor='#ff9ecb';el.style.fontWeight='700';});
  DESTS.forEach(function(d){if(!DIRECT_DEST[d.id])return;
-  var el=addLabel(d.pos[0],16,d.pos[1],L3('地下直結・外に出ずに着く','地下直達・不用到地面'),'facility');
+  var el=addLabel(d.pos[0],16,d.pos[1],d.id==='nikko'?L3('駅直結・東改札から徒歩約3分','車站直達・東剪票口步行約3分鐘'):L3('地下直結・外に出ずに着く','地下直達・不用到地面'),'facility');
   el.style.background='rgba(120,84,0,.92)';el.style.borderColor='#ffd76a';});
  // legend: folded to one small button by default (the open panel
  // covered the upper-left of the phone screen); a tap opens it and
@@ -11997,7 +11998,7 @@ function showRoute(){
  var big=document.createElement('span');big.className='ri-big';
  var walkFull=L3(curDest.wJa,curDest.wZh);
  var walkShort=(walkFull.match(/徒歩約?\d+分|步行約?\d+分鐘|about \d+ min walk|\d+ min walk|直結|直達|Direct connection/i)||[walkFull])[0];
- if(DIRECT_DEST[curDest.id])walkShort=L3('地下直結・外に出ずに着く','地下直達・不用到地面');
+ if(DIRECT_DEST[curDest.id])walkShort=curDest.id==='nikko'?L3('駅直結・東改札から徒歩約3分','車站直達・東剪票口步行約3分鐘'):L3('地下直結・外に出ずに着く','地下直達・不用到地面');
  var ex=curDest._exit,isJa=LANG==='ja';
  var surfMin=Math.max(1,Math.round((r.surfMeters||0)/80));
  // The exit number leads the card and stays on screen for the whole
