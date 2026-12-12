@@ -281,7 +281,7 @@ if(IS_PHONE&&window.THREE){
   tex.generateMipmaps=false;tex.minFilter=THREE.LinearFilter;
   return tex;};
  THREE.CanvasTexture.prototype=OrigCanvasTexture.prototype;}
-var DEPTH=-16; // exaggerated underground depth for legibility
+var DEPTH=-8; // staged shallowing (v150): real B1 floor is a few m down; was -16
 var AZ0=0.184+Math.PI; // camera north of the city: Sapporo Station in the foreground, Susukino beyond (grid stays straight)
 
 // ---------- network graph ----------
@@ -1661,7 +1661,7 @@ function ribbon(pts,width,y,mat){
 }
 var ugStaticMats=[],markingMats=[],subwayMats=[];
 // The underground range (coloured passage bands, station boxes, shafts,
-// exit spurs) lies 16 m under the translucent ground. Seen from above it
+// exit spurs) lies DEPTH under the translucent ground. Seen from above it
 // read as paint on the roads and park and as grey slabs floating over
 // the intersections (owner's iPhone photos, 2026-12-11), so it is drawn
 // only in the cross-section view or while the range legend is open.
@@ -8546,11 +8546,12 @@ function startTour(dense,dest,meters){
  // 3D path: underground -> up the exit shaft -> along streets to hotel
  var npS=exitPointOf(dest),np=ugW(npS),path=[];
  // Exit stairs have a run: the arrow (and the camera behind it) climbs
- // a 12 m stair from the passage to the street instead of rising
+ // a stair (run = 1.5x depth) from the passage to the street instead of rising
  // vertically through the ceiling and whatever stands above it.
  var apA=dense[Math.max(0,dense.length-2)],apB=dense[dense.length-1];
  var apDx=apB[0]-apA[0],apDz=apB[1]-apA[1],apLn=Math.hypot(apDx,apDz)||1;
- var stairBottom=ugW([npS[0]-apDx/apLn*12,npS[1]-apDz/apLn*12]);
+ var stairRun=-DEPTH*1.5; // ~34 deg stair: run from depth (12 m at -8)
+ var stairBottom=ugW([npS[0]-apDx/apLn*stairRun,npS[1]-apDz/apLn*stairRun]);
  // From JR Sapporo the walk starts on the station's ground floor: out of
  // the West Gates, past the Iran Karapte statue, to the South Exit and
  // down the escalator to B1 (owner's photos / johnny88.jp route).
@@ -8565,7 +8566,7 @@ function startTour(dense,dest,meters){
   if(gs.dense||gs.cut){ // the stairs follow the walk's own last stretch
    apA=dense[Math.max(0,dense.length-2)];apB=dense[dense.length-1];
    apDx=apB[0]-apA[0];apDz=apB[1]-apA[1];apLn=Math.hypot(apDx,apDz)||1;
-   stairBottom=ugW([npS[0]-apDx/apLn*12,npS[1]-apDz/apLn*12]);}}
+   stairBottom=ugW([npS[0]-apDx/apLn*stairRun,npS[1]-apDz/apLn*stairRun]);}}
  pre.forEach(function(q){path.push(q);});
  // last point before the climb to the street (the stair foot, or for a
  // hotel at JR Sapporo itself the South Exit door at ground level)
@@ -9073,7 +9074,7 @@ function buildJrConcourse(grp0,direct){
   g.fillRect(0,56,256,8);}); // yellow front edge
  stepTex.wrapS=stepTex.wrapT=THREE.RepeatWrapping;escTexs.push(stepTex);
  var stepMat=cMat(new THREE.MeshBasicMaterial({map:stepTex,depthWrite:false,side:THREE.DoubleSide}),0.98);
- var NST=60,steps=new THREE.InstancedMesh(
+ var NST=Math.round(run/0.53),steps=new THREE.InstancedMesh( // NST: step count from slope length
   new THREE.BoxGeometry(2.25,0.27,0.52),stepMat,NST*LANES.length);
  var dummy=new THREE.Object3D(),sIdx=0;
  LANES.forEach(function(lx){
@@ -9112,14 +9113,15 @@ function buildJrConcourse(grp0,direct){
  tactTex.wrapS=tactTex.wrapT=THREE.RepeatWrapping;tactTex.repeat.set(1,14);
  plane(0.45,7,43.2,0.065,top[2]-5.2,-Math.PI/2,0,tactTex,0.95).renderOrder=7;
  // shaft walls either side of the escalator bank (warm white panels)
+ var shaftH=1.5-DEPTH,shaftY=DEPTH/2-0.2; // floor-0.95 to +0.55, from depth
  [40.15,51.25].forEach(function(wx){
-  box(0.2,17.5,31,wx,-8.2,-872.5,M(0xded2bc,0.97),7);
-  for(var wp=0;wp<6;wp++)box(0.06,17.5,0.08,wx+(wx<45?0.13:-0.13),-8.2,-885+wp*5.2,M(0xcfc6b4,0.97),7);});
- var shaftCeil=box(11.2,0.15,19,45.7,midY+4.8,-868.5,M(0xf0ece2,0.97),7);
- shaftCeil.rotation.x=ang;
+  box(0.2,shaftH,31,wx,shaftY,-872.5,M(0xded2bc,0.97),7);
+  for(var wp=0;wp<6;wp++)box(0.06,shaftH,0.08,wx+(wx<45?0.13:-0.13),shaftY,-885+wp*5.2,M(0xcfc6b4,0.97),7);});
+ // no shaft ceiling slab at -8 m: it blocked the foot doors/signs (v150)
  // staircase beside the escalators, descending the same way
- for(var qi=0;qi<40;qi++){
-  var qf=qi/39;
+ var NQ=Math.round(-DEPTH/0.2); // stair beside: ~0.2 m rise per step
+ for(var qi=0;qi<NQ;qi++){
+  var qf=qi/(NQ-1);
   box(1.5,0.24,0.78,50.05,top[1]+(bot[1]-top[1])*qf-0.12,
    top[2]+(bot[2]-top[2])*qf,M(0x8f9296),9);}
  var qrail=box(0.07,0.75,run-1,50.85,midY+0.7,midZ,M(0xbfdcea,0.32),9);qrail.rotation.x=ang;
@@ -9229,10 +9231,11 @@ function buildJrConcourse(grp0,direct){
   g.fillText('WEST AVENUE / APIA',512,112);})).material.side=THREE.FrontSide;
  plane(8,0.8,94,y1+3.55,-849,0,-Math.PI/2,sign(8,'#1c2a3a','#ffffff',L3('地下鉄 南北線 さっぽろ駅','地鐵 南北線 札幌站'),'Subway Namboku Line','↓'));
  // tall white wall over the doors with the blue APIA logo (orange dot)
- box(17,13.85,0.3,46,-4.93,-846.75,M(0xd6c9ae,0.97),7);
+ var tallH=2-(y1+4.15),tallY=(2+y1+4.15)/2; // wall over doors: B1 ceiling to +2
+ box(17,tallH,0.3,46,tallY,-846.75,M(0xd6c9ae,0.97),7);
  box(2.65,4.15,0.3,38.82,y1+2.07,-846.75,M(0xd6c9ae,0.97),7);
- for(var ws2=0;ws2<5;ws2++)box(17,0.22,0.06,46,-10.5+ws2*2.6,-846.92,M(0x8a7a5c,0.97),7);
- for(var ws3=0;ws3<6;ws3++)box(0.12,13.85,0.06,38.5+ws3*3,-4.93,-846.92,M(0x9a8a6c,0.97),7);
+ for(var ws2=0;ws2<5;ws2++)box(17,0.22,0.06,46,y1+4.65+ws2*(tallH-0.5)/4,-846.92,M(0x8a7a5c,0.97),7);
+ for(var ws3=0;ws3<6;ws3++)box(0.12,tallH,0.06,38.5+ws3*3,tallY,-846.92,M(0x9a8a6c,0.97),7);
  // concourse beyond the glass doors (bench/pillar/board sit in it)
  plane(17,7,46,y1+0.04,-843.5,-Math.PI/2,0,floorTex(3,2),0.98).renderOrder=6;
  box(17,0.15,7,46,y1+4.2,-843.5,M(0xefe9dc,0.95),6);
@@ -10661,7 +10664,7 @@ function buildCorridor(dense,segTags){
  var ceilYs=pts.map(function(p){
   var od=N.odori,d=Math.hypot(p[0]-od[0],p[1]-od[1]);
   if(d>=150)return ceilY;
-  var t=1-d/150;t=t*t*(3-2*t);return ceilY+3.4*t;});
+  var t=1-d/150;t=t*t*(3-2*t);return ceilY+Math.min(3.4,Math.max(0,-DEPTH-5.8))*t;}); // plaza ceiling stays below street
  var runs=[],cur=null;
  for(var i=0;i<pts.length;i++){
   if(!cur||cur.tag!==tags[i]){cur={tag:tags[i],idx:[]};runs.push(cur);}
@@ -11681,7 +11684,7 @@ function cutText(text,x,y,z,scale,color){
  sp.scale.set(scale||64,(scale||64)*112/640,1);
  sp.position.set(x,y,z);sp.renderOrder=13;cutGroup.add(sp);return sp;}
 function cutTrain(cx,y,cz,alongX,stripe,len){
- var L=len||130,W=10,H=9.5;
+ var L=len||130,W=10,H=5.8;
  cutBox(alongX?L:W,H,alongX?W:L,cx,y+H/2,cz,0xdfe6ea,0.98);
  cutBox(alongX?L:W+0.4,1.6,alongX?W+0.4:L,cx,y+H*0.62,cz,stripe,0.98);
  cutBox(alongX?L:W+0.4,2.2,alongX?W+0.4:L,cx,y+H*0.82,cz,0x2b3440,0.9);}
@@ -11710,28 +11713,31 @@ function cutBlock(cx,cz,w,d,bottom,floors){
 function cutGates(cx,y,cz,count){
  for(var i=0;i<count;i++){
   var gx=cx+(i-(count-1)/2)*7;
-  cutBox(2.6,6,9,gx,y+3,cz,0x8fa3ad,0.98);
-  cutBox(2,1,2,gx,y+6.4,cz-2.5,0x2e9e5e,1);}}      // IC reader light
+  cutBox(2.6,3.6,9,gx,y+1.8,cz,0x8fa3ad,0.98);
+  cutBox(2,1,2,gx,y+3.9,cz-2.5,0x2e9e5e,1);}}      // IC reader light
 function cutShops(cx,y,cz,w){
  for(var i=0;i<7;i++){
   var sx=cx-w/2+12+i*(w-24)/6;
-  cutBox(13,7,2,sx,y+3.5,cz,0xffe2b0,0.95);
-  cutBox(13,1.6,2.4,sx,y+7.6,cz,[0xe86a92,0x5a9ec9,0xe8a33d,0x7ab648][i%4],0.95);}}
+  cutBox(13,4.2,2,sx,y+2.1,cz,0xffe2b0,0.95);
+  cutBox(13,1.0,2.4,sx,y+4.7,cz,[0xe86a92,0x5a9ec9,0xe8a33d,0x7ab648][i%4],0.95);}}
 (function buildCutaway(){
  var ja=CFG.lang==='ja';
+ // Floor levels from DEPTH (v150): B1 at DEPTH, each subway floor
+ // 7 m below the one above, so the order stays real at any depth.
+ var B1=DEPTH,B2=DEPTH-7,B3=DEPTH-14;
  // --- Susukino: Pole Town B1 concourse + gates, B2 platforms ---
  var sx=104,sz=ugZ(366);
- cutBlock(sx,sz,175,78,-34,[{y:-16,h:9},{y:-28,h:10}]);
- cutShops(sx,-16,sz+31,160);                              // shop row (south wall)
- cutGates(sx,-16,sz+8,9);                                // main gate row
- cutBox(90,1.2,22,sx,-15.4,sz-20,0xe6dcc4,0.9);           // concourse floor
- for(var i=0;i<5;i++)cutBox(3,9,3,sx-64+i*32,-11.5,sz-20,0xb9c4c9,0.9); // pillars
+ cutBlock(sx,sz,175,78,B2-7,[{y:B1,h:5.5},{y:B2,h:6}]);
+ cutShops(sx,B1,sz+31,160);                              // shop row (south wall)
+ cutGates(sx,B1,sz+8,9);                                // main gate row
+ cutBox(90,1.2,22,sx,B1+0.6,sz-20,0xe6dcc4,0.9);           // concourse floor
+ for(var i=0;i<5;i++)cutBox(3,5.5,3,sx-64+i*32,B1+2.75,sz-20,0xb9c4c9,0.9); // pillars
  // B2: side platforms, two tracks, train
- cutBox(150,3,13,sx,-26.5,sz-24,0xd8d2c2,0.98);
- cutBox(150,3,13,sx,-26.5,sz+24,0xd8d2c2,0.98);
- cutBox(160,0.8,7,sx,-27.6,sz-14,0x3a3f46,0.98);
- cutBox(160,0.8,7,sx,-27.6,sz+14,0x3a3f46,0.98);
- cutTrain(sx,-27.2,sz-14,true,0x2e9e5e);
+ cutBox(150,2,13,sx,B2+1.5,sz-24,0xd8d2c2,0.98);
+ cutBox(150,2,13,sx,B2+1.5,sz+24,0xd8d2c2,0.98);
+ cutBox(160,0.8,7,sx,B2+0.4,sz-14,0x3a3f46,0.98);
+ cutBox(160,0.8,7,sx,B2+0.4,sz+14,0x3a3f46,0.98);
+ cutTrain(sx,B2+0.8,sz-14,true,0x2e9e5e);
  // surface: Ekimae-dori crossing, tram street (rails only)
  cutBox(175,1.2,34,sx,0.6,sz-8,0x2e3238,0.98);
  cutBox(34,1.3,78,sx,0.65,sz,0x343a42,0.98);
@@ -11741,30 +11747,30 @@ function cutShops(cx,y,cz,w){
  cutBox(26,9,8,sx+38,6,sz-9,0x3f7a4d,0.98);            // tram
  cutBox(26,3,8.4,sx+38,8.6,sz-9,0xdfe6ea,0.95);
  for(var p1=0;p1<9;p1++){var px1=sx-66+p1*16;
-  cutBox(2.2,6.5,2.2,px1,-12.7,sz-16+(p1%3)*9,0x2b3440,0.92);}
+  cutBox(2.2,3.4,2.2,px1,B1+1.7,sz-16+(p1%3)*9,0x2b3440,0.92);}
  for(var p2=0;p2<7;p2++){var px2=sx-54+p2*18;
-  cutBox(2.2,6.5,2.2,px2,-22.2,sz-24,0x2b3440,0.92);}
+  cutBox(2.2,3.4,2.2,px2,B2+4.2,sz-24,0x2b3440,0.92);}
  cutText(L3('すすきの交差点','薄野十字路口'),sx,10,sz-44,62);
- cutText(L3('地下1階 ポールタウン・改札','地下1樓 Pole Town・剪票口'),sx+52,-6.5,sz-46,56);
- cutText(L3('地下2階 南北線ホーム','地下2樓 南北線月台'),sx+52,-18.5,sz-46,50);
+ cutText(L3('地下1階 ポールタウン・改札','地下1樓 Pole Town・剪票口'),sx+52,B1+2.5,sz-46,44);
+ cutText(L3('地下2階 南北線ホーム','地下2樓 南北線月台'),sx+52,B2+2.5,sz-46,40);
  // --- Odori: B1 plaza/mall, B2 Namboku, B3 Tozai ---
  var ox=100,oz=ugZ(-95);
- cutBlock(ox,oz,195,86,-44,[{y:-16,h:9},{y:-27,h:9},{y:-38,h:9}]);
- cutShops(ox,-16,oz+35,180);
- cutGates(ox-30,-16,oz+10,7);
- cutBox(130,1.2,24,ox,-15.4,oz-22,0xe6dcc4,0.9);          // plaza floor
- for(var j=0;j<6;j++)cutBox(3,9,3,ox-80+j*32,-11.5,oz-24,0xb9c4c9,0.9);
+ cutBlock(ox,oz,195,86,B3-7,[{y:B1,h:5.5},{y:B2,h:5.5},{y:B3,h:6}]);
+ cutShops(ox,B1,oz+35,180);
+ cutGates(ox-30,B1,oz+10,7);
+ cutBox(130,1.2,24,ox,B1+0.6,oz-22,0xe6dcc4,0.9);          // plaza floor
+ for(var j=0;j<6;j++)cutBox(3,5.5,3,ox-80+j*32,B1+2.75,oz-24,0xb9c4c9,0.9);
  // B2 Namboku (runs north-south): platforms + train along z
- cutBox(14,3,72,ox-34,-25.5,oz,0xd8d2c2,0.98);
- cutBox(14,3,72,ox+34,-25.5,oz,0xd8d2c2,0.98);
- cutBox(7,0.8,78,ox-14,-26.6,oz,0x3a3f46,0.98);
- cutBox(7,0.8,78,ox+14,-26.6,oz,0x3a3f46,0.98);
- cutTrain(ox-14,-26.2,oz,false,0x2e9e5e,70);
+ cutBox(14,2,72,ox-34,B2+1.5,oz,0xd8d2c2,0.98);
+ cutBox(14,2,72,ox+34,B2+1.5,oz,0xd8d2c2,0.98);
+ cutBox(7,0.8,78,ox-14,B2+0.4,oz,0x3a3f46,0.98);
+ cutBox(7,0.8,78,ox+14,B2+0.4,oz,0x3a3f46,0.98);
+ cutTrain(ox-14,B2+0.8,oz,false,0x2e9e5e,70);
  // B3 Tozai (runs east-west): island platform + train along x
- cutBox(150,3,16,ox,-36.5,oz,0xd8d2c2,0.98);
- cutBox(160,0.8,7,ox,-37.6,oz-16,0x3a3f46,0.98);
- cutBox(160,0.8,7,ox,-37.6,oz+16,0x3a3f46,0.98);
- cutTrain(ox,-37.2,oz+16,true,0xe8862e);
+ cutBox(150,2,16,ox,B3+1.5,oz,0xd8d2c2,0.98);
+ cutBox(160,0.8,7,ox,B3+0.4,oz-16,0x3a3f46,0.98);
+ cutBox(160,0.8,7,ox,B3+0.4,oz+16,0x3a3f46,0.98);
+ cutTrain(ox,B3+0.8,oz+16,true,0xe8862e);
  // surface: Odori Park lawn strip + trees above the plaza
  cutBox(195,1.2,44,ox,0.6,oz-6,0x5d7a4a,0.98);
  cutBox(195,1.3,10,ox,0.65,oz-6,0xd8d2c2,0.95);
@@ -11772,11 +11778,11 @@ function cutShops(cx,y,cz,w){
   cutBox(1.6,7,1.6,tx2,4.5,oz-20,0x4a3a28,0.95);
   cutBox(7,7,7,tx2,11,oz-20,0x3f5c38,0.9);}
  for(var p3=0;p3<9;p3++){var px3=ox-70+p3*17;
-  cutBox(2.2,6.5,2.2,px3,-12.7,oz-18+(p3%3)*9,0x2b3440,0.92);}
+  cutBox(2.2,3.4,2.2,px3,B1+1.7,oz-18+(p3%3)*9,0x2b3440,0.92);}
  cutText(L3('大通地下広場','大通地下廣場'),ox,10,oz-48,62);
- cutText(L3('地下1階 地下街・改札','地下1樓 地下街・剪票口'),ox+58,-6.5,oz-50,56);
- cutText(L3('地下2階 南北線','地下2樓 南北線'),ox+58,-17.5,oz-50,44);
- cutText(L3('地下3階 東西線（東豊線は東へ約300m・地下4階）','地下3樓 東西線（東豐線在東邊約300m・地下4樓）'),ox+44,-28.5,oz-50,68);
+ cutText(L3('地下1階 地下街・改札','地下1樓 地下街・剪票口'),ox+58,B1+2.5,oz-50,44);
+ cutText(L3('地下2階 南北線','地下2樓 南北線'),ox+58,B2+2.5,oz-50,36);
+ cutText(L3('地下3階 東西線（東豊線は東へ約300m・地下4階）','地下3樓 東西線（東豐線在東邊約300m・地下4樓）'),ox+44,B3+2.5,oz-50,52);
 })();
 function setCutMode(on,instant){
  cutMode=!!on;cutGroup.visible=cutMode;
@@ -11785,7 +11791,7 @@ function setCutMode(on,instant){
  if(cutMode){
   if(tour)finishTour();
   var cw=qp.get('cutAt')==='odori'?ugW([100,ugZ(-95)]):ugW([104,ugZ(366)]);
-  var endT=new THREE.Vector3(cw[0],qp.get('cutAt')==='odori'?-16:-13,cw[1]);
+  var endT=new THREE.Vector3(cw[0],qp.get('cutAt')==='odori'?DEPTH-6:DEPTH-4,cw[1]);
   if(instant){target.copy(endT);orbit.az=AZ0;orbit.pol=1.36;
    orbit.dist=targetDist=qp.get('cutAt')==='odori'?560:500;focusAnim=null;}
   else focusAnim={t:0,dur:1.4,fromTarget:target.clone(),fromAz:orbit.az,
@@ -12438,7 +12444,7 @@ function animate(){
      var back=(2.5+4.5*(tour.handT||0))*(1-ride)+7.5*ride;
      back=back*(1-out)+6*out;
      back=back*(1-out2)+8*out2;
-     var lookUp=(1.5*(1-ride)-1.6*ride)*(1-out)+1.3*out;
+     var lookUp=(1.5*(1-ride)-0.7*ride)*(1-out)+1.3*out; // -8 m: less downward than at -16, foot signs in frame
      lookUp=lookUp*(1-out2)+1.1*out2;
      var jrCam=behindArrowCam(arc,back,lookUp);
      // out of the West Gates, look left into the south concourse
