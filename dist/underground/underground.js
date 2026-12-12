@@ -1205,6 +1205,21 @@ document.getElementById('scene').appendChild(renderer.domElement);
 var tourFadeEl=document.createElement('div'),tourFadeOp=0,tourFadeShown=0;
 tourFadeEl.style.cssText='position:absolute;inset:0;background:#000;opacity:0;display:none;pointer-events:none';
 document.getElementById('scene').appendChild(tourFadeEl);
+// Big turn-direction arrow shown in mid-air at screen centre while
+// approaching a corner / escalator / stairs (owner 2026-12-13:
+// the walk was too fast to tell which way it turned). A DOM overlay
+// so walls and signs can never bury it.
+var turnArrowEl=document.createElement('div');
+turnArrowEl.style.cssText='position:absolute;left:50%;top:42%;transform:translate(-50%,-50%);'+
+ 'font-size:112px;line-height:1;font-weight:700;color:#e8c87a;opacity:0;display:none;'+
+ 'pointer-events:none;text-shadow:0 2px 0 #14202e,0 -2px 0 #14202e,2px 0 0 #14202e,-2px 0 0 #14202e,0 6px 22px rgba(0,0,0,.55)';
+document.getElementById('scene').appendChild(turnArrowEl);
+var TURN_GLYPH={left:'\u2190',right:'\u2192',down:'\u2193',up:'\u2191'};
+function showTurnArrow(dir,op){
+ if(op<=0.01){turnArrowEl.style.display='none';return;}
+ turnArrowEl.textContent=TURN_GLYPH[dir]||'';
+ turnArrowEl.style.display='block';
+ turnArrowEl.style.opacity=String(Math.min(1,op));}
 var hemi=new THREE.HemisphereLight(0xbdd0ee,0x2c3448,1.05);scene.add(hemi);
 var sun=new THREE.DirectionalLight(0xffc9a0,0.55);sun.position.set(-800,900,600);scene.add(sun);
 var skyUni={top:{value:new THREE.Color(0x101a33)},mid:{value:new THREE.Color(0x27355c)},low:{value:new THREE.Color(0x4c4258)}};
@@ -8102,7 +8117,7 @@ function setReveal(frac,surfFrac){
   var mats=Array.isArray(o.material)?o.material:(o.material?[o.material]:[]);
   mats.forEach(function(m){m.opacity=pinF*(m.userData.baseOpacity===undefined?1:m.userData.baseOpacity);});});}
 function finishTour(){
- if(!tour)return;tour=null;setReveal(1,1);
+ if(!tour)return;tour=null;setReveal(1,1);showTurnArrow(null,0);
  targetDist=orbit.dist;vel.az=vel.pol=0; // pinch continues from here, no jump
  var info=document.getElementById('routeInfo');
  if(info){info.classList.add('open');info.classList.remove('expanded');}
@@ -8659,24 +8674,44 @@ function startTour(dense,dest,meters){
  // after (owner 2026-12-11). Sharp direction changes on the path,
  // merged so one bend counts once; the escalator mouth/foot already
  // have their own dwell and are skipped here.
- var cornerArcs=[];
+ var cornerArcs=[],turns=[];
  for(var ci=1;ci<path.length-1;ci++){
-  if(lens[ci]<8||lens[ci]>underLen-8)continue;
-  if(escArc&&lens[ci]>escArc[0]-8&&lens[ci]<escArc[1]+8)continue;
+  if(lens[ci]<8)continue;
   var v1x=path[ci].x-path[ci-1].x,v1z=path[ci].z-path[ci-1].z;
   var v2x=path[ci+1].x-path[ci].x,v2z=path[ci+1].z-path[ci].z;
   var l1=Math.hypot(v1x,v1z),l2=Math.hypot(v2x,v2z);
   if(l1<3||l2<3)continue;
   var cosA=(v1x*v2x+v1z*v2z)/(l1*l2);
-  if(cosA<0.82){var ca=lens[ci]-4; // warp arc runs from arc0
-   if(cornerArcs.length&&ca-cornerArcs[cornerArcs.length-1]<30)
+  if(cosA>=0.82)continue;
+  // crossY>0 is a left turn (x east, z south, y up)
+  var tDir=(v1z*v2x-v1x*v2z)>0?'left':'right';
+  if(lens[ci]<=underLen-8&&!(escArc&&lens[ci]>escArc[0]-22&&lens[ci]<escArc[1]+8)){
+   var ca=lens[ci]-4; // warp arc runs from arc0
+   if(cornerArcs.length&&ca-cornerArcs[cornerArcs.length-1]<30){
     cornerArcs[cornerArcs.length-1]=ca;
-   else cornerArcs.push(ca);}}
- var warp=[],wAcc=0,WN=480;
+    if(turns.length&&turns[turns.length-1].arc>lens[ci]-30)
+     turns[turns.length-1]={arc:lens[ci],dir:tDir};}
+   else{cornerArcs.push(ca);turns.push({arc:lens[ci],dir:tDir});}}
+  else if(lens[ci]>exitArc+8){ // surface corner: arrow only, pace already eased
+   if(!(turns.length&&lens[ci]-turns[turns.length-1].arc<30))
+    turns.push({arc:lens[ci],dir:tDir});}}
+ if(escArc){turns.push({arc:Math.max(6,escArc[0]-15),dir:'left'}); // out of the West Gates, turn left south
+  turns.push({arc:escArc[0],dir:'down'});}
+ if(!direct)turns.push({arc:underLen,dir:'up'}); // exit stairs
+ turns.sort(function(a,b){return a.arc-b.arc;});
+ var warp=[],wAcc=0,wOldAcc=0,WN=480;
  for(var wi=0;wi<=WN;wi++){
-  var wa=underLen*wi/WN,w=1;
+  var wa=underLen*wi/WN,w=1,wOld=0;
   gateArcs.forEach(function(ga){var gd=(wa-ga)/60;w+=4.2*Math.exp(-gd*gd);});
-  cornerArcs.forEach(function(ca){var cd=(wa-ca)/7;w+=10*Math.exp(-cd*cd);});
+  // Corners much slower than v154 (amp 10/width 7 -> 26/11): ease in
+  // from ~15 m before the corner and stay slow until past it, so the
+  // turn and the camera rotation can be followed by eye (owner
+  // 2026-12-13). wOld tracks the old warp so the tour can be lengthened
+  // by exactly the added corner time and straights keep their pace.
+  var cNew=0,cOld=0;
+  cornerArcs.forEach(function(ca){var cd=(wa-ca)/11;cNew+=26*Math.exp(-cd*cd);
+   var co=(wa-ca)/7;cOld+=10*Math.exp(-co*co);});
+  w+=cNew;wOld=cOld;
   var gs=wa/80,ge=(underLen-wa)/80;
   w+=1.4*Math.exp(-gs*gs)+1.4*Math.exp(-ge*ge);
   if(escArc){ // pause at the escalator mouth, then ride down slowly:
@@ -8691,7 +8726,8 @@ function startTour(dense,dest,meters){
    // pause after the West Gates so the left turn south can be read:
    // the turn is about 19 m of warp arc before the escalator mouth
    var td=(wa-(ea0-19))/3.5;w+=14*Math.exp(-td*td);}
-  wAcc+=w;warp.push(wAcc);}
+  wOld+=w-cNew; // every non-corner term is unchanged from v154
+  wAcc+=w;wOldAcc+=wOld;warp.push(wAcc);}
  warp=warp.map(function(v){return v/wAcc;});
  // The opening walk through the ticket gate: where the gate line is
  // (world), which way the walk crosses it, and how far along the route
@@ -8708,7 +8744,15 @@ function startTour(dense,dest,meters){
   var side=ahead&&((ahead.x-e0.x)*-ez+(ahead.z-e0.z)*ex)<0?'left':'right';
   gateInfo=Object.assign({},gsGate,{y:e0.y-0.3,az:Math.atan2(ex,ez),dx:ex,dz:ez,
    lx:e0.x+ex*sg,lz:e0.z+ez*sg,side:side});}
- tour={t:0,dur:Math.max(19,Math.min(34,15+meters/52))+(escArc?2.2:0)+Math.min(3,cornerArcs.length*0.3),fov:46,path:path,lens:lens,total:total,exitArc:exitArc,exitPos:new THREE.Vector3(np[0],6,np[1]),
+ // Lengthen only the follow leg by the added corner time (warp
+ // integral ratio); exit/surface/arrival keep their old seconds, so
+ // straights run at the v154 pace and only corners got slower.
+ var durBase=Math.max(19,Math.min(34,15+meters/52))+(escArc?2.2:0)+Math.min(3,cornerArcs.length*0.3);
+ var warpRatio=wOldAcc>0?wAcc/wOldAcc:1;
+ var durAll=durBase+0.48*durBase*(warpRatio-1);
+ var phF=0.48*durBase*warpRatio/durAll;
+ var tourPh=[phF,phF+0.18*durBase/durAll,phF+0.29*durBase/durAll,phF+0.38*durBase/durAll];
+ tour={t:0,dur:durAll,ph:tourPh,turns:turns,warpRatio:warpRatio,fov:46,path:path,lens:lens,total:total,exitArc:exitArc,exitPos:new THREE.Vector3(np[0],6,np[1]),
   gateArcs:gateArcs,warp:warp,esc:escArc,
   overviewTarget:ovTarget,overviewAz:ovAz,overviewPol:ovPol,overviewDist:ovDist,phase:'approach',
   camPath:camPath,camLens:cpl.lens,camTotal:cpl.total,
@@ -11724,7 +11768,8 @@ window.__UG_STATE=function(){return{
 // judder at the escalator mouth and foot)
 window.__UG_TOUR=function(){if(!tour)return null;return{
  phase:tour.phase,arc:tour.arc,esc:tour.esc,underLen:tour.underLen,
- total:tour.total,dur:tour.dur,arc0:tour.arc0,fov:camera.fov,
+ total:tour.total,dur:tour.dur,t:tour.t,ph:tour.ph,turns:tour.turns,
+ warpRatio:tour.warpRatio,warp:tour.warp,arc0:tour.arc0,fov:camera.fov,
  cam:[camera.position.x,camera.position.y,camera.position.z],
  tgt:[target.x,target.y,target.z],
  path:tour.path.map(function(p){return[p.x,p.y,p.z];}),
@@ -12290,7 +12335,24 @@ function animate(){
  var camOverride=null;
  tourFadeOp=0;
  if(tour){
-  var APPROACH=0,FOLLOW_END=0.48,EXIT_END=0.66,SURF_END=0.77,ARRIVE_END=0.86;
+  var APPROACH=0,FOLLOW_END=tour&&tour.ph?tour.ph[0]:0.48,
+   EXIT_END=tour&&tour.ph?tour.ph[1]:0.66,SURF_END=tour&&tour.ph?tour.ph[2]:0.77,
+   ARRIVE_END=tour&&tour.ph?tour.ph[3]:0.86;
+  // Turn arrow + rotation easing: fade the big arrow in from 16 m
+  // before the corner/escalator/stairs, hold it through the turn,
+  // fade it out by 12 m past. Near a turn the view rotation also
+  // eases slower (smoothAz rate below).
+  function turnNear(arc){
+   if(!tour||!tour.turns)return null;
+   var best=null;
+   for(var ti=0;ti<tour.turns.length;ti++){var tn=tour.turns[ti],d=arc-tn.arc;
+    if(d>-16&&d<12){var op=d<-6?(d+16)/10:(d>4?1-(d-4)/8:1);
+     if(!best||op>best.op)best={dir:tn.dir,op:op,d:d};}}
+   return best;}
+  function updateTurnArrow(arc){
+   var tn=turnNear(arc);
+   if(tn)showTurnArrow(tn.dir,tn.op);else showTurnArrow(null,0);
+   return tn;}
   var endAz=null;
   // The camera target is the arrow head itself (nudged a little ahead),
   // so the dart stays near screen centre through every phase. Direction
@@ -12471,7 +12533,7 @@ function animate(){
     var arc=(tour.arc0||0)+arcFrac*(tour.underLen-(tour.arc0||0)),st=followState(arc);
     if(bigExitLabel)bigExitLabel.fade=
      0.95*smooth01((160-(tour.underLen-arc))/160);
-    placeArrow(arc);
+    placeArrow(arc);var tnF=updateTurnArrow(arc);
     corridorTarget=1;
     tour.fov=58;
     // walking eye level inside the passage: eyes about 1.6 m above
@@ -12480,7 +12542,7 @@ function animate(){
     // No sideways shift toward the gates: the camera stays on the
     // passage centre line and the gates pass by on the side, at a
     // distance where the sign and machines read without wall-filling.
-    applyCam(st.target,smoothAz(st.az,2.0),1.565,
+    applyCam(st.target,smoothAz(st.az,tnF?2.0-1.15*Math.min(1,tnF.op):2.0),1.565,
      26+3*Math.sin(Math.PI*ff));
     // eye camera on the route itself, 18 m behind the arrow, on long
     // underground walks: the orbit camera pulled sideways through
@@ -12535,9 +12597,9 @@ function animate(){
     var xf=(tf-FOLLOW_END)/(EXIT_END-FOLLOW_END);
     // dwell at the foot of the exit so the exit number can be read,
     // then rise, then settle at street level
-    var xe=smooth01((xf-0.30)/0.62);
+    var xe=smooth01((xf-0.20)/0.74); // stairs on the slow side (v155)
     var exitHeadArc=tour.underLen+xe*(tour.exitArc-tour.underLen);
-    placeArrow(exitHeadArc);
+    placeArrow(exitHeadArc);updateTurnArrow(exitHeadArc);
     if(bigExitLabel)bigExitLabel.fade=Math.max(
      bigExitLabel.fade,smooth01(xf/0.25));
     corridorTarget=1-0.85*smooth01((xe-0.78)/0.22);
@@ -12554,7 +12616,7 @@ function animate(){
     // Surface walk to the hotel along the thin gold line, still one move.
     var wf=(tf-EXIT_END)/(SURF_END-EXIT_END),we=smooth01(wf);
     var surfArc=tour.exitArc+we*(tour.total-tour.exitArc);
-    placeArrow(surfArc);
+    placeArrow(surfArc);updateTurnArrow(surfArc);
     // exit sign stays up on the street: look back and it is still there
     if(bigExitLabel)bigExitLabel.fade=0.95;
     tour.fov=52;if(pulse)pulse.visible=true;
@@ -12564,7 +12626,7 @@ function animate(){
     // Arrival: push in close on the hotel itself, name readable, one move.
     var hf=(tf-SURF_END)/(ARRIVE_END-SURF_END);
     var he=smooth01((hf-0.10)/0.62); // pull back, then hold on the hotel
-    placeArrow(tour.total);corridorTarget=0;
+    placeArrow(tour.total);showTurnArrow(null,0);corridorTarget=0;
     if(bigExitLabel)bigExitLabel.fade=0.95*(1-he);
     if(destLabel&&hf>0.25){destLabel.hidden=false;
      destLabel.el.style.opacity=String(smooth01((hf-0.25)/0.5));}
@@ -12578,7 +12640,7 @@ function animate(){
     // Pull back in the same move: the whole route, station to hotel, in gold.
     var of=(tf-ARRIVE_END)/(1-ARRIVE_END),oe=smooth01(of);
     var stE3=followState(tour.total);
-    placeArrow(tour.total);corridorTarget=0;
+    placeArrow(tour.total);showTurnArrow(null,0);corridorTarget=0;
     if(bigExitLabel){bigExitLabel.fade=0.9*smooth01(of/0.45);
      bigExitLabel.el.style.fontSize='12px';bigExitLabel.el.style.padding='4px 10px';}
     if(destLabel){destLabel.hidden=false;destLabel.el.style.opacity='1';
