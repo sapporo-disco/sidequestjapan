@@ -1280,6 +1280,7 @@ function batchLines(mat,order,pts,pm){
  for(var i=0;i<pts.length;i+=3){
   _bv.set(pts[i],pts[i+1],pts[i+2]);if(pm)_bv.applyMatrix4(pm);
   bt.pos.push(_bv.x,_bv.y,_bv.z);}}
+var TREE_MESHES=[],TREE_MATS=[]; // tree batches, hidden in cutaway (v154)
 function flushBatches(){
  Object.keys(BATCHES).forEach(function(k){
   var bt=BATCHES[k],geo=unitGeo(bt.kind);
@@ -1290,6 +1291,7 @@ function flushBatches(){
    im.instanceMatrix.needsUpdate=true;
    im.frustumCulled=false; // instances span the whole city
    im.renderOrder=bt.order;scene.add(im);SURFACE_HIDE.push(im);done=true;
+   if(bt.mat===_trunkMat||bt.mat===_twigMat||bt.mat===_snowCapMat||_spruceMats.indexOf(bt.mat)>=0||TREE_MATS.indexOf(bt.mat)>=0)TREE_MESHES.push(im);
   }catch(err){done=false;}
   if(!done)bt.list.forEach(function(m){ // old three.js: plain meshes
    var mesh=new THREE.Mesh(geo,bt.mat);mesh.matrixAutoUpdate=false;
@@ -1298,7 +1300,8 @@ function flushBatches(){
   var bt=LINE_BATCHES[k],g=new THREE.BufferGeometry();
   g.setAttribute('position',new THREE.Float32BufferAttribute(bt.pos,3));
   var ls=new THREE.LineSegments(g,bt.mat);ls.frustumCulled=false;
-  ls.renderOrder=bt.order;scene.add(ls);SURFACE_HIDE.push(ls);});
+  ls.renderOrder=bt.order;scene.add(ls);SURFACE_HIDE.push(ls);
+  if(bt.mat===_branchMat)TREE_MESHES.push(ls);});
  BATCHES={};LINE_BATCHES={};}
 
 // Winter trees: bare deciduous (trunk + branching lines) or spruce
@@ -1309,7 +1312,7 @@ var _branchMat=new THREE.LineBasicMaterial({color:0x4a3d31,transparent:true,opac
 var _spruceMats=[0x33523e,0x3d5c46,0x2c4636].map(function(c){
  return new THREE.MeshLambertMaterial({color:c,transparent:true,opacity:0.96,depthWrite:false});});
 var _snowCapMat=new THREE.MeshLambertMaterial({color:0xc4d2de,transparent:true,opacity:0.75,depthWrite:false});
-var _twigMat=new THREE.MeshLambertMaterial({color:0x6d7f72,transparent:true,opacity:0.22,depthWrite:false});
+var _twigMat=new THREE.MeshLambertMaterial({color:0x6d7f72,transparent:true,opacity:0.12,depthWrite:false});
 function winterTree(parent,x,z,h,seed,spruce){
  var pm=parentMatrix(parent);
  var rnd=function(n){var v=Math.sin(seed*127.1+n*311.7)*43758.5453;return v-Math.floor(v);};
@@ -1343,7 +1346,7 @@ function winterTree(parent,x,z,h,seed,spruce){
   for(var c=0;c<3;c++)
    batchAdd('ico',_twigMat,5,pm,
     x+(rnd(c+20)-0.5)*h*0.34,h*(0.72+rnd(c+24)*0.22),z+(rnd(c+28)-0.5)*h*0.34,
-    h*0.10,h*0.07,h*0.10);
+    h*0.05,h*0.035,h*0.05);
  }
 }
 
@@ -1595,7 +1598,7 @@ function osmPolygon(pts,color,op,y,order){
    // lilac shrubs + snow caps along the outer edge
    if(((pz+405)/14)%3===0){
     batchAdd('ico',lilacMat,7,null,rx+nx*sd*12.6,3.2,pz+nz*sd*12.6,3.6,3.0,3.6);
-    batchAdd('ico',_snowCapMat,6,null,rx+nx*sd*12.6,4.4,pz+nz*sd*12.6,2.2,1.0,2.2);}
+    batchAdd('ico',_snowCapMat,6,null,rx+nx*sd*12.6,4.2,pz+nz*sd*12.6,1.2,0.55,1.2);}
    // benches facing the water, lamps between them
    if(((pz+405)/14)%6===2)
     batchAdd('box',benchMat,7,null,rx+nx*sd*11,2.3,pz+nz*sd*11,2.8,1.2,8.0,0,ra,0);
@@ -1680,11 +1683,11 @@ EDGES.forEach(function(e){
   transparent:true,opacity:0.75,depthWrite:false,side:THREE.DoubleSide}));
  edge.renderOrder=4;ugStatic(edge);
  var band=ribbon(pts,17,DEPTH,new THREE.MeshBasicMaterial({color:segC,
-  transparent:true,opacity:0.92,depthWrite:false,side:THREE.DoubleSide,
-  blending:THREE.AdditiveBlending})); // neon glow in cutaway/range view
+  transparent:true,opacity:0.72,depthWrite:false,side:THREE.DoubleSide,
+  blending:THREE.AdditiveBlending})); // neon glow in cutaway/range view (v154: not blown white)
  band.renderOrder=5;ugStatic(band);
  var core=ribbon(pts,3.5,DEPTH+0.6,new THREE.MeshBasicMaterial({color:0xffffff,
-  transparent:true,opacity:0.95,depthWrite:false,side:THREE.DoubleSide,
+  transparent:true,opacity:0.5,depthWrite:false,side:THREE.DoubleSide,
   blending:THREE.AdditiveBlending}));
  core.renderOrder=6;ugStatic(core);
 });
@@ -6467,10 +6470,11 @@ function loveFacade(id,f){
   var crownM=bMat(0x44584a,0.95,false),crownSnowM=bMat(0xeef3f8,0.9,false),
       shrubM=bMat(0x4d5f4c,0.97,false),shrubCapM=bMat(0xe8eef4,0.92,false),
       lampM=bMat(0xffd9a0,0.95,false,true);
+  TREE_MATS.push(crownM,crownSnowM,shrubM,shrubCapM); // avenue trees: hide in cutaway
   function tree(x,z,s){
    bx(0.5*s,2.6*s,0.5*s,x,1.3*s,z,0x4a3a2c,0.95);
-   batchAdd('sph108',crownM,7,null,x,4.4*s,z,2.1*s,2.1*s,2.1*s);
-   batchAdd('sph106',crownSnowM,7,null,x,5.4*s,z,1.7*s,1.7*s*0.45,1.7*s);}
+   batchAdd('sph108',crownM,7,null,x,4.2*s,z,1.45*s,1.45*s,1.45*s);
+   batchAdd('sph106',crownSnowM,7,null,x,5.0*s,z,1.05*s,1.05*s*0.4,1.05*s);}
   for(var i=1;i<pts.length;i++){
    var a=pts[i-1],b=pts[i],len=Math.hypot(b[0]-a[0],b[1]-a[1]);
    var ang=Math.atan2(b[0]-a[0],b[1]-a[1]);
@@ -7386,6 +7390,7 @@ function loveFacade(id,f){
    map:wiPoints.tex,sizeAttenuation:true,vertexColors:true,transparent:true,
    opacity:0.8,blending:THREE.AdditiveBlending,depthWrite:false}));
   pts.renderOrder=11;pts.frustumCulled=false;
+  TREE_MESHES.push(pts); // illumination tree glow: hide in cutaway (v154)
   (parent||scene).add(pts);return pts;}
  function wiRnd(seed){var v=Math.sin(seed*127.1)*43758.5453;return v-Math.floor(v);}
  // LEDs wrapped through one tree crown + a spiral up the trunk
@@ -9036,7 +9041,8 @@ function buildJrConcourse(grp0,direct){
  // South Exit: tall glass curtain wall with steel mullions and a truss band
  box(X1-X0,HA,0.1,(X0+X1)/2,HA/2,Z1,M(0x9fc3d8,0.42),8);
  var steel=M(0x4e565e,0.97);
- for(var gx=X0+1.5;gx<X1;gx+=3)box(0.26,HA,0.26,gx,HA/2,Z1-0.15,steel,9);
+ for(var gx=X0+1.5;gx<X1;gx+=3){if(gx>38&&gx<55)continue; // no black pillar over the escalator (v154)
+  box(0.26,HA,0.26,gx,HA/2,Z1-0.15,steel,9);}
  [2.8,HA-1.6].forEach(function(y){box(X1-X0,0.16,0.2,(X0+X1)/2,y,Z1-0.15,steel,9);});
  for(gx=X0+1.5;gx<X1-3;gx+=3){var tr=box(0.08,1.9,0.08,gx+1.5,HA-0.85,Z1-0.2,steel,9);tr.rotation.z=((gx-X0)/3)%2?0.9:-0.9;}
  box(39-X0,2.3,0.18,(X0+39)/2,5.55,Z1-0.3,M(0x9aa0a3,0.97),8); // grey panel band
@@ -9242,18 +9248,9 @@ function buildJrConcourse(grp0,direct){
    g.font='800 52px sans-serif';g.fillText(main,512,62,980);
    g.font='600 30px sans-serif';g.fillStyle='#c8ccd2';
    g.fillText(sub,512,112,980);})).material.side=THREE.FrontSide;}
- hangSign(51,-852,-Math.PI/2,L3('ウエストアベニュー','West Avenue'),'WEST AVENUE');
  hangSign(70,-852,-Math.PI/2,
   L3('↓ 地下鉄 南北線・東豊線　→ アピア','↓ 地鐵 南北線・東豐線　→ APIA'),
   L3('← 西口','← 西口'));
- // sign facing the descending camera at the foot of the escalators
- plane(7.5,1.0,44.9,y1+3.75,-846.9,0,Math.PI,canvasTex(1024,136,function(g){
-  g.fillStyle='#14161a';g.fillRect(0,0,1024,136);
-  g.fillStyle='#fff';g.textAlign='center';
-  g.font='800 50px sans-serif';
-  g.fillText(L3('ウエストアベニュー　地下鉄 南北線・アピア','West Avenue　地鐵 南北線・APIA'),512,64,980);
-  g.font='600 30px sans-serif';g.fillStyle='#c8ccd2';
-  g.fillText('WEST AVENUE / APIA',512,112);})).material.side=THREE.FrontSide;
  plane(8,0.8,94,y1+3.55,-849,0,-Math.PI/2,sign(8,'#1c2a3a','#ffffff',L3('地下鉄 南北線 さっぽろ駅','地鐵 南北線 札幌站'),'Subway Namboku Line','↓'));
  // tall white wall over the doors with the blue APIA logo (orange dot)
  var tallH=2-(y1+4.15),tallY=(2+y1+4.15)/2; // wall over doors: B1 ceiling to +2
@@ -9262,7 +9259,7 @@ function buildJrConcourse(grp0,direct){
  for(var ws2=0;ws2<5;ws2++)box(17,0.05,0.03,46,y1+4.65+ws2*(tallH-0.5)/4,-846.92,M(0xdfdcd2,0.97),7);
  for(var ws3=0;ws3<6;ws3++)box(0.05,tallH,0.03,38.5+ws3*3,tallY,-846.92,M(0xe4e1d6,0.97),7);
  // concourse beyond the glass doors (bench/pillar/board sit in it)
- plane(17,7,46,y1+0.04,-843.5,-Math.PI/2,0,floorTex(3,2),0.98).renderOrder=6;
+ box(17,0.06,7,46,y1+0.03,-843.5,M(0xf4f2ec,0.98),6); // pale floor past the doors, no brown stain (v154)
  box(17,0.15,7,46,y1+4.2,-843.5,M(0xefe9dc,0.95),6);
  box(17,4.15,0.25,46,y1+2.07,-840,bw,7);
  box(0.25,4.15,7,37.6,y1+2.07,-843.5,bw,7);
@@ -9311,7 +9308,7 @@ function buildJrConcourse(grp0,direct){
  // round bench, pillar and pink information board beyond the glass
  var bench=new THREE.Mesh(new THREE.CylinderGeometry(1.5,1.5,0.45,20),
   cMat(new THREE.MeshBasicMaterial({color:0xb9a888,depthWrite:false,side:THREE.DoubleSide}),0.95));
- bench.position.set(47,y1+0.23,-845.2);bench.renderOrder=8;grp.add(bench);
+ bench.position.set(40.5,y1+0.23,-844.6); // off the sight line: read as a brown stain from the escalator (v154)bench.renderOrder=8;grp.add(bench);
  var bpil=new THREE.Mesh(new THREE.CylinderGeometry(0.5,0.5,3.4,16),
   cMat(new THREE.MeshBasicMaterial({color:0xd8d2c4,depthWrite:false,side:THREE.DoubleSide}),0.95));
  bpil.position.set(52.5,y1+1.7,-845.2);bpil.renderOrder=8;grp.add(bpil);
@@ -11414,6 +11411,7 @@ FACILITY_LABELS.forEach(function(a){
 // labels of the landmarks built from tools/landmarks.json
 Object.keys(LM_BUILT).forEach(function(id){var f=LM_BUILT[id],t=f.label?L3(f.label,f.label_zh||trZh(f.label),f.label_en):null;
  if(!t)return;
+ if(FACILITY_LABELS.some(function(a){return a[3]===f.label;}))return; // one label only (city hall was doubled, v154)
  // drugstore labels are small: they appear only when zoomed right in,
  // so 21 of them do not cover the centre at the opening view
  if(id.indexOf('drug')===0){addLabel(f.cx,Math.min(f.h,18),f.cz,t,'facility',14);return;}
@@ -11824,8 +11822,6 @@ function cutShops(cx,y,cz,w){
  for(var p2=0;p2<7;p2++){var px2=sx-54+p2*18;
   cutBox(2.2,3.4,2.2,px2,B2+4.2,sz-24,0x2b3440,0.92);}
  cutText(L3('すすきの交差点','薄野十字路口'),sx,10,sz-44,62);
- cutText(L3('地下1階 ポールタウン・改札','地下1樓 Pole Town・剪票口'),sx+52,B1+2.5,sz-46,44);
- cutText(L3('地下2階 南北線ホーム','地下2樓 南北線月台'),sx+52,B2+2.5,sz-46,40);
  // --- Odori: B1 plaza/mall, B2 Namboku, B3 Tozai ---
  var ox=100,oz=ugZ(-95);
  cutBlock(ox,oz,195,86,B3-7,[{y:B1,h:5.5},{y:B2,h:5.5},{y:B3,h:6}]);
@@ -11853,12 +11849,10 @@ function cutShops(cx,y,cz,w){
  for(var p3=0;p3<9;p3++){var px3=ox-70+p3*17;
   cutBox(2.2,3.4,2.2,px3,B1+1.7,oz-18+(p3%3)*9,0x2b3440,0.92);}
  cutText(L3('大通地下広場','大通地下廣場'),ox,10,oz-48,62);
- cutText(L3('地下1階 地下街・改札','地下1樓 地下街・剪票口'),ox+58,B1+2.5,oz-50,44);
- cutText(L3('地下2階 南北線','地下2樓 南北線'),ox+58,B2+2.5,oz-50,36);
- cutText(L3('地下3階 東西線（東豊線は東へ約300m・地下4階）','地下3樓 東西線（東豐線在東邊約300m・地下4樓）'),ox+44,B3+2.5,oz-50,52);
 })();
 function setCutMode(on,instant){
  cutMode=!!on;cutGroup.visible=cutMode;
+ TREE_MESHES.forEach(function(m){m.visible=!cutMode;}); // trees hide the street/lines in cutaway
  var b=document.getElementById('cutBtn');
  if(b)b.classList.toggle('on',cutMode);
  if(cutMode){
@@ -12721,9 +12715,10 @@ function animate(){
  markingMats.forEach(function(m){
   m.opacity=(m.userData.baseOpacity||1)*markF;});
  labelDim=(1-0.94*corridorFade)*(cutMode?0.25:1)*(indoorTour?0.05:1);
+ if(cutMode)TREE_MESHES.forEach(function(m){m.visible=false;}); // every frame: surface toggle must not revive them
  snowMat.opacity=0.75*(1-corridorFade)*(indoorTour?0:1);
  if(surfaceHidden!==indoorTour){surfaceHidden=indoorTour;
-  SURFACE_HIDE.forEach(function(o){o.visible=!indoorTour;});}
+  SURFACE_HIDE.forEach(function(o){o.visible=!indoorTour&&!(cutMode&&TREE_MESHES.indexOf(o)>=0);});}
  if(routeLine)routeLine.material.depthTest=indoorTour;
  if(routeHalo)routeHalo.material.depthTest=indoorTour;
  hemi.intensity=0.92-0.10*corridorFade;

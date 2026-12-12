@@ -66,7 +66,7 @@ nav a.on{color:#0b1220;background:#e8c87a;font-weight:700}</style>
 <div class="sr"><article class="card" data-from="2026-11-20" data-to="2026-12-25"><span class="tag">오늘 밤</span><h2>삿포로 화이트 일루미네이션 오도리</h2><p class="time">16:30〜22:00</p><p>오도리 서1〜5초메</p></article><article class="card" data-from="2026-11-20" data-to="2026-12-25"><span class="tag">오늘 밤</span><h2>뮌헨 크리스마스 마켓</h2><p class="time">11:00〜21:00</p><p>오도리 서1・2초메</p></article></div>
 <section class="map">
 <iframe src="/en/underground/?embed=top&tx=100&tz=-120&dist=1500" title="Sapporo 3D"></iframe>
-<section class="weather" aria-label="삿포로 날씨"><b id="wtemp">--℃</b> <span id="wcond">날씨 불러오는 중…</span><span class="sub" id="wsub"></span><span class="src">출처: 기상청</span></section>
+<section class="weather" style="display:none" aria-label="삿포로 날씨"><b id="wtemp">--℃</b> <span id="wcond">날씨 불러오는 중…</span><span class="sub" id="wsub"></span><span class="src">출처: 기상청</span></section>
 <a class="prtag" href="https://klook.tpx.lt/CC331YSa" target="_blank" rel="sponsored noopener"><span class="prmark">PR</span><span>JR 홋카이도 레일 패스<small>Klook에서 예약</small></span></a>
 </section>
 </div>
@@ -89,10 +89,10 @@ fetch('https://www.jma.go.jp/bosai/forecast/data/forecast/016000.json').then(fun
  var w=ish.weathers[0].replace(/\u3000/g,' ');
  var cond=w;Object.keys(W).forEach(function(k){if(w.indexOf(k)>=0)cond=W[k];});
  var icon=w.indexOf('雪')>=0?'<svg style="vertical-align:-2px" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3v18M4.2 7.5l15.6 9M19.8 7.5l-15.6 9"/></svg>':w.indexOf('雨')>=0?'<svg style="vertical-align:-2px" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3a8 8 0 0 1 8 8H4a8 8 0 0 1 8-8Z"/><path d="M12 11v6.5a2.5 2.5 0 0 0 5 0"/></svg>':w.indexOf('晴')>=0?'<svg style="vertical-align:-2px" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5 5l1.8 1.8M17.2 17.2 19 19M19 5l-1.8 1.8M6.8 17.2 5 19"/></svg>':'<svg style="vertical-align:-2px" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6.5 18.5h10a4 4 0 0 0 .8-7.9A6 6 0 0 0 5.6 12 3.8 3.8 0 0 0 6.5 18.5Z"/></svg>';
- document.getElementById('wcond').innerHTML=icon+' '+cond;
+ document.getElementById('wcond').innerHTML=icon+' '+cond;document.querySelector('.weather').style.display='';
  if(temps){document.getElementById('wtemp').textContent=temps[0]+'℃';
  document.getElementById('wsub').textContent='오늘 밤 '+temps[0]+'℃ · 내일 '+temps[1]+'℃'+(Number(temps[0])<=0?'\n도로 결빙에 주의하세요':'');}
-}).catch(function(){document.getElementById('wcond').textContent='날씨를 불러오지 못했습니다';});
+}).catch(function(){document.querySelector('.weather').style.display='none';});
 var mb=document.querySelector('nav a[href="#maps"]'),sh=document.getElementById('maps');
 if(mb&&sh)mb.addEventListener('click',function(e){e.preventDefault();sh.classList.toggle('open');});
 })();
