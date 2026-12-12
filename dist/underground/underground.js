@@ -9156,18 +9156,19 @@ function buildJrConcourse(grp0,direct){
  // glass fronts with plain sign bands, APIA only where the plan says so.
  var y1=DEPTH,bw=M(0xe3dac8,0.92);
  plane(16,14,46,y1+0.04,-852,-Math.PI/2,0,floorTex(3,3),0.98).renderOrder=6;
- plane(56,13,74,y1+0.04,-852,-Math.PI/2,0,floorTex(10,2),0.98).renderOrder=6;
+ plane(66,13,79,y1+0.04,-852,-Math.PI/2,0,floorTex(10,2),0.98).renderOrder=6;
  // ceiling with rows of lights
- plane(63,10,70.5,y1+4.15,-852,Math.PI/2,0,canvasTex(512,128,function(g){
+ plane(73,10,75.5,y1+4.15,-852,Math.PI/2,0,canvasTex(512,128,function(g){
   g.fillStyle='#efe9dc';g.fillRect(0,0,512,128);
   g.fillStyle='#fff6da';
   [26,64,102].forEach(function(ly){g.fillRect(0,ly-7,512,14);});
   g.strokeStyle='rgba(120,115,100,0.35)';
   for(var lx=0;lx<=512;lx+=64){g.beginPath();g.moveTo(lx,0);g.lineTo(lx,128);g.stroke();}}),0.95).renderOrder=6;
  // walls behind the shopfronts
- box(44,4.15,0.25,80,y1+2.07,-856.6,bw,7); // opening west: escalator foot enters here
+ box(54,4.15,0.25,85,y1+2.07,-856.6,bw,7); // opening west: escalator foot enters here
  box(38,4.15,0.25,75,y1+2.07,-847.4,bw,7); // openings: foot doors west, turn south east
  box(0.25,4.15,10,39.5,y1+2.07,-852,bw,7); // west end (Daimaru side)
+ box(0.25,4.15,10,112,y1+2.07,-852,bw,7); // east cap past the bend: without it the turn faces a black void (owner 2026-12-12)
  // shopfronts: lit glass + plain sign band, both sides
  var shopGlass=canvasTex(256,128,function(g){
   var gr=g.createLinearGradient(0,0,0,128);
@@ -9183,10 +9184,18 @@ function buildJrConcourse(grp0,direct){
    g.fillStyle=bandCols[ci%bandCols.length];g.fillRect(0,0,512,64);
    if(label){g.fillStyle='#fff';g.font='700 34px sans-serif';
     g.textAlign='center';g.fillText(label,256,44);}}),0.95);}
- var shopX=[58,66,74,82,90,97];
+ var shopX=[58,66,74,82,90,97,105];
  shopX.forEach(function(x,k){
   b1shop(x,-856.42,0,7.4,k,k===2?'APIA':'');
   if(k<5)b1shop(x,-847.58,Math.PI,7.4,k+3,k===4?'APIA':'');});
+ b1shop(111.8,-852,-Math.PI/2,8.6,1,'APIA'); // lit front on the east cap, facing the walker
+ // southbound leg past the bend (to the subway concourse): floor,
+ // ceiling and east wall, or the turn faces a black void on the left
+ plane(18,32,103,y1+0.04,-831,-Math.PI/2,0,floorTex(3,5),0.98).renderOrder=6;
+ box(18,0.15,32,103,y1+4.2,-831,M(0xefe9dc,0.95),6);
+ box(0.25,4.15,32,112,y1+2.07,-831,bw,7);
+ b1shop(111.8,-838,-Math.PI/2,9,3,'APIA');
+ b1shop(111.8,-824,-Math.PI/2,9,5,'');
  // advertisement pillars in the passage (APIA reference photo)
  [[64,-848.7],[84,-855.3]].forEach(function(pp,k){
   var pil=new THREE.Mesh(new THREE.CylinderGeometry(0.55,0.55,2.9,16),
