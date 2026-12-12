@@ -9058,14 +9058,17 @@ function buildJrConcourse(grp0,direct){
  var top=[44.9,0,-886.5],bot=[44.9,DEPTH,-858.8];
  var run=Math.hypot(bot[2]-top[2],bot[1]-top[1]),ang=Math.atan2(top[1]-bot[1],bot[2]-top[2]);
  var midY=(top[1]+bot[1])/2,midZ=(top[2]+bot[2])/2;
- var LANES=[42.2,44.9,47.6],DIVS=[40.85,43.55,46.25,48.95];
+ // two escalators + stairs (owner 2026-12-12): facing down (+z, so
+ // +x is screen-left) the order is stairs / down lane (route, x44.9)
+ // / up lane, as in the owner's descent video.
+ var LANES=[42.2,44.9],DIVS=[40.85,43.55,46.25,48.95];
  // truss / side skirts under the steps
  DIVS.forEach(function(dx){
   var sk=box(0.18,0.85,run,dx,midY-0.25,midZ,M(0x6d7076),9);sk.rotation.x=ang;
   var dk=box(0.42,0.09,run+0.6,dx,midY+0.30,midZ,M(0x83868a),9);dk.rotation.x=ang;});
  var belly=box(8.0,0.35,run,top[0],midY-0.55,midZ,M(0x55585e),8);belly.rotation.x=ang;
  // steps: flat treads, grooved texture, yellow edges, scrolling down.
- // One InstancedMesh for all three lanes (180 steps, one draw call).
+ // One InstancedMesh for both lanes (one draw call).
  var stepTex=canvasTex(256,64,function(g){
   g.fillStyle='#45484b';g.fillRect(0,0,256,64);
   g.fillStyle='rgba(190,195,200,0.35)';
@@ -9114,18 +9117,18 @@ function buildJrConcourse(grp0,direct){
  plane(0.45,7,43.2,0.065,top[2]-5.2,-Math.PI/2,0,tactTex,0.95).renderOrder=7;
  // shaft walls either side of the escalator bank (warm white panels)
  var shaftH=1.5-DEPTH,shaftY=DEPTH/2-0.2; // floor-0.95 to +0.55, from depth
- [40.15,51.25].forEach(function(wx){
+ [40.15,49.4].forEach(function(wx){ // east wall tight to the stairs (v151)
   box(0.2,shaftH,31,wx,shaftY,-872.5,M(0xded2bc,0.97),7);
   for(var wp=0;wp<6;wp++)box(0.06,shaftH,0.08,wx+(wx<45?0.13:-0.13),shaftY,-885+wp*5.2,M(0xcfc6b4,0.97),7);});
  // no shaft ceiling slab at -8 m: it blocked the foot doors/signs (v150)
- // staircase beside the escalators, descending the same way
+ // staircase on the left of the down lane (x47.6, where a third lane
+ // was), descending the same way; its outer rail is the DIVS balustrade
+ // at x48.95, the down lane's balustrade at x46.25 is the inner side.
  var NQ=Math.round(-DEPTH/0.2); // stair beside: ~0.2 m rise per step
  for(var qi=0;qi<NQ;qi++){
   var qf=qi/(NQ-1);
-  box(1.5,0.24,0.78,50.05,top[1]+(bot[1]-top[1])*qf-0.12,
-   top[2]+(bot[2]-top[2])*qf,M(0x8f9296),9);}
- var qrail=box(0.07,0.75,run-1,50.85,midY+0.7,midZ,M(0xbfdcea,0.32),9);qrail.rotation.x=ang;
- var qhr=box(0.13,0.07,run+0.8,50.85,midY+1.15,midZ,M(0x1c1d1f),10);qhr.rotation.x=ang;
+  box(2.3,0.24,0.6,47.6,top[1]+(bot[1]-top[1])*qf-0.12,
+   top[2]+(bot[2]-top[2])*qf,M(0x5f646a),9);} // dark treads: stairs read through the glass
  // the opening in the wall: grey header band + side pillars, black sign
  // over it as at the station: ↓ 地下鉄 南北線・東豊線 エスタ アピア ↓
  box(12.5,2.7,0.35,46,4.95,ZH-0.55,M(0x9aa0a3,0.97),8);
