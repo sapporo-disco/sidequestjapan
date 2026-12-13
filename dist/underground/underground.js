@@ -3182,52 +3182,6 @@ function LM(id){var f=LM_BUILT[id];if(!f)throw new Error('landmark "'+id+'" is n
 // point on a built landmark: lx east-west, lz north-south of its centre,
 // turned with the building
 function lmP(f,lx,lz){var c=Math.cos(f.rot),s=Math.sin(f.rot);return[f.cx+c*lx+s*lz,f.cz-s*lx+c*lz];}
-// ==== Attach helpers (2026-12-13, Claude) ====
-// Put things ON a building without typing world x/z or angles: the piece
-// takes the building's centre and turn, so it cannot be turned or shifted
-// against it (the cause of the roof snow / sign drifts found by
-// tools/check_attach.js). Nothing calls these yet; new code should.
-//   var b=BLD('parco');            // registry building (tools/landmarks.json)
-//   var b=BLD({cx:..,cz:..,w:..,d:..,h:..}); // a box drawn with faceBox/texBox/lmBox
-//   bAt(b,lx,lz) -> [x,z]   lx along the width (east +), lz along the depth (south +)
-//   wallSign(b,'S',along,y,w,h,tex)    picture on a wall ('S','N','E','W'), 0.15 m out
-//   wallText(b,'S',along,y,w,h,text,bg,fg)   text board on a wall
-//   roofPlate(b,tex,inset)            flat plate the size of the roof (snow, deck)
-//   roofBox(b,lx,lz,w,h,d,color)      box standing on the roof
-//   roofSign(b,lx,lz,w,h,text,bg,fg,face)  board on a pole on the roof, facing 'S' etc
-//   bTop(b) -> {x,y,z}                centre of the roof (pins, labels)
-// along: for 'S'/'N' it is lx, for 'E'/'W' it is lz.
-var GRID_ROT=0.184; // the street grid: faceBox, texBox, lmBox and lmBoxMesh all turn by this
-var FACE_RY={S:0,N:Math.PI,E:Math.PI/2,W:-Math.PI/2};
-function BLD(src){
- var f=typeof src==='string'?LM(src):src;
- // hand models are drawn with faceBox/texBox/lmBox (GRID_ROT); registry
- // "block" models are drawn from their outline at the outline's own turn
- var rot=(typeof src==='string'&&f.model!=='hand')?f.rot:(src.rot!==undefined&&typeof src!=='string'?src.rot:GRID_ROT);
- return{cx:f.cx,cz:f.cz,w:f.w,d:f.d,h:f.h,rot:rot,y0:(typeof src!=='string'&&src.y0)||0};}
-function bAt(b,lx,lz){var c=Math.cos(b.rot),s=Math.sin(b.rot);return[b.cx+c*lx+s*lz,b.cz-s*lx+c*lz];}
-function bFace(b,face,along,out){
- var o=out===undefined?0.15:out,lx,lz;
- if(face==='S'){lx=along;lz=b.d/2+o;}else if(face==='N'){lx=along;lz=-b.d/2-o;}
- else if(face==='E'){lx=b.w/2+o;lz=along;}else if(face==='W'){lx=-b.w/2-o;lz=along;}
- else throw new Error('face must be S, N, E or W: '+face);
- var p=bAt(b,lx,lz);return{x:p[0],z:p[1],ry:b.rot+FACE_RY[face]};}
-function bTop(b){return{x:b.cx,y:b.y0+b.h,z:b.cz};}
-function wallSign(b,face,along,y,w,h,tex){var p=bFace(b,face,along);return texPlane(tex,w,h,p.x,y,p.z,p.ry);}
-function wallText(b,face,along,y,w,h,text,bg,fg){var p=bFace(b,face,along);return signPlane(text,w,h,p.x,y,p.z,p.ry,bg,fg);}
-function roofPlate(b,tex,inset){
- var i=inset===undefined?0.5:inset;
- var m=new THREE.Mesh(new THREE.PlaneGeometry(b.w-2*i,b.d-2*i),
-  new THREE.MeshBasicMaterial({map:tex,transparent:true,opacity:0.98,depthWrite:true}));
- m.rotation.set(-Math.PI/2,0,b.rot); // flat, turned like the building
- m.position.set(b.cx,b.y0+b.h+0.15,b.cz);m.renderOrder=7;scene.add(m);return m;}
-function roofBox(b,lx,lz,w,h,d,color){
- var p=bAt(b,lx,lz);
- batchAdd('box',bMat(color,0.94,true),7,null,p[0],b.y0+b.h+h/2,p[1],w,h,d,0,b.rot,0);}
-function roofSign(b,lx,lz,w,h,text,bg,fg,face){
- var p=bAt(b,lx,lz),y=b.y0+b.h;
- roofBox(b,lx,lz,0.5,1.2,0.5,0x3a3f45);
- return signPlane(text,w,h,p[0],y+1.2+h/2,p[1],b.rot+FACE_RY[face||'S'],bg,fg);}
 // Love-hotel facades (2026-12-11): the registry block alone was a plain
 // box, so each hotel gets facade planes on its four faces drawn from its
 // official exterior photo (wall colour, window pattern, bands, sign
@@ -13188,6 +13142,7 @@ function animate(){
  scene.fog.near=2200-2150*corridorFade;
  scene.fog.far=5600-5440*corridorFade;
  scene.fog.color.setHex(0x141c30);
+ fxFrame(dt,t); // v164 look: time-of-day light, cars, snow
  // old routes fade out (no cut when switching hotels)
  for(var fi=fadingRoutes.length-1;fi>=0;fi--){var fr=fadingRoutes[fi];
   fr.t+=dt/0.45;var fo=1-smooth01(fr.t);
@@ -13252,6 +13207,190 @@ function animate(){
    '\nbHcam '+buildingH(camera.position.x,camera.position.z)+
    ' grid '+(colGrid?1:0);}
 }
+// ---------- look (v164, owner approved 2026-12-13; photo boards rejected) ----------
+// Five toggles behind a small gear: light/shadow by time of day (starts at
+// Sapporo time), night windows + snow, window rows + colour signs (no shop
+// names), cars + people, and the cut-away ground slab (cutaway mode only).
+var FX_TXT={
+ ja:{set:'表示設定',light:'光と影',night:'夜の窓・雪',sign:'窓と看板',life:'車と人',cut:'切り取った地面',
+  words:['ススキノ','駅前','大通','地下街','狸小路','テレビ塔'],band:'地下街（アピア〜ポールタウン）　南北線　東豊線・東西線'},
+ en:{set:'Display settings',light:'Light & shadow',night:'Night windows & snow',sign:'Windows & signs',life:'Cars & people',cut:'Cut-away ground',
+  words:['SUSUKINO','STATION','ODORI','UNDERGROUND','TANUKIKOJI','TV TOWER'],band:'Underground malls   Namboku Line   Toho / Tozai Lines'},
+ zh:{set:'顯示設定',light:'光影',night:'夜窗與雪',sign:'窗戶與招牌',life:'車與人',cut:'切開的地面',
+  words:['薄野','車站前','大通','地下街','狸小路','電視塔'],band:'地下街（APIA〜Pole Town）　南北線　東豐線・東西線'},
+ 'zh-cn':{set:'显示设置',light:'光影',night:'夜窗与雪',sign:'窗户与招牌',life:'车与人',cut:'切开的地面',
+  words:['薄野','车站前','大通','地下街','狸小路','电视塔'],band:'地下街（APIA〜Pole Town）　南北线　东丰线・东西线'},
+ ko:{set:'표시 설정',light:'빛과 그림자',night:'밤 창문·눈',sign:'창문과 간판',life:'차와 사람',cut:'잘라낸 땅',
+  words:['스스키노','역 앞','오도리','지하상가','다누키코지','TV타워'],band:'지하상가(APIA~Pole Town)  난보쿠선  도호선·도자이선'}};
+var fxTxt=FX_TXT[LANG]||FX_TXT.zh;
+var fxState={light:true,night:true,sign:true,life:true,cut:true};
+var fxRoot=new THREE.Group();scene.add(fxRoot); // one surface-hide entry; children keep toggle state indoors
+var fxGroups={};
+['light','night','sign','life'].forEach(function(k){fxGroups[k]=new THREE.Group();fxRoot.add(fxGroups[k]);});
+fxGroups.cut=new THREE.Group();cutGroup.add(fxGroups.cut); // slab shows in cutaway mode only
+function fxRnd(seed){return function(){seed=(seed*1103515245+12345)%2147483648;return seed/2147483648;};}
+var fxR=fxRnd(42);
+// 1 light & shadow: soft ellipse shadows under the big blocks
+var fxShadowTex=(function(){var c=document.createElement('canvas');c.width=c.height=128;var g=c.getContext('2d');
+ var gr=g.createRadialGradient(64,64,8,64,64,62);gr.addColorStop(0,'rgba(10,16,30,0.55)');gr.addColorStop(1,'rgba(10,16,30,0)');
+ g.fillStyle=gr;g.fillRect(0,0,128,128);return new THREE.CanvasTexture(c);})();
+[[358,-230,90],[132,-394,44],[-40,-990,260],[83,-44,110],[94,28,110],[245,-74,110],[100,-450,700],[100,100,700]].forEach(function(s){
+ var m=new THREE.Mesh(new THREE.PlaneGeometry(s[2],s[2]*0.55),
+  new THREE.MeshBasicMaterial({map:fxShadowTex,transparent:true,depthWrite:false}));
+ m.rotation.x=-Math.PI/2;m.rotation.z=0.5;m.position.set(s[0]+18,0.6,s[1]+12);m.renderOrder=3;fxGroups.light.add(m);});
+// 2 night windows (random lit points, fade in after dusk) + falling snow
+var fxWinMat,fxSnow;
+(function(){
+ var N=2600,pos=new Float32Array(N*3);
+ for(var i=0;i<N;i++){
+  if(fxR()<0.55){pos[i*3]=100+(fxR()<0.5?-1:1)*(28+fxR()*160);pos[i*3+2]=-1000+fxR()*1450;}
+  else{pos[i*3]=-350+fxR()*800;pos[i*3+2]=-180+(fxR()<0.5?-1:1)*(30+fxR()*150);}
+  pos[i*3+1]=6+fxR()*70;}
+ var g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(pos,3));
+ fxWinMat=new THREE.PointsMaterial({color:0xffd98a,size:3.2,transparent:true,opacity:0});
+ fxGroups.night.add(new THREE.Points(g,fxWinMat));
+ var SN=900,sp=new Float32Array(SN*3);
+ for(var j=0;j<SN;j++){sp[j*3]=-400+fxR()*1000;sp[j*3+1]=fxR()*220;sp[j*3+2]=-1100+fxR()*1700;}
+ var sg=new THREE.BufferGeometry();sg.setAttribute('position',new THREE.BufferAttribute(sp,3));
+ fxSnow=new THREE.Points(sg,new THREE.PointsMaterial({color:0xffffff,size:2.4,transparent:true,opacity:0.85}));
+ fxGroups.night.add(fxSnow);})();
+// 3 window rows + colour signs (place names only, no shop names/logos)
+(function(){
+ var c=document.createElement('canvas');c.width=128;c.height=128;var g=c.getContext('2d');
+ g.fillStyle='#2c3542';g.fillRect(0,0,128,128);
+ for(var y=0;y<8;y++)for(var x=0;x<6;x++){g.fillStyle=fxR()<0.35?'#ffd98a':'#9fb6c9';g.fillRect(8+x*20,8+y*15,13,9);}
+ var tex=new THREE.CanvasTexture(c);
+ for(var i=0;i<36;i++){
+  var along=fxR()<0.6,w=26+fxR()*30,h=24+fxR()*36;
+  var m=new THREE.Mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshBasicMaterial({map:tex}));
+  if(along){var side=fxR()<0.5?-1:1;m.position.set(100+side*34,h/2,-950+fxR()*1400);m.rotation.y=side<0?Math.PI/2:-Math.PI/2;}
+  else{var s2=fxR()<0.5?-1:1;m.position.set(-300+fxR()*700,h/2,-180+s2*46);m.rotation.y=s2<0?0:Math.PI;}
+  m.renderOrder=4;fxGroups.sign.add(m);}
+ var cols=['#e63a6e','#2a9df4','#f4a62a','#37c978','#e63a6e','#2a9df4'];
+ var spots=[[120,330],[70,-850],[60,-120],[130,60],[40,190],[300,-180]];
+ fxTxt.words.forEach(function(word,i){
+  var cv=document.createElement('canvas');cv.width=256;cv.height=80;var gg=cv.getContext('2d');
+  gg.fillStyle=cols[i];gg.fillRect(0,0,256,80);gg.fillStyle='#fff';gg.font='700 40px sans-serif';
+  gg.textAlign='center';gg.fillText(word,128,54);
+  var m=new THREE.Mesh(new THREE.PlaneGeometry(34,10.6),
+   new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(cv)}));
+  m.position.set(spots[i][0],26,spots[i][1]);m.rotation.y=0.184;m.renderOrder=6;fxGroups.sign.add(m);});})();
+// 4 cars (70, station avenue + Odori) + people dots
+var fxCars,fxPeople,fxCarData=[];
+(function(){
+ fxCars=new THREE.InstancedMesh(new THREE.BoxGeometry(4.4,1.7,2),
+  new THREE.MeshLambertMaterial({color:0xd8dde2}),70);
+ for(var i=0;i<70;i++)fxCarData.push({axis:i<44?'z':'x',lane:(fxR()<0.5?-1:1)*(6+fxR()*8),
+  p:-1050+fxR()*2100,v:(14+fxR()*16)*(fxR()<0.5?1:-1),c:new THREE.Color().setHSL(fxR(),0.5,0.55)});
+ fxCarData.forEach(function(d,i){fxCars.setColorAt(i,d.c);});
+ fxGroups.life.add(fxCars);
+ var N=500,pos=new Float32Array(N*3);
+ for(var j=0;j<N;j++){if(fxR()<0.6){pos[j*3]=100+(fxR()<0.5?-1:1)*20;pos[j*3+2]=-1000+fxR()*1500;}
+  else{pos[j*3]=-350+fxR()*800;pos[j*3+2]=-180+(fxR()<0.5?-1:1)*34;}pos[j*3+1]=1;}
+ var g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(pos,3));
+ fxPeople=new THREE.Points(g,new THREE.PointsMaterial({color:0x33404f,size:2.6}));
+ fxGroups.life.add(fxPeople);})();
+// 5 cut-away ground slab + underground/subway bands on the south face
+(function(){
+ var slab=new THREE.Mesh(new THREE.BoxGeometry(760,26,1620),
+  new THREE.MeshLambertMaterial({color:0x8a7a63}));
+ slab.position.set(90,-13.4,-260);fxGroups.cut.add(slab);
+ var edge=new THREE.Mesh(new THREE.BoxGeometry(768,3,1628),
+  new THREE.MeshBasicMaterial({color:0xe8c87a}));
+ edge.position.set(90,-1.7,-260);fxGroups.cut.add(edge);
+ [[-6,0x37c978],[-12,0x2a9df4],[-19,0xe63a6e]].forEach(function(b){
+  var m=new THREE.Mesh(new THREE.BoxGeometry(700,4,2),new THREE.MeshBasicMaterial({color:b[1]}));
+  m.position.set(90,b[0],552);fxGroups.cut.add(m);});
+ var cv=document.createElement('canvas');cv.width=1024;cv.height=96;var g=cv.getContext('2d');
+ g.fillStyle='#241d16';g.fillRect(0,0,1024,96);g.fillStyle='#f4f1e8';g.font='700 34px sans-serif';
+ g.textAlign='center';g.fillText(fxTxt.band,512,60);
+ var lab=new THREE.Mesh(new THREE.PlaneGeometry(320,30),
+  new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(cv)}));
+ lab.position.set(90,-13,554);fxGroups.cut.add(lab);})();
+// time of day: Sapporo (UTC+9) now, slider overrides
+var fxNow=new Date(),fxHour=qp.get('fxTime')!==null?parseFloat(qp.get('fxTime'))
+ :((fxNow.getUTCHours()+9)%24)+fxNow.getUTCMinutes()/60;
+var fxClockEl=null,fxSliderEl=null;
+function fxClockText(h){var hh=Math.floor(h)%24,mm=Math.floor((h%1)*60);
+ return (hh<10?'0':'')+hh+':'+(mm<10?'0':'')+mm;}
+var fxSkyDay={top:new THREE.Color(0x6f9fd8),mid:new THREE.Color(0xa8c4e4),low:new THREE.Color(0xd8e2ee)};
+var fxSkyNight={top:new THREE.Color(0x101a33),mid:new THREE.Color(0x27355c),low:new THREE.Color(0x4c4258)};
+var fxSkyDuskLow=new THREE.Color(0xe8a06a),fxTmpC=new THREE.Color();
+function fxApplyLight(){
+ var h=fxHour,day=Math.max(0,Math.sin((h-6)/12*Math.PI));
+ var dusk=Math.max(0,1-Math.abs(h-17.5)/2.5);
+ if(fxState.light){
+  sun.intensity=(0.08+0.75*day)*(1-0.7*corridorFade);
+  sun.color.setHSL(0.09-0.04*dusk,0.75*dusk+0.15,0.72);
+  sun.position.set(-900+1800*(h-6)/12,250+800*day,650);
+  hemi.intensity=(0.35+0.85*day)*(1-corridorFade)+(0.92-0.10*corridorFade)*corridorFade;
+  ['top','mid','low'].forEach(function(k){
+   skyUni[k].value.copy(fxSkyNight[k]).lerp(fxSkyDay[k],day);});
+  skyUni.low.value.lerp(fxSkyDuskLow,dusk*0.8);
+  scene.fog.color.copy(skyUni.mid.value).lerp(fxTmpC.setHex(0x141c30),corridorFade);
+  fxGroups.light.children.forEach(function(m){m.material.opacity=0.25+0.75*day;});
+ }else{
+  sun.intensity=0.55;sun.color.setHex(0xffc9a0);sun.position.set(-800,900,600);
+  ['top','mid','low'].forEach(function(k){skyUni[k].value.copy(fxSkyNight[k]);});
+ }
+ fxWinMat.opacity=fxState.night?0.95*Math.max(0,1-day*1.6):0;
+ if(fxClockEl)fxClockEl.textContent=fxClockText(h);
+}
+var fxDummy=new THREE.Object3D();
+function fxFrame(dt,t){
+ fxApplyLight();
+ if(fxState.life){
+  fxCarData.forEach(function(cd,i){
+   var p=((cd.p+cd.v*t+1050)%2100+2100)%2100-1050;
+   if(cd.axis==='z'){fxDummy.position.set(100+cd.lane,1,p-260);fxDummy.rotation.y=cd.v>0?0:Math.PI;}
+   else{fxDummy.position.set(p*0.45,1,-180+cd.lane);fxDummy.rotation.y=cd.v>0?Math.PI/2:-Math.PI/2;}
+   fxDummy.updateMatrix();fxCars.setMatrixAt(i,fxDummy.matrix);});
+  fxCars.instanceMatrix.needsUpdate=true;
+  fxPeople.position.y=Math.sin(t*6)*0.15;}
+ if(fxState.night)fxSnow.position.y=-((t*24)%220);
+}
+function fxApplyToggles(){
+ ['light','night','sign','life','cut'].forEach(function(k){fxGroups[k].visible=fxState[k];});
+}
+// gear UI (not in embed=top; the top page keeps its clean first screen)
+if(!qp.get('embed')){
+ var fxBtn=document.createElement('button');fxBtn.id='fxGearBtn';
+ fxBtn.setAttribute('aria-label',fxTxt.set);fxBtn.setAttribute('aria-expanded','false');
+ fxBtn.innerHTML='<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.8v3M12 18.2v3M2.8 12h3M18.2 12h3M5.5 5.5l2.1 2.1M16.4 16.4l2.1 2.1M18.5 5.5l-2.1 2.1M7.6 16.4l-2.1 2.1"/></svg>';
+ fxBtn.style.cssText='position:fixed;right:10px;top:176px;z-index:11;width:38px;height:38px;border-radius:999px;'+
+  'color:#efe9df;background:rgba(20,24,36,.62);border:1px solid rgba(239,233,223,.4);cursor:pointer;'+
+  'display:flex;align-items:center;justify-content:center;backdrop-filter:blur(4px);padding:0';
+ document.body.appendChild(fxBtn);
+ var fxPanel=document.createElement('div');fxPanel.id='fxPanel';
+ fxPanel.style.cssText='display:none;position:fixed;right:10px;top:220px;z-index:12;color:#efe9df;'+
+  'background:rgba(10,17,29,.88);border:1px solid rgba(239,233,223,.3);border-radius:14px;'+
+  'padding:10px 14px;font-size:13px;line-height:2;backdrop-filter:blur(5px)';
+ ['light','night','sign','life','cut'].forEach(function(k){
+  var lab=document.createElement('label');lab.style.cssText='display:block;cursor:pointer;white-space:nowrap';
+  var cb=document.createElement('input');cb.type='checkbox';cb.checked=fxState[k];cb.id='fx-'+k;
+  cb.addEventListener('change',function(){fxState[k]=cb.checked;fxApplyToggles();});
+  lab.appendChild(cb);lab.appendChild(document.createTextNode(' '+fxTxt[k]));
+  fxPanel.appendChild(lab);
+  if(k==='light'){
+   var row=document.createElement('div');row.style.cssText='display:flex;align-items:center;gap:8px';
+   fxSliderEl=document.createElement('input');fxSliderEl.type='range';fxSliderEl.id='fx-time';
+   fxSliderEl.min='0';fxSliderEl.max='24';fxSliderEl.step='0.5';fxSliderEl.value=String(fxHour);
+   fxSliderEl.style.cssText='width:110px';
+   fxSliderEl.setAttribute('aria-label',fxTxt.light);
+   fxSliderEl.addEventListener('input',function(){fxHour=parseFloat(fxSliderEl.value);});
+   fxClockEl=document.createElement('span');fxClockEl.id='fx-clock';
+   fxClockEl.textContent=fxClockText(fxHour);
+   row.appendChild(fxSliderEl);row.appendChild(fxClockEl);fxPanel.appendChild(row);}});
+ document.body.appendChild(fxPanel);
+ fxBtn.addEventListener('click',function(){
+  var open=fxPanel.style.display!=='block';
+  fxPanel.style.display=open?'block':'none';
+  fxBtn.setAttribute('aria-expanded',open?'true':'false');});
+}
+fxApplyToggles();
+window.__FX={state:fxState,setTime:function(h){fxHour=h;if(fxSliderEl)fxSliderEl.value=String(h);},
+ getTime:function(){return fxHour;},groups:fxGroups};
+
 // Everything on the surface (hand landmarks, trees, signs, sky, snow)
 // is hidden while the camera is indoors; only the route/corridor,
 // underground statics and lights stay. Snapshot before the first frame.
