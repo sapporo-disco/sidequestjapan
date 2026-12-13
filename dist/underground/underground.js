@@ -9141,13 +9141,13 @@ function startTour(dense,dest,meters){
  for(var wi=0;wi<=WN;wi++){
   var wa=underLen*wi/WN,w=1,wOld=0;
   gateArcs.forEach(function(ga){var gd=(wa-ga)/60;w+=4.2*Math.exp(-gd*gd);});
-  // Corners much slower than v154 (amp 10/width 7 -> 26/11): ease in
-  // from ~15 m before the corner and stay slow until past it, so the
-  // turn and the camera rotation can be followed by eye (owner
-  // 2026-12-13). wOld tracks the old warp so the tour can be lengthened
-  // by exactly the added corner time and straights keep their pace.
+  // Corners slower than v154 (amp 10/width 7) but not as slow as
+  // v155 (26/11): the owner found v155 turns too slow on device
+  // (2026-12-14), so 14/8.5 sits between the two. wOld tracks the
+  // v154 warp so the tour lengthens by exactly the added corner
+  // time and straights keep their pace.
   var cNew=0,cOld=0;
-  cornerArcs.forEach(function(ca){var cd=(wa-ca)/11;cNew+=26*Math.exp(-cd*cd);
+  cornerArcs.forEach(function(ca){var cd=(wa-ca)/8.5;cNew+=14*Math.exp(-cd*cd);
    var co=(wa-ca)/7;cOld+=10*Math.exp(-co*co);});
   w+=cNew;wOld=cOld;
   var gs=wa/80,ge=(underLen-wa)/80;
@@ -13014,7 +13014,7 @@ function animate(){
     // No sideways shift toward the gates: the camera stays on the
     // passage centre line and the gates pass by on the side, at a
     // distance where the sign and machines read without wall-filling.
-    applyCam(st.target,smoothAz(st.az,tnF?2.0-1.15*Math.min(1,tnF.op):2.0),1.565,
+    applyCam(st.target,smoothAz(st.az,tnF?2.0-0.55*Math.min(1,tnF.op):2.0),1.565,
      26+3*Math.sin(Math.PI*ff));
     // eye camera on the route itself, 18 m behind the arrow, on long
     // underground walks: the orbit camera pulled sideways through
