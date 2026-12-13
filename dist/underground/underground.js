@@ -4926,8 +4926,8 @@ function loveFacade(id,f){
   var dN=gridP(x,z,0,-d/2-1.6),dE=gridP(x,z,w/2+0.5,8),dW=gridP(x,z,-w/2-0.5,0);
   signPlane(sign,Math.min(w*0.8,58),8,dN[0],sy,dN[1],Math.PI+0.184,'#f5c400','#1c1c1e');
   signPlane(L3('驚安の殿堂','DON QUIJOTE'),Math.min(w*0.55,40),6.5,dN[0],sy-8,dN[1],Math.PI+0.184,'#c8102e','#ffffff');
-  signPlane(sign,Math.min(d*0.7,28),8,dE[0],sy,dE[1],Math.PI/2+0.184,'#f5c400','#1c1c1e');
-  signPlane(sign,Math.min(d*0.7,28),8,dW[0],sy,dW[1],-Math.PI/2+0.184,'#f5c400','#1c1c1e');
+  signPlane(sign,Math.min(d*0.6,22),8,dE[0],sy,dE[1],Math.PI/2+0.184,'#f5c400','#1c1c1e');
+  signPlane(sign,Math.min(d*0.6,22),8,dW[0],sy,dW[1],-Math.PI/2+0.184,'#f5c400','#1c1c1e');
   // glowing entrance, north face
   lmBox(w*0.55,1.6,6,x,6.5,z-d/2-2.5,0x2e3944);
   var ent=new THREE.Mesh(new THREE.PlaneGeometry(w*0.56,5.6),
@@ -4974,7 +4974,7 @@ function loveFacade(id,f){
     g.fillStyle='#f5c400';g.fillRect(0,504,1024,8);});}
   faceBox(w,h,d,cx,h/2,cz,brickTex(7),brickTex(7),brickTex(8),brickTex(8),0x4a3a32);
   lmBox(w-8,0.8,d-8,cx-3,h+0.4,cz,0xdfe7ef,0.7);            // snow on roof
-  var ph=P(-16,6);lmBox(18,6,16,ph[0],h+3,ph[1],0xe8e4da,0.97); // penthouse
+  var ph=P(-11,2);lmBox(12,6,10,ph[0],h+3,ph[1],0xe8e4da,0.97); // penthouse
   // black corner band with round window + yellow vertical letters,
   // on the east face at the north (Tanukikoji) end, wrapping the corner
   var bandTex=canvasTex(256,1024,function(g){
@@ -5147,10 +5147,10 @@ function loveFacade(id,f){
    g.strokeStyle='rgba(30,45,70,0.9)';g.lineWidth=4;
    for(var x=0;x<=512;x+=42){g.beginPath();g.moveTo(x,0);g.lineTo(x,64);g.stroke();}
    g.beginPath();g.moveTo(0,32);g.lineTo(512,32);g.stroke();});
-  var canopy=new THREE.Mesh(new THREE.BoxGeometry(130,0.5,8),
+  var canopy=new THREE.Mesh(new THREE.BoxGeometry(118,0.5,8),
    new THREE.MeshBasicMaterial({map:canopyTex,transparent:true,opacity:0.82,depthWrite:false}));
   canopy.position.set(cx,8.6,cz);canopy.rotation.y=0.184;canopy.renderOrder=9;scene.add(canopy);
-  lmBox(130,1.0,1.4,cx,8.1,cz-3.6,0x2c3a4e,0.97);       // canopy edge beam
+  lmBox(118,1.0,1.4,cx,8.1,cz-3.6,0x2c3a4e,0.97);       // canopy edge beam
   for(var px=-60;px<=60;px+=15){var pp=gridP(cx,cz,px,-3.4);
    lmBox(0.7,8.4,0.7,pp[0],4.2,pp[1],0x5a646e,0.95);}     // posts
   // glass-float lights + crab crates along the frontage
@@ -5265,7 +5265,7 @@ function loveFacade(id,f){
   signPlane('AOAO SAPPORO',34,6,124,34,128,S,'#0b3d5c','#bfeaff');
   signPlane('T38',16,7,-40,168,-1018,S,'#24303c','#ffffff');
   signPlane('TOHOシネマズ',30,6,25,52,398,S,'#1a1a22','#ffffff');
-  signPlane('札幌シネマフロンティア',36,6,80,56,-1018,S,'#24303c','#ffffff');
+  signPlane('札幌シネマフロンティア',30,6,80,44,-1018,S,'#24303c','#ffffff');
   signPlane('道新ホール',24,6,55,30,-196,S,'#24303c','#ffffff');
   signPlane('シアターキノ',24,6,-190,20,244,S,'#3a2c20','#ffe9c4');
   signPlane('アイヌ総合センター',30,6,-560,32,-496,S,'#2c3a2e','#ffffff');
@@ -5326,9 +5326,9 @@ function loveFacade(id,f){
   var topGlass=texBox(66,5,19,cx,38.5,cz+8,
    facadeTex(66,5,'#3d5563','rgba(255,214,150,0.92)',30,1,0.75),0x3d5563);
   topGlass.rotation.y=-0.40;
-  var eave=lmBoxMesh(80,1.1,27,cx,42.2,cz+8,0xe8e2d4,0.98);
+  var eave=lmBoxMesh(72,1.1,24,cx,42.2,cz+8,0xe8e2d4,0.98);
   eave.rotation.y=-0.40;eave.rotation.z=0.045; // the rising eave
-  var eaveSnow=lmBoxMesh(78,0.7,25,cx,43.0,cz+8,0xdfe7ef,0.95);
+  var eaveSnow=lmBoxMesh(70,0.7,22,cx,43.0,cz+8,0xdfe7ef,0.95);
   eaveSnow.rotation.y=-0.40;eaveSnow.rotation.z=0.045;
   signPlane('SAPPORO PARK HOTEL',50,6,cx-6,33,cz-10,Math.PI,'#24303c','#ffffff');
   // banquet low-rise south of the tower (big flat roof in the aerial)
@@ -5919,14 +5919,14 @@ function loveFacade(id,f){
    lmBox(w+3,1.1,d+3,cx,podH+0.6,cz,0xdfe7ef,0.88);}
   var y0=podH||0;
   faceBox(w,h-y0,d,cx,y0+(h-y0)/2,cz,tex,tex,tex,tex,0x8a959e);
-  lmBox(w+2,1.3,d+2,cx,h+0.7,cz,0xdfe7ef,0.9);
+  lmBox(w,1.3,d,cx,h+0.7,cz,0xdfe7ef,0.9);
   if(!sign)return;
   var sp=P(0,d/2+0.5);
-  signPlane(sign,Math.min(w*0.75,30),6,sp[0],h-6,sp[1],0.184,signBg,signFg);
+  signPlane(sign,Math.min(w*0.7,26),6,sp[0],h-6,sp[1],0.184,signBg,signFg);
   var sp2=P(w/2+0.5,0);
-  signPlane(sign,Math.min(d*0.7,22),6,sp2[0],h-6,sp2[1],Math.PI/2+0.184,signBg,signFg);
+  signPlane(sign,Math.min(d*0.65,18),6,sp2[0],h-6,sp2[1],Math.PI/2+0.184,signBg,signFg);
   var sp3=P(0,-d/2-0.5);
-  signPlane(sign,Math.min(w*0.75,30),6,sp3[0],h-6,sp3[1],Math.PI+0.184,signBg,signFg);}
+  signPlane(sign,Math.min(w*0.7,26),6,sp3[0],h-6,sp3[1],Math.PI+0.184,signBg,signFg);}
  // Cross Hotel Sapporo (Kita 2 Nishi 2, 18F, ~72m): white/dark
  // horizontal stripes, glass podium, CROSS HOTEL on dark band.
  // Footprint and height from PLATEAU (roof 63-67m, 33x20m, centre
@@ -6162,7 +6162,7 @@ function loveFacade(id,f){
   var pp=P(-20,12);
   pyr.position.set(pp[0],16+9,pp[1]);pyr.rotation.y=0.184+Math.PI/4;
   pyr.renderOrder=8;scene.add(pyr);
-  var sp=P(0,29.6);
+  var sp=P(0,28.9);
   signPlane('HOTEL POLESTAR SAPPORO',44,5,sp[0],13,sp[1],0.184,'#4a3430','#f4ead8');
   var sp2=P(0,3.4);
   signPlane('POLESTAR',30,5,sp2[0],42,sp2[1],0.184,'#eeece8','#8a6d2f');
@@ -6714,7 +6714,7 @@ function loveFacade(id,f){
  lmBox(4,2,7,83,1,-69,0x8a7a5c,0.97);
  lmBox(2.4,2.6,5,83,3.2,-69,0xa8905c,0.97);
  lmBox(2,2,2,83,5.2,-71,0xa8905c,0.97);
- signPlane(L3('三越','MITSUKOSHI'),18,5,83,10,-63.8,Math.PI+0.184,'#5a4632','#f4ead8');
+ signPlane(L3('三越','MITSUKOSHI'),18,5,83,10,-67.6,Math.PI+0.184,'#5a4632','#f4ead8');
  // Fairfield by Marriott Sapporo (Minami 4 Higashi 1, 13F, ex-Tobu)
  lmBuilding(47,46,44,548,201,'#c4b8a4','rgba(44,58,72,0.92)',14,13,L3('フェアフィールド・バイ・マリオット札幌','FAIRFIELD BY MARRIOTT'),'#24303c','#ffffff');
 
@@ -7262,7 +7262,7 @@ function loveFacade(id,f){
   for(var fx=-21;fx<=21;fx+=6){
    var fp=P(243+fx,-128.5);lmBox(0.9,52,0.9,fp[0],27,fp[1],0xd8e0e8,0.9);}
   signPlane(L3('札幌北ビル','SAPPORO NORTH BUILDING'),44,7,
-   nb[0],48,nb[1]+23,0.184,'#24303c','#ffffff');
+   nb[0],48,nb[1]+22.3,0.184,'#24303c','#ffffff');
   // Sapporo El Plaza (north-east, Kita 8 Nishi 3): public hall block
   // Footprint from OSM (91x38m, centre -7,-1331); height kept (OSM
   // has no measured height here).
@@ -7331,7 +7331,7 @@ function loveFacade(id,f){
   lmBox(54,0.7,24,cx,39.7,cz+6,0xdfe7ef,0.9);
   // green terraces / accent openings on the south face
   [12,20,28].forEach(function(ty,i){
-   lmBox(16,1.0,2,cx-12+i*12,ty,cz+18,0x4e7a52,0.95);});
+   lmBox(13,1.0,2,cx-12+i*12,ty,cz+17.4,0x4e7a52,0.95);});
   // banking hall glass at street level + entrance canopy
   lmBox(44,7,1.2,cx,3.5,cz+17.6,0xffd9a0,0.85);
   lmBox(30,1.2,1.6,cx,8.2,cz+18.4,0x2e3944,0.97);
@@ -7417,8 +7417,8 @@ function loveFacade(id,f){
   var towerTex=facadeTex(64,124,'#aebfc9','rgba(34,54,72,0.94)',16,27,0.5);
   texBox(64,124,58,cx-28,62,cz,towerTex,0x39434e);
   for(var i=0;i<9;i++)lmBox(1.4,124,1.4,cx-58+i*7.5,62,cz+29.6,0xd8e2ea,0.95);
-  lmBox(68,3,62,cx-28,125.5,cz,0x39434e,0.97);
-  lmBox(68,0.8,62,cx-28,127.4,cz,0xdfe7ef,0.9);
+  lmBox(63,3,57,cx-28,125.5,cz,0x39434e,0.97);
+  lmBox(63,0.8,57,cx-28,127.4,cz,0xdfe7ef,0.9);
   var ssT=gridP(cx-28,cz,0,29.5);signPlane('HTB',30,10,ssT[0],112,ssT[1],0.184,'#ffffff','#e8384f');
   signPlane(L3('さっぽろ創世スクエア','SAPPORO SOSEI SQUARE'),
    40,7,ssT[0],18,ssT[1],0.184,'#24303c','#ffffff');
@@ -7426,8 +7426,8 @@ function loveFacade(id,f){
   var plazaTex=facadeTex(58,66,'#7d97a8','rgba(255,220,170,0.95)',14,9,0.72);
   texBox(40,66,54,cx+25,33,cz+2,plazaTex,0x4a5a66);
   for(var j=0;j<8;j++)lmBox(1.6,66,1.6,cx+7+j*7.8,33,cz+29.6,0xe8eef4,0.95);
-  lmBox(62,2.6,58,cx+34,67.3,cz+2,0x4a5a66,0.97);
-  lmBox(62,0.8,58,cx+34,69,cz+2,0xdfe7ef,0.9);
+  lmBox(52,2.6,52,cx+34,67.3,cz+2,0x4a5a66,0.97);
+  lmBox(52,0.8,52,cx+34,69,cz+2,0xdfe7ef,0.9);
   var ssH=gridP(cx+34,cz+2,0,27.5);signPlane('hitaru',34,9,ssH[0],54,ssH[1],0.184,'#1c2c3c','#ffffff');
   signPlane(L3('札幌市図書・情報館 / SCARTS','LIBRARY / SCARTS'),
    52,6.5,ssH[0],12,ssH[1],0.184,'#ffffff','#24303c');
@@ -8357,7 +8357,7 @@ function loveFacade(id,f){
   lmBox(35.6,0.8,19.6,46,11.4,1411,0x7fa8c8,0.97);     // pale-blue cornice
   // pale-blue hip roof: two slabs to an east-west ridge + end hips
   [-1,1].forEach(function(sd){
-   var slab=lmBoxMesh(36,0.7,11.5,46,13.6,1411+sd*4.4,0x87aec9,0.97);
+   var slab=lmBoxMesh(34,0.7,10.5,46,13.6,1411+sd*4.4,0x87aec9,0.97);
    slab.rotation.x=sd*0.46;
    var hip=new THREE.Mesh(new THREE.ConeGeometry(7.5,4.6,4),
     new THREE.MeshLambertMaterial({color:0x87aec9,transparent:true,opacity:0.97,depthWrite:true}));
@@ -8385,10 +8385,10 @@ function loveFacade(id,f){
   // Kitara concert hall at (24,1628): low wide hall, sloped roof
   var kitTex=facadeTex(90,20,'#a89c8c','rgba(44,58,72,0.92)',22,3,0.4);
   texBox(95,20,70,24,10,1628,kitTex,0x5a5248);
-  var kitRoof=new THREE.Mesh(new THREE.BoxGeometry(100,2,76),
+  var kitRoof=new THREE.Mesh(new THREE.BoxGeometry(94,2,69),
    new THREE.MeshLambertMaterial({color:0x6e6252,transparent:true,opacity:0.95,depthWrite:false}));
   kitRoof.position.set(24,23,1628);kitRoof.rotation.set(0.10,0.184,0);kitRoof.renderOrder=8;scene.add(kitRoof);
-  lmBox(100,1,76,24,24.6,1628,0xdfe7ef,0.85);
+  lmBox(94,1,69,24,24.6,1628,0xdfe7ef,0.85);
   var ktN=gridP(24,1628,0,-35.5);signPlane('Kitara',36,8,ktN[0],15,ktN[1],Math.PI+0.184,'#3c3430','#ffffff');
   // Sapporo observatory at (36,1520): 5m dome on Okadayama hill
   lmBox(14,8,14,36,4,1520,0xb8c0c8,0.95);
@@ -8437,7 +8437,7 @@ function loveFacade(id,f){
   // boat house on the west shore
   var bhTex=facadeTex(26,8,'#cbb99a','rgba(52,64,80,0.92)',6,1,0.3);
   texBox(26,8,16,72,4,1436,bhTex,0x5a4a38);
-  lmBox(29,1.2,19,72,8.6,1436,0xdfe7ef,0.92);
+  lmBox(26,1.2,16,72,8.6,1436,0xdfe7ef,0.92);
   var bhS=gridP(72,1436,0,8.5);signPlane(L3('ボートハウス','BOAT HOUSE'),24,4.5,bhS[0],6,bhS[1],0.184,'#4a3c2c','#ffffff');
   // Kamokamo River along the east side, frozen, with two small bridges
   var river=new THREE.Mesh(new THREE.PlaneGeometry(30,640),
