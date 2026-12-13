@@ -9462,7 +9462,40 @@ function buildJrConcourse(grp0,direct){
  box(0.3,H,-911.4-Z0,XE,H/2,(Z0-911.4)/2,wall,7);         // east, north of the gates
  box(0.3,H-2.7,13,XE,2.7+(H-2.7)/2,-904.9,wall,7);        // over the gate line
  box(X1-70,HA,0.3,(70+X1)/2,HA/2,ZH,wall,7);            // atrium north side
- box(0.3,HA,Z1-ZH,X1,HA/2,(ZH+Z1)/2,wall,7);            // atrium east end
+ if(direct){ // East Mall end: hotel entrance opening, not a blank wall
+  box(0.3,HA,-883.5-ZH,X1,HA/2,(ZH-883.5)/2,wall,7);
+  box(0.3,HA,Z1+874.5,X1,HA/2,(Z1-874.5)/2,wall,7);
+  box(0.3,HA-4.4,9,X1,4.4+(HA-4.4)/2,-879,wall,7);      // header over the opening
+  // lit lobby behind the glass doors
+  plane(10,9,X1+5,0.06,-879,-Math.PI/2,0,floorTex(2,2),0.98).renderOrder=6;
+  plane(9,4.4,X1+10,2.2,-879,0,-Math.PI/2,canvasTex(512,256,function(g){
+   var gr=g.createLinearGradient(0,0,0,256);gr.addColorStop(0,'#f7e3ba');gr.addColorStop(1,'#c9a06a');
+   g.fillStyle=gr;g.fillRect(0,0,512,256);
+   g.fillStyle='rgba(90,64,38,0.85)';g.fillRect(156,150,200,106);       // front desk
+   g.fillStyle='#fff3d0';[70,256,442].forEach(function(x){g.beginPath();g.arc(x,58,26,0,7);g.fill();});
+   g.fillStyle='rgba(70,50,30,0.55)';for(var i=0;i<=8;i++)g.fillRect(i*64,0,3,256);}),0.98);
+  box(10,4.4,0.3,X1+5,2.2,-883.5,M(0xe8dcc4,0.97),7);
+  box(10,4.4,0.3,X1+5,2.2,-874.5,M(0xe8dcc4,0.97),7);
+  box(10,0.3,9,X1+5,4.55,-879,M(0xf3ead6,0.97),7);
+  // black hanging sign in the East Mall corridor (official access photos)
+  plane(6,0.85,94,4.6,-879,0,-Math.PI/2,sign(6,'#141414','#f4ecd8',L3('東モール','東商場'),'East Mall','→'));
+  // small lit shopfront on the right inside the entrance (no shop name)
+  plane(6,2.8,X1+5,1.5,-874.3,0,Math.PI,canvasTex(256,128,function(g){
+   var gr=g.createLinearGradient(0,0,0,128);gr.addColorStop(0,'#fdf3da');gr.addColorStop(1,'#e6cf9f');
+   g.fillStyle=gr;g.fillRect(0,0,256,128);
+   var cols=['#b3121a','#2e5a44','#c98a2e','#33505e'];
+   for(var sh=0;sh<3;sh++){g.fillStyle='rgba(110,84,54,0.55)';g.fillRect(8,44+sh*34,240,5);
+    for(var it=0;it<10;it++){g.globalAlpha=0.6;g.fillStyle=cols[(it+sh)%4];
+     g.fillRect(14+it*24,20+sh*34,16,22);g.globalAlpha=1;}}}),0.92);
+  // glass doors with frames, centre pair open
+  [-882.4,-880.2,-877.8,-875.6].forEach(function(z){
+   plane(2.0,3.6,X1,1.8,z,0,-Math.PI/2,canvasTex(128,256,function(g){
+    g.fillStyle='rgba(205,228,238,0.42)';g.fillRect(0,0,128,256);
+    g.fillStyle='rgba(255,255,255,0.35)';g.beginPath();
+    g.moveTo(20,256);g.lineTo(80,0);g.lineTo(105,0);g.lineTo(45,256);g.closePath();g.fill();
+    g.fillStyle='rgba(60,58,54,0.95)';g.fillRect(0,0,128,7);g.fillRect(0,249,128,7);
+    g.fillRect(0,0,7,256);g.fillRect(121,0,7,256);g.fillRect(58,108,5,52);}),0.75);});
+ }else box(0.3,HA,Z1-ZH,X1,HA/2,(ZH+Z1)/2,wall,7);      // atrium east end
  box(XE-X0,HA-H,0.4,(X0+XE)/2,(H+HA)/2,ZH,wall,7);       // bulkhead where the strip meets the atrium
  // the West Gates from the concourse side: silver machines, departure boards above
  var gS=M(0xc7ccd2),gG=M(0x1f5a45);
@@ -9485,8 +9518,8 @@ function buildJrConcourse(grp0,direct){
  plane(7,0.6,X0+0.2,4.3,-913,0,Math.PI/2,sign(7,'#ffffff','#202020',L3('西口方面','西口方向'),'West Exit'));
  shop(X0+0.2,-903,Math.PI/2,6,'#5a5148','#fff4dc','','');
  shop(X0+0.2,-876,Math.PI/2,7,'#141414','#ffffff','','');
- plane(8,0.8,X1-0.2,4.6,-879,0,-Math.PI/2,sign(8,'#ffffff','#1d1d1d','',''));
- if(direct)plane(11,1.1,X1-0.25,3.4,-879,0,-Math.PI/2,sign(11,'#2a2622','#f4ecd8',L3('JRタワーホテル日航札幌 入口','JR Tower Hotel Nikko 入口'),'East Mall'));
+ if(!direct)plane(8,0.8,X1-0.2,4.6,-879,0,-Math.PI/2,sign(8,'#ffffff','#1d1d1d','',''));
+ if(direct)plane(9,1.0,X1-0.25,4.95,-879,0,-Math.PI/2,sign(9,'#2a2622','#f4ecd8',L3('JRタワーホテル日航札幌 入口','JR Tower Hotel Nikko 入口'),'East Mall'));
  // north end: exit doors and the ticket / tourist offices
  box(8,3.2,0.1,52,1.6,Z0+0.2,M(0xdff0ff,0.4),8);
  plane(7,0.9,52,4.2,Z0+0.3,0,0,sign(7,'#f2d21b','#1d1d1d',L3('北口','北口'),'North Exit'));
