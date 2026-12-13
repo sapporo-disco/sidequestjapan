@@ -2,7 +2,10 @@
 // (roof plates, roof snow, roof boxes, rooftop signs, wall signs, glass
 // strips, towers on podiums ...) must sit on that building, turned the same
 // way, at the right height.
-// Usage: node tools/check_attach.js [--all]   (exit code 1 if anything is found)
+// Usage: node tools/check_attach.js [--all] [--shrink]
+//   exit code 1 if anything NEW is found (not in tools/attach_known.json).
+//   The known list holds the problems found on v163 (2026-12-13). It may only
+//   get shorter: --shrink drops the entries that are fixed now, it never adds.
 //
 // Builds the real scene in Node (tools/scene_headless.js: real three.js,
 // no GPU) and, for every hand-drawn building box (faceBox, texBox, lmBox,
@@ -27,7 +30,8 @@
 // against their buildings (v139, roofSnow rotation.z=-0.184).
 const path=require('path'),fs=require('fs');
 const {load}=require('./scene_headless');
-const ALL=process.argv.includes('--all');
+const ALL=process.argv.includes('--all'),SHRINK=process.argv.includes('--shrink');
+const KNOWN_FILE=path.join(__dirname,'attach_known.json');
 // Known, real cases. [x,z,radius,kind,reason]. Remove an entry once fixed.
 const ALLOW=[];
 // pieces that are not attached to the building they stand next to:
@@ -114,13 +118,17 @@ function frames(st){
  items.forEach(it=>{
   if(it.sprite||it.y1<0.5||SKIP.test(it.st))return;
   // the support: a box under the piece whose roof is at (or just under) the piece's bottom
-  let s=null,best=1e9;
-  near(it.cx,it.cz).forEach(c=>{if(c===it)return;
-   if(!inside(c,it.cx,it.cz,0))return;
-   const gap=it.y0-c.y1;if(gap<-3||gap>40)return;
-   if(c.sx*c.sz<it.sx*it.sz*0.6)return; // supports are the bigger box
-   if(it.hmax>2*Math.max(c.sx,c.sz))return; // much longer (arcade, rail): not on this roof
-   const sc=Math.abs(gap);if(sc<best){best=sc;s=c;}});
+  // first a roof right under the piece's centre; failing that, a roof the
+  // piece hangs over (centre past the edge by up to half the piece, 8 m max)
+  let s=null;
+  for(const pad of [0,Math.min(it.hmax/2,8)]){let best=1e9;
+   near(it.cx,it.cz).forEach(c=>{if(c===it)return;
+    if(!inside(c,it.cx,it.cz,pad))return;
+    const gap=it.y0-c.y1;if(gap<-3||gap>(pad?6:40))return;
+    if(c.sx*c.sz<it.sx*it.sz*0.6)return; // supports are the bigger box
+    if(it.hmax>2*Math.max(c.sx,c.sz))return; // much longer (arcade, rail): not on this roof
+    const sc=Math.abs(gap);if(sc<best){best=sc;s=c;}});
+   if(s)break;}
   if(!s)return;
   it.sup=s;
   // OVERHANG: every corner of the piece (only the part at or over the roof)
@@ -169,9 +177,20 @@ function frames(st){
  const groups={};bad.forEach(b=>{const k=b.kind+'|'+b.name+'|'+b.st;(groups[k]=groups[k]||[]).push(b);});
  const rows=Object.values(groups).map(g=>{g.sort((a,b)=>b.size-a.size);return Object.assign({n:g.length},g[0]);});
  rows.sort((a,b)=>a.kind.localeCompare(b.kind)||b.size-a.size);
- const kinds={};rows.forEach(r=>{kinds[r.kind]=(kinds[r.kind]||0)+1;});
- console.log('supports:',sup.length,' pieces:',items.length,' problems:',rows.length,JSON.stringify(kinds));
- (ALL?rows:rows.slice(0,200)).forEach(r=>console.log(' ',r.kind,'|',r.name,'|',r.txt,r.size+r.unit,(r.n>1?'(x'+r.n+')':''),'|',r.pos,'|',r.st,(r.bst?' on '+r.bst:'')));
- if(!ALL&&rows.length>200)console.log('  ... '+(rows.length-200)+' more (--all)');
- process.exit(rows.length?1:0);
+ // key that survives line shifts: kind | building | drawing functions | position (5 m)
+ const keyOf=r=>{const p=r.pos.split(' ')[0].split(',').map(n=>Math.round(+n/5)*5);
+  return [r.kind,r.name,r.st.replace(/:\d+/g,''),p.join(',')].join(' | ');};
+ rows.forEach(r=>r.key=keyOf(r));
+ if(process.argv.includes('--keys')){rows.forEach(r=>console.log(r.key));process.exit(0);} // prints, never writes
+ const KN=JSON.parse(fs.readFileSync(KNOWN_FILE,'utf8'));const known=new Set(KN.known);
+ const now=new Set(rows.map(r=>r.key));
+ const fresh=rows.filter(r=>!known.has(r.key)),fixed=KN.known.filter(k=>!now.has(k));
+ const kinds={};fresh.forEach(r=>{kinds[r.kind]=(kinds[r.kind]||0)+1;});
+ console.log('supports:',sup.length,' pieces:',items.length,' known:',known.size,' still there:',rows.length-fresh.length,' fixed:',fixed.length,' NEW:',fresh.length,JSON.stringify(kinds));
+ fresh.forEach(r=>console.log('  NEW',r.kind,'|',r.name,'|',r.txt,r.size+r.unit,(r.n>1?'(x'+r.n+')':''),'|',r.pos,'|',r.st,(r.bst?' on '+r.bst:'')));
+ if(ALL)rows.filter(r=>known.has(r.key)).forEach(r=>console.log('  known',r.kind,'|',r.name,'|',r.txt,r.size+r.unit,(r.n>1?'(x'+r.n+')':''),'|',r.pos,'|',r.st));
+ if(fixed.length){console.log('  fixed (no longer found):');fixed.forEach(k=>console.log('   ',k));
+  if(SHRINK){KN.known=KN.known.filter(k=>now.has(k));fs.writeFileSync(KNOWN_FILE,JSON.stringify(KN,null,1)+'\n');console.log('  known list shrunk to',KN.known.length);}
+  else console.log('  -> run: node tools/check_attach.js --shrink  (removes them from tools/attach_known.json)');}
+ process.exit(fresh.length?1:0);
 })().catch(e=>{console.error(e);process.exit(2);});

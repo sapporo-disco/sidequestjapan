@@ -8,6 +8,13 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      # 公開前の検査（道路・出口・重なり・屋上/壁の付属物）。1つでも失敗したら公開しない。
+      # check_attach は tools/attach_known.json（既知の一覧）に無い新しいずれだけで失敗する。
+      - name: Checks before publish
+        run: node tools/check_all.js
       - name: Deploy
         uses: cloudflare/wrangler-action@v3
         with:
