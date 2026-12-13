@@ -3287,18 +3287,37 @@ function loveFacadeTex(st,fw,fh,front){
    while(g.measureText(st.sign[2]).width>512*0.52&&fs>12){fs-=2;g.font='700 '+fs+'px sans-serif';}
    g.fillText(st.sign[2],256,512*0.82);}
  });}
+// Long edges of a registry outline (world coords): midpoint, length,
+// plane rotation along the edge, outward normal. Facades/signs on
+// non-rectangular buildings follow these instead of the bbox.
+function outlineEdges(f,minLen){
+ var out=[];
+ (f.parts||[]).forEach(function(pt){
+  var poly=pt.poly,cx=0,cz=0;
+  poly.forEach(function(q){cx+=q[0];cz+=q[1];});
+  cx/=poly.length;cz/=poly.length;
+  for(var i=0;i<poly.length;i++){
+   var a=poly[i],b=poly[(i+1)%poly.length];
+   var dx=b[0]-a[0],dz=b[1]-a[1],len=Math.hypot(dx,dz);
+   if(len<(minLen||8))continue;
+   var mx=(a[0]+b[0])/2,mz=(a[1]+b[1])/2;
+   var nx=dz/len,nz=-dx/len;
+   if((mx-cx)*nx+(mz-cz)*nz<0){nx=-nx;nz=-nz;}
+   out.push({mx:mx,mz:mz,len:len,ry:Math.atan2(-dz,dx),nx:nx,nz:nz,h:pt.h||f.h});}});
+ return out;}
 function loveFacade(id,f){
  var st=LOVE_FACADE[id];if(!st)return;
- var faces=[ // [local x, local z, plane width, rotation offset, front?]
-  [0,f.d/2+0.18,f.w,0,true],[0,-f.d/2-0.18,f.w,Math.PI,false],
-  [f.w/2+0.18,0,f.d,Math.PI/2,false],[-f.w/2-0.18,0,f.d,-Math.PI/2,false]];
- faces.forEach(function(fc){
-  var p=lmP(f,fc[0],fc[1]);
-  texPlane(loveFacadeTex(st,fc[2],f.h,fc[4]),fc[2],f.h,p[0],f.h/2,p[1],f.rot+fc[3]);});
- var sp=lmP(f,0,f.d/2-1);
- signPlane(st.sign[2],Math.max(9,Math.min(f.w+6,32)),3.4,sp[0],f.h+2.2,sp[1],f.rot,st.sign[0],st.sign[1]);
- [-1,1].forEach(function(sg){var pp=lmP(f,sg*Math.max(3,f.w/2-2),f.d/2-1);
-  lmBox(0.5,3.6,0.5,pp[0],f.h+0.6,pp[1],0x3a3f45,0.97);});}
+ var edges=outlineEdges(f,8);
+ if(!edges.length)edges=[{mx:f.cx,mz:f.cz+f.d/2,len:f.w,ry:-f.rot,nx:0,nz:1,h:f.h}];
+ var front=edges.reduce(function(a,e){return e.mz>a.mz?e:a;},edges[0]);
+ // loveRimaLuxe sits inside the oriental hotel block; wall planes
+ // there would be buried in that box, so it keeps only the roof sign.
+ if(id!=='loveRimaLuxe')edges.forEach(function(e){
+  texPlane(loveFacadeTex(st,e.len,e.h,e===front),e.len,e.h,
+   e.mx+e.nx*0.18,e.h/2,e.mz+e.nz*0.18,e.ry);});
+ var sw=Math.max(9,Math.min(front.len,32));
+ signPlane(st.sign[2],sw,3.4,front.mx-front.nx*1.2,f.h+2.2,front.mz-front.nz*1.2,
+  front.ry,st.sign[0],st.sign[1]);}
 (function builtBlocks(){
  Object.keys(LM_BUILT).forEach(function(id){var f=LM_BUILT[id];if(f.model!=='block')return;
   f.parts.forEach(function(pt){
@@ -3344,10 +3363,24 @@ function loveFacade(id,f){
   if(id.indexOf('drug')!==0||/^drug\w+UG/.test(id))return;
   var f=LM_BUILT[id],key=Object.keys(chain).filter(function(k){return id.indexOf(k)===0;})[0];
   if(!key)return;
-  var sp=lmP(f,0,f.d/2+0.3);
   var fg={drugSatudoraMinami11:'#174ea6',drugMatsukiyoTanukiPart2:'#ffd400'}[id]||chain[key][1];
-  signPlane(chain[key][0],Math.max(12,Math.min(f.w*0.8,24)),3.2,sp[0],
-   Math.min(10,Math.max(5,f.h-2)),sp[1],f.rot,f.color||'#333a40',fg);});})();
+  // Only the hosts whose bbox south face was off the outline wall
+  // (check_attach) get the sign on the street-facing outline edge;
+  // the rest already sit right on the bbox face.
+  var EDGE={drugSatudoraSusukino:1,drugSatudoraTanuki5:1,drugKokuminTanuki5:1,
+   drugTsuruhaKita6:1,drugTsuruhaTanuki5:1,drugTsuruhaMinami8:1,
+   drugMatsukiyoTanukiPart2:1};
+  var y=Math.min(10,Math.max(5,f.h-2));
+  if(!EDGE[id]){
+   var sp=lmP(f,0,f.d/2+0.3);
+   signPlane(chain[key][0],Math.max(12,Math.min(f.w*0.8,24)),3.2,sp[0],y,sp[1],
+    f.rot,f.color||'#333a40',fg);return;}
+  var edges=outlineEdges(f,8).filter(function(e){return e.nz>0.3;});
+  if(!edges.length)edges=outlineEdges(f,8);
+  if(!edges.length)return;
+  var e=edges.reduce(function(a,x){return x.mz>a.mz?x:a;},edges[0]);
+  signPlane(chain[key][0],Math.max(8,Math.min(e.len*0.8,24)),3.2,
+   e.mx+e.nx*0.3,y,e.mz+e.nz*0.3,e.ry,f.color||'#333a40',fg);});})();
 // Kaikatsu CLUB signs on the host buildings' south faces
 // (label positions in FACILITY_LABELS; tenants, no second building).
 [[44,20,193,'快活CLUB 狸小路店'],[303,20,145,'快活CLUB 狸小路2号店'],
