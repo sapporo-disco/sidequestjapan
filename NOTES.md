@@ -38,8 +38,14 @@
   - v163（2026-12-13）に既にあった169件は既知の一覧 `tools/attach_known.json` に入っている。`NEW` が1件でも出たら失敗（終了コード1）。
   - 既知の一覧は減らすだけ。直して `fixed` に出たら `node tools/check_attach.js --shrink` で消す。手で足さない・作り直さない。
   - `NEW` の行には建物名・ずれの大きさ・位置・描いたコード（関数名:行）が出る。`--all` で既知の分も出る。
-- 公開前は `node tools/check_all.js`（4つ全部、約30秒）。GitHub Actions の公開（deploy.yml）も同じものを回し、失敗したら公開しない。
-- 付属物を置くときは建物と同じ向き（gridP / lmP で建物の中の位置、回転は建物と同じ 0.184）にする。世界のx・zに数字を足して置かない。
+- 公開前は `node tools/check_all.js`（4つの検査＋付け関数のテスト、約45秒）。GitHub Actions の公開（deploy.yml）も同じものを回し、失敗したら公開しない。
+- 付属物（看板・屋根の板・屋上の箱・ピン）は **付け関数** で置く（underground.js、lmP のすぐ下）。世界のx・zや角度を手で打たない。
+  `var b=BLD('parco');`（台帳の建物）か `BLD({cx,cz,w,d,h})`（faceBox等で描いた箱）→ `wallSign(b,'S',横,高さ,幅,高さ,tex)`・
+  `wallText(b,'E',横,高さ,幅,高さ,文字,地色,字色)`・`roofPlate(b,tex)`・`roofBox(b,lx,lz,w,h,d,色)`・`roofSign(b,lx,lz,w,h,文字,地色,字色,'S')`・
+  `bAt(b,lx,lz)`（建物の中の点→世界）・`bTop(b)`（屋根の中心、ピン・ラベル用）。面は 'S' 'N' 'E' 'W'、lx は東が＋、lz は南が＋。
+  建物の向き・位置を自動で受け継ぐので、ずれない。角度は定数 `GRID_ROT`（=0.184）。新しく書くコードで 0.184 を打たない。
+- 建物を触る前に `node tools/find_building.js 三越`：台帳の中心・大きさ・高さ・向き、BLD の書き方、描いているコードの行、既知のずれが出る。
+- check_attach の行の下に「案:」（回転に +0.184 を足す、内側へ何m 等）が出る。10.5度は「建物の0.184の入れ忘れ」。
 - 地下で歩ける範囲（色の帯・駅の箱・立て坑・出口への枝）は普段の画面では出さない。「断面で見る」の時と、
   左上の「地下で歩ける範囲を見る ▾」を開いた時だけ出る（rangeShow / rangeFade）。地上の出口の丸は出したまま。
 
@@ -68,6 +74,10 @@
 - 道具の中身：`tools/ground_data.js`（PLATEAU・OSM・車道の読み込み）、`tools/build_landmarks.js`。
 ---
 ここから下が記録（新しいものが上）
+
+## 2026-12-13 Museの作業用の道具（Claude、見た目は変えていない）
+- underground.js に付け関数（BLD・bAt・bFace・wallSign・wallText・roofPlate・roofBox・roofSign・bTop）と定数 GRID_ROT を追加。まだどこからも呼んでいないので画面は変わらない。tools/test_attach_helpers.js で4棟×4面＋屋上に置いて check_attach の新規0件、手打ちの看板は捕まることを確認。
+- tools/find_building.js（建物を名前で調べる）、check_attach の「案:」（直し方の候補）を追加。check_all に付け関数のテストを追加。
 
 ## 2026-12-13 検査ツール check_attach.js 追加・公開前の検査をActionsに（Claude、表示は変えていない）
 - deploy.yml：公開の前に `node tools/check_all.js` を回す。1つでも失敗したら公開しない。

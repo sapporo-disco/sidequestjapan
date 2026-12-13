@@ -2,10 +2,11 @@
 // Usage: node tools/check_all.js   (exit code 1 if any check finds something)
 // check_ground (buildings on roads), check_underground (exits vs roads),
 // check_overlap (doubles, roads, labels, roofs, shells ...),
-// check_attach (roof / wall pieces off, turned or floating on their building).
+// check_attach (roof / wall pieces off, turned or floating on their building),
+// test_attach_helpers (BLD / wallSign / roofBox ... still put pieces right).
 const cp=require('child_process'),path=require('path');
 let bad=0;
-for(const t of ['check_ground','check_underground','check_overlap','check_attach']){
+for(const t of ['check_ground','check_underground','check_overlap','check_attach','test_attach_helpers']){
  console.log('== '+t);
  const r=cp.spawnSync('node',[path.join(__dirname,t+'.js')],{stdio:'inherit'});
  if(r.status!==0){console.log('!! '+t+' failed ('+r.status+')');bad++;}}

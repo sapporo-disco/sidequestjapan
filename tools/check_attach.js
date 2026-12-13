@@ -51,6 +51,10 @@ function frames(st){
  // yaw of a horizontal direction, folded to [0,90)
  const fold=a=>{a=deg(a)%90;if(a<0)a+=90;return a;};
  const turnDiff=(a,b)=>{let d=Math.abs(fold(a)-fold(b));return Math.min(d,90-d);};
+ // how much to add to the piece's turn (rotation.y) to line it up, in (-45,45] degrees
+ const turnAdd=(piece,bld)=>{let d=fold(bld)-fold(piece);if(d>45)d-=90;if(d<=-45)d+=90;return d;};
+ const turnHint=(piece,bld)=>{const d=turnAdd(piece,bld),r=d*Math.PI/180;
+  return '案: 回転に '+(r>=0?'+':'')+r.toFixed(3)+' を足す（'+d.toFixed(1)+'度'+(Math.abs(Math.abs(r)-0.184)<0.004?'＝建物の0.184を入れ忘れ':'')+'）。wallSign/roofSign を使えば自動';};
  const items=[];
  function add(o,mw,st){
   const g=o.geometry;if(!g||!g.attributes||!g.attributes.position)return;
@@ -110,10 +114,11 @@ function frames(st){
  F.DESTS.forEach(d=>names.push([d.pos[0],d.pos[1],d.name||d.id,40]));
  function nameAt(x,z){let b=null,bd=1e9;names.forEach(n=>{const d=Math.hypot(n[0]-x,n[1]-z);if(d<n[3]&&d<bd){bd=d;b=n[2];}});return b||'(名前なし)';}
  const bad=[];
+ let HINT='';
  function flag(kind,it,s,size,unit,txt){
   const x=it.cx,z=it.cz;
   if(ALLOW.some(a=>a[3]===kind&&Math.hypot(a[0]-x,a[1]-z)<a[2]))return;
-  bad.push({kind,name:nameAt(s?s.mx:x,s?s.mz:z),size:+size.toFixed(1),unit,pos:Math.round(x)+','+Math.round(z)+' y'+it.y0.toFixed(1),txt,st:it.st,bst:s?s.st:''});}
+  bad.push({kind,name:nameAt(s?s.mx:x,s?s.mz:z),size:+size.toFixed(1),unit,pos:Math.round(x)+','+Math.round(z)+' y'+it.y0.toFixed(1),txt,st:it.st,bst:s?s.st:'',hint:HINT});HINT='';}
  // ---------- roof pieces ----------
  items.forEach(it=>{
   if(it.sprite||it.y1<0.5||SKIP.test(it.st))return;
@@ -133,13 +138,13 @@ function frames(st){
   it.sup=s;
   // OVERHANG: every corner of the piece (only the part at or over the roof)
   let over=0;it.pts.forEach(p=>{if(p[1]<s.y1-0.5)return;const l=loc(s,p[0],p[2]);over=Math.max(over,Math.abs(l[0])-s.hw,Math.abs(l[1])-s.hd);});
-  if(over>TOL.over)flag('OVERHANG',it,s,over,'m',it.t+' '+it.sx.toFixed(0)+'x'+it.sz.toFixed(0)+' が屋根の端から');
+  if(over>TOL.over){HINT='案: 屋根の内側へ'+over.toFixed(1)+'m 寄せるか縮める。向きのずれ(TURN)が同じ物にあれば先にそれを直す。roofPlate/roofBox を使えば自動';flag('OVERHANG',it,s,over,'m',it.t+' '+it.sx.toFixed(0)+'x'+it.sz.toFixed(0)+' が屋根の端から');}
   // TURN
   if(it.yaw!==null&&it.hmax>=4&&it.flat!=='v'){
    const sy=Math.atan2(-s.ax[2],s.ax[0]);const d=turnDiff(it.yaw,sy);
-   if(d>TOL.turn)flag('TURN',it,s,d,'度',it.t+' '+it.hmax.toFixed(0)+'m が建物の向きから');}
+   if(d>TOL.turn){HINT=turnHint(it.yaw,sy);flag('TURN',it,s,d,'度',it.t+' '+it.hmax.toFixed(0)+'m が建物の向きから');}}
   if(it.flat==='v'&&it.yaw!==null&&it.hmax>=4){const sy=Math.atan2(-s.ax[2],s.ax[0]);const d=turnDiff(it.yaw,sy);
-   if(d>TOL.turn)flag('TURN',it,s,d,'度','屋上の看板 '+it.hmax.toFixed(0)+'m が建物の向きから');}
+   if(d>TOL.turn){HINT=turnHint(it.yaw,sy);flag('TURN',it,s,d,'度','屋上の看板 '+it.hmax.toFixed(0)+'m が建物の向きから');}}
   // FLICKER
   if(it.flat==='h'&&Math.abs(it.y0-s.y1)<TOL.flick)flag('FLICKER',it,s,Math.abs(it.y0-s.y1),'m','平らな板が屋根と同じ高さ（差）');
  });
@@ -151,7 +156,7 @@ function frames(st){
   const held=items.some(o=>{if(o===it||o.y1<it.y0-0.5||o.y0>=it.y0)return false;
    const pad=it.flat==='v'?Math.max(1,it.hmax/2):0.5;
    return bx>=o.x0-pad&&bx<=o.x1+pad&&bz>=o.z0-pad&&bz<=o.z1+pad;});
-  if(!held)flag('FLOAT',it,s,gap,'m',it.t+' '+it.hmax.toFixed(0)+'m が屋根から浮いている');});
+  if(!held){HINT='案: '+gap.toFixed(1)+'m 下げて屋根に載せるか、下に支え（柱・台）を置く';flag('FLOAT',it,s,gap,'m',it.t+' '+it.hmax.toFixed(0)+'m が屋根から浮いている');}});
  // ---------- wall pieces: vertical planes / thin boxes on the side of a building ----------
  items.forEach(it=>{
   if(it.sup||it.flat!=='v'||it.hmax<2||it.y1<1||it.sprite||SKIP.test(it.st))return;
@@ -168,11 +173,12 @@ function frames(st){
    else{d=Math.abs(l[1])-c.hd;e=Math.abs(l[0])+it.hmax/2-c.hw;}
    if(Math.abs(d)<bestD){bestD=Math.abs(d);s=c;dist=d;edge=e;}});
   if(!s)return;
+  if(dist>=TOL.gapOut||dist<=-TOL.gapIn)HINT='案: 壁の面から0.15m外へ（今 '+(dist>=0?'+':'')+dist.toFixed(1)+'m）。wallSign/wallText を使えば自動';
   if(dist>=TOL.gapOut)flag('WALLGAP',it,s,dist,'m','壁の看板・ガラス '+it.hmax.toFixed(0)+'m が壁から浮いている');
   else if(dist<=-TOL.gapIn)flag('WALLGAP',it,s,-dist,'m','壁の看板・ガラス '+it.hmax.toFixed(0)+'m が壁に埋まっている');
-  if(edge>TOL.edge)flag('WALLEDGE',it,s,edge,'m','壁の看板・ガラス '+it.hmax.toFixed(0)+'m が壁の角から');
+  if(edge>TOL.edge){HINT='案: 幅を'+edge.toFixed(1)+'m 縮めるか、壁の中ほどへ寄せる';flag('WALLEDGE',it,s,edge,'m','壁の看板・ガラス '+it.hmax.toFixed(0)+'m が壁の角から');}
   const sy=Math.atan2(-s.ax[2],s.ax[0]);const d=turnDiff(it.yaw,sy);
-  if(d>TOL.turn)flag('TURN',it,s,d,'度','壁の看板・ガラス '+it.hmax.toFixed(0)+'m が壁の向きから');});
+  if(d>TOL.turn){HINT=turnHint(it.yaw,sy);flag('TURN',it,s,d,'度','壁の看板・ガラス '+it.hmax.toFixed(0)+'m が壁の向きから');}});
  // ---------- report: one line per building + kind + drawing code ----------
  const groups={};bad.forEach(b=>{const k=b.kind+'|'+b.name+'|'+b.st;(groups[k]=groups[k]||[]).push(b);});
  const rows=Object.values(groups).map(g=>{g.sort((a,b)=>b.size-a.size);return Object.assign({n:g.length},g[0]);});
@@ -187,8 +193,8 @@ function frames(st){
  const fresh=rows.filter(r=>!known.has(r.key)),fixed=KN.known.filter(k=>!now.has(k));
  const kinds={};fresh.forEach(r=>{kinds[r.kind]=(kinds[r.kind]||0)+1;});
  console.log('supports:',sup.length,' pieces:',items.length,' known:',known.size,' still there:',rows.length-fresh.length,' fixed:',fixed.length,' NEW:',fresh.length,JSON.stringify(kinds));
- fresh.forEach(r=>console.log('  NEW',r.kind,'|',r.name,'|',r.txt,r.size+r.unit,(r.n>1?'(x'+r.n+')':''),'|',r.pos,'|',r.st,(r.bst?' on '+r.bst:'')));
- if(ALL)rows.filter(r=>known.has(r.key)).forEach(r=>console.log('  known',r.kind,'|',r.name,'|',r.txt,r.size+r.unit,(r.n>1?'(x'+r.n+')':''),'|',r.pos,'|',r.st));
+ fresh.forEach(r=>console.log('  NEW',r.kind,'|',r.name,'|',r.txt,r.size+r.unit,(r.n>1?'(x'+r.n+')':''),'|',r.pos,'|',r.st,(r.bst?' on '+r.bst:''),'\n      '+r.hint));
+ if(ALL)rows.filter(r=>known.has(r.key)).forEach(r=>console.log('  known',r.kind,'|',r.name,'|',r.txt,r.size+r.unit,(r.n>1?'(x'+r.n+')':''),'|',r.pos,'|',r.st,'\n      '+r.hint));
  if(fixed.length){console.log('  fixed (no longer found):');fixed.forEach(k=>console.log('   ',k));
   if(SHRINK){KN.known=KN.known.filter(k=>now.has(k));fs.writeFileSync(KNOWN_FILE,JSON.stringify(KN,null,1)+'\n');console.log('  known list shrunk to',KN.known.length);}
   else console.log('  -> run: node tools/check_attach.js --shrink  (removes them from tools/attach_known.json)');}

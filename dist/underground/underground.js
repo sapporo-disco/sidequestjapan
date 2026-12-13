@@ -3182,6 +3182,52 @@ function LM(id){var f=LM_BUILT[id];if(!f)throw new Error('landmark "'+id+'" is n
 // point on a built landmark: lx east-west, lz north-south of its centre,
 // turned with the building
 function lmP(f,lx,lz){var c=Math.cos(f.rot),s=Math.sin(f.rot);return[f.cx+c*lx+s*lz,f.cz-s*lx+c*lz];}
+// ==== Attach helpers (2026-12-13, Claude) ====
+// Put things ON a building without typing world x/z or angles: the piece
+// takes the building's centre and turn, so it cannot be turned or shifted
+// against it (the cause of the roof snow / sign drifts found by
+// tools/check_attach.js). Nothing calls these yet; new code should.
+//   var b=BLD('parco');            // registry building (tools/landmarks.json)
+//   var b=BLD({cx:..,cz:..,w:..,d:..,h:..}); // a box drawn with faceBox/texBox/lmBox
+//   bAt(b,lx,lz) -> [x,z]   lx along the width (east +), lz along the depth (south +)
+//   wallSign(b,'S',along,y,w,h,tex)    picture on a wall ('S','N','E','W'), 0.15 m out
+//   wallText(b,'S',along,y,w,h,text,bg,fg)   text board on a wall
+//   roofPlate(b,tex,inset)            flat plate the size of the roof (snow, deck)
+//   roofBox(b,lx,lz,w,h,d,color)      box standing on the roof
+//   roofSign(b,lx,lz,w,h,text,bg,fg,face)  board on a pole on the roof, facing 'S' etc
+//   bTop(b) -> {x,y,z}                centre of the roof (pins, labels)
+// along: for 'S'/'N' it is lx, for 'E'/'W' it is lz.
+var GRID_ROT=0.184; // the street grid: faceBox, texBox, lmBox and lmBoxMesh all turn by this
+var FACE_RY={S:0,N:Math.PI,E:Math.PI/2,W:-Math.PI/2};
+function BLD(src){
+ var f=typeof src==='string'?LM(src):src;
+ // hand models are drawn with faceBox/texBox/lmBox (GRID_ROT); registry
+ // "block" models are drawn from their outline at the outline's own turn
+ var rot=(typeof src==='string'&&f.model!=='hand')?f.rot:(src.rot!==undefined&&typeof src!=='string'?src.rot:GRID_ROT);
+ return{cx:f.cx,cz:f.cz,w:f.w,d:f.d,h:f.h,rot:rot,y0:(typeof src!=='string'&&src.y0)||0};}
+function bAt(b,lx,lz){var c=Math.cos(b.rot),s=Math.sin(b.rot);return[b.cx+c*lx+s*lz,b.cz-s*lx+c*lz];}
+function bFace(b,face,along,out){
+ var o=out===undefined?0.15:out,lx,lz;
+ if(face==='S'){lx=along;lz=b.d/2+o;}else if(face==='N'){lx=along;lz=-b.d/2-o;}
+ else if(face==='E'){lx=b.w/2+o;lz=along;}else if(face==='W'){lx=-b.w/2-o;lz=along;}
+ else throw new Error('face must be S, N, E or W: '+face);
+ var p=bAt(b,lx,lz);return{x:p[0],z:p[1],ry:b.rot+FACE_RY[face]};}
+function bTop(b){return{x:b.cx,y:b.y0+b.h,z:b.cz};}
+function wallSign(b,face,along,y,w,h,tex){var p=bFace(b,face,along);return texPlane(tex,w,h,p.x,y,p.z,p.ry);}
+function wallText(b,face,along,y,w,h,text,bg,fg){var p=bFace(b,face,along);return signPlane(text,w,h,p.x,y,p.z,p.ry,bg,fg);}
+function roofPlate(b,tex,inset){
+ var i=inset===undefined?0.5:inset;
+ var m=new THREE.Mesh(new THREE.PlaneGeometry(b.w-2*i,b.d-2*i),
+  new THREE.MeshBasicMaterial({map:tex,transparent:true,opacity:0.98,depthWrite:true}));
+ m.rotation.set(-Math.PI/2,0,b.rot); // flat, turned like the building
+ m.position.set(b.cx,b.y0+b.h+0.15,b.cz);m.renderOrder=7;scene.add(m);return m;}
+function roofBox(b,lx,lz,w,h,d,color){
+ var p=bAt(b,lx,lz);
+ batchAdd('box',bMat(color,0.94,true),7,null,p[0],b.y0+b.h+h/2,p[1],w,h,d,0,b.rot,0);}
+function roofSign(b,lx,lz,w,h,text,bg,fg,face){
+ var p=bAt(b,lx,lz),y=b.y0+b.h;
+ roofBox(b,lx,lz,0.5,1.2,0.5,0x3a3f45);
+ return signPlane(text,w,h,p[0],y+1.2+h/2,p[1],b.rot+FACE_RY[face||'S'],bg,fg);}
 // Love-hotel facades (2026-12-11): the registry block alone was a plain
 // box, so each hotel gets facade planes on its four faces drawn from its
 // official exterior photo (wall colour, window pattern, bands, sign
