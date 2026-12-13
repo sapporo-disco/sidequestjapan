@@ -27,7 +27,28 @@ var EN_EXACT={
  'さっぽろ駅':'Sapporo Station','すすきの駅':'Susukino Station','大通駅':'Odori Station',
  '出口':'Exit','地上へ':'To street level','のりば':'Platforms','改札':'Gates',
  'チ・カ・ホ':'Chi-Ka-Ho','オーロラタウン':'Aurora Town','ポールタウン':'Pole Town',
- 'アピア':'APIA','札幌駅':'Sapporo Station','JR札幌駅':'JR Sapporo Station'};
+ 'アピア':'APIA','札幌駅':'Sapporo Station','JR札幌駅':'JR Sapporo Station',
+ 'JRタワーホテル日航札幌 入口':'JR Tower Hotel Nikko Sapporo entrance',
+ '駅直結・東改札から徒歩約3分':'Directly connected to the station, about 3 min walk from the East Gates',
+ 'チ・カ・ホ8番出口横の専用口':'Dedicated entrance beside Chi-Ka-Ho Exit 8',
+ '狸小路を西へ徒歩約6分':'About 6 min walk west along Tanukikoji',
+ 'オーロラタウンとポールタウンには、地上に出るエレベーターがありません（さっぽろ地下街公式）。':'Aurora Town and Pole Town have no elevator to street level (Sapporo Chikagai, official).',
+ '「免税あり」はサツドラ公式に書いてある店です。ほかのチェーンの免税は、お店で確認してください。':'"Tax-free" marks stores listed as tax-free on the official SATUDORA site. For other chains, please check in store.',
+ '北海道ビル':'Hokkaido Building','東急':'Tokyu','りそな銀行':'Resona Bank',
+ '大通ビッセ':'Odori BISSE','ヒューリックスクエア札幌':'Hulic Square Sapporo',
+ '札幌国際ビル・北海道林業会館':'Sapporo Kokusai Building / Hokkaido Forestry Hall',
+ '閉鎖中（2024年8月3日から）':'Closed (since 3 Aug 2024)',
+ '時計台・市役所':'Clock Tower / City Hall','札幌ノースプラザ':'Sapporo North Plaza',
+ '大同生命ビル miredo':'Daido Life Building miredo','大同生命札幌ビル miredo':'Daido Life Sapporo Building miredo',
+ '朝日生命ビル・敷島ビル':'Asahi Life Building / Shikishima Building','敷島ビル':'Shikishima Building',
+ '井門札幌ビル':'Imon Sapporo Building','北一条地下駐車場':'Kita 1-jo Underground Parking',
+ 'サンメモリアビル':'Sun Memoria Building','出口22 サンメモリアビル ↓':'Exit 22, Sun Memoria Building ↓',
+ '北3条広場・道庁':'Kita 3-jo Plaza / Hokkaido Government Office',
+ '北3条広場・赤れんが庁舎':'Kita 3-jo Plaza / Red Brick Government Building',
+ '大通ビッセ・大通公園':'Odori BISSE / Odori Park',
+ '北海道庁・D-LIFEPLACE札幌ビル':'Hokkaido Government Office / D-LIFEPLACE Sapporo Building',
+ '北4条西4丁目 伊藤・加藤共同ビル':'Kita 4-jo Nishi 4-chome, Ito-Kato Building',
+ '北4条西4丁目 伊藤ビル':'Kita 4-jo Nishi 4-chome, Ito Building'};
 var FAC_ZH={
  '三越':'三越','丸井今井':'丸井今井','狸小路商店街':'狸小路商店街','時計台':'時計台',
  'ステラプレイス':'Stellar Place','大丸':'大丸','MEGAドン・キホーテ狸小路本店':'MEGA唐吉訶德狸小路本店',
@@ -77,6 +98,17 @@ var FAC_EN={
  '快活CLUB すすきの店':'Kaikatsu CLUB Susukino','快活CLUB 札幌駅南口店':'Kaikatsu CLUB Sapporo Station South Exit',
  '日之出ビル前（大通駅）':'Hinode Building (Odori Station)'};
 var EN_PHRASES=[
+ ['通路の通行時間は現地案内','passage hours: see signs on site'],['通道通行時間以現場告示為準','passage hours: see signs on site'],
+ ['通行時間は現地案内','hours: see signs on site'],['500m美術館 照明','Sapporo Odori 500-m Underground Walkway Gallery lighting'],
+ ['500m美術館照明','Sapporo Odori 500-m Underground Walkway Gallery lighting'],
+ ['500m美術館','Sapporo Odori 500-m Underground Walkway Gallery'],
+ ['サツドラ','SATUDORA'],['ツルハドラッグ','Tsuruha Drug'],['マツモトキヨシ','Matsumoto Kiyoshi'],
+ ['コクミンドラッグ','Kokumin Drug'],['薬マツモトキヨシ','Matsumoto Kiyoshi'],
+ ['北海道','Hokkaido'],['東急百貨店','Tokyu Department Store'],['東急','Tokyu'],
+ ['改札の外のコンコース','concourse outside the gates'],['改札外のコンコース','concourse outside the gates'],
+ ['三越前','in front of Mitsukoshi'],['駅事務室前','in front of the station office'],
+ ['4プラ前','in front of 4PLA'],['北農ビル前','in front of Hokuno Building'],['グランドホテル前','in front of Sapporo Grand Hotel'],
+ ['札幌グランドホテル','Sapporo Grand Hotel'],['木漏れ日の広場','Komorebi Plaza'],['木漏れ廣場','Komorebi Plaza'],
  ['札幌駅前通地下歩行空間','Sapporo Ekimae-dori Underground Walkway'],['札幌站前通地下步行空間','Sapporo Ekimae-dori Underground Walkway'],
  ['チ・カ・ホ','Chi-Ka-Ho'],['オーロラタウン','Aurora Town'],['ポールタウン','Pole Town'],['アピア','APIA'],
  ['さっぽろ創世スクエア','Sapporo Sosei Square'],['札幌創世廣場','Sapporo Sosei Square'],
@@ -200,12 +232,13 @@ function trEn(s){
     .replace(/地下から(\d+)番出口/g,'Exit $1 from the underground walkway')
     .replace(/(\d+)・(\d+)・(\d+)番出口/g,'Exits $1, $2 and $3')
     .replace(/(\d+)・(\d+)番出口/g,'Exits $1 and $2')
-    .replace(/(\d+)・(\d+[A-Z])番出口/g,'Exits $1 and $2')
+    .replace(/(\d+)番・(\d+[A-Z])番出口/g,'Exits $1 and $2').replace(/(\d+)・(\d+[A-Z])番出口/g,'Exits $1 and $2')
     .replace(/丁目(\d)/g,'-chome $1')
     .replace(/、/g,', ').replace(/。/g,'. ').replace(/＝/g,' = ')
     .replace(/地下(\d+)階/g,'B$1').replace(/地下(\d+)樓/g,'B$1')
     .replace(/地上(\d+)階/g,'$1F').replace(/(\d+)階/g,'$1F').replace(/(\d+)樓/g,'$1F')
     .replace(/(\d+)番出口の方/g,'towards Exit $1').replace(/(\d+B)番出口/g,'Exit $1').replace(/(\d+)番出口/g,'Exit $1').replace(/特大(\d+)口/g,'extra-large $1 lockers').replace(/大(\d+)口/g,'large $1 lockers').replace(/(\d+)號出口/g,'Exit $1')
+    .replace(/(\d+)號・(\d+[A-Z])號出口/g,'Exits $1 and $2').replace(/(\d+)號・(\d+)號出口/g,'Exits $1 and $2')
     .replace(/(\d+)番出入口/g,'Entrance/Exit $1').replace(/(\d+)號出入口/g,'Entrance/Exit $1')
     .replace(/(\d+)番/g,'No. $1').replace(/(\d+)號/g,'No. $1')
     .replace(/へ徒歩約(\d+)分/g,', about $1 min walk').replace(/へ徒歩(\d+)分/g,', $1 min walk').replace(/徒歩約(\d+)〜(\d+)分/g,'about $1-$2 min walk').replace(/徒歩約(\d+)分/g,'about $1 min walk').replace(/徒歩(\d+)分/g,'$1 min walk')
@@ -222,22 +255,29 @@ function trEn(s){
     .replace(/北(\d+)条/g,'Kita $1-jo').replace(/南(\d+)条/g,'Minami $1-jo')
     .replace(/北(\d+)條/g,'Kita $1-jo').replace(/南(\d+)條/g,'Minami $1-jo')
     .replace(/(\d+)丁目/g,'$1-chome').replace(/(\d+)条/g,'$1-jo').replace(/(\d+)條/g,'$1-jo');
+ s=s.replace(/([^\s　]+)と([^\s　]+)の間/g,' between $1 and $2 ')
+    .replace(/([^\s　]+)の横/g,' beside $1 ').replace(/([^\s　]+)の隣/g,' next to $1 ')
+    .replace(/([^\s　]+)の手前/g,' before $1 ')
+    .replace(/([^\s　]+)の付近/g,' near $1 ').replace(/([^\s　]+)付近/g,' near $1 ')
+    .replace(/([^\s　]+)の近く/g,' near $1 ');
  for(var i=0;i<EN_PHRASES.length;i++)s=s.split(EN_PHRASES[i][0]).join(' '+EN_PHRASES[i][1]+' ');
- s=s.replace(/・/g,' / ').replace(/（/g,' (').replace(/）/g,') ')
+ s=s.replace(/・/g,' / ').replace(/（/g,' (').replace(/）/g,') ').replace(/，/g,', ').replace(/／/g,' / ')
     .replace(/\s+/g,' ').replace(/ ([,.])/g,'$1').replace(/\( /g,'(').replace(/ \)/g,')').trim();
- s=s.replace(/^(.+?) from (about \d+ min walk|\d+ min walk)$/,'$2 from $1')
+ s=s.replace(/Exit near (\d+[A-Z]?)/g,'near Exit $1').replace(/Entrance\/Exit near (\d+)/g,'near Entrance/Exit $1')
+    .replace(/before \(([^)]+) entrance\)/g,'(before the $1 entrance)').replace(/，/g,', ')
+    .replace(/^(.+?) from (about \d+ min walk|\d+ min walk)$/,'$2 from $1')
     .replace(/\s+([,.])/g,'$1').replace(/\s+/g,' ').trim();
  if(/^[a-z]/.test(s))s=s.charAt(0).toUpperCase()+s.slice(1);
  return s;}
 var ZH_PHRASES=[
- ['木漏れ日','Komorebi'],['オーロラ','Aurora'],['ファクトリー','Factory'],['シティドラッグ','City Drug'],
+ ['木漏れ日の広場','林間陽光廣場'],['木漏れ日','Komorebi'],['オーロラ','Aurora'],['ファクトリー','Factory'],['シティドラッグ','City Drug'],
  ['チ・カ・ホ','札幌站前大道地下步行街（Chi-Ka-Ho）'],['オーロラタウン','極光城（Aurora Town）'],['ポールタウン','北極城（Pole Town）'],['アピア','APIA'],
  ['さっぽろ創世スクエア','札幌創世廣場'],['サッポロファクトリー','札幌工廠'],['すすきの','薄野'],['ススキノ','薄野'],
  ['さっぽろ駅','札幌站'],['札幌駅','札幌站'],['大通駅','大通站'],['バスセンター前駅','巴士中心前站'],['バスセンター','巴士中心'],
  ['南北線','南北線'],['東西線','東西線'],['東豊線','東豐線'],['地下鉄','地鐵'],['改札口','剪票口'],['改札','剪票口'],['のりば','月台'],
  ['ホテル','飯店'],['ビル','大樓'],['スクエア','廣場'],['プラザ','廣場'],['タワー','塔'],['センター','中心'],['ターミナル','總站'],
  ['ステラプレイス','Stellar Place'],['ドン・キホーテ','唐吉訶德'],['サツドラ','SATUDORA'],['ツルハドラッグ','鶴羽藥妝'],['ツルハ','鶴羽'],
- ['マツモトキヨシ','松本清'],['コクミンドラッグ','KOKUMIN藥妝'],['コクミン','KOKUMIN'],['セブン銀行','7-Eleven銀行'],
+ ['薬マツモトキヨシ','松本清藥妝'],['マツモトキヨシ','松本清'],['コクミンドラッグ','KOKUMIN藥妝'],['コクミン','KOKUMIN'],['セブン銀行','7-Eleven銀行'],
  ['ゆうちょ銀行','郵局銀行'],['イオン銀行','AEON銀行'],['ローソン銀行','LAWSON銀行'],['ローソン','LAWSON'],
  ['シタッテ札幌','Sitatte Sapporo'],['木漏れ日','Komorebi'],['オーロラ','Aurora'],['ファクトリー','Factory'],['シティドラッグ','City Drug'],['ミレド','miredo'],['グランドホテル','格蘭大飯店'],
  ['庁舎','廳舍'],['庁','廳'],['広場','廣場'],['図書館','圖書館'],['文学館','文學館'],['噴水','噴泉'],['バラ園','玫瑰園'],
@@ -266,6 +306,18 @@ function trZh(s){
 // the official Korean line-map spellings.
 var KO_EXACT={
  'JRタワーホテル日航札幌 入口':'JR Tower Hotel Nikko Sapporo 입구',
+ '北海道ビル':'홋카이도 빌딩','東急':'도큐','りそな銀行':'리소나은행','大通ビッセ':'오도리 BISSE',
+ 'ヒューリックスクエア札幌':'훌릭 스퀘어 삿포로','札幌国際ビル・北海道林業会館':'삿포로 국제 빌딩 · 홋카이도 임업회관',
+ '閉鎖中（2024年8月3日から）':'폐쇄 중 (2024년 8월 3일부터)','時計台・市役所':'시계탑 · 시청',
+ '札幌ノースプラザ':'삿포로 노스 플라자','大同生命ビル miredo':'다이도생명 빌딩 miredo',
+ '大同生命札幌ビル miredo':'다이도생명 삿포로 빌딩 miredo','朝日生命ビル・敷島ビル':'아사히생명 빌딩 · 시키시마 빌딩',
+ '敷島ビル':'시키시마 빌딩','井門札幌ビル':'이몬 삿포로 빌딩','北一条地下駐車場':'기타1조 지하 주차장',
+ 'サンメモリアビル':'선 메모리아 빌딩','出口22 サンメモリアビル ↓':'22번 출구 선 메모리아 빌딩 ↓',
+ '北3条広場・道庁':'기타3조 광장 · 홋카이도청','北3条広場・赤れんが庁舎':'기타3조 광장 · 붉은 벽돌 청사',
+ '大通ビッセ・大通公園':'오도리 BISSE · 오도리 공원','北海道庁・D-LIFEPLACE札幌ビル':'홋카이도청 · D-LIFEPLACE 삿포로 빌딩',
+ '北4条西4丁目 伊藤・加藤共同ビル':'기타4조 니시4초메 이토 · 가토 공동 빌딩',
+ '北4条西4丁目 伊藤ビル':'기타4조 니시4초메 이토 빌딩','JR札幌病院':'JR 삿포로 병원',
+ 'この先左':'앞에서 왼쪽으로','この先右':'앞에서 오른쪽으로',
  '4丁目十字街出入口':'4초메 십자로 출입구',
  '案内の詳細を開閉':'안내 상세 열기/닫기',
  '⌄ リストを引っ込める':'⌄ 목록 접기','リストを引っ込める':'목록 접기',
@@ -382,13 +434,13 @@ var KO_PHRASES=[
  ['通路の通行時間は現地案内','통로 통행 시간은 현지 안내 확인'],
  ['通行時間は現地案内','통행 시간은 현지 안내 확인'],['現地案内','현지 안내 확인'],
  ['通れる時間','통행 가능 시간'],['通行','통행'],['店舗','점포'],['飲食','음식점'],
- ['照明','조명'],['美術館','미술관'],
+ ['照明','조명'],['500m美術館','삿포로 오도리 500m 지하보도 갤러리'],['美術館','미술관'],
  ['交差点を右折して直進','교차로에서 우회전해 직진'],
  ['館内エレベーターでロビーへ','건물 내 엘리베이터로 로비로'],
  ['上がればアーケード','올라가면 아케이드'],['上がれば噴水','올라가면 분수'],
  ['上がれば公園','올라가면 공원'],['上がればテレビ塔','올라가면 TV타워'],
  ['上がれば中央バス札幌ターミナル','올라가면 중앙버스 삿포로 터미널'],
- ['上がれば','올라가면 '],['アーケード','아케이드'],['テレビ塔','TV타워'],['噴水','분수'],
+ ['西へ徒歩','서쪽으로 도보'],['東へ徒歩','동쪽으로 도보'],['上がれば','올라가면 '],['アーケード','아케이드'],['テレビ塔','TV타워'],['噴水','분수'],
  ['出てすぐ','나가면 바로'],['雪なし','눈길 없음'],
  ['徒歩分は公式記載なし','도보 시간은 공식 표기 없음'],
  ['徒歩分は公式表記に差あり','도보 시간은 공식 표기에 차이 있음'],
@@ -442,7 +494,7 @@ var KO_PHRASES=[
  ['玉光堂','교코도'],['文教堂','분쿄도'],['楽器','악기'],['日之出ビル','히노데 빌딩'],
  ['アデランス','아데란스'],['ハナビ','하나비'],['マツキヨ','마쓰키요'],
  ['すすきのの2次会に特化した公式LINEはじめました','스스키노 2차에 특화된 공식 LINE 시작'],
- ['この先左','앞쪽 왼쪽'],['この先右','앞쪽 오른쪽'],['この先','앞쪽'],['先','앞'],
+ ['この先左','앞에서 왼쪽으로'],['この先右','앞에서 오른쪽으로'],['この先','앞에서'],['先','앞'],
  ['地上を歩く','지상으로 걷기'],['ホテルリストを閉じる','호텔 목록 닫기'],['リスト','목록'],
  ['ウエスト','웨스트'],['イースト','이스트'],['フロンティア館','프론티어관'],['西館','서관'],['館','관'],
  ['北農ビル','호쿠노 빌딩'],['北農','호쿠노'],['大王ビル','다이오 빌딩'],['大王','다이오'],
@@ -501,28 +553,57 @@ function trKo(s){
  s=s.replace(/を西へ/g,'를 서쪽으로 ').replace(/を東へ/g,'를 동쪽으로 ')
     .replace(/から/g,'에서 ').replace(/より/g,'에서 ')
     .replace(/経由/g,'경유').replace(/まで/g,'까지')
-    .replace(/へ/g,'로 ').replace(/の/g,'의 ')
+    .replace(/へ/g,'로 ').replace(/の(옆|근처|부근|사이|앞|남쪽|북쪽|동쪽|서쪽|밖|안)/g,' $1').replace(/의 (옆|근처|부근|사이)/g,'$1').replace(/の/g,'의 ')
     .replace(/を/g,'를 ').replace(/は/g,'은 ').replace(/が/g,'이 ')
     .replace(/に/g,'에 ').replace(/で/g,'에서 ').replace(/と/g,'와 ')
     .replace(/・/g,' · ').replace(/（/g,' (').replace(/）/g,') ')
     .replace(/。/g,'. ').replace(/、/g,', ').replace(/＝/g,' = ')
     .replace(/역(\d)/g,'역 $1').replace(/역(남쪽|북쪽)/g,'역 $1').replace(/(폴타운|치카호|오로라타운)([가-힣0-9])/g,'$1 $2').replace(/출구(옆|직결)/g,'출구 $1')
     .replace(/\s+/g,' ').replace(/ (에서|으로|까지|의|은|이|에|와) /g,'$1 ').replace(/ ([,.])/g,'$1').trim();
+ s=s.replace(/(난보쿠선|도자이선|도호선)로/g,'$1으로')
+    .replace(/([가-힣])와 /g,function(m,c){return c+(((c.charCodeAt(0)-0xAC00)%28)?'과 ':'와 ');})
+    .replace(/([가-힣])은 /g,function(m,c){return c+(((c.charCodeAt(0)-0xAC00)%28)?'은 ':'는 ');})
+    .replace(/([가-힣])이 /g,function(m,c){return c+(((c.charCodeAt(0)-0xAC00)%28)?'이 ':'가 ');})
+    .replace(/([가-힣])를 /g,function(m,c){return c+(((c.charCodeAt(0)-0xAC00)%28)?'을 ':'를 ');})
+    .replace(/에 은,/g,'에는').replace(/지하상가공식/g,'지하상가 공식')
+    .replace(/(개찰구|출구|안내소|판매소|센터|호텔|역|공원|광장)(옆|근처|부근|앞|사이)/g,'$1 $2')
+    .replace(/(\d+m)앞/g,'$1 앞').replace(/(스스키노|오도리|삿포로)방면/g,'$1 방면')
+    .replace(/니시2초메지하보도/g,'니시2초메 지하보도').replace(/그랜드 호텔앞/g,'그랜드 호텔 앞')
+    .replace(/(출구|쪽|선|서쪽|동쪽|북쪽|남쪽)(개찰구)/g,'$1 $2')
+    .replace(/(미쓰코시|역무실|4PLA|호텔)(앞)/g,'$1 $2')
+    .replace(/(오도리)(정기권)/g,'$1 $2').replace(/(북쪽|남쪽)(연결통로)/g,'$1 $2')
+    .replace(/(동|서)(대합실)/g,'$1쪽 $2').replace(/로손삿포로오로라타운 점/g,'로손 삿포로 오로라타운점')
+    .replace(/(에스컬레이터|출입구)(부근)/g,'$1 $2').replace(/서쪽의 계단에서 지상로/g,'서쪽 계단으로 지상으로')
+    .replace(/옆의 전용/g,'옆 전용').replace(/^서로 도보/g,'서쪽으로 도보').replace(/^동로 도보/g,'동쪽으로 도보')
+    .replace(/\s+/g,' ').trim();
  return s;}
 function hasCJK(s){return /[぀-ヿ㐀-鿿]/.test(String(s));}
 
-var SC_PAIRS='舖铺麗丽現现場场東东約约鐘钟從从點点鐵铁號号樓楼車车專专邊边經经條条轉转達达館馆內内電电廳厅農农載载豐丰島岛園园橋桥記记視视術术創创廣广詢询問问處处綠绿魚鱼夢梦郵邮愛爱樂乐務务遺遗鳥鸟關关榮荣為为範范圍围虛虚燈灯樹树節节聖圣誕诞詳详細细單单閉闭飯饭廁厕輪轮門门設设備备稅税動动區区週周綜综櫃柜幣币圓圆參参個个災灾訶诃業业興兴無无礙碍嬰婴兒儿蘭兰藥药妝妆廠厂網网標标鎖锁請请鶴鹤資资來来溫温歸归銀银體体開开間间線线鴨鸭麵面飲饮醫医學学圖图書书藝艺劇剧場场層层帶带庫库戶户於于發发禮礼築筑籤签紀纪紅红結结絡络編编繪绘讀读變变貝贝貨货販贩跡迹連连進进選选還还錯错階阶際际隣邻隱隐雙双頃顷顧顾顯显驚惊與与噴喷計计麼么時时話话語语說说認认識识讓让誰谁課课調调談谈謝谢證证評评詞词試试詩诗誠诚該该詣诣誣诬誤误誦诵誨诲調调諂谄諄谆諉诿請请諍诤諏诹諒谅論论諗谂諘谘諙谙諚谚諛谀諜谍諝谞諞谝諟谛諠谖諡谥諢诨諣谔諤谔諥谥諦谛諧谐諨谙諩谝諪谡諫谏諬谬諭谕諮咨諯谞諰谖諱讳諲谟諳谙諴谌諵谙諶谌諷讽諸诸諹谝諺谚諻谎諼谖諽谍諾诺諿谡謀谋謁谒謂谓謄誊謅诌謆诌謊谎謋谍謌歌謎谜謏谡謐谧謒谘謓谌謔谑謕谛謖谡謗谤謘谥謙谦謚谥講讲謜谖謝谢謞谑謟谟謠谣謡谣謢谘謣谣謤谤謥谥謧谧謨谟謩谟謪谠謫谪謬谬謭谗謮谮謯谫謰谰謱谲謲谳謴谴謵谶谶謷谸謸谹谹謺谺謻谻謼谼謽谽謾谩謿谿譀谿譁哗譂谫譃调譄谮譅谅譆谆譇谇譈谩證证譊谲譋谫譌讹譍谘譎谪譏讥譐谮譑谑譒谆譓谘譔谇譕谕譖谮譗谮識识譙谯譚谭譛谮譜谱譝谝譞谖譟谮譠谇譡谡譢谚譣谮譤谮譥谚警谚譧谚譨谮譩谙譪谚譫谵譬譬譭毁譯译議议譴谴護护譽誉讀读讁谪讃赞變变讌宴讎仇讐仇讒谗讓让讖谶讙欢讚赞讜谠極极繁繁曆历歷历壓压濕湿錄录錢钱銅铜鋼钢鍵键鍊炼鎮镇鏡镜鑄铸鑒鉴鑲镶鑽钻臺台灣湾萬万両两並并丟丢亂乱爭争亞亚產产親亲億亿僅仅僕仆儀仪價价儉俭償偿優优儲储兌兑兇凶養养冊册軍军寫写寬宽實实寧宁寶宝將将尋寻對对導导屆届屬属屢屡峽峡嶺岭巖岩幣币幫帮幹干幾几廟庙彈弹彌弥彎弯彙汇彥彦徹彻徵征徑径復复懷怀態态慣惯慶庆憂忧憐怜憑凭應应懶懒戲戏拋抛挾挟掃扫掙挣採采換换揮挥損损搖摇搶抢摟搂撐撑撓挠撥拨撫抚撲扑撿捡擁拥擋挡據据擠挤擊击擰拧擱搁擲掷擴扩擺摆擾扰攔拦攙搀攜携攝摄攢攒攤摊攪搅敵敌數数斂敛斃毙斬斩斷断晝昼曉晓曖暧曠旷曬晒畫画畝亩畢毕異异當当疊叠痙痉瘋疯瘍疡療疗癆痨癒愈癡痴癢痒癤疖癥症癩癞癬癣癭瘿癮瘾癰痈癱瘫癲癫盜盗盞盏盡尽監监盤盘盧卢眾众睏困睜睁瞇眯瞞瞒瞭了瞼睑瞻瞻矇蒙矯矫礦矿礪砺礫砾祕秘禍祸禎祯禦御禪禅禱祷禿秃種种稱称穀谷積积穎颖穩稳獲获穰穰竊窃窯窑窩窝窪洼窮穷競竞筆笔筍笋篩筛篤笃簡简簾帘籃篮籌筹籐藤籟籁籠笼籬篱籮箩籲吁粵粤糧粮糾纠紆纡紇纥紈纨紉纫紋纹納纳紐纽紓纾純纯紕纰紖纼紗纱紘纮紙纸級级紛纷紜纭紝纴紞纩紟纟紡纺紣纣紥扎緊紧紬绸紮扎細细紱绂紲绁紳绅紵苎紹绍紺绀紼绋紿绐絀绌終终絃弦組组絆绊絒绸絕绝絖纩絛绦絝绔絞绞絢绚絣绷給给絨绒絫累絰绖統统絲丝絳绛絵绘絷执絹绢絺绤綁绑綃绡綆绠綈绨綉绣綏绥綑捆經经繼继續续綢绸綣绻綫线綬绶維维綮綮綯绦綰绾綱纲網网綴缀綵彩綸纶綹绺綺绮綻绽綽绰綾绫綿绵緄绲緇缁緊紧緋绯緍缗總总緑绿緒绪緔绱緖绪緗缃緘缄緙缂線线緜绵緝缉緞缎締缔緡缗緣缘緦缌編编緩缓緬缅緯纬緱缑緲缈練练緶缏緹缇緻致緼缊縈萦縉缙縊缢縋缒縐绉縑缣縕缊縗缞縚绦縛缚縝缜縞缟縟缛縠縠縢腾縣县縦纵縫缝縭缡縮缩縱纵縴纤縵缦縷缕縹缥縻縻總总績绩繁繁繃绷繅缫繆缪繊纤繋系繍绣繒缯織织繕缮繖伞繙翻繚缭繞绕繡绣繢绘繩绳繪绘繫系繭茧繮缰繯缳繰缲繳缴繹绎繼继繽缤繾缱纂纂纈缬纊纩續续纍累纎纤纏缠纐纐纒缠纓缨纔才纖纤纘缵纛纛纜缆';
-var SC_TERMS=[['剪票口','检票口'],['剪票','检票'],['月台','站台'],['置物柜','储物柜'],['询问处','问讯处'],['绿色窗口','JR售票处'],['计程车','出租车'],['饭店','酒店'],['手扶梯','自动扶梯'],['电扶梯','自动扶梯'],['资讯','信息'],['捷运','地铁'],['喷水池','喷泉'],['时计台','钟楼'],['时钟台','钟楼'],['人工肛门设备','造口设备'],['遗失物','失物招领'],['以现场告示为准','以现场告示为准'],['现场告示为准','以现场告示为准'],['新大谷Inn札幌','新大谷酒店札幌'],];
+var SC_PAIRS='準准側侧橫横舊旧濟济歲岁確确沒没補补會会爾尔別别國国構构訊讯藥药妝妆廣广場场樓楼層层條条線线鐵铁門门開开關关閉闭東东豐丰舖铺麗丽現现場场東东約约鐘钟從从點点鐵铁號号樓楼車车專专邊边經经條条轉转達达館馆內内電电廳厅農农載载豐丰島岛園园橋桥記记視视術术創创廣广詢询問问處处綠绿魚鱼夢梦郵邮愛爱樂乐務务遺遗鳥鸟關关榮荣為为範范圍围虛虚燈灯樹树節节聖圣誕诞詳详細细單单閉闭飯饭廁厕輪轮門门設设備备稅税動动區区週周綜综櫃柜幣币圓圆參参個个災灾訶诃業业興兴無无礙碍嬰婴兒儿蘭兰藥药妝妆廠厂網网標标鎖锁請请鶴鹤資资來来溫温歸归銀银體体開开間间線线鴨鸭麵面飲饮醫医學学圖图書书藝艺劇剧場场層层帶带庫库戶户於于發发禮礼築筑籤签紀纪紅红結结絡络編编繪绘讀读變变貝贝貨货販贩跡迹連连進进選选還还錯错階阶際际隣邻隱隐雙双頃顷顧顾顯显驚惊與与噴喷計计麼么時时話话語语說说認认識识讓让誰谁課课調调談谈謝谢證证評评詞词試试詩诗誠诚該该詣诣誣诬誤误誦诵誨诲調调諂谄諄谆諉诿請请諍诤諏诹諒谅論论諗谂諘谘諙谙諚谚諛谀諜谍諝谞諞谝諟谛諠谖諡谥諢诨諣谔諤谔諥谥諦谛諧谐諨谙諩谝諪谡諫谏諬谬諭谕諮咨諯谞諰谖諱讳諲谟諳谙諴谌諵谙諶谌諷讽諸诸諹谝諺谚諻谎諼谖諽谍諾诺諿谡謀谋謁谒謂谓謄誊謅诌謆诌謊谎謋谍謌歌謎谜謏谡謐谧謒谘謓谌謔谑謕谛謖谡謗谤謘谥謙谦謚谥講讲謜谖謝谢謞谑謟谟謠谣謡谣謢谘謣谣謤谤謥谥謧谧謨谟謩谟謪谠謫谪謬谬謭谗謮谮謯谫謰谰謱谲謲谳謴谴謵谶谶謷谸謸谹谹謺谺謻谻謼谼謽谽謾谩謿谿譀谿譁哗譂谫譃调譄谮譅谅譆谆譇谇譈谩證证譊谲譋谫譌讹譍谘譎谪譏讥譐谮譑谑譒谆譓谘譔谇譕谕譖谮譗谮識识譙谯譚谭譛谮譜谱譝谝譞谖譟谮譠谇譡谡譢谚譣谮譤谮譥谚警谚譧谚譨谮譩谙譪谚譫谵譬譬譭毁譯译議议譴谴護护譽誉讀读讁谪讃赞變变讌宴讎仇讐仇讒谗讓让讖谶讙欢讚赞讜谠極极繁繁曆历歷历壓压濕湿錄录錢钱銅铜鋼钢鍵键鍊炼鎮镇鏡镜鑄铸鑒鉴鑲镶鑽钻臺台灣湾萬万両两並并丟丢亂乱爭争亞亚產产親亲億亿僅仅僕仆儀仪價价儉俭償偿優优儲储兌兑兇凶養养冊册軍军寫写寬宽實实寧宁寶宝將将尋寻對对導导屆届屬属屢屡峽峡嶺岭巖岩幣币幫帮幹干幾几廟庙彈弹彌弥彎弯彙汇彥彦徹彻徵征徑径復复懷怀態态慣惯慶庆憂忧憐怜憑凭應应懶懒戲戏拋抛挾挟掃扫掙挣採采換换揮挥損损搖摇搶抢摟搂撐撑撓挠撥拨撫抚撲扑撿捡擁拥擋挡據据擠挤擊击擰拧擱搁擲掷擴扩擺摆擾扰攔拦攙搀攜携攝摄攢攒攤摊攪搅敵敌數数斂敛斃毙斬斩斷断晝昼曉晓曖暧曠旷曬晒畫画畝亩畢毕異异當当疊叠痙痉瘋疯瘍疡療疗癆痨癒愈癡痴癢痒癤疖癥症癩癞癬癣癭瘿癮瘾癰痈癱瘫癲癫盜盗盞盏盡尽監监盤盘盧卢眾众睏困睜睁瞇眯瞞瞒瞭了瞼睑瞻瞻矇蒙矯矫礦矿礪砺礫砾祕秘禍祸禎祯禦御禪禅禱祷禿秃種种稱称穀谷積积穎颖穩稳獲获穰穰竊窃窯窑窩窝窪洼窮穷競竞筆笔筍笋篩筛篤笃簡简簾帘籃篮籌筹籐藤籟籁籠笼籬篱籮箩籲吁粵粤糧粮糾纠紆纡紇纥紈纨紉纫紋纹納纳紐纽紓纾純纯紕纰紖纼紗纱紘纮紙纸級级紛纷紜纭紝纴紞纩紟纟紡纺紣纣紥扎緊紧紬绸紮扎細细紱绂紲绁紳绅紵苎紹绍紺绀紼绋紿绐絀绌終终絃弦組组絆绊絒绸絕绝絖纩絛绦絝绔絞绞絢绚絣绷給给絨绒絫累絰绖統统絲丝絳绛絵绘絷执絹绢絺绤綁绑綃绡綆绠綈绨綉绣綏绥綑捆經经繼继續续綢绸綣绻綫线綬绶維维綮綮綯绦綰绾綱纲網网綴缀綵彩綸纶綹绺綺绮綻绽綽绰綾绫綿绵緄绲緇缁緊紧緋绯緍缗總总緑绿緒绪緔绱緖绪緗缃緘缄緙缂線线緜绵緝缉緞缎締缔緡缗緣缘緦缌編编緩缓緬缅緯纬緱缑緲缈練练緶缏緹缇緻致緼缊縈萦縉缙縊缢縋缒縐绉縑缣縕缊縗缞縚绦縛缚縝缜縞缟縟缛縠縠縢腾縣县縦纵縫缝縭缡縮缩縱纵縴纤縵缦縷缕縹缥縻縻總总績绩繁繁繃绷繅缫繆缪繊纤繋系繍绣繒缯織织繕缮繖伞繙翻繚缭繞绕繡绣繢绘繩绳繪绘繫系繭茧繮缰繯缳繰缲繳缴繹绎繼继繽缤繾缱纂纂纈缬纊纩續续纍累纎纤纏缠纐纐纒缠纓缨纔才纖纤纘缵纛纛纜缆';
+var SC_TERMS=[['剪票口','检票口'],['剪票','检票'],['月台','站台'],['置物柜','储物柜'],['询问处','问讯处'],['绿色窗口','JR售票处'],['计程车','出租车'],['饭店','酒店'],['手扶梯','自动扶梯'],['电扶梯','自动扶梯'],['资讯','信息'],['捷运','地铁'],['喷水池','喷泉'],['时计台','钟楼'],['时钟台','钟楼'],['人工肛门设备','造口设备'],['遗失物','失物招领'],['以现场告示为准','以现场告示为准'],['现场告示为准','以现场告示为准'],['新大谷Inn札幌','新大谷酒店札幌'],['日圆','日元'],['IC加值','IC充值'],['加值','充值'],['车站构内图','车站内地图'],['交通信息','交通信息'],['木漏れ日广场','林间阳光广场'],['木漏れ广场','林间阳光广场'],];
 function trSc(s){if(s==null)return s;s=String(s);
  var m=trSc._m;if(!m){m={};for(var i=0;i<SC_PAIRS.length-1;i+=2){if(!(SC_PAIRS[i] in m))m[SC_PAIRS[i]]=SC_PAIRS[i+1];}trSc._m=m;}
  var out='';for(var j=0;j<s.length;j++)out+=m[s[j]]||s[j];
  SC_TERMS.forEach(function(t){out=out.split(t[0]).join(t[1]);});
  return out;}
+var ZH_CN_EXACT={'元祖 さっぽろ':'元祖札幌','ラーメン横丁':'拉面横丁','さっぽろテレビ塔':'札幌电视塔',
+ '驚安の殿堂':'惊安殿堂（唐吉诃德）','MEGAドンキ':'MEGA唐吉诃德','札幌パークホテル':'札幌Park酒店',
+ 'ライラックスクエア':'丁香广场','札幌ダイビル（工事中）':'札幌大同大楼（施工中）',
+ 'ホテルリソルトリニティ札幌':'Hotel Resol Trinity札幌','三井ガーデンホテル札幌':'三井花园酒店札幌',
+ '三井ガーデンホテル札幌ウエスト':'三井花园酒店札幌West','ホテルフォルツァ札幌駅前':'Hotel Forza札幌站前',
+ '札幌ガーデンパレス':'札幌花园皇宫酒店','ラウンドワン':'ROUND ONE','かに将軍':'螃蟹将军',
+ '酒ミュージアム':'酒博物馆','千歳鶴 酒ミュージアム':'千岁鹤 酒博物馆',
+ '札幌フコク生命越山ビル':'札幌富国生命越山大楼','ヨドバシカメラ':'友都八喜',
+ '札幌エルプラザ':'札幌L-Plaza','ばらと北一条ビル':'Barato北一条大楼',
+ 'ホワイトイルミネーション 大通会場':'白色灯饰 大通会场','ボートハウス':'Boathouse',
+ 'アデランス':'Aderans','ハナビ':'Hanabi','アピア ウエスト':'APIA West','アピア ウエスト　':'APIA West',
+ 'らくらくおでかけネット':'Rakuraku Odekake Net','木漏れ日の広場':'林间阳光广场'};
 function L3(ja,zh,en){
  if(LANG==='ja')return ja;
  if(LANG==='zh')return (zh==null?trZh(ja):zh);
  if(LANG==='ko')return Array.isArray(ja)?ja.map(function(x){return trKo(x);}):trKo(ja);
- if(LANG==='zh-cn'){if(Array.isArray(ja))return ja.map(function(x,i){return trSc(zh&&zh[i]!=null?zh[i]:trZh(x));});var base=(zh!=null&&/[\u4e00-\u9fff]/.test(zh))?zh:trZh(ja);return trSc(base);}
+ if(LANG==='zh-cn'){if(!Array.isArray(ja)&&ZH_CN_EXACT[ja])return ZH_CN_EXACT[ja];if(Array.isArray(ja))return ja.map(function(x,i){return trSc(zh&&zh[i]!=null?zh[i]:trZh(x));});var base=(zh!=null&&/[\u4e00-\u9fff]/.test(zh))?zh:trZh(ja);return trSc(base);}
+ if(Array.isArray(ja))return ja.map(function(x,i){return L3(x,zh&&zh[i]!=null?zh[i]:null,en&&en[i]!=null?en[i]:null);});
  if(en!=null)return en;
  if(zh==='')return '';
  if(ja!=null&&EN_EXACT[ja])return EN_EXACT[ja];
@@ -676,9 +757,9 @@ var SEG_COLOR={apia:0x9a6ad8,sapporoConc:0x7fb2d9,chikaho:0x19b8a6,odoriSta:0x5b
 // Official hours only. Shop hours are NOT passage hours: where the
 // passage closing time was not confirmed on an official page, say so.
 var SEG_HOURS={
- chikaho:{ja:'チ・カ・ホ通行 5:45–0:30',zh:'Chi-Ka-Ho通行 5:45–0:30'},
- pole:{ja:'ポールタウン店舗 10:00–20:00（通路の通行時間は現地案内）',zh:'Pole Town店舖 10:00–20:00（通道通行時間以現場告示為準）'},
- aurora:{ja:'オーロラタウン店舗 10:00–20:00（通路の通行時間は現地案内）',zh:'Aurora Town店舖 10:00–20:00（通道通行時間以現場告示為準）'},
+ chikaho:{ja:'チ・カ・ホ通行 5:45–0:30',zh:'札幌站前大道地下步行街（Chi-Ka-Ho）通行 5:45–0:30'},
+ pole:{ja:'ポールタウン店舗 10:00–20:00（通路の通行時間は現地案内）',zh:'北極城（Pole Town）店舖 10:00–20:00（通道通行時間以現場告示為準）'},
+ aurora:{ja:'オーロラタウン店舗 10:00–20:00（通路の通行時間は現地案内）',zh:'極光城（Aurora Town）店舖 10:00–20:00（通道通行時間以現場告示為準）'},
  apia:{ja:'アピア店舗 10:00–20:00・飲食 11:00–21:30（通路の通行時間は現地案内）',zh:'APIA店舖 10:00–20:00・餐飲 11:00–21:30（通道通行時間以現場告示為準）'},
  gallery500:{ja:'500m美術館 照明 7:30–22:00（通路の通行時間は現地案内）',zh:'500m美術館照明 7:30–22:00（通道通行時間以現場告示為準）'},
  nishi2:{ja:'西2丁目地下歩道の通行時間は現地案内',zh:'西2丁目地下步道通行時間以現場告示為準'}};
@@ -788,24 +869,24 @@ var DESTS=[
  {id:'forza',area:'sapporo',node:'sapporoSta',pos:[68,-694],addr:'北3条西2-1-1',exJa:'さっぽろ駅24番出口',exZh:'札幌站（地鐵）24號出口',wJa:'徒歩約2分',wZh:'步行約2分鐘'},
  {id:'richEkimae',area:'sapporo',node:'sapporoSta',pos:[206,-702],addr:'北3条西1-1-7',exJa:'さっぽろ駅22番出口（荷物は23番）',exZh:'札幌站（地鐵）22號出口（行李多用23號）',wJa:'徒歩約1分',wZh:'步行約1分鐘'},
  {id:'monterey',area:'sapporo',node:'sapporoSta',pos:[292,-595],addr:'北2条西1丁目1',exJa:'さっぽろ駅22番出口',exZh:'札幌站（地鐵）22號出口',wJa:'徒歩約2分',wZh:'步行約2分鐘'},
- {id:'cross',area:'odori',via:'chikaho',node:'k2',pos:[105,-563],addr:'北2条西2丁目23',exJa:'チ・カ・ホ3番出口',exZh:'Chi-Ka-Ho 3號出口',wJa:'徒歩約3分',wZh:'步行約3分鐘'},
- {id:'grand',area:'odori',via:'chikaho',node:'k1',pos:[-67,-367],addr:'北1条西4丁目',exJa:'チ・カ・ホ8番出口横の専用口',exZh:'Chi-Ka-Ho 8號出口旁專用入口',wJa:'直結（雪なし）',wZh:'直達（不用走雪地）'},
- {id:'kokoEkimae',area:'odori',via:'chikaho',node:'k1',pos:[16,-450],addr:'北1条西3丁目3-10',exJa:'チ・カ・ホ7番出口',exZh:'Chi-Ka-Ho 7號出口',wJa:'徒歩1分',wZh:'步行1分鐘'},
- {id:'tokeidai',area:'odori',via:'chikaho',node:'k2',pos:[23,-547],addr:'北2条西3丁目1-35',exJa:'チ・カ・ホ3番出入口',exZh:'Chi-Ka-Ho 3號出入口',wJa:'出てすぐ',wZh:'出口旁邊'},
- {id:'hokke',area:'odori',via:'chikaho',node:'k2',pos:[42,-562],addr:'北2条西3丁目',exJa:'チ・カ・ホ3番出口',exZh:'Chi-Ka-Ho 3號出口',wJa:'シタッテ札幌経由',wZh:'經Sitatte Sapporo'},
- {id:'apaTkp',area:'odori',via:'chikaho',node:'k2',pos:[107,-594],addr:'北2条西2丁目19-1',exJa:'チ・カ・ホ3番出口',exZh:'Chi-Ka-Ho 3號出口',wJa:'徒歩約2分',wZh:'步行約2分鐘'},
- {id:'gate',area:'sapporo',via:'chikaho',node:'k3',pos:[-49,-699],addr:'北3条西3丁目1-44',exJa:'チ・カ・ホ経由',exZh:'經Chi-Ka-Ho',wJa:'JR札幌駅から徒歩4分',wZh:'JR札幌站步行4分鐘'},
+ {id:'cross',area:'odori',via:'chikaho',node:'k2',pos:[105,-563],addr:'北2条西2丁目23',exJa:'チ・カ・ホ3番出口',exZh:'札幌站前大道地下步行街（Chi-Ka-Ho）3號出口',wJa:'徒歩約3分',wZh:'步行約3分鐘'},
+ {id:'grand',area:'odori',via:'chikaho',node:'k1',pos:[-67,-367],addr:'北1条西4丁目',exJa:'チ・カ・ホ8番出口横の専用口',exZh:'札幌站前大道地下步行街（Chi-Ka-Ho）8號出口旁專用入口',wJa:'直結（雪なし）',wZh:'直達（不用走雪地）'},
+ {id:'kokoEkimae',area:'odori',via:'chikaho',node:'k1',pos:[16,-450],addr:'北1条西3丁目3-10',exJa:'チ・カ・ホ7番出口',exZh:'札幌站前大道地下步行街（Chi-Ka-Ho）7號出口',wJa:'徒歩1分',wZh:'步行1分鐘'},
+ {id:'tokeidai',area:'odori',via:'chikaho',node:'k2',pos:[23,-547],addr:'北2条西3丁目1-35',exJa:'チ・カ・ホ3番出入口',exZh:'札幌站前大道地下步行街（Chi-Ka-Ho）3號出入口',wJa:'出てすぐ',wZh:'出口旁邊'},
+ {id:'hokke',area:'odori',via:'chikaho',node:'k2',pos:[42,-562],addr:'北2条西3丁目',exJa:'チ・カ・ホ3番出口',exZh:'札幌站前大道地下步行街（Chi-Ka-Ho）3號出口',wJa:'シタッテ札幌経由',wZh:'經Sitatte Sapporo'},
+ {id:'apaTkp',area:'odori',via:'chikaho',node:'k2',pos:[107,-594],addr:'北2条西2丁目19-1',exJa:'チ・カ・ホ3番出口',exZh:'札幌站前大道地下步行街（Chi-Ka-Ho）3號出口',wJa:'徒歩約2分',wZh:'步行約2分鐘'},
+ {id:'gate',area:'sapporo',via:'chikaho',node:'k3',pos:[-49,-699],addr:'北3条西3丁目1-44',exJa:'チ・カ・ホ経由',exZh:'經札幌站前大道地下步行街（Chi-Ka-Ho）',wJa:'JR札幌駅から徒歩4分',wZh:'JR札幌站步行4分鐘'},
  {id:'resol',area:'odori',node:'odoriW',pos:[-168,-60],addr:'大通西5-3',exJa:'大通駅2番出口',exZh:'大通站2號出口',wJa:'徒歩約1分',wZh:'步行約1分鐘'},
  {id:'kokoOdori',area:'odori',node:'odoriW',pos:[-289,97],addr:'南1条西6丁目8-1',exJa:'大通駅1番出口',exZh:'大通站1號出口',wJa:'徒歩約4分',wZh:'步行約4分鐘'},
  {id:'tokyuStaySapporo',area:'odori',via:'aurora',node:'aurora1',pos:[411,-25],addr:'南1条西1-13-4',exJa:'大通駅34番出口',exZh:'大通站34號出口',wJa:'徒歩約1分',wZh:'步行約1分鐘'},
- {id:'royalCanvas',area:'odori',via:'aurora',node:'aurora1',pos:[314,-148],addr:'大通西1-12',exJa:'オーロラタウン東端・大通駅23番出口',exZh:'Aurora Town東端・大通站23號出口',wJa:'徒歩約1分',wZh:'步行約1分鐘'},
- {id:'wbfChuo',area:'odori',via:'aurora',node:'aurora1',pos:[364,48],addr:'南2条西1丁目2-2',exJa:'オーロラタウン東端・大通駅35番出口',exZh:'Aurora Town東端・大通站35號出口',wJa:'徒歩約2分',wZh:'步行約2分鐘'},
- {id:'hashimoto',area:'odori',via:'aurora',node:'aurora1',pos:[568,-22],addr:'南2条東2丁目4',exJa:'オーロラタウン34番出口',exZh:'Aurora Town 34號出口',wJa:'徒歩約3分',wZh:'步行約3分鐘'},
+ {id:'royalCanvas',area:'odori',via:'aurora',node:'aurora1',pos:[314,-148],addr:'大通西1-12',exJa:'オーロラタウン東端・大通駅23番出口',exZh:'極光城（Aurora Town）東端・大通站23號出口',wJa:'徒歩約1分',wZh:'步行約1分鐘'},
+ {id:'wbfChuo',area:'odori',via:'aurora',node:'aurora1',pos:[364,48],addr:'南2条西1丁目2-2',exJa:'オーロラタウン東端・大通駅35番出口',exZh:'極光城（Aurora Town）東端・大通站35號出口',wJa:'徒歩約2分',wZh:'步行約2分鐘'},
+ {id:'hashimoto',area:'odori',via:'aurora',node:'aurora1',pos:[568,-22],addr:'南2条東2丁目4',exJa:'オーロラタウン34番出口',exZh:'極光城（Aurora Town） 34號出口',wJa:'徒歩約3分',wZh:'步行約3分鐘'},
  {id:'sosei',area:'odori',via:'aurora',node:'bcSta',pos:[702,-667],entrance:[683,-661],addr:'北2条東3丁目 サッポロファクトリー西館',exJa:'バスセンター前駅8番出口',exZh:'巴士中心前站8號出口',wJa:'徒歩約5分',wZh:'步行約5分鐘'},
- {id:'richmond',area:'odori',via:'pole',node:'tanuki',pos:[17,171],addr:'南2条西4丁目4-1',exJa:'ポールタウン狸小路4丁目出口',exZh:'Pole Town狸小路4丁目出口',wJa:'徒歩約1分',wZh:'步行約1分鐘'},
- {id:'tokyuStayOdori',area:'odori',via:'pole',node:'tanuki',pos:[-139,122],addr:'南2条西5-26-2',exJa:'ポールタウン狸小路4丁目出口',exZh:'Pole Town狸小路4丁目出口',wJa:'西へ徒歩約3分',wZh:'向西步行約3分鐘'},
- {id:'lagent',area:'odori',via:'pole',node:'nan2',pos:[-101,122],addr:'南2条西5丁目26-5',exJa:'ポールタウン南2条西4丁目（ピヴォ）出口',exZh:'Pole Town南2條西4丁目（PIVOT）出口',wJa:'交差点を右折して直進',wZh:'路口右轉直走'},
- {id:'dormy',area:'odori',via:'pole',node:'tanuki',pos:[-250,220],addr:'南2条西6丁目4-1',exJa:'ポールタウン狸小路4丁目出口',exZh:'Pole Town狸小路4丁目出口',wJa:'狸小路を西へ徒歩約6分',wZh:'沿狸小路向西步行約6分鐘'},
+ {id:'richmond',area:'odori',via:'pole',node:'tanuki',pos:[17,171],addr:'南2条西4丁目4-1',exJa:'ポールタウン狸小路4丁目出口',exZh:'北極城（Pole Town）狸小路4丁目出口',wJa:'徒歩約1分',wZh:'步行約1分鐘'},
+ {id:'tokyuStayOdori',area:'odori',via:'pole',node:'tanuki',pos:[-139,122],addr:'南2条西5-26-2',exJa:'ポールタウン狸小路4丁目出口',exZh:'北極城（Pole Town）狸小路4丁目出口',wJa:'西へ徒歩約3分',wZh:'向西步行約3分鐘'},
+ {id:'lagent',area:'odori',via:'pole',node:'nan2',pos:[-101,122],addr:'南2条西5丁目26-5',exJa:'ポールタウン南2条西4丁目（ピヴォ）出口',exZh:'北極城（Pole Town）南2條西4丁目（PIVOT）出口',wJa:'交差点を右折して直進',wZh:'路口右轉直走'},
+ {id:'dormy',area:'odori',via:'pole',node:'tanuki',pos:[-250,220],addr:'南2条西6丁目4-1',exJa:'ポールタウン狸小路4丁目出口',exZh:'北極城（Pole Town）狸小路4丁目出口',wJa:'狸小路を西へ徒歩約6分',wZh:'沿狸小路向西步行約6分鐘'},
  {id:'stream',area:'susukino',node:'susukino',pos:[25,425],addr:'南4条西4丁目1-1',exJa:'すすきの駅5番出口直結（COCONO SUSUKINO）',exZh:'薄野站5號出口直達（COCONO SUSUKINO）',wJa:'館内エレベーターでロビーへ',wZh:'搭館內電梯到大廳'},
  {id:'tokurei',area:'susukino',node:'susukino',pos:[-77,445],addr:'南4条西5-1',exJa:'すすきの駅4番出口',exZh:'薄野站4號出口',wJa:'徒歩約1分',wZh:'步行約1分鐘'},
  {id:'apa',area:'susukino',node:'susukino',pos:[347,372],addr:'南4条西2丁目2-5',exJa:'すすきの駅3番出口',exZh:'薄野站3號出口',wJa:'東へ徒歩約3分',wZh:'向東步行約3分鐘'},
@@ -816,8 +897,8 @@ var DESTS=[
  {id:'rb',area:'sapporo',node:'k3',pos:[74,-644],addr:'北3条西2丁目1-30',exJa:'さっぽろ駅13番出口',exZh:'札幌站（地鐵）13號出口',wJa:'徒歩約2分',wZh:'步行約2分鐘'},
  {id:'regionia',area:'sapporo',node:'k2',pos:[150,-556],addr:'北2条西2丁目9',exJa:'さっぽろ駅3番出口',exZh:'札幌站（地鐵）3號出口',wJa:'徒歩約3分',wZh:'步行約3分鐘'},
  {id:'newotani',area:'sapporo',node:'sapporoSta',pos:[231,-598],addr:'北2条西1丁目1-1',exJa:'さっぽろ駅22番出口',exZh:'札幌站（地鐵）22號出口',wJa:'徒歩約1分',wZh:'步行約1分鐘'},
- {id:'sangran',area:'odori',via:'chikaho',node:'odori',pos:[-60,-261],addr:'北1条西4丁目1-1',exJa:'チ・カ・ホ12番出口',exZh:'Chi-Ka-Ho 12號出口',wJa:'大通駅より徒歩約2分',wZh:'大通站步行約2分鐘'},
- {id:'gardenpalace',area:'odori',via:'chikaho',node:'k1',pos:[-350,-339],addr:'北1条西6丁目3-1',exJa:'チ・カ・ホ8番出口',exZh:'Chi-Ka-Ho 8號出口',wJa:'徒歩約3分',wZh:'步行約3分鐘'},
+ {id:'sangran',area:'odori',via:'chikaho',node:'odori',pos:[-60,-261],addr:'北1条西4丁目1-1',exJa:'チ・カ・ホ12番出口',exZh:'札幌站前大道地下步行街（Chi-Ka-Ho）12號出口',wJa:'大通駅より徒歩約2分',wZh:'大通站步行約2分鐘'},
+ {id:'gardenpalace',area:'odori',via:'chikaho',node:'k1',pos:[-350,-339],addr:'北1条西6丁目3-1',exJa:'チ・カ・ホ8番出口',exZh:'札幌站前大道地下步行街（Chi-Ka-Ho）8號出口',wJa:'徒歩約3分',wZh:'步行約3分鐘'},
  {id:'jrinnSouth',area:'sapporo',node:'sapporoSta',pos:[260,-687],addr:'北3条西1丁目10',exJa:'地下から23番出口（JA北農ビル入口）',exZh:'地下23號出口（JA北農大樓入口）',wJa:'徒歩分は公式記載なし',wZh:'官方未載步行分鐘'},
  {id:'jrinnNorth2',area:'sapporo',node:'k2',pos:[172,-574],addr:'北2条西2丁目8-1',exJa:'地下から24番出口',exZh:'地下24號出口',wJa:'徒歩分は公式記載なし',wZh:'官方未載步行分鐘'},
  {id:'toyokoSouth',area:'sapporo',node:'sapporoSta',pos:[213,-738],addr:'北3条西1丁目1-16',exJa:'さっぽろ駅（東豊線）',exZh:'札幌站（東豐線）',wJa:'徒歩約1分',wZh:'步行約1分鐘'},
@@ -825,11 +906,11 @@ var DESTS=[
  {id:'mitsuiWest',area:'sapporo',node:'apia',pos:[-435,-834],addr:'北5条西6丁目2-4',exJa:'さっぽろ駅',exZh:'札幌站（地鐵）',wJa:'徒歩約4分',wZh:'步行約4分鐘'},
  {id:'polestar',area:'sapporo',node:'apia',pos:[-419,-707],addr:'北4条西6丁目2',exJa:'JR札幌駅南口',exZh:'JR札幌站南口',wJa:'徒歩約5分',wZh:'步行約5分鐘'},
  {id:'nakatono',area:'odori',node:'odoriW',pos:[-403,34],addr:'南1条西7丁目',exJa:'大通駅1番出口',exZh:'大通站1號出口',wJa:'大通駅より徒歩約3分',wZh:'大通站步行約3分鐘'},
- {id:'abest',area:'odori',via:'pole',node:'tanuki',pos:[-215,212],addr:'南2条西6丁目1-1',exJa:'ポールタウン狸小路4丁目出口',exZh:'Pole Town狸小路4丁目出口',wJa:'徒歩約3分',wZh:'步行約3分鐘'},
- {id:'lamplight',area:'odori',via:'pole',node:'tanuki',pos:[-399,250],addr:'南2条西7丁目5-1',exJa:'ポールタウン狸小路4丁目出口',exZh:'Pole Town狸小路4丁目出口',wJa:'徒歩約5分',wZh:'步行約5分鐘'},
- {id:'viainn',area:'odori',via:'pole',node:'nan3',pos:[269,200],addr:'南3条西2丁目10-1',exJa:'ポールタウン狸小路3丁目出口',exZh:'Pole Town狸小路3丁目出口',wJa:'徒歩約3分',wZh:'步行約3分鐘'},
+ {id:'abest',area:'odori',via:'pole',node:'tanuki',pos:[-215,212],addr:'南2条西6丁目1-1',exJa:'ポールタウン狸小路4丁目出口',exZh:'北極城（Pole Town）狸小路4丁目出口',wJa:'徒歩約3分',wZh:'步行約3分鐘'},
+ {id:'lamplight',area:'odori',via:'pole',node:'tanuki',pos:[-399,250],addr:'南2条西7丁目5-1',exJa:'ポールタウン狸小路4丁目出口',exZh:'北極城（Pole Town）狸小路4丁目出口',wJa:'徒歩約5分',wZh:'步行約5分鐘'},
+ {id:'viainn',area:'odori',via:'pole',node:'nan3',pos:[269,200],addr:'南3条西2丁目10-1',exJa:'ポールタウン狸小路3丁目出口',exZh:'北極城（Pole Town）狸小路3丁目出口',wJa:'徒歩約3分',wZh:'步行約3分鐘'},
  {id:'knot',area:'odori',via:'pole',node:'nan3',pos:[109,224],addr:'南3条西3丁目16-2',exJa:'すすきの駅1番出口',exZh:'薄野站1號出口',wJa:'徒歩約3分',wZh:'步行約3分鐘'},
- {id:'vista',area:'odori',via:'pole',node:'tanuki',pos:[-90,257],addr:'南3条西5丁目16',exJa:'ポールタウン経由（狸小路4丁目方面）',exZh:'經Pole Town（狸小路4丁目方向）',wJa:'すすきの駅から徒歩約4分',wZh:'薄野站步行約4分鐘'},
+ {id:'vista',area:'odori',via:'pole',node:'tanuki',pos:[-90,257],addr:'南3条西5丁目16',exJa:'ポールタウン経由（狸小路4丁目方面）',exZh:'經北極城（Pole Town）（狸小路4丁目方向）',wJa:'すすきの駅から徒歩約4分',wZh:'薄野站步行約4分鐘'},
  {id:'theb',area:'susukino',via:'pole',node:'nan3',pos:[229,207],addr:'南3条西2丁目17-17',exJa:'すすきの駅1番出口',exZh:'薄野站1號出口',wJa:'徒歩約3分',wZh:'步行約3分鐘'},
  {id:'karaksa',area:'susukino',via:'pole',node:'nan3',pos:[-142,262],addr:'南3条西5丁目24',exJa:'すすきの駅4番出口方向',exZh:'薄野站4號出口方向',wJa:'徒歩約5分',wZh:'步行約5分鐘'},
  {id:'newbudget',area:'susukino',via:'pole',node:'nan3',pos:[-272,346],addr:'南3条西6丁目7-1',exJa:'すすきの駅2番出口',exZh:'薄野站2號出口',wJa:'徒歩約5分',wZh:'步行約5分鐘'},
@@ -917,10 +998,10 @@ var DESTS=[
  {id:'mystaysNakajima',area:'nakajima',node:'nakajima',pos:[405,1826],addr:'南14条西1丁目1-20',exJa:'幌平橋駅',exZh:'幌平橋站',wJa:'徒歩3分',wZh:'步行3分鐘'},
  {id:'maki',area:'nakajima',node:'nakajima',pos:[-241,1778],addr:'南13条西7丁目1-20',exJa:'幌平橋駅方面',exZh:'幌平橋站方向',wJa:'徒歩分は公式記載なし',wZh:'官方未載步行分鐘'},
  {id:'soseiSquare',area:'spot',node:'soseiSq',pos:[254,-438],addr:'北1条西1丁目6',exJa:'大通駅30番出口・西2丁目地下歩道から直結',exZh:'大通站30號出口・西2丁目地下步道直達',wJa:'外に出ずに着く',wZh:'不用到地面即可抵達'},
- {id:'tanukikoji',area:'spot',node:'tanuki',pos:[-40,213],addr:'',exJa:'ポールタウン狸小路4丁目出口',exZh:'Pole Town狸小路4丁目出口',wJa:'上がればアーケード',wZh:'上去就是拱廊商店街'},
+ {id:'tanukikoji',area:'spot',node:'tanuki',pos:[-40,213],addr:'',exJa:'ポールタウン狸小路4丁目出口',exZh:'北極城（Pole Town）狸小路4丁目出口',wJa:'上がればアーケード',wZh:'上去就是拱廊商店街'},
  {id:'odoripark',area:'spot',node:'odori',pos:[41,-172],addr:'大通公園西3丁目',exJa:'大通駅5番出口から大通公園西3丁目',exZh:'從大通站5號出口到大通公園西3丁目',wJa:'上がれば噴水',wZh:'上去就是噴水池'},
  {id:'busTerminal',area:'spot',node:'bcW',pos:[485,-283],addr:'大通東1丁目',exJa:'バスセンター前駅2番出口',exZh:'巴士中心前站2號出口',wJa:'上がれば中央バス札幌ターミナル',wZh:'上去就是中央巴士札幌總站'},
- {id:'tvtower',area:'spot',node:'aurora1',pos:[358,-230],addr:'',exJa:'オーロラタウン東端・大通公園1丁目',exZh:'Aurora Town東端・大通公園1丁目',wJa:'上がればテレビ塔',wZh:'上去就是電視塔'},
+ {id:'tvtower',area:'spot',node:'aurora1',pos:[358,-230],addr:'',exJa:'オーロラタウン東端・大通公園1丁目',exZh:'極光城（Aurora Town）東端・大通公園1丁目',wJa:'上がればテレビ塔',wZh:'上去就是電視塔'},
  {id:'nakajimapark',area:'spot',node:'nakajima',pos:[180,1230],addr:'中島公園',exJa:'中島公園駅',exZh:'中島公園站',wJa:'上がれば公園',wZh:'上去就是公園'}
 ];
 bindSapporoExits();
@@ -10518,8 +10599,8 @@ function buildGates(grp,routePts){
     c.font='600 28px sans-serif';c.fillStyle='#c7d0da';
     c.textAlign='left';c.fillText(l[1],104,124,w/2-130);
     c.textAlign='right';c.fillText(r[1],w-104,124,w/2-130);});}
-   var TZ=[L3('東西線のりば','東西線月台'),'Tozai Line · B2'],
-       TH=[L3('東豊線のりば 約300m','東豐線月台 約300m'),'Toho Line · Aurora Town'],
+   var TZ=[L3('東西線のりば','東西線月台'),L3('東西線 · 地下2階','東西線 · 地下2樓','Tozai Line · B2')],
+       TH=[L3('東豊線のりば 約300m','東豐線月台 約300m'),L3('東豊線 · オーロラタウン','東豐線 · 極光城（Aurora Town）','Toho Line · Aurora Town')],
        southView=pairTex(TH,'#3a7bd5',TZ,'#e8862e'),northView=pairTex(TZ,'#e8862e',TH,'#3a7bd5');
    box(g,0.25,1.5,0.25,0,DEPTH+4.2,-11,dark,9);
    sign2(13,0.95,0,DEPTH+3.4,-11,0,southView,tN);
@@ -11474,14 +11555,14 @@ function buildTohoOdori(grp,pts,tags){
  var e=box(4.0,0.25,12.5,2.6,DEPTH-2.6,zw-6.2,esc,9);e.rotation.x=-0.43;
  [-4.9,-0.3,0.3,4.9].forEach(function(x){var r=box(0.12,0.9,12.5,x,DEPTH-2.0,zw-6.2,rail,9);r.rotation.x=-0.43;});
  plate(9.6,1.5,0,DEPTH+3.5,zw+0.16,0,
-  tex(L3('東豊線 改札口（地下3階）','東豐線 剪票口（地下3樓）'),L3('Toho Line · さっぽろ・栄町 / 福住 方面','Toho Line · 往札幌・榮町 / 福住'),'#3a7bd5',' ↓'));
+  tex(L3('東豊線 改札口（地下3階）','東豐線 剪票口（地下3樓）'),L3('東豊線 · さっぽろ・栄町 / 福住 方面','東豐線 · 往札幌・榮町 / 福住','Toho Line · Sapporo, Sakaemachi / Fukuzumi'),'#3a7bd5',' ↓'));
  // hanging signs across the passage, one face for each walking direction
  [[-26,L3('東豊線のりば この先左','東豐線月台 前方左側')],[26,L3('東豊線のりば この先右','東豐線月台 前方右側')]].forEach(function(sg){
   var x=sg[0],face=x<0?-Math.PI/2:Math.PI/2;
   box(0.2,1.2,9,x,DEPTH+3.6,0,dark,9);
-  plate(9,1.15,x+(x<0?-0.12:0.12),DEPTH+3.6,0,face,tex(sg[1],'Toho Line · B3','#3a7bd5'));});
+  plate(9,1.15,x+(x<0?-0.12:0.12),DEPTH+3.6,0,face,tex(sg[1],L3('東豊線 · 地下3階','東豐線 · 地下3樓','Toho Line · B3'),'#3a7bd5'));});
  plate(6,0.95,12,DEPTH+3.6,zw+0.16,0,
-  tex(L3('東西線 バスセンター前方面','東西線 往巴士中心前'),'Tozai Line · B2','#e8862e',' ↓'));}
+  tex(L3('東西線 バスセンター前方面','東西線 往巴士中心前'),L3('東西線 · 地下2階','東西線 · 地下2樓','Tozai Line · B2'),'#e8862e',' ↓'));}
 // White direction triangles laid on the red route band, in travel order
 // (index order = arc order, so setReveal can uncover them progressively).
 function routeChevrons(dense,step,y,w,len,depthTest){
@@ -12311,8 +12392,8 @@ function showRoute(){
  var b=document.createElement('div');b.className='ri-body';
  var underMin=Math.max(1,Math.round(r.meters/80));
  var surfM=Math.round(r.surfMeters||0);
- b.textContent=(S.under||'')+' '+segs.join(' → ')+'（'+(S.about||'')+r.meters+'m・'+
-   L3('地下 約'+underMin+'分','地下約'+underMin+'分鐘','about '+underMin+' min underground')+'）'+
+ b.textContent=(S.under||'')+' '+segs.join(' → ')+((LANG==='en'||LANG==='ko')?' (':'（')+(S.about||'')+r.meters+((LANG==='en'||LANG==='ko')?' m · ':'m・')+
+   L3('地下 約'+underMin+'分','地下約'+underMin+'分鐘','about '+underMin+' min underground')+((LANG==='en'||LANG==='ko')?')':'）')+
    (ex?L3(
      '　※地下道は'+exSt.ja+'まで。そこから先は地上を歩きます（約'+surfM+'m）。'+
        (alt?'地下鉄'+LINE_NAME[alt].ja+'で'+curDest.exJa+'へ行く方法もあります。':''),
@@ -12428,12 +12509,12 @@ if(resetBtn)resetBtn.addEventListener('click',function(){
  var AREAS=[
   {id:'jr',n:'jr',ja:'JR札幌駅・アピア',zh:'JR札幌站・APIA'},
   {id:'sap',n:'sapporoSta',ja:'さっぽろ駅（地下鉄）',zh:'札幌站（地鐵）'},
-  {id:'chikaho',n:'k2',ja:'チ・カ・ホ',zh:'Chi-Ka-Ho（站前通地下步行空間）'},
+  {id:'chikaho',n:'k2',ja:'チ・カ・ホ',zh:'札幌站前大道地下步行街（Chi-Ka-Ho）'},
   {id:'odori',n:'odori',ja:'大通駅',zh:'大通站'},
   {id:'odoriW',n:'odoriW',ja:'大通西5丁目',zh:'大通西5丁目'},
-  {id:'aurora',n:'aurora3',ja:'オーロラタウン',zh:'Aurora Town'},
+  {id:'aurora',n:'aurora3',ja:'オーロラタウン',zh:'極光城（Aurora Town）'},
   {id:'east',p:[800,-430],ja:'サッポロファクトリー・北6条東3丁目',zh:'札幌工廠・北6條東3丁目'},
-  {id:'pole',n:'nan2',ja:'ポールタウン',zh:'Pole Town'},
+  {id:'pole',n:'nan2',ja:'ポールタウン',zh:'北極城（Pole Town）'},
   {id:'tanuki',n:'tanuki',ja:'南1条〜狸小路',zh:'南1條〜狸小路'},
   {id:'susu',n:'susukino',ja:'すすきの',zh:'薄野'},
   {id:'south',p:[-420,850],ja:'南6条〜南11条（西7〜10丁目）',zh:'南6條〜南11條（西7〜10丁目）'}];
@@ -12453,10 +12534,10 @@ if(resetBtn)resetBtn.addEventListener('click',function(){
    ['odori',T('イオン銀行　東西線 地下1階 3番出入口の改札付近','AEON銀行　東西線 地下1樓 3號出入口剪票口附近'),'6:00–24:00'],
    ['odori',T('セブン銀行　東豊線 東改札口付近（地下2階）・東西線 4番出入口付近（地下1階）','7-Eleven銀行　東豐線東剪票口附近（地下2樓）・東西線4號出入口附近（地下1樓）'),'6:00–24:00'],
    ['odori',T('ゆうちょ銀行　18番出口の付近','郵局銀行　18號出口附近'),T('平日・土曜 7:00–23:00／日曜・休日 7:00–21:00','平日・週六 7:00–23:00／週日・假日 7:00–21:00')],
-   ['aurora',T('三菱UFJ銀行　オーロラタウン ATMコーナー（大通西1丁目）','三菱UFJ銀行　Aurora Town ATM區（大通西1丁目）'),'7:00–24:00'],
-   ['aurora',T('ローソン銀行　ローソン札幌オーロラタウン店（大通西3丁目）','LAWSON銀行　LAWSON札幌Aurora Town店（大通西3丁目）'),'7:00–22:00'],
-   ['pole',T('セブン銀行　ポールタウン ATMコーナー','7-Eleven銀行　Pole Town ATM區'),'5:40–24:00'],
-   ['pole',T('北洋銀行　ポールタウン 総合案内所の隣','北洋銀行　Pole Town 綜合服務台旁'),'6:00–24:00'],
+   ['aurora',T('三菱UFJ銀行　オーロラタウン ATMコーナー（大通西1丁目）','三菱UFJ銀行　極光城（Aurora Town）ATM區（大通西1丁目）'),'7:00–24:00'],
+   ['aurora',T('ローソン銀行　ローソン札幌オーロラタウン店（大通西3丁目）','LAWSON銀行　LAWSON札幌極光城（Aurora Town）店（大通西3丁目）'),'7:00–22:00'],
+   ['pole',T('セブン銀行　ポールタウン ATMコーナー','7-Eleven銀行　北極城（Pole Town）ATM區'),'5:40–24:00'],
+   ['pole',T('北洋銀行　ポールタウン 総合案内所の隣','北洋銀行　北極城（Pole Town）綜合服務台旁'),'6:00–24:00'],
    ['susu',T('セブン銀行　ココノ ススキノ 地下1階 エスカレーター付近','7-Eleven銀行　COCONO SUSUKINO 地下1樓 手扶梯附近'),'5:30–24:30'],
    ['susu',T('北洋銀行　ココノ ススキノ 地下2階','北洋銀行　COCONO SUSUKINO 地下2樓'),'10:00–21:00']],
    src:[[T('セブン銀行',null),'https://www.sevenbank.co.jp/intlcard'],[T('ゆうちょ銀行','郵局銀行'),'https://www.jp-bank.japanpost.jp/kojin/access/atm/kj_acs_atm_ias.html'],[T('北洋銀行','北洋銀行'),'https://www.hokuyobank.co.jp/pdf/person_service__h__overseas_atmlist.pdf'],[T('イオン銀行','AEON銀行'),'https://www.aeonbank.co.jp/atm/card/securities-credit/oversea/']]},
@@ -12476,19 +12557,19 @@ if(resetBtn)resetBtn.addEventListener('click',function(){
    ['aurora',T('小鳥の広場　L6・M6・S30','小鳥廣場　L6・M6・S30'),T('6:00–24:00、','6:00–24:00，')+unk],
    ['pole',T('総合案内所の横（ドン・キホーテ入口の手前）　LL5・L6','綜合服務台旁（唐吉訶德入口前）　LL5・L6'),T('6:00–24:00、','6:00–24:00，')+unk],
    ['pole',T('4プラ前　LL2・L2','4PLA前　LL2・L2'),T('6:00–24:00、','6:00–24:00，')+unk],
-   ['susu',T('1番出口の付近（ポールタウン側）　特大12口','1號出口附近（Pole Town側）　特大12個'),ok],
+   ['susu',T('1番出口の付近（ポールタウン側）　特大12口','1號出口附近（北極城（Pole Town）側）　特大12個'),ok],
    ['susu',T('3番出口の付近　特大4口','3號出口附近　特大4個'),ok]],
    src:[[T('札幌市交通事業振興公社','札幌市交通事業振興公社'),'https://www.stsp.or.jp/business/subway/coinlocker/'],[T('さっぽろ地下街','札幌地下街'),'https://www.sapporo-chikagai.jp/coin-locker/'],[T('JR北海道',null),'https://www.jrhokkaido.co.jp/network/locker/locker.pdf']]},
   wc:{label:T('トイレ','廁所'),title:T('トイレ（改札の外）','廁所（剪票口外）'),pin:T('トイレ','廁所'),rows:[
    ['chikaho',T('北3条の付近　男女別と多目的トイレ2か所','北3條附近　男女廁與多功能廁所2間'),T('通れる時間 5:45–0:30','通行時間 5:45–0:30')],
    ['chikaho',T('北1条の付近　男女別と多目的トイレ2か所','北1條附近　男女廁與多功能廁所2間'),T('通れる時間 5:45–0:30','通行時間 5:45–0:30')],
    ['jr',T('アピア ウエスト　','APIA West　')+mp,''],
-   ['jr',T('アピア センター 木漏れ日の広場の横　','APIA Center 木漏れ廣場旁　')+mp,''],
+   ['jr',T('アピア センター 木漏れ日の広場の横　','APIA Center 林間陽光廣場旁　')+mp,''],
    ['odori',T('地下1階 改札の外に3か所（バリアフリー）','地下1樓 剪票口外3處（無障礙）'),''],
    ['aurora',T('オーロラスクエアの東側　','Aurora Square東側　')+mp,''],
    ['pole',T('ギャラリーステラの横　','Gallery Stella旁　')+mp,''],
    ['susu',T('改札の外、4番出口の方（車いす・オストメイト・ベビーベッド）','剪票口外，往4號出口方向（輪椅・人工肛門設備・嬰兒床）'),'']],
-   src:[[T('チ・カ・ホ','Chi-Ka-Ho'),'https://www.sapporo-chikamichi.jp/about/'],[T('さっぽろ地下街','札幌地下街'),'https://sapporo-chikagai.jp/floorguide/facility'],[T('JRタワー',null),'https://www.jr-tower.jp/physically_challenged'],[T('らくらくおでかけネット','Rakuraku Odekake Net'),'https://www.ecomo-rakuraku.jp/ja/station/%E5%A4%A7%E9%80%9A']]},
+   src:[[T('チ・カ・ホ','札幌站前大道地下步行街（Chi-Ka-Ho）'),'https://www.sapporo-chikamichi.jp/about/'],[T('さっぽろ地下街','札幌地下街'),'https://sapporo-chikagai.jp/floorguide/facility'],[T('JRタワー',null),'https://www.jr-tower.jp/physically_challenged'],[T('らくらくおでかけネット','Rakuraku Odekake Net'),'https://www.ecomo-rakuraku.jp/ja/station/%E5%A4%A7%E9%80%9A']]},
   ev:{label:T('エレベーター','電梯'),title:T('エレベーター（地上と地下）','電梯（地面⇔地下）'),pin:T('エレベーター','電梯'),rows:[
    ['jr',T('アピア S-10・S-23出口（南口広場）','APIA S-10・S-23出口（南口廣場）'),''],
    ['sap',T('2番出口（JR南口・アピア側）','2號出口（JR南口・APIA側）'),''],
@@ -12502,8 +12583,8 @@ if(resetBtn)resetBtn.addEventListener('click',function(){
    ['odori',T('18番出口','18號出口'),''],
    ['odori',T('大通公園1丁目のエレベーター','大通公園1丁目電梯'),''],
    ['susu',T('4番出口（すすきの駅で地上に出るエレベーターはここだけ）','4號出口（薄野站唯一通往地面的電梯）'),'']],
-   foot:T('オーロラタウンとポールタウンには、地上に出るエレベーターがありません（さっぽろ地下街公式）。','Aurora Town與Pole Town沒有通往地面的電梯（札幌地下街官方）。'),
-   src:[[T('チ・カ・ホ','Chi-Ka-Ho'),'https://www.sapporo-chikamichi.jp/about/'],[T('さっぽろ地下街','札幌地下街'),'https://www.sapporo-chikagai.jp/qa'],[T('札幌市交通局','札幌市交通局'),'https://www.city.sapporo.jp/st/faq/barrierfree.html']]},
+   foot:T('オーロラタウンとポールタウンには、地上に出るエレベーターがありません（さっぽろ地下街公式）。','極光城（Aurora Town）與北極城（Pole Town）沒有通往地面的電梯（札幌地下街官方）。'),
+   src:[[T('チ・カ・ホ','札幌站前大道地下步行街（Chi-Ka-Ho）'),'https://www.sapporo-chikamichi.jp/about/'],[T('さっぽろ地下街','札幌地下街'),'https://www.sapporo-chikagai.jp/qa'],[T('札幌市交通局','札幌市交通局'),'https://www.city.sapporo.jp/st/faq/barrierfree.html']]},
   drug:{label:T('ドラッグストア','藥妝店'),title:T('ドラッグストア','藥妝店'),pin:T('ドラッグストア','藥妝店'),rows:[
    ['jr',T('サツドラ 札幌ステラプレイス店',null)+T('（イースト地下1階）','（East 地下1樓）'),T('8:00–20:00（土日10:00–）・','8:00–20:00（週六日10:00–）・')+tf],
    ['jr',T('KoKuMiN 札幌アピア店',null),T('7:30–22:00（土日祝8:00–）','7:30–22:00（週六日假日8:00–）')],
