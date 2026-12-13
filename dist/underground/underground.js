@@ -3379,7 +3379,7 @@ function loveFacade(id,f){
   if(!edges.length)edges=outlineEdges(f,8);
   if(!edges.length)return;
   var e=edges.reduce(function(a,x){return x.mz>a.mz?x:a;},edges[0]);
-  signPlane(chain[key][0],Math.max(7,Math.min(e.len*0.65,18)),3.2,
+  signPlane(chain[key][0],Math.max(7,Math.min(e.len*0.5,12)),3.2,
    e.mx+e.nx*0.3,y,e.mz+e.nz*0.3,e.ry,f.color||'#333a40',fg);});})();
 // Kaikatsu CLUB signs on the host buildings' south faces
 // (label positions in FACILITY_LABELS; tenants, no second building).
@@ -4926,8 +4926,8 @@ function loveFacade(id,f){
   var dN=gridP(x,z,0,-d/2-1.6),dE=gridP(x,z,w/2+0.5,8),dW=gridP(x,z,-w/2-0.5,0);
   signPlane(sign,Math.min(w*0.8,58),8,dN[0],sy,dN[1],Math.PI+0.184,'#f5c400','#1c1c1e');
   signPlane(L3('驚安の殿堂','DON QUIJOTE'),Math.min(w*0.55,40),6.5,dN[0],sy-8,dN[1],Math.PI+0.184,'#c8102e','#ffffff');
-  signPlane(sign,Math.min(d*0.6,22),8,dE[0],sy,dE[1],Math.PI/2+0.184,'#f5c400','#1c1c1e');
-  signPlane(sign,Math.min(d*0.6,22),8,dW[0],sy,dW[1],-Math.PI/2+0.184,'#f5c400','#1c1c1e');
+  signPlane(sign,Math.min(d*0.5,20),8,dE[0],sy,dE[1],Math.PI/2+0.184,'#f5c400','#1c1c1e');
+  signPlane(sign,Math.min(d*0.5,20),8,dW[0],sy,dW[1],-Math.PI/2+0.184,'#f5c400','#1c1c1e');
   // glowing entrance, north face
   lmBox(w*0.55,1.6,6,x,6.5,z-d/2-2.5,0x2e3944);
   var ent=new THREE.Mesh(new THREE.PlaneGeometry(w*0.56,5.6),
@@ -5090,7 +5090,7 @@ function loveFacade(id,f){
    if(!inTanukiSeg(sx,5))continue;
    [-1,1].forEach(function(sd,si){
     var sz=tanukiZ(sx)+sd*5.2;
-    var sign=new THREE.Mesh(new THREE.PlaneGeometry(9,3.4),
+    var sign=new THREE.Mesh(new THREE.PlaneGeometry(7,3.4),
      new THREE.MeshBasicMaterial({color:new THREE.Color(cols[Math.abs(sx/28+si*3)%6]),
       transparent:true,opacity:0.92,depthWrite:false,side:THREE.DoubleSide}));
     sign.position.set(sx,5.5,sz);sign.rotation.y=0.184;
@@ -5276,12 +5276,12 @@ function loveFacade(id,f){
   // Hassouan: small tea house with dark tiled roof in the Japanese garden
   lmBox(70,0.8,50,170,1.2,1330,0x9db8a4,0.9);              // garden ground
   lmBox(14,6,11,170,3,1330,0xd8cbb2,0.97);
-  lmBox(17,2.2,14,170,7.1,1330,0x333a40,0.98);             // roof
+  lmBox(15,2.2,12,170,7.1,1330,0x333a40,0.98);             // roof
   signPlane('八窓庵',16,5,170,5,1318,S,'#33302a','#ffffff');
   // Botanic Garden: green ground, museum house, winter trees
   lmBox(240,0.8,300,-980,1.2,-520,0xa9c2ae,0.9);
   lmBox(26,10,18,-940,5,-560,0xcbbfa8,0.97);
-  lmBox(29,2.4,21,-940,11.2,-560,0x4a4238,0.98);
+  lmBox(26,2.4,18,-940,11.2,-560,0x4a4238,0.98);
   signPlane('北海道大学植物園',36,7,-900,9,-430,S,'#2c4632','#ffffff');
   for(var i=0;i<14;i++)winterTree(scene,-1060+(i%5)*42,-640+Math.floor(i/5)*95,
    12+(i%3),i*37,false);
@@ -5479,8 +5479,8 @@ function loveFacade(id,f){
   texBox(w,h,d,x,y0+h/2,z,tex,0x4c5864);
   lmBox(w+2,1.4,d+2,x,y0+h+0.7,z,0xdfe7ef,0.9);
   if(sign){
-   signPlane(sign,Math.min(w*0.65,30),7.5,x-0.183*(d/2+0.5),y0+h-5,z-0.983*(d/2+0.5),Math.PI+0.184,signBg,signFg);
-   signPlane(sign,Math.min(d*0.55,24),7.5,x+0.983*(w/2+0.5),y0+h-5,z-0.183*(w/2+0.5),Math.PI/2+0.184,signBg,signFg);}}
+   signPlane(sign,Math.min(w*0.55,18),7.5,x-0.183*(d/2+0.5),y0+h-5,z-0.983*(d/2+0.5),Math.PI+0.184,signBg,signFg);
+   signPlane(sign,Math.min(d*0.45,16),7.5,x+0.983*(w/2+0.5),y0+h-5,z-0.183*(w/2+0.5),Math.PI/2+0.184,signBg,signFg);}}
  var ja=CFG.lang==='ja';
  // Vegas Vegas: Tanukikoji 2-chome (Kinshikan 1-4F), Tanukikoji
  // store in Sapporo Nanairo (Minami 2 Nishi 4), Sapporo store
@@ -5922,11 +5922,11 @@ function loveFacade(id,f){
   lmBox(w,1.3,d,cx,h+0.7,cz,0xdfe7ef,0.9);
   if(!sign)return;
   var sp=P(0,d/2+0.5);
-  signPlane(sign,Math.min(w*0.7,26),6,sp[0],h-6,sp[1],0.184,signBg,signFg);
+  signPlane(sign,Math.min(w*0.65,22),6,sp[0],h-6,sp[1],0.184,signBg,signFg);
   var sp2=P(w/2+0.5,0);
-  signPlane(sign,Math.min(d*0.65,18),6,sp2[0],h-6,sp2[1],Math.PI/2+0.184,signBg,signFg);
+  signPlane(sign,Math.min(d*0.55,15),6,sp2[0],h-6,sp2[1],Math.PI/2+0.184,signBg,signFg);
   var sp3=P(0,-d/2-0.5);
-  signPlane(sign,Math.min(w*0.7,26),6,sp3[0],h-6,sp3[1],Math.PI+0.184,signBg,signFg);}
+  signPlane(sign,Math.min(w*0.65,22),6,sp3[0],h-6,sp3[1],Math.PI+0.184,signBg,signFg);}
  // Cross Hotel Sapporo (Kita 2 Nishi 2, 18F, ~72m): white/dark
  // horizontal stripes, glass podium, CROSS HOTEL on dark band.
  // Footprint and height from PLATEAU (roof 63-67m, 33x20m, centre
@@ -7006,15 +7006,15 @@ function loveFacade(id,f){
   //       +1 building west of avenue (sign faces east)
   function front(cx,cz,w,d,h,kind,side,name,signBg,signFg){
    texBox(w,h,d,cx,h/2,cz,tex(kind),0x4c5864);
-   lmBox(w+2,1.4,d+2,cx,h+0.7,cz,0x39434e,0.97);
-   lmBox(w+2,0.6,d+2,cx,h+1.6,cz,0xdfe7ef,0.9);       // snow roof
+   lmBox(w,1.4,d,cx,h+0.7,cz,0x39434e,0.97);
+   lmBox(w,0.6,d,cx,h+1.6,cz,0xdfe7ef,0.9);       // snow roof
    lmBox(w*0.4,3.2,d*0.4,cx,h+3,cz,0x8a949e,0.95);    // rooftop plant
    var fx=cx+side*(w/2+0.6);                          // avenue face
    // lit ground-floor frontage + entrance canopy on the avenue
    lmBox(1.2,6.5,d*0.86,fx,3.25,cz,0xffd9a0,0.85);
    lmBox(5,1.1,d*0.5,cx+side*(w/2+2.2),7.4,cz,0x2e3944,0.97);
    lmBox(1.4,6.5,10,fx+side*0.4,3.25,cz,0x24303c,0.95);
-   signPlane(name,Math.min(d*0.82,46),6.5,fx,h-5,cz,
+   signPlane(name,Math.min(d*0.7,36),6.5,fx,h-5,cz,
     side>0?Math.PI/2+0.184:-Math.PI/2+0.184,signBg,signFg);}
   // Yomiuri Hokkaido Building / Hotel Gracery Sapporo
   // (Kita 4 Nishi 4, 16F, 69.4m, 2006): checker glass/PC facade.
@@ -7261,7 +7261,7 @@ function loveFacade(id,f){
   texBox(48,54,44,nb[0],27,nb[1],nbTex,0x39434e);
   for(var fx=-21;fx<=21;fx+=6){
    var fp=P(243+fx,-128.5);lmBox(0.9,52,0.9,fp[0],27,fp[1],0xd8e0e8,0.9);}
-  signPlane(L3('札幌北ビル','SAPPORO NORTH BUILDING'),44,7,
+  signPlane(L3('札幌北ビル','SAPPORO NORTH BUILDING'),36,7,
    nb[0],48,nb[1]+22.3,0.184,'#24303c','#ffffff');
   // Sapporo El Plaza (north-east, Kita 8 Nishi 3): public hall block
   // Footprint from OSM (91x38m, centre -7,-1331); height kept (OSM
@@ -7779,7 +7779,7 @@ function loveFacade(id,f){
    var dw=new THREE.Mesh(new THREE.PlaneGeometry(2.6,3.2),
     new THREE.MeshBasicMaterial({color:0xffd9a0,transparent:true,opacity:0.95,depthWrite:false}));
    dw.position.set(cx+13.4,20.6,cz+dz);dw.rotation.y=Math.PI/2;dw.renderOrder=10;scene.add(dw);
-   var dcap=new THREE.Mesh(new THREE.ConeGeometry(3.6,2.4,4),
+   var dcap=new THREE.Mesh(new THREE.ConeGeometry(3.0,2.4,4),
     new THREE.MeshLambertMaterial({color:0x33302e,transparent:true,opacity:0.97,depthWrite:false}));
    dcap.position.set(cx+11,24.2,cz+dz);dcap.rotation.y=Math.PI/4;dcap.renderOrder=8;scene.add(dcap);});
   // no sign board on the facade in the photos
@@ -7954,9 +7954,9 @@ function loveFacade(id,f){
    var para=new THREE.Mesh(new THREE.ConeGeometry(3.6,1.7,10),paraMat);
    para.position.set(ox,5.8,19.6);para.renderOrder=6;g.add(para);}
   // Nissei glass front on the north side (teal curtain wall)
-  var nfront=new THREE.Mesh(new THREE.PlaneGeometry(92,13),
+  var nfront=new THREE.Mesh(new THREE.PlaneGeometry(80,13),
    new THREE.MeshBasicMaterial({color:0x7fb5ad,transparent:true,opacity:0.8,depthWrite:false}));
-  nfront.position.set(20,7.5,-23.4);nfront.renderOrder=6;g.add(nfront);
+  nfront.position.set(20,7.5,-24.2);nfront.renderOrder=6;g.add(nfront);
  })();
  // --- White Illumination venues (see WI dates above) ---
  (function whiteIllumination(){
