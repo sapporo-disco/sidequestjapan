@@ -3379,7 +3379,7 @@ function loveFacade(id,f){
   if(!edges.length)edges=outlineEdges(f,8);
   if(!edges.length)return;
   var e=edges.reduce(function(a,x){return x.mz>a.mz?x:a;},edges[0]);
-  signPlane(chain[key][0],Math.max(8,Math.min(e.len*0.8,24)),3.2,
+  signPlane(chain[key][0],Math.max(7,Math.min(e.len*0.65,18)),3.2,
    e.mx+e.nx*0.3,y,e.mz+e.nz*0.3,e.ry,f.color||'#333a40',fg);});})();
 // Kaikatsu CLUB signs on the host buildings' south faces
 // (label positions in FACILITY_LABELS; tenants, no second building).
@@ -4865,7 +4865,7 @@ function loveFacade(id,f){
   faceBox(w,h,d,cx,h/2,cz,faceTex(),faceTex(),faceTex(),faceTex(),0x9aa4ac);
   roofSnow(w-1,d-1,cx,h+0.15,cz);
   var sn=P(0,-d/2+2);
-  signPlane('PIVOT CROSS',Math.min(w+8,34),4.6,sn[0],h+3,sn[1],Math.PI+0.184,'#26221f','#ffffff');
+  signPlane('PIVOT CROSS',Math.min(w,26),4.6,sn[0],h+3,sn[1],Math.PI+0.184,'#26221f','#ffffff');
   [-w/2+3,w/2-3].forEach(function(lx){
    var sp=P(lx,-d/2+2);lmBox(0.6,4,0.6,sp[0],h+1,sp[1],0x3a3f45,0.97);});
  })();
@@ -4926,8 +4926,8 @@ function loveFacade(id,f){
   var dN=gridP(x,z,0,-d/2-1.6),dE=gridP(x,z,w/2+0.5,8),dW=gridP(x,z,-w/2-0.5,0);
   signPlane(sign,Math.min(w*0.8,58),8,dN[0],sy,dN[1],Math.PI+0.184,'#f5c400','#1c1c1e');
   signPlane(L3('驚安の殿堂','DON QUIJOTE'),Math.min(w*0.55,40),6.5,dN[0],sy-8,dN[1],Math.PI+0.184,'#c8102e','#ffffff');
-  signPlane(sign,Math.min(d*0.85,36),8,dE[0],sy,dE[1],Math.PI/2+0.184,'#f5c400','#1c1c1e');
-  signPlane(sign,Math.min(d*0.85,36),8,dW[0],sy,dW[1],-Math.PI/2+0.184,'#f5c400','#1c1c1e');
+  signPlane(sign,Math.min(d*0.7,28),8,dE[0],sy,dE[1],Math.PI/2+0.184,'#f5c400','#1c1c1e');
+  signPlane(sign,Math.min(d*0.7,28),8,dW[0],sy,dW[1],-Math.PI/2+0.184,'#f5c400','#1c1c1e');
   // glowing entrance, north face
   lmBox(w*0.55,1.6,6,x,6.5,z-d/2-2.5,0x2e3944);
   var ent=new THREE.Mesh(new THREE.PlaneGeometry(w*0.56,5.6),
@@ -5017,12 +5017,12 @@ function loveFacade(id,f){
   disc.renderOrder=10;scene.add(disc);
   // Tanukikoji entrance, north face: lit glass + small yellow sign
   var ent=P(-10,-d/2-0.4);
-  var entM=new THREE.Mesh(new THREE.PlaneGeometry(26,5.6),
+  var entM=new THREE.Mesh(new THREE.PlaneGeometry(19,5.6),
    new THREE.MeshBasicMaterial({color:0xffe9b0,transparent:true,opacity:0.92,depthWrite:false}));
   entM.position.set(ent[0],2.9,ent[1]);entM.rotation.y=Math.PI+0.184;
   entM.renderOrder=9;scene.add(entM);
   var es=P(-10,-d/2-0.45);
-  signPlane(L3('MEGAドンキ','MEGA DONKI'),24,4.5,es[0],8.6,es[1],
+  signPlane(L3('MEGAドンキ','MEGA DONKI'),18,4.5,es[0],8.6,es[1],
    Math.PI+0.184,'#1d1d20','#f5c400');
   // rooftop board: black, Donpen disc + yellow letters, facing Ekimae-dori
   var roofTex=canvasTex(1024,384,function(g){
@@ -5161,8 +5161,8 @@ function loveFacade(id,f){
    if(fx%24===0)lmBox(4.5,1.6,2.2,fp[0],0.8,fp[1]-3.4,0xd96a2a,0.97);}
   // the ultramarine noren at the west entrance, facing the street
   var n1=gridP(cx,cz,-52,-4.2),n2=gridP(cx,cz,-30,-4.2);
-  signPlane('二条市場',22,6.5,n1[0],4.8,n1[1],Math.PI+0.184,'#1d2f7a','#ffffff');
-  signPlane('Welcome',22,6.5,n2[0],4.8,n2[1],Math.PI+0.184,'#1d2f7a','#ffffff');
+  signPlane('二条市場',16,6.5,n1[0],4.8,n1[1],Math.PI+0.184,'#1d2f7a','#ffffff');
+  signPlane('Welcome',16,6.5,n2[0],4.8,n2[1],Math.PI+0.184,'#1d2f7a','#ffffff');
  })();
  // --- Zepp Sapporo (Minami 9 Nishi 4): dark-green corrugated hall
  // with the white Zepp / red Sapporo logo and red doors (official
@@ -5479,8 +5479,8 @@ function loveFacade(id,f){
   texBox(w,h,d,x,y0+h/2,z,tex,0x4c5864);
   lmBox(w+2,1.4,d+2,x,y0+h+0.7,z,0xdfe7ef,0.9);
   if(sign){
-   signPlane(sign,Math.min(w*0.7,52),7.5,x-0.183*(d/2+0.5),y0+h-5,z-0.983*(d/2+0.5),Math.PI+0.184,signBg,signFg);
-   signPlane(sign,Math.min(d*0.6,40),7.5,x+0.983*(w/2+0.5),y0+h-5,z-0.183*(w/2+0.5),Math.PI/2+0.184,signBg,signFg);}}
+   signPlane(sign,Math.min(w*0.65,30),7.5,x-0.183*(d/2+0.5),y0+h-5,z-0.983*(d/2+0.5),Math.PI+0.184,signBg,signFg);
+   signPlane(sign,Math.min(d*0.55,24),7.5,x+0.983*(w/2+0.5),y0+h-5,z-0.183*(w/2+0.5),Math.PI/2+0.184,signBg,signFg);}}
  var ja=CFG.lang==='ja';
  // Vegas Vegas: Tanukikoji 2-chome (Kinshikan 1-4F), Tanukikoji
  // store in Sapporo Nanairo (Minami 2 Nishi 4), Sapporo store
@@ -5829,7 +5829,7 @@ function loveFacade(id,f){
    for(var k=0;k<word.length;k++)g.fillText(word[k],96,110+k*96);});
   var sp=P(17,-22.6);
   texPlane(signTex,6,34,sp[0],30,sp[1],Math.PI+0.184);
-  var sp2=P(-18,-24.6);
+  var sp2=P(-18,-23.9);
   signPlane(L3('札幌東急REIホテル','SAPPORO TOKYU REI HOTEL'),40,6,sp2[0],10.5,sp2[1],Math.PI+0.184,'#5c2c24','#ffffff');
  })();
  // Prominent hotels redrawn as permanent landmarks from photo
@@ -5922,11 +5922,11 @@ function loveFacade(id,f){
   lmBox(w+2,1.3,d+2,cx,h+0.7,cz,0xdfe7ef,0.9);
   if(!sign)return;
   var sp=P(0,d/2+0.5);
-  signPlane(sign,Math.min(w*0.85,44),6,sp[0],h-6,sp[1],0.184,signBg,signFg);
+  signPlane(sign,Math.min(w*0.75,30),6,sp[0],h-6,sp[1],0.184,signBg,signFg);
   var sp2=P(w/2+0.5,0);
-  signPlane(sign,Math.min(d*0.85,36),6,sp2[0],h-6,sp2[1],Math.PI/2+0.184,signBg,signFg);
+  signPlane(sign,Math.min(d*0.7,22),6,sp2[0],h-6,sp2[1],Math.PI/2+0.184,signBg,signFg);
   var sp3=P(0,-d/2-0.5);
-  signPlane(sign,Math.min(w*0.85,44),6,sp3[0],h-6,sp3[1],Math.PI+0.184,signBg,signFg);}
+  signPlane(sign,Math.min(w*0.75,30),6,sp3[0],h-6,sp3[1],Math.PI+0.184,signBg,signFg);}
  // Cross Hotel Sapporo (Kita 2 Nishi 2, 18F, ~72m): white/dark
  // horizontal stripes, glass podium, CROSS HOTEL on dark band.
  // Footprint and height from PLATEAU (roof 63-67m, 33x20m, centre
@@ -6402,10 +6402,10 @@ function loveFacade(id,f){
     g.fillText(L3('北海道','Crab Restaurant'),512,70);});}
   var bt=boardTex();
   var bs=P(0,d/2-4);
-  texPlane(bt,w+8,15,bs[0],h+8.6,bs[1],0.184);
-  texPlane(bt,w+8,15,bs[0],h+8.6,bs[1],Math.PI+0.184);
+  texPlane(bt,w,15,bs[0],h+8.6,bs[1],0.184);
+  texPlane(bt,w,15,bs[0],h+8.6,bs[1],Math.PI+0.184);
   var be=P(w/2-4,0);
-  texPlane(bt,d+4,15,be[0],h+8.6,be[1],Math.PI/2+0.184);
+  texPlane(bt,d,15,be[0],h+8.6,be[1],Math.PI/2+0.184);
   [-12,0,12].forEach(function(lx){
    var sp=P(lx,d/2-4);lmBox(0.8,4,0.8,sp[0],h+1.6,sp[1],0x3a3f45,0.97);});
   // white vertical sign, east face at the south end
@@ -6714,7 +6714,7 @@ function loveFacade(id,f){
  lmBox(4,2,7,83,1,-69,0x8a7a5c,0.97);
  lmBox(2.4,2.6,5,83,3.2,-69,0xa8905c,0.97);
  lmBox(2,2,2,83,5.2,-71,0xa8905c,0.97);
- signPlane(L3('三越','MITSUKOSHI'),18,5,83,10,-66.5,Math.PI+0.184,'#5a4632','#f4ead8');
+ signPlane(L3('三越','MITSUKOSHI'),18,5,83,10,-63.8,Math.PI+0.184,'#5a4632','#f4ead8');
  // Fairfield by Marriott Sapporo (Minami 4 Higashi 1, 13F, ex-Tobu)
  lmBuilding(47,46,44,548,201,'#c4b8a4','rgba(44,58,72,0.92)',14,13,L3('フェアフィールド・バイ・マリオット札幌','FAIRFIELD BY MARRIOTT'),'#24303c','#ffffff');
 
@@ -6785,8 +6785,8 @@ function loveFacade(id,f){
    g.fillStyle='#c0272d';g.fillRect(0,0,1024,192);
    g.fillStyle='#ffffff';g.textAlign='center';g.font='900 104px sans-serif';
    g.fillText('中央バス札幌ターミナル',512,132);});
-  var hs=P(8,18);texPlane(hTex,40,7.5,hs[0],28,hs[1],0.184);
-  var hn=P(8,6);texPlane(hTex,40,7.5,hn[0],28,hn[1],Math.PI+0.184);
+  var hs=P(8,18);texPlane(hTex,24,7.5,hs[0],23,hs[1],0.184);
+  var hn=P(8,6);texPlane(hTex,24,7.5,hn[0],23,hn[1],Math.PI+0.184);
   [-8,24].forEach(function(lx){
    var q=P(lx,12);lmBox(0.9,9,0.9,q[0],23.5,q[1],0x3a3f45,0.97);});
  })();
@@ -7471,7 +7471,7 @@ function loveFacade(id,f){
  })();
  // underground mall entrances (sign pylons at the concourse nodes)
  signPlane('APIA',34,8,100,13,-752,Math.PI,'#24303c','#ffd76a');
- signPlane(L3('オーロラタウン','AURORA TOWN'),44,8,300,13,-120,Math.PI+0.184,'#24303c','#ffd76a');
+ signPlane(L3('オーロラタウン','AURORA TOWN'),16,8,300,13,-120,Math.PI+0.184,'#24303c','#ffd76a');
  signPlane(L3('ポールタウン','POLE TOWN'),44,8,100,13,172,Math.PI,'#24303c','#ffd76a');
  // Sapporo Clock Tower (Kita 1 Nishi 2, north of Odori Park): white
  // wooden hall, red roof, 19.825m to the finial. Label when close.
@@ -7792,8 +7792,8 @@ function loveFacade(id,f){
   texBox(32,53,96,cx,26.5,cz,tex,0x4c5864);
   lmBox(34,1.6,98,cx,53.8,cz,0xdfe7ef,0.9);
   lmBox(22,6,30,cx,56.5,cz,0x8a949e,0.95);            // rooftop plant
-  signPlane(L3('北海道庁','HOKKAIDO GOV.'),44,8,cx+16.4,46,cz,Math.PI/2+0.184,'#24303c','#ffffff');
-  signPlane(L3('北海道庁','HOKKAIDO GOV.'),28,8,cx,46,cz+48.4,Math.PI+0.184,'#24303c','#ffffff');
+  signPlane(L3('北海道庁','HOKKAIDO GOV.'),30,8,cx+16.6,46,cz,Math.PI/2+0.184,'#24303c','#ffffff');
+  signPlane(L3('北海道庁','HOKKAIDO GOV.'),14,8,cx,46,cz+48.6,Math.PI+0.184,'#24303c','#ffffff');
  })();
 
  // --- Sapporo White Illumination 2026 (seasonal, date-gated) ---
@@ -8161,7 +8161,7 @@ function loveFacade(id,f){
    cap.scale.set(1.18,1,0.88);cap.renderOrder=9;h.add(cap);
    var win=new THREE.Mesh(new THREE.PlaneGeometry(6.4,2.6),hutWin);
    win.position.set(0,2.6,2.78);win.renderOrder=9;h.add(win);
-   var awn=new THREE.Mesh(new THREE.BoxGeometry(7.8,0.35,2.2),awnMat);
+   var awn=new THREE.Mesh(new THREE.BoxGeometry(6.4,0.35,2.2),awnMat);
    awn.position.set(0,4.35,3.4);awn.rotation.x=0.35;
    awn.renderOrder=8;h.add(awn);
    g.add(h);}
