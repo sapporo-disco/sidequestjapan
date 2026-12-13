@@ -23,6 +23,10 @@
 //            or sunk into it (0.3 m or more, it is then not seen)
 //  WALLEDGE  wall sign / glass strip running past the corner of its wall
 //            (more than 1.5 m)
+// Buildings drawn from their real outline (registry "block" rows such as the
+// love hotels, and the drugstore tenant rows) have no box; things put on them
+// with lmP() are measured against the outline's own walls (same kinds, text
+// "外形の壁").
 // Each line has the nearest building name, the size of the error, the
 // position and the code that drew the piece (function:line).
 // Written 2026-12-13 (Claude) after the roof snow plates of PARCO,
@@ -118,7 +122,7 @@ function frames(st){
  function flag(kind,it,s,size,unit,txt){
   const x=it.cx,z=it.cz;
   if(ALLOW.some(a=>a[3]===kind&&Math.hypot(a[0]-x,a[1]-z)<a[2]))return;
-  bad.push({kind,name:nameAt(s?s.mx:x,s?s.mz:z),size:+size.toFixed(1),unit,pos:Math.round(x)+','+Math.round(z)+' y'+it.y0.toFixed(1),txt,st:it.st,bst:s?s.st:'',hint:HINT});HINT='';}
+  bad.push({kind,name:(s&&s.lmName)||nameAt(s?s.mx:x,s?s.mz:z),size:+size.toFixed(1),unit,pos:Math.round(x)+','+Math.round(z)+' y'+it.y0.toFixed(1),txt,st:it.st,bst:s?s.st:'',hint:HINT});HINT='';}
  // ---------- roof pieces ----------
  items.forEach(it=>{
   if(it.sprite||it.y1<0.5||SKIP.test(it.st))return;
@@ -173,12 +177,58 @@ function frames(st){
    else{d=Math.abs(l[1])-c.hd;e=Math.abs(l[0])+it.hmax/2-c.hw;}
    if(Math.abs(d)<bestD){bestD=Math.abs(d);s=c;dist=d;edge=e;}});
   if(!s)return;
+  it.wallBox=s;
   if(dist>=TOL.gapOut||dist<=-TOL.gapIn)HINT='案: 壁の面から0.15m外へ（今 '+(dist>=0?'+':'')+dist.toFixed(1)+'m）。wallSign/wallText を使えば自動';
   if(dist>=TOL.gapOut)flag('WALLGAP',it,s,dist,'m','壁の看板・ガラス '+it.hmax.toFixed(0)+'m が壁から浮いている');
   else if(dist<=-TOL.gapIn)flag('WALLGAP',it,s,-dist,'m','壁の看板・ガラス '+it.hmax.toFixed(0)+'m が壁に埋まっている');
   if(edge>TOL.edge){HINT='案: 幅を'+edge.toFixed(1)+'m 縮めるか、壁の中ほどへ寄せる';flag('WALLEDGE',it,s,edge,'m','壁の看板・ガラス '+it.hmax.toFixed(0)+'m が壁の角から');}
   const sy=Math.atan2(-s.ax[2],s.ax[0]);const d=turnDiff(it.yaw,sy);
   if(d>TOL.turn){HINT=turnHint(it.yaw,sy);flag('TURN',it,s,d,'度','壁の看板・ガラス '+it.hmax.toFixed(0)+'m が壁の向きから');}});
+ // ---------- wall pieces on registry outlines (no box: "block" buildings and
+ // tenant rows drawn from their real outline). Added 2026-12-13: lmP() places
+ // things by the outline's own turn (f.rot); the box check above cannot see
+ // these buildings, so they are measured against the outline's walls here.
+ (function outlines(){
+  const src=fs.readFileSync(path.join(__dirname,'..','dist','underground','underground.js'),'utf8');
+  const mm=src.match(/var LM_BUILT=(\{[\s\S]*?\});\n/);if(!mm)return;
+  const LMB=Function('return ('+mm[1]+')')();
+  const walls=[];
+  Object.keys(LMB).forEach(id=>{const f=LMB[id];if(f.model==='hand'&&!/^drug/.test(id))return; // hand = drawn as boxes, checked above
+   (f.parts||[]).forEach(pt=>{const P=pt.poly;if(!P||P.length<3)return;
+    // join edges that run on in nearly the same direction (outline jitter)
+    let E=[];for(let i=0;i<P.length;i++){const a=P[i],b=P[(i+1)%P.length];if(Math.hypot(b[0]-a[0],b[1]-a[1])>0.05)E.push([a,b]);}
+    const dir=e=>Math.atan2(e[1][1]-e[0][1],e[1][0]-e[0][0]);
+    let merged=true;while(merged&&E.length>3){merged=false;
+     for(let i=0;i<E.length;i++){const e=E[i],n=E[(i+1)%E.length];let d=Math.abs(dir(e)-dir(n));d=Math.min(d,2*Math.PI-d);
+      if(d<5*Math.PI/180){E.splice(i,1,[e[0],n[1]]);E.splice((i+1)%(E.length),1);merged=true;break;}}}
+    E.forEach(e=>{const L=Math.hypot(e[1][0]-e[0][0],e[1][1]-e[0][1]);if(L<3)return;
+     walls.push({id,name:f.name,a:e[0],b:e[1],L,h:pt.h||f.h,poly:P});});});});
+  const inPoly=(P,x,z)=>{let c=false;for(let i=0,j=P.length-1;i<P.length;j=i++){const a=P[i],b=P[j];if((a[1]>z)!==(b[1]>z)&&x<(b[0]-a[0])*(z-a[1])/(b[1]-a[1])+a[0])c=!c;}return c;};
+  items.forEach(it=>{
+   if(it.sup||it.wallBox||it.flat!=='v'||it.hmax<4||it.y1<1||it.sprite||SKIP.test(it.st))return;
+   let best=null;
+   walls.forEach(w=>{if(it.y0>w.h-0.5||it.y1<0.5)return;
+    // drugstore rows are tenants: only their own chain sign (signPlane) is
+    // theirs; the Tanukikoji arcade signs follow the arcade, not the shop
+    if(/^drug/.test(w.id)&&!/signPlane/.test(it.st))return;
+    if(it.hmax>2*w.L+8)return;
+    const dx=w.b[0]-w.a[0],dz=w.b[1]-w.a[1];const t=((it.cx-w.a[0])*dx+(it.cz-w.a[1])*dz)/(w.L*w.L);
+    if(t<-0.1||t>1.1)return;
+    const px=w.a[0]+t*dx,pz=w.a[1]+t*dz,d=Math.hypot(it.cx-px,it.cz-pz);if(d>1.5)return;
+    if(!best||d<best.d)best={w,d,t,px,pz};});
+   if(!best)return;
+   const w=best.w,dx=(w.b[0]-w.a[0])/w.L,dz=(w.b[1]-w.a[1])/w.L;
+   // outward: the side of the wall that is not inside the outline
+   let nx=dz,nz=-dx;if(inPoly(w.poly,best.px+nx*0.5,best.pz+nz*0.5)){nx=-nx;nz=-nz;}
+   const dist=(it.cx-best.px)*nx+(it.cz-best.pz)*nz;
+   const s={lmName:w.name,mx:best.px,mz:best.pz,st:'outline '+w.id};
+   if(dist>=TOL.gapOut||dist<=-TOL.gapIn)HINT='案: 外形の壁から0.15m外へ（今 '+(dist>=0?'+':'')+dist.toFixed(1)+'m）';
+   if(dist>=TOL.gapOut)flag('WALLGAP',it,s,dist,'m','外形の壁の看板・面 '+it.hmax.toFixed(0)+'m が壁から浮いている');
+   else if(dist<=-TOL.gapIn)flag('WALLGAP',it,s,-dist,'m','外形の壁の看板・面 '+it.hmax.toFixed(0)+'m が壁に埋まっている');
+   const along=Math.abs((best.t-0.5)*w.L)+it.hmax/2-w.L/2;
+   if(along>TOL.edge){HINT='案: 幅を'+along.toFixed(1)+'m 縮めるか、外形の壁の中ほどへ。四角い面を四角でない外形に貼っている時は、面を壁ごとに分ける';flag('WALLEDGE',it,s,along,'m','外形の壁の看板・面 '+it.hmax.toFixed(0)+'m が壁の角から');}
+   const wy=Math.atan2(-dz,dx),d=turnDiff(it.yaw,wy);
+   if(d>TOL.turn){HINT=turnHint(it.yaw,wy).replace('。wallSign/roofSign を使えば自動','。外形の壁の向きに合わせる');flag('TURN',it,s,d,'度','外形の壁の看板・面 '+it.hmax.toFixed(0)+'m が壁の向きから');}});})();
  // ---------- report: one line per building + kind + drawing code ----------
  const groups={};bad.forEach(b=>{const k=b.kind+'|'+b.name+'|'+b.st;(groups[k]=groups[k]||[]).push(b);});
  const rows=Object.values(groups).map(g=>{g.sort((a,b)=>b.size-a.size);return Object.assign({n:g.length},g[0]);});
