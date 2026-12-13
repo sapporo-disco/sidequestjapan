@@ -7,4 +7,4 @@ main への push のたびに GitHub Actions（.github/workflows/screenshots.yml
 - top-ja.png … 日本語トップ（3D全景） https://sidequestjapan.com/ja/
 - underground-ja.png … 日本語地下街3D https://sidequestjapan.com/ja/underground/
 
-最終更新: 2026-12-13 22:34 JST（元コミット 9ec0e0b）
+最終更新: 2026-12-13 23:30 JST（元コミット 3beaf40）
