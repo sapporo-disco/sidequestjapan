@@ -2122,7 +2122,7 @@ function buildingMaterial(isRoof){
    ' gl_Position=projectionMatrix*mv;}'].join('\n'),
   fragmentShader:[
    'precision highp float;',
-   'uniform float uOpacity;uniform float uRoof;uniform float uDetail;uniform float uFogNear;uniform float uFogFar;uniform vec4 uHotel;uniform vec4 uZones[90];',
+   'uniform float uOpacity;uniform float uRoof;uniform float uDetail;uniform float uFogNear;uniform float uFogFar;uniform vec4 uHotel;uniform vec4 uZones[79];',
    'varying vec3 vW;varying vec3 vC;varying float vDepth;',
    'float hash(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}',
    'void main(){',
@@ -2130,7 +2130,7 @@ function buildingMaterial(isRoof){
    ' float plx=0.9831*vW.x-0.1830*(vW.z+176.0);',
    ' float plz=0.1830*vW.x+0.9831*(vW.z+176.0);',
    ' if(plx>-1190.0&&plx<322.0&&abs(plz)<37.0)discard;', // Odori Park: no buildings in the park (TV Tower at plx~360 kept)
-   ' for(int zi=0;zi<90;zi++){vec4 zn=uZones[zi];',
+   ' for(int zi=0;zi<79;zi++){vec4 zn=uZones[zi];',
    '  if(vW.y<zn.w+2.0&&distance(vW.xz,zn.xy)<zn.z)discard;}',
    ' vec3 n=normalize(cross(dFdx(vW),dFdy(vW)));',
    ' if(dot(n,cameraPosition-vW)<0.0)n=-n;',
