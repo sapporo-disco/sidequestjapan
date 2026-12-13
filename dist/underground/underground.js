@@ -3010,7 +3010,7 @@ function roofSnow(w,d,x,y,z){
   for(var l=0;l<6;l++){g.beginPath();g.moveTo(0,l*64);g.lineTo(512,l*64);g.stroke();}});
  var m=new THREE.Mesh(new THREE.PlaneGeometry(w,d),
   new THREE.MeshBasicMaterial({map:tex,transparent:true,opacity:0.98,depthWrite:true}));
- m.rotation.x=-Math.PI/2;m.rotation.z=-0.184;
+ m.rotation.x=-Math.PI/2;m.rotation.z=0.184;
  m.position.set(x,y,z);m.renderOrder=7;scene.add(m);return m;}
 // Local (grid) offset -> world, for a building centred at cx,cz.
 function gridP(cx,cz,lx,lz){
@@ -3182,6 +3182,52 @@ function LM(id){var f=LM_BUILT[id];if(!f)throw new Error('landmark "'+id+'" is n
 // point on a built landmark: lx east-west, lz north-south of its centre,
 // turned with the building
 function lmP(f,lx,lz){var c=Math.cos(f.rot),s=Math.sin(f.rot);return[f.cx+c*lx+s*lz,f.cz-s*lx+c*lz];}
+// ==== Attach helpers (2026-12-13, Claude) ====
+// Put things ON a building without typing world x/z or angles: the piece
+// takes the building's centre and turn, so it cannot be turned or shifted
+// against it (the cause of the roof snow / sign drifts found by
+// tools/check_attach.js). Nothing calls these yet; new code should.
+//   var b=BLD('parco');            // registry building (tools/landmarks.json)
+//   var b=BLD({cx:..,cz:..,w:..,d:..,h:..}); // a box drawn with faceBox/texBox/lmBox
+//   bAt(b,lx,lz) -> [x,z]   lx along the width (east +), lz along the depth (south +)
+//   wallSign(b,'S',along,y,w,h,tex)    picture on a wall ('S','N','E','W'), 0.15 m out
+//   wallText(b,'S',along,y,w,h,text,bg,fg)   text board on a wall
+//   roofPlate(b,tex,inset)            flat plate the size of the roof (snow, deck)
+//   roofBox(b,lx,lz,w,h,d,color)      box standing on the roof
+//   roofSign(b,lx,lz,w,h,text,bg,fg,face)  board on a pole on the roof, facing 'S' etc
+//   bTop(b) -> {x,y,z}                centre of the roof (pins, labels)
+// along: for 'S'/'N' it is lx, for 'E'/'W' it is lz.
+var GRID_ROT=0.184; // the street grid: faceBox, texBox, lmBox and lmBoxMesh all turn by this
+var FACE_RY={S:0,N:Math.PI,E:Math.PI/2,W:-Math.PI/2};
+function BLD(src){
+ var f=typeof src==='string'?LM(src):src;
+ // hand models are drawn with faceBox/texBox/lmBox (GRID_ROT); registry
+ // "block" models are drawn from their outline at the outline's own turn
+ var rot=(typeof src==='string'&&f.model!=='hand')?f.rot:(src.rot!==undefined&&typeof src!=='string'?src.rot:GRID_ROT);
+ return{cx:f.cx,cz:f.cz,w:f.w,d:f.d,h:f.h,rot:rot,y0:(typeof src!=='string'&&src.y0)||0};}
+function bAt(b,lx,lz){var c=Math.cos(b.rot),s=Math.sin(b.rot);return[b.cx+c*lx+s*lz,b.cz-s*lx+c*lz];}
+function bFace(b,face,along,out){
+ var o=out===undefined?0.15:out,lx,lz;
+ if(face==='S'){lx=along;lz=b.d/2+o;}else if(face==='N'){lx=along;lz=-b.d/2-o;}
+ else if(face==='E'){lx=b.w/2+o;lz=along;}else if(face==='W'){lx=-b.w/2-o;lz=along;}
+ else throw new Error('face must be S, N, E or W: '+face);
+ var p=bAt(b,lx,lz);return{x:p[0],z:p[1],ry:b.rot+FACE_RY[face]};}
+function bTop(b){return{x:b.cx,y:b.y0+b.h,z:b.cz};}
+function wallSign(b,face,along,y,w,h,tex){var p=bFace(b,face,along);return texPlane(tex,w,h,p.x,y,p.z,p.ry);}
+function wallText(b,face,along,y,w,h,text,bg,fg){var p=bFace(b,face,along);return signPlane(text,w,h,p.x,y,p.z,p.ry,bg,fg);}
+function roofPlate(b,tex,inset){
+ var i=inset===undefined?0.5:inset;
+ var m=new THREE.Mesh(new THREE.PlaneGeometry(b.w-2*i,b.d-2*i),
+  new THREE.MeshBasicMaterial({map:tex,transparent:true,opacity:0.98,depthWrite:true}));
+ m.rotation.set(-Math.PI/2,0,b.rot); // flat, turned like the building
+ m.position.set(b.cx,b.y0+b.h+0.15,b.cz);m.renderOrder=7;scene.add(m);return m;}
+function roofBox(b,lx,lz,w,h,d,color){
+ var p=bAt(b,lx,lz);
+ batchAdd('box',bMat(color,0.94,true),7,null,p[0],b.y0+b.h+h/2,p[1],w,h,d,0,b.rot,0);}
+function roofSign(b,lx,lz,w,h,text,bg,fg,face){
+ var p=bAt(b,lx,lz),y=b.y0+b.h;
+ roofBox(b,lx,lz,0.5,1.2,0.5,0x3a3f45);
+ return signPlane(text,w,h,p[0],y+1.2+h/2,p[1],b.rot+FACE_RY[face||'S'],bg,fg);}
 // Love-hotel facades (2026-12-11): the registry block alone was a plain
 // box, so each hotel gets facade planes on its four faces drawn from its
 // official exterior photo (wall colour, window pattern, bands, sign
@@ -3574,8 +3620,9 @@ function loveFacade(id,f){
   texBox(42,13,34,cx,23.5,cz,baseTex,0x0f5a66);           // teal base block
   lmBox(44,1.6,36,cx,30.6,cz,0x0f5a66,0.97);
   lmBox(44,1.2,36,cx,17.2,cz,0xdfe7ef,0.9);               // snow line under block
-  signPlane(L3('さっぽろテレビ塔','SAPPORO TV TOWER'),30,6,cx,23.5,cz+17.4,Math.PI,'#0f5a66','#ffffff');
-  signPlane(L3('さっぽろテレビ塔','SAPPORO TV TOWER'),30,6,cx,23.5,cz-17.4,0,'#0f5a66','#ffffff');
+  var tvS=gridP(cx,cz,0,17.4),tvN=gridP(cx,cz,0,-17.4);
+  signPlane(L3('さっぽろテレビ塔','SAPPORO TV TOWER'),30,6,tvS[0],23.5,tvS[1],Math.PI+0.184,'#0f5a66','#ffffff');
+  signPlane(L3('さっぽろテレビ塔','SAPPORO TV TOWER'),30,6,tvN[0],23.5,tvN[1],0.184,'#0f5a66','#ffffff');
   // red lattice from the base roof to the observatory
   var levels=7,yBot=30,topY=84;
   function halfW(y){return 12-(12-5)*((y-yBot)/(topY-yBot));}
@@ -3605,9 +3652,9 @@ function loveFacade(id,f){
    var m=new THREE.Mesh(new THREE.PlaneGeometry(17,10),
     new THREE.MeshBasicMaterial({map:ctex,
      transparent:true,opacity:0.99,depthWrite:false,side:THREE.DoubleSide}));
-   m.position.set(cx,63,z);m.rotation.y=ry;m.renderOrder=10;scene.add(m);
+   var cp=gridP(cx,cz,0,z-cz);m.position.set(cp[0],63,cp[1]);m.rotation.y=ry+0.184;m.renderOrder=10;scene.add(m);
    lmBox(17.6,10.6,0.8,cx,63,z+(ry?-0.5:0.5),0x24282e,0.97);}
-  clockPanel(cz+8.6,Math.PI);clockPanel(cz-8.6,0);
+  clockPanel(cz+8.6,Math.PI);clockPanel(cz-8.6,0); // ry offset applied in clockPanel
   // observatory: teal octagonal deck at 90.38m with a glass band
   var obs=new THREE.Mesh(new THREE.CylinderGeometry(11.5,10,7.5,8),
    new THREE.MeshLambertMaterial({color:TEAL,transparent:true,opacity:0.98,depthWrite:false}));
@@ -4843,15 +4890,16 @@ function loveFacade(id,f){
   texBox(w,h,d,x,h/2,z,donkiTex(donkiRatio),0x4c5864);
   lmBox(w+2,1.4,d+2,x,h+0.7,z,0xc4d0dc,0.88);         // snow roof
   var sy=h*donkiRatio+3;
-  signPlane(sign,Math.min(w*0.8,58),8,x,sy,z-d/2-1.6,Math.PI,'#f5c400','#1c1c1e');
-  signPlane(L3('驚安の殿堂','DON QUIJOTE'),Math.min(w*0.55,40),6.5,x,sy-8,z-d/2-1.6,Math.PI,'#c8102e','#ffffff');
-  signPlane(sign,Math.min(d*0.8,48),8,x+w/2+1.6,sy,z,Math.PI/2,'#f5c400','#1c1c1e');
-  signPlane(sign,Math.min(d*0.8,48),8,x-w/2-1.6,sy,z,-Math.PI/2,'#f5c400','#1c1c1e');
+  var dN=gridP(x,z,0,-d/2-1.6),dE=gridP(x,z,w/2+0.5,8),dW=gridP(x,z,-w/2-0.5,0);
+  signPlane(sign,Math.min(w*0.8,58),8,dN[0],sy,dN[1],Math.PI+0.184,'#f5c400','#1c1c1e');
+  signPlane(L3('驚安の殿堂','DON QUIJOTE'),Math.min(w*0.55,40),6.5,dN[0],sy-8,dN[1],Math.PI+0.184,'#c8102e','#ffffff');
+  signPlane(sign,Math.min(d*0.85,36),8,dE[0],sy,dE[1],Math.PI/2+0.184,'#f5c400','#1c1c1e');
+  signPlane(sign,Math.min(d*0.85,36),8,dW[0],sy,dW[1],-Math.PI/2+0.184,'#f5c400','#1c1c1e');
   // glowing entrance, north face
   lmBox(w*0.55,1.6,6,x,6.5,z-d/2-2.5,0x2e3944);
   var ent=new THREE.Mesh(new THREE.PlaneGeometry(w*0.56,5.6),
    new THREE.MeshBasicMaterial({color:0xffe9b0,transparent:true,opacity:0.9,depthWrite:false}));
-  ent.position.set(x,2.9,z-d/2-0.4);ent.rotation.y=Math.PI;ent.renderOrder=9;scene.add(ent);}
+  var dEnt=gridP(x,z,0,-d/2-0.4);ent.position.set(dEnt[0],2.9,dEnt[1]);ent.rotation.y=Math.PI+0.184;ent.renderOrder=9;scene.add(ent);}
  // MEGA Tanukikoji Honten: store fills B2-4F of the 8F Arshe Building,
  // facing Tanukikoji (north) and Ekimae-dori (east). From photos: a
  // brown brick block with arched windows, a black corner band with
@@ -6887,7 +6935,7 @@ function loveFacade(id,f){
    lmBox(8,0.7,13,e[0],3.7,e[1],0x2e3944,0.97);
    lmBox(8.4,0.5,13.4,e[0],4.25,e[1],0xdfe7ef,0.92);
    signPlane(L3(e[2],e[2]==='チ・カ・ホ'?'Chi-Ka-Ho':'Pole Town',e[2]==='チ・カ・ホ'?'Chi-Ka-Ho':'Pole Town'),
-    11,2.2,e[0],5.6,e[1],Math.PI,'#24303c','#ffd76a');});
+    11,2.2,e[0],5.6,e[1],Math.PI+0.184,'#24303c','#ffd76a');});
  })();
  // --- Ekimae-dori frontage buildings, Sapporo Station to Odori ---
  // Positions/footprints from OSM building outlines, heights/floors
@@ -7254,16 +7302,17 @@ function loveFacade(id,f){
   // banking hall glass at street level + entrance canopy
   lmBox(44,7,1.2,cx,3.5,cz+17.6,0xffd9a0,0.85);
   lmBox(30,1.2,1.6,cx,8.2,cz+18.4,0x2e3944,0.97);
+  var bkS=gridP(cx,cz+6,0,11.5),bkN=gridP(cx,cz+6,-12,-11.5);
   signPlane(L3('北海道信用金庫','HOKKAIDO SHINKIN BANK'),
-   48,6.5,cx,33,cz+17.6,Math.PI,'#1d3a5c','#ffffff');
+   40,6.5,bkS[0],33,bkS[1],0.184,'#1d3a5c','#ffffff');
   signPlane(L3('北海道信用金庫','HOKKAIDO SHINKIN BANK'),
-   48,6.5,cx,33,cz-4.6,0,'#1d3a5c','#ffffff');
+   28,6.5,bkN[0],33,bkN[1],Math.PI+0.184,'#1d3a5c','#ffffff');
   // commercial block (Zero Gate) north side: white tile, display openings
   var comTex=facadeTex(52,17,'#eceae4','rgba(40,56,72,0.9)',10,4,0.35);
   texBox(52,17,30,cx,8.5,cz-22,comTex,0x8a929a);
   lmBox(54,1.2,32,cx,17.6,cz-22,0x5a6672,0.97);
   lmBox(44,5.5,1.2,cx,2.8,cz-6.4,0xffd9a0,0.8);
-  signPlane('ZERO GATE',34,5.5,cx,14,cz-6.4,Math.PI,'#2c2e33','#ffffff');
+  var zg=gridP(cx,cz-22,0,15.5);signPlane('ZERO GATE',34,5.5,zg[0],14,zg[1],0.184,'#2c2e33','#ffffff');
  })();
  // --- Kita 1 Nishi 3 block (east side of Ekimae-dori) ---
  // Verified buildings: Sapporo MN Building (12F, 1987, renewed 2011),
@@ -7278,7 +7327,7 @@ function loveFacade(id,f){
    lmBox(w+2,0.6,d+2,cx,h+1.5,cz,0xdfe7ef,0.9);
    lmBox(w*0.72,4.6,1.2,cx,2.3,cz+d/2+0.6,0xffd9a0,0.82);
    lmBox(w*0.5,1.0,4,cx,5.4,cz+d/2+2,0x2e3944,0.97);
-   signPlane(name,Math.min(w*0.92,44),5.5,cx,h-4,cz+d/2+0.7,Math.PI,signBg,'#ffffff');}
+   var twS=gridP(cx,cz,0,d/2+0.5);signPlane(name,Math.min(w*0.92,44),5.5,twS[0],h-4,twS[1],0.184,signBg,'#ffffff');}
   // Footprints and heights snapped to the PLATEAU building at each
   // spot (2026-12-11); the old boxes were larger and overlapped.
   tower(51,-461,44,23,10,'#b8c0c8','rgba(38,56,74,0.92)',
@@ -7337,18 +7386,18 @@ function loveFacade(id,f){
   for(var i=0;i<9;i++)lmBox(1.4,124,1.4,cx-58+i*7.5,62,cz+29.6,0xd8e2ea,0.95);
   lmBox(68,3,62,cx-28,125.5,cz,0x39434e,0.97);
   lmBox(68,0.8,62,cx-28,127.4,cz,0xdfe7ef,0.9);
-  signPlane('HTB',30,10,cx-28,112,cz+30.4,Math.PI,'#ffffff','#e8384f');
+  var ssT=gridP(cx-28,cz,0,29.5);signPlane('HTB',30,10,ssT[0],112,ssT[1],0.184,'#ffffff','#e8384f');
   signPlane(L3('さっぽろ創世スクエア','SAPPORO SOSEI SQUARE'),
-   56,7,cx-28,18,cz+30.4,Math.PI,'#24303c','#ffffff');
+   40,7,ssT[0],18,ssT[1],0.184,'#24303c','#ffffff');
   // low-rise plaza: full glass south face, warm interior glow
   var plazaTex=facadeTex(58,66,'#7d97a8','rgba(255,220,170,0.95)',14,9,0.72);
   texBox(40,66,54,cx+25,33,cz+2,plazaTex,0x4a5a66);
   for(var j=0;j<8;j++)lmBox(1.6,66,1.6,cx+7+j*7.8,33,cz+29.6,0xe8eef4,0.95);
   lmBox(62,2.6,58,cx+34,67.3,cz+2,0x4a5a66,0.97);
   lmBox(62,0.8,58,cx+34,69,cz+2,0xdfe7ef,0.9);
-  signPlane('hitaru',34,9,cx+34,54,cz+30.4,Math.PI,'#1c2c3c','#ffffff');
+  var ssH=gridP(cx+34,cz+2,0,27.5);signPlane('hitaru',34,9,ssH[0],54,ssH[1],0.184,'#1c2c3c','#ffffff');
   signPlane(L3('札幌市図書・情報館 / SCARTS','LIBRARY / SCARTS'),
-   52,6.5,cx+34,12,cz+30.4,Math.PI,'#ffffff','#24303c');
+   52,6.5,ssH[0],12,ssH[1],0.184,'#ffffff','#24303c');
   // entrance canopy + on-chan terrace yellow sphere (generic form)
   lmBox(70,1.4,10,cx,7.5,cz+34,0x2e3944,0.97);
   lmBox(52,6.4,1.4,cx-28,3.2,cz+30.2,0xffd9a0,0.85);
@@ -7389,7 +7438,7 @@ function loveFacade(id,f){
  })();
  // underground mall entrances (sign pylons at the concourse nodes)
  signPlane('APIA',34,8,100,13,-752,Math.PI,'#24303c','#ffd76a');
- signPlane(L3('オーロラタウン','AURORA TOWN'),44,8,300,13,-120,Math.PI,'#24303c','#ffd76a');
+ signPlane(L3('オーロラタウン','AURORA TOWN'),44,8,300,13,-120,Math.PI+0.184,'#24303c','#ffd76a');
  signPlane(L3('ポールタウン','POLE TOWN'),44,8,100,13,172,Math.PI,'#24303c','#ffd76a');
  // Sapporo Clock Tower (Kita 1 Nishi 2, north of Odori Park): white
  // wooden hall, red roof, 19.825m to the finial. Label when close.
@@ -7421,12 +7470,12 @@ function loveFacade(id,f){
    var tri=new THREE.Mesh(new THREE.ShapeGeometry(shape),
     new THREE.MeshLambertMaterial({color:0xf2eee1,transparent:true,opacity:0.98,
      depthWrite:false,side:THREE.DoubleSide}));
-   tri.position.set(cx,8.5,cz+sd*9.5);tri.renderOrder=8;scene.add(tri);});
+   var gp=gridP(cx,cz,0,sd*9.5);tri.position.set(gp[0],8.5,gp[1]);tri.rotation.y=0.184;tri.renderOrder=8;scene.add(tri);});
   // red roof slabs sloping east and west, snow on the ridge
   [-1,1].forEach(function(sd){
    var roof=new THREE.Mesh(new THREE.BoxGeometry(15.5,0.9,21.5),
     new THREE.MeshLambertMaterial({color:0xc22e1a,transparent:true,opacity:0.98,depthWrite:false}));
-   roof.position.set(cx+sd*6.4,11.2,cz);roof.rotation.z=-sd*0.36;roof.renderOrder=8;
+   var rp=gridP(cx,cz,sd*6.4,0);roof.position.set(rp[0],11.2,rp[1]);roof.rotation.set(0,0.184,-sd*0.36);roof.renderOrder=8;
    scene.add(roof);});
   lmBox(2.4,0.7,21.5,cx,13.55,cz,0xeef3f8,0.92);
   // red stars and name plaque on the south gable
@@ -7439,9 +7488,9 @@ function loveFacade(id,f){
    g.closePath();g.fill();
    var m=new THREE.Mesh(new THREE.PlaneGeometry(1.7,1.7),
     new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(cv),transparent:true,depthWrite:false}));
-   m.position.set(x,y,z);m.rotation.y=Math.PI;m.renderOrder=10;scene.add(m);}
+   var stp=gridP(cx,cz,x-cx,z-cz);m.position.set(stp[0],y,stp[1]);m.rotation.y=0.184;m.renderOrder=10;scene.add(m);}
   star(cx-2.2,11.6,cz+9.75);star(cx+2.2,11.6,cz+9.75);
-  signPlane('演武場',6,1.9,cx,9.9,cz+9.75,Math.PI,'#5a3a26','#f4e8d0');
+  var plq=gridP(cx,cz,0,9.75);signPlane('演武場',6,1.9,plq[0],9.9,plq[1],0.184,'#5a3a26','#f4e8d0');
   // clock tower: white louvered stage, detailed dial, red cap
   var louver=document.createElement('canvas');louver.width=256;louver.height=256;
   var lg=louver.getContext('2d');lg.fillStyle='#f2eee1';lg.fillRect(0,0,256,256);
@@ -7475,7 +7524,7 @@ function loveFacade(id,f){
    draw();var ctex=new THREE.CanvasTexture(cv);ctex.image=cv;LIVE_CLOCKS.push({draw:draw,tex:ctex});
    var m=new THREE.Mesh(new THREE.PlaneGeometry(5.4,5.4),
     new THREE.MeshBasicMaterial({map:ctex,transparent:true,depthWrite:false,side:THREE.DoubleSide}));
-   m.position.set(x,15.9,z);m.rotation.y=ry;m.renderOrder=10;scene.add(m);}
+   var cfp=gridP(cx,cz,x-cx,z-cz);m.position.set(cfp[0],15.9,cfp[1]);m.rotation.y=ry+0.184;m.renderOrder=10;scene.add(m);}
   clockFace(cx,cz-4.05,0);clockFace(cx,cz+4.05,Math.PI);
   clockFace(cx-4.05,cz,-Math.PI/2);clockFace(cx+4.05,cz,Math.PI/2);
   // entrance porch on the south front: red hip roof on white posts
@@ -7531,14 +7580,15 @@ function loveFacade(id,f){
   [-1,1].forEach(function(sd){
    var roof=new THREE.Mesh(new THREE.BoxGeometry(18,1.2,55),
     new THREE.MeshLambertMaterial({color:0x5a6068,transparent:true,opacity:0.97,depthWrite:false}));
-   roof.position.set(cx+sd*8.5,19.5,cz);roof.rotation.z=-sd*0.55;roof.renderOrder=8;scene.add(roof);});
+   var arp=gridP(cx,cz,sd*8.5,0);roof.position.set(arp[0],19.5,arp[1]);roof.rotation.set(0,0.184,-sd*0.55);roof.renderOrder=8;scene.add(roof);});
   lmBox(10,1,55,cx,23.2,cz,0xdfe7ef,0.9);             // snow ridge
   // corner towers
   [[-13,-23],[13,-23],[-13,23],[13,23]].forEach(function(off){
-   texBox(9,19,9,cx+off[0],9.5,cz+off[1],brickTex,0x2e2a28);
-   var cap=new THREE.Mesh(new THREE.ConeGeometry(6.4,5,4),
+   var ctp=gridP(cx,cz,off[0],off[1]);
+   texBox(9,19,9,ctp[0],9.5,ctp[1],brickTex,0x2e2a28);
+   var cap=new THREE.Mesh(new THREE.ConeGeometry(3.4,5,4),
     new THREE.MeshLambertMaterial({color:0x33302e,transparent:true,opacity:0.97,depthWrite:false}));
-   cap.position.set(cx+off[0],21.5,cz+off[1]);cap.rotation.y=Math.PI/4;cap.renderOrder=8;scene.add(cap);});
+   cap.position.set(ctp[0],21.5,ctp[1]);cap.rotation.y=Math.PI/4+0.184;cap.renderOrder=8;scene.add(cap);});
   // octagonal dome tower, top ~33m
   var drum=new THREE.Mesh(new THREE.CylinderGeometry(6,6.6,7,8),
    new THREE.MeshLambertMaterial({color:0x9a4a38,transparent:true,opacity:0.97,depthWrite:false}));
@@ -7564,7 +7614,7 @@ function loveFacade(id,f){
     g.lineTo(128+108*Math.cos(a),140+108*Math.sin(a));g.stroke();}});
   var arch=new THREE.Mesh(new THREE.PlaneGeometry(11,16.5),
    new THREE.MeshBasicMaterial({map:archTex,transparent:true,depthWrite:false}));
-  arch.position.set(cx+18.4,8.2,cz);arch.rotation.y=Math.PI/2;
+  var acp=gridP(cx,cz,18.4,0);arch.position.set(acp[0],8.2,acp[1]);arch.rotation.y=Math.PI/2+0.184;
   arch.renderOrder=10;scene.add(arch);
   // brick chimneys on the roof, and the flag over the dome
   [[-10,-18],[10,-18],[-10,18],[10,18],[-10,0],[10,0]].forEach(function(off){
@@ -7581,8 +7631,9 @@ function loveFacade(id,f){
     if(i===0)g.moveTo(fx,fy);else g.lineTo(fx,fy);}
    g.closePath();g.fill();
    g.fillStyle='#c0272d';g.beginPath();g.arc(128,80,17,0,Math.PI*2);g.fill();});
-  texPlane(flagTex,7,4.4,cx+3.6,42.4,cz,0);
-  texPlane(flagTex,7,4.4,cx+3.6,42.4,cz,Math.PI);
+  var flp=gridP(cx,cz,3.6,0);
+  texPlane(flagTex,7,4.4,flp[0],42.4,flp[1],0.184);
+  texPlane(flagTex,7,4.4,flp[0],42.4,flp[1],Math.PI+0.184);
   // white stone bands + arched window rows on east/west faces
   [4.5,10.5].forEach(function(by){lmBox(35.5,0.9,55.5,cx,by,cz,0xe8e2d4,0.95);});
   var winMat=new THREE.MeshBasicMaterial({color:0xf2ead8,transparent:true,opacity:0.95,depthWrite:false});
@@ -7590,10 +7641,12 @@ function loveFacade(id,f){
   for(var wz=-26;wz<=26;wz+=6.5){[6.8,12.8].forEach(function(wy){
    [1,-1].forEach(function(sd){
     var fr=new THREE.Mesh(new THREE.PlaneGeometry(3.4,4.6),winMat);
-    fr.position.set(cx+sd*18.15,wy,cz+wz);fr.rotation.y=sd>0?Math.PI/2:-Math.PI/2;
+    var frp=gridP(cx,cz,sd*17.15,wz);
+    fr.position.set(frp[0],wy,frp[1]);fr.rotation.y=(sd>0?Math.PI/2:-Math.PI/2)+0.184;
     fr.renderOrder=9;scene.add(fr);
     var gl=new THREE.Mesh(new THREE.PlaneGeometry(2.6,3.9),glassMat2);
-    gl.position.set(cx+sd*18.25,wy,cz+wz);gl.rotation.y=sd>0?Math.PI/2:-Math.PI/2;
+    var glp=gridP(cx,cz,sd*17.25,wz);
+    gl.position.set(glp[0],wy,glp[1]);gl.rotation.y=(sd>0?Math.PI/2:-Math.PI/2)+0.184;
     gl.renderOrder=9;scene.add(gl);});});}
   // octagonal dome ribs + gold star finial
   for(var ri=0;ri<8;ri++){var ra=ri*Math.PI/4;
@@ -8150,11 +8203,12 @@ function loveFacade(id,f){
    // glass front + entrance light (south face)
    var glass=new THREE.Mesh(new THREE.PlaneGeometry(12,5.5),
     new THREE.MeshBasicMaterial({color:0xffe2b0,transparent:true,opacity:0.85,depthWrite:false}));
-   glass.position.set(x,3.2,z+6.1);glass.rotation.y=Math.PI;glass.renderOrder=9;scene.add(glass);
+   var kS=gridP(x,z,0,6.15),kN=gridP(x,z,0,-6.15),kT=gridP(x,z,0,4);
+   glass.position.set(kS[0],3.2,kS[1]);glass.rotation.y=0.184;glass.renderOrder=9;scene.add(glass);
    // sign band: 交番 / POLICE, both faces
-   signPlane(L3('交番','POLICE'),15,3.4,x,7.6,z+6.15,Math.PI,'#123a6e','#ffffff');
-   signPlane(L3('交番','POLICE'),15,3.4,x,7.6,z-6.15,0,'#123a6e','#ffffff');
-   signPlane(L3(k[2],k[3]),20,3.2,x,11.6,z+4,Math.PI,'#ffffff','#123a6e');
+   signPlane(L3('交番','POLICE'),15,3.4,kS[0],7.6,kS[1],0.184,'#123a6e','#ffffff');
+   signPlane(L3('交番','POLICE'),15,3.4,kN[0],7.6,kN[1],Math.PI+0.184,'#123a6e','#ffffff');
+   signPlane(L3(k[2],k[3]),16,3.2,kT[0],11.6,kT[1],0.184,'#ffffff','#123a6e');
    // red lamp on a pole at the corner, with glow
    lmBox(0.5,11,0.5,x+9.5,5.5,z+7,0x3a444e,0.95);
    var lamp=new THREE.Mesh(new THREE.SphereGeometry(1.7,14,10),
@@ -8291,7 +8345,7 @@ function loveFacade(id,f){
    lmBox(0.9,6,0.9,46+Math.cos(ca)*6.6,3,1420+Math.sin(ca)*6.6,0xf6f3ea,0.97);}
   for(var bi=0;bi<=10;bi++){var ba=Math.PI*bi/10;
    lmBox(0.28,1.3,0.28,46+Math.cos(ba)*7.0,6.9,1420+Math.sin(ba)*7.0,0x5b8ab5,0.95);}
-  signPlane(L3('豊平館','HOHEIKAN'),9,2.4,46,9.3,1420.7,0,'#24365e','#e8c87a');
+  var hhS=gridP(46,1411,0,9.15);signPlane(L3('豊平館','HOHEIKAN'),9,2.4,hhS[0],9.3,hhS[1],0.184,'#24365e','#e8c87a');
   lmBox(0.4,2.0,0.4,46,13.8,1419.2,0xc0272d,0.97);     // red star at the peak
   lmBox(2.0,0.4,0.4,46,13.8,1419.2,0xc0272d,0.97);
   lmBox(24,0.5,12,46,0.25,1432,0xd8d2c2,0.9);          // stone plaza
@@ -8300,9 +8354,9 @@ function loveFacade(id,f){
   texBox(95,20,70,24,10,1628,kitTex,0x5a5248);
   var kitRoof=new THREE.Mesh(new THREE.BoxGeometry(100,2,76),
    new THREE.MeshLambertMaterial({color:0x6e6252,transparent:true,opacity:0.95,depthWrite:false}));
-  kitRoof.position.set(24,23,1628);kitRoof.rotation.x=0.10;kitRoof.renderOrder=8;scene.add(kitRoof);
+  kitRoof.position.set(24,23,1628);kitRoof.rotation.set(0.10,0.184,0);kitRoof.renderOrder=8;scene.add(kitRoof);
   lmBox(100,1,76,24,24.6,1628,0xdfe7ef,0.85);
-  signPlane('Kitara',36,8,24,15,1592.4,Math.PI,'#3c3430','#ffffff');
+  var ktN=gridP(24,1628,0,-35.5);signPlane('Kitara',36,8,ktN[0],15,ktN[1],Math.PI+0.184,'#3c3430','#ffffff');
   // Sapporo observatory at (36,1520): 5m dome on Okadayama hill
   lmBox(14,8,14,36,4,1520,0xb8c0c8,0.95);
   var dome=new THREE.Mesh(new THREE.SphereGeometry(4.5,18,10,0,Math.PI*2,0,Math.PI/2),
@@ -8351,7 +8405,7 @@ function loveFacade(id,f){
   var bhTex=facadeTex(26,8,'#cbb99a','rgba(52,64,80,0.92)',6,1,0.3);
   texBox(26,8,16,72,4,1436,bhTex,0x5a4a38);
   lmBox(29,1.2,19,72,8.6,1436,0xdfe7ef,0.92);
-  signPlane(L3('ボートハウス','BOAT HOUSE'),24,4.5,72,6,1444.4,Math.PI,'#4a3c2c','#ffffff');
+  var bhS=gridP(72,1436,0,8.5);signPlane(L3('ボートハウス','BOAT HOUSE'),24,4.5,bhS[0],6,bhS[1],0.184,'#4a3c2c','#ffffff');
   // Kamokamo River along the east side, frozen, with two small bridges
   var river=new THREE.Mesh(new THREE.PlaneGeometry(30,640),
    new THREE.MeshBasicMaterial({color:0xaecbe4,transparent:true,opacity:0.9,depthWrite:false}));
@@ -13254,27 +13308,35 @@ var fxWinMat,fxSnow;
  var sg=new THREE.BufferGeometry();sg.setAttribute('position',new THREE.BufferAttribute(sp,3));
  fxSnow=new THREE.Points(sg,new THREE.PointsMaterial({color:0xffffff,size:2.4,transparent:true,opacity:0.85}));
  fxGroups.night.add(fxSnow);})();
-// 3 window rows + colour signs (place names only, no shop names/logos)
+// 3 window rows + colour signs (place names only, no shop names/logos).
+// Attached to registry buildings with BLD/bFace so they sit on the wall,
+// turned like the building (check_attach: no floating/turned pieces).
 (function(){
  var c=document.createElement('canvas');c.width=128;c.height=128;var g=c.getContext('2d');
  g.fillStyle='#2c3542';g.fillRect(0,0,128,128);
  for(var y=0;y<8;y++)for(var x=0;x<6;x++){g.fillStyle=fxR()<0.35?'#ffd98a':'#9fb6c9';g.fillRect(8+x*20,8+y*15,13,9);}
  var tex=new THREE.CanvasTexture(c);
- for(var i=0;i<36;i++){
-  var along=fxR()<0.6,w=26+fxR()*30,h=24+fxR()*36;
-  var m=new THREE.Mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshBasicMaterial({map:tex}));
-  if(along){var side=fxR()<0.5?-1:1;m.position.set(100+side*34,h/2,-950+fxR()*1400);m.rotation.y=side<0?Math.PI/2:-Math.PI/2;}
-  else{var s2=fxR()<0.5?-1:1;m.position.set(-300+fxR()*700,h/2,-180+s2*46);m.rotation.y=s2<0?0:Math.PI;}
-  m.renderOrder=4;fxGroups.sign.add(m);}
+ function fxWall(b,face,along,yy,w,h,material){
+  var q=bFace(b,face,along,0.18);
+  var m=new THREE.Mesh(new THREE.PlaneGeometry(w,h),material);
+  m.position.set(q.x,yy,q.z);m.rotation.y=q.ry;m.renderOrder=4;fxGroups.sign.add(m);return m;}
+ ['parco','mitsukoshi','maruiImai','pivotCross','meijiYasuda','linkTower',
+  'cityHall','megaDonki','norbesa','rokkatei'].forEach(function(id){
+  var b;try{b=BLD(id);}catch(e){return;}
+  ['S','E'].forEach(function(face){
+   var fw=face==='S'?b.w:b.d;
+   fxWall(b,face,0,Math.max(8,b.h*0.55),Math.min(42,Math.max(8,fw-6)),Math.min(36,Math.max(8,b.h*0.62)),
+    new THREE.MeshBasicMaterial({map:tex}));});});
  var cols=['#e63a6e','#2a9df4','#f4a62a','#37c978','#e63a6e','#2a9df4'];
- var spots=[[120,330],[70,-850],[60,-120],[130,60],[40,190],[300,-180]];
+ var spots=[['megaDonki','S'],['yodobashi','S'],['mitsukoshi','N'],
+  ['parco','W'],['norbesa','S'],['rokkatei','S']];
  fxTxt.words.forEach(function(word,i){
   var cv=document.createElement('canvas');cv.width=256;cv.height=80;var gg=cv.getContext('2d');
   gg.fillStyle=cols[i];gg.fillRect(0,0,256,80);gg.fillStyle='#fff';gg.font='700 40px sans-serif';
   gg.textAlign='center';gg.fillText(word,128,54);
-  var m=new THREE.Mesh(new THREE.PlaneGeometry(34,10.6),
-   new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(cv)}));
-  m.position.set(spots[i][0],26,spots[i][1]);m.rotation.y=0.184;m.renderOrder=6;fxGroups.sign.add(m);});})();
+  var b;try{b=BLD(spots[i][0]);}catch(e){return;}
+  fxWall(b,spots[i][1],0,Math.max(12,b.h-6),Math.min(30,(spots[i][1]==='S'||spots[i][1]==='N'?b.w:b.d)-4),9.4,
+   new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(cv)}));});})();
 // 4 cars (70, station avenue + Odori) + people dots
 var fxCars,fxPeople,fxCarData=[];
 (function(){
