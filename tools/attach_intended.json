@@ -1,0 +1,143 @@
+{
+ "note": "Intentional overhangs judged by Claude 2026-12-13 23:56. check_attach does not count these. Only add entries Claude has judged.",
+ "intended": [
+  {
+   "key": "FLOAT | (名前なし) | lmBox < ? < landmarks | -90,-1045",
+   "building": "札幌駅",
+   "part": "プラットホーム屋根",
+   "reason": "ホーム屋根は建物より長い（Claude判定23:56）"
+  },
+  {
+   "key": "FLOAT | (名前なし) | lmBox < daibiruSite < landmarks | -15,95",
+   "building": "札幌ダイビル工事現場",
+   "part": "クレーン・吊り荷",
+   "reason": "工事クレーンは浮いて見えるのが実物（Claude判定23:56）"
+  },
+  {
+   "key": "FLOAT | (名前なし) | lmBox < daibiruSite < landmarks | -35,95",
+   "building": "札幌ダイビル工事現場",
+   "part": "クレーン・吊り荷",
+   "reason": "工事クレーンは浮いて見えるのが実物（Claude判定23:56）"
+  },
+  {
+   "key": "FLOAT | ブラック・スライド・マントラ | lmBox < touristFacilities < landmarks | -680,-175",
+   "building": "ブラック・スライド・マントラ",
+   "part": "彫刻",
+   "reason": "彫刻は建物ではない（Claude判定23:56）"
+  },
+  {
+   "key": "OVERHANG | (名前なし) | hut < munichMarket < landmarks | 120,-205",
+   "building": "ミュンヒェン小屋",
+   "part": "庇",
+   "reason": "庇は小屋より張り出す（Claude判定23:56）"
+  },
+  {
+   "key": "OVERHANG | (名前なし) | hut < munichMarket < landmarks | 240,-225",
+   "building": "ミュンヒェン小屋",
+   "part": "庇",
+   "reason": "庇は小屋より張り出す（Claude判定23:56）"
+  },
+  {
+   "key": "OVERHANG | (名前なし) | lmBox < daibiruSite < landmarks | -15,95",
+   "building": "札幌ダイビル工事現場",
+   "part": "クレーン・吊り荷",
+   "reason": "工事クレーンは浮いて見えるのが実物（Claude判定23:56）"
+  },
+  {
+   "key": "OVERHANG | (名前なし) | lmBox < daibiruSite < landmarks | -35,95",
+   "building": "札幌ダイビル工事現場",
+   "part": "クレーン・吊り荷",
+   "reason": "工事クレーンは浮いて見えるのが実物（Claude判定23:56）"
+  },
+  {
+   "key": "OVERHANG | bougainvillea | ? < ? < landmarks | -425,285",
+   "building": "ブーガンビリア",
+   "part": "彫刻",
+   "reason": "彫刻は建物ではない（Claude判定23:56）"
+  },
+  {
+   "key": "OVERHANG | parkHotel | lmBoxMesh < parkHotel < landmarks | 320,1230",
+   "building": "パークホテル",
+   "part": "庇（eave）",
+   "reason": "庇は建物より張り出す（Claude判定23:56）"
+  },
+  {
+   "key": "OVERHANG | polestar | polestar < landmarks < ? | -435,-690",
+   "building": "ポールスター",
+   "part": "円錐屋根",
+   "reason": "円錐屋根は張り出す形（Claude判定23:56）"
+  },
+  {
+   "key": "OVERHANG | tvtower |  | 360,-215",
+   "building": "テレビ塔",
+   "part": "展望デッキの円筒",
+   "reason": "円筒デッキは塔の脚より張り出す形が実物（Claude判定23:56）"
+  },
+  {
+   "key": "OVERHANG | tvtower | tvTower < landmarks < ? | 360,-230",
+   "building": "テレビ塔",
+   "part": "展望デッキの円筒",
+   "reason": "円筒デッキは塔の脚より張り出す形が実物（Claude判定23:56）"
+  },
+  {
+   "key": "OVERHANG | ブラック・スライド・マントラ | lmBox < touristFacilities < landmarks | -685,-180",
+   "building": "ブラック・スライド・マントラ",
+   "part": "彫刻",
+   "reason": "彫刻は建物ではない（Claude判定23:56）"
+  },
+  {
+   "key": "OVERHANG | 二条市場 | lmBox < nijoMarket < landmarks | 605,160",
+   "building": "二条市場",
+   "part": "キャノピー",
+   "reason": "歩道上のキャノピーは張り出す（Claude判定23:56）"
+  },
+  {
+   "key": "OVERHANG | 二条市場 | nijoMarket < landmarks < ? | 605,165",
+   "building": "二条市場",
+   "part": "キャノピー",
+   "reason": "歩道上のキャノピーは張り出す（Claude判定23:56）"
+  },
+  {
+   "key": "OVERHANG | 南三条交番 | ? < koban < landmarks | -295,350",
+   "building": "交番",
+   "part": "赤灯のグロー球",
+   "reason": "光の球は建物より大きく描く（Claude判定23:56）"
+  },
+  {
+   "key": "OVERHANG | 大丸 | daimaru < sapporoStation < landmarks | -180,-945",
+   "building": "大丸",
+   "part": "円錐屋根",
+   "reason": "円錐は四角い屋根からはみ出す形（Claude判定23:56）"
+  },
+  {
+   "key": "OVERHANG | 大通交番 | ? < koban < landmarks | 355,-250",
+   "building": "交番",
+   "part": "赤灯のグロー球",
+   "reason": "光の球は建物より大きく描く（Claude判定23:56）"
+  },
+  {
+   "key": "OVERHANG | 札幌駅前交番 | ? < koban < landmarks | -165,-855",
+   "building": "交番",
+   "part": "赤灯のグロー球",
+   "reason": "光の球は建物より大きく描く（Claude判定23:56）"
+  },
+  {
+   "key": "OVERHANG | 薄野交番 | ? < koban < landmarks | 170,400",
+   "building": "交番",
+   "part": "赤灯のグロー球",
+   "reason": "光の球は建物より大きく描く（Claude判定23:56）"
+  },
+  {
+   "key": "OVERHANG | 豊平館 | ? < nakajimaPark < landmarks | 30,1410",
+   "building": "豊平館",
+   "part": "円錐屋根（hip）",
+   "reason": "円錐屋根は張り出す形（Claude判定23:56）"
+  },
+  {
+   "key": "TURN | MEGAドン・キホーテ狸小路本店 | megaDonki < landmarks < ? | 60,205",
+   "building": "MEGAドン・キホーテ狸小路本店",
+   "part": "ドンペン円盤",
+   "reason": "円盤は東面に建物の向きで付いている（Claude判定23:56）"
+  }
+ ]
+}

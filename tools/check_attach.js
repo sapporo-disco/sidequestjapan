@@ -239,10 +239,17 @@ function frames(st){
  rows.forEach(r=>r.key=keyOf(r));
  if(process.argv.includes('--keys')){rows.forEach(r=>console.log(r.key));process.exit(0);} // prints, never writes
  const KN=JSON.parse(fs.readFileSync(KNOWN_FILE,'utf8'));const known=new Set(KN.known);
+ // Intentional overhangs (Claude judged, tools/attach_intended.json):
+ // not counted at all. Only Claude-judged entries may be added there.
+ const INTENDED_FILE=path.join(__dirname,'attach_intended.json');
+ const intended=new Set(fs.existsSync(INTENDED_FILE)?
+  JSON.parse(fs.readFileSync(INTENDED_FILE,'utf8')).intended.map(e=>e.key):[]);
+ const intendedRows=rows.filter(r=>intended.has(r.key));
+ for(let i=rows.length-1;i>=0;i--)if(intended.has(rows[i].key))rows.splice(i,1);
  const now=new Set(rows.map(r=>r.key));
  const fresh=rows.filter(r=>!known.has(r.key)),fixed=KN.known.filter(k=>!now.has(k));
  const kinds={};fresh.forEach(r=>{kinds[r.kind]=(kinds[r.kind]||0)+1;});
- console.log('supports:',sup.length,' pieces:',items.length,' known:',known.size,' still there:',rows.length-fresh.length,' fixed:',fixed.length,' NEW:',fresh.length,JSON.stringify(kinds));
+ console.log('supports:',sup.length,' pieces:',items.length,' known:',known.size,' still there:',rows.length-fresh.length,' fixed:',fixed.length,' NEW:',fresh.length,JSON.stringify(kinds),' intended:',intendedRows.length);
  fresh.forEach(r=>console.log('  NEW',r.kind,'|',r.name,'|',r.txt,r.size+r.unit,(r.n>1?'(x'+r.n+')':''),'|',r.pos,'|',r.st,(r.bst?' on '+r.bst:''),'\n      '+r.hint));
  if(ALL)rows.filter(r=>known.has(r.key)).forEach(r=>console.log('  known',r.kind,'|',r.name,'|',r.txt,r.size+r.unit,(r.n>1?'(x'+r.n+')':''),'|',r.pos,'|',r.st,'\n      '+r.hint));
  if(fixed.length){console.log('  fixed (no longer found):');fixed.forEach(k=>console.log('   ',k));
