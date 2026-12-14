@@ -76,6 +76,7 @@ async function shoot(browser, base, page) {
   const tab = await browser.newPage();
   await tab.setViewport({ width: 390, height: 844, deviceScaleFactor: 1, isMobile: true, hasTouch: true });
   tab.on('pageerror', (e) => console.log('  pageerror:', String(e).slice(0, 200)));
+  tab.on('console', (m) => { const t = m.type(); if (t === 'error' || t === 'warning') console.log('  console.' + t + ':', m.text().slice(0, 400)); });
   await tab.goto(base + page.url, { waitUntil: 'networkidle2', timeout: 90000 }).catch((e) => {
     console.log('  goto warn:', e.message.slice(0, 120));
   });

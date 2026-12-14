@@ -210,7 +210,7 @@ function reflectFloor(c,rp,rw,tag,st,ceilMesh,D){
  g.setIndex(idx);
  var m=mkMat(c,{map:cmap,transparent:true,blending:THREE.AdditiveBlending},1);
  var U={rfCam:{value:new THREE.Vector3()},rfRep:{value:new THREE.Vector2(cmap.repeat.x||1,cmap.repeat.y||1)},
-  rfGloss:{value:GLOSS[tag]||0.7},rfStrip:{value:st.chikaho?0:1}};
+  rfGloss:{value:(GLOSS[tag]||0.7)*(+qp.get('rf')||1)},rfStrip:{value:st.chikaho?0:1}};
  m.onBeforeCompile=function(sh){
   for(var k in U)sh.uniforms[k]=U[k];
   sh.vertexShader='attribute vec4 rfFr;attribute vec3 rfEx;varying vec4 vFr;varying vec3 vEx;varying vec3 vL;varying vec2 vC;\n'+
