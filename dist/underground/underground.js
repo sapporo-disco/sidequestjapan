@@ -9070,7 +9070,7 @@ function startTour(dense,dest,meters){
   entrance=[path[path.length-1].x,path[path.length-1].z];
  }else{
   var surf=surfaceRoute(ugrX?[ugrX.top[ugrX.top.length-1][0],ugrX.top[ugrX.top.length-1][2]]:np,entrance);
-  if(ugrX&&UGR.aroundExit)surf=UGR.aroundExit(surf,ugW,[ugrX.top[ugrX.top.length-1][0],ugrX.top[ugrX.top.length-1][2]]);
+  if(ugrX&&UGR.aroundExit)surf=UGR.aroundExit(surf,ugW,[ugrX.top[ugrX.top.length-1][0],ugrX.top[ugrX.top.length-1][2]],buildingH);
   for(var si=1;si<surf.length;si++)
    path.push(new THREE.Vector3(surf[si][0],0.3,surf[si][1]));}
  var pl=pathLens(path),lens=pl.lens,total=pl.total;
@@ -13137,7 +13137,7 @@ function animate(){
     camOverride={pos:eyeCam.pos.clone().lerp(oblCam.pos,oblF),
      look:eyeCam.look.clone().lerp(oblCam.look,oblF)};
     if(UGR&&UGR.exitCam&&tour.ugrExit){var uxc=UGR.exitCam(tour,exitHeadArc,xe,tourPoint);
-     if(uxc){camOverride=uxc.cam;corridorTarget=uxc.corr;if(pulse)pulse.visible=true;tour.fov=uxc.fov;}}
+     if(uxc){camOverride=uxc.cam;corridorTarget=uxc.corr;if(pulse)pulse.visible=false;tour.fov=uxc.fov;}}
    }else if(tf<SURF_END){tour.phase='surface';
     // Surface walk to the hotel along the thin gold line, still one move.
     var wf=(tf-EXIT_END)/(SURF_END-EXIT_END),we=smooth01(wf);
@@ -13149,7 +13149,7 @@ function animate(){
     corridorTarget=0.15*(1-smooth01((surfArc-tour.exitArc)/20));
     camOverride=obliqueCam(surfArc,52,30);
     if(UGR&&UGR.surfCam&&tour.ugrExit){var usc=UGR.surfCam(tour,surfArc,tourPoint,camOverride);
-     if(usc){camOverride=usc.cam;corridorTarget=usc.corr;tour.fov=usc.fov;}}
+     if(usc){camOverride=usc.cam;corridorTarget=usc.corr;tour.fov=usc.fov;if(pulse)pulse.visible=usc.cam.pos.y>8;}}
    }else if(tf<ARRIVE_END){tour.phase='arrival';
     // Arrival: push in close on the hotel itself, name readable, one move.
     var hf=(tf-SURF_END)/(ARRIVE_END-SURF_END);

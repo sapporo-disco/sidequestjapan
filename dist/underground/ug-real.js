@@ -597,7 +597,7 @@ R.drawExit=function(grp,c){
 // sides and the stair opening behind it), never over it: step out from
 // under the roof, turn to the side the route goes, walk past the side,
 // then carry on. R._xSide is that first turn (left/right).
-R.aroundExit=function(surf0,ugW,O0){
+R.aroundExit=function(surf0,ugW,O0,bh){
  R._xSide=null;R._shelterIn=null;var P=R.exitPlan;if(!P||!R._x||!surf0||surf0.length<2)return surf0;
  // the walk goes from the exit (O0) to surf[1]: surf[0] is only the
  // road point the street search started from
@@ -616,6 +616,12 @@ R.aroundExit=function(surf0,ugW,O0){
   if(!far&&Math.hypot(surf[j][0]-O[0],surf[j][1]-O[1])>15)far=surf[j];}
  if(!cross)return surf0;
  var tg=far||surf[surf.length-1],s=uv(tg)[1]>=0?1:-1;
+ // go round on the side the route goes, unless a building stands there
+ // and the other side is open (the side step must stay on the street)
+ function blockedSide(sg){if(!bh)return 0;var n=0,A=v2(v2(O,dw,1.2),nw,sg*off),B=v2(v2(Fw,dw,-2.0),nw,sg*off);
+  for(var k=0;k<=6;k++){var q=v2(A,sub2(B,A),k/6);if(bh(q[0],q[1])>0)n++;}return n;}
+ var b0=blockedSide(s),b1=blockedSide(-s);if(b0>b1)s=-s;
+ R._xBlocked=[b0,b1];
  var A1=v2(O,dw,1.2),S=v2(A1,nw,s*off),out=[O,A1,S];
  function joinFrom(last){for(var j=1;j<surf.length;j++){if(inside(surf[j])||hits(last,surf[j]))continue;
   // and the rest of the route from there stays off the exit
