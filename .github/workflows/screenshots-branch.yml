@@ -21,6 +21,8 @@ jobs:
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
+      - name: Japanese fonts (signs showed as boxes)
+        run: sudo apt-get install -y -q fonts-noto-cjk >/dev/null
       - run: npm install --prefix /tmp/shot --no-save puppeteer-core pngjs
       - name: Shoot trial pages
         env:
