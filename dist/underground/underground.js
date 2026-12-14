@@ -13293,6 +13293,10 @@ function animate(){
  ground.visible=!indoorTour;
  if(tour&&tour.ugrCamLow)ground.visible=false; // trial: eye still below street level on the exit stairs
  if(UGR&&UGR.lowHide)UGR.lowHide(scene,!!(tour&&tour.ugrCamLow&&(tour.phase==='exit'||tour.phase==='surface')));
+ if(UGR){var ugEye=!!(tour&&(tour.phase==='exit'||tour.phase==='surface')&&camera.position.y<10);
+  // trial: at eye level the street route lies on the road, and the see-through ghost (drawn over everything for the bird's-eye view) is off
+  if(ugEye){if(surfGhost)surfGhost.visible=false;if(exitRing)exitRing.visible=false;}
+  [surfLine,surfCase,surfChev].forEach(function(o){if(o)o.position.y=ugEye?-1.85:0;});}
   buildingMats.forEach(function(m){
   if(m.uniforms){m.uniforms.uOpacity.value=buildOpacity;
    // hide the original building where the selected hotel stands,

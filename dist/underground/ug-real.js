@@ -620,9 +620,11 @@ R.drawExit=function(grp,c){
  var bk=v2(P.T,d,2.6-Lh);hb(hw2*2,2.75,0.18,bk[0],1.37,bk[1],backM);
  [-1,1].forEach(function(sd){var sq=v2(cx,n,sd*hw2);hb(0.06,2.6,Lh,sq[0],1.3,sq[1],glassM);
   [2.6-0.1,2.6-Lh+0.1].forEach(function(u){var pq=v2(v2(P.T,d,u),n,sd*hw2);hb(0.14,2.75,0.14,pq[0],1.37,pq[1],frameM);});});
- var fq=v2(P.T,d,2.62),fs=new THREE.Mesh(new THREE.PlaneGeometry(hw2*2,hw2*2*192/1024),
-  new THREE.MeshBasicMaterial({map:stx,side:THREE.DoubleSide}));
- fs.position.set(fq[0],2.62,fq[1]);fs.rotation.y=ang;fs.renderOrder=6;grp.add(fs);
+ // number on the fascia, readable from the street and from the stairs
+ // (two one-sided faces: a double-sided one reads mirrored from inside)
+ [[2.63,0],[2.57,Math.PI]].forEach(function(f){var fq=v2(P.T,d,f[0]),fs=new THREE.Mesh(new THREE.PlaneGeometry(hw2*2,hw2*2*192/1024),
+  new THREE.MeshBasicMaterial({map:stx,side:THREE.FrontSide}));
+  fs.position.set(fq[0],2.62,fq[1]);fs.rotation.y=ang+f[1];fs.renderOrder=6;grp.add(fs);});
 };
 // the street walk from the exit must go round the exit (roof, glass
 // sides and the stair opening behind it), never over it: step out from
