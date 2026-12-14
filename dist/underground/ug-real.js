@@ -417,13 +417,14 @@ R.planExit=function(dest,dense,E,EXITS,DEPTH,S,opt){
   walk=walk.concat(lg.slice(1));
   if(!blocked(T,F,walk)){pick={T:T,F:F,P0:P0,C:pr.q,k:pr.k,ext:pr.ext,shift:sh,along:cd[1],legs:lg};return true;}
   return false;});
+ var fallback=!pick;
  if(!pick){var T0=E,F0=v2(E,d,-run),P00=v2(F0,d,-5.2),p0=project(P00);pick={T:T0,F:F0,P0:P00,C:p0.q,k:p0.k,ext:p0.ext,shift:0,legs:legsFor(p0.q,P00,F0)};}
  var code=null,bd=6;
  (EXITS||[]).forEach(function(ex){var dd=Math.hypot(ex[0]-E[0],ex[1]-E[1]);if(dd<bd){bd=dd;code=ex[2];}});
  var num=code&&/(\d+)$/.exec(code);
  R.exitPlan={legs:pick.legs,E:E,T:pick.T,F:pick.F,P0:pick.P0,C:pick.C,k:pick.k,ext:pick.ext,shift:pick.shift,
   fromEnd:dense.length-1-pick.k,d:d,n:n,run:run,n1:n1,n2:n2,rs:rs,DEPTH:DEPTH,confirmed:!!sd,
-  code:code,num:num?num[1]:'',name:code&&S&&S[code]?String(S[code]):'',O:v2(pick.T,d,2.6)};
+  code:code,num:num?num[1]:'',name:code&&S&&S[code]?String(S[code]):'',O:v2(pick.T,d,2.6),fallback:fallback};
  // the climb: foot, landing start/end, top (local, with height)
  var P=R.exitPlan,u1=n1*STEP_T,u2=u1+LAND;
  P.climb=[[P.F[0],DEPTH,P.F[1]],[v2(P.F,d,u1)[0],DEPTH+n1*rs,v2(P.F,d,u1)[1]],
@@ -437,7 +438,7 @@ R.planExit=function(dest,dense,E,EXITS,DEPTH,S,opt){
   var best=P,bs=score(P);
   if(bs>0){[[-d[0],-d[1]],[n[0],n[1]],[-n[0],-n[1]]].forEach(function(dd){if(bs===0)return;
    var o2=Object.assign({},opt,{dOverride:dd});R.planExit(dest,dense,E,EXITS,DEPTH,S,o2);
-   var Q=R.exitPlan;if(Q){var sc=score(Q);if(sc<bs){best=Q;bs=sc;}}});}
+   var Q=R.exitPlan;if(Q&&!Q.fallback){var sc=score(Q);if(sc<bs){best=Q;bs=sc;}}});}
   R.exitPlan=best;R.exitPlan.streetBlocked=bs;}
 };
 function inRect(q,A,dir,len,half,pad){var r=sub2(q,A),u=dot2(r,dir),v=dot2(r,[-dir[1],dir[0]]);
