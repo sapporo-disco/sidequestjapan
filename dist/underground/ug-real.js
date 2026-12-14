@@ -1264,7 +1264,7 @@ function drawStation(g,W,Hh,cx,cz,K,ox,oy,tour,head,hdg,big){
  g.fillStyle='#141a23';g.fillRect(0,0,W,Hh);
  var T=R._net,L=netLines();g.lineCap='round';g.lineJoin='round';
  // other passages (data: the passage network), ~9 m wide
- g.strokeStyle='#3a4452';g.lineWidth=Math.max(3,9*K);
+ g.strokeStyle=big?'#4a5666':'#3a4452';g.lineWidth=Math.max(big?6:3,9*K);
  L.forEach(function(l){var a=X(l[0][0],l[0][1]),b=X(l[1][0],l[1][1]);g.beginPath();g.moveTo(a[0],a[1]);g.lineTo(b[0],b[1]);g.stroke();});
  // this route's passage at its real width
  var C=R._corr;if(C&&C.pts&&C.ugW){g.fillStyle='#4d5868';
@@ -1274,7 +1274,7 @@ function drawStation(g,W,Hh,cx,cz,K,ox,oy,tour,head,hdg,big){
    g.beginPath();g.moveTo(q[0][0],q[0][1]);for(var k=1;k<4;k++)g.lineTo(q[k][0],q[k][1]);g.closePath();g.fill();}}
  // the route: walked grey, ahead yellow
  var p=tour.path,Ls=tour.lens,cut=Math.min(tour.arc||0,tour.total);
- [[0,cut,'rgba(170,178,190,.75)',big?3:5],[cut,tour.total,'#ffd23f',big?4:6]].forEach(function(sg){
+ [[0,cut,'rgba(170,178,190,.85)',big?4:5],[cut,tour.total,'#ffd23f',big?5:6]].forEach(function(sg){
   g.strokeStyle=sg[2];g.lineWidth=sg[3];g.beginPath();var st=false;
   var s0=onPath(tour,sg[0]),q0=X(s0.x,s0.z);g.moveTo(q0[0],q0[1]);
   for(var i=0;i<p.length;i++){if(Ls[i]<=sg[0]||Ls[i]>=sg[1])continue;var q=X(p[i].x,p[i].z);g.lineTo(q[0],q[1]);st=true;}
