@@ -10,8 +10,10 @@ const { PNG } = require('pngjs');
 
 const ROOT = path.join(__dirname, '..');
 const DIST = path.join(ROOT, 'dist');
-const OUT = path.join(ROOT, 'screenshots', 'latest');
-const PAGES = [
+// SHOT_OUT / SHOT_PAGES (JSON) let a branch workflow shoot other pages
+// (e.g. the realism trial) into another folder. Default = the two live shots.
+const OUT = process.env.SHOT_OUT ? path.join(ROOT, process.env.SHOT_OUT) : path.join(ROOT, 'screenshots', 'latest');
+const PAGES = process.env.SHOT_PAGES ? JSON.parse(process.env.SHOT_PAGES) : [
   { name: 'top-ja.png', url: '/ja/', waitMs: 14000 },
   { name: 'underground-ja.png', url: '/ja/underground/', waitMs: 16000 },
 ];
@@ -102,7 +104,7 @@ async function shoot(browser, base, page) {
   }
   fs.mkdirSync(OUT, { recursive: true });
   fs.writeFileSync(path.join(OUT, page.name), buf);
-  console.log(`  saved screenshots/latest/${page.name} (${buf.length} bytes)`);
+  console.log(`  saved ${OUT}/${page.name} (${buf.length} bytes)`);
   await tab.close();
 }
 
@@ -123,7 +125,9 @@ async function shoot(browser, base, page) {
   try {
     for (const page of PAGES) {
       console.log(page.name, page.url);
-      await shoot(browser, base, page);
+      if (process.env.SHOT_PAGES) {
+        try { await shoot(browser, base, page); } catch (e) { console.log('  FAILED shot:', e.message); }
+      } else await shoot(browser, base, page);
     }
   } finally {
     await browser.close();

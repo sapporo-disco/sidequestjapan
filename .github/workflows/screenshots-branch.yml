@@ -1,0 +1,39 @@
+name: Screenshots (Claude branch trial)
+
+# Claude の作業ブランチ専用。main には一切 push しない。
+# claude/** に push すると試作ページを撮影し、同じブランチの screenshots/branch/ に保存する。
+on:
+  push:
+    branches: ['claude/**']
+    paths-ignore:
+      - 'screenshots/**'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: shots-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  shoot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - run: npm install --prefix /tmp/shot --no-save puppeteer-core pngjs
+      - name: Shoot trial pages
+        env:
+          NODE_PATH: /tmp/shot/node_modules
+          SHOT_OUT: screenshots/branch
+        run: |
+          if [ -f tools/branch_shots.json ]; then export SHOT_PAGES="$(cat tools/branch_shots.json)"; fi
+          node tools/screenshot_3d.js
+      - name: Commit shots to this branch only
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add screenshots/branch/
+          git diff --cached --quiet && exit 0
+          git commit -m "branch shots from ${GITHUB_SHA::7} [skip ci]"
+          git push origin "HEAD:${GITHUB_REF_NAME}"

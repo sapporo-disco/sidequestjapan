@@ -6,6 +6,8 @@
 (function(){
 'use strict';
 var CFG=window.UG_CFG||{}, S=Object.assign({},CFG.strings||{},CFG), qp=new URLSearchParams(location.search);
+// realism trial hooks: only the test page /ja/underground-real/ sets UG_REAL (ug-real.js); live never does
+var UGR=window.UG_REAL||null;
 // ---------- languages: ja / zh-Hant / en ----------
 // The map was built as Japanese vs Traditional Chinese. English is the
 // third branch: L3(ja,zh) picks ja, zh, or English. English comes from
@@ -1526,10 +1528,12 @@ function makeHotelBuilding(dest){
  shadow.material.userData.baseOpacity=0.38;
  shadow.rotation.x=-Math.PI/2;shadow.position.y=0.18;shadow.renderOrder=6;
  grp.add(shadow);destPinParts.push(shadow);
- var plinth=new THREE.Mesh(new THREE.BoxGeometry(W+3,2.2,D+3),solid(0x6e7884));
+ var plinth=new THREE.Mesh(new THREE.BoxGeometry(W+3,2.2,UGR&&UGR.hotelEntrance?D+0.6:D+3),solid(0x6e7884));
  plinth.position.y=1.1;plinth.renderOrder=8;grp.add(plinth);destPinParts.push(plinth);
  var apron=new THREE.Mesh(new THREE.BoxGeometry(W+6,0.5,D+6),solid(0xe8eef4,0.97));
  apron.position.y=0.25;apron.renderOrder=7;grp.add(apron);destPinParts.push(apron);
+ if(UGR&&UGR.hotelEntrance)UGR.hotelEntrance(grp,{W:W,D:D,H:H,look:look,dest:dest,mat:mat,solid:solid,parts:destPinParts,name:(CFG.destNames||{})[dest.id]||dest.id});
+ else{
  var canopy=new THREE.Mesh(new THREE.BoxGeometry(17,0.8,6.5),solid(look.accent,0.98));
  canopy.position.set(0,5.0,D/2+2.2);canopy.renderOrder=9;
  grp.add(canopy);destPinParts.push(canopy);
@@ -1537,6 +1541,7 @@ function makeHotelBuilding(dest){
   new THREE.MeshBasicMaterial({color:0xffd9a0,transparent:true,opacity:0,depthWrite:false}));
  door.material.userData.baseOpacity=0.95;
  door.position.set(0,4.2,D/2+0.4);door.renderOrder=10;grp.add(door);destPinParts.push(door);
+ }
  grp.position.set(dest.pos[0],0,dest.pos[1]);
  grp.rotation.y=0.184; // street-grid alignment: never angled across a road
  return grp;
@@ -9033,6 +9038,10 @@ function startTour(dense,dest,meters){
    apA=dense[Math.max(0,dense.length-2)];apB=dense[dense.length-1];
    apDx=apB[0]-apA[0];apDz=apB[1]-apA[1];apLn=Math.hypot(apDx,apDz)||1;
    stairBottom=ugW([npS[0]-apDx/apLn*stairRun,npS[1]-apDz/apLn*stairRun]);}}
+ var ugrStair=null;
+ if(UGR&&UGR.stairDir&&!direct){ugrStair=UGR.stairDir(dest,npS,EXITS);
+  if(ugrStair){apDx=ugrStair.d[0];apDz=ugrStair.d[1];apLn=Math.hypot(apDx,apDz)||1;
+   stairBottom=ugW([npS[0]-apDx/apLn*stairRun,npS[1]-apDz/apLn*stairRun]);}}
  pre.forEach(function(q){path.push(q);});
  // last point before the climb to the street (the stair foot, or for a
  // hotel at JR Sapporo itself the South Exit door at ground level)
@@ -9136,6 +9145,17 @@ function startTour(dense,dest,meters){
  if(escArc){turns.push({arc:Math.max(6,escArc[0]-15),dir:'left'}); // out of the West Gates, turn left south
   turns.push({arc:escArc[0],dir:'down'});}
  if(!direct)turns.push({arc:underLen,dir:'up'}); // exit stairs
+ if(ugrStair&&!direct&&path.length>lastUnder+2){ // trial: which way to turn at the top of the exit stairs
+  var tq=path[lastUnder+1],tn2=null;
+  for(var tk=lastUnder+2;tk<path.length;tk++)if(Math.hypot(path[tk].x-tq.x,path[tk].z-tq.z)>6){tn2=path[tk];break;}
+  if(tn2){var sv=ugW([ugrStair.d[0],ugrStair.d[1]]),s0=ugW([0,0]);
+   var sx=sv[0]-s0[0],sz=sv[1]-s0[1],ux=tn2.x-tq.x,uz=tn2.z-tq.z;
+   var ca2=(sx*ux+sz*uz)/((Math.hypot(sx,sz)*Math.hypot(ux,uz))||1);
+   var td=ca2>0.82?'up':((sz*ux-sx*uz)>0?'left':'right');
+   if(ca2<-0.5)td='back';
+   dest._ugrTurn={code:ugrStair.code,dir:td};
+   if(UGR.onTurn)setTimeout(function(){UGR.onTurn(dest,td,ugrStair);},0);
+   if(td!=='up')turns.push({arc:exitArc+0.5,dir:td==='back'?'down':td});}}
  turns.sort(function(a,b){return a.arc-b.arc;});
  var warp=[],wAcc=0,wOldAcc=0,WN=480;
  for(var wi=0;wi<=WN;wi++){
@@ -11203,6 +11223,7 @@ function buildCorridor(dense,segTags){
   if(mats[name])return mats[name];
   var st=SEG_STYLE[name]||SEG_STYLE.chikaho;
   var wt=shopWallTex(st),ft=floorTex(st),ct=ceilTex(st);
+  if(UGR&&UGR.tex){var rt=UGR.tex(st,{canvasTex:canvasTex,shopWallTex:shopWallTex});if(rt){wt=rt.wall||wt;ft=rt.floor||ft;ct=rt.ceil||ct;}}
   ft.repeat.set(3,3);ct.repeat.set(2.4,2.6);
   mats[name]={
    wall:cMat(new THREE.MeshBasicMaterial({map:wt,depthWrite:false,side:THREE.DoubleSide}),0.97),
@@ -11382,6 +11403,8 @@ function buildCorridor(dense,segTags){
  buildHinode(grp,pts);
  buildOdoriDome(grp,pts);
  buildPoleTown(grp,pts,tags,halfW);
+ if(UGR&&UGR.corridor)UGR.corridor(grp,{pts:pts,tags:tags,halfW:halfW,ceilYs:ceilYs,origN:origN,DEPTH:DEPTH,
+  cMat:cMat,canvasTex:canvasTex,offsetRibbon:offsetRibbon,wallRibbon:wallRibbon,SEG_STYLE:SEG_STYLE,N:N,GATES:GATES,L3:L3,CFG:CFG});
  return grp;}
 
 // Pole Town entrances and direction signs. Both ends have glass doors
@@ -13263,6 +13286,7 @@ function animate(){
  scene.fog.far=5600-5440*corridorFade;
  scene.fog.color.setHex(0x141c30);
  fxFrame(dt,t); // v164 look: time-of-day light, cars, snow
+ if(UGR&&UGR.fog)UGR.fog(scene.fog,corridorFade);
  // old routes fade out (no cut when switching hotels)
  for(var fi=fadingRoutes.length-1;fi>=0;fi--){var fr=fadingRoutes[fi];
   fr.t+=dt/0.45;var fo=1-smooth01(fr.t);

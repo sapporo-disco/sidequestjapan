@@ -1,0 +1,8 @@
+[
+ {"name":"real-chikaho.png","url":"/ja/underground-real/?from=sapporo&to=wyndham&tourT=0.18","waitMs":16000},
+ {"name":"live-chikaho.png","url":"/ja/underground/?from=sapporo&to=wyndham&tourT=0.18","waitMs":16000},
+ {"name":"real-odori.png","url":"/ja/underground-real/?from=sapporo&to=wyndham&tourT=0.4","waitMs":12000},
+ {"name":"real-pole.png","url":"/ja/underground-real/?from=sapporo&to=stream&tourT=0.62","waitMs":16000},
+ {"name":"live-pole.png","url":"/ja/underground/?from=sapporo&to=stream&tourT=0.62","waitMs":16000},
+ {"name":"real-exit.png","url":"/ja/underground-real/?from=sapporo&to=wyndham&tourT=0.8&stairTest=E","waitMs":16000}
+]
