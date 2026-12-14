@@ -305,6 +305,7 @@ var TURN_TXT={left:T3('上がったら左へ','上地面後往左','At the top, 
  back:T3('上がったら振り返って進む','上地面後回頭走','At the top, turn around')};
 R.onTurn=function(dest,dir,s){
  window.__UGR_TURN={dest:dest.id,code:s&&s.code,dir:dir,dbg:s&&s.dbg&&s.dbg.map(function(v){return Math.round(v*100)/100;}),path:s&&s.dbgPath,frac:s&&s.frac,dpos:dest.pos};
+ R._turnDir=dir;
  var tx=TURN_TXT[dir];if(!tx)return;
  var big=document.querySelector('.lab.bigexit');
  if(big&&big.textContent.indexOf(tx)<0)big.textContent=big.textContent+' → '+tx;
@@ -473,6 +474,7 @@ R.bandWalk=function(walk){
  return out;};
 R.planExit=function(dest,dense,E,EXITS,DEPTH,S,opt){
  R.exitPlan=null;R._x=null;if(opt&&opt.ugW)R._ugW=opt.ugW;
+ R._area=null;if(opt&&opt.ugW&&opt.tags&&dense)R._area={p:dense.map(opt.ugW),t:opt.tags.slice()};
  if(!dense||dense.length<2||!E)return;
  var last=dense[dense.length-1];
  if(Math.hypot(last[0]-E[0],last[1]-E[1])>(R._trimmed?130:16))return;
@@ -993,9 +995,116 @@ R._gaze=function(tour,arc,look){
  var wc=sm(u,u+3,arc)*(1-sm(e-3,e,arc));if(wc>0)look.y+=(X.top[1]-look.y)*0.5*wc;
  if(X.turn){var wt=sm(e-1,e+3,arc)*(1-sm(e+8,e+16,arc));if(wt>0)toward(look,X.turn,0.6*wt);}
  if(arc>u-24&&arc<e+4)tour._ugrFocus=1;};
+
+// ---------------------------------------------------------------- mission HUD
+// The walk read as a short mission, the way the station walk videos do it
+// (owner 2026-12-14: Shinjuku and Umeda clips): the goal top-left with
+// the metres left, the floor and the place you are in, a round map that
+// turns with you, the "beep" at the ticket gate, which exit and which way
+// at the top of the stairs, and an arrival card. Drawn from the route
+// itself; nothing here is a photo.
+var AREA={
+ apia:['アピア','APIA','APIA'],
+ sapporoConc:['地下鉄さっぽろ駅','地鐵札幌站','Subway Sapporo Station'],
+ chikaho:['チ・カ・ホ','札幌站前大道地下步行空間','Chi-Ka-Ho'],
+ odoriSta:['大通駅','大通站','Odori Station'],
+ aurora:['オーロラタウン','極光城','Aurora Town'],
+ pole:['ポールタウン','北極城','Pole Town'],
+ tohoConc:['東豊線さっぽろ駅','東豐線札幌站','Toho Line Sapporo Station'],
+ gallery500:['500m美術館','500m美術館','500m Gallery'],
+ busConc:['バスセンター前駅','巴士中心前站','Bus Center-mae Station'],
+ nishi2:['西2丁目地下歩道','西2丁目地下步道','Nishi 2-chome Underpass']};
+function areaName(tag){var a=AREA[tag];if(!a)return null;return{main:T3(a[0],a[1],a[2]),sub:LANG==='en'?'':a[2]};}
+var HUD=null;
+function hudBuild(){if(HUD)return HUD;
+ var st=document.createElement('style');
+ st.textContent='#ugHud{position:fixed;inset:0;pointer-events:none;z-index:25;font-family:system-ui,-apple-system,"Hiragino Sans",sans-serif;display:none}'+
+ '#ugHud .tl{position:absolute;left:10px;top:102px;display:flex;flex-direction:column;gap:6px;align-items:flex-start;max-width:64vw}#ugHud .m{background:rgba(14,17,23,.78);border-left:3px solid #ffd23f;border-radius:6px;padding:5px 10px 6px;color:#fff}'+
+ '#ugHud .m .k{font-size:10px;color:#ffd23f;letter-spacing:.04em}#ugHud .m .t{font-size:15px;font-weight:800;line-height:1.25;margin-top:1px}'+
+ '#ugHud .m .r{font-size:12px;color:#ffd23f;font-weight:700;margin-top:2px;font-variant-numeric:tabular-nums}'+
+ '#ugHud .chip{display:flex;align-items:center;gap:6px;background:rgba(14,17,23,.78);border-radius:5px;padding:3px 9px 3px 3px;color:#fff;font-size:12px;font-weight:700;transition:opacity .4s}'+
+ '#ugHud .chip b{background:#ffd23f;color:#111;border-radius:3px;padding:1px 5px;font-size:11px}#ugHud .chip i{font-style:normal;font-weight:500;color:#b9c0cc;font-size:10px;margin-left:2px}'+
+ '#ugHud canvas{position:absolute;right:10px;top:222px;width:104px;height:104px;border-radius:50%;box-shadow:0 0 0 2px rgba(255,255,255,.75),0 2px 8px rgba(0,0,0,.4)}'+
+ '#ugHud .toast{position:absolute;left:50%;top:44%;transform:translate(-50%,-50%) scale(.96);background:rgba(14,17,23,.86);color:#fff;border-radius:999px;padding:8px 18px;font-size:15px;font-weight:800;opacity:0;transition:opacity .25s,transform .25s;white-space:nowrap}'+
+ '#ugHud .toast.on{opacity:1;transform:translate(-50%,-50%) scale(1)}#ugHud .toast em{font-style:normal;color:#3ee08a;margin-right:6px}'+
+ '#ugHud .clear{position:absolute;left:50%;top:30%;transform:translate(-50%,-50%);text-align:center;color:#fff;opacity:0;transition:opacity .6s;text-shadow:0 2px 10px rgba(0,0,0,.7);width:86vw}'+
+ '#ugHud .clear.on{opacity:1}#ugHud .clear .c1{font-size:12px;font-weight:800;color:#3ee08a;letter-spacing:.2em}#ugHud .clear .c2{font-size:22px;font-weight:900;margin-top:4px;line-height:1.3}';
+ document.head.appendChild(st);
+ var root=document.createElement('div');root.id='ugHud';
+ root.innerHTML='<div class="tl"><div class="m"><div class="k"></div><div class="t"></div><div class="r"></div></div><div class="chip"><b></b><span></span></div></div><canvas width="208" height="208"></canvas><div class="toast"></div><div class="clear"><div class="c1"></div><div class="c2"></div></div>';
+ document.body.appendChild(root);
+ HUD={root:root,k:root.querySelector('.m .k'),t:root.querySelector('.m .t'),r:root.querySelector('.m .r'),
+  chip:root.querySelector('.chip'),fl:root.querySelector('.chip b'),pl:root.querySelector('.chip span'),
+  cv:root.querySelector('canvas'),toast:root.querySelector('.toast'),clr:root.querySelector('.clear'),
+  c1:root.querySelector('.clear .c1'),c2:root.querySelector('.clear .c2'),tour:null,hdg:null,shown:{}};
+ return HUD;}
+function hudToast(H,key,html,ms){if(H.shown[key])return;H.shown[key]=1;H.toast.innerHTML=html;H.toast.classList.add('on');
+ clearTimeout(H._tt);H._tt=setTimeout(function(){H.toast.classList.remove('on');},ms||1600);}
+function destTitle(d){var n=(window.UG_CFG&&window.UG_CFG.destNames||{})[d.id]||d.name||d.id;return n;}
+function hudMap(H,tour,head){
+ var g=H.cv.getContext('2d'),W=208,C=104,K=1.15; // px per metre (canvas px)
+ var p=tour.path,ahead=onPath(tour,Math.min(tour.total,tour.arc+4)),back=onPath(tour,Math.max(0,tour.arc-4));
+ var dx=ahead.x-back.x,dz=ahead.z-back.z,h=Math.hypot(dx,dz)>0.5?Math.atan2(dx,-dz):(H.hdg||0);
+ if(H.hdg===null)H.hdg=h;var dh=h-H.hdg;while(dh>Math.PI)dh-=2*Math.PI;while(dh<-Math.PI)dh+=2*Math.PI;H.hdg+=dh*0.12;
+ var ca=Math.cos(-H.hdg),sa=Math.sin(-H.hdg);
+ function X(v){var x=(v.x-head.x)*K,z=(v.z-head.z)*K;return[C+x*ca-z*sa,C+x*sa+z*ca];}
+ g.clearRect(0,0,W,W);g.save();g.beginPath();g.arc(C,C,C,0,7);g.clip();
+ g.fillStyle='rgba(16,20,28,.86)';g.fillRect(0,0,W,W);
+ g.strokeStyle='rgba(255,255,255,.08)';g.lineWidth=2;for(var r=40;r<C;r+=40){g.beginPath();g.arc(C,C,r,0,7);g.stroke();}
+ // the walk: done in grey, ahead in yellow
+ var L=tour.lens,cut=tour.arc;
+ g.lineCap='round';g.lineJoin='round';
+ [[0,cut,'rgba(170,178,190,.7)',7],[cut,tour.total,'#ffd23f',9]].forEach(function(seg){
+  g.strokeStyle=seg[2];g.lineWidth=seg[3];g.beginPath();var st=false;
+  for(var i=0;i<p.length;i++){if(L[i]<seg[0]-2||L[i]>seg[1]+2)continue;var q=X(p[i]);if(!st){var s0=X(onPath(tour,seg[0]));g.moveTo(s0[0],s0[1]);st=true;}g.lineTo(q[0],q[1]);}
+  if(st){var e0=X(onPath(tour,seg[1]));g.lineTo(e0[0],e0[1]);g.stroke();}});
+ // the exit and the goal
+ if(tour.exitArc){var ex=X(onPath(tour,tour.exitArc));g.fillStyle='#ffd23f';g.fillRect(ex[0]-7,ex[1]-7,14,14);g.fillStyle='#111';g.font='bold 11px sans-serif';g.textAlign='center';g.fillText('出',ex[0],ex[1]+4);}
+ var go=X(p[p.length-1]);g.fillStyle='#ff4a3a';g.beginPath();g.arc(go[0],go[1],8,0,7);g.fill();
+ g.restore();
+ // you: arrow up the middle
+ g.fillStyle='#fff';g.strokeStyle='rgba(0,0,0,.5)';g.lineWidth=2;g.beginPath();g.moveTo(C,C-16);g.lineTo(C+11,C+12);g.lineTo(C,C+5);g.lineTo(C-11,C+12);g.closePath();g.fill();g.stroke();
+ // north
+ var nv=[C+(0*ca-(-1)*sa)*(C-14),C+(0*sa+(-1)*ca)*(C-14)];
+ g.fillStyle='#ff6a5a';g.font='bold 18px sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillText('N',nv[0],nv[1]);g.textBaseline='alphabetic';}
+R.hud=function(tour){
+ var H=hudBuild();
+ var on=!!(tour&&tour.path&&tour.phase!=='overview'&&(tour.phase!=='approach'||tour.atGate));
+ if(!on){if(H.root.style.display!=='none'){H.root.style.display='none';H.clr.classList.remove('on');}H.tour=null;return;}
+ if(H.tour!==tour){H.tour=tour;H.hdg=null;H.shown={};H.clr.classList.remove('on');H.toast.classList.remove('on');
+  var nm=destTitle(tour.dest);
+  H.k.textContent=T3('札幌地下ミッション','札幌地下任務','Sapporo Underground Mission');
+  H.t.textContent=T3(nm+'へ行け','前往 '+nm,'Get to '+nm);}
+ H.root.style.display='block';
+ var arc=tour.arc||0,head=onPath(tour,arc);
+ var left=Math.max(0,Math.round((tour.total-arc)/10)*10);
+ H.r.textContent=T3('残り '+left+'m','剩餘 '+left+'m',left+' m to go');
+ // floor and place
+ var fl,pl,sub='',P=R.exitPlan;
+ var onStairs=tour.ugrExit&&arc>tour.underLen-1&&arc<tour.exitArc;
+ if(onStairs&&P){fl=T3('階段','樓梯','STAIRS');pl=T3((P.num?P.num+'番出口':P.name||'出口'),(P.num?P.num+'號出口':'出口'),'Exit '+(P.num||''));}
+ else if(head.y>-1.2){fl=tour.phase==='approach'||arc<tour.underLen*0.5?'1F':T3('地上','地面','STREET');
+  pl=fl==='1F'?T3('JR札幌駅','JR札幌站','JR Sapporo Station'):T3('歩道','人行道','Sidewalk');}
+ else{fl='B1';var A=R._area,best=null;
+  if(A){var bd=1e9;for(var i=0;i<A.p.length;i+=2){var d=Math.hypot(A.p[i][0]-head.x,A.p[i][1]-head.z);if(d<bd){bd=d;best=A.t[i];}}}
+  if(tour.phase==='approach'&&tour.gate){best=null;pl=T3('改札','剪票口','Ticket gates');}
+  var an=areaName(best);if(an){pl=an.main;sub=an.sub;}else if(!pl)pl=T3('地下通路','地下通道','Underground');}
+ H.fl.textContent=fl;H.pl.innerHTML='';H.pl.textContent=pl;if(sub){var it=document.createElement('i');it.textContent=sub;H.pl.appendChild(it);}
+ hudMap(H,tour,head);
+ // the beep at the ticket gate: the IC pad lights and the doors open at
+ // the same step (gate scene, s=-1.75 m), so the card says so then too
+ if(tour.phase==='approach'&&tour.gate&&tour.gateS!==undefined&&tour.gateS>-1.75)
+  hudToast(H,'gate','<em>✓</em>'+T3('ピッ　読み取り完了','嗶　感應完成','Beep: card read'),1400);
+ // at the foot of the stairs: which exit, and which way at the top
+ if(tour.ugrExit&&P&&arc>tour.underLen-3&&arc<tour.exitArc){
+  var tw=TURN_TXT[R._turnDir]||'';
+  hudToast(H,'exit',T3((P.num?P.num+'番出口':'出口')+'へ上がる','走上'+(P.num?P.num+'號':'')+'出口','Up exit '+(P.num||''))+(tw?'　<span style="color:#ffd23f">'+tw+'</span>':''),2600);}
+ if(tour.phase==='arrival'&&!H.shown.clear){H.shown.clear=1;
+  H.c1.textContent=T3('到着','抵達','ARRIVED');H.c2.textContent=destTitle(tour.dest);H.clr.classList.add('on');}};
 // The panel at the bottom steps back while the sign or the gate is the
 // thing to see (the ticket gate walk-through, and the exit stairs)
 R.uiFocus=function(tour){
+ try{R.hud(tour);}catch(e){if(window.console)console.warn('hud',e);}
  var on=!!(tour&&((tour.phase==='approach'&&tour.gate&&tour.atGate)||tour._ugrFocus));
  if(tour)tour._ugrFocus=0;
  if(R._uiOn===on)return;R._uiOn=on;
