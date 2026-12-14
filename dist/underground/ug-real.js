@@ -181,6 +181,62 @@ Bucket.prototype.meshes=function(order){return this.m.map(function(e){var g=new 
 function mkMat(c,opts,base){var m=new THREE.MeshBasicMaterial(Object.assign({depthWrite:false,side:THREE.DoubleSide},opts));
  return c.cMat(m,base);}
 
+// ---------------------------------------------------------------- floor reflection
+// Polished floors mirror the ceiling: for each floor point the shader
+// follows the reflected view ray up to the ceiling and reads the real
+// ceiling texture there (blurred by the floor's roughness, stronger at a
+// glancing angle). The twin light strips of the passages are added the
+// same way. Only drawn at walking height; nothing here is a photo.
+var GLOSS={chikaho:1.0,sapporoConc:0.85,pole:0.9,apia:0.8,aurora:0.55,gallery500:0.7,busConc:0.7,tohoConc:0.7,odoriSta:0.5,nishi2:0.75,namboku:0.5};
+function reflectFloor(c,rp,rw,tag,st,ceilMesh,D){
+ var THREE=window.THREE,cmap=ceilMesh.material.map;if(!cmap||!THREE.ShaderChunk)return null;
+ var n=rp.length,pos=[],uv=[],fr=[],ex=[],idx=[];
+ for(var i=0;i<n;i++){
+  var p=rp[i],q=rp[Math.min(i+1,n-1)],o=rp[Math.max(i-1,0)];
+  var dx=q[0]-o[0],dz=q[1]-o[1],ln=Math.hypot(dx,dz)||1,nx=-dz/ln,nz=dx/ln,tx=dx/ln,tz=dz/ln;
+  var seg=ln/Math.max(1,Math.min(i+1,n-1)-Math.max(i-1,0)),w=rw[i],fw=w*2+0.6,cw=w*2+1.6;
+  var hcp=ceilMesh.geometry.attributes.position.array,h=(hcp[i*6+1]||D+4)-(D+0.19);
+  [1,-1].forEach(function(sd){
+   pos.push(p[0]+nx*fw/2*sd,D+0.19,p[1]+nz*fw/2*sd);
+   uv.push(i*0.45,0.5+sd*fw/2/cw);
+   fr.push(tx,tz,0.45/seg,1/cw);
+   ex.push(h,w,sd*fw/2);});
+  if(i>0){var v=(i-1)*2;idx.push(v,v+1,v+2,v+1,v+3,v+2);}}
+ var g=new THREE.BufferGeometry();
+ g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));
+ g.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2));
+ g.setAttribute('rfFr',new THREE.Float32BufferAttribute(fr,4));
+ g.setAttribute('rfEx',new THREE.Float32BufferAttribute(ex,3));
+ g.setIndex(idx);
+ var m=mkMat(c,{map:cmap,transparent:true,blending:THREE.AdditiveBlending},1);
+ var U={rfCam:{value:new THREE.Vector3()},rfRep:{value:new THREE.Vector2(cmap.repeat.x||1,cmap.repeat.y||1)},
+  rfGloss:{value:GLOSS[tag]||0.7},rfStrip:{value:st.chikaho?0:1}};
+ m.onBeforeCompile=function(sh){
+  for(var k in U)sh.uniforms[k]=U[k];
+  sh.vertexShader='attribute vec4 rfFr;attribute vec3 rfEx;varying vec4 vFr;varying vec3 vEx;varying vec3 vL;varying vec2 vC;\n'+
+   sh.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\n vFr=rfFr;vEx=rfEx;vL=position;vC=uv;');
+  sh.fragmentShader='uniform vec3 rfCam;uniform vec2 rfRep;uniform float rfGloss;uniform float rfStrip;varying vec4 vFr;varying vec3 vEx;varying vec3 vL;varying vec2 vC;\n'+
+   sh.fragmentShader.replace('#include <map_fragment>',[
+   ' float eh=rfCam.y-vL.y;',
+   ' vec2 tv=normalize(vFr.xy),nv=vec2(-tv.y,tv.x);',
+   ' vec2 fv=vL.xz-rfCam.xz;float dist=length(vec3(fv,eh));',
+   ' vec2 d=fv*(vEx.x/max(eh,0.35));',
+   ' float da=dot(d,tv),dc=dot(d,nv);',
+   ' vec2 ruv=(vC+vec2(da*vFr.z,dc*vFr.w))*rfRep;',
+   ' float rough=1.2+2.2*(1.0-rfGloss)+min(2.5,dist*0.06);',
+   ' vec3 cc=texture2D(map,ruv,rough).rgb;',
+   ' float lat=vEx.z+dc;',
+   ' float sp=rfStrip*smoothstep(0.75,0.2,abs(abs(lat)-0.42*vEx.y));',
+   ' vec3 hi=max(cc-0.62,0.0)*2.6+vec3(1.0,0.93,0.78)*sp*0.9;',
+   ' float cs=clamp(eh/max(dist,0.01),0.0,1.0);float fres=0.05+0.95*pow(1.0-cs,5.0);',
+   ' float k=rfGloss*mix(0.10,0.55,fres)*(1.0-smoothstep(3.0,9.0,eh))*(1.0-smoothstep(45.0,90.0,dist));',
+   ' float edge=smoothstep(0.0,0.6,vEx.y+0.3-abs(vEx.z));',
+   ' diffuseColor.rgb=(cc*0.2+hi)*k*edge;'].join('\n'));};
+ m.customProgramCacheKey=function(){return 'ugrReflect';};
+ var mesh=new THREE.Mesh(g,m);mesh.frustumCulled=false;
+ var tmp=new THREE.Vector3();
+ mesh.onBeforeRender=function(r,sc,cam){tmp.copy(cam.position);mesh.worldToLocal(tmp);U.rfCam.value.copy(tmp);};
+ return mesh;}
 R.corridor=function(grp,c){
  var THREE=window.THREE,pts=c.pts,tags=c.tags,halfW=c.halfW,ceilYs=c.ceilYs,D=c.DEPTH;
  R._corr={pts:pts,halfW:halfW};
@@ -206,6 +262,8 @@ R.corridor=function(grp,c){
  var floors=grp.children.filter(function(o){
   if(!o.isMesh||o.renderOrder!==8||!o.geometry||!o.geometry.attributes.position)return false;
   var p=o.geometry.attributes.position.array;return p.length>=6&&Math.abs(p[1]-(D+0.15))<0.01;});
+ // the ceiling of each run is added right after its floor (buildCorridor)
+ var ceils=floors.map(function(f){var o=grp.children[grp.children.indexOf(f)+1];return o&&o.isMesh&&o.material&&o.material.map?o:null;});
  var fi=0,rnd=rng(pts.length*131+Math.round(pts[0][0]));
  runs.forEach(function(run){
   var idx=run.idx;if(idx.length<2)return;
@@ -219,6 +277,8 @@ R.corridor=function(grp,c){
   var ao=c.offsetRibbon(rp,0,rw.map(function(w){return w*2+0.6;}),D+0.17,aoM,0.5);ao.renderOrder=8;
   var sh=c.offsetRibbon(rp,0,rw.map(function(w){return w*2+0.6;}),D+0.18,sheenM,0.9);sh.renderOrder=8;
   afterFloor(sh);afterFloor(ao);
+  // polished floor: the ceiling and its lights mirrored, seen from where you stand
+  var cm=ceils[fi-1];if(cm)try{var rf=reflectFloor(c,rp,rw,run.tag,st,cm,D);if(rf){rf.renderOrder=8;afterFloor(rf);}}catch(e){if(window.console)console.warn('reflect',e);}
   if(st.pole){var pe=c.offsetRibbon(rp,0,rw.map(function(w){return w*2+0.6;}),D+0.165,poleEdgeM,0.5);
    pe.renderOrder=8;afterFloor(pe);}
   // cove light washing down the top of both walls (skipping gate openings)
