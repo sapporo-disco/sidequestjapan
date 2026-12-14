@@ -360,7 +360,7 @@ R.planExit=function(dest,dense,E,EXITS,DEPTH,S,opt){
  // and the stairs have no direction: the arrow rose straight up)
  var ai=dense.length-2;while(ai>0&&Math.hypot(last[0]-dense[ai][0],last[1]-dense[ai][1])<0.5)ai--;
  var a=dense[ai],w=sub2(last,a),wl=Math.hypot(w[0],w[1])||1;w=[w[0]/wl,w[1]/wl];
- var sd=R.stairDir(dest,E,EXITS),d=sd?sd.d.slice():w.slice(),dl=Math.hypot(d[0],d[1])||1;d=[d[0]/dl,d[1]/dl];
+ var sd=R.stairDir(dest,E,EXITS),d=(opt&&opt.dOverride)?opt.dOverride.slice():(sd?sd.d.slice():w.slice()),dl=Math.hypot(d[0],d[1])||1;d=[d[0]/dl,d[1]/dl];
  var n=[-d[1],d[0]];
  // two flights with a landing (8 m is too high for one flight)
  var rise=-DEPTH,nSt=Math.round(rise/STEP_R),n1=Math.floor(nSt/2),n2=nSt-n1,rs=rise/nSt;
@@ -428,6 +428,17 @@ R.planExit=function(dest,dense,E,EXITS,DEPTH,S,opt){
  var P=R.exitPlan,u1=n1*STEP_T,u2=u1+LAND;
  P.climb=[[P.F[0],DEPTH,P.F[1]],[v2(P.F,d,u1)[0],DEPTH+n1*rs,v2(P.F,d,u1)[1]],
   [v2(P.F,d,u2)[0],DEPTH+n1*rs,v2(P.F,d,u2)[1]],[P.T[0],0,P.T[1]]];
+ // facing not confirmed: the stairs only follow the walk, and may then
+ // come up inside a building. Try the other three ways and keep the
+ // one whose top stands on the street (still marked unconfirmed).
+ if(!sd&&opt&&opt.bh&&!opt.dOverride){
+  var score=function(Q){var c=0;[[0,0],[0,2.05],[0,-2.05],[-3.6,0],[2.6,0],[-run,0],[-run/2,0]].forEach(function(o){
+   var q=v2(v2(Q.T,Q.d,o[0]),Q.n,o[1]);if(opt.bh(q)>0)c++;});return c;};
+  var best=P,bs=score(P);
+  if(bs>0){[[-d[0],-d[1]],[n[0],n[1]],[-n[0],-n[1]]].forEach(function(dd){if(bs===0)return;
+   var o2=Object.assign({},opt,{dOverride:dd});R.planExit(dest,dense,E,EXITS,DEPTH,S,o2);
+   var Q=R.exitPlan;if(Q){var sc=score(Q);if(sc<bs){best=Q;bs=sc;}}});}
+  R.exitPlan=best;R.exitPlan.streetBlocked=bs;}
 };
 function inRect(q,A,dir,len,half,pad){var r=sub2(q,A),u=dot2(r,dir),v=dot2(r,[-dir[1],dir[0]]);
  return u>-(pad||0)&&u<len+(pad||0)&&Math.abs(v)<half;}

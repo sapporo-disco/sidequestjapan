@@ -11796,7 +11796,7 @@ function drawRoute(startKey,dest){
  // stays on the ground floor and the hall has its own red line)
  // trial page: plan the exit stairs first (the band follows the walk out)
  if(UGR&&UGR.trimSpur){var tsp=UGR.trimSpur(dense,segTags,exitPointOf(dest));if(tsp){dense=tsp.dense;segTags=tsp.tags;}}
- if(UGR&&UGR.planExit)UGR.planExit(dest,dense,exitPointOf(dest),EXITS,DEPTH,S,{tags:segTags,hw:function(p,tag){
+ if(UGR&&UGR.planExit)UGR.planExit(dest,dense,exitPointOf(dest),EXITS,DEPTH,S,{tags:segTags,bh:function(q){var wq=ugW(q);return buildingH(wq[0],wq[1]);},hw:function(p,tag){
   // rough passage half width (as buildCorridor, without the smoothing)
   var st=SEG_STYLE[tag]||SEG_STYLE.chikaho,w=st.half||8.8;
   if(tag==='chikaho'){var pw=plazaWeight(p);if(pw>0)w=w+(17-w)*pw;}
