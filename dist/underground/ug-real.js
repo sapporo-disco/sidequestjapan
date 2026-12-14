@@ -306,4 +306,116 @@ R.onTurn=function(dest,dir,s){
  var sp=document.querySelector('#routeInfo .ri-head span');
  if(sp&&sp.textContent.indexOf(tx)<0){var add=document.createElement('span');
   add.textContent='（'+tx+'）';add.style.cssText='color:#ffd76a';sp.appendChild(add);}};
+
+// ---------------------------------------------------------------- hotel entrance (Muse, Claude指示 14:08)
+// Realistic entrance on the building front (+z face, z=D/2) for ordinary
+// street hotels on the trial page. Everything drawn, no photos.
+// c: {W,D,H,look,name,mat,solid,parts}. Parts go to grp and c.parts.
+function basicMat(opts,base){var m=new THREE.MeshBasicMaterial(Object.assign({transparent:true,opacity:0},opts));
+ m.userData.baseOpacity=base===undefined?1:base;return m;}
+function lobbyTex(name){
+ var cv=document.createElement('canvas');cv.width=1024;cv.height=384;
+ var g=cv.getContext('2d');
+ var gr=g.createLinearGradient(0,0,0,384);
+ gr.addColorStop(0,'#f7e3bd');gr.addColorStop(0.55,'#eec27f');gr.addColorStop(1,'#c99a5e');
+ g.fillStyle=gr;g.fillRect(0,0,1024,384);
+ // ceiling light row
+ for(var i=0;i<7;i++){var x=90+i*140;
+  var rg=g.createRadialGradient(x,52,2,x,52,70);
+  rg.addColorStop(0,'rgba(255,246,220,0.95)');rg.addColorStop(1,'rgba(255,246,220,0)');
+  g.fillStyle=rg;g.fillRect(x-70,0,140,140);
+  g.fillStyle='#fff6dc';g.beginPath();g.arc(x,52,7,0,7);g.fill();}
+ // back wall panels + warm wood band
+ g.fillStyle='rgba(146,102,58,0.55)';g.fillRect(0,120,1024,10);
+ for(var p=0;p<8;p++){g.fillStyle='rgba(120,82,44,0.28)';g.fillRect(p*128+62,120,4,180);}
+ // front desk silhouette + counter light
+ g.fillStyle='#5d4126';g.fillRect(300,268,424,86);
+ g.fillStyle='#8a6238';g.fillRect(288,256,448,16);
+ g.fillStyle='rgba(255,230,180,0.85)';g.fillRect(300,272,424,5);
+ // side sofas / plant silhouettes
+ g.fillStyle='rgba(70,48,28,0.8)';
+ g.fillRect(60,292,150,62);g.fillRect(814,292,150,62);
+ g.fillStyle='rgba(52,84,52,0.85)';
+ [120,904].forEach(function(x){for(var l=0;l<9;l++){g.save();g.translate(x,300);
+  g.rotate(-0.9+l*0.22);g.fillRect(-4,-86,8,86);g.restore();}});
+ // floor sheen
+ var fg=g.createLinearGradient(0,330,0,384);
+ fg.addColorStop(0,'rgba(255,240,210,0)');fg.addColorStop(1,'rgba(255,240,210,0.5)');
+ g.fillStyle=fg;g.fillRect(0,330,1024,54);
+ var t=new THREE.CanvasTexture(cv);return t;}
+function nameBandTex(name,bg){
+ var cv=document.createElement('canvas');cv.width=1024;cv.height=96;
+ var g=cv.getContext('2d');g.fillStyle=bg;g.fillRect(0,0,1024,96);
+ g.fillStyle='rgba(255,255,255,0.16)';g.fillRect(0,0,1024,3);
+ g.fillStyle='#f5eedd';g.textAlign='center';g.textBaseline='middle';
+ var fs=52;g.font='600 '+fs+'px sans-serif';
+ while(g.measureText(name).width>940&&fs>20){fs-=3;g.font='600 '+fs+'px sans-serif';}
+ g.fillText(name,512,52);
+ return new THREE.CanvasTexture(cv);}
+function poolTex(){
+ var cv=document.createElement('canvas');cv.width=256;cv.height=256;
+ var g=cv.getContext('2d');
+ var rg=g.createRadialGradient(128,128,8,128,128,128);
+ rg.addColorStop(0,'rgba(255,214,150,0.85)');rg.addColorStop(0.6,'rgba(255,196,120,0.35)');
+ rg.addColorStop(1,'rgba(255,196,120,0)');
+ g.fillStyle=rg;g.fillRect(0,0,256,256);
+ return new THREE.CanvasTexture(cv);}
+R.hotelEntrance=function(grp,c){
+ var W=c.W,D=c.D,look=c.look||{},face=D/2;
+ var ew=Math.max(8,Math.min(W*0.62,18));       // entrance width
+ var eh=4.6;                                   // glass height
+ var accent=look.accent||'#2c3440';
+ function add(mesh,order){mesh.renderOrder=order||9;grp.add(mesh);c.parts.push(mesh);return mesh;}
+ function box(w,h,d,mat,x,y,z,order){var m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat);
+  m.position.set(x,y,z);return add(m,order);}
+ // warm lobby behind the glass
+ var lobby=new THREE.Mesh(new THREE.PlaneGeometry(ew,eh),
+  basicMat({map:lobbyTex(c.name)},0.98));
+ lobby.position.set(0,eh/2+0.35,face+0.07);add(lobby,9);
+ // stone surround: side pillars + header
+ var stone=c.solid(0xb9ac97);
+ box(0.9,eh+0.9,0.55,stone,-ew/2-0.45,(eh+0.9)/2,face+0.18);
+ box(0.9,eh+0.9,0.55,stone, ew/2+0.45,(eh+0.9)/2,face+0.18);
+ box(ew+1.8,0.75,0.55,stone,0,eh+0.72,face+0.18);
+ // glass doors: pale glass, mullions, rails, centre handles
+ var glass=new THREE.Mesh(new THREE.PlaneGeometry(ew,eh),
+  basicMat({color:0xcfe4ee,depthWrite:false},0.26));
+ glass.position.set(0,eh/2+0.35,face+0.3);add(glass,11);
+ var metal=c.solid(0x3a4149);
+ var n=Math.max(4,Math.round(ew/1.9));
+ for(var i=0;i<=n;i++)box(0.09,eh,0.09,metal,-ew/2+ew*i/n,eh/2+0.35,face+0.32,10);
+ box(ew,0.1,0.09,metal,0,eh+0.32,face+0.32,10);          // head rail
+ box(ew,0.14,0.09,metal,0,0.42,face+0.32,10);            // sill rail
+ box(ew,0.07,0.07,metal,0,1.55,face+0.32,10);            // waist rail
+ [-0.32,0.32].forEach(function(x){                        // door handles
+  box(0.07,1.15,0.07,c.solid(0xc8ccd2),x,1.75,face+0.45,10);});
+ // canopy: thin slab, name band on the fascia, downlights underneath
+ var cw=ew+2.6,cd=3.8,cy=5.7;
+ var band=c.mat(nameBandTex(c.name||'',accent));
+ var edge=c.solid(accent);
+ var canopy=new THREE.Mesh(new THREE.BoxGeometry(cw,0.9,cd),
+  [edge,edge,c.solid(0x4a5058),c.solid(0x8f8a80),band,edge]);
+ canopy.position.set(0,cy,face+cd/2-0.15);add(canopy,10);
+ var lampM=basicMat({color:0xffe9bd},1);
+ var nl=Math.max(3,Math.round(cw/2.4));
+ for(var j=0;j<nl;j++){
+  var lamp=new THREE.Mesh(new THREE.CircleGeometry(0.17,16),lampM);
+  lamp.rotation.x=Math.PI/2;
+  lamp.position.set(-cw/2+cw*(j+0.5)/nl,cy-0.46,face+cd-0.85);add(lamp,11);}
+ // entrance sign: small lit plaque on the right pillar
+ var plaque=new THREE.Mesh(new THREE.BoxGeometry(0.62,2.3,0.14),
+  [edge,edge,edge,edge,c.mat(nameBandTex('HOTEL',accent)),edge]);
+ plaque.position.set(ew/2+0.45,2.7,face+0.52);add(plaque,10);
+ // steps (two) + threshold
+ box(ew+2.2,0.18,1.0,c.solid(0x9aa0a6),0,0.09,face+1.55,8);
+ box(ew+1.6,0.36,0.85,c.solid(0xa8adb2),0,0.18,face+0.95,8);
+ // warm light pool on the ground in front of the doors
+ var pool=new THREE.Mesh(new THREE.PlaneGeometry(cw+2.5,5.6),
+  basicMat({map:poolTex(),depthWrite:false,blending:THREE.AdditiveBlending},0.75));
+ pool.rotation.x=-Math.PI/2;pool.position.set(0,0.56,face+2.3);add(pool,8);
+ // planters flanking the doors
+ [-1,1].forEach(function(s){
+  box(1.7,0.62,0.7,c.solid(0x555b61),s*(ew/2+1.55),0.31,face+1.15,9);
+  box(1.55,0.5,0.58,c.solid(0x3f5a3c),s*(ew/2+1.55),0.82,face+1.15,9);});
+};
 })();
