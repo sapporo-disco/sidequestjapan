@@ -208,14 +208,14 @@ function reflectFloor(c,rp,rw,tag,st,ceilMesh,D){
  g.setAttribute('rfFr',new THREE.Float32BufferAttribute(fr,4));
  g.setAttribute('rfEx',new THREE.Float32BufferAttribute(ex,3));
  g.setIndex(idx);
- var m=mkMat(c,{map:cmap,transparent:true,blending:THREE.AdditiveBlending},1);
+ var m=mkMat(c,{map:cmap,transparent:true},0.5);
  var U={rfCam:{value:new THREE.Vector3()},rfRep:{value:new THREE.Vector2(cmap.repeat.x||1,cmap.repeat.y||1)},
-  rfGloss:{value:(GLOSS[tag]||0.7)*(+qp.get('rf')||1)},rfStrip:{value:st.chikaho?0:1}};
+  rfGloss:{value:(GLOSS[tag]||0.7)*(+qp.get('rf')||1)},rfStrip:{value:st.chikaho?0:1},rfWall:{value:new THREE.Color(st.wall)}};
  m.onBeforeCompile=function(sh){
   for(var k in U)sh.uniforms[k]=U[k];
   sh.vertexShader='attribute vec4 rfFr;attribute vec3 rfEx;varying vec4 vFr;varying vec3 vEx;varying vec3 vL;varying vec2 vC;\n'+
    sh.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\n vFr=rfFr;vEx=rfEx;vL=position;vC=uv;');
-  sh.fragmentShader='uniform vec3 rfCam;uniform vec2 rfRep;uniform float rfGloss;uniform float rfStrip;varying vec4 vFr;varying vec3 vEx;varying vec3 vL;varying vec2 vC;\n'+
+  sh.fragmentShader='uniform vec3 rfCam;uniform vec2 rfRep;uniform float rfGloss;uniform float rfStrip;uniform vec3 rfWall;varying vec4 vFr;varying vec3 vEx;varying vec3 vL;varying vec2 vC;\n'+
    sh.fragmentShader.replace('#include <map_fragment>',[
    ' float eh=rfCam.y-vL.y;',
    ' vec2 tv=normalize(vFr.xy),nv=vec2(-tv.y,tv.x);',
@@ -227,19 +227,76 @@ function reflectFloor(c,rp,rw,tag,st,ceilMesh,D){
    ' vec3 cc=texture2D(map,ruv,rough).rgb;',
    ' float lat=vEx.z+dc;',
    ' float sp=rfStrip*smoothstep(0.75,0.2,abs(abs(lat)-0.42*vEx.y));',
-   ' vec3 hi=max(cc-0.62,0.0)*2.6+vec3(1.0,0.93,0.78)*sp*0.9;',
+   ' vec3 hi=max(cc-0.6,0.0)*1.8+vec3(1.0,0.95,0.84)*sp;',
+   ' float wl=smoothstep(vEx.y+0.1,vEx.y+0.6,abs(lat));',
+   ' vec3 refl=mix(cc+hi,rfWall,wl);',
    ' float cs=clamp(eh/max(dist,0.01),0.0,1.0);float fres=0.05+0.95*pow(1.0-cs,5.0);',
-   ' float k=rfGloss*mix(0.10,0.55,fres)*(1.0-smoothstep(3.0,9.0,eh))*(1.0-smoothstep(45.0,90.0,dist));',
+   ' float k=rfGloss*mix(0.07,0.5,fres)*(1.0-smoothstep(3.0,9.0,eh))*(1.0-smoothstep(45.0,90.0,dist));',
    ' float edge=smoothstep(0.0,0.6,vEx.y+0.3-abs(vEx.z));',
-   ' diffuseColor.rgb=(cc*0.2+hi)*k*edge;'+(qp.get('rf')==='99'?' diffuseColor.rgb=vec3(1.0,0.0,1.0);':'')].join('\n'));};
+   ' diffuseColor=vec4(min(refl,vec3(1.0)),diffuseColor.a*2.0*clamp(k*edge,0.0,0.85));'+(qp.get('rf')==='99'?' diffuseColor=vec4(1.0,0.0,1.0,1.0);':'')].join('\n'));};
  m.customProgramCacheKey=function(){return 'ugrReflect';};
  var mesh=new THREE.Mesh(g,m);mesh.frustumCulled=false;
  var tmp=new THREE.Vector3();
  mesh.onBeforeRender=function(r,sc,cam){tmp.copy(cam.position);mesh.worldToLocal(tmp);U.rfCam.value.copy(tmp);};
  return mesh;}
+// ---------------------------------------------------------------- gate rooms
+// The ticket-gate halls were flat colours. Their colours stay exactly as
+// they are (they come from the station data); a near-white detail map is
+// laid over them: floor tiles with grout, ceiling panels, wall panels with
+// a skirting, brushed steel on the gate bodies and rails. UVs are laid in
+// metres so a tile is the same size everywhere.
+function detailTex(canvasTex,kind){
+ var r=rng(kind.length*7919+kind.charCodeAt(0));
+ return canvasTex(512,512,function(g,W,H){
+  function px(v){v=Math.max(0,Math.min(255,Math.round(v*255)));return 'rgb('+v+','+v+','+v+')';}
+  if(kind==='floor'){var n=4,sz=W/n; // 4x4 tiles of 0.6 m
+   for(var i=0;i<n;i++)for(var j=0;j<n;j++){g.fillStyle=px(0.9+r()*0.1);g.fillRect(i*sz,j*sz,sz,sz);
+    g.fillStyle='rgba(255,255,255,0.10)';g.fillRect(i*sz,j*sz,sz,3);g.fillStyle='rgba(0,0,0,0.10)';g.fillRect(i*sz,j*sz+sz-3,sz,3);}
+   for(var q=0;q<7000;q++){g.fillStyle=r()<0.5?'rgba(0,0,0,0.10)':'rgba(255,255,255,0.10)';g.fillRect(r()*W,r()*H,1.5,1.5);}
+   g.fillStyle=px(0.55);for(var m=0;m<=n;m++){g.fillRect(m*sz-1.5,0,3,H);g.fillRect(0,m*sz-1.5,W,3);}}
+  else if(kind==='ceil'){var n2=4,s2=W/n2;g.fillStyle=px(0.95);g.fillRect(0,0,W,H);
+   for(var i2=0;i2<n2;i2++)for(var j2=0;j2<n2;j2++){g.fillStyle=px(0.9+r()*0.08);g.fillRect(i2*s2+3,j2*s2+3,s2-6,s2-6);
+    for(var h=0;h<40;h++){g.fillStyle='rgba(0,0,0,0.06)';g.beginPath();g.arc(i2*s2+8+r()*(s2-16),j2*s2+8+r()*(s2-16),1.2,0,6.3);g.fill();}}
+   g.fillStyle=px(0.6);for(var m2=0;m2<=n2;m2++){g.fillRect(m2*s2-2,0,4,H);g.fillRect(0,m2*s2-2,W,4);}}
+  else if(kind==='wall'){ // 4 panels of 1.2 m across, 4.8 m tall; skirting at the floor
+   var gr=g.createLinearGradient(0,0,0,H);gr.addColorStop(0,px(0.86));gr.addColorStop(0.5,px(0.97));gr.addColorStop(1,px(0.9));
+   g.fillStyle=gr;g.fillRect(0,0,W,H);
+   for(var k=0;k<4;k++){g.fillStyle='rgba(0,0,0,0.35)';g.fillRect(k*W/4,0,3,H);g.fillStyle='rgba(255,255,255,0.18)';g.fillRect(k*W/4+3,0,2,H);}
+   g.fillStyle=px(0.45);g.fillRect(0,H-H*0.03,W,H*0.03); // 0.15 m skirting (v=0 is the floor: bottom of the canvas)
+   g.fillStyle='rgba(0,0,0,0.25)';g.fillRect(0,H*0.5,W,2);}
+  else{ // brushed steel: fine streaks along u, light from above, a soft highlight band
+   var base=kind==='top'?0.85:0.9;g.fillStyle=px(base);g.fillRect(0,0,W,H);
+   for(var l=0;l<900;l++){var y=r()*H,b=r();g.fillStyle=b<0.5?'rgba(0,0,0,'+(0.04+r()*0.06)+')':'rgba(255,255,255,'+(0.05+r()*0.08)+')';
+    g.fillRect(r()*W*0.5-W*0.2,y,W*(0.4+r()*0.8),1);}
+   var gl=g.createLinearGradient(0,0,0,H);gl.addColorStop(0,'rgba(255,255,255,0.22)');gl.addColorStop(0.3,'rgba(255,255,255,0.05)');
+   gl.addColorStop(0.36,'rgba(255,255,255,0.16)');gl.addColorStop(0.45,'rgba(255,255,255,0)');gl.addColorStop(1,'rgba(0,0,0,0.22)');
+   g.fillStyle=gl;g.fillRect(0,0,W,H);}
+ });}
+R.gateMats=function(M,canvasTex,DEPTH){
+ R._gm={M:M,D:DEPTH,unit:{floor:2.4,ceil:2.4,wall:4.8}};
+ ['floor','ceil','wall','body','top','rail'].forEach(function(k){var m=M[k];if(!m)return;
+  var t=detailTex(canvasTex,k==='rail'?'body':k);m.map=t;
+  // the detail map darkens a little: lift the colour so the average stays put
+  if(m.color)m.color.multiplyScalar(k==='floor'?1.06:(k==='ceil'?1.05:1.08));
+  m.needsUpdate=true;});};
+// lay the UVs of the gate-hall floor, ceiling and walls in metres
+function gateUV(grp){var G=R._gm;if(!G)return;var THREE=window.THREE;
+ var mats={},v=new THREE.Vector3(),nrm=new THREE.Vector3(),nm=new THREE.Matrix3();
+ ['floor','ceil','wall'].forEach(function(k){if(G.M[k])mats[G.M[k].uuid]=k;});
+ grp.updateMatrixWorld(true);
+ grp.traverse(function(o){if(!o.isMesh||!o.material||!mats[o.material.uuid])return;
+  var k=mats[o.material.uuid],u=G.unit[k],g=o.geometry,P=g.attributes.position,N=g.attributes.normal,U=g.attributes.uv;
+  if(!P||!N||!U||g.userData.ugrUV)return;
+  g.userData.ugrUV=1;nm.getNormalMatrix(o.matrixWorld);
+  for(var i=0;i<P.count;i++){v.fromBufferAttribute(P,i).applyMatrix4(o.matrixWorld);nrm.fromBufferAttribute(N,i).applyMatrix3(nm).normalize();
+   var ax=Math.abs(nrm.x),ay=Math.abs(nrm.y),az=Math.abs(nrm.z),a,b;
+   if(ay>=ax&&ay>=az){a=v.x;b=v.z;}else if(ax>=az){a=v.z;b=v.y-G.D;}else{a=v.x;b=v.y-G.D;}
+   U.setXY(i,a/u,b/u);}
+  U.needsUpdate=true;});}
 R.corridor=function(grp,c){
  var THREE=window.THREE,pts=c.pts,tags=c.tags,halfW=c.halfW,ceilYs=c.ceilYs,D=c.DEPTH;
  R._corr={pts:pts,halfW:halfW};
+ try{gateUV(grp);}catch(e){if(window.console)console.warn('gateUV',e);}
  try{R.drawExit(grp,c);}catch(e){if(window.console)console.warn('drawExit',e);}
  if(!PEOPLE)PEOPLE=peopleTex(c.canvasTex);
  var sheenT=glowTex(c.canvasTex,'sheen'),aoT=glowTex(c.canvasTex,'ao'),coveT=glowTex(c.canvasTex,'cove');

@@ -10467,6 +10467,7 @@ function buildGates(grp,routePts){
  var tactileMat=cMat(new THREE.MeshBasicMaterial({color:0xc9a227,depthWrite:false,
   side:THREE.DoubleSide}),0.95);
  var railMat=cMat(new THREE.MeshBasicMaterial({color:0xd6dee6,depthWrite:false}),0.9);
+ if(UGR&&UGR.gateMats)UGR.gateMats({floor:floorMat,ceil:ceilMat,wall:wallMat,body:bodyMat,top:topMat,rail:railMat},canvasTex,DEPTH);
  var screenMat=cMat(new THREE.MeshBasicMaterial({color:0x9fd8ff,
   blending:THREE.AdditiveBlending,depthWrite:false,side:THREE.DoubleSide}),0.8);
  var glassMat=cMat(new THREE.MeshBasicMaterial({color:0xa8c8dc,depthWrite:false,
