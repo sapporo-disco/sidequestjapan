@@ -35,18 +35,28 @@
 "waitMs": 12000
 },
 {
-"name": "real-exit0.66.png",
-"url": "/ja/underground-real/?from=sapporo&to=wyndham&stairTest=E&tourT=0.66",
+"name": "exit-monterey0.77.png",
+"url": "/ja/underground-real/?from=odori&to=monterey&tourT=0.77",
 "waitMs": 12000
 },
 {
-"name": "real-exit0.72.png",
-"url": "/ja/underground-real/?from=sapporo&to=wyndham&stairTest=E&tourT=0.72",
+"name": "exit-monterey0.8.png",
+"url": "/ja/underground-real/?from=odori&to=monterey&tourT=0.8",
 "waitMs": 12000
 },
 {
-"name": "real-exit0.78.png",
-"url": "/ja/underground-real/?from=sapporo&to=wyndham&stairTest=E&tourT=0.78",
+"name": "exit-monterey0.82.png",
+"url": "/ja/underground-real/?from=odori&to=monterey&tourT=0.82",
+"waitMs": 12000
+},
+{
+"name": "exit-apa0.67.png",
+"url": "/ja/underground-real/?from=odori&to=apa&tourT=0.67",
+"waitMs": 12000
+},
+{
+"name": "exit-apa0.7.png",
+"url": "/ja/underground-real/?from=odori&to=apa&tourT=0.7",
 "waitMs": 12000
 }
 ]
