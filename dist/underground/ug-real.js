@@ -231,7 +231,7 @@ function reflectFloor(c,rp,rw,tag,st,ceilMesh,D){
    ' float cs=clamp(eh/max(dist,0.01),0.0,1.0);float fres=0.05+0.95*pow(1.0-cs,5.0);',
    ' float k=rfGloss*mix(0.10,0.55,fres)*(1.0-smoothstep(3.0,9.0,eh))*(1.0-smoothstep(45.0,90.0,dist));',
    ' float edge=smoothstep(0.0,0.6,vEx.y+0.3-abs(vEx.z));',
-   ' diffuseColor.rgb=(cc*0.2+hi)*k*edge;'].join('\n'));};
+   ' diffuseColor.rgb=(cc*0.2+hi)*k*edge;'+(qp.get('rf')==='99'?' diffuseColor.rgb=vec3(1.0,0.0,1.0);':'')].join('\n'));};
  m.customProgramCacheKey=function(){return 'ugrReflect';};
  var mesh=new THREE.Mesh(g,m);mesh.frustumCulled=false;
  var tmp=new THREE.Vector3();
