@@ -295,7 +295,7 @@ function gateUV(grp){var G=R._gm;if(!G)return;var THREE=window.THREE;
   U.needsUpdate=true;});}
 R.corridor=function(grp,c){
  var THREE=window.THREE,pts=c.pts,tags=c.tags,halfW=c.halfW,ceilYs=c.ceilYs,D=c.DEPTH;
- R._corr={pts:pts,halfW:halfW};
+ R._corr={pts:pts,halfW:halfW,ugW:c.ugW};R._net={N:c.N,E:c.EDGES||[],X:c.EXITS||[],ugW:c.ugW};
  try{gateUV(grp);}catch(e){if(window.console)console.warn('gateUV',e);}
  try{R.drawExit(grp,c);}catch(e){if(window.console)console.warn('drawExit',e);}
  if(!PEOPLE)PEOPLE=peopleTex(c.canvasTex);
@@ -1226,49 +1226,104 @@ function hudBuild(){if(HUD)return HUD;
  '#ugHud .m .r{font-size:12px;color:#ffd23f;font-weight:700;margin-top:2px;font-variant-numeric:tabular-nums}'+
  '#ugHud .chip{display:flex;align-items:center;gap:6px;background:rgba(14,17,23,.78);border-radius:5px;padding:3px 9px 3px 3px;color:#fff;font-size:12px;font-weight:700;transition:opacity .4s}'+
  '#ugHud .chip b{background:#ffd23f;color:#111;border-radius:3px;padding:1px 5px;font-size:11px}#ugHud .chip i{font-style:normal;font-weight:500;color:#b9c0cc;font-size:10px;margin-left:2px}'+
- '#ugHud canvas{position:absolute;right:10px;top:222px;width:104px;height:104px;border-radius:50%;box-shadow:0 0 0 2px rgba(255,255,255,.75),0 2px 8px rgba(0,0,0,.4)}'+
+ '#ugHud canvas.mm{position:absolute;right:10px;top:222px;width:118px;height:118px;border-radius:10px;box-shadow:0 0 0 1.5px rgba(255,255,255,.6),0 2px 8px rgba(0,0,0,.4);pointer-events:auto;cursor:pointer}'+
+ '#ugHud .mmb{position:absolute;right:10px;top:344px;pointer-events:auto;cursor:pointer;background:rgba(14,17,23,.82);color:#fff;font-size:11px;font-weight:700;border-radius:5px;padding:3px 8px;border:1px solid rgba(255,255,255,.35)}'+
+ '#ugMapFull{position:fixed;inset:0;z-index:40;background:rgba(6,8,12,.72);display:none;align-items:center;justify-content:center;font-family:system-ui,-apple-system,"Hiragino Sans",sans-serif}#ugMapFull.on{display:flex}'+
+ '#ugMapFull .bx{position:relative;background:#10141c;border-radius:12px;padding:10px;box-shadow:0 6px 30px rgba(0,0,0,.6)}#ugMapFull .hd{color:#fff;font-size:14px;font-weight:800;margin:2px 4px 8px}#ugMapFull .hd i{font-style:normal;color:#b9c0cc;font-weight:500;font-size:11px;margin-left:6px}'+
+ '#ugMapFull .x{position:absolute;right:8px;top:6px;color:#fff;font-size:22px;line-height:1;background:none;border:0;padding:4px 8px;cursor:pointer}#ugMapFull canvas{display:block;border-radius:8px}'+
  '#ugHud .toast{position:absolute;left:50%;top:44%;transform:translate(-50%,-50%) scale(.96);background:rgba(14,17,23,.86);color:#fff;border-radius:999px;padding:8px 18px;font-size:15px;font-weight:800;opacity:0;transition:opacity .25s,transform .25s;white-space:nowrap}'+
  '#ugHud .toast.on{opacity:1;transform:translate(-50%,-50%) scale(1)}#ugHud .toast em{font-style:normal;color:#3ee08a;margin-right:6px}'+
  '#ugHud .clear{position:absolute;left:50%;top:30%;transform:translate(-50%,-50%);text-align:center;color:#fff;opacity:0;transition:opacity .6s;text-shadow:0 2px 10px rgba(0,0,0,.7);width:86vw}'+
  '#ugHud .clear.on{opacity:1}#ugHud .clear .c1{font-size:12px;font-weight:800;color:#3ee08a;letter-spacing:.2em}#ugHud .clear .c2{font-size:22px;font-weight:900;margin-top:4px;line-height:1.3}';
  document.head.appendChild(st);
  var root=document.createElement('div');root.id='ugHud';
- root.innerHTML='<div class="tl"><div class="m"><div class="k"></div><div class="t"></div><div class="r"></div></div><div class="chip"><b></b><span></span></div></div><canvas width="208" height="208"></canvas><div class="toast"></div><div class="clear"><div class="c1"></div><div class="c2"></div></div>';
+ root.innerHTML='<div class="tl"><div class="m"><div class="k"></div><div class="t"></div><div class="r"></div></div><div class="chip"><b></b><span></span></div></div><canvas class="mm" width="236" height="236"></canvas><div class="mmb"></div><div class="toast"></div><div class="clear"><div class="c1"></div><div class="c2"></div></div>';
  document.body.appendChild(root);
  HUD={root:root,k:root.querySelector('.m .k'),t:root.querySelector('.m .t'),r:root.querySelector('.m .r'),
   chip:root.querySelector('.chip'),fl:root.querySelector('.chip b'),pl:root.querySelector('.chip span'),
-  cv:root.querySelector('canvas'),toast:root.querySelector('.toast'),clr:root.querySelector('.clear'),
+  cv:root.querySelector('canvas.mm'),mmb:root.querySelector('.mmb'),toast:root.querySelector('.toast'),clr:root.querySelector('.clear'),
   c1:root.querySelector('.clear .c1'),c2:root.querySelector('.clear .c2'),tour:null,hdg:null,shown:{}};
+ HUD.mmb.textContent=T3('全体図','全區圖','Full map');
+ function openFull(e){if(e)e.stopPropagation();mapFull(true);}
+ HUD.cv.addEventListener('click',openFull);HUD.mmb.addEventListener('click',openFull);
  return HUD;}
 function hudToast(H,key,html,ms){if(H.shown[key])return;H.shown[key]=1;H.toast.innerHTML=html;H.toast.classList.add('on');
  clearTimeout(H._tt);H._tt=setTimeout(function(){H.toast.classList.remove('on');},ms||1600);}
 function destTitle(d){var n=(window.UG_CFG&&window.UG_CFG.destNames||{})[d.id]||d.name||d.id;return n;}
-function hudMap(H,tour,head){
- var g=H.cv.getContext('2d'),W=208,C=104,K=1.15; // px per metre (canvas px)
- var p=tour.path,ahead=onPath(tour,Math.min(tour.total,tour.arc+4)),back=onPath(tour,Math.max(0,tour.arc-4));
- var dx=ahead.x-back.x,dz=ahead.z-back.z,h=Math.hypot(dx,dz)>0.5?Math.atan2(dx,-dz):(H.hdg||0);
- if(H.hdg===null)H.hdg=h;var dh=h-H.hdg;while(dh>Math.PI)dh-=2*Math.PI;while(dh<-Math.PI)dh+=2*Math.PI;H.hdg+=dh*0.12;
- var ca=Math.cos(-H.hdg),sa=Math.sin(-H.hdg);
- function X(v){var x=(v.x-head.x)*K,z=(v.z-head.z)*K;return[C+x*ca-z*sa,C+x*sa+z*ca];}
- g.clearRect(0,0,W,W);g.save();g.beginPath();g.arc(C,C,C,0,7);g.clip();
- g.fillStyle='rgba(16,20,28,.86)';g.fillRect(0,0,W,W);
- g.strokeStyle='rgba(255,255,255,.08)';g.lineWidth=2;for(var r=40;r<C;r+=40){g.beginPath();g.arc(C,C,r,0,7);g.stroke();}
- // the walk: done in grey, ahead in yellow
- var L=tour.lens,cut=tour.arc;
- g.lineCap='round';g.lineJoin='round';
- [[0,cut,'rgba(170,178,190,.7)',7],[cut,tour.total,'#ffd23f',9]].forEach(function(seg){
-  g.strokeStyle=seg[2];g.lineWidth=seg[3];g.beginPath();var st=false;
-  for(var i=0;i<p.length;i++){if(L[i]<seg[0]-2||L[i]>seg[1]+2)continue;var q=X(p[i]);if(!st){var s0=X(onPath(tour,seg[0]));g.moveTo(s0[0],s0[1]);st=true;}g.lineTo(q[0],q[1]);}
-  if(st){var e0=X(onPath(tour,seg[1]));g.lineTo(e0[0],e0[1]);g.stroke();}});
- // the exit and the goal
- if(tour.exitArc){var ex=X(onPath(tour,tour.exitArc));g.fillStyle='#ffd23f';g.fillRect(ex[0]-7,ex[1]-7,14,14);g.fillStyle='#111';g.font='bold 11px sans-serif';g.textAlign='center';g.fillText('出',ex[0],ex[1]+4);}
- var go=X(p[p.length-1]);g.fillStyle='#ff4a3a';g.beginPath();g.arc(go[0],go[1],8,0,7);g.fill();
- g.restore();
- // you: arrow up the middle
- g.fillStyle='#fff';g.strokeStyle='rgba(0,0,0,.5)';g.lineWidth=2;g.beginPath();g.moveTo(C,C-16);g.lineTo(C+11,C+12);g.lineTo(C,C+5);g.lineTo(C-11,C+12);g.closePath();g.fill();g.stroke();
- // north
- var nv=[C+(0*ca-(-1)*sa)*(C-14),C+(0*sa+(-1)*ca)*(C-14)];
- g.fillStyle='#ff6a5a';g.font='bold 18px sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillText('N',nv[0],nv[1]);g.textBaseline='alphabetic';}
+// ---- station map (構内図): north up, the passages around you with their
+// real widths, the exit numbers from the exit list, the floor and north.
+// Tap it (or 全体図) for the whole underground on one screen.
+function exitNo(code){var m=/^[A-Z]{1,3}(\d+)$/.exec(code||'');return m?m[1]:'';}
+function netLines(){var T=R._net;if(!T||!T.N)return [];if(T.L)return T.L;
+ T.L=T.E.map(function(e){var a=T.N[e[0]],b=T.N[e[1]];if(!a||!b)return null;return [T.ugW(a),T.ugW(b)];}).filter(Boolean);
+ T.XW=T.X.map(function(x){var w=T.ugW([x[0],x[1]]);return {x:w[0],z:w[1],n:exitNo(x[2]),code:x[2]};}).filter(function(x){return x.n;});
+ return T.L;}
+function drawStation(g,W,Hh,cx,cz,K,ox,oy,tour,head,hdg,big){
+ // world (x,z) -> canvas; north (-z) up
+ function X(x,z){return [ox+(x-cx)*K,oy+(z-cz)*K];}
+ g.fillStyle='#141a23';g.fillRect(0,0,W,Hh);
+ var T=R._net,L=netLines();g.lineCap='round';g.lineJoin='round';
+ // other passages (data: the passage network), ~9 m wide
+ g.strokeStyle='#3a4452';g.lineWidth=Math.max(3,9*K);
+ L.forEach(function(l){var a=X(l[0][0],l[0][1]),b=X(l[1][0],l[1][1]);g.beginPath();g.moveTo(a[0],a[1]);g.lineTo(b[0],b[1]);g.stroke();});
+ // this route's passage at its real width
+ var C=R._corr;if(C&&C.pts&&C.ugW){g.fillStyle='#4d5868';
+  for(var i=1;i<C.pts.length;i++){var a0=C.pts[i-1],b0=C.pts[i],dx=b0[0]-a0[0],dz=b0[1]-a0[1],ln=Math.hypot(dx,dz)||1,nx=-dz/ln,nz=dx/ln;
+   var w0=C.halfW[i-1],w1=C.halfW[i];
+   var q=[[a0[0]+nx*w0,a0[1]+nz*w0],[b0[0]+nx*w1,b0[1]+nz*w1],[b0[0]-nx*w1,b0[1]-nz*w1],[a0[0]-nx*w0,a0[1]-nz*w0]].map(function(p){var w=C.ugW(p);return X(w[0],w[1]);});
+   g.beginPath();g.moveTo(q[0][0],q[0][1]);for(var k=1;k<4;k++)g.lineTo(q[k][0],q[k][1]);g.closePath();g.fill();}}
+ // the route: walked grey, ahead yellow
+ var p=tour.path,Ls=tour.lens,cut=Math.min(tour.arc||0,tour.total);
+ [[0,cut,'rgba(170,178,190,.75)',big?3:5],[cut,tour.total,'#ffd23f',big?4:6]].forEach(function(sg){
+  g.strokeStyle=sg[2];g.lineWidth=sg[3];g.beginPath();var st=false;
+  var s0=onPath(tour,sg[0]),q0=X(s0.x,s0.z);g.moveTo(q0[0],q0[1]);
+  for(var i=0;i<p.length;i++){if(Ls[i]<=sg[0]||Ls[i]>=sg[1])continue;var q=X(p[i].x,p[i].z);g.lineTo(q[0],q[1]);st=true;}
+  var e0=onPath(tour,sg[1]),q1=X(e0.x,e0.z);g.lineTo(q1[0],q1[1]);g.stroke();});
+ // exit numbers (from the exit list); ours in yellow
+ var mine=R.exitPlan&&R.exitPlan.code,fs=big?11:17;
+ g.font='bold '+fs+'px system-ui,sans-serif';g.textAlign='center';g.textBaseline='middle';
+ (T&&T.XW||[]).forEach(function(x){var q=X(x.x,x.z);if(q[0]<-10||q[1]<-10||q[0]>W+10||q[1]>Hh+10)return;
+  var me=x.code===mine,tw=g.measureText(x.n).width+(big?6:9),th=fs+(big?4:5);
+  g.fillStyle=me?'#ffd23f':'#e8ecf2';g.fillRect(q[0]-tw/2,q[1]-th/2,tw,th);
+  g.fillStyle=me?'#111':'#1b2a3a';g.fillText(x.n,q[0],q[1]+1);});
+ var go=p[p.length-1],gq=X(go.x,go.z);g.fillStyle='#ff4a3a';g.beginPath();g.arc(gq[0],gq[1],big?5:8,0,7);g.fill();
+ // you: arrow pointing the way you face
+ var yq=X(head.x,head.z),s=big?0.6:1;g.save();g.translate(yq[0],yq[1]);g.rotate(hdg);
+ g.fillStyle='rgba(255,210,63,.22)';g.beginPath();g.moveTo(0,0);g.arc(0,0,34*s,-Math.PI/2-0.5,-Math.PI/2+0.5);g.closePath();g.fill();
+ g.fillStyle='#fff';g.strokeStyle='rgba(0,0,0,.6)';g.lineWidth=2;g.beginPath();g.moveTo(0,-15*s);g.lineTo(10*s,11*s);g.lineTo(0,5*s);g.lineTo(-10*s,11*s);g.closePath();g.fill();g.stroke();g.restore();}
+function hudMap(H,tour,head,fl){
+ var g=H.cv.getContext('2d'),W=236,K=1.5; // canvas px per metre: about 80 m across
+ var fa=R._fwState&&R._fwState(),h;
+ if(fa&&fa.on)h=Math.atan2(Math.sin(fa.yaw),-Math.cos(fa.yaw));
+ else{var ahead=onPath(tour,Math.min(tour.total,tour.arc+4)),back=onPath(tour,Math.max(0,tour.arc-4));
+  var dx=ahead.x-back.x,dz=ahead.z-back.z;h=Math.hypot(dx,dz)>0.5?Math.atan2(dx,-dz):(H.hdg||0);}
+ if(H.hdg===null)H.hdg=h;var dh=h-H.hdg;while(dh>Math.PI)dh-=2*Math.PI;while(dh<-Math.PI)dh+=2*Math.PI;H.hdg+=dh*0.15;
+ drawStation(g,W,W,head.x,head.z,K,W/2,W/2,tour,head,H.hdg,false);
+ // floor and north
+ g.font='bold 18px system-ui,sans-serif';g.textBaseline='alphabetic';g.textAlign='left';
+ g.fillStyle='rgba(0,0,0,.55)';g.fillRect(6,W-30,(g.measureText(fl||'B1').width)+14,24);g.fillStyle='#ffd23f';g.fillText(fl||'B1',13,W-12);
+ g.textAlign='right';g.fillStyle='#fff';g.fillText(T3('北↑','北↑','N↑'),W-9,W-12);
+ H.mapTour=tour;H.mapHead=head;H.mapFl=fl;
+ if(MF&&MF.on)mapFull(true);}
+var MF=null;
+function mapFull(on){
+ if(!MF){if(!document.body)return;var d=document.createElement('div');d.id='ugMapFull';
+  d.innerHTML='<div class="bx"><div class="hd"></div><button class="x" aria-label="close">×</button><canvas></canvas></div>';
+  document.body.appendChild(d);MF={d:d,cv:d.querySelector('canvas'),hd:d.querySelector('.hd'),on:false};
+  d.addEventListener('click',function(e){if(e.target===d||e.target.className==='x')mapFull(false);});}
+ MF.on=on;MF.d.classList.toggle('on',on);if(!on)return;
+ var H=HUD,tour=H&&H.mapTour;if(!tour)return;
+ var T=R._net;netLines();
+ var xs=[],zs=[];(T&&T.L||[]).forEach(function(l){xs.push(l[0][0],l[1][0]);zs.push(l[0][1],l[1][1]);});
+ tour.path.forEach(function(q){xs.push(q.x);zs.push(q.z);});
+ var x0=Math.min.apply(null,xs),x1=Math.max.apply(null,xs),z0=Math.min.apply(null,zs),z1=Math.max.apply(null,zs);
+ var vw=Math.min(innerWidth-40,520),vh=Math.min(innerHeight-110,760),K=Math.min(vw/(x1-x0+60),vh/(z1-z0+60));
+ var W=Math.round((x1-x0+60)*K),Hh=Math.round((z1-z0+60)*K),dpr=Math.min(2,window.devicePixelRatio||1);
+ if(MF.cv.width!==W*dpr||MF.cv.height!==Hh*dpr){MF.cv.width=W*dpr;MF.cv.height=Hh*dpr;MF.cv.style.width=W+'px';MF.cv.style.height=Hh+'px';}
+ var g=MF.cv.getContext('2d');g.setTransform(dpr,0,0,dpr,0,0);
+ drawStation(g,W,Hh,(x0+x1)/2,(z0+z1)/2,K,W/2,Hh/2,tour,H.mapHead,H.hdg||0,true);
+ g.font='bold 12px system-ui,sans-serif';g.textAlign='right';g.textBaseline='alphabetic';g.fillStyle='#fff';g.fillText(T3('北↑','北↑','N↑'),W-8,Hh-8);
+ MF.hd.innerHTML=T3('全体図','全區圖','Full map')+'<i>'+(H.mapFl||'B1')+' · '+T3('黄色＝これから歩く道　□＝出口番号','黃色＝接下來的路　□＝出口編號','yellow = your way, □ = exit numbers')+'</i>';}
 R.hud=function(tour){
  var H=hudBuild();if(!H)return;
  var on=!!(tour&&tour.path&&tour.phase!=='overview'&&(tour.phase!=='approach'||tour.atGate));
@@ -1292,7 +1347,8 @@ R.hud=function(tour){
   if(tour.phase==='approach'&&tour.gate){best=null;pl=T3('改札','剪票口','Ticket gates');}
   var an=areaName(best);if(an){pl=an.main;sub=an.sub;}else if(!pl)pl=T3('地下通路','地下通道','Underground');}
  H.fl.textContent=fl;H.pl.innerHTML='';H.pl.textContent=pl;if(sub){var it=document.createElement('i');it.textContent=sub;H.pl.appendChild(it);}
- hudMap(H,tour,head);
+ hudMap(H,tour,head,fl);
+ if(qp.get('fullmap')==='1'&&!MF)mapFull(true);
  // the beep at the ticket gate: the IC pad lights and the doors open at
  // the same step (gate scene, s=-1.75 m), so the card says so then too
  if(tour.phase==='approach'&&tour.gate&&tour.gateS!==undefined&&tour.gateS>-1.75)

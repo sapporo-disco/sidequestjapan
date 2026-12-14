@@ -11462,7 +11462,7 @@ function buildCorridor(dense,segTags){
  buildOdoriDome(grp,pts);
  buildPoleTown(grp,pts,tags,halfW);
  if(UGR&&UGR.corridor)UGR.corridor(grp,{pts:pts,tags:tags,halfW:halfW,ceilYs:ceilYs,origN:origN,DEPTH:DEPTH,
-  cMat:cMat,canvasTex:canvasTex,offsetRibbon:offsetRibbon,wallRibbon:wallRibbon,SEG_STYLE:SEG_STYLE,N:N,GATES:GATES,L3:L3,CFG:CFG,ugW:ugW});
+  cMat:cMat,canvasTex:canvasTex,offsetRibbon:offsetRibbon,wallRibbon:wallRibbon,SEG_STYLE:SEG_STYLE,N:N,GATES:GATES,L3:L3,CFG:CFG,ugW:ugW,EDGES:EDGES,EXITS:EXITS});
  return grp;}
 
 // Pole Town entrances and direction signs. Both ends have glass doors

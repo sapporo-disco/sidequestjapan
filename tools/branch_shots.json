@@ -1,32 +1,22 @@
 [
 {
-"name": "m-monterey-0.3.png",
+"name": "k-monterey-0.3.png",
 "url": "/ja/underground-real/?from=odori&to=monterey&tourT=0.3",
 "waitMs": 16000
 },
 {
-"name": "m-monterey-0.45.png",
-"url": "/ja/underground-real/?from=odori&to=monterey&tourT=0.45",
-"waitMs": 12000
-},
-{
-"name": "m-apa-0.4.png",
-"url": "/ja/underground-real/?from=sapporo&to=apa&tourT=0.4",
-"waitMs": 12000
-},
-{
-"name": "m-prince-0.35.png",
-"url": "/ja/underground-real/?from=susukino&to=prince&tourT=0.35",
-"waitMs": 12000
-},
-{
-"name": "m-prince-0.2.png",
+"name": "k-prince-0.2.png",
 "url": "/ja/underground-real/?from=susukino&to=prince&tourT=0.2",
 "waitMs": 12000
 },
 {
-"name": "m-stream-0.3.png",
-"url": "/ja/underground-real/?from=odori&to=stream&tourT=0.3",
+"name": "k-stream-0.3-full.png",
+"url": "/ja/underground-real/?from=odori&to=stream&tourT=0.3&fullmap=1",
+"waitMs": 12000
+},
+{
+"name": "k-apa-0.4.png",
+"url": "/ja/underground-real/?from=sapporo&to=apa&tourT=0.4",
 "waitMs": 12000
 }
 ]
