@@ -13057,6 +13057,8 @@ function animate(){
       corridorTarget=corridorFade=1;camera.fov=58;camera.updateProjectionMatrix();
       if(G&&!gateScene){gateScene=buildGateScene({x:G.lx,z:G.lz,y:G.y,az:G.az,style:G.style,
        name:G.name,nameEn:G.nameEn,badges:G.badges,exitA:G.exitA,exitB:G.exitB,side:G.side});
+       // trial: a doorway where the walk and the camera really leave the room
+       if(UGR&&UGR.gateDoorway)UGR.gateDoorway(gateScene.group,[tour.path,tour.camPath]);
        routeGroup.add(gateScene.group);}}
      tourFadeOp=it<INTRO_BLACK?1:1-smooth01((it-INTRO_BLACK)/(INTRO_IN-INTRO_BLACK));
      corridorTarget=1;tour.fov=58;tour.approachF=1;
@@ -13311,7 +13313,6 @@ function animate(){
  buildingGroup.visible=!indoorTour&&buildOpacity>0.012;
  ground.visible=!indoorTour;
  if(tour&&tour.ugrCamLow)ground.visible=false; // trial: eye still below street level on the exit stairs
- if(UGR&&UGR.lowHide)UGR.lowHide(scene,!!(tour&&tour.ugrCamLow&&(tour.phase==='exit'||tour.phase==='surface')));
  if(UGR){var ugEye=!!(tour&&(tour.phase==='exit'||tour.phase==='surface')&&camera.position.y<10);
   // trial: at eye level the street route lies on the road, and the see-through ghost (drawn over everything for the bird's-eye view) is off
   if(ugEye){if(surfGhost)surfGhost.visible=false;if(exitRing)exitRing.visible=false;}
@@ -13360,6 +13361,12 @@ function animate(){
  snowMat.opacity=0.75*(1-corridorFade)*(indoorTour?0:1);
  if(surfaceHidden!==indoorTour){surfaceHidden=indoorTour;
   SURFACE_HIDE.forEach(function(o){o.visible=!indoorTour&&!(cutMode&&TREE_MESHES.indexOf(o)>=0);});}
+ // trial: flat street layers stay hidden while the eye is still on the exit
+ // stairs. Run after the surface toggle above, which turned them back on
+ // the moment the eye came out (the park sheet over the stairwell, 2026-12-14)
+ if(UGR&&UGR.lowHide)UGR.lowHide(scene,!!(tour&&tour.ugrCamLow&&(tour.phase==='exit'||tour.phase==='surface')),surfaceHidden);
+ if(UGR&&UGR.inBldHide)UGR.inBldHide(scene,tour,camera,!!(tour&&tour.ugrExit&&(tour.phase==='exit'||tour.phase==='surface')));
+ if(UGR&&UGR.dotHide)UGR.dotHide(scene,camera,!!(tour&&(tour.phase==='exit'||tour.phase==='surface')),tour&&tourPoint(tour.arc||0).pos);
  if(routeLine)routeLine.material.depthTest=indoorTour;
  if(routeHalo)routeHalo.material.depthTest=indoorTour;
  hemi.intensity=0.92-0.10*corridorFade;

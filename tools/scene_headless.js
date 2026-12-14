@@ -33,7 +33,7 @@ function load(lang,opts){
  let src=fs.readFileSync(opts.file||process.env.UG_FILE||path.join(ROOT,'dist/underground/underground.js'),'utf8');
  const anchor='var scene=new THREE.Scene();';
  if(src.indexOf(anchor)<0)throw new Error('scene anchor not found');
- src=src.replace(anchor,anchor+'window.__SCENE=scene;window.__F={inHotelPerm:inHotelPerm,inHandGround:inHandGround,inSusuFoot:inSusuFoot,'+
+ src=src.replace(anchor,anchor+'window.__G=function(){return{tour:tour,camera:camera,target:target,orbit:orbit};};window.__SCENE=scene;window.__F={inHotelPerm:inHotelPerm,inHandGround:inHandGround,inSusuFoot:inSusuFoot,'+
   'roadClearance:function(x,z){return roadClearance(x,z);},DESTS:DESTS,FACILITY_LABELS:FACILITY_LABELS,HOTEL_PERM:HOTEL_PERM,LANDMARK_HOTEL:LANDMARK_HOTEL,HAND_GROUND:HAND_GROUND,'+
   'ui:function(){return{labels:labels,orbit:orbit,target:target,camera:camera,updateLabels:updateLabels,labelTextW:typeof labelTextW===\'function\'?labelTextW:null,STARTS:STARTS,N:N,ugW:ugW,AZ0:AZ0};}};');
  const byId={};
@@ -50,14 +50,14 @@ function load(lang,opts){
   innerWidth:1200,innerHeight:844,devicePixelRatio:1,navigator:{userAgent:'node'},
   location:{search:opts.search||'',pathname:'/ja/underground/',href:'https://sidequestjapan.com/ja/underground/'},
   matchMedia(){return{matches:false,addEventListener(){},addListener(){}}},
-  performance:{now:()=>Date.now()},localStorage:{getItem(){return null},setItem(){}},
+  performance:{now:()=>opts.drive?ctx.__now:Date.now()},localStorage:{getItem(){return null},setItem(){}},
   requestAnimationFrame(f){rafs.push(f);return rafs.length},cancelAnimationFrame(){},
   setTimeout(f){timers.push(f);return timers.length},clearTimeout(){},setInterval(){return 0},clearInterval(){},
   addEventListener(){},removeEventListener(){},
   fetch(u){const k=String(u).split('?')[0];const f=files[k];
    if(!f)return Promise.reject(new Error('offline '+u));
    return Promise.resolve(new Response(fs.readFileSync(path.join(ROOT,f))));}};
- ctx.window=ctx;ctx.self=ctx;ctx.globalThis=ctx;
+ ctx.window=ctx;ctx.self=ctx;ctx.globalThis=ctx;ctx.__now=0;
  ctx.window.UG_CFG={lang:lang||'ja',strings:{},destNames:{}};
  // the real strings / hotel names of the page (label sizes depend on them)
  try{const h=fs.readFileSync(path.join(ROOT,lang==='zh'?'dist/underground/index.html':'dist/ja/underground/index.html'),'utf8');
@@ -86,10 +86,14 @@ function load(lang,opts){
   for(let round=0;round<60;round++){
    await new Promise(r=>setTimeout(r,5));
    const t=timers.splice(0);t.forEach(f=>{try{f()}catch(e){}});
+   if(opts.drive&&round>=3)continue; // keep the animate loop alive for step()
    const r=rafs.splice(0);if(round<3)r.forEach(f=>{try{f(performance.now())}catch(e){}});}
   const uz=src.match(/uZones:\{value:\[([\s\S]*?)\]\.map/);
   const uZones=JSON.parse('['+uz[1].replace(/\s/g,'')+']');
   ctx.__SCENE.updateMatrixWorld(true);
-  return{scene:ctx.__SCENE,THREE:T,F:ctx.__F,uZones,ctx};})();}
+  // opts.drive: step(dt) advances the page clock by dt seconds and runs
+  // one animation frame, so a check can watch the real tour camera
+  const step=dt=>{ctx.__now+=dt*1000;const r=rafs.splice(0);r.forEach(f=>f(ctx.__now));};
+  return{scene:ctx.__SCENE,THREE:T,F:ctx.__F,uZones,ctx,step};})();}
 module.exports={load};
 if(require.main===module)load('ja').then(r=>{let n=0;r.scene.traverse(()=>n++);console.log('objects',n);});

@@ -524,7 +524,14 @@ R.planExit=function(dest,dense,E,EXITS,DEPTH,S,opt){
    for(var bi=0;bi<band.length;bi++){var r=segD(q,band[bi][0],band[bi][1]);
     if(r.d<band[bi][2]+(band[bi][3]-band[bi][2])*r.t+0.3)return false;}}
   return true;}
- var pick=null,cands=[],pick0=null;
+ var pick=null,cands=[],pick0=null,pickIn=null;
+ // a street exit (its own point is not in a building) must not be moved
+ // sideways into one: S4 was shifted 12 m into COCONO and the climb came
+ // up through its wall (2026-12-14). Keep that only if nothing else fits.
+ var streetE=!!(opt&&opt.bh&&!(opt.bh(E)>0));
+ function topFree(T){if(!streetE)return true;
+  for(var u=2.6;u>=-6.1;u-=2.15)for(var vv=-1.6;vv<=1.61;vv+=1.6)if(opt.bh(v2(v2(T,d,u),n,vv))>0)return false;
+  return true;}
  [0,4,-4,6,-6,8,-8,10,-10,12,-12,14,-14,16,-16,19,-19,22,-22].forEach(function(sh){[0,3,6].forEach(function(tt){cands.push([sh,tt,Math.abs(sh)+tt*3]);});});
  cands.sort(function(x,y){return x[2]-y[2];});
  cands.some(function(cd){var sh=cd[0];
@@ -535,8 +542,11 @@ R.planExit=function(dest,dense,E,EXITS,DEPTH,S,opt){
   var walk=tail.slice(0,tail.indexOf(pr.k)+1).map(function(ix){return dense[ix];}).concat(pr.ext?[last,pr.q]:[pr.q]);
   var lg=legsFor(pr.q,P0,F);
   walk=walk.concat(lg.slice(1));
-  if(!blocked(T,F,walk)){pick={T:T,F:F,P0:P0,C:pr.q,k:pr.k,ext:pr.ext,shift:sh,along:cd[1],legs:lg};return true;}
+  if(!blocked(T,F,walk)){var pk={T:T,F:F,P0:P0,C:pr.q,k:pr.k,ext:pr.ext,shift:sh,along:cd[1],legs:lg};
+   if(!topFree(T)){if(!pickIn)pickIn=pk;return false;}
+   pick=pk;return true;}
   return false;});
+ if(!pick&&pickIn)pick=pickIn;
  var fallback=!pick;
  if(!pick){var T0=E,F0=v2(E,d,-run),P00=v2(F0,d,-5.2),p0=project(P00);pick={T:T0,F:F0,P0:P00,C:p0.q,k:p0.k,ext:p0.ext,shift:0,legs:legsFor(p0.q,P00,F0)};}
  var code=null,bd=6;
@@ -790,8 +800,11 @@ R.aroundExit=function(surf0,ugW,O0,bh){
 // (park lawn, plazas, road ribbons) would be seen from underneath and
 // lie over the view like a sheet. Hide the flat ones while the eye is
 // low, put them back as soon as it is up.
-R.lowHide=function(scene,on){
- if(on===!!R._lowOn)return;R._lowOn=on;
+R.lowHide=function(scene,on,gen){
+ // gen: the page's surface-layer state; when it changes while on, look again
+ if(on===!!R._lowOn&&(!on||gen===R._lowGen))return;
+ if(on&&R._lowOn&&R._lowList)R._lowList.forEach(function(m){m.visible=true;});
+ R._lowOn=on;R._lowGen=gen;
  if(!on){(R._lowList||[]).forEach(function(m){m.visible=true;});R._lowList=null;return;}
  var THREE=window.THREE,box=new THREE.Box3(),list=[];scene.updateMatrixWorld(true);
  scene.traverse(function(m){if(!m.isMesh||!m.visible||!m.geometry)return;
@@ -809,6 +822,73 @@ R.lowHide=function(scene,on){
   if((box.max.x-box.min.x)*(box.max.z-box.min.z)<30)return;
   m.visible=false;list.push(m);});
  R._lowList=list;};
+// The ticket-gate scene is a room drawn straight ahead of the gate line,
+// but most walks turn within a few metres and the camera walked out
+// through its side wall or a ticket machine (2026-12-14, 79 Odori routes).
+// Open a doorway in the wall where the walk and the camera cross it, and
+// take out what stands in that way. Past the gate line only: the gate
+// lanes themselves are walked through on purpose.
+R.gateDoorway=function(g,tracks){
+ var THREE=window.THREE;g.updateMatrixWorld(true);
+ var inv=new THREE.Matrix4().copy(g.matrixWorld).invert(),segs=[];
+ tracks.forEach(function(tr){if(!tr)return;var prev=null;
+  for(var i=0;i<tr.length;i++){var q=tr[i].clone().applyMatrix4(inv);
+   if(Math.abs(q.x)>40||q.z<-15||q.z>40){prev=null;continue;}
+   if(prev&&(prev.z>1.3||q.z>1.3))segs.push([[prev.x,prev.z],[q.x,q.z]]);prev=q;}});
+ if(!segs.length)return;
+ function near(x0,x1,z0,z1,r){for(var i=0;i<segs.length;i++){var A=segs[i][0],B=segs[i][1],L=Math.hypot(B[0]-A[0],B[1]-A[1]),ns=Math.max(1,Math.ceil(L/0.25));
+  for(var k=0;k<=ns;k++){var x=A[0]+(B[0]-A[0])*k/ns,z=A[1]+(B[1]-A[1])*k/ns;
+   if(z>1.3&&x>x0-r&&x<x1+r&&z>z0-r&&z<z1+r)return true;}}return false;}
+ function crossZ(xw){var zs=[];segs.forEach(function(sg){var A=sg[0],B=sg[1];
+  if((A[0]-xw)*(B[0]-xw)<=0&&A[0]!==B[0]){var t=(xw-A[0])/(B[0]-A[0]);zs.push(A[1]+(B[1]-A[1])*t);}});return zs;}
+ var box=new THREE.Box3();
+ g.children.slice().forEach(function(m){if(!m.isMesh||!m.geometry)return;
+  if(!m.geometry.boundingBox)m.geometry.computeBoundingBox();
+  m.updateMatrix();box.copy(m.geometry.boundingBox).applyMatrix4(m.matrix);
+  if(box.max.y-box.min.y<0.05||box.min.y>2.3)return; // floors, ceilings, overhead signs
+  if(box.max.z<1.3)return; // the gate line and the platform side
+  var wx=box.max.x-box.min.x,wz=box.max.z-box.min.z,cx=(box.min.x+box.max.x)/2;
+  if(wx<0.05&&wz>3&&m.geometry.type==='PlaneGeometry'){ // a side wall panel
+   var zs=crossZ(cx).filter(function(z){return z>box.min.z-2&&z<box.max.z+2;});if(!zs.length)return;
+   var g0=Math.min.apply(0,zs)-2.6,g1=Math.max.apply(0,zs)+2.6,h=box.max.y-box.min.y,yc=(box.min.y+box.max.y)/2;
+   g.remove(m);
+   [[box.min.z,Math.min(g0,box.max.z)],[Math.max(g1,box.min.z),box.max.z]].forEach(function(r){if(r[1]-r[0]<0.4)return;
+    var p=new THREE.Mesh(new THREE.PlaneGeometry(r[1]-r[0],h),m.material);
+    p.position.set(cx,yc,(r[0]+r[1])/2);p.rotation.copy(m.rotation);p.renderOrder=m.renderOrder;g.add(p);});
+   return;}
+  if(near(box.min.x,box.max.x,box.min.z,box.max.z,1.0))g.remove(m);});};
+// Exits whose top is inside a building (direct connections such as
+// Susukino S1/S2, Sapporo C3/C7): the climb comes up inside the
+// building's own box, and the camera saw the arrow through its wall.
+// While the eye is inside that box, the box is not drawn (2026-12-14).
+R.inBldHide=function(scene,tour,cam,on){
+ var THREE=window.THREE,X=R._x;
+ if(!on||!X||!tour){if(R._ibList)R._ibList.forEach(function(e){if(e.h)e.m.visible=true;});R._ibList=null;R._ibTour=null;return;}
+ if(R._ibTour!==tour){R._ibTour=tour;R._ibList=[];
+  var T=R._ugW(X.P.T),box=new THREE.Box3();scene.updateMatrixWorld(true);
+  scene.traverse(function(m){if(!m.isMesh||m.isInstancedMesh||!m.geometry)return;
+   if(!m.geometry.boundingBox)m.geometry.computeBoundingBox();
+   box.copy(m.geometry.boundingBox).applyMatrix4(m.matrixWorld);
+   if(box.min.y<-1||box.min.y>1||box.max.y<4||box.max.x-box.min.x>120||box.max.z-box.min.z>120)return;
+   // buildings near the stair top: the climb starts under them
+   if(T[0]<box.min.x-15||T[0]>box.max.x+15||T[1]<box.min.z-15||T[1]>box.max.z+15)return;
+   R._ibList.push({m:m,b:box.clone().expandByScalar(0.6)});});}
+ // only undo what this hid: other code shows and hides buildings too
+ R._ibList.forEach(function(e){var b=e.b,p=cam.position,inb=p.x>b.min.x&&p.x<b.max.x&&p.z>b.min.z&&p.z<b.max.z&&p.y<b.max.y;
+  if(inb&&e.m.visible){e.m.visible=false;e.h=true;}else if(!inb&&e.h){e.m.visible=true;e.h=false;}});};
+// The big pale exit dots of the overview map (4.2 m balls at street
+// level): while the tour comes up out of the ground the camera passes
+// right by one, and the arrow showed through it. Not drawn within 18 m of
+// the camera or 25 m of the walker during the exit and the first metres
+// on the street (2026-12-14).
+R.dotHide=function(scene,cam,on,head){
+ if(!on){if(R._dots)R._dots.forEach(function(e){if(e.h){e.m.visible=true;e.h=false;}});return;}
+ if(!R._dots){R._dots=[];scene.traverse(function(m){var g=m.geometry;
+  if(m.isMesh&&g&&g.type==='SphereGeometry'&&g.parameters&&g.parameters.radius>3&&m.material&&m.material.userData&&m.material.userData.surface)
+   R._dots.push({m:m,q:m.getWorldPosition(new window.THREE.Vector3())});});}
+ var p=cam.position;
+ R._dots.forEach(function(e){var q=e.q,near=Math.hypot(q.x-p.x,q.z-p.z)<18||(head&&Math.hypot(q.x-head.x,q.z-head.z)<25);
+  if(near&&e.m.visible){e.m.visible=false;e.h=true;}else if(!near&&e.h){e.m.visible=true;e.h=false;}});};
 // is a local point inside the main passage (centre line +/- its width)?
 R._inCorr=function(q,c,pad){var pts=c.pts,hw=c.halfW;
  for(var i=1;i<pts.length;i++){var A=pts[i-1],B=pts[i],ab=sub2(B,A),L2=dot2(ab,ab)||1,t=Math.max(0,Math.min(1,dot2(sub2(q,A),ab)/L2));
