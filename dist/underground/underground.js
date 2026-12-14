@@ -2236,6 +2236,18 @@ function buildCollisionGrid(){
    for(var dx=-27;dx<=27;dx+=COL_CELL)
     if(dx*dx+dz*dz<=729)stamp(d.pos[0]+dx,d.pos[1]+dz,h);});
 }
+// trial page: is there a building right here (one cell, no margin)?
+var prGrid=null,PR_N=1500,PR_C=2,PR_O=1500;
+function buildingAt(x,z){var m=0;
+ if(prGrid){var gx=Math.floor((x+PR_O)/PR_C),gz=Math.floor((z+PR_O)/PR_C);
+  if(gx>=0&&gx<PR_N&&gz>=0&&gz<PR_N)m=prGrid[gz*PR_N+gx];}
+ if(colGrid){var cx=Math.floor((x-COL_X0)/COL_CELL),cz=Math.floor((z-COL_Z0)/COL_CELL);
+  if(cx>=0&&cx<COL_W&&cz>=0&&cz<COL_H)m=Math.max(m,colGrid[cz*COL_W+cx]);}
+ // Odori Park: the raised lawn blocks (2 m with snow), as drawn below
+ var oc=Math.cos(0.184),os=Math.sin(0.184),ox=x,oz=z+164.5,lx=ox*oc-oz*os,lz=ox*os+oz*oc;
+ if(Math.abs(lz)<34)for(var ob=0;ob<12;ob++)if(Math.abs(lx-(299-ob*129))<54){m=Math.max(m,2);break;}
+ return m;}
+window.__UG_BAT=function(x,z){return [buildingAt(x,z),!!prGrid,!!colGrid];}; // for headless checks
 function buildingH(x,z){
  if(!colGrid)return 0;
  var gx=Math.floor((x-COL_X0)/COL_CELL),gz=Math.floor((z-COL_Z0)/COL_CELL),m=0;
@@ -2533,6 +2545,18 @@ Promise.all([loadBuildings(),
   var ogx=Math.floor((roofPosAll[oi]+1500)/25),ogz=Math.floor((roofPosAll[oi+2]+1500)/25);
   if(ogx>=0&&ogx<120&&ogz>=0&&ogz<120)plateauOcc[ogz*120+ogx]++;
  }
+ // trial page: PLATEAU roofs rasterised at 2 m, to tell whether an exit
+ // top or the first street steps stand inside a building
+ if(UGR){prGrid=new Uint8Array(PR_N*PR_N);var rp=roofPosAll,ri2=hd.roofs;
+  for(var rt=0;rt+2<ri2.length;rt+=3){var ia=ri2[rt]*3,ib=ri2[rt+1]*3,ic=ri2[rt+2]*3;
+   var ax=rp[ia],az=rp[ia+2],bx=rp[ib],bz=rp[ib+2],cx2=rp[ic],cz2=rp[ic+2],hy=Math.max(rp[ia+1],rp[ib+1],rp[ic+1]);
+   if(hy<2.5)continue;var den=(bz-cz2)*(ax-cx2)+(cx2-bx)*(az-cz2);if(Math.abs(den)<1e-6)continue;
+   var x0=Math.floor((Math.min(ax,bx,cx2)+PR_O)/PR_C),x1=Math.floor((Math.max(ax,bx,cx2)+PR_O)/PR_C);
+   var z0=Math.floor((Math.min(az,bz,cz2)+PR_O)/PR_C),z1=Math.floor((Math.max(az,bz,cz2)+PR_O)/PR_C);
+   for(var gz2=Math.max(0,z0);gz2<=Math.min(PR_N-1,z1);gz2++)for(var gx2=Math.max(0,x0);gx2<=Math.min(PR_N-1,x1);gx2++){
+    var px=gx2*PR_C-PR_O+PR_C/2,pz=gz2*PR_C-PR_O+PR_C/2;
+    var l1=((bz-cz2)*(px-cx2)+(cx2-bx)*(pz-cz2))/den,l2=((cz2-az)*(px-cx2)+(ax-cx2)*(pz-cz2))/den;
+    if(l1>=0&&l2>=0&&l1+l2<=1){var k2=gz2*PR_N+gx2,hv=Math.min(250,Math.round(hy));if(hv>prGrid[k2])prGrid[k2]=hv;}}}}
  tryFillBuildings();
  var l=document.getElementById('loading');if(l)l.style.display='none';
 }).catch(function(){var l=document.getElementById('loading');if(l)l.style.display='none';});
@@ -8522,6 +8546,7 @@ var escTexs=[]; // escalator step textures, scrolled in animate()
 function smooth01(x){x=Math.max(0,Math.min(1,x));return x*x*x*(x*(x*6-15)+10);}
 // No cuts: the old route fades out while the camera keeps moving.
 function clearRoute(){
+ if(UGR&&UGR.unclear)UGR.unclear();
  if(routeGroup.children.length){
   var old=routeGroup;
   old.traverse(function(o){var mats=Array.isArray(o.material)?o.material:(o.material?[o.material]:[]);
@@ -9070,7 +9095,7 @@ function startTour(dense,dest,meters){
   entrance=[path[path.length-1].x,path[path.length-1].z];
  }else{
   var surf=surfaceRoute(ugrX?[ugrX.top[ugrX.top.length-1][0],ugrX.top[ugrX.top.length-1][2]]:np,entrance);
-  if(ugrX&&UGR.aroundExit)surf=UGR.aroundExit(surf,ugW,[ugrX.top[ugrX.top.length-1][0],ugrX.top[ugrX.top.length-1][2]],buildingH);
+  if(ugrX&&UGR.aroundExit)surf=UGR.aroundExit(surf,ugW,[ugrX.top[ugrX.top.length-1][0],ugrX.top[ugrX.top.length-1][2]],buildingAt);
   for(var si=1;si<surf.length;si++)
    path.push(new THREE.Vector3(surf[si][0],0.3,surf[si][1]));}
  var pl=pathLens(path),lens=pl.lens,total=pl.total;
@@ -11796,7 +11821,7 @@ function drawRoute(startKey,dest){
  // stays on the ground floor and the hall has its own red line)
  // trial page: plan the exit stairs first (the band follows the walk out)
  if(UGR&&UGR.trimSpur){var tsp=UGR.trimSpur(dense,segTags,exitPointOf(dest));if(tsp){dense=tsp.dense;segTags=tsp.tags;}}
- if(UGR&&UGR.planExit)UGR.planExit(dest,dense,exitPointOf(dest),EXITS,DEPTH,S,{tags:segTags,bh:function(q){var wq=ugW(q);return buildingH(wq[0],wq[1]);},hw:function(p,tag){
+ if(UGR&&UGR.planExit)UGR.planExit(dest,dense,exitPointOf(dest),EXITS,DEPTH,S,{tags:segTags,ugW:ugW,bh:function(q){var wq=ugW(q);return buildingAt(wq[0],wq[1]);},hw:function(p,tag){
   // rough passage half width (as buildCorridor, without the smoothing)
   var st=SEG_STYLE[tag]||SEG_STYLE.chikaho,w=st.half||8.8;
   if(tag==='chikaho'){var pw=plazaWeight(p);if(pw>0)w=w+(17-w)*pw;}
@@ -13267,6 +13292,7 @@ function animate(){
  buildingGroup.visible=!indoorTour&&buildOpacity>0.012;
  ground.visible=!indoorTour;
  if(tour&&tour.ugrCamLow)ground.visible=false; // trial: eye still below street level on the exit stairs
+ if(UGR&&UGR.lowHide)UGR.lowHide(scene,!!(tour&&tour.ugrCamLow&&(tour.phase==='exit'||tour.phase==='surface')));
   buildingMats.forEach(function(m){
   if(m.uniforms){m.uniforms.uOpacity.value=buildOpacity;
    // hide the original building where the selected hotel stands,

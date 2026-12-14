@@ -352,7 +352,7 @@ R.bandWalk=function(walk){
  P.legs.forEach(function(q){var l=out[out.length-1];if(!l||Math.hypot(q[0]-l[0],q[1]-l[1])>0.3)out.push(q);});
  return out;};
 R.planExit=function(dest,dense,E,EXITS,DEPTH,S,opt){
- R.exitPlan=null;R._x=null;
+ R.exitPlan=null;R._x=null;if(opt&&opt.ugW)R._ugW=opt.ugW;
  if(!dense||dense.length<2||!E)return;
  var last=dense[dense.length-1];
  if(Math.hypot(last[0]-E[0],last[1]-E[1])>(R._trimmed?130:16))return;
@@ -438,7 +438,7 @@ R.planExit=function(dest,dense,E,EXITS,DEPTH,S,opt){
   var best=P,bs=score(P);
   if(bs>0){[[-d[0],-d[1]],[n[0],n[1]],[-n[0],-n[1]]].forEach(function(dd){if(bs===0)return;
    var o2=Object.assign({},opt,{dOverride:dd});R.planExit(dest,dense,E,EXITS,DEPTH,S,o2);
-   var Q=R.exitPlan;if(Q&&!Q.fallback){var sc=score(Q);if(sc<bs){best=Q;bs=sc;}}});}
+   var Q=R.exitPlan;if(Q&&!Q.fallback){var sc=score(Q);if(sc===0){best=Q;bs=sc;}}});}
   R.exitPlan=best;R.exitPlan.streetBlocked=bs;}
 };
 function inRect(q,A,dir,len,half,pad){var r=sub2(q,A),u=dot2(r,dir),v=dot2(r,[-dir[1],dir[0]]);
@@ -518,8 +518,27 @@ function exitSignTex(canvasTex,num,name,en){
 // drawn inside the corridor hook: the side passage, the stair shaft with
 // two flights, rails and lights, the number sign over the way in, and
 // the roofed exit on the street
+// low street furniture standing where the exit comes up (the raised
+// Odori Park lawn blocks, snow banks): taken away while this route is
+// shown, so the stairs do not rise into a lawn block. Put back after.
+R._cleared=[];
+R.unclear=function(){R._cleared.forEach(function(e){e.m.setMatrixAt(e.i,e.mat);e.m.instanceMatrix.needsUpdate=true;});R._cleared=[];};
+R.clearStreet=function(pts){
+ var sc=window.__SCENE,THREE=window.THREE;if(!sc||!pts.length)return;sc.updateMatrixWorld(true);
+ var im=new THREE.Matrix4(),wm=new THREE.Matrix4(),b=new THREE.Box3(),z0=new THREE.Matrix4().makeScale(0,0,0),v=new THREE.Vector3();
+ var x0=1e9,x1=-1e9,z0_=1e9,z1=-1e9;pts.forEach(function(p){x0=Math.min(x0,p[0]);x1=Math.max(x1,p[0]);z0_=Math.min(z0_,p[1]);z1=Math.max(z1,p[1]);});
+ sc.traverse(function(m){if(!m.isInstancedMesh||!m.geometry||!m.visible)return;
+  if(!m.geometry.boundingBox)m.geometry.computeBoundingBox();
+  for(var i=0;i<m.count;i++){m.getMatrixAt(i,im);wm.multiplyMatrices(m.matrixWorld,im);b.copy(m.geometry.boundingBox).applyMatrix4(wm);
+   if(b.max.y>4||b.min.y<-0.6||b.max.y-b.min.y>3)continue;
+   if(b.max.x<x0||b.min.x>x1||b.max.z<z0_||b.min.z>z1)continue;
+   var hit=false;for(var k=0;k<pts.length&&!hit;k++){v.set(pts[k][0],(b.min.y+b.max.y)/2,pts[k][1]);hit=b.containsPoint(v);}
+   if(hit){R._cleared.push({m:m,i:i,mat:im.clone()});m.setMatrixAt(i,z0);m.instanceMatrix.needsUpdate=true;}}});};
 R.drawExit=function(grp,c){
+ R.unclear();
  var P=R.exitPlan;if(!P)return;
+ if(R._ugW){var gw=R._ugW,cp=[];[-3.6,-1,1.3,2.6,4.2].forEach(function(u){[-2.4,0,2.4].forEach(function(vv){cp.push(gw(v2(v2(P.T,P.d,u),P.n,vv)));});});
+  R.clearStreet(cp);}
  var D=P.DEPTH,d=P.d,n=P.n,ang=Math.atan2(d[0],d[1]);
  var wallM=mkMat(c,{color:0xe9e6df},0.97),floorM=mkMat(c,{color:0xc9c3b6},0.97),ceilM=mkMat(c,{color:0xf1efe9},0.95);
  var stepM=mkMat(c,{color:0xbfb9ad},0.98),noseM=mkMat(c,{color:0x4e4a44},0.98),railM=mkMat(c,{color:0xc9ced3},0.98);
@@ -645,6 +664,29 @@ R.aroundExit=function(surf0,ugW,O0,bh){
  // turn at the top: crossY>0 is a left turn (x east, z south)
  var v2x=nw[0]*s,v2z=nw[1]*s;R._xSide=(dw[1]*v2x-dw[0]*v2z)>0?'left':'right';
  return out.concat(surf.slice(j0));};
+// eye below street level on the exit stairs: the street-level layers
+// (park lawn, plazas, road ribbons) would be seen from underneath and
+// lie over the view like a sheet. Hide the flat ones while the eye is
+// low, put them back as soon as it is up.
+R.lowHide=function(scene,on){
+ if(on===!!R._lowOn)return;R._lowOn=on;
+ if(!on){(R._lowList||[]).forEach(function(m){m.visible=true;});R._lowList=null;return;}
+ var THREE=window.THREE,box=new THREE.Box3(),list=[];scene.updateMatrixWorld(true);
+ scene.traverse(function(m){if(!m.isMesh||!m.visible||!m.geometry)return;
+  for(var o=m.parent;o;o=o.parent)if(!o.visible)return;
+  if(!m.geometry.boundingBox)m.geometry.computeBoundingBox();
+  if(m.isInstancedMesh){ // every copy must be flat and at street level
+   var im=new THREE.Matrix4(),b1=new THREE.Box3(),flat=true;box.makeEmpty();
+   for(var ii=0;ii<m.count&&ii<6000;ii++){m.getMatrixAt(ii,im);im.premultiply(m.matrixWorld);
+    b1.copy(m.geometry.boundingBox).applyMatrix4(im);
+    if(b1.max.y>2.0||b1.min.y<-0.6||b1.max.y-b1.min.y>1.8){flat=false;break;}box.union(b1);}
+   if(!flat)return;}
+  else box.copy(m.geometry.boundingBox).applyMatrix4(m.matrixWorld);
+  if(box.isEmpty())return;
+  if(box.max.y>2.0||box.min.y<-0.6||box.max.y-box.min.y>1.8)return;
+  if((box.max.x-box.min.x)*(box.max.z-box.min.z)<30)return;
+  m.visible=false;list.push(m);});
+ R._lowList=list;};
 // is a local point inside the main passage (centre line +/- its width)?
 R._inCorr=function(q,c,pad){var pts=c.pts,hw=c.halfW;
  for(var i=1;i<pts.length;i++){var A=pts[i-1],B=pts[i],ab=sub2(B,A),L2=dot2(ab,ab)||1,t=Math.max(0,Math.min(1,dot2(sub2(q,A),ab)/L2));
