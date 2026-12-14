@@ -297,7 +297,7 @@ R.stairDir=function(dest,np,EXITS){
 var TURN_TXT={left:T3('上がったら左へ','上地面後往左','At the top, turn left'),
  right:T3('上がったら右へ','上地面後往右','At the top, turn right'),
  up:T3('上がったらまっすぐ','上地面後直走','At the top, go straight on'),
- back:T3('上がったら後ろへ戻る向き','上地面後往回走','At the top, turn around')};
+ back:T3('上がったら振り返って進む','上地面後回頭走','At the top, turn around')};
 R.onTurn=function(dest,dir,s){
  window.__UGR_TURN={dest:dest.id,code:s&&s.code,dir:dir,dbg:s&&s.dbg&&s.dbg.map(function(v){return Math.round(v*100)/100;}),path:s&&s.dbgPath,frac:s&&s.frac,dpos:dest.pos};
  var tx=TURN_TXT[dir];if(!tx)return;
