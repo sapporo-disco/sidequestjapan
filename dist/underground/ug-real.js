@@ -280,8 +280,13 @@ R.corridor=function(grp,c){
 // the Sosei River. Only exits checked against real data go here: an exit
 // that is not listed keeps today's behaviour (no turn shown), never a guess.
 // Filled from OpenStreetMap steps / the city's station maps (see NOTES).
+// stair facing per exit from areas/exits.json (read from official station
+// maps). No entry = no data = the live behaviour (no left/right hint).
 R.EXIT_FACE={};
-var GRID={N:[0,-1],S:[0,1],E:[1,0],W:[-1,0]};
+try{var xh=new XMLHttpRequest();xh.open('GET','/underground/areas/exits.json?v=1',false);xh.send();
+ if(xh.status===200)JSON.parse(xh.responseText).exits.forEach(function(e){R.EXIT_FACE[e.code]=e.climb;});}catch(e){}
+var D=Math.SQRT1_2;
+var GRID={N:[0,-1],S:[0,1],E:[1,0],W:[-1,0],NE:[D,-D],NW:[-D,-D],SE:[D,D],SW:[-D,D]};
 R.stairDir=function(dest,np,EXITS){
  var best=null,bd=1e9;
  (EXITS||[]).forEach(function(ex){var d=Math.hypot(ex[0]-np[0],ex[1]-np[1]);if(d<bd){bd=d;best=ex;}});
@@ -294,6 +299,7 @@ var TURN_TXT={left:T3('上がったら左へ','上地面後往左','At the top, 
  up:T3('上がったらまっすぐ','上地面後直走','At the top, go straight on'),
  back:T3('上がったら後ろへ戻る向き','上地面後往回走','At the top, turn around')};
 R.onTurn=function(dest,dir,s){
+ window.__UGR_TURN={dest:dest.id,code:s&&s.code,dir:dir,dbg:s&&s.dbg&&s.dbg.map(function(v){return Math.round(v*100)/100;}),path:s&&s.dbgPath,dpos:dest.pos};
  var tx=TURN_TXT[dir];if(!tx)return;
  var big=document.querySelector('.lab.bigexit');
  if(big&&big.textContent.indexOf(tx)<0)big.textContent=big.textContent+' → '+tx;

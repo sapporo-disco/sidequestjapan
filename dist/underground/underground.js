@@ -9147,14 +9147,14 @@ function startTour(dense,dest,meters){
  if(!direct)turns.push({arc:underLen,dir:'up'}); // exit stairs
  if(ugrStair&&!direct&&path.length>lastUnder+2){ // trial: which way to turn at the top of the exit stairs
   var tq=path[lastUnder+1],tn2=null;
-  for(var tk=lastUnder+2;tk<path.length;tk++)if(Math.hypot(path[tk].x-tq.x,path[tk].z-tq.z)>6){tn2=path[tk];break;}
+  for(var tk=lastUnder+2;tk<path.length;tk++)if(Math.hypot(path[tk].x-tq.x,path[tk].z-tq.z)>15){tn2=path[tk];break;} // skip the short hop to the road centre line
   if(tn2){var sv=ugW([ugrStair.d[0],ugrStair.d[1]]),s0=ugW([0,0]);
    var sx=sv[0]-s0[0],sz=sv[1]-s0[1],ux=tn2.x-tq.x,uz=tn2.z-tq.z;
    var ca2=(sx*ux+sz*uz)/((Math.hypot(sx,sz)*Math.hypot(ux,uz))||1);
    var td=ca2>0.82?'up':((sz*ux-sx*uz)>0?'left':'right');
    if(ca2<-0.5)td='back';
-   dest._ugrTurn={code:ugrStair.code,dir:td};
-   if(UGR.onTurn)setTimeout(function(){UGR.onTurn(dest,td,ugrStair);},0);
+   dest._ugrTurn={code:ugrStair.code,dir:td};ugrStair.dbg=[tq.x,tq.z,tn2.x,tn2.z,sx,sz];ugrStair.dbgPath=path.slice(lastUnder-1,lastUnder+9).map(function(p){return [Math.round(p.x),Math.round(p.z)];});
+   if(UGR.onTurn)(function(d0,t0,s0){setTimeout(function(){UGR.onTurn(d0,t0,s0);},0);})(dest,td,ugrStair);
    if(td!=='up')turns.push({arc:exitArc+0.5,dir:td==='back'?'down':td});}}
  turns.sort(function(a,b){return a.arc-b.arc;});
  var warp=[],wAcc=0,wOldAcc=0,WN=480;
