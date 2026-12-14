@@ -183,6 +183,8 @@ function mkMat(c,opts,base){var m=new THREE.MeshBasicMaterial(Object.assign({dep
 
 R.corridor=function(grp,c){
  var THREE=window.THREE,pts=c.pts,tags=c.tags,halfW=c.halfW,ceilYs=c.ceilYs,D=c.DEPTH;
+ R._corr={pts:pts,halfW:halfW};
+ try{R.drawExit(grp,c);}catch(e){if(window.console)console.warn('drawExit',e);}
  if(!PEOPLE)PEOPLE=peopleTex(c.canvasTex);
  var sheenT=glowTex(c.canvasTex,'sheen'),aoT=glowTex(c.canvasTex,'ao'),coveT=glowTex(c.canvasTex,'cove');
  var sheenM=mkMat(c,{map:sheenT,transparent:true,blending:THREE.AdditiveBlending},0.42);
@@ -222,12 +224,13 @@ R.corridor=function(grp,c){
   // cove light washing down the top of both walls (skipping gate openings)
   [-1,1].forEach(function(side){
    var ch=[],off=[],cy=[];
-   function flush(){if(ch.length>1){var wv=c.wallRibbon(ch,off,D,cy,coveM);wv.renderOrder=8;grp.add(wv);}ch=[];off=[];cy=[];}
-   for(var wi=0;wi<idx.length;wi++){var p=pts[idx[wi]],o=side*(halfW[idx[wi]]+0.18),gate=false;
+   function flush(){if(ch.length>1){var wv=R.wallMesh(ch,D,coveM);wv.renderOrder=8;grp.add(wv);}ch=[];off=[];cy=[];}
+   R.wallSamples(idx,pts,halfW,ceilYs,side,0.18).forEach(function(w){var p=w.p,o=w.off,gate=false;
     if(side>0)c.GATES.forEach(function(gt){var gp=c.N[gt.node];
      if(Math.hypot(p[0]-gp[0],p[1]-gp[1])<30&&p[0]+o>gp[0]+2)gate=true;});
-    if(gate){flush();continue;}
-    ch.push(p);off.push(o);cy.push(ceilYs[idx[wi]]-0.02);}
+    if(!gate&&(w.gap||R.wallGap(p,side,run.tag,o,w.pa,w.pb)))gate=true;
+    if(gate){flush();return;}
+    ch.push({p:p,off:o,cy:w.cy-0.02,pa:w.pa,pb:w.pb});});
    flush();});
   // per bay: wall fins (depth), people, subway line signs
   var wallC=hexRgb(st.wall);
@@ -244,6 +247,7 @@ R.corridor=function(grp,c){
     if(nearGate&&side>0)return;
     [-2.75,2.75].forEach(function(al){
      var o=side*(hw+0.3-0.21);
+     if(R.wallGap([px+tx*al,pz+tz*al],side,run.tag,o,a,b))return; // exit opening
      solid.add(finM,new THREE.BoxGeometry(0.55,ch2,0.42),px+nx*o+tx*al,D+ch2/2,pz+nz*o+tz*al,0,ang,0);});});
    // people: one or two per bay, at the sides, never on the walking line
    var np=rnd()<0.55?2:1;
@@ -252,6 +256,7 @@ R.corridor=function(grp,c){
     var o2=sd*(lo+rnd()*(hi-lo)),al2=(rnd()-0.5)*9,hgt=1.55+rnd()*0.3;
     var pm=peopleM[Math.floor(rnd()*peopleM.length)];
     var x=px+nx*o2+tx*al2,z=pz+nz*o2+tz*al2;
+    if(R.inExit&&R.inExit([x,z]))continue; // not on the way to the stairs
     solid.add(pm,new THREE.PlaneGeometry(hgt*0.5,hgt),x,D+0.15+hgt/2,z,0,ang+(rnd()<0.5?Math.PI:0),0);
     flat.add(shadowM,new THREE.PlaneGeometry(0.9,0.9),x,D+0.19,z,-Math.PI/2,0,0);}
    // hanging sign with the subway lines of the nearest station
@@ -306,4 +311,388 @@ R.onTurn=function(dest,dir,s){
  var sp=document.querySelector('#routeInfo .ri-head span');
  if(sp&&sp.textContent.indexOf(tx)<0){var add=document.createElement('span');
   add.textContent='（'+tx+'）';add.style.cssText='color:#ffd76a';sp.appendChild(add);}};
+
+// ---------------------------------------------------------------- exit stairs
+// Owner 2026-12-14: the walk must leave the passage through the exit,
+// under its number sign, and climb real stairs to the street, then turn
+// left or right under the exit roof; no lift straight up, nothing
+// through walls. One shared part for every exit: the stair direction
+// comes from areas/exits.json where it was checked against the official
+// maps; where it was not, the stairs follow the passage and no turn is
+// shown. The street exit point itself is never moved by more than a
+// few metres (only when the stairs would stand on the walk).
+var STEP_R=0.17,STEP_T=0.27,LAND=1.8;
+function v2(a,b,k){return [a[0]+b[0]*k,a[1]+b[1]*k];}
+function dot2(a,b){return a[0]*b[0]+a[1]*b[1];}
+function sub2(a,b){return [a[0]-b[0],a[1]-b[1]];}
+R.exitPlan=null;
+// A spur that turns back to an exit behind the walker (the route goes
+// to a node and returns): the passage walls would fold over the walk.
+// The walk stops at the turn instead and the exit is reached by its own
+// side passage from there.
+R.trimSpur=function(dense,tags,E){
+ R._trimmed=false;
+ if(!E||!dense||dense.length<4)return null;
+ var last=dense[dense.length-1];if(Math.hypot(last[0]-E[0],last[1]-E[1])>3)return null;
+ var acc=0;
+ for(var j=dense.length-2;j>=1&&acc<130;j--){
+  var a=sub2(dense[j],dense[j-1]),b=sub2(dense[j+1],dense[j]),la=Math.hypot(a[0],a[1]),lb=Math.hypot(b[0],b[1]);
+  acc+=lb;
+  if(la>0.5&&lb>0.5&&dot2(a,b)/(la*lb)<-0.5){R._trimmed=true;
+   return{dense:dense.slice(0,j+1),tags:tags.slice(0,j+1)};}}
+ return null;};
+// the red route band on the floor follows the walk into the side passage
+R.bandWalk=function(walk){
+ var P=R.exitPlan;if(!P||!walk||walk.length<2)return walk;
+ var bi=-1,bd=1e9,acc=0;
+ for(var i=walk.length-1;i>0&&acc<260;i--){var r=segD(P.C,walk[i-1],walk[i]);acc+=Math.hypot(walk[i][0]-walk[i-1][0],walk[i][1]-walk[i-1][1]);
+  if(r.d<bd-0.01){bd=r.d;bi=i;}}
+ if(bi<0||bd>1.5)return walk;
+ var out=walk.slice(0,bi);
+ P.legs.forEach(function(q){var l=out[out.length-1];if(!l||Math.hypot(q[0]-l[0],q[1]-l[1])>0.3)out.push(q);});
+ return out;};
+R.planExit=function(dest,dense,E,EXITS,DEPTH,S,opt){
+ R.exitPlan=null;R._x=null;
+ if(!dense||dense.length<2||!E)return;
+ var last=dense[dense.length-1];
+ if(Math.hypot(last[0]-E[0],last[1]-E[1])>(R._trimmed?130:16))return;
+ var a=dense[dense.length-2],w=sub2(last,a),wl=Math.hypot(w[0],w[1])||1;w=[w[0]/wl,w[1]/wl];
+ var sd=R.stairDir(dest,E,EXITS),d=sd?sd.d.slice():w.slice(),dl=Math.hypot(d[0],d[1])||1;d=[d[0]/dl,d[1]/dl];
+ var n=[-d[1],d[0]];
+ // two flights with a landing (8 m is too high for one flight)
+ var rise=-DEPTH,nSt=Math.round(rise/STEP_R),n1=Math.floor(nSt/2),n2=nSt-n1,rs=rise/nSt;
+ var run=(n1+n2)*STEP_T+LAND;
+ // the walk near the end, plus the passage carrying on past the exit
+ var tail=[],acc=0;
+ for(var i=dense.length-1;i>0&&acc<140;i--){tail.unshift(i);acc+=Math.hypot(dense[i][0]-dense[i-1][0],dense[i][1]-dense[i-1][1]);}
+ tail.unshift(Math.max(0,tail[0]-1));
+ function project(P){ // nearest point on the walk tail or its 40 m extension
+  var best=null;
+  for(var j=1;j<tail.length;j++){var A=dense[tail[j-1]],B=dense[tail[j]],ab=sub2(B,A),L2=dot2(ab,ab)||1;
+   var t=Math.max(0,Math.min(1,dot2(sub2(P,A),ab)/L2)),q=v2(A,ab,t),dd=Math.hypot(P[0]-q[0],P[1]-q[1]);
+   if(!best||dd<best.dd)best={dd:dd,q:q,k:tail[j-1],ext:false};}
+  var t2=Math.max(0,Math.min(40,dot2(sub2(P,last),w))),q2=v2(last,w,t2),d2=Math.hypot(P[0]-q2[0],P[1]-q2[1]);
+  if(t2>0.5&&d2<best.dd-0.01)best={dd:d2,q:q2,k:dense.length-1,ext:true};
+  return best;}
+ function blocked(T,F,walkPts){ // does the walk pass under the stairs?
+  for(var j=1;j<walkPts.length;j++){var A=walkPts[j-1],B=walkPts[j],L=Math.hypot(B[0]-A[0],B[1]-A[1]),ns=Math.ceil(L/0.5);
+   for(var k=0;k<=ns;k++){var q=v2(A,sub2(B,A),k/ns),r=sub2(q,F),u=dot2(r,d),v=dot2(r,n);
+    if(u>0.6&&u<run+0.3&&Math.abs(v)<2.0)return true;}}
+  return false;}
+ // side passage with square corners: across to the stair line, then
+ // straight into the foot (walk back first if the way in overshoots it)
+ function legsFor(C,P0,F){
+  var a=dot2(sub2(C,P0),d),out=[C];
+  if(Math.hypot(C[0]-P0[0],C[1]-P0[1])<0.4)return [C,F];
+  if(a<=0.3){var K=v2(P0,d,Math.min(0,a));if(Math.hypot(K[0]-C[0],K[1]-C[1])>0.4)out.push(K);}
+  else{out.push(v2(C,d,-a-1.5));out.push(v2(P0,d,-1.5));}
+  [P0,F].forEach(function(q){var l=out[out.length-1];if(Math.hypot(q[0]-l[0],q[1]-l[1])>0.3)out.push(q);});
+  return out;}
+ // the passage as a band (walk tail + the 66 m it carries on past the
+ // end), with its rough half width: the stairs must stand outside it,
+ // past the first 2 m of the foot, or they would rise through its ceiling
+ var band=[];
+ if(opt&&opt.hw){
+  for(var bj=1;bj<tail.length;bj++){var A0=dense[tail[bj-1]],B0=dense[tail[bj]];
+   band.push([A0,B0,opt.hw(A0,opt.tags&&opt.tags[tail[bj-1]]),opt.hw(B0,opt.tags&&opt.tags[tail[bj]])]);}
+  var eh=opt.hw(last,opt.tags&&opt.tags[dense.length-1]);band.push([last,v2(last,w,66),eh,eh]);}
+ function clear(F){
+  for(var u=2;u<=run;u+=0.5)for(var vv=-2.15;vv<=2.16;vv+=1.075){var q=v2(v2(F,d,u),n,vv);
+   for(var bi=0;bi<band.length;bi++){var r=segD(q,band[bi][0],band[bi][1]);
+    if(r.d<band[bi][2]+(band[bi][3]-band[bi][2])*r.t+0.3)return false;}}
+  return true;}
+ var pick=null,cands=[],pick0=null;
+ [0,4,-4,6,-6,8,-8,10,-10,12,-12,14,-14,16,-16,19,-19,22,-22].forEach(function(sh){[0,3,6].forEach(function(tt){cands.push([sh,tt,Math.abs(sh)+tt*3]);});});
+ cands.sort(function(x,y){return x[2]-y[2];});
+ cands.some(function(cd){var sh=cd[0];
+  var T=v2(v2(E,n,sh),d,cd[1]),F=v2(T,d,-run),P0=v2(F,d,-5.2),pr=project(P0);
+  if(!clear(F)){if(!pick0)pick0=cd;return false;}
+  // the way in already reaches the foot: no little detour behind it
+  var fr=project(F);if(fr.dd<1.2){P0=fr.q;pr=fr;}
+  var walk=tail.slice(0,tail.indexOf(pr.k)+1).map(function(ix){return dense[ix];}).concat(pr.ext?[last,pr.q]:[pr.q]);
+  var lg=legsFor(pr.q,P0,F);
+  walk=walk.concat(lg.slice(1));
+  if(!blocked(T,F,walk)){pick={T:T,F:F,P0:P0,C:pr.q,k:pr.k,ext:pr.ext,shift:sh,along:cd[1],legs:lg};return true;}
+  return false;});
+ if(!pick){var T0=E,F0=v2(E,d,-run),P00=v2(F0,d,-5.2),p0=project(P00);pick={T:T0,F:F0,P0:P00,C:p0.q,k:p0.k,ext:p0.ext,shift:0,legs:legsFor(p0.q,P00,F0)};}
+ var code=null,bd=6;
+ (EXITS||[]).forEach(function(ex){var dd=Math.hypot(ex[0]-E[0],ex[1]-E[1]);if(dd<bd){bd=dd;code=ex[2];}});
+ var num=code&&/(\d+)$/.exec(code);
+ R.exitPlan={legs:pick.legs,E:E,T:pick.T,F:pick.F,P0:pick.P0,C:pick.C,k:pick.k,ext:pick.ext,shift:pick.shift,
+  fromEnd:dense.length-1-pick.k,d:d,n:n,run:run,n1:n1,n2:n2,rs:rs,DEPTH:DEPTH,confirmed:!!sd,
+  code:code,num:num?num[1]:'',name:code&&S&&S[code]?String(S[code]):'',O:v2(pick.T,d,2.6)};
+ // the climb: foot, landing start/end, top (local, with height)
+ var P=R.exitPlan,u1=n1*STEP_T,u2=u1+LAND;
+ P.climb=[[P.F[0],DEPTH,P.F[1]],[v2(P.F,d,u1)[0],DEPTH+n1*rs,v2(P.F,d,u1)[1]],
+  [v2(P.F,d,u2)[0],DEPTH+n1*rs,v2(P.F,d,u2)[1]],[P.T[0],0,P.T[1]]];
+};
+function inRect(q,A,dir,len,half,pad){var r=sub2(q,A),u=dot2(r,dir),v=dot2(r,[-dir[1],dir[0]]);
+ return u>-(pad||0)&&u<len+(pad||0)&&Math.abs(v)<half;}
+// wall sample points along a run: the passage points, plus 1 m steps on
+// a stretch where an exit opens the wall partway (shared by the walls
+// in underground.js and the cove light here)
+R.wallSamples=function(idx,pts,halfW,ceilYs,side,add){
+ var ws=[];
+ for(var wi=0;wi<idx.length;wi++){
+  // neighbours along the whole passage (not only this run), so the wall
+  // turns a corner the same way where two styles meet
+  ws.push({p:pts[idx[wi]],off:side*(halfW[idx[wi]]+add),cy:ceilYs[idx[wi]],pa:pts[Math.max(0,idx[wi]-1)],pb:pts[Math.min(pts.length-1,idx[wi]+1)],pi:idx[wi]});
+  if(!R.exitPlan||wi>=idx.length-1)continue;
+  var q0=pts[idx[wi]],q1=pts[idx[wi+1]],sn=Math.ceil(Math.hypot(q1[0]-q0[0],q1[1]-q0[1]));
+  if(sn<2)continue;
+  var o0=side*(halfW[idx[wi]]+add),o1=side*(halfW[idx[wi+1]]+add),hit=false,sub=[];
+  for(var k=1;k<sn;k++){var f=k/sn,q=[q0[0]+(q1[0]-q0[0])*f,q0[1]+(q1[1]-q0[1])*f],o=o0+(o1-o0)*f;
+   sub.push({p:q,off:o,cy:ceilYs[idx[wi]]+(ceilYs[idx[wi+1]]-ceilYs[idx[wi]])*f,pa:q0,pb:q1,pi:idx[wi]});
+   if(R.wallGap(q,side,'',o,q0,q1))hit=true;}
+  if(hit)ws=ws.concat(sub);}
+ // wide passages: on the inside of a bend the wall points can fold back
+ // over each other and the wall then cuts across the passage. Drop the
+ // samples whose wall runs backward until none is left.
+ function wp(i){return R.wallPt(ws[i]);}
+ // where the walk passes the same place twice (there and back on two
+ // close parallel passages) the two passages are one space: no wall of
+ // one may stand inside the other
+ var arc=[0];for(var ai=1;ai<pts.length;ai++)arc.push(arc[ai-1]+Math.hypot(pts[ai][0]-pts[ai-1][0],pts[ai][1]-pts[ai-1][1]));
+ ws.forEach(function(w){var W=R.wallPt(w),a0=arc[w.pi];
+  for(var j=1;j<pts.length;j++){if(Math.abs(arc[j]-a0)<45&&Math.abs(arc[j-1]-a0)<45)continue;
+   var r=segD(W,pts[j-1],pts[j]);if(r.d<halfW[j-1]+(halfW[j]-halfW[j-1])*r.t-0.2){w.gap=true;return;}}});
+ for(var it=0;it<60&&ws.length>2;it++){var drop=-1;
+  for(var j=1;j<ws.length;j++){var a=wp(j-1),b=wp(j),ca=ws[j-1].p,cb=ws[j].p;
+   if((b[0]-a[0])*(cb[0]-ca[0])+(b[1]-a[1])*(cb[1]-ca[1])<=0){drop=(j===ws.length-1)?j-1:j;break;}}
+  if(drop<0)break;
+  if(drop===0)drop=1;
+  ws.splice(drop,1);}
+ return ws;};
+R.wallPt=function(w){var dx=w.pb[0]-w.pa[0],dz=w.pb[1]-w.pa[1],ln=Math.hypot(dx,dz)||1;
+ return[w.p[0]-dz/ln*w.off,w.p[1]+dx/ln*w.off];};
+// a wall from samples, each placed with its own passage neighbours
+R.wallMesh=function(ch,y0,mat){var pos=[],idx=[],uv=[],u=0;
+ for(var i=0;i<ch.length;i++){var W=R.wallPt(ch[i]);
+  if(i>0){var V=R.wallPt(ch[i-1]);u+=Math.hypot(W[0]-V[0],W[1]-V[1])/2.2;}
+  pos.push(W[0],y0,W[1],W[0],ch[i].cy,W[1]);uv.push(u,0,u,1);
+  if(i>0){var v=(i-1)*2;idx.push(v,v+1,v+2,v+1,v+3,v+2);}}
+ var g=new THREE.BufferGeometry();
+ g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));
+ g.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2));g.setIndex(idx);g.computeVertexNormals();
+ var m=new THREE.Mesh(g,mat);m.userData.wall=1;return m;};
+R.inExit=function(q){var P=R.exitPlan;if(!P)return false;
+ if(inRect(q,P.F,P.d,P.run,2.6,3))return true;
+ for(var i=1;i<P.legs.length;i++){var A=P.legs[i-1],cp=sub2(P.legs[i],A),cl=Math.hypot(cp[0],cp[1]);
+  if(cl>0.3&&inRect(q,A,[cp[0]/cl,cp[1]/cl],cl,2.6,1))return true;}
+ return false;};
+R.wallGap=function(p,side,tag,off,pa,pb){
+ var P=R.exitPlan;if(!P||!pa||!pb)return false;
+ var dx=pb[0]-pa[0],dz=pb[1]-pa[1],ln=Math.hypot(dx,dz)||1,W=[p[0]+(-dz/ln)*off,p[1]+(dx/ln)*off];
+ if(inRect(W,P.F,P.d,P.run,2.3,0.6))return true;
+ for(var i=1;i<P.legs.length;i++){var A=P.legs[i-1],cp=sub2(P.legs[i],A),cl=Math.hypot(cp[0],cp[1]);
+  if(cl>0.3&&inRect(W,A,[cp[0]/cl,cp[1]/cl],cl,2.5,2.5))return true;}
+ return false;};
+function quadGeo(a,b,c,d2){var g=new THREE.BufferGeometry();
+ g.setAttribute('position',new THREE.Float32BufferAttribute([].concat(a,b,c,a,c,d2),3));
+ g.setAttribute('uv',new THREE.Float32BufferAttribute([0,0,1,0,1,1,0,0,1,1,0,1],2));return g;}
+function exitSignTex(canvasTex,num,name,en){
+ return canvasTex(1024,192,function(g){
+  g.fillStyle='#16181c';g.fillRect(0,0,1024,192);
+  g.fillStyle='#f2c230';g.fillRect(0,0,1024,8);
+  g.textAlign='left';g.fillStyle='#f2c230';g.font='800 54px sans-serif';g.fillText('出口',26,90);
+  g.font='600 26px sans-serif';g.fillText('Exit',30,132);
+  g.fillStyle='#ffffff';g.font='800 128px sans-serif';g.fillText(String(num||''),150,146);
+  var x0=num&&String(num).length>1?330:260;
+  g.font='800 48px sans-serif';g.fillText(name||'',x0,92,1000-x0);
+  if(en){g.font='600 28px sans-serif';g.fillStyle='#c8ccd2';g.fillText(en,x0+2,140,1000-x0);}});}
+// drawn inside the corridor hook: the side passage, the stair shaft with
+// two flights, rails and lights, the number sign over the way in, and
+// the roofed exit on the street
+R.drawExit=function(grp,c){
+ var P=R.exitPlan;if(!P)return;
+ var D=P.DEPTH,d=P.d,n=P.n,ang=Math.atan2(d[0],d[1]);
+ var wallM=mkMat(c,{color:0xe9e6df},0.97),floorM=mkMat(c,{color:0xc9c3b6},0.97),ceilM=mkMat(c,{color:0xf1efe9},0.95);
+ var stepM=mkMat(c,{color:0xbfb9ad},0.98),noseM=mkMat(c,{color:0x4e4a44},0.98),railM=mkMat(c,{color:0xc9ced3},0.98);
+ var lightM=mkMat(c,{color:0xfff1d6,blending:THREE.AdditiveBlending},0.55),soffitM=mkMat(c,{color:0xd9d5cc},0.96);
+ function add(m,o){m.renderOrder=o;grp.add(m);return m;}
+ // side passage from the main passage to the stair foot (only where it
+ // runs outside the main passage: inside it the floor is already there)
+ var leg=P.legs,cp=sub2(leg[1],leg[0]),cl=Math.hypot(cp[0],cp[1]);
+ if(leg.length>2||cl>0.5){
+  var lp=[];for(var li=1;li<leg.length;li++){var A=leg[li-1],B=leg[li],L=Math.hypot(B[0]-A[0],B[1]-A[1]),ns=Math.max(1,Math.ceil(L/2));
+   for(var s2=(li===1?0:1);s2<=ns;s2++)lp.push(v2(A,sub2(B,A),s2/ns));}
+  if(lp.length>1){
+   add(c.offsetRibbon(lp,0,4.6,D+0.15,floorM,0.4),7.6);
+   add(c.offsetRibbon(lp,0,4.6,D+3.4,ceilM,0.4),7.6);
+   add(c.offsetRibbon(lp,0,0.5,D+3.36,lightM,0.4),9);
+   [-1,1].forEach(function(sd){
+    var ch=[];function fl(){if(ch.length>1)add(R.wallMesh(ch,D,wallM),7.7);ch=[];}
+    lp.forEach(function(q,qi){var a2=lp[Math.max(0,qi-1)],b2=lp[Math.min(lp.length-1,qi+1)];
+     // mitred corner: the wall keeps 2.3 m from the walk round the bend
+     var u1=sub2(q,a2),u2=sub2(b2,q),l1=Math.hypot(u1[0],u1[1]),l2=Math.hypot(u2[0],u2[1]),mf=1;
+     if(l1>0.01&&l2>0.01){var cs=dot2(u1,u2)/(l1*l2);mf=1/Math.max(0.5,Math.sqrt((1+cs)/2));}
+     var smp={p:q,off:sd*2.3*mf,cy:D+3.4,pa:a2,pb:b2},Wp=R.wallPt(smp);
+     if(R._inCorr&&R._inCorr(Wp,c,0.2)){fl();return;}ch.push(smp);});fl();});}}
+ // the stairs: two flights and a landing, as straight treads
+ var solid=new Bucket(),cl2=P.climb,W2=3.4;
+ function flight(A,B,nS){var dd=sub2([B[0],B[2]],[A[0],A[2]]),L=Math.hypot(dd[0],dd[1]);
+  for(var i=0;i<nS;i++){var u=(i+0.5)*L/nS,y=A[1]+(i+1)*(B[1]-A[1])/nS;
+   solid.add(stepM,new THREE.BoxGeometry(W2,0.12,L/nS),A[0]+d[0]*u,y-0.06,A[2]+d[1]*u,0,ang,0);
+   solid.add(stepM,new THREE.BoxGeometry(W2,(B[1]-A[1])/nS,0.04),A[0]+d[0]*(i*L/nS),y-(B[1]-A[1])/nS/2,A[2]+d[1]*(i*L/nS),0,ang,0);
+   solid.add(noseM,new THREE.BoxGeometry(W2,0.03,0.06),A[0]+d[0]*(i*L/nS+0.03),y+0.005,A[2]+d[1]*(i*L/nS+0.03),0,ang,0);}}
+ flight(cl2[0],cl2[1],P.n1);
+ solid.add(stepM,new THREE.BoxGeometry(W2,0.12,LAND),(cl2[1][0]+cl2[2][0])/2,cl2[1][1]-0.06,(cl2[1][2]+cl2[2][2])/2,0,ang,0);
+ flight(cl2[2],cl2[3],P.n2);
+ // floor in front of the foot
+ solid.add(floorM,new THREE.BoxGeometry(W2+1.2,0.05,2.8),P.F[0]-d[0]*1.4,D+0.16,P.F[1]-d[1]*1.4,0,ang,0);
+ // shaft: side walls from the treads to a sloped ceiling 3.1 m above them,
+ // soffit, a light strip down the middle, handrails both sides
+ function at(u){ // height of the tread line at distance u from the foot
+  var u1=P.n1*STEP_T,u2=u1+LAND;
+  if(u<=0)return D;if(u<u1)return D+P.n1*P.rs*u/u1;if(u<u2)return D+P.n1*P.rs;
+  return Math.min(0,D+P.n1*P.rs+P.n2*P.rs*(u-u2)/(P.run-u2));}
+ // walls in front of the foot only when the way in arrives straight on
+ var lgA=P.legs[P.legs.length-2],lgV=lgA?sub2(P.F,lgA):null,lgL=lgV?Math.hypot(lgV[0],lgV[1]):0;
+ var straightIn=lgL<0.3||dot2(lgV,d)/lgL>0.95;
+ var us=straightIn?[-2.8,0]:[0];for(var uu=0.5;uu<P.run;uu+=0.5)us.push(uu);us.push(P.run);
+ function pt(u,v,y){var q=v2(v2(P.F,d,u),n,v);return [q[0],y,q[1]];}
+ [-1,1].forEach(function(sd){var v=sd*(W2/2+0.15);
+  for(var i=1;i<us.length;i++){var a=us[i-1],b=us[i];
+   var inC=a<0&&R._inCorr&&R._inCorr([pt(a,v,0)[0],pt(a,v,0)[2]],c,-0.4)&&R._inCorr([pt(b,v,0)[0],pt(b,v,0)[2]],c,-0.4);
+   if(!inC)add(new THREE.Mesh(quadGeo(pt(a,v,at(a)-0.3),pt(b,v,at(b)-0.3),pt(b,v,Math.min(at(b)+3.1,2.9)),pt(a,v,Math.min(at(a)+3.1,2.9))),wallM),7.8).userData.wall=1;
+   // handrail at 0.85 m, stainless
+   var ya=at(a)+0.85,yb=at(b)+0.85,pa=pt(a,sd*(W2/2-0.05),ya),pb=pt(b,sd*(W2/2-0.05),yb);
+   var rl=new THREE.Mesh(new THREE.CylinderGeometry(0.03,0.03,Math.hypot(pb[0]-pa[0],pb[1]-pa[1],pb[2]-pa[2]),6),railM);
+   rl.position.set((pa[0]+pb[0])/2,(pa[1]+pb[1])/2,(pa[2]+pb[2])/2);
+   rl.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),new THREE.Vector3(pb[0]-pa[0],pb[1]-pa[1],pb[2]-pa[2]).normalize());
+   add(rl,9.2);}});
+ for(var j=1;j<us.length;j++){var a3=us[j-1],b3=us[j];
+  if(at(b3)+3.1<=0.05){
+   add(new THREE.Mesh(quadGeo(pt(a3,-W2/2-0.15,at(a3)+3.1),pt(b3,-W2/2-0.15,at(b3)+3.1),pt(b3,W2/2+0.15,at(b3)+3.1),pt(a3,W2/2+0.15,at(a3)+3.1)),ceilM),7.8);
+   add(new THREE.Mesh(quadGeo(pt(a3,-0.25,at(a3)+3.05),pt(b3,-0.25,at(b3)+3.05),pt(b3,0.25,at(b3)+3.05),pt(a3,0.25,at(a3)+3.05)),lightM),9);}
+  // underside of the flights (seen from the passage beside them)
+  add(new THREE.Mesh(quadGeo(pt(a3,-W2/2,at(a3)-0.3),pt(b3,-W2/2,at(b3)-0.3),pt(b3,W2/2,at(b3)-0.3),pt(a3,W2/2,at(a3)-0.3)),soffitM),7.7);}
+ solid.meshes(9).forEach(function(m){grp.add(m);});
+ // number sign hung over the way in (and over the stair foot)
+ var stx=exitSignTex(c.canvasTex,P.num,P.name,P.num?'Exit '+P.num:'');
+ function sign(q,dir,wd){var a2=Math.atan2(dir[0],dir[1]);
+  [0,Math.PI].forEach(function(rr){var sg=new THREE.Mesh(new THREE.PlaneGeometry(wd,wd*192/1024),mkMat(c,{map:stx,side:THREE.FrontSide},0.99));
+   sg.position.set(q[0]-dir[0]*0.02*(rr?-1:1),D+2.75,q[1]-dir[1]*0.02*(rr?-1:1));sg.rotation.y=a2+Math.PI+rr;sg.renderOrder=11;sg.material.depthTest=true;grp.add(sg);});}
+ if(leg.length>2&&cl>0.5)sign(v2(leg[0],[cp[0]/cl,cp[1]/cl],1.2),[cp[0]/cl,cp[1]/cl],3.6);
+ sign(v2(P.F,d,-0.8),d,3.2);
+ // the exit on the street: roof over the top flight and the landing in
+ // front of it, glass sides, solid back, number on the front fascia.
+ // Plain materials (not the fading passage ones): it stays on the street.
+ var M=function(col,op){var m=new THREE.MeshBasicMaterial({color:col,transparent:op<1,opacity:op,side:THREE.DoubleSide});return m;};
+ var roofM=M(0x55595e,1),frameM=M(0x8b9096,1),glassM=M(0xa9c6d6,0.35),backM=M(0xd9d6cf,1);
+ var Lh=6.2,cx=v2(P.T,d,2.6-Lh/2),hw2=W2/2+0.35;
+ function hb(w,h,dd,x,y,z,m){var b=new THREE.Mesh(new THREE.BoxGeometry(w,h,dd),m);b.position.set(x,y,z);b.rotation.y=ang;b.renderOrder=6;grp.add(b);return b;}
+ hb(hw2*2+0.3,0.22,Lh+0.3,cx[0],2.85,cx[1],roofM);
+ var bk=v2(P.T,d,2.6-Lh);hb(hw2*2,2.75,0.18,bk[0],1.37,bk[1],backM);
+ [-1,1].forEach(function(sd){var sq=v2(cx,n,sd*hw2);hb(0.06,2.6,Lh,sq[0],1.3,sq[1],glassM);
+  [2.6-0.1,2.6-Lh+0.1].forEach(function(u){var pq=v2(v2(P.T,d,u),n,sd*hw2);hb(0.14,2.75,0.14,pq[0],1.37,pq[1],frameM);});});
+ var fq=v2(P.T,d,2.62),fs=new THREE.Mesh(new THREE.PlaneGeometry(hw2*2,hw2*2*192/1024),
+  new THREE.MeshBasicMaterial({map:stx,side:THREE.DoubleSide}));
+ fs.position.set(fq[0],2.62,fq[1]);fs.rotation.y=ang;fs.renderOrder=6;grp.add(fs);
+};
+// is a local point inside the main passage (centre line +/- its width)?
+R._inCorr=function(q,c,pad){var pts=c.pts,hw=c.halfW;
+ for(var i=1;i<pts.length;i++){var A=pts[i-1],B=pts[i],ab=sub2(B,A),L2=dot2(ab,ab)||1,t=Math.max(0,Math.min(1,dot2(sub2(q,A),ab)/L2));
+  var p=v2(A,ab,t);if(Math.hypot(q[0]-p[0],q[1]-p[1])<hw[i-1]+(hw[i]-hw[i-1])*t-(pad||0))return true;}
+ return false;};
+// the walk out: passage -> side passage -> stair foot -> up -> under the roof
+R.exitPath=function(dense,ugW,DEPTH){
+ var P=R.exitPlan;R._x=null;if(!P)return null;
+ var k=dense.length-1-P.fromEnd;if(k<0)return null;
+ var under=[],Y=DEPTH+0.3;
+ function W(q,y){var w=ugW(q);under.push([w[0],y,w[1]]);}
+ for(var i=0;i<k;i++)W(dense[i],Y);
+ W(dense[k],Y);
+ P.legs.forEach(function(q,qi){if(qi===0&&Math.hypot(q[0]-dense[k][0],q[1]-dense[k][1])<0.3)return;W(q,Y);});
+ var top=[];P.climb.slice(1).forEach(function(q,qi){var w=ugW([q[0],q[2]]);top.push([w[0],qi===2?0.3:q[1]+0.3,w[1]]);});
+ var o=ugW(P.O);top.push([o[0],0.3,o[1]]);
+ R._x={nClimb:3,P:P};
+ return{under:under,top:top,nClimb:3};};
+
+// ---------------------------------------------------------------- tour camera
+// The eye camera walks the real walk (not a smoothed copy that cuts the
+// corners), and comes closer wherever the line from the eye to the arrow
+// would leave the passage (bends, the side passage, the stairs). The
+// distance changes by at most 0.8 m per metre walked, so it never jumps.
+function segD(q,A,B){var ab=sub2(B,A),L2=dot2(ab,ab)||1,t=Math.max(0,Math.min(1,dot2(sub2(q,A),ab)/L2));
+ var p=v2(A,ab,t);return{d:Math.hypot(q[0]-p[0],q[1]-p[1]),t:t};}
+function Space(){this.caps=[];this.grid={};}
+Space.prototype.cap=function(A,B,ha,hb){var c={A:A,B:B,ha:ha,hb:hb},id=this.caps.length;this.caps.push(c);
+ var x0=Math.floor((Math.min(A[0],B[0])-Math.max(ha,hb))/10),x1=Math.floor((Math.max(A[0],B[0])+Math.max(ha,hb))/10);
+ var z0=Math.floor((Math.min(A[1],B[1])-Math.max(ha,hb))/10),z1=Math.floor((Math.max(A[1],B[1])+Math.max(ha,hb))/10);
+ for(var x=x0;x<=x1;x++)for(var z=z0;z<=z1;z++){var k=x+','+z;(this.grid[k]=this.grid[k]||[]).push(id);}};
+// a quad (polygon of 4 corners), for the passage between two wall
+// vertices exactly as the wall ribbon draws it
+Space.prototype.poly=function(Q){var id=this.caps.length;this.caps.push({Q:Q});
+ var xs=Q.map(function(q){return q[0];}),zs=Q.map(function(q){return q[1];});
+ for(var x=Math.floor(Math.min.apply(0,xs)/10);x<=Math.floor(Math.max.apply(0,xs)/10);x++)
+  for(var z=Math.floor(Math.min.apply(0,zs)/10);z<=Math.floor(Math.max.apply(0,zs)/10);z++){var k=x+','+z;(this.grid[k]=this.grid[k]||[]).push(id);}};
+function inPoly(x,z,Q){var c=false;for(var i=0,j=Q.length-1;i<Q.length;j=i++){var a=Q[i],b=Q[j];
+ if(((a[1]>z)!==(b[1]>z))&&(x<(b[0]-a[0])*(z-a[1])/(b[1]-a[1])+a[0]))c=!c;}return c;}
+Space.prototype.inside=function(x,z){var l=this.grid[Math.floor(x/10)+','+Math.floor(z/10)];if(!l)return false;
+ for(var i=0;i<l.length;i++){var c=this.caps[l[i]];
+  if(c.Q){if(inPoly(x,z,c.Q))return true;continue;}
+  var r=segD([x,z],c.A,c.B);if(r.d<c.ha+(c.hb-c.ha)*r.t)return true;}
+ return false;};
+// walkable space of the current route, in world coordinates
+R.space=function(tour,ugW){
+ var sp=new Space(),cc=R._corr,P=R._x&&R._x.P;
+ if(cc){ // the passage as its walls draw it (inner corners are cut by
+  // the wall ribbon's vertex offset, so capsules would be too wide there)
+  var pp=cc.pts,hw=cc.halfW,ed=[];
+  for(var i=0;i<pp.length;i++){var q=pp[Math.min(i+1,pp.length-1)],o=pp[Math.max(i-1,0)],dx=q[0]-o[0],dz=q[1]-o[1],ln=Math.hypot(dx,dz)||1,nx=-dz/ln,nz=dx/ln,w=hw[i]-0.15;
+   ed.push([ugW([pp[i][0]+nx*w,pp[i][1]+nz*w]),ugW([pp[i][0]-nx*w,pp[i][1]-nz*w])]);}
+  for(var i2=1;i2<pp.length;i2++)sp.poly([ed[i2-1][0],ed[i2][0],ed[i2][1],ed[i2-1][1]]);}
+ if(P){var C=ugW(P.C),P0=ugW(P.P0),F=ugW(P.F),T=ugW(P.T),O=ugW(P.O);
+  for(var li=1;li<P.legs.length;li++)sp.cap(ugW(P.legs[li-1]),ugW(P.legs[li]),1.9,1.9);
+  sp.cap(F,T,1.35,1.35);sp.cap(T,O,1.9,1.9);}
+ // the walk itself (gate lanes, escalators, halls drawn by other parts)
+ var pa=tour.path;
+ for(var j=1;j<pa.length;j++)if(pa[j].y<-0.5||pa[j-1].y<-0.5)sp.cap([pa[j-1].x,pa[j-1].z],[pa[j].x,pa[j].z],0.7,0.7);
+ return sp;};
+function onPath(tour,arc){var L=tour.lens,p=tour.path;if(arc<=0)return p[0].clone();
+ for(var i=1;i<p.length;i++)if(arc<=L[i]){var s=L[i]-L[i-1],f=s?(arc-L[i-1])/s:0;return p[i-1].clone().lerp(p[i],f);}
+ return p[p.length-1].clone();}
+function losOK(sp,a,b){var ns=Math.max(4,Math.ceil(Math.hypot(b.x-a.x,b.z-a.z)/0.4));
+ for(var i=0;i<=ns;i++){var x=a.x+(b.x-a.x)*i/ns,y=a.y+(b.y-a.y)*i/ns,z=a.z+(b.z-a.z)*i/ns;
+ if(y<-0.4&&!sp.inside(x,z))return false;}return true;}
+R.tourInit=function(tour,ugW,DEPTH){
+ R._tour=tour;tour.ugrExit=!!R._x;tour._ugrB=null;
+ var sp=R.space(tour,ugW);R._space=sp;
+ var end=Math.min(tour.total,tour.exitArc+45),N2=Math.ceil(end)+1,f=new Float32Array(N2);
+ var ux=tour.underLen;
+ for(var a=0;a<N2;a++){
+  // wanted distance: 18 m in the passages, closing to 6 m for the stairs
+  var cap=a<ux-34?18:(a<ux-4?18-12*((a-(ux-34))/30):6);
+  if(!tour.ugrExit)cap=18;
+  var head=onPath(tour,a);head.y+=1.0;var bk=cap,ok=false;
+  for(;bk>=2.5;bk-=0.5){var cpos=onPath(tour,a-bk);cpos.y+=1.4;if(losOK(sp,cpos,head)){ok=true;break;}}
+  f[a]=ok?bk:2.5;}
+ var B=new Float32Array(N2);
+ for(var a2=0;a2<N2;a2++){var m=1e9;for(var j=-30;j<=30;j++){var q=a2+j;if(q<0||q>=N2)continue;m=Math.min(m,f[q]+0.8*Math.abs(j));}B[a2]=m;}
+ tour._ugrB=B;tour._ugrF=f;};
+function backAt(tour,arc){var B=tour._ugrB;if(!B)return null;var i=Math.max(0,Math.min(B.length-1,arc)),i0=Math.floor(i),i1=Math.min(B.length-1,i0+1);
+ return B[i0]+(B[i1]-B[i0])*(i-i0);}
+R.eyeCam=function(tour,arc,backDist,lookUp,tourPoint){
+ if(!tour||!tour._ugrB||arc>tour._ugrB.length-1)return null;
+ var bk=Math.min(backDist,backAt(tour,arc));
+ var pos=onPath(tour,arc-bk);pos.y+=1.4;
+ var head=tourPoint(arc),ahead=tourPoint(Math.min(tour.total,arc+9)),look=head.pos.clone();
+ look.x+=(ahead.pos.x-head.pos.x)*0.6;look.z+=(ahead.pos.z-head.pos.z)*0.6;
+ look.y=head.pos.y+(lookUp===undefined?1.1:lookUp);
+ return{pos:pos,look:look};};
+R.exitCam=function(tour,arc,xe,tourPoint){
+ var c=R.eyeCam(tour,arc,6,1.2,tourPoint);if(!c)return null;
+ // a small step with each tread while climbing
+ if(arc>tour.underLen)c.pos.y+=0.035*Math.abs(Math.sin((arc-tour.underLen)/STEP_T*Math.PI));
+ tour.ugrOut=xe>0.72;tour.ugrCamLow=c.pos.y<0.2;
+ return{cam:c,corr:1,fov:58};};
+R.surfCam=function(tour,arc,tourPoint,obl){
+ var k=Math.max(0,Math.min(1,(arc-tour.exitArc-10)/30));k=k*k*(3-2*k);
+ var c=R.eyeCam(tour,arc,6,1.2,tourPoint);
+ tour.ugrOut=true;
+ if(!c){tour.ugrCamLow=false;return null;}
+ var cam={pos:c.pos.clone().lerp(obl.pos,k),look:c.look.clone().lerp(obl.look,k)};
+ tour.ugrCamLow=cam.pos.y<0.2;
+ return{cam:cam,corr:0.6*(1-k),fov:58-6*k};};
 })();
