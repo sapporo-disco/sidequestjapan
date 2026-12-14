@@ -1,62 +1,13 @@
-[
-{
-"name": "real-w0.28.png",
-"url": "/ja/underground-real/?from=sapporo&to=wyndham&tourT=0.28",
-"waitMs": 16000
-},
-{
-"name": "real-w0.36.png",
-"url": "/ja/underground-real/?from=sapporo&to=wyndham&tourT=0.36",
-"waitMs": 12000
-},
-{
-"name": "real-w0.5.png",
-"url": "/ja/underground-real/?from=sapporo&to=wyndham&tourT=0.5",
-"waitMs": 12000
-},
-{
-"name": "live-w0.36.png",
-"url": "/ja/underground/?from=sapporo&to=wyndham&tourT=0.36",
-"waitMs": 16000
-},
-{
-"name": "real-s0.4.png",
-"url": "/ja/underground-real/?from=sapporo&to=stream&tourT=0.4",
-"waitMs": 12000
-},
-{
-"name": "real-s0.5.png",
-"url": "/ja/underground-real/?from=sapporo&to=stream&tourT=0.5",
-"waitMs": 12000
-},
-{
-"name": "real-s0.6.png",
-"url": "/ja/underground-real/?from=sapporo&to=stream&tourT=0.6",
-"waitMs": 12000
-},
-{
-"name": "exit-monterey0.77.png",
-"url": "/ja/underground-real/?from=odori&to=monterey&tourT=0.77",
-"waitMs": 12000
-},
-{
-"name": "exit-monterey0.8.png",
-"url": "/ja/underground-real/?from=odori&to=monterey&tourT=0.8",
-"waitMs": 12000
-},
-{
-"name": "exit-monterey0.82.png",
-"url": "/ja/underground-real/?from=odori&to=monterey&tourT=0.82",
-"waitMs": 12000
-},
-{
-"name": "exit-apa0.67.png",
-"url": "/ja/underground-real/?from=odori&to=apa&tourT=0.67",
-"waitMs": 12000
-},
-{
-"name": "exit-apa0.7.png",
-"url": "/ja/underground-real/?from=odori&to=apa&tourT=0.7",
-"waitMs": 12000
-}
-]
+[{"name":"y-monterey-0.61.png","url":"/ja/underground-real/?from=odori&to=monterey&tourT=0.61","waitMs":16000},
+{"name":"y-monterey-0.64.png","url":"/ja/underground-real/?from=odori&to=monterey&tourT=0.64","waitMs":12000},
+{"name":"y-monterey-0.665.png","url":"/ja/underground-real/?from=odori&to=monterey&tourT=0.665","waitMs":12000},
+{"name":"y-monterey-0.69.png","url":"/ja/underground-real/?from=odori&to=monterey&tourT=0.69","waitMs":12000},
+{"name":"y-monterey-0.72.png","url":"/ja/underground-real/?from=odori&to=monterey&tourT=0.72","waitMs":12000},
+{"name":"y-prince-0.55.png","url":"/ja/underground-real/?from=susukino&to=prince&tourT=0.55","waitMs":12000},
+{"name":"y-prince-0.62.png","url":"/ja/underground-real/?from=susukino&to=prince&tourT=0.62","waitMs":12000},
+{"name":"y-prince-0.67.png","url":"/ja/underground-real/?from=susukino&to=prince&tourT=0.67","waitMs":12000},
+{"name":"y-prince-0.7.png","url":"/ja/underground-real/?from=susukino&to=prince&tourT=0.7","waitMs":12000},
+{"name":"y-stream-0.6.png","url":"/ja/underground-real/?from=susukino&to=stream&tourT=0.6","waitMs":12000},
+{"name":"y-stream-0.67.png","url":"/ja/underground-real/?from=susukino&to=stream&tourT=0.67","waitMs":12000},
+{"name":"y-cabin-0.62.png","url":"/ja/underground-real/?from=susukino&to=cabin&tourT=0.62","waitMs":12000},
+{"name":"y-cabin-0.67.png","url":"/ja/underground-real/?from=susukino&to=cabin&tourT=0.67","waitMs":12000}]
