@@ -795,6 +795,7 @@ R.aroundExit=function(surf0,ugW,O0,bh){
  if(j0<0)return surf0;
  // turn at the top: crossY>0 is a left turn (x east, z south)
  var v2x=nw[0]*s,v2z=nw[1]*s;R._xSide=(dw[1]*v2x-dw[0]*v2z)>0?'left':'right';
+ if(R._xGaze){R._xGaze.dw=dw;R._xGaze.side=[nw[0]*s,nw[1]*s];var tq=v2(A1,nw,s*8);R._xGaze.turn=[tq[0],1.6,tq[1]];}
  return out.concat(surf.slice(j0));};
 // eye below street level on the exit stairs: the street-level layers
 // (park lawn, plazas, road ribbons) would be seen from underneath and
@@ -896,7 +897,7 @@ R._inCorr=function(q,c,pad){var pts=c.pts,hw=c.halfW;
  return false;};
 // the walk out: passage -> side passage -> stair foot -> up -> under the roof
 R.exitPath=function(dense,ugW,DEPTH){
- var P=R.exitPlan;R._x=null;if(!P)return null;
+ var P=R.exitPlan;R._x=null;R._xGaze=null;if(!P)return null;
  var k=dense.length-1-P.fromEnd;if(k<0)return null;
  var under=[],Y=DEPTH+0.3;
  function W(q,y){var w=ugW(q);under.push([w[0],y,w[1]]);}
@@ -906,6 +907,10 @@ R.exitPath=function(dense,ugW,DEPTH){
  var top=[];P.climb.slice(1).forEach(function(q,qi){var w=ugW([q[0],q[2]]);top.push([w[0],qi===2?0.3:q[1]+0.3,w[1]]);});
  var o=ugW(P.O);top.push([o[0],0.3,o[1]]);
  R._x={nClimb:3,P:P};
+ // where the eyes go on the way out (see R._gaze): the number over the
+ // stair foot, then the top of the stairs with the number over it
+ var sgw=ugW(v2(P.F,P.d,-0.8)),tpw=ugW(v2(P.T,P.d,2.57));
+ R._xGaze={sign:[sgw[0],P.DEPTH+2.75,sgw[1]],top:[tpw[0],2.2,tpw[1]],turn:null};
  return{under:under,top:top,nClimb:3};};
 
 // ---------------------------------------------------------------- tour camera
@@ -972,6 +977,29 @@ R.tourInit=function(tour,ugW,DEPTH){
  tour._ugrB=B;tour._ugrF=f;};
 function backAt(tour,arc){var B=tour._ugrB;if(!B)return null;var i=Math.max(0,Math.min(B.length-1,arc)),i0=Math.floor(i),i1=Math.min(B.length-1,i0+1);
  return B[i0]+(B[i1]-B[i0])*(i-i0);}
+// Where the eyes go (the walk and the gaze are separate, as a person
+// walks): at the exit, up at the number sign over the stair foot; on the
+// stairs, at the top and the number over it; at the top, toward the side
+// the walk turns. Every weight is a smooth function of the distance
+// walked, so the view eases over and never snaps.
+function sm(a,b,x){var t=Math.max(0,Math.min(1,(x-a)/(b-a)));return t*t*(3-2*t);}
+function toward(look,p,w){look.x+=(p[0]-look.x)*w;look.y+=(p[1]-look.y)*w;look.z+=(p[2]-look.z)*w;}
+R._xGaze=null;
+R._gaze=function(tour,arc,look){
+ var X=R._xGaze;if(!X||!tour.ugrExit)return;
+ var u=tour.underLen,e=tour.exitArc;
+ var ws=sm(u-24,u-12,arc)*(1-sm(u-5,u-1,arc));if(ws>0)toward(look,X.sign,0.7*ws);
+ var wc=sm(u,u+3,arc)*(1-sm(e-3,e,arc));if(wc>0)toward(look,X.top,0.5*wc);
+ if(X.turn){var wt=sm(e-1,e+3,arc)*(1-sm(e+8,e+16,arc));if(wt>0)toward(look,X.turn,0.6*wt);}
+ if(arc>u-24&&arc<e+4)tour._ugrFocus=1;};
+// The panel at the bottom steps back while the sign or the gate is the
+// thing to see (the ticket gate walk-through, and the exit stairs)
+R.uiFocus=function(tour){
+ var on=!!(tour&&((tour.phase==='approach'&&tour.gate&&tour.atGate)||tour._ugrFocus));
+ if(tour)tour._ugrFocus=0;
+ if(R._uiOn===on)return;R._uiOn=on;
+ var el=document.getElementById('panel');if(!el)return;
+ el.style.transition='opacity .6s ease';el.style.opacity=on?'0.2':'';};
 R.eyeCam=function(tour,arc,backDist,lookUp,tourPoint){
  if(!tour||!tour._ugrB||arc>tour._ugrB.length-1)return null;
  var bk=Math.min(backDist,backAt(tour,arc));
@@ -979,9 +1007,12 @@ R.eyeCam=function(tour,arc,backDist,lookUp,tourPoint){
  var head=tourPoint(arc),ahead=tourPoint(Math.min(tour.total,arc+9)),look=head.pos.clone();
  look.x+=(ahead.pos.x-head.pos.x)*0.6;look.z+=(ahead.pos.z-head.pos.z)*0.6;
  look.y=head.pos.y+(lookUp===undefined?1.1:lookUp);
- // still under the exit roof: look out of the front at the arrow, not
- // round the corner into the glass side
- if(R._shelterIn&&R._shelterIn(pos.x,pos.z)){look.x=head.pos.x;look.z=head.pos.z;}
+ R._gaze(tour,arc,look);
+ // still under the exit roof: look out of the front (not round the corner
+ // into the glass side), already leaning toward the side the walk turns
+ if(R._shelterIn&&R._shelterIn(pos.x,pos.z)){look.x=head.pos.x;look.z=head.pos.z;
+  var X=R._xGaze;if(X&&X.dw&&X.side){var e=tour.exitArc,wt=sm(e-2.5,e+0.5,arc);
+   look.x+=X.dw[0]*6+X.side[0]*3*wt;look.z+=X.dw[1]*6+X.side[1]*3*wt;}}
  return{pos:pos,look:look};};
 R.exitCam=function(tour,arc,xe,tourPoint){
  var c=R.eyeCam(tour,arc,6,1.2,tourPoint);if(!c)return null;

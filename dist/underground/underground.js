@@ -13072,6 +13072,8 @@ function animate(){
       // with a small turn toward the pad on the right, then look up
       var bell=Math.exp(-Math.pow((sP+1.8)/1.3,2));
       var pitch=-(0.03+0.07*bell),yaw=0.04*bell;
+      // trial: past the gate line the eyes come up to the signs overhead
+      if(UGR)pitch+=0.10*smooth01((sP-0.4)/1.4);
       var fx=G.dx*Math.cos(yaw)-(-G.dz)*Math.sin(yaw)*-1,fz=G.dz*Math.cos(yaw)-G.dx*Math.sin(yaw);
       var gLook=new THREE.Vector3(gPos.x+fx*8,gPos.y+8*Math.tan(pitch),gPos.z+fz*8);
       camOverride={pos:gPos,look:gLook};tour.beatPos=gPos;tour.beatLook=gLook;
@@ -13366,6 +13368,7 @@ function animate(){
  // the moment the eye came out (the park sheet over the stairwell, 2026-12-14)
  if(UGR&&UGR.lowHide)UGR.lowHide(scene,!!(tour&&tour.ugrCamLow&&(tour.phase==='exit'||tour.phase==='surface')),surfaceHidden);
  if(UGR&&UGR.inBldHide)UGR.inBldHide(scene,tour,camera,!!(tour&&tour.ugrExit&&(tour.phase==='exit'||tour.phase==='surface')));
+ if(UGR&&UGR.uiFocus)UGR.uiFocus(tour);
  if(UGR&&UGR.dotHide)UGR.dotHide(scene,camera,!!(tour&&(tour.phase==='exit'||tour.phase==='surface')),tour&&tourPoint(tour.arc||0).pos);
  if(routeLine)routeLine.material.depthTest=indoorTour;
  if(routeHalo)routeHalo.material.depthTest=indoorTour;
