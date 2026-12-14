@@ -55,8 +55,25 @@ function aoWall(tex){
  gt.addColorStop(0,'rgba(20,16,12,0.30)');gt.addColorStop(1,'rgba(20,16,12,0)');
  g.fillStyle=gt;g.fillRect(0,0,w,h*0.2);
  tex.needsUpdate=true;return tex;}
+// Chi-ka-ho main hall (owner's 2nd reference video): dark charcoal ceiling
+// with a regular grid of round downlights, light grey stone floor.
+function chikahoCeil(canvasTex){
+ return canvasTex(512,512,function(g){
+  g.fillStyle='#34363b';g.fillRect(0,0,512,512);
+  for(var x=0;x<512;x+=16){g.fillStyle='rgba(0,0,0,0.22)';g.fillRect(x,0,2,512);
+   g.fillStyle='rgba(255,255,255,0.05)';g.fillRect(x+2,0,1,512);}
+  g.fillStyle='rgba(0,0,0,0.35)';for(var y=0;y<512;y+=128)g.fillRect(0,y,512,3);
+  for(var i=0;i<4;i++)for(var j=0;j<4;j++){var cx=64+i*128,cy=64+j*128;
+   var rg=g.createRadialGradient(cx,cy,0,cx,cy,30);
+   rg.addColorStop(0,'#fffdf6');rg.addColorStop(0.28,'#fff3dc');
+   rg.addColorStop(0.5,'rgba(255,236,200,0.35)');rg.addColorStop(1,'rgba(255,236,200,0)');
+   g.fillStyle=rg;g.fillRect(cx-30,cy-30,60,60);
+   g.fillStyle='#fffef9';g.beginPath();g.arc(cx,cy,8,0,6.283);g.fill();}});}
 R.tex=function(st,c){
- var out={floor:stoneFloor(st,c.canvasTex)};
+ var fs=st;
+ if(st.chikaho&&!st.stn){fs={};for(var k in st)fs[k]=st[k];fs.floorA='#bdbab3';fs.floorB='#aeaaa2';}
+ var out={floor:stoneFloor(fs,c.canvasTex)};
+ if(st.chikaho&&!st.stn)out.ceil=chikahoCeil(c.canvasTex);
  if(c.shopWallTex)out.wall=aoWall(c.shopWallTex(st));
  return out;};
 

@@ -1,8 +1,52 @@
 [
- {"name":"real-chikaho.png","url":"/ja/underground-real/?from=sapporo&to=wyndham&tourT=0.18","waitMs":16000},
- {"name":"live-chikaho.png","url":"/ja/underground/?from=sapporo&to=wyndham&tourT=0.18","waitMs":16000},
- {"name":"real-odori.png","url":"/ja/underground-real/?from=sapporo&to=wyndham&tourT=0.4","waitMs":12000},
- {"name":"real-pole.png","url":"/ja/underground-real/?from=sapporo&to=stream&tourT=0.62","waitMs":16000},
- {"name":"live-pole.png","url":"/ja/underground/?from=sapporo&to=stream&tourT=0.62","waitMs":16000},
- {"name":"real-exit.png","url":"/ja/underground-real/?from=sapporo&to=wyndham&tourT=0.8&stairTest=E","waitMs":16000}
+{
+"name": "real-w0.28.png",
+"url": "/ja/underground-real/?from=sapporo&to=wyndham&tourT=0.28",
+"waitMs": 16000
+},
+{
+"name": "real-w0.36.png",
+"url": "/ja/underground-real/?from=sapporo&to=wyndham&tourT=0.36",
+"waitMs": 12000
+},
+{
+"name": "real-w0.5.png",
+"url": "/ja/underground-real/?from=sapporo&to=wyndham&tourT=0.5",
+"waitMs": 12000
+},
+{
+"name": "live-w0.36.png",
+"url": "/ja/underground/?from=sapporo&to=wyndham&tourT=0.36",
+"waitMs": 16000
+},
+{
+"name": "real-s0.4.png",
+"url": "/ja/underground-real/?from=sapporo&to=stream&tourT=0.4",
+"waitMs": 12000
+},
+{
+"name": "real-s0.5.png",
+"url": "/ja/underground-real/?from=sapporo&to=stream&tourT=0.5",
+"waitMs": 12000
+},
+{
+"name": "real-s0.6.png",
+"url": "/ja/underground-real/?from=sapporo&to=stream&tourT=0.6",
+"waitMs": 12000
+},
+{
+"name": "real-exit0.66.png",
+"url": "/ja/underground-real/?from=sapporo&to=wyndham&stairTest=E&tourT=0.66",
+"waitMs": 12000
+},
+{
+"name": "real-exit0.72.png",
+"url": "/ja/underground-real/?from=sapporo&to=wyndham&stairTest=E&tourT=0.72",
+"waitMs": 12000
+},
+{
+"name": "real-exit0.78.png",
+"url": "/ja/underground-real/?from=sapporo&to=wyndham&stairTest=E&tourT=0.78",
+"waitMs": 12000
+}
 ]
