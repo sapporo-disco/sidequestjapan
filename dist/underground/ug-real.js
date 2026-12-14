@@ -356,7 +356,10 @@ R.planExit=function(dest,dense,E,EXITS,DEPTH,S,opt){
  if(!dense||dense.length<2||!E)return;
  var last=dense[dense.length-1];
  if(Math.hypot(last[0]-E[0],last[1]-E[1])>(R._trimmed?130:16))return;
- var a=dense[dense.length-2],w=sub2(last,a),wl=Math.hypot(w[0],w[1])||1;w=[w[0]/wl,w[1]/wl];
+ // last direction of the walk (skip repeated end points, or it is zero
+ // and the stairs have no direction: the arrow rose straight up)
+ var ai=dense.length-2;while(ai>0&&Math.hypot(last[0]-dense[ai][0],last[1]-dense[ai][1])<0.5)ai--;
+ var a=dense[ai],w=sub2(last,a),wl=Math.hypot(w[0],w[1])||1;w=[w[0]/wl,w[1]/wl];
  var sd=R.stairDir(dest,E,EXITS),d=sd?sd.d.slice():w.slice(),dl=Math.hypot(d[0],d[1])||1;d=[d[0]/dl,d[1]/dl];
  var n=[-d[1],d[0]];
  // two flights with a landing (8 m is too high for one flight)
@@ -581,7 +584,7 @@ R.drawExit=function(grp,c){
  var M=function(col,op){var m=new THREE.MeshBasicMaterial({color:col,transparent:op<1,opacity:op,side:THREE.DoubleSide});return m;};
  var roofM=M(0x55595e,1),frameM=M(0x8b9096,1),glassM=M(0xa9c6d6,0.35),backM=M(0xd9d6cf,1);
  var Lh=6.2,cx=v2(P.T,d,2.6-Lh/2),hw2=W2/2+0.35;
- function hb(w,h,dd,x,y,z,m){var b=new THREE.Mesh(new THREE.BoxGeometry(w,h,dd),m);b.position.set(x,y,z);b.rotation.y=ang;b.renderOrder=6;grp.add(b);return b;}
+ function hb(w,h,dd,x,y,z,m){var b=new THREE.Mesh(new THREE.BoxGeometry(w,h,dd),m);b.position.set(x,y,z);b.rotation.y=ang;b.renderOrder=6;b.userData.exitBox=1;grp.add(b);return b;}
  hb(hw2*2+0.3,0.22,Lh+0.3,cx[0],2.85,cx[1],roofM);
  var bk=v2(P.T,d,2.6-Lh);hb(hw2*2,2.75,0.18,bk[0],1.37,bk[1],backM);
  [-1,1].forEach(function(sd){var sq=v2(cx,n,sd*hw2);hb(0.06,2.6,Lh,sq[0],1.3,sq[1],glassM);
@@ -590,6 +593,40 @@ R.drawExit=function(grp,c){
   new THREE.MeshBasicMaterial({map:stx,side:THREE.DoubleSide}));
  fs.position.set(fq[0],2.62,fq[1]);fs.rotation.y=ang;fs.renderOrder=6;grp.add(fs);
 };
+// the street walk from the exit must go round the exit (roof, glass
+// sides and the stair opening behind it), never over it: step out from
+// under the roof, turn to the side the route goes, walk past the side,
+// then carry on. R._xSide is that first turn (left/right).
+R.aroundExit=function(surf0,ugW,O0){
+ R._xSide=null;R._shelterIn=null;var P=R.exitPlan;if(!P||!R._x||!surf0||surf0.length<2)return surf0;
+ // the walk goes from the exit (O0) to surf[1]: surf[0] is only the
+ // road point the street search started from
+ var surf=[O0||surf0[0]].concat(surf0.slice(1));
+ var Fw=ugW(P.F),Tw=ugW(P.T),run=Math.hypot(Tw[0]-Fw[0],Tw[1]-Fw[1])||1,dw=[(Tw[0]-Fw[0])/run,(Tw[1]-Fw[1])/run];
+ var n1=ugW(v2(P.F,P.n,1)),nl=Math.hypot(n1[0]-Fw[0],n1[1]-Fw[1])||1,nw=[(n1[0]-Fw[0])/nl,(n1[1]-Fw[1])/nl];
+ var half=2.05+0.6,uFront=run+2.6+0.6,off=half+0.9;
+ function uv(q){var r=[q[0]-Fw[0],q[1]-Fw[1]];return[dot2(r,dw),dot2(r,nw)];}
+ function inside(q){var a=uv(q);return a[0]>-1.2&&a[0]<uFront&&Math.abs(a[1])<half;}
+ R._shelterIn=function(x,z){var a=uv([x,z]);return a[0]>-1.2&&a[0]<run+2.6&&Math.abs(a[1])<2.05;};
+ function hits(A,B){var L=Math.hypot(B[0]-A[0],B[1]-A[1]),ns=Math.max(1,Math.ceil(L/0.4));
+  for(var k=1;k<ns;k++)if(inside(v2(A,sub2(B,A),k/ns)))return true;return false;}
+ var O=surf[0],acc=0,cross=false,far=null;
+ for(var j=1;j<surf.length&&acc<80;j++){acc+=Math.hypot(surf[j][0]-surf[j-1][0],surf[j][1]-surf[j-1][1]);
+  if(hits(surf[j-1],surf[j])||inside(surf[j]))cross=true;
+  if(!far&&Math.hypot(surf[j][0]-O[0],surf[j][1]-O[1])>15)far=surf[j];}
+ if(!cross)return surf0;
+ var tg=far||surf[surf.length-1],s=uv(tg)[1]>=0?1:-1;
+ var A1=v2(O,dw,1.2),S=v2(A1,nw,s*off),out=[O,A1,S];
+ function joinFrom(last){for(var j=1;j<surf.length;j++){if(inside(surf[j])||hits(last,surf[j]))continue;
+  // and the rest of the route from there stays off the exit
+  var ok=true;for(var k=j+1;k<surf.length&&k<j+6;k++)if(hits(surf[k-1],surf[k])){ok=false;break;}
+  if(ok)return j;}return -1;}
+ var j0=joinFrom(S);
+ if(j0<0){var Bk=v2(v2(Fw,dw,-2.0),nw,s*off);out.push(Bk);j0=joinFrom(Bk);}
+ if(j0<0)return surf0;
+ // turn at the top: crossY>0 is a left turn (x east, z south)
+ var v2x=nw[0]*s,v2z=nw[1]*s;R._xSide=(dw[1]*v2x-dw[0]*v2z)>0?'left':'right';
+ return out.concat(surf.slice(j0));};
 // is a local point inside the main passage (centre line +/- its width)?
 R._inCorr=function(q,c,pad){var pts=c.pts,hw=c.halfW;
  for(var i=1;i<pts.length;i++){var A=pts[i-1],B=pts[i],ab=sub2(B,A),L2=dot2(ab,ab)||1,t=Math.max(0,Math.min(1,dot2(sub2(q,A),ab)/L2));
@@ -680,6 +717,9 @@ R.eyeCam=function(tour,arc,backDist,lookUp,tourPoint){
  var head=tourPoint(arc),ahead=tourPoint(Math.min(tour.total,arc+9)),look=head.pos.clone();
  look.x+=(ahead.pos.x-head.pos.x)*0.6;look.z+=(ahead.pos.z-head.pos.z)*0.6;
  look.y=head.pos.y+(lookUp===undefined?1.1:lookUp);
+ // still under the exit roof: look out of the front at the arrow, not
+ // round the corner into the glass side
+ if(R._shelterIn&&R._shelterIn(pos.x,pos.z)){look.x=head.pos.x;look.z=head.pos.z;}
  return{pos:pos,look:look};};
 R.exitCam=function(tour,arc,xe,tourPoint){
  var c=R.eyeCam(tour,arc,6,1.2,tourPoint);if(!c)return null;

@@ -20,11 +20,12 @@ function tri(a,b,c,o,dv,len){ // segment o..o+dv*len vs triangle abc
  const q=[s[1]*e1[2]-s[2]*e1[1],s[2]*e1[0]-s[0]*e1[2],s[0]*e1[1]-s[1]*e1[0]];
  const v=(dv[0]*q[0]+dv[1]*q[1]+dv[2]*q[2])*inv;if(v<0||u+v>1)return false;
  const t=(e2[0]*q[0]+e2[1]*q[1]+e2[2]*q[2])*inv;return t>0.02&&t<len-0.02;}
-function walls(scene){
+function walls(scene,key){
+ key=key||'wall';
  scene.updateMatrixWorld(true);
  const T=[],grid=new Map();
  scene.traverse(m=>{
-  if(!m.isMesh||!m.userData.wall)return;
+  if(!m.isMesh||!m.userData[key])return;
   let vis=true;for(let o=m;o;o=o.parent)if(!o.visible)vis=false;if(!vis)return;
   const g=m.geometry,pos=g.attributes.position,ix=g.index,n=ix?ix.count:pos.count,e=m.matrixWorld.elements;
   const P=i=>{const x=pos.getX(i),y=pos.getY(i),z=pos.getZ(i);
@@ -59,6 +60,15 @@ function checkRoute(w,start,dest){
  for(let i=1;i<pa.length;i++){if(pa[i].y>-0.5&&pa[i-1].y>-0.5)continue;
   for(const h of[0.5,1.5]){const A=[pa[i-1].x,pa[i-1].y+h,pa[i-1].z],B=[pa[i].x,pa[i].y+h,pa[i].z];
    const ht=W.hit(A,B);if(ht){bad.push('walk at '+Math.round(L[i])+' m'+dbg(A,B,ht));break;}}}
+ // the climb must go up real stairs, never straight up like a lift
+ const XP=R.exitPlan;
+ if(XP&&Math.hypot(XP.T[0]-XP.F[0],XP.T[1]-XP.F[1])<5)bad.push('exit stairs have no length (rises straight up)');
+ // the street walk just after the exit: never through the exit itself
+ const X=walls(w.__SCENE,'exitBox');
+ for(let i=1;i<pa.length;i++){if(L[i-1]<tour.exitArc-0.5||L[i-1]>tour.exitArc+80)continue;
+  if(pa[i].y<-0.5||pa[i-1].y<-0.5)continue;
+  for(const h of[0.5,1.5]){const A=[pa[i-1].x,pa[i-1].y+h,pa[i-1].z],B=[pa[i].x,pa[i].y+h,pa[i].z];
+   const ht=X.hit(A,B);if(ht){bad.push('street walk through the exit at '+Math.round(L[i])+' m'+dbg(A,B,ht));break;}}}
  // the camera line of sight
  const a0=Math.max(tour.arc0||0,tour.underLen>120?30:8),a1=Math.min(tour.total,tour.exitArc+20);
  for(let arc=a0;arc<=a1;arc+=1){

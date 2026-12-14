@@ -9070,6 +9070,7 @@ function startTour(dense,dest,meters){
   entrance=[path[path.length-1].x,path[path.length-1].z];
  }else{
   var surf=surfaceRoute(ugrX?[ugrX.top[ugrX.top.length-1][0],ugrX.top[ugrX.top.length-1][2]]:np,entrance);
+  if(ugrX&&UGR.aroundExit)surf=UGR.aroundExit(surf,ugW,[ugrX.top[ugrX.top.length-1][0],ugrX.top[ugrX.top.length-1][2]]);
   for(var si=1;si<surf.length;si++)
    path.push(new THREE.Vector3(surf[si][0],0.3,surf[si][1]));}
  var pl=pathLens(path),lens=pl.lens,total=pl.total;
@@ -9156,6 +9157,7 @@ function startTour(dense,dest,meters){
    var ca2=(sx*ux+sz*uz)/((Math.hypot(sx,sz)*Math.hypot(ux,uz))||1);
    var td=ca2>0.82?'up':((sz*ux-sx*uz)>0?'left':'right');
    if(ca2<-0.5)td='back';
+   if(ugrX&&UGR._xSide)td=UGR._xSide; // the first turn round the exit
    dest._ugrTurn={code:ugrStair.code,dir:td};ugrStair.dbg=[tq.x,tq.z,tn2.x,tn2.z,sx,sz];ugrStair.frac=[underLen/total,exitArc/total];ugrStair.dbgPath=path.slice(lastUnder-1,lastUnder+9).map(function(p){return [Math.round(p.x),Math.round(p.z)];});
    if(UGR.onTurn)(function(d0,t0,s0){setTimeout(function(){UGR.onTurn(d0,t0,s0);},0);})(dest,td,ugrStair);
    if(td!=='up')turns.push({arc:exitArc+0.5,dir:td==='back'?'down':td});}}
