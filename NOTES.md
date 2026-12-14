@@ -75,6 +75,14 @@
 ---
 ここから下が記録（新しいものが上）
 
+## 2026-12-14 v173 地下道リアル版の試作ページを公開（アニキ「載せろ」、Claude）
+
+- 新ページ /ja/underground-real/（どこからもリンクなし）。dist/underground/ug-real.js を先に読み、underground.js のフック（window.UG_REAL が無い時は何もしない）で見た目を差し替える。?real=0 で元の見た目。
+- チ・カ・ホ：暗い天井＋丸いダウンライト、明るいグレーの床、人、吊り看板、もや。
+- 出口を上がった後の向き：dist/underground/areas/exits.json（公式構内図から読んだ階段の向き、出典つき）。すすきの1〜5、さっぽろ13・21・22・23。大通・チカホ・バスセンター前は未確認。
+- 将来用データ形式 tools/AREA_DATA.md。ブランチ用撮影 .github/workflows/screenshots-branch.yml（claude/** のみ）。
+- 本番の地下街3Dは見た目そのまま（v172→v173は版番号だけ）。check_all 全クリーン。コミット a69643d、Cloudflare Pages デプロイ成功。
+
 ## 2026-12-14 v172 曲がる時がゆっくり過ぎるのを直す（アニキ実機指摘、Muse）
 
 - v155の角減速（warp振幅26/幅11）を14/8.5へ弱め、角付近の回転追従も rate 0.85→1.45。方向矢印は維持。直線速度はwarp比の仕組みで不変（実測：Gracery直線中央値12.7m/sのまま）。
