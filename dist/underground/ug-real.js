@@ -989,7 +989,8 @@ R._gaze=function(tour,arc,look){
  var X=R._xGaze;if(!X||!tour.ugrExit)return;
  var u=tour.underLen,e=tour.exitArc;
  var ws=sm(u-24,u-12,arc)*(1-sm(u-5,u-1,arc));if(ws>0)toward(look,X.sign,0.7*ws);
- var wc=sm(u,u+3,arc)*(1-sm(e-3,e,arc));if(wc>0)toward(look,X.top,0.5*wc);
+ // (only up: sideways the view stays on the line of the stairs)
+ var wc=sm(u,u+3,arc)*(1-sm(e-3,e,arc));if(wc>0)look.y+=(X.top[1]-look.y)*0.5*wc;
  if(X.turn){var wt=sm(e-1,e+3,arc)*(1-sm(e+8,e+16,arc));if(wt>0)toward(look,X.turn,0.6*wt);}
  if(arc>u-24&&arc<e+4)tour._ugrFocus=1;};
 // The panel at the bottom steps back while the sign or the gate is the
