@@ -1388,7 +1388,7 @@ var LANDMARK_HOTEL={stream:{h:79,w:66,d:54},parkHotel:{h:42,w:84,d:96},
  monterey:{h:94,w:58,d:52},newotani:{h:46,w:50,d:70},fairfield:{h:46,w:56,d:44},tokurei:{h:50,w:112,d:48},nikko:{h:173,w:60,d:60},cross:{h:66,w:35,d:22},resol:{h:46,w:46,d:34},mercure:{h:52,w:52,d:40},granbell:{h:44,w:48,d:38},gracery:{h:70,w:45,d:41},mitsui:{h:46,w:28,d:36},mitsuiWest:{h:44,w:28,d:36},keio:{h:85,w:64,d:48},forza:{h:62,w:34,d:34},ana:{h:86,w:44,d:40},
  richEkimae:{h:48,w:38,d:34},gate:{h:72,w:52,d:44},tokyuStaySapporo:{h:48,w:36,d:34},royalCanvas:{h:40,w:44,d:36},richmond:{h:40,w:42,d:34},tokyuStayOdori:{h:46,w:38,d:34},gardenpalace:{h:50,w:48,d:38},sotetsu:{h:46,w:42,d:36},anaHoliday:{h:34,w:46,d:36},super:{h:52,w:24,d:30},vessel:{h:48,w:42,d:36},polestar:{h:46,w:64,d:58},prince:{h:107,w:50,d:50},solaria:{h:50,w:44,d:36},
  dormy:{h:30,w:42,d:34},lagent:{h:48,w:44,d:36},viainn:{h:48,w:40,d:34},knot:{h:45,w:26,d:34},vista:{h:44,w:34,d:32},apa:{h:34,w:46,d:36},daiwa:{h:44,w:44,d:36},comfort:{h:42,w:40,d:34},routeinn:{h:48,w:46,d:38},quintessa:{h:47,w:40,d:34},jasmac:{h:38,w:56,d:44},jalcity:{h:44,w:42,d:36},excel:{h:82,w:48,d:40},courtyard:{h:44,w:52,d:40},sosei:{h:20,w:29,d:104},hyattCentric:{h:111,w:58,d:42}};
-HOTEL_PERM.forEach(function(p){LANDMARK_HOTEL[p[0]]={h:p[5],w:p[3],d:p[4]};});
+HOTEL_PERM.forEach(function(p){LANDMARK_HOTEL[p[0]]={h:p[5],w:p[3],d:p[4],pod:p[12]||0};});
 // Hand-drawn ground landmarks that replace generic city/PLATEAU bodies:
 // [cx,cz,w,d] on the street grid, sized from dist/sky/city2.json
 // footprints (Chuo Bus terminal; Sapporo Factory north and south blocks).
@@ -1465,7 +1465,19 @@ function handShare(tris){
  return tot>0?inn/tot:0;}
 function makeHotelBuilding(dest){
  // Drawn permanently as part of a landmark: no second body.
- if(LANDMARK_HOTEL[dest.id]){dest._h=LANDMARK_HOTEL[dest.id].h;return new THREE.Group();}
+ if(LANDMARK_HOTEL[dest.id]){dest._h=LANDMARK_HOTEL[dest.id].h;
+   // trial page only: entrance in front of the hand-drawn body (body untouched)
+   if(UGR&&UGR.hotelEntrance&&dest.area!=='spot'){
+    var lm=LANDMARK_HOTEL[dest.id],eg=new THREE.Group();
+    var emat=function(map){var m=new THREE.MeshLambertMaterial({map:map,transparent:true,opacity:0});
+     m.userData.baseOpacity=1;return m;};
+    var esolid=function(color,op){var m=new THREE.MeshLambertMaterial({color:color,transparent:true,opacity:0});
+     m.userData.baseOpacity=op===undefined?1:op;return m;};
+    UGR.hotelEntrance(eg,{W:lm.w,D:lm.d+(lm.pod?2:0),H:lm.h,look:HOTEL_LOOK[dest.id]||{},
+     dest:dest,mat:emat,solid:esolid,parts:destPinParts,
+     name:(CFG.destNames||{})[dest.id]||dest.id});
+    eg.position.set(dest.pos[0],0,dest.pos[1]);eg.rotation.y=0.184;return eg;}
+   return new THREE.Group();}
  var look=HOTEL_LOOK[dest.id];if(!look)return null;
  var floors=Math.max(2,look.floors||10);
  var H=Math.max(9,Math.min(140,floors*3.3+2));
@@ -3205,7 +3217,9 @@ var LM_BUILT={"zepp":{"name":"Zepp Sapporo","model":"hand","cx":100.7,"cz":1066.
 "label":"コクミンドラッグ狸小路5丁目店","color":"#333a40","cover_min":0},
 "drugKokuminTanuki":{"name":"コクミンドラッグ狸小路店","model":"hand","cx":134,"cz":199,"w":18.2,"d":24.4,"rot":0.1651,"h":21.5,"parts":[{"poly":[[140.5,185.5],[145,209.5],[127,212.5],[123,188.5]],
 "h":21.5,"src":"PLATEAU"}],
-"label":"コクミンドラッグ狸小路店","color":"#333a40","cover_min":0}};
+"label":"コクミンドラッグ狸小路店","color":"#333a40","cover_min":0},
+"nissei":{"name":"日本生命札幌ビル","model":"hand","cx":-152.8,"cz":-655.4,"w":97.2,"d":94.5,"rot":0.1837,"h":100.6,"parts":[{"poly":[[-161,-701.5],[-161,-698.5],[-159,-698.5],[-156,-686.5],[-155,-677.5],[-110.5,-685],[-109.5,-680.5],[-108,-680.5],[-106,-666],[-107,-666],[-106,-660],[-104.5,-659.5],[-98,-617.5],[-189.5,-600.5],[-195,-630],[-197.5,-630],[-206,-677.5],[-203.5,-678.5],[-205.5,-690.5],[-168,-697],[-168.5,-700.5]],
+"h":100.6,"src":"PLATEAU"}]}};
 // ==== END LANDMARKS BUILT ====
 function LM(id){var f=LM_BUILT[id];if(!f)throw new Error('landmark "'+id+'" is not in tools/landmarks.json (run node tools/build_landmarks.js)');return f;}
 // point on a built landmark: lx east-west, lz north-south of its centre,
@@ -3413,8 +3427,9 @@ function loveFacade(id,f){
 // Kaikatsu CLUB signs on the host buildings' south faces
 // (label positions in FACILITY_LABELS; tenants, no second building).
 [[44,20,193,'快活CLUB 狸小路店'],[303,20,145,'快活CLUB 狸小路2号店'],
- [140,20,424,'快活CLUB すすきの店'],[122,16,-860,'快活CLUB 札幌駅南口店']
+ [140,20,424,'快活CLUB すすきの店']
 ].forEach(function(a){signPlane(a[3],20,3.6,a[0],a[1],a[2],0.184,'#26221f','#ffffff');});
+wallText(BLD({cx:90,cz:-842,w:96,d:92,h:42}),'S',32,16,20,3.6,'快活CLUB 札幌駅南口店','#26221f','#ffffff');
 (function landmarks(){
  // --- Sapporo Station: station shed, elevated platforms + trains to the
  // north, JR Tower (173m) at the east end, Stellar Place / Daimaru podium.
@@ -3602,17 +3617,17 @@ function loveFacade(id,f){
    g.fillStyle='rgba(255,230,180,0.5)';g.fillRect(6,6,52,52);g.strokeStyle='#f0f0ec';g.lineWidth=4;
    g.strokeRect(0,0,w,h);g.beginPath();g.moveTo(0,0);g.lineTo(w,h);g.stroke();});
   block(110,138,-1377,-1373.5,0,26,truss,truss,truss,0xe4e0d6);
-  function vsign(t,a,y,bg,fg){plate(canvasTex(96,384,function(g,w,h){g.fillStyle=bg;g.fillRect(0,0,w,h);
+  function vsign(t,a,y,bg,fg,z){plate(canvasTex(96,384,function(g,w,h){g.fillStyle=bg;g.fillRect(0,0,w,h);
    g.fillStyle=fg;g.font='800 54px sans-serif';g.textAlign='center';
-   for(var c=0;c<t.length;c++)g.fillText(t[c],w/2,58+c*(320/Math.max(t.length,1)));}),2.4,9.6,a,-1376.1,y);}
-  vsign('JRTOWER',106,17,'#2a3440','#ffffff');vsign('STELLAR',142,17,'#2a3440','#ffffff');
+   for(var c=0;c<t.length;c++)g.fillText(t[c],w/2,58+c*(320/Math.max(t.length,1)));}),2.4,9.6,a,z===undefined?-1376.1:z,y);}
+  vsign('JRTOWER',106,17,'#2a3440','#ffffff');vsign('STELLAR',142,17,'#2a3440','#ffffff',-1341.9);
   // JR Tower: beige grid with a dark blue glass strip down the middle of
   // each face, lower tier to 104 m, shaft to 174 m, lit crown
   var tw=bay(32,40,3.2,3.6,function(g,w,h){g.fillStyle='#e7dfcf';g.fillRect(0,0,w,h);
    g.fillStyle='#55697c';g.fillRect(8,10,16,20);g.fillStyle='rgba(255,216,150,0.5)';g.fillRect(8,10,16,20);});
   var strip=bay(48,48,3,3.6,function(g,w,h){g.fillStyle='#1f3a66';g.fillRect(0,0,w,h);
    g.fillStyle='#3e5f92';g.fillRect(0,0,w,3);g.fillRect(0,0,2,h);});
-  block(142,202,-1422,-1376,40,64,tw,tw,tw,0xdfe5ea);
+  block(142,202,-1420,-1376,40,64,tw,tw,tw,0xdfe5ea);
   block(150,200,-1420,-1385,104,58,tw,tw,tw,0xdfe5ea);
   [[167,185,-1376.8,-1375.6,40,64],[167,183,-1385.8,-1384.6,104,58],[142.6+0,143.8,-1406,-1392,40,64],
    [149.4,150.6,-1410,-1396,104,58],[199.4,200.6,-1410,-1396,104,58],[201.4,202.6,-1406,-1392,40,64]].forEach(function(q){
@@ -5118,6 +5133,7 @@ function loveFacade(id,f){
   for(var sx=-420;sx<=450;sx+=28){
    if(!inTanukiSeg(sx,5))continue;
    [-1,1].forEach(function(sd,si){
+    if((sx===-252&&sd===-1)||(sx===-140&&sd===1))return;
     var sz=tanukiZ(sx)+sd*5.2;
     var sign=new THREE.Mesh(new THREE.PlaneGeometry(4,3.4),
      new THREE.MeshBasicMaterial({color:new THREE.Color(cols[Math.abs(sx/28+si*3)%6]),
@@ -5734,7 +5750,7 @@ function loveFacade(id,f){
    g.fillStyle='rgba(70,140,140,0.92)';g.fillRect(0,0,52,1024);
    g.fillStyle='rgba(255,255,255,0.5)';
    for(var s2=0;s2<20;s2++)g.fillRect(0,s2*50,52,5);});
-  faceBox(64,84,72,-171,16+42,-669,towerTex,towerTex,towerTex,towerTex,0xb9c2ca);
+  faceBox(64,100,72,-171,50,-669,towerTex,towerTex,towerTex,towerTex,0xb9c2ca);
   lmBox(64,1.4,72,-171,100.7,-669,0xdfe7ef,0.9);
   signPlane(L3('日本生命札幌ビル','NISSEI SAPPORO'),36,6,-171,94,-706,Math.PI+0.184,'#eceae4','#39434e');
  })();
@@ -6989,15 +7005,16 @@ function loveFacade(id,f){
     batchAdd('sph86',lampM,9,null,x+nx*13.5,9.8,z+nz*13.5,0.85,0.85,0.85);
     batchAdd('sph86',lampM,9,null,x-nx*13.5,9.8,z-nz*13.5,0.85,0.85,0.85);}}
   // underground entrance pavilions beside the avenue
-  [[-58,-640,'チ・カ・ホ'],[-8,-370,'チ・カ・ホ'],[46,-120,'チ・カ・ホ'],
-   [66,180,'ポールタウン'],[72,330,'ポールタウン']].forEach(function(e){
+  [[-84,-640,'チ・カ・ホ'],[-8,-370,'チ・カ・ホ'],[16,-120,'チ・カ・ホ'],
+   [66,180,'ポールタウン'],[30,330,'ポールタウン']].forEach(function(e){
    var glass=new THREE.Mesh(new THREE.BoxGeometry(7,3.4,12),
     new THREE.MeshBasicMaterial({color:0xa8c8dc,transparent:true,opacity:0.55,depthWrite:false}));
-   glass.position.set(e[0],1.7,e[1]);glass.renderOrder=8;scene.add(glass);
+   glass.position.set(e[0],1.7,e[1]);glass.rotation.y=0.184;glass.renderOrder=8;scene.add(glass);
    lmBox(8,0.7,13,e[0],3.7,e[1],0x2e3944,0.97);
    lmBox(8.4,0.5,13.4,e[0],4.25,e[1],0xdfe7ef,0.92);
-   signPlane(L3(e[2],e[2]==='チ・カ・ホ'?'Chi-Ka-Ho':'Pole Town',e[2]==='チ・カ・ホ'?'Chi-Ka-Ho':'Pole Town'),
-    11,2.2,e[0],5.6,e[1],Math.PI+0.184,'#24303c','#ffd76a');});
+   wallText(BLD({cx:e[0],cz:e[1],w:8,d:13,h:4.5}),'W',0,5.6,11,2.2,
+    L3(e[2],e[2]==='チ・カ・ホ'?'Chi-Ka-Ho':'Pole Town',e[2]==='チ・カ・ホ'?'Chi-Ka-Ho':'Pole Town'),
+    '#24303c','#ffd76a');});
  })();
  // --- Ekimae-dori frontage buildings, Sapporo Station to Odori ---
  // Positions/footprints from OSM building outlines, heights/floors
@@ -7182,7 +7199,7 @@ function loveFacade(id,f){
    taxi.position.set(tp2[0],1.25,tp2[1]);
    taxi.rotation.y=0.184-tang;taxi.renderOrder=7;scene.add(taxi);}
   // subway exit numbers around the plaza, as on the aerial photo
-  [[-150,-196,'2'],[-150,-140,'3'],[150,-196,'9'],[70,-200,'10'],[-30,-202,'11']]
+  [[-150,-196,'2'],[-150,-140,'3'],[150,-196,'9'],[70,-200,'10'],[-21,-202,'11']]
   .forEach(function(ex){
    var ep=P(ex[0],ex[1]);
    signPlane(ex[2],7,7,ep[0],6,ep[1],Math.PI+0.184,'#f5c400','#1d2733');
@@ -7455,11 +7472,11 @@ function loveFacade(id,f){
   var plazaTex=facadeTex(58,66,'#7d97a8','rgba(255,220,170,0.95)',14,9,0.72);
   texBox(40,66,54,cx+25,33,cz+2,plazaTex,0x4a5a66);
   for(var j=0;j<8;j++)lmBox(1.6,66,1.6,cx+7+j*7.8,33,cz+29.6,0xe8eef4,0.95);
-  lmBox(36,2.6,44,cx+34,67.3,cz+2,0x4a5a66,0.97);
-  lmBox(36,0.8,44,cx+34,69,cz+2,0xdfe7ef,0.9);
-  var ssH=gridP(cx+34,cz+2,0,27.5);signPlane('hitaru',34,9,ssH[0],54,ssH[1],0.184,'#1c2c3c','#ffffff');
+  lmBox(36,2.6,44,cx+25,67.3,cz+2,0x4a5a66,0.97);
+  lmBox(36,0.8,44,cx+25,69,cz+2,0xdfe7ef,0.9);
+  var ssH=gridP(cx+25,cz+2,0,27.5);signPlane('hitaru',34,9,ssH[0],54,ssH[1],0.184,'#1c2c3c','#ffffff');
   signPlane(L3('札幌市図書・情報館 / SCARTS','LIBRARY / SCARTS'),
-   52,6.5,ssH[0],12,ssH[1],0.184,'#ffffff','#24303c');
+   38,6.5,ssH[0],12,ssH[1],0.184,'#ffffff','#24303c');
   // entrance canopy + on-chan terrace yellow sphere (generic form)
   lmBox(70,1.4,10,cx,7.5,cz+34,0x2e3944,0.97);
   lmBox(52,6.4,1.4,cx-28,3.2,cz+30.2,0xffd9a0,0.85);
@@ -7492,7 +7509,7 @@ function loveFacade(id,f){
   function aveX(z){var t=(380.5-z)/0.983;return 110.5-0.183*t;}
   for(var i=0;i<14;i++){
    var zE=448+i*12,zW=478+i*11;
-   board(aveX(zE)+21,12+(i%4)*3.5,zE,2.0,10,-Math.PI/2+0.184,neon[i%neon.length]);
+   if(i<6||i>8)board(aveX(zE)+21,12+(i%4)*3.5,zE,2.0,10,-Math.PI/2+0.184,neon[i%neon.length]);
    board(aveX(zW)-21,11+((i+2)%4)*3.5,zW,2.0,9,Math.PI/2+0.184,neon[(i+3)%neon.length]);}
   // taxi stand row east of the crossing
   for(var tx=0;tx<5;tx++)lmBox(7,2,3,150+tx*11,1.25,404,0x2e3944,0.95);
@@ -7983,9 +8000,11 @@ function loveFacade(id,f){
    var para=new THREE.Mesh(new THREE.ConeGeometry(3.6,1.7,10),paraMat);
    para.position.set(ox,5.8,19.6);para.renderOrder=6;g.add(para);}
   // Nissei glass front on the north side (teal curtain wall)
-  var nfront=new THREE.Mesh(new THREE.PlaneGeometry(64,13),
-   new THREE.MeshBasicMaterial({color:0x7fb5ad,transparent:true,opacity:0.8,depthWrite:false}));
-  nfront.position.set(20,7.5,-25.2);nfront.renderOrder=6;g.add(nfront);
+  wallSign(BLD({cx:-151,cz:-643,w:96,d:54,h:16}),'S',-19,7.5,58,13,
+   canvasTex(1024,208,function(g2){g2.fillStyle='#7fb5ad';g2.fillRect(0,0,1024,208);
+    g2.fillStyle='rgba(255,255,255,0.35)';
+    for(var m2=0;m2<=16;m2++)g2.fillRect(m2*64-2,0,4,208);
+    g2.fillRect(0,100,1024,5);}));
  })();
  // --- White Illumination venues (see WI dates above) ---
  (function whiteIllumination(){

@@ -348,20 +348,29 @@ function lobbyTex(name){
  fg.addColorStop(0,'rgba(255,240,210,0)');fg.addColorStop(1,'rgba(255,240,210,0.5)');
  g.fillStyle=fg;g.fillRect(0,330,1024,54);
  var t=new THREE.CanvasTexture(cv);return t;}
-function nameBandTex(name,bg){
- var cv=document.createElement('canvas');cv.width=1024;cv.height=96;
- var g=cv.getContext('2d');g.fillStyle=bg;g.fillRect(0,0,1024,96);
- g.fillStyle='rgba(255,255,255,0.16)';g.fillRect(0,0,1024,3);
+function nameBandTex(name,bg,w,h){
+ // canvas aspect matches the fascia (w x h metres) so glyphs never stretch
+ var cv=document.createElement('canvas');
+ cv.height=160;cv.width=Math.max(96,Math.min(2048,Math.round(160*(w||10)/(h||0.9))));
+ var g=cv.getContext('2d');g.fillStyle=bg;g.fillRect(0,0,cv.width,160);
+ g.fillStyle='rgba(255,255,255,0.16)';g.fillRect(0,0,cv.width,4);
  g.fillStyle='#f5eedd';g.textAlign='center';g.textBaseline='middle';
- var fs=52;g.font='600 '+fs+'px sans-serif';
- while(g.measureText(name).width>940&&fs>20){fs-=3;g.font='600 '+fs+'px sans-serif';}
- g.fillText(name,512,52);
- return new THREE.CanvasTexture(cv);}
+ if(cv.width<cv.height){ // tall plaque: stack letters, keep ratio
+  var fs2=Math.min(cv.width*0.62,140/Math.max(1,name.length));
+  g.font='600 '+fs2+'px sans-serif';
+  for(var i=0;i<name.length;i++)
+   g.fillText(name[i],cv.width/2,160*(i+0.5)/name.length);
+ }else{
+  var fs=92;g.font='600 '+fs+'px sans-serif';
+  while(g.measureText(name).width>cv.width*0.94&&fs>18){fs-=3;g.font='600 '+fs+'px sans-serif';}
+  g.fillText(name,cv.width/2,84);
+ }
+ var t=new THREE.CanvasTexture(cv);t.anisotropy=4;return t;}
 function poolTex(){
  var cv=document.createElement('canvas');cv.width=256;cv.height=256;
  var g=cv.getContext('2d');
  var rg=g.createRadialGradient(128,128,8,128,128,128);
- rg.addColorStop(0,'rgba(255,214,150,0.85)');rg.addColorStop(0.6,'rgba(255,196,120,0.35)');
+ rg.addColorStop(0,'rgba(255,220,165,1)');rg.addColorStop(0.55,'rgba(255,200,125,0.55)');
  rg.addColorStop(1,'rgba(255,196,120,0)');
  g.fillStyle=rg;g.fillRect(0,0,256,256);
  return new THREE.CanvasTexture(cv);}
@@ -396,7 +405,7 @@ R.hotelEntrance=function(grp,c){
   box(0.07,1.15,0.07,c.solid(0xc8ccd2),x,1.75,face+0.45,10);});
  // canopy: thin slab, name band on the fascia, downlights underneath
  var cw=ew+2.6,cd=3.8,cy=5.7;
- var band=c.mat(nameBandTex(c.name||'',accent));
+ var band=c.mat(nameBandTex(c.name||'',accent,cw,0.9));
  var edge=c.solid(accent);
  var canopy=new THREE.Mesh(new THREE.BoxGeometry(cw,0.9,cd),
   [edge,edge,c.solid(0x4a5058),c.solid(0x8f8a80),band,edge]);
@@ -409,14 +418,14 @@ R.hotelEntrance=function(grp,c){
   lamp.position.set(-cw/2+cw*(j+0.5)/nl,cy-0.46,face+cd-0.85);add(lamp,11);}
  // entrance sign: small lit plaque on the right pillar
  var plaque=new THREE.Mesh(new THREE.BoxGeometry(0.62,2.3,0.14),
-  [edge,edge,edge,edge,c.mat(nameBandTex('HOTEL',accent)),edge]);
+  [edge,edge,edge,edge,c.mat(nameBandTex('HOTEL',accent,0.62,2.3)),edge]);
  plaque.position.set(ew/2+0.45,2.7,face+0.52);add(plaque,10);
  // steps (two) + threshold
  box(ew+2.2,0.18,1.0,c.solid(0x9aa0a6),0,0.09,face+1.55,8);
  box(ew+1.6,0.36,0.85,c.solid(0xa8adb2),0,0.18,face+0.95,8);
  // warm light pool on the ground in front of the doors
- var pool=new THREE.Mesh(new THREE.PlaneGeometry(cw+2.5,5.6),
-  basicMat({map:poolTex(),depthWrite:false,blending:THREE.AdditiveBlending},0.75));
+ var pool=new THREE.Mesh(new THREE.PlaneGeometry(cw+3.5,6.8),
+  basicMat({map:poolTex(),depthWrite:false,blending:THREE.AdditiveBlending},0.95));
  pool.rotation.x=-Math.PI/2;pool.position.set(0,0.56,face+2.3);add(pool,8);
  // planters flanking the doors
  [-1,1].forEach(function(s){

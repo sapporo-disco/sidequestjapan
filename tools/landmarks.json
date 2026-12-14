@@ -1059,6 +1059,21 @@
    "photos": [
     "https://store.welcia.co.jp/welcia/spot/detail?code=7602D"
    ]
+  },
+  {
+   "id": "nissei",
+   "model": "hand",
+   "name": "日本生命札幌ビル",
+   "parts": [
+    {
+     "plateau": [
+      -171,
+      -669
+     ]
+    }
+   ],
+   "photos": [],
+   "photos_note": "v174 (2026-12-14 Muse, Claude指示16:58 B-1): tower outline checked against PLATEAU; photo source was not recorded"
   }
  ]
 }

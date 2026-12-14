@@ -1,34 +1,4 @@
 {
  "note": "check_attach known problems on live v163 (2026-12-13). Only remove entries (node tools/check_attach.js --shrink). Never add. 2026-12-13 (Claude, coordinator asked): +32 keys when the check learned the walls of registry outlines (love hotel facades, ramen yokocho, drugstore signs placed with lmP). Still: only shrink from here.",
- "known": [
-  "OVERHANG | (名前なし) | ? < signPlane < ? | -155,-1205",
-  "OVERHANG | (名前なし) | ? < signPlane < ? | -60,-640",
-  "OVERHANG | (名前なし) | ? < signPlane < hotelBlock | 160,-1150",
-  "OVERHANG | (名前なし) | board < susukinoNorth < landmarks | 75,340",
-  "OVERHANG | (名前なし) | box < ? < ? | -340,-100",
-  "OVERHANG | (名前なし) | box < ? < ? | -390,-90",
-  "OVERHANG | (名前なし) | lmBox < soseiSquare < landmarks | 325,-460",
-  "OVERHANG | AOAO SAPPORO | ? < signPlane < ? | 175,170",
-  "OVERHANG | AOAO SAPPORO | lmBox < ? < shinkin | 140,170",
-  "OVERHANG | anaHoliday | ? < signPlane < donkiBuilding | 215,470",
-  "OVERHANG | nikko | face < daimaru < sapporoStation | -170,-965",
-  "OVERHANG | richmond | ? < landmarks < ? | 5,205",
-  "OVERHANG | ステラプレイス | block < sapporoStation < landmarks | 25,-1025",
-  "OVERHANG | 二条市場 | ? < signPlane < lmBuilding | 545,180",
-  "OVERHANG | 日本生命札幌ビル | faceBox < nissei < landmarks | -170,-670",
-  "TURN | (名前なし) | ? < signPlane < ? | -155,-1205",
-  "TURN | (名前なし) | board < susukinoNorth < landmarks | 75,340",
-  "TURN | ひまわりタワー | texPlane < himawari < landmarks | 20,-875",
-  "WALLEDGE | (名前なし) | ? < signPlane < ? | 70,330",
-  "WALLEDGE | ひまわりタワー | texPlane < himawari < landmarks | 20,-875",
-  "WALLEDGE | 日本生命札幌ビル | kita3Plaza < landmarks < ? | -170,-625",
-  "WALLGAP | (名前なし) | ? < signPlane < ? | 70,330",
-  "WALLGAP | dormy | ? < ? < landmarks | -250,245",
-  "WALLGAP | karaksa | ? < ? < landmarks | -140,235",
-  "WALLGAP | ひまわりタワー | texPlane < himawari < landmarks | 20,-875",
-  "WALLGAP | ステラプレイス | plate < vsign < sapporoStation | 0,-1000",
-  "WALLGAP | ラウンドワンすすきの | board < susukinoDetail < landmarks | 155,520",
-  "WALLGAP | 日本生命札幌ビル | kita3Plaza < landmarks < ? | -170,-625",
-  "WALLGAP | 東急百貨店 | ? < signPlane < ? | 120,-860"
- ]
+ "known": []
 }

@@ -138,6 +138,90 @@
    "building": "MEGAドン・キホーテ狸小路本店",
    "part": "ドンペン円盤",
    "reason": "円盤は東面に建物の向きで付いている（Claude判定23:56）"
+  },
+  {
+   "key": "OVERHANG | richmond | ? < landmarks < ? | 5,205",
+   "building": "リッチモンドホテル",
+   "part": "狸小路アーケード屋根",
+   "reason": "アーケード屋根を隣のホテルで測っている（Claude判定16:58）"
+  },
+  {
+   "key": "OVERHANG | (名前なし) | box < ? < ? | -340,-100",
+   "building": "大通公園西6丁目",
+   "part": "客席段",
+   "reason": "わざと／検査の測り違い（Claude判定16:58）"
+  },
+  {
+   "key": "OVERHANG | (名前なし) | box < ? < ? | -390,-90",
+   "building": "大通公園西6丁目",
+   "part": "舞台の背壁",
+   "reason": "舞台より少し長い形（Claude判定16:58）"
+  },
+  {
+   "key": "OVERHANG | AOAO SAPPORO | ? < signPlane < ? | 175,170",
+   "building": "AOAO SAPPORO",
+   "part": "ドラッグ看板",
+   "reason": "下の厚さ1.2mガラス帯で測っている（Claude判定16:58）"
+  },
+  {
+   "key": "OVERHANG | AOAO SAPPORO | lmBox < ? < shinkin | 140,170",
+   "building": "信金",
+   "part": "南面の緑テラス",
+   "reason": "張り出しが形（Claude判定16:58）"
+  },
+  {
+   "key": "OVERHANG | (名前なし) | board < susukinoNorth < landmarks | 75,340",
+   "building": "すすきの北",
+   "part": "イナバ物置の屋上看板",
+   "reason": "交差点へ向けた斜め看板（Claude判定16:58）"
+  },
+  {
+   "key": "TURN | (名前なし) | board < susukinoNorth < landmarks | 75,340",
+   "building": "すすきの北",
+   "part": "イナバ物置の屋上看板",
+   "reason": "交差点へ向けた斜め看板（Claude判定16:58）"
+  },
+  {
+   "key": "OVERHANG | (名前なし) | ? < signPlane < hotelBlock | 160,-1150",
+   "building": "ホテル",
+   "part": "壁看板",
+   "reason": "下のJR高架ホーム屋根で測っている（Claude判定16:58）"
+  },
+  {
+   "key": "OVERHANG | nikko | face < daimaru < sapporoStation | -170,-965",
+   "building": "大丸",
+   "part": "ロゴ板",
+   "reason": "厚さ0.8mの帯で測っている（Claude判定16:58）"
+  },
+  {
+   "key": "OVERHANG | anaHoliday | ? < signPlane < donkiBuilding | 215,470",
+   "building": "ドンキ",
+   "part": "壁看板",
+   "reason": "隣のホテル低層屋根で測っている（Claude判定16:58）"
+  },
+  {
+   "key": "OVERHANG | 二条市場 | ? < signPlane < lmBuilding | 545,180",
+   "building": "隣のビル",
+   "part": "壁看板",
+   "reason": "下の市場屋根で測っている（Claude判定16:58）"
+  },
+  {
+   "key": "TURN | ひまわりタワー | texPlane < himawari < landmarks | 20,-875",
+   "building": "ひまわりタワー",
+   "part": "角の斜め画面",
+   "reason": "斜め画面が形（Claude判定16:58）"
+  },
+  {
+   "key": "WALLEDGE | ひまわりタワー | texPlane < himawari < landmarks | 20,-875",
+   "building": "ひまわりタワー",
+   "part": "角の斜め画面",
+   "reason": "斜め画面が形（Claude判定16:58）"
+  },
+  {
+   "key": "WALLGAP | ひまわりタワー | texPlane < himawari < landmarks | 20,-875",
+   "building": "ひまわりタワー",
+   "part": "角の斜め画面",
+   "reason": "斜め画面が形（Claude判定16:58）"
   }
  ]
 }
