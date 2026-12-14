@@ -13279,6 +13279,8 @@ function animate(){
    camOverride.look=tour.beatLook.clone().lerp(camOverride.look,hk);}
   camera.position.lerpVectors(tour.beatPos,camera.position,hk);
   target.lerpVectors(tour.beatLook,target,hk);}
+ // trial: walk the passages yourself
+ if(UGR&&UGR.freeCam){var fcm=UGR.freeCam(tour,dt);if(fcm){camOverride=fcm;corridorTarget=1;}}
  if(camOverride){
   camera.position.copy(camOverride.pos);
   target.copy(camOverride.look);

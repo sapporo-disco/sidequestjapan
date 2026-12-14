@@ -996,6 +996,90 @@ R._gaze=function(tour,arc,look){
  if(X.turn){var wt=sm(e-1,e+3,arc)*(1-sm(e+8,e+16,arc));if(wt>0)toward(look,X.turn,0.6*wt);}
  if(arc>u-24&&arc<e+4)tour._ugrFocus=1;};
 
+
+// ---------------------------------------------------------------- free walk
+// Beside the route playback: walk the route's passages yourself (owner
+// 2026-12-14, Umeda clip: 「もうオープンワールドになってる」). iPhone: a
+// stick where the left thumb lands, drag on the right half to look.
+// Desktop: WASD / arrow keys, drag to look, Shift to walk faster. The
+// walls hold: a step is taken only while the eye stays inside the walkable
+// space of the passage (R.space), sliding along the wall otherwise.
+var FW=null;
+function fwNearest(tour,x,z){var p=tour.path,L=tour.lens,best=null,bd=1e9;
+ for(var i=1;i<p.length;i++){var a=p[i-1],b=p[i];if(a.y>-0.5&&b.y>-0.5)continue;
+  var r=segD([x,z],[a.x,a.z],[b.x,b.z]);if(r.d<bd){bd=r.d;best={d:r.d,y:a.y+(b.y-a.y)*r.t,arc:L[i-1]+(L[i]-L[i-1])*r.t};}}
+ return best;}
+function fwInside(x,z){var sp=R._space;if(!sp)return false;var k=0.32;
+ return sp.inside(x,z)&&sp.inside(x+k,z)&&sp.inside(x-k,z)&&sp.inside(x,z+k)&&sp.inside(x,z-k);}
+function fwUI(){if(FW&&FW.ui)return FW.ui;
+ if(!document.head||!document.body)return null;
+ var st=document.createElement('style');
+ st.textContent='#ugFree{position:fixed;left:0;right:0;top:96px;bottom:0;z-index:24;touch-action:none;display:none;cursor:grab}'+
+ '#ugFree .base{position:absolute;width:112px;height:112px;margin:-56px 0 0 -56px;border-radius:50%;background:rgba(255,255,255,.12);box-shadow:0 0 0 2px rgba(255,255,255,.55);display:none}'+
+ '#ugFree .knob{position:absolute;left:50%;top:50%;width:48px;height:48px;margin:-24px 0 0 -24px;border-radius:50%;background:rgba(255,210,63,.9)}'+
+ '#ugFree .hint{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);background:rgba(14,17,23,.78);color:#fff;font-size:11px;border-radius:999px;padding:4px 12px;white-space:nowrap;pointer-events:none}'+
+ '#ugFreeBtn{position:fixed;left:10px;z-index:26;background:#ffd23f;color:#111;border:0;border-radius:999px;padding:7px 14px;font-weight:800;font-size:13px;box-shadow:0 2px 8px rgba(0,0,0,.35);display:none}';
+ document.head.appendChild(st);
+ var ov=document.createElement('div');ov.id='ugFree';
+ ov.innerHTML='<div class="base"><div class="knob"></div></div><div class="hint"></div>';
+ document.body.appendChild(ov);
+ var bt=document.createElement('button');bt.id='ugFreeBtn';document.body.appendChild(bt);
+ var ui={ov:ov,base:ov.querySelector('.base'),knob:ov.querySelector('.knob'),hint:ov.querySelector('.hint'),bt:bt};
+ bt.addEventListener('click',function(e){e.stopPropagation();if(FW&&FW.on)R.freeStop();else R.freeStart();});
+ var stick=null,look=null;
+ function pt(e){return{x:e.clientX,y:e.clientY};}
+ ov.addEventListener('pointerdown',function(e){ov.setPointerCapture(e.pointerId);var q=pt(e);
+  if(e.pointerType!=='mouse'&&q.x<innerWidth*0.5&&!stick){stick={id:e.pointerId,x:q.x,y:q.y};ui.base.style.display='block';
+   var r=ov.getBoundingClientRect();ui.base.style.left=(q.x-r.left)+'px';ui.base.style.top=(q.y-r.top)+'px';ui.knob.style.transform='';}
+  else look={id:e.pointerId,x:q.x,y:q.y};e.preventDefault();});
+ ov.addEventListener('pointermove',function(e){if(!FW)return;var q=pt(e);
+  if(stick&&e.pointerId===stick.id){var dx=q.x-stick.x,dy=q.y-stick.y,l=Math.hypot(dx,dy),m=Math.min(l,46);
+   if(l>0){dx=dx/l*m;dy=dy/l*m;}ui.knob.style.transform='translate('+dx+'px,'+dy+'px)';FW.sx=dx/46;FW.sy=dy/46;}
+  else if(look&&e.pointerId===look.id){FW.yaw-=(q.x-look.x)*0.005;FW.pitch=Math.max(-1.0,Math.min(1.0,FW.pitch-(q.y-look.y)*0.004));look.x=q.x;look.y=q.y;}
+  e.preventDefault();});
+ function up(e){if(stick&&e.pointerId===stick.id){stick=null;ui.base.style.display='none';if(FW){FW.sx=FW.sy=0;}}
+  if(look&&e.pointerId===look.id)look=null;}
+ ov.addEventListener('pointerup',up);ov.addEventListener('pointercancel',up);
+ addEventListener('keydown',function(e){if(!FW||!FW.on)return;FW.keys[e.code]=1;if(/^(Arrow|Key[WASD])/.test(e.code))e.preventDefault();});
+ addEventListener('keyup',function(e){if(FW)FW.keys[e.code]=0;});
+ FW=FW||{};FW.ui=ui;return ui;}
+R.freeStart=function(){var tour=R._tour;if(!tour||!tour.path||!R._space)return;FW=FW||{};fwUI();var UI=FW.ui;
+ var arc=(tour.phase==='follow'||tour.phase==='approach')?(tour.arc||0):Math.max(0,tour.underLen-30);
+ var h=onPath(tour,arc),a=onPath(tour,Math.max(0,arc-3)),b=onPath(tour,Math.min(tour.total,arc+3));
+ FW.on=true;FW.tour=tour;FW.x=h.x;FW.z=h.z;FW.y=h.y;FW.yaw=Math.atan2(b.x-a.x,b.z-a.z);FW.pitch=0;FW.sx=FW.sy=0;FW.keys={};FW.arc=arc;
+ FW.wasFrozen=!!tour.freeze;tour.freeze=true;
+ if(tour.phase!=='follow'){tour.t=Math.min(tour.t,tour.dur*0.3);}
+ if(UI){UI.ov.style.display='block';UI.bt.textContent=T3('ルート案内に戻る','回到路線導覽','Back to the guide');
+ UI.hint.textContent=('ontouchstart' in window)?T3('左でスティック・右で見回す','左側搖桿・右側看四周','Left: stick / right: look'):T3('WASD・矢印で歩く／ドラッグで見回す／Shiftで速く','WASD・方向鍵走路／拖曳看四周','WASD / arrows to walk, drag to look, Shift = faster');
+ var pn=document.getElementById('panel');if(pn)pn.style.display='none';}};
+R._fwState=function(){return FW;};
+R.freeStop=function(){if(!FW||!FW.on)return;FW.on=false;if(FW.ui){FW.ui.ov.style.display='none';FW.ui.base.style.display='none';}
+ if(FW.tour&&FW.tour===R._tour)FW.tour.freeze=FW.wasFrozen;
+ var pn=document.getElementById('panel');if(pn)pn.style.display='';};
+R.freeCam=function(tour,dt){
+ var ui=FW&&FW.ui;
+ // the button shows while a route is playing underground
+ if(ui||tour){var show=!!(tour&&tour.path&&R._space&&(FW&&FW.on||tour.phase==='follow'||tour.phase==='exit'||tour.phase==='surface'||tour.phase==='arrival'));
+  var u2=fwUI();if(u2)u2.bt.style.display=show?'block':'none';if(u2&&show){var tl=document.querySelector('#ugHud .tl');var r=tl&&tl.getBoundingClientRect();u2.bt.style.top=((r&&r.bottom>0?r.bottom:180)+8)+'px';
+   if(!(FW&&FW.on))u2.bt.textContent=T3('自由に歩く','自由行走','Walk freely');}}
+ if(!FW||!FW.on)return null;
+ if(FW.tour!==tour){R.freeStop();return null;}
+ dt=Math.min(dt||0.016,0.05);
+ var k=FW.keys,fwd=-FW.sy,side=FW.sx;
+ if(k.KeyW||k.ArrowUp)fwd+=1;if(k.KeyS||k.ArrowDown)fwd-=1;if(k.KeyD)side+=1;if(k.KeyA)side-=1;
+ if(k.ArrowLeft)FW.yaw+=1.6*dt;if(k.ArrowRight)FW.yaw-=1.6*dt;
+ var m=Math.hypot(fwd,side);if(m>1){fwd/=m;side/=m;}
+ var sp=(k.ShiftLeft||k.ShiftRight?3.2:1.6)*dt,sy=Math.sin(FW.yaw),cy=Math.cos(FW.yaw);
+ var dx=(sy*fwd-cy*side)*sp,dz=(cy*fwd+sy*side)*sp;
+ if(dx||dz){if(fwInside(FW.x+dx,FW.z+dz)||!fwInside(FW.x,FW.z)){FW.x+=dx;FW.z+=dz;}
+  else if(fwInside(FW.x+dx,FW.z)){FW.x+=dx;}else if(fwInside(FW.x,FW.z+dz)){FW.z+=dz;}
+  FW.walk=(FW.walk||0)+Math.hypot(dx,dz);}
+ var nb=fwNearest(tour,FW.x,FW.z);if(nb){FW.y+=(nb.y-FW.y)*Math.min(1,dt*8);FW.arc=nb.arc;}
+ var bob=Math.sin((FW.walk||0)*4.2)*0.03;
+ var pos=new THREE.Vector3(FW.x,FW.y+1.6+bob,FW.z),cp=Math.cos(FW.pitch);
+ var look=new THREE.Vector3(FW.x+sy*cp*10,FW.y+1.6+Math.sin(FW.pitch)*10,FW.z+cy*cp*10);
+ return{pos:pos,look:look};};
+R.freeAt=function(){return FW&&FW.on?{x:FW.x,y:FW.y,z:FW.z,arc:FW.arc}:null;};
 // ---------------------------------------------------------------- mission HUD
 // The walk read as a short mission, the way the station walk videos do it
 // (owner 2026-12-14: Shinjuku and Umeda clips): the goal top-left with
@@ -1017,6 +1101,7 @@ var AREA={
 function areaName(tag){var a=AREA[tag];if(!a)return null;return{main:T3(a[0],a[1],a[2]),sub:LANG==='en'?'':a[2]};}
 var HUD=null;
 function hudBuild(){if(HUD)return HUD;
+ if(!document.head||!document.body)return null;
  var st=document.createElement('style');
  st.textContent='#ugHud{position:fixed;inset:0;pointer-events:none;z-index:25;font-family:system-ui,-apple-system,"Hiragino Sans",sans-serif;display:none}'+
  '#ugHud .tl{position:absolute;left:10px;top:102px;display:flex;flex-direction:column;gap:6px;align-items:flex-start;max-width:64vw}#ugHud .m{background:rgba(14,17,23,.78);border-left:3px solid #ffd23f;border-radius:6px;padding:5px 10px 6px;color:#fff}'+
@@ -1068,7 +1153,7 @@ function hudMap(H,tour,head){
  var nv=[C+(0*ca-(-1)*sa)*(C-14),C+(0*sa+(-1)*ca)*(C-14)];
  g.fillStyle='#ff6a5a';g.font='bold 18px sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillText('N',nv[0],nv[1]);g.textBaseline='alphabetic';}
 R.hud=function(tour){
- var H=hudBuild();
+ var H=hudBuild();if(!H)return;
  var on=!!(tour&&tour.path&&tour.phase!=='overview'&&(tour.phase!=='approach'||tour.atGate));
  if(!on){if(H.root.style.display!=='none'){H.root.style.display='none';H.clr.classList.remove('on');}H.tour=null;return;}
  if(H.tour!==tour){H.tour=tour;H.hdg=null;H.shown={};H.clr.classList.remove('on');H.toast.classList.remove('on');
@@ -1076,7 +1161,7 @@ R.hud=function(tour){
   H.k.textContent=T3('札幌地下ミッション','札幌地下任務','Sapporo Underground Mission');
   H.t.textContent=T3(nm+'へ行け','前往 '+nm,'Get to '+nm);}
  H.root.style.display='block';
- var arc=tour.arc||0,head=onPath(tour,arc);
+ var fa=R.freeAt&&R.freeAt(),arc=fa?fa.arc:(tour.arc||0),head=fa?new THREE.Vector3(fa.x,fa.y,fa.z):onPath(tour,arc);
  var left=Math.max(0,Math.round((tour.total-arc)/10)*10);
  H.r.textContent=T3('残り '+left+'m','剩餘 '+left+'m',left+' m to go');
  // floor and place
