@@ -1,6 +1,9 @@
 [
-{"name":"p-kitasan.png","url":"/ja/underground-real/?from=sapporo&to=stream&freeAt=k3","waitMs":15000},
-{"name":"p-odori.png","url":"/ja/underground-real/?from=sapporo&to=stream&freeAt=nan1","waitMs":15000},
-{"name":"p-susukino.png","url":"/ja/underground-real/?from=sapporo&to=stream&freeAt=susukino","waitMs":15000},
-{"name":"p-odori-none.png","url":"/ja/underground-real/?from=sapporo&to=stream&freeAt=nan1&parts=0","waitMs":15000}
+{"name":"day-oblique-before.png","url":"/ja/underground-real/?fxTime=11&pol=1.12&dist=650&tx=100&tz=-330&city=0","waitMs":16000},
+{"name":"day-oblique-after.png","url":"/ja/underground-real/?fxTime=11&pol=1.12&dist=650&tx=100&tz=-330","waitMs":16000},
+{"name":"day-overview-before.png","url":"/ja/underground-real/?fxTime=11&city=0","waitMs":16000},
+{"name":"day-overview-after.png","url":"/ja/underground-real/?fxTime=11","waitMs":16000},
+{"name":"eve-oblique-before.png","url":"/ja/underground-real/?fxTime=15.5&pol=1.12&dist=650&tx=100&tz=-330&city=0","waitMs":16000},
+{"name":"eve-oblique-after.png","url":"/ja/underground-real/?fxTime=15.5&pol=1.12&dist=650&tx=100&tz=-330","waitMs":16000},
+{"name":"night-oblique-after.png","url":"/ja/underground-real/?fxTime=20&pol=1.12&dist=650&tx=100&tz=-330","waitMs":16000}
 ]

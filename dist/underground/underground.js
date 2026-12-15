@@ -2115,7 +2115,8 @@ var buildOpacity=0.85,buildTarget=0.85;
 // Realistic facade shader: procedural window grid (lit at dusk, dark glass
 // reflecting the sky), per-building colour variation, snow roofs. Alpha is
 // driven by uOpacity so the auto-fade / cross-section behaviour is kept.
-function buildingMaterial(isRoof){
+function buildingMaterial(isRoof){var m=buildingMaterial0(isRoof);if(UGR&&UGR.bldMat)UGR.bldMat(m,isRoof);return m;} // trial: city look
+function buildingMaterial0(isRoof){
  return new THREE.ShaderMaterial({
   transparent:true,depthWrite:false,extensions:{derivatives:true},
   uniforms:{uOpacity:{value:buildOpacity},uRoof:{value:isRoof?1:0},uDetail:{value:1},uHotel:{value:new THREE.Vector4(0,0,0,0)},uZones:{value:[
@@ -13391,6 +13392,8 @@ function animate(){
  scene.fog.color.setHex(0x141c30);
  fxFrame(dt,t); // v164 look: time-of-day light, cars, snow
  if(UGR&&UGR.fog)UGR.fog(scene.fog,corridorFade);
+ if(UGR&&UGR.bldTick)UGR.bldTick({sun:sun,hemi:hemi,fog:scene.fog,sky:skyUni,hour:fxHour,light:fxState.light,cf:corridorFade,scene:scene,ground:ground,
+  blds:function(){return fillDone?cityBuildings:null;}});
  // old routes fade out (no cut when switching hotels)
  for(var fi=fadingRoutes.length-1;fi>=0;fi--){var fr=fadingRoutes[fi];
   fr.t+=dt/0.45;var fo=1-smooth01(fr.t);
@@ -13579,6 +13582,7 @@ function fxApplyLight(){
   sun.intensity=(0.08+0.75*day)*(1-0.7*corridorFade);
   sun.color.setHSL(0.09-0.04*dusk,0.75*dusk+0.15,0.72);
   sun.position.set(-900+1800*(h-6)/12,250+800*day,650);
+  if(UGR&&UGR.sunPos)UGR.sunPos(sun.position,h); // trial: low December sun
   hemi.intensity=(0.35+0.85*day)*(1-corridorFade)+(0.92-0.10*corridorFade)*corridorFade;
   ['top','mid','low'].forEach(function(k){
    skyUni[k].value.copy(fxSkyNight[k]).lerp(fxSkyDay[k],day);});
