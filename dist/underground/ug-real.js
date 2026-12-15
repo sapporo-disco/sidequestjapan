@@ -1562,10 +1562,30 @@ var CITY_ON=qp.get('city')!=='0';
 // Real wall colours of single buildings (Muse research, each row checked by
 // Claude against its source photo before it goes in; data-muse/building_colors.csv
 // on muse-data). rect = PLATEAU roof outline: centre x,z, half width, half depth,
-// angle (rad); top = PLATEAU height; win = facade type (0.1 glass, 0.45 punched,
-// 0.75 ribbon/balcony, 0.9 vertical strips). Max 8.
+// angle (rad), from the OpenStreetMap footprint; top = PLATEAU height; win = facade type (0.1 glass, 0.45 punched,
+// 0.75 ribbon/balcony, 0.9 vertical strips; set from the photo). Max 24.
+// All 20 rows checked against Muse's photos in Notion 2026-12-16 (Claude).
 var BLD_REAL=[
- {n:20,name:'シティコート北1条',rect:[482.7,-537.5,13.5,13.6,-1.723],top:44,col:0xcfced4,win:0.75}
+ {n:1,name:'シティタワー札幌大通',rect:[626.2,-391.8,15.2,15.1,2.951],top:136,col:0xdbdee5,win:0.75},
+ {n:2,name:'クリスタルタワー',rect:[-488.1,123.0,10.3,13.3,1.387],top:68,col:0x114782,win:0.1},
+ {n:3,name:'グランドタワー札幌',rect:[644.2,60.5,10.0,12.7,1.4],top:93,col:0xcacec6,win:0.75},
+ {n:4,name:'ラフィネタワー札幌南3条',rect:[710.2,38.5,16.1,12.5,-0.183],top:101,col:0xf6f0e3,win:0.75},
+ {n:5,name:'北海道警察本部庁舎',rect:[-476.0,-461.4,30.6,18.7,-1.762],top:89,col:0xcdcac5,win:0.9},
+ {n:6,name:'クルーザーバレータワーS2',rect:[-531.5,214.2,16.2,12.5,-0.176],top:77,col:0xf1ece6,win:0.75},
+ {n:7,name:'ホテルフォルツァ札幌駅前',rect:[72.9,-711.3,9.3,18.0,-1.766],top:70,col:0xc7cede,win:0.9},
+ {n:8,name:'AMS TOWER 南6条',rect:[383.1,567.9,9.3,8.8,-1.761],top:64,col:0xe6eaec,win:0.75},
+ {n:9,name:'アパタワーズ札幌大通公園',rect:[-596.3,427.7,44.1,35.6,2.956],top:63,col:0xb39d90,win:0.75},
+ {n:10,name:'レジデンスタワー大通公園',rect:[-659.1,-114.6,13.5,8.9,1.392],top:64,col:0xf1edea,win:0.75},
+ {n:11,name:'桂和大通ビル51',rect:[87.9,-104.1,24.2,8.8,-1.767],top:67,col:0x658bc4,win:0.1},
+ {n:12,name:'シティハウス大通西7丁目',rect:[-461.3,11.8,7.5,12.5,1.399],top:55,col:0x3c3e41,win:0.75},
+ {n:13,name:'シティハウス札幌大通東',rect:[680.4,-538.3,19.5,15.2,1.388],top:48,col:0x65413a,win:0.75},
+ {n:14,name:'パークホームズ札幌大通東',rect:[716.7,-304.2,23.0,17.9,2.959],top:47,col:0xe6e6e6,win:0.75},
+ {n:15,name:'エッジウォーターテラス',rect:[730.9,484.8,21.4,17.4,2.221],top:47,col:0xe3e1e2,win:0.75},
+ {n:16,name:'シティハウス道庁前',rect:[-579.0,-598.9,12.4,24.3,2.953],top:44,col:0x64777e,win:0.75},
+ {n:17,name:'大通シティハウス',rect:[676.6,-140.4,9.7,23.8,1.381],top:46,col:0xd9c8ae,win:0.75},
+ {n:18,name:'リビオ札幌大通',rect:[773.3,19.5,15.5,11.4,-0.169],top:47,col:0xc2c4b9,win:0.75},
+ {n:19,name:'レジディア南一条',rect:[535.9,-121.7,14.7,10.6,1.379],top:46,col:0x32405a,win:0.75},
+ {n:20,name:'シティコート北1条',rect:[482.0,-534.4,13.4,14.0,2.948],top:46,col:0xcfced4,win:0.75}
 ];
 var CU=null; // uniforms shared by every building material (one update per frame)
 function cityUniforms(){
@@ -1576,17 +1596,17 @@ function cityUniforms(){
   uFogCol:{value:new C(0xa8c4e4)},uNight:{value:0},uHaze:{value:0.75},uHazeD:{value:2300},
   uHG:{value:null},uHGB:{value:new THREE.Vector4(0,0,1,1)},uHOn:{value:0},uPaint:{value:qp.get('paint')==='0'?0:1},uNL:{value:qp.get('nightLit')==='0'?0:1},
   uBR:{value:[]},uBC:{value:[]},uBL:{value:[]},uBN:{value:0}};
- for(var bi=0;bi<8;bi++){var e=BLD_REAL[bi],c=new C(e?e.col:0);
+ for(var bi=0;bi<24;bi++){var e=BLD_REAL[bi],c=new C(e?e.col:0);
   CU.uBR.value.push(e?new THREE.Vector4(e.rect[0],e.rect[1],e.rect[2],e.rect[3]):new THREE.Vector4());
   CU.uBC.value.push(new THREE.Vector4(c.r*0.92,c.g*0.92,c.b*0.92,e?e.rect[4]:0));
   CU.uBL.value.push(new THREE.Vector4(e?e.top:0,e?e.win:0,0,0));}
- CU.uBN.value=Math.min(8,BLD_REAL.length);
+ CU.uBN.value=Math.min(24,BLD_REAL.length);
  return CU;}
 var CITY_FRAG=[
  'precision highp float;',
  'uniform float uOpacity;uniform float uRoof;uniform float uDetail;uniform float uFogNear;uniform float uFogFar;uniform vec4 uHotel;uniform vec4 uZones[79];',
  'uniform vec3 uSun;uniform vec3 uSunCol;uniform vec3 uSkyTop;uniform vec3 uSkyMid;uniform vec3 uSkyLow;uniform vec3 uHemiS;uniform vec3 uHemiG;uniform vec3 uFogCol;',
- 'uniform float uNight;uniform float uHaze;uniform float uHazeD;uniform sampler2D uHG;uniform vec4 uHGB;uniform float uHOn;uniform float uPaint;uniform float uNL;uniform vec4 uBR[8];uniform vec4 uBC[8];uniform vec4 uBL[8];uniform float uBN;',
+ 'uniform float uNight;uniform float uHaze;uniform float uHazeD;uniform sampler2D uHG;uniform vec4 uHGB;uniform float uHOn;uniform float uPaint;uniform float uNL;uniform vec4 uBR[24];uniform vec4 uBC[24];uniform vec4 uBL[24];uniform float uBN;',
  'varying vec3 vW;varying vec3 vC;varying float vDepth;',
  'float hash(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}',
  'vec3 sky(vec3 d){float h=d.y;return h>0.16?mix(uSkyMid,uSkyTop,smoothstep(0.16,0.62,h)):mix(uSkyLow*0.85,uSkyMid,smoothstep(-0.25,0.16,h));}',
@@ -1618,7 +1638,7 @@ var CITY_FRAG=[
  ' paint*=0.92+0.16*b3;',
  ' base=mix(base,paint,uPaint);',
  ' float ovT=-1.0;',
- ' for(int i=0;i<8;i++){if(float(i)<uBN){vec4 r=uBR[i];vec2 d=vW.xz-r.xy;float ca=cos(uBC[i].w),sa=sin(uBC[i].w);vec2 q=vec2(d.x*ca+d.y*sa,-d.x*sa+d.y*ca);if(abs(q.x)<r.z+1.5&&abs(q.y)<r.w+1.5&&vW.y<uBL[i].x+3.0){base=mix(base,uBC[i].rgb,uPaint);ovT=uBL[i].y;}}}',          // one id per building (its colour)
+ ' for(int i=0;i<24;i++){if(float(i)<uBN){vec4 r=uBR[i];vec2 d=vW.xz-r.xy;float ca=cos(uBC[i].w),sa=sin(uBC[i].w);vec2 q=vec2(d.x*ca+d.y*sa,-d.x*sa+d.y*ca);if(abs(q.x)<r.z+1.5&&abs(q.y)<r.w+1.5&&vW.y<uBL[i].x+3.0){base=mix(base,uBC[i].rgb,uPaint);ovT=uBL[i].y;}}}',          // one id per building (its colour)
  ' float dif=max(dot(n,uSun),0.0);',
  ' vec3 amb0=mix(uHemiG,uHemiS,n.y*0.5+0.5);',
  ' vec3 amb=amb0*vec3(0.92,0.97,1.08);',
