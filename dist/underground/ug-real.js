@@ -1565,16 +1565,24 @@ function cityUniforms(){
  CU={uSun:{value:new V(0.3,0.4,0.8).normalize()},uSunCol:{value:new C(0.8,0.7,0.6)},
   uSkyTop:{value:new C(0x6f9fd8)},uSkyMid:{value:new C(0xa8c4e4)},uSkyLow:{value:new C(0xd8e2ee)},
   uHemiS:{value:new C(0.5,0.55,0.6)},uHemiG:{value:new C(0.2,0.2,0.25)},
-  uFogCol:{value:new C(0xa8c4e4)},uNight:{value:0},uHaze:{value:0.75},uHazeD:{value:2300}};
+  uFogCol:{value:new C(0xa8c4e4)},uNight:{value:0},uHaze:{value:0.75},uHazeD:{value:2300},
+  uHG:{value:null},uHGB:{value:new THREE.Vector4(0,0,1,1)},uHOn:{value:0},uPaint:{value:qp.get('paint')==='0'?0:1}};
  return CU;}
 var CITY_FRAG=[
  'precision highp float;',
  'uniform float uOpacity;uniform float uRoof;uniform float uDetail;uniform float uFogNear;uniform float uFogFar;uniform vec4 uHotel;uniform vec4 uZones[79];',
  'uniform vec3 uSun;uniform vec3 uSunCol;uniform vec3 uSkyTop;uniform vec3 uSkyMid;uniform vec3 uSkyLow;uniform vec3 uHemiS;uniform vec3 uHemiG;uniform vec3 uFogCol;',
- 'uniform float uNight;uniform float uHaze;uniform float uHazeD;',
+ 'uniform float uNight;uniform float uHaze;uniform float uHazeD;uniform sampler2D uHG;uniform vec4 uHGB;uniform float uHOn;uniform float uPaint;',
  'varying vec3 vW;varying vec3 vC;varying float vDepth;',
  'float hash(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}',
  'vec3 sky(vec3 d){float h=d.y;return h>0.16?mix(uSkyMid,uSkyTop,smoothstep(0.16,0.62,h)):mix(uSkyLow*0.85,uSkyMid,smoothstep(-0.25,0.16,h));}',
+ // wall colours seen in central Sapporo (a general palette, not the real colour of each building):
+ // low = tile/brick/concrete shop & office blocks, mid = office/hotel, high = glass towers
+ 'vec3 palL(int i){if(i==0)return vec3(0.80,0.72,0.60);if(i==1)return vec3(0.55,0.40,0.30);if(i==2)return vec3(0.42,0.32,0.26);if(i==3)return vec3(0.87,0.83,0.74);',
+ ' if(i==4)return vec3(0.64,0.62,0.58);if(i==5)return vec3(0.90,0.90,0.88);if(i==6)return vec3(0.60,0.36,0.27);return vec3(0.72,0.72,0.70);}',
+ 'vec3 palM(int i){if(i==0)return vec3(0.66,0.67,0.68);if(i==1)return vec3(0.82,0.76,0.66);if(i==2)return vec3(0.89,0.89,0.88);if(i==3)return vec3(0.52,0.42,0.34);',
+ ' if(i==4)return vec3(0.55,0.60,0.66);if(i==5)return vec3(0.74,0.66,0.56);return vec3(0.46,0.47,0.50);}',
+ 'vec3 palH(int i){if(i==0)return vec3(0.30,0.44,0.48);if(i==1)return vec3(0.28,0.31,0.36);if(i==2)return vec3(0.76,0.79,0.82);if(i==3)return vec3(0.88,0.88,0.87);return vec3(0.40,0.52,0.62);}',
  'vec3 glow(vec3 d){float c=max(dot(d,uSun),0.0);return uSunCol*vec3(1.0,0.86,0.66)*(pow(c,5.0)*0.50+pow(c,48.0)*0.9);}',
  'void main(){',
  ' if(uHotel.z>0.5&&vW.y<uHotel.w+2.0&&distance(vW.xz,uHotel.xy)<uHotel.z)discard;',
@@ -1587,7 +1595,14 @@ var CITY_FRAG=[
  ' vec3 V=normalize(cameraPosition-vW);',
  ' if(dot(n,V)<0.0)n=-n;',
  ' vec3 base=clamp((vC-0.55)*1.55+0.60,0.05,1.0);',
- ' vec3 qc=floor(vC*24.0+0.5);float bid=hash(qc.xy*1.731+vec2(qc.z*0.917,qc.x*0.311));',          // one id per building (its colour)
+ ' vec3 qc=floor(vC*24.0+0.5);float bid=hash(qc.xy*1.731+vec2(qc.z*0.917,qc.x*0.311));',
+ ' vec2 hp=vW.xz-(uRoof>0.5?vec2(0.0):normalize(n.xz+vec2(0.0001))*2.5);',   // a point just inside the wall
+ ' float hgt=uHOn>0.5?texture2D(uHG,(hp-uHGB.xy)/uHGB.zw).r*255.0:24.0;',  // building height (m) from the street-level height grid
+ ' if(hgt<3.0)hgt=24.0;',
+ ' float b2=fract(bid*13.37),b3=fract(bid*29.71);',
+ ' vec3 paint=hgt<25.0?palL(int(b2*8.0)):(hgt<60.0?palM(int(b2*7.0)):palH(int(b2*5.0)));',
+ ' paint*=0.92+0.16*b3;',
+ ' base=mix(base,paint,uPaint);',          // one id per building (its colour)
  ' float dif=max(dot(n,uSun),0.0);',
  ' vec3 amb0=mix(uHemiG,uHemiS,n.y*0.5+0.5);',
  ' vec3 amb=amb0*vec3(0.92,0.97,1.08);',
@@ -1604,7 +1619,7 @@ var CITY_FRAG=[
  '  vec2 tang=normalize(vec2(-n.z,n.x)+vec2(0.0001));',
  '  float u=dot(vW.xz,tang);',
  '  float plane=dot(vW.xz,normalize(n.xz+vec2(0.0001)));',
- '  float t=bid;',
+ '  float t=uPaint>0.5?(hgt>=60.0?bid*0.62:(hgt>=25.0?0.12+bid*0.88:0.24+bid*0.76)):bid;',
  '  float floorH=3.3+0.9*fract(bid*7.31);',
  '  float colW=t<0.30?2.6+0.8*fract(bid*3.7):(t<0.65?3.2+1.8*fract(bid*5.3):(t<0.85?1.8:2.4+0.8*fract(bid*9.1)));',
  '  float fy=vW.y/floorH,fx=u/colW;',
@@ -1628,7 +1643,7 @@ var CITY_FRAG=[
  '   float mul=1.0-(1.0-step(0.04,f.x))*1.0;',
  '   float spand=step(0.80,f.y);',
  '   win=mul*(1.0-spand);frame=1.0-spand;',
- '   wall=mix(vec3(0.20,0.22,0.24),tint*2.2,0.5);',
+ '   wall=mix(mix(vec3(0.20,0.22,0.24),tint*2.2,0.5),base*0.55,0.35*uPaint);',
  '  }else if(t<0.65){',                                                   // punched windows
  '   win=step(0.20,f.x)*step(f.x,0.80)*step(0.30,f.y)*step(f.y,0.86);',
  '   frame=step(0.17,f.x)*step(f.x,0.83)*step(0.26,f.y)*step(f.y,0.90);',
@@ -1722,6 +1737,10 @@ R.bldTick=function(e){
  U.uHaze.value=(0.55+0.2*day)*(1-cf);U.uHazeD.value=3000-400*day;
  // the rest of the scene hazes in the same distance
  e.fog.near=Math.min(e.fog.near,700+1500*cf);e.fog.far=Math.min(e.fog.far,4800+800*cf);
+ // building heights for the wall colours (low / mid / high), from the collision height grid
+ if(!U.uHOn.value&&e.hgrid){var G=e.hgrid();if(G){var tx=new THREE.DataTexture(G.g,G.W,G.H,THREE.LuminanceFormat,THREE.UnsignedByteType);
+  tx.magFilter=tx.minFilter=THREE.NearestFilter;tx.generateMipmaps=false;tx.flipY=false;tx.needsUpdate=true;
+  U.uHG.value=tx;U.uHGB.value.set(G.X0,G.Z0,G.W*G.C,G.H*G.C);U.uHOn.value=1;}}
  // ground shadows
  var blds=e.blds&&e.blds();if(!blds||!blds.length)return;
  var sunOn=e.light?Math.max(0,Math.min(1,(e.sun.intensity-0.15)/0.45)):0;
