@@ -1,0 +1,362 @@
+ファイル,行,キー,照合結果,写真,証拠,完了判定
+05-widths.csv,2,チ・カ・ホ,合致,あり,audit-excerpts.jpg,写真付きで完了
+05-widths.csv,3,チ・カ・ホ,合致,あり,audit-excerpts.jpg,写真付きで完了
+05-widths.csv,4,チ・カ・ホ,合致,あり,audit-excerpts.jpg,写真付きで完了
+05-widths.csv,5,チ・カ・ホ,合致,あり,audit-excerpts.jpg,写真付きで完了
+05-widths.csv,6,オーロラタウン,合致,あり,audit-excerpts.jpg,写真付きで完了
+05-widths.csv,7,オーロラタウン,空欄のまま（公式数字確認できず）,なし,,数に入れない
+05-widths.csv,8,ポールタウン,合致,あり,audit-excerpts.jpg,写真付きで完了
+05-widths.csv,9,ポールタウン,空欄のまま（公式数字確認できず）,なし,,数に入れない
+05-widths.csv,10,大通駅コンコース,空欄のまま（公式数字確認できず）,なし,,数に入れない
+05-widths.csv,11,大通駅コンコース,合致,なし,,数に入れない
+05-widths.csv,12,すすきの駅コンコース,空欄のまま（公式数字確認できず）,なし,,数に入れない
+05-widths.csv,13,すすきの駅コンコース,空欄のまま（公式数字確認できず）,なし,,数に入れない
+05-widths.csv,14,さっぽろ駅〜JR改札前,空欄のまま（公式数字確認できず）,なし,,数に入れない
+05-widths.csv,15,さっぽろ駅〜JR改札前,空欄のまま（公式数字確認できず）,なし,,数に入れない
+05b-exits-susukino.csv,2,susukino-1-ground.jpg,合致,あり,audit-05b-sheet.jpg,写真付きで完了
+05b-exits-susukino.csv,3,susukino-1-sign.jpg,合致,なし,,数に入れない
+05b-exits-susukino.csv,4,susukino-2-ground.jpg,合致,あり,audit-05b-sheet.jpg,写真付きで完了
+05b-exits-susukino.csv,5,susukino-2-sign.jpg,合致,なし,,数に入れない
+05b-exits-susukino.csv,6,susukino-3-ground.jpg,合致,あり,audit-05b-sheet.jpg,写真付きで完了
+05b-exits-susukino.csv,7,susukino-3-sign.jpg,合致,なし,,数に入れない
+05b-exits-susukino.csv,8,susukino-4-ground.jpg,合致,あり,audit-05b-sheet.jpg,写真付きで完了
+05b-exits-susukino.csv,9,susukino-4-sign.jpg,合致,なし,,数に入れない
+05b-exits-susukino.csv,10,susukino-5-ground.jpg,合致,あり,audit-05b-sheet.jpg,写真付きで完了
+05b-exits-susukino.csv,11,susukino-5-sign.jpg,合致,なし,,数に入れない
+05b-exits-susukino.csv,12,hosui-1-ground.jpg,合致,あり,audit-05b-sheet.jpg,写真付きで完了
+05b-exits-susukino.csv,13,hosui-1-sign.jpg,合致,なし,,数に入れない
+05b-exits-susukino.csv,14,hosui-2-ground.jpg,合致,あり,audit-05b-sheet.jpg,写真付きで完了
+05b-exits-susukino.csv,15,hosui-2-sign.jpg,合致,なし,,数に入れない
+05b-exits-susukino.csv,16,hosui-3-ground.jpg,合致,あり,audit-05b-sheet.jpg,写真付きで完了
+05b-exits-susukino.csv,17,hosui-3-sign.jpg,合致,なし,,数に入れない
+05b-exits-susukino.csv,18,hosui-4-ground.jpg,合致,あり,audit-05b-sheet.jpg,写真付きで完了
+05b-exits-susukino.csv,19,hosui-4-sign.jpg,合致,なし,,数に入れない
+05b-exits-susukino.csv,20,hosui-5-ground.jpg,合致,あり,audit-05b-sheet.jpg,写真付きで完了
+05b-exits-susukino.csv,21,hosui-5-sign.jpg,合致,なし,,数に入れない
+05b-exits-susukino.csv,22,hosui-6-ground.jpg,合致,あり,audit-05b-sheet.jpg,写真付きで完了
+05b-exits-susukino.csv,23,hosui-6-sign.jpg,合致,なし,,数に入れない
+05b-exits-susukino.csv,24,hosui-7-ground.jpg,合致,あり,audit-05b-sheet.jpg,写真付きで完了
+05b-exits-susukino.csv,25,hosui-7-sign.jpg,合致,なし,,数に入れない
+05b-exits-susukino.csv,26,buscenter-1-ground.jpg,合致,あり,audit-05b-sheet.jpg,写真付きで完了
+05b-exits-susukino.csv,27,buscenter-1-sign.jpg,合致,なし,,数に入れない
+05b-exits-susukino.csv,28,buscenter-2-ground.jpg,合致,あり,audit-05b-sheet.jpg,写真付きで完了
+05b-exits-susukino.csv,29,buscenter-2-sign.jpg,合致,なし,,数に入れない
+05b-exits-susukino.csv,30,buscenter-3-ground.jpg,合致,あり,audit-05b-sheet.jpg,写真付きで完了
+05b-exits-susukino.csv,31,buscenter-3-sign.jpg,合致,なし,,数に入れない
+05b-exits-susukino.csv,32,buscenter-4-ground.jpg,合致,あり,audit-05b-sheet.jpg,写真付きで完了
+05b-exits-susukino.csv,33,buscenter-4-sign.jpg,合致,なし,,数に入れない
+05b-exits-susukino.csv,34,buscenter-5-ground.jpg,合致,あり,audit-05b-sheet.jpg,写真付きで完了
+05b-exits-susukino.csv,35,buscenter-5-sign.jpg,合致,なし,,数に入れない
+05b-exits-susukino.csv,36,buscenter-6-ground.jpg,合致,あり,audit-05b-sheet.jpg,写真付きで完了
+05b-exits-susukino.csv,37,buscenter-6-sign.jpg,合致,なし,,数に入れない
+05b-exits-susukino.csv,38,buscenter-7-ground.jpg,合致,あり,audit-05b-sheet.jpg,写真付きで完了
+05b-exits-susukino.csv,39,buscenter-7-sign.jpg,合致,なし,,数に入れない
+05b-exits-susukino.csv,40,buscenter-8-ground.jpg,合致,あり,audit-05b-sheet.jpg,写真付きで完了
+05b-exits-susukino.csv,41,buscenter-8-sign.jpg,合致,なし,,数に入れない
+05b-exits-susukino.csv,42,buscenter-9-ground.jpg,合致,あり,audit-05b-sheet.jpg,写真付きで完了
+05b-exits-susukino.csv,43,buscenter-9-sign.jpg,合致,なし,,数に入れない
+05b-exits-susukino.csv,44,buscenter-10-ground.jpg,合致,あり,audit-05b-sheet.jpg,写真付きで完了
+05b-exits-susukino.csv,45,buscenter-10-sign.jpg,合致,なし,,数に入れない
+05b-exits-susukino.csv,46,buscenter-buscenter-ground.jpg,合致,あり,audit-05b-sheet.jpg,写真付きで完了
+05b-exits-susukino.csv,47,buscenter-buscenter-sign.jpg,合致,なし,,数に入れない
+06-stairs.csv,2,（該当なし）,空欄のまま（公式記載確認できず）,なし,,数に入れない
+07-shop-order.csv,2,オーロラタウン,合致,あり,audit-07-chikamap.jpg（公式マップPDF画像化・四分割目視）,写真付きで完了
+07-shop-order.csv,3,オーロラタウン,合致,あり,audit-07-chikamap.jpg（公式マップPDF画像化・四分割目視）,写真付きで完了
+07-shop-order.csv,4,オーロラタウン,合致,あり,audit-07-chikamap.jpg（公式マップPDF画像化・四分割目視）,写真付きで完了
+07-shop-order.csv,5,オーロラタウン,合致,あり,audit-07-chikamap.jpg（公式マップPDF画像化・四分割目視）,写真付きで完了
+07-shop-order.csv,6,オーロラタウン,合致,あり,audit-07-chikamap.jpg（公式マップPDF画像化・四分割目視）,写真付きで完了
+07-shop-order.csv,7,オーロラタウン,合致,あり,audit-07-chikamap.jpg（公式マップPDF画像化・四分割目視）,写真付きで完了
+07-shop-order.csv,8,オーロラタウン,合致,あり,audit-07-chikamap.jpg（公式マップPDF画像化・四分割目視）,写真付きで完了
+07-shop-order.csv,9,オーロラタウン,合致,あり,audit-07-chikamap.jpg（公式マップPDF画像化・四分割目視）,写真付きで完了
+07-shop-order.csv,10,オーロラタウン,合致,あり,audit-07-chikamap.jpg（公式マップPDF画像化・四分割目視）,写真付きで完了
+07-shop-order.csv,11,オーロラタウン,合致,あり,audit-07-chikamap.jpg（公式マップPDF画像化・四分割目視）,写真付きで完了
+07-shop-order.csv,12,オーロラタウン,合致,あり,audit-07-chikamap.jpg（公式マップPDF画像化・四分割目視）,写真付きで完了
+07-shop-order.csv,13,オーロラタウン,合致,あり,audit-07-chikamap.jpg（公式マップPDF画像化・四分割目視）,写真付きで完了
+07-shop-order.csv,14,オーロラタウン,合致,あり,audit-07-chikamap.jpg（公式マップPDF画像化・四分割目視）,写真付きで完了
+07-shop-order.csv,15,オーロラタウン,合致,あり,audit-07-chikamap.jpg（公式マップPDF画像化・四分割目視）,写真付きで完了
+07-shop-order.csv,16,オーロラタウン,合致,あり,audit-07-chikamap.jpg（公式マップPDF画像化・四分割目視）,写真付きで完了
+07-shop-order.csv,17,オーロラタウン,合致,あり,audit-07-chikamap.jpg（公式マップPDF画像化・四分割目視）,写真付きで完了
+07-shop-order.csv,18,オーロラタウン,合致,あり,audit-07-chikamap.jpg（公式マップPDF画像化・四分割目視）,写真付きで完了
+07-shop-order.csv,19,オーロラタウン,合致,あり,audit-07-chikamap.jpg（公式マップPDF画像化・四分割目視）,写真付きで完了
+07-shop-order.csv,20,オーロラタウン,合致,あり,audit-07-chikamap.jpg（公式マップPDF画像化・四分割目視）,写真付きで完了
+07-shop-order.csv,21,オーロラタウン,合致,あり,audit-07-chikamap.jpg（公式マップPDF画像化・四分割目視）,写真付きで完了
+07-shop-order.csv,22,オーロラタウン,合致,あり,audit-07-chikamap.jpg（公式マップPDF画像化・四分割目視）,写真付きで完了
+07-shop-order.csv,23,オーロラタウン,合致,あり,audit-07-chikamap.jpg（公式マップPDF画像化・四分割目視）,写真付きで完了
+07-shop-order.csv,24,オーロラタウン,合致,あり,audit-07-chikamap.jpg（公式マップPDF画像化・四分割目視）,写真付きで完了
+07-shop-order.csv,25,オーロラタウン,合致,あり,audit-07-chikamap.jpg（公式マップPDF画像化・四分割目視）,写真付きで完了
+07-shop-order.csv,26,オーロラタウン,合致,あり,audit-07-chikamap.jpg（公式マップPDF画像化・四分割目視）,写真付きで完了
+07-shop-order.csv,27,オーロラタウン,合致,あり,audit-07-chikamap.jpg（公式マップPDF画像化・四分割目視）,写真付きで完了
+07-shop-order.csv,28,オーロラタウン,合致,あり,audit-07-chikamap.jpg（公式マップPDF画像化・四分割目視）,写真付きで完了
+07-shop-order.csv,29,オーロラタウン,合致,あり,audit-07-chikamap.jpg（公式マップPDF画像化・四分割目視）,写真付きで完了
+07-shop-order.csv,30,オーロラタウン,合致,あり,audit-07-chikamap.jpg（公式マップPDF画像化・四分割目視）,写真付きで完了
+07-shop-order.csv,31,オーロラタウン,合致,あり,audit-07-chikamap.jpg（公式マップPDF画像化・四分割目視）,写真付きで完了
+07-shop-order.csv,32,オーロラタウン,合致,あり,audit-07-chikamap.jpg（公式マップPDF画像化・四分割目視）,写真付きで完了
+07-shop-order.csv,33,オーロラタウン,合致,あり,audit-07-chikamap.jpg（公式マップPDF画像化・四分割目視）,写真付きで完了
+07-shop-order.csv,34,オーロラタウン,合致,あり,audit-07-chikamap.jpg（公式マップPDF画像化・四分割目視）,写真付きで完了
+07-shop-order.csv,35,オーロラタウン,合致,あり,audit-07-chikamap.jpg（公式マップPDF画像化・四分割目視）,写真付きで完了
+07-shop-order.csv,36,オーロラタウン,合致,あり,audit-07-chikamap.jpg（公式マップPDF画像化・四分割目視）,写真付きで完了
+07-shop-order.csv,37,オーロラタウン,合致,あり,audit-07-chikamap.jpg（公式マップPDF画像化・四分割目視）,写真付きで完了
+07-shop-order.csv,38,オーロラタウン,合致,あり,audit-07-chikamap.jpg（公式マップPDF画像化・四分割目視）,写真付きで完了
+07-shop-order.csv,39,オーロラタウン,合致,あり,audit-07-chikamap.jpg（公式マップPDF画像化・四分割目視）,写真付きで完了
+07-shop-order.csv,40,オーロラタウン,合致,あり,audit-07-chikamap.jpg（公式マップPDF画像化・四分割目視）,写真付きで完了
+07-shop-order.csv,41,オーロラタウン,合致,あり,audit-07-chikamap.jpg（公式マップPDF画像化・四分割目視）,写真付きで完了
+07-shop-order.csv,42,オーロラタウン,合致,あり,audit-07-chikamap.jpg（公式マップPDF画像化・四分割目視）,写真付きで完了
+07-shop-order.csv,43,オーロラタウン,合致,あり,audit-07-chikamap.jpg（公式マップPDF画像化・四分割目視）,写真付きで完了
+07-shop-order.csv,44,オーロラタウン,合致,あり,audit-07-chikamap.jpg（公式マップPDF画像化・四分割目視）,写真付きで完了
+07-shop-order.csv,45,オーロラタウン,合致,あり,audit-07-chikamap.jpg（公式マップPDF画像化・四分割目視）,写真付きで完了
+07-shop-order.csv,46,オーロラタウン,合致,あり,audit-07-chikamap.jpg（公式マップPDF画像化・四分割目視）,写真付きで完了
+07-shop-order.csv,47,オーロラタウン,合致,あり,audit-07-chikamap.jpg（公式マップPDF画像化・四分割目視）,写真付きで完了
+07-shop-order.csv,48,オーロラタウン,合致,あり,audit-07-chikamap.jpg（公式マップPDF画像化・四分割目視）,写真付きで完了
+07-shop-order.csv,49,オーロラタウン,合致,あり,audit-07-chikamap.jpg（公式マップPDF画像化・四分割目視）,写真付きで完了
+07-shop-order.csv,50,オーロラタウン,合致,あり,audit-07-chikamap.jpg（公式マップPDF画像化・四分割目視）,写真付きで完了
+07-shop-order.csv,51,オーロラタウン,合致,あり,audit-07-chikamap.jpg（公式マップPDF画像化・四分割目視）,写真付きで完了
+07-shop-order.csv,52,オーロラタウン,合致,あり,audit-07-chikamap.jpg（公式マップPDF画像化・四分割目視）,写真付きで完了
+07-shop-order.csv,53,オーロラタウン,合致,あり,audit-07-chikamap.jpg（公式マップPDF画像化・四分割目視）,写真付きで完了
+07-shop-order.csv,54,オーロラタウン,合致,あり,audit-07-chikamap.jpg（公式マップPDF画像化・四分割目視）,写真付きで完了
+07-shop-order.csv,55,オーロラタウン,合致,あり,audit-07-chikamap.jpg（公式マップPDF画像化・四分割目視）,写真付きで完了
+07-shop-order.csv,56,オーロラタウン,合致,あり,audit-07-chikamap.jpg（公式マップPDF画像化・四分割目視）,写真付きで完了
+07-shop-order.csv,57,オーロラタウン,合致,あり,audit-07-chikamap.jpg（公式マップPDF画像化・四分割目視）,写真付きで完了
+07-shop-order.csv,58,オーロラタウン,合致,あり,audit-07-chikamap.jpg（公式マップPDF画像化・四分割目視）,写真付きで完了
+07-shop-order.csv,59,オーロラタウン,合致,あり,audit-07-chikamap.jpg（公式マップPDF画像化・四分割目視）,写真付きで完了
+07-shop-order.csv,60,オーロラタウン,合致,あり,audit-07-chikamap.jpg（公式マップPDF画像化・四分割目視）,写真付きで完了
+07-shop-order.csv,61,オーロラタウン,合致,あり,audit-07-chikamap.jpg（公式マップPDF画像化・四分割目視）,写真付きで完了
+07-shop-order.csv,62,オーロラタウン,合致,あり,audit-07-chikamap.jpg（公式マップPDF画像化・四分割目視）,写真付きで完了
+07-shop-order.csv,63,オーロラタウン,合致,あり,audit-07-chikamap.jpg（公式マップPDF画像化・四分割目視）,写真付きで完了
+07-shop-order.csv,64,オーロラタウン,合致,あり,audit-07-chikamap.jpg（公式マップPDF画像化・四分割目視）,写真付きで完了
+07-shop-order.csv,65,ポールタウン,合致,あり,audit-07-chikamap.jpg（公式マップPDF画像化・四分割目視）,写真付きで完了
+07-shop-order.csv,66,ポールタウン,合致,あり,audit-07-chikamap.jpg（公式マップPDF画像化・四分割目視）,写真付きで完了
+07-shop-order.csv,67,ポールタウン,合致,あり,audit-07-chikamap.jpg（公式マップPDF画像化・四分割目視）,写真付きで完了
+07-shop-order.csv,68,ポールタウン,合致,あり,audit-07-chikamap.jpg（公式マップPDF画像化・四分割目視）,写真付きで完了
+07-shop-order.csv,69,ポールタウン,合致,あり,audit-07-chikamap.jpg（公式マップPDF画像化・四分割目視）,写真付きで完了
+07-shop-order.csv,70,ポールタウン,合致,あり,audit-07-chikamap.jpg（公式マップPDF画像化・四分割目視）,写真付きで完了
+07-shop-order.csv,71,ポールタウン,合致,あり,audit-07-chikamap.jpg（公式マップPDF画像化・四分割目視）,写真付きで完了
+07-shop-order.csv,72,ポールタウン,合致,あり,audit-07-chikamap.jpg（公式マップPDF画像化・四分割目視）,写真付きで完了
+07-shop-order.csv,73,ポールタウン,合致,あり,audit-07-chikamap.jpg（公式マップPDF画像化・四分割目視）,写真付きで完了
+07-shop-order.csv,74,ポールタウン,合致,あり,audit-07-chikamap.jpg（公式マップPDF画像化・四分割目視）,写真付きで完了
+07-shop-order.csv,75,ポールタウン,合致,あり,audit-07-chikamap.jpg（公式マップPDF画像化・四分割目視）,写真付きで完了
+07-shop-order.csv,76,ポールタウン,合致,あり,audit-07-chikamap.jpg（公式マップPDF画像化・四分割目視）,写真付きで完了
+07-shop-order.csv,77,ポールタウン,合致,あり,audit-07-chikamap.jpg（公式マップPDF画像化・四分割目視）,写真付きで完了
+07-shop-order.csv,78,ポールタウン,合致,あり,audit-07-chikamap.jpg（公式マップPDF画像化・四分割目視）,写真付きで完了
+07-shop-order.csv,79,ポールタウン,合致,あり,audit-07-chikamap.jpg（公式マップPDF画像化・四分割目視）,写真付きで完了
+07-shop-order.csv,80,ポールタウン,合致,あり,audit-07-chikamap.jpg（公式マップPDF画像化・四分割目視）,写真付きで完了
+07-shop-order.csv,81,ポールタウン,合致,あり,audit-07-chikamap.jpg（公式マップPDF画像化・四分割目視）,写真付きで完了
+07-shop-order.csv,82,ポールタウン,合致,あり,audit-07-chikamap.jpg（公式マップPDF画像化・四分割目視）,写真付きで完了
+07-shop-order.csv,83,ポールタウン,合致,あり,audit-07-chikamap.jpg（公式マップPDF画像化・四分割目視）,写真付きで完了
+07-shop-order.csv,84,ポールタウン,合致,あり,audit-07-chikamap.jpg（公式マップPDF画像化・四分割目視）,写真付きで完了
+07-shop-order.csv,85,ポールタウン,合致,あり,audit-07-chikamap.jpg（公式マップPDF画像化・四分割目視）,写真付きで完了
+07-shop-order.csv,86,ポールタウン,合致,あり,audit-07-chikamap.jpg（公式マップPDF画像化・四分割目視）,写真付きで完了
+07-shop-order.csv,87,ポールタウン,合致,あり,audit-07-chikamap.jpg（公式マップPDF画像化・四分割目視）,写真付きで完了
+07-shop-order.csv,88,ポールタウン,合致,あり,audit-07-chikamap.jpg（公式マップPDF画像化・四分割目視）,写真付きで完了
+07-shop-order.csv,89,ポールタウン,合致,あり,audit-07-chikamap.jpg（公式マップPDF画像化・四分割目視）,写真付きで完了
+07-shop-order.csv,90,ポールタウン,合致,あり,audit-07-chikamap.jpg（公式マップPDF画像化・四分割目視）,写真付きで完了
+07-shop-order.csv,91,ポールタウン,合致,あり,audit-07-chikamap.jpg（公式マップPDF画像化・四分割目視）,写真付きで完了
+07-shop-order.csv,92,ポールタウン,合致,あり,audit-07-chikamap.jpg（公式マップPDF画像化・四分割目視）,写真付きで完了
+07-shop-order.csv,93,ポールタウン,合致,あり,audit-07-chikamap.jpg（公式マップPDF画像化・四分割目視）,写真付きで完了
+07-shop-order.csv,94,ポールタウン,合致,あり,audit-07-chikamap.jpg（公式マップPDF画像化・四分割目視）,写真付きで完了
+07-shop-order.csv,95,ポールタウン,合致,あり,audit-07-chikamap.jpg（公式マップPDF画像化・四分割目視）,写真付きで完了
+07-shop-order.csv,96,ポールタウン,合致,あり,audit-07-chikamap.jpg（公式マップPDF画像化・四分割目視）,写真付きで完了
+07-shop-order.csv,97,ポールタウン,合致,あり,audit-07-chikamap.jpg（公式マップPDF画像化・四分割目視）,写真付きで完了
+07-shop-order.csv,98,ポールタウン,合致,あり,audit-07-chikamap.jpg（公式マップPDF画像化・四分割目視）,写真付きで完了
+07-shop-order.csv,99,ポールタウン,合致,あり,audit-07-chikamap.jpg（公式マップPDF画像化・四分割目視）,写真付きで完了
+07-shop-order.csv,100,ポールタウン,合致,あり,audit-07-chikamap.jpg（公式マップPDF画像化・四分割目視）,写真付きで完了
+07-shop-order.csv,101,ポールタウン,合致,あり,audit-07-chikamap.jpg（公式マップPDF画像化・四分割目視）,写真付きで完了
+07-shop-order.csv,102,ポールタウン,合致,あり,audit-07-chikamap.jpg（公式マップPDF画像化・四分割目視）,写真付きで完了
+07-shop-order.csv,103,ポールタウン,合致,あり,audit-07-chikamap.jpg（公式マップPDF画像化・四分割目視）,写真付きで完了
+07-shop-order.csv,104,ポールタウン,合致,あり,audit-07-chikamap.jpg（公式マップPDF画像化・四分割目視）,写真付きで完了
+07-shop-order.csv,105,ポールタウン,合致,あり,audit-07-chikamap.jpg（公式マップPDF画像化・四分割目視）,写真付きで完了
+07-shop-order.csv,106,ポールタウン,合致,あり,audit-07-chikamap.jpg（公式マップPDF画像化・四分割目視）,写真付きで完了
+07-shop-order.csv,107,ポールタウン,合致,あり,audit-07-chikamap.jpg（公式マップPDF画像化・四分割目視）,写真付きで完了
+07-shop-order.csv,108,ポールタウン,合致,あり,audit-07-chikamap.jpg（公式マップPDF画像化・四分割目視）,写真付きで完了
+07-shop-order.csv,109,ポールタウン,合致,あり,audit-07-chikamap.jpg（公式マップPDF画像化・四分割目視）,写真付きで完了
+07-shop-order.csv,110,ポールタウン,合致,あり,audit-07-chikamap.jpg（公式マップPDF画像化・四分割目視）,写真付きで完了
+07-shop-order.csv,111,ポールタウン,合致,あり,audit-07-chikamap.jpg（公式マップPDF画像化・四分割目視）,写真付きで完了
+07-shop-order.csv,112,ポールタウン,合致,あり,audit-07-chikamap.jpg（公式マップPDF画像化・四分割目視）,写真付きで完了
+07-shop-order.csv,113,ポールタウン,合致,あり,audit-07-chikamap.jpg（公式マップPDF画像化・四分割目視）,写真付きで完了
+07-shop-order.csv,114,ポールタウン,合致,あり,audit-07-chikamap.jpg（公式マップPDF画像化・四分割目視）,写真付きで完了
+07-shop-order.csv,115,ポールタウン,合致,あり,audit-07-chikamap.jpg（公式マップPDF画像化・四分割目視）,写真付きで完了
+07-shop-order.csv,116,ポールタウン,合致,あり,audit-07-chikamap.jpg（公式マップPDF画像化・四分割目視）,写真付きで完了
+07-shop-order.csv,117,ポールタウン,合致,あり,audit-07-chikamap.jpg（公式マップPDF画像化・四分割目視）,写真付きで完了
+07-shop-order.csv,118,ポールタウン,合致,あり,audit-07-chikamap.jpg（公式マップPDF画像化・四分割目視）,写真付きで完了
+07-shop-order.csv,119,ポールタウン,合致,あり,audit-07-chikamap.jpg（公式マップPDF画像化・四分割目視）,写真付きで完了
+07-shop-order.csv,120,ポールタウン,合致,あり,audit-07-chikamap.jpg（公式マップPDF画像化・四分割目視）,写真付きで完了
+07-shop-order.csv,121,ポールタウン,合致,あり,audit-07-chikamap.jpg（公式マップPDF画像化・四分割目視）,写真付きで完了
+07-shop-order.csv,122,ポールタウン,合致,あり,audit-07-chikamap.jpg（公式マップPDF画像化・四分割目視）,写真付きで完了
+07-shop-order.csv,123,ポールタウン,合致,あり,audit-07-chikamap.jpg（公式マップPDF画像化・四分割目視）,写真付きで完了
+07-shop-order.csv,124,ポールタウン,合致,あり,audit-07-chikamap.jpg（公式マップPDF画像化・四分割目視）,写真付きで完了
+07-shop-order.csv,125,ポールタウン,合致,あり,audit-07-chikamap.jpg（公式マップPDF画像化・四分割目視）,写真付きで完了
+07-shop-order.csv,126,ポールタウン,合致,あり,audit-07-chikamap.jpg（公式マップPDF画像化・四分割目視）,写真付きで完了
+07-shop-order.csv,127,ポールタウン,合致,あり,audit-07-chikamap.jpg（公式マップPDF画像化・四分割目視）,写真付きで完了
+07-shop-order.csv,128,ポールタウン,合致,あり,audit-07-chikamap.jpg（公式マップPDF画像化・四分割目視）,写真付きで完了
+07-shop-order.csv,129,ポールタウン,合致,あり,audit-07-chikamap.jpg（公式マップPDF画像化・四分割目視）,写真付きで完了
+07-shop-order.csv,130,ポールタウン,合致,あり,audit-07-chikamap.jpg（公式マップPDF画像化・四分割目視）,写真付きで完了
+07-shop-order.csv,131,ポールタウン,合致,あり,audit-07-chikamap.jpg（公式マップPDF画像化・四分割目視）,写真付きで完了
+07-shop-order.csv,132,ポールタウン,合致,あり,audit-07-chikamap.jpg（公式マップPDF画像化・四分割目視）,写真付きで完了
+07-shop-order.csv,133,ポールタウン,合致,あり,audit-07-chikamap.jpg（公式マップPDF画像化・四分割目視）,写真付きで完了
+07-shop-order.csv,134,ポールタウン,合致,あり,audit-07-chikamap.jpg（公式マップPDF画像化・四分割目視）,写真付きで完了
+07-shop-order.csv,135,ポールタウン,合致,あり,audit-07-chikamap.jpg（公式マップPDF画像化・四分割目視）,写真付きで完了
+07-shop-order.csv,136,ポールタウン,合致,あり,audit-07-chikamap.jpg（公式マップPDF画像化・四分割目視）,写真付きで完了
+07-shop-order.csv,137,ポールタウン,合致,あり,audit-07-chikamap.jpg（公式マップPDF画像化・四分割目視）,写真付きで完了
+07-shop-order.csv,138,ポールタウン,合致,あり,audit-07-chikamap.jpg（公式マップPDF画像化・四分割目視）,写真付きで完了
+08-gates.csv,2,さっぽろ駅 南北線北改札口,合致,なし,,数に入れない
+08-gates.csv,3,さっぽろ駅 南北線南改札口,合致,あり,sapporo-namboku-minami-gate.jpg;sapporo-namboku-minami-view.jpg,写真付きで完了
+08-gates.csv,4,さっぽろ駅 南北線東豊線のりかえ改札口,合致,なし,,数に入れない
+08-gates.csv,5,さっぽろ駅 東豊線北改札口,合致,あり,sapporo-toho-kita-gate.jpg;sapporo-toho-kita-view.jpg,写真付きで完了
+08-gates.csv,6,さっぽろ駅 東豊線南改札口,合致,なし,,数に入れない
+08-gates.csv,7,さっぽろ駅 東豊線南北線のりかえ改札口,合致,なし,,数に入れない
+08-gates.csv,8,大通駅 北改札口,合致,あり,odori-kita-gate.jpg;odori-kita-view.jpg,写真付きで完了
+08-gates.csv,9,大通駅 南改札口,合致,あり,odori-minami-gate.jpg;odori-minami-view.jpg,写真付きで完了
+08-gates.csv,10,大通駅 西改札口,合致,あり,odori-nishi-gate.jpg;odori-nishi-view.jpg,写真付きで完了
+08-gates.csv,11,大通駅 東改札口,合致,あり,odori-higashi-gate.jpg;odori-higashi-view.jpg,写真付きで完了
+08-gates.csv,12,大通駅 2丁目改札口,合致,あり,odori-2chome-gate.jpg;odori-2chome-view.jpg,写真付きで完了
+08-gates.csv,13,大通駅 東豊線南改札口,合致,あり,odori-toho-minami-gate.jpg;odori-toho-minami-view.jpg,写真付きで完了
+08-gates.csv,14,大通駅 東豊線北改札口,合致,あり,odori-toho-kita-gate.jpg;odori-toho-kita-view.jpg,写真付きで完了
+08-gates.csv,15,大通駅 西側エレベーター改札口,合致,あり,odori-nishi-ev-gate.jpg;odori-nishi-ev-view.jpg,写真付きで完了
+08-gates.csv,16,大通駅 中央エレベーター改札口,合致,あり,odori-chuo-ev-gate.jpg;odori-chuo-ev-view.jpg,写真付きで完了
+08-gates.csv,17,すすきの駅 改札口（南側・メイン）,合致,あり,susukino-minami-gate.jpg;susukino-minami-view.jpg,写真付きで完了
+08-gates.csv,18,すすきの駅 大通・さっぽろ・麻生方面改札口（北側・西）,合致,なし,,数に入れない
+08-gates.csv,19,すすきの駅 真駒内方面改札口（北側・東）,合致,あり,susukino-higashi-makomanai-gate.jpg;susukino-higashi-makomanai-view.jpg,写真付きで完了
+08-gates.csv,20,豊水すすきの駅 改札口,合致,あり,toyosui-susukino-gate.jpg;toyosui-susukino-view.jpg,写真付きで完了
+08-gates.csv,21,バスセンター前駅 西改札口,合致,あり,buscenter-nishi-gate.jpg;buscenter-nishi-view.jpg,写真付きで完了
+08-gates.csv,22,バスセンター前駅 中央改札口,合致,あり,buscenter-chuo-gate.jpg;buscenter-chuo-view.jpg,写真付きで完了
+08-gates.csv,23,バスセンター前駅 東改札口,合致,あり,buscenter-higashi-gate.jpg;buscenter-higashi-view.jpg,写真付きで完了
+08-gates.csv,24,JR札幌駅 西改札口,合致,あり,jr-sapporo-nishi-gate.jpg;jr-sapporo-nishi-view.jpg,写真付きで完了
+08-gates.csv,25,JR札幌駅 東改札口,合致,あり,jr-sapporo-higashi-gate.jpg;jr-sapporo-higashi-view.jpg,写真付きで完了
+09-jr-arrival.csv,2,快速エアポート ホーム番号（公式）,合致,あり,audit-excerpts.jpg,写真付きで完了
+09-jr-arrival.csv,3,5・6番線ホーム→改札階の階段・エスカレーター位置,合致,なし,,数に入れない
+09-jr-arrival.csv,4,3・4番線ホーム→改札階の階段・エスカレーター位置,合致,なし,,数に入れない
+09-jr-arrival.csv,5,2番線ホーム→改札階の階段・エスカレーター位置,合致,なし,,数に入れない
+09-jr-arrival.csv,6,ホーム→西改札口・東改札口,合致,あり,jr-sapporo-map-const02.jpg;jr-sapporo-map-const08.jpg,写真付きで完了
+09-jr-arrival.csv,7,西改札口→地下鉄南北線さっぽろ駅北改札口,訂正,あり,jr-sapporo-nishi-gate.jpg;sapporo-namboku-kita-gate-inside.jpg,写真付きで完了
+09-jr-arrival.csv,8,西改札口→チ・カ・ホ入口,合致,なし,,数に入れない
+09-jr-arrival.csv,9,東改札口→地下鉄東豊線さっぽろ駅北改札口,合致,あり,jr-sapporo-higashi-gate.jpg;sapporo-toho-kita-gate-inside.jpg,写真付きで完了
+09-jr-arrival.csv,10,南口駅前広場→地下（南北線／東豊線方面）,合致,あり,jr-sapporo-minamiguchi.jpg,写真付きで完了
+09-jr-arrival.csv,11,西改札口側地下→東改札口側地下（屋内通路／屋外通路）,合致,あり,jr-sapporo-map-b1-const03.jpg,写真付きで完了
+09-jr-arrival.csv,12,南北線さっぽろ駅南改札口→チ・カ・ホ,合致,なし,,数に入れない
+09-jr-arrival.csv,13,チ・カ・ホ（さっぽろ駅側→大通駅側）,訂正,あり,chikaho-interior-02.jpg;odori-kita-gate.jpg,写真付きで完了
+10-building-links.csv,2,札幌PARCO,訂正,あり,parco.jpg,写真付きで完了
+10-building-links.csv,3,札幌4丁目プレイス（4PLA、旧4丁目プラザ跡）,合致,あり,4pla.jpg,写真付きで完了
+10-building-links.csv,4,札幌三越,訂正,あり,mitsukoshi-lion.jpg,写真付きで完了
+10-building-links.csv,5,丸井今井札幌本店,合致,あり,marui-imai.jpg,写真付きで完了
+10-building-links.csv,6,大丸札幌店,合致,あり,daimaru.jpg,写真付きで完了
+10-building-links.csv,7,札幌ステラプレイス,合致,あり,stellarplace.jpg,写真付きで完了
+10-building-links.csv,8,アピア,合致,あり,apia.jpg,写真付きで完了
+10-building-links.csv,9,札幌エスタ跡,合致,あり,esta-closed.jpg,写真付きで完了
+10-building-links.csv,10,ル・トロワ（Le trois）,訂正,あり,le-trois-24.jpg,写真付きで完了
+10-building-links.csv,11,大同生命札幌ビル miredo（ミレド）,合致,あり,miredo-chikaho.jpg,写真付きで完了
+10-building-links.csv,12,moyuk SAPPORO（モユクサッポロ）,合致,あり,moyuk-b2.jpg,写真付きで完了
+10-building-links.csv,13,COCONO SUSUKINO（ココノススキノ）,合致,あり,cocono-underground.jpg,写真付きで完了
+10-building-links.csv,14,ノルベサ（nORBESA）,空欄化,あり,norbesa.jpg,数に入れない
+10-building-links.csv,15,さっぽろ東急百貨店,訂正,あり,tokyu.jpg,写真付きで完了
+10-building-links.csv,16,さっぽろテレビ塔,合致,あり,tv-tower-underground.jpg,写真付きで完了
+10-building-links.csv,17,さっぽろ創世スクエア,合致,あり,sosei-square-walkway.jpg,写真付きで完了
+11-hours.csv,2,チ・カ・ホ（札幌駅前通地下歩行空間）,合致,あり,audit-excerpts.jpg,写真付きで完了
+11-hours.csv,3,オーロラタウン（さっぽろ地下街）,合致,あり,audit-excerpts.jpg,写真付きで完了
+11-hours.csv,4,ポールタウン（さっぽろ地下街）,合致,あり,audit-excerpts.jpg,写真付きで完了
+11-hours.csv,5,地下鉄さっぽろ駅 地下通路・コンコース,訂正,なし,,数に入れない
+11-hours.csv,6,地下鉄大通駅 地下通路・コンコース,訂正,なし,,数に入れない
+11-hours.csv,7,地下鉄すすきの駅 地下通路・コンコース,訂正,なし,,数に入れない
+11-hours.csv,8,地下鉄豊水すすきの駅 地下通路・コンコース,空欄のまま（公式確認できず）,なし,,数に入れない
+11-hours.csv,9,地下鉄バスセンター前駅 地下通路・コンコース,空欄のまま（公式確認できず）,なし,,数に入れない
+11-hours.csv,10,札幌駅北口地下歩道（北口1号・2号地下歩道）,空欄のまま（公式確認できず）,なし,,数に入れない
+11-hours.csv,11,西2丁目地下歩道（大通駅〜さっぽろ創世スクエア）,空欄のまま（公式確認できず）,なし,,数に入れない
+11-hours.csv,12,北1条地下歩道,空欄のまま（公式確認できず）,なし,,数に入れない
+12-facilities.csv,2,エレベーター,合致,あり,12-chikaho-map2024-official.jpg（目視）,写真付きで完了
+12-facilities.csv,3,エレベーター,合致,あり,12-chikaho-map2024-official.jpg（目視）,写真付きで完了
+12-facilities.csv,4,エレベーター,合致,あり,12-chikaho-map2024-official.jpg（目視）,写真付きで完了
+12-facilities.csv,5,エレベーター,合致,あり,12-chikaho-map2024-official.jpg（目視）,写真付きで完了
+12-facilities.csv,6,エレベーター,合致,あり,12-chikaho-map2024-official.jpg（目視）,写真付きで完了
+12-facilities.csv,7,エレベーター,合致,あり,12-chikaho-map2024-official.jpg（目視）,写真付きで完了
+12-facilities.csv,8,エレベーター,合致,あり,12-chikaho-map2024-official.jpg（目視）,写真付きで完了
+12-facilities.csv,9,トイレ,合致,あり,12-chikaho-map2024-official.jpg（目視）,写真付きで完了
+12-facilities.csv,10,トイレ,合致,なし,,数に入れない
+12-facilities.csv,11,コインロッカー,合致,なし,,数に入れない
+12-facilities.csv,12,エレベーター,合致,なし,,数に入れない
+12-facilities.csv,13,エレベーター,合致,なし,,数に入れない
+12-facilities.csv,14,トイレ（多目的）,合致,なし,,数に入れない
+12-facilities.csv,15,トイレ（多目的）,合致,なし,,数に入れない
+12-facilities.csv,16,トイレ,空欄化,あり,audit-12-13-14-sheet.jpg/audit-excerpts.jpg,数に入れない
+12-facilities.csv,17,トイレ,合致,あり,audit-12-13-14-sheet.jpg/audit-excerpts.jpg,写真付きで完了
+12-facilities.csv,18,トイレ,空欄化,あり,audit-12-13-14-sheet.jpg/audit-excerpts.jpg,数に入れない
+12-facilities.csv,19,トイレ,空欄化,あり,audit-12-13-14-sheet.jpg/audit-excerpts.jpg,数に入れない
+12-facilities.csv,20,トイレ,合致,あり,audit-12-13-14-sheet.jpg/audit-excerpts.jpg,写真付きで完了
+12-facilities.csv,21,トイレ,空欄化,あり,audit-12-13-14-sheet.jpg/audit-excerpts.jpg,数に入れない
+12-facilities.csv,22,コインロッカー,合致,あり,audit-12-13-14-sheet.jpg/audit-excerpts.jpg,写真付きで完了
+12-facilities.csv,23,コインロッカー,合致,あり,audit-12-13-14-sheet.jpg/audit-excerpts.jpg,写真付きで完了
+12-facilities.csv,24,コインロッカー,合致,あり,audit-12-13-14-sheet.jpg/audit-excerpts.jpg,写真付きで完了
+12-facilities.csv,25,コインロッカー,合致,あり,audit-12-13-14-sheet.jpg/audit-excerpts.jpg,写真付きで完了
+12-facilities.csv,26,コインロッカー,合致,あり,audit-12-13-14-sheet.jpg/audit-excerpts.jpg,写真付きで完了
+12-facilities.csv,27,コインロッカー,合致,あり,audit-12-13-14-sheet.jpg/audit-excerpts.jpg,写真付きで完了
+12-facilities.csv,28,コインロッカー,合致,あり,audit-12-13-14-sheet.jpg/audit-excerpts.jpg,写真付きで完了
+12-facilities.csv,29,コインロッカー,合致,あり,audit-12-13-14-sheet.jpg/audit-excerpts.jpg,写真付きで完了
+12-facilities.csv,30,コインロッカー,合致,あり,audit-12-13-14-sheet.jpg/audit-excerpts.jpg,写真付きで完了
+12-facilities.csv,31,コインロッカー,合致,あり,audit-12-13-14-sheet.jpg/audit-excerpts.jpg,写真付きで完了
+12-facilities.csv,32,コインロッカー,合致,あり,audit-12-13-14-sheet.jpg/audit-excerpts.jpg,写真付きで完了
+12-facilities.csv,33,コインロッカー,合致,あり,audit-12-13-14-sheet.jpg/audit-excerpts.jpg,写真付きで完了
+12-facilities.csv,34,コインロッカー,合致,なし,,数に入れない
+12-facilities.csv,35,コインロッカー,合致,なし,,数に入れない
+12-facilities.csv,36,コインロッカー,合致,なし,,数に入れない
+12-facilities.csv,37,コインロッカー,合致,なし,,数に入れない
+12-facilities.csv,38,コインロッカー,合致,なし,,数に入れない
+12-facilities.csv,39,コインロッカー,合致,なし,,数に入れない
+12-facilities.csv,40,コインロッカー,合致,なし,,数に入れない
+12-facilities.csv,41,コインロッカー,合致,なし,,数に入れない
+12-facilities.csv,42,エレベーター,合致,なし,,数に入れない
+12-facilities.csv,43,エレベーター,訂正,なし,,数に入れない
+12-facilities.csv,44,エレベーター,訂正,なし,,数に入れない
+12-facilities.csv,45,エレベーター,合致,なし,,数に入れない
+12-facilities.csv,46,エレベーター,訂正,なし,,数に入れない
+12-facilities.csv,47,エレベーター,合致,なし,,数に入れない
+12-facilities.csv,48,エレベーター,合致,なし,,数に入れない
+12-facilities.csv,49,トイレ（バリアフリー）,合致,なし,,数に入れない
+12-facilities.csv,50,トイレ（バリアフリー）,合致,なし,,数に入れない
+12-facilities.csv,51,エレベーター,合致,なし,,数に入れない
+12-facilities.csv,52,エレベーター,合致,なし,,数に入れない
+12-facilities.csv,53,エレベーター,訂正,なし,,数に入れない
+12-facilities.csv,54,エレベーター,合致,なし,,数に入れない
+12-facilities.csv,55,エレベーター,合致,なし,,数に入れない
+12-facilities.csv,56,エレベーター,合致,なし,,数に入れない
+12-facilities.csv,57,エレベーター,合致,なし,,数に入れない
+12-facilities.csv,58,エレベーター,合致,なし,,数に入れない
+12-facilities.csv,59,エレベーター,合致,なし,,数に入れない
+12-facilities.csv,60,エレベーター,合致,なし,,数に入れない
+12-facilities.csv,61,エレベーター,合致,なし,,数に入れない
+12-facilities.csv,62,トイレ（バリアフリー）,合致,なし,,数に入れない
+12-facilities.csv,63,トイレ（バリアフリー）,合致,なし,,数に入れない
+12-facilities.csv,64,トイレ（バリアフリー）,合致,なし,,数に入れない
+12-facilities.csv,65,エレベーター,合致,なし,,数に入れない
+12-facilities.csv,66,エレベーター,合致,なし,,数に入れない
+12-facilities.csv,67,トイレ（バリアフリー）,合致,なし,,数に入れない
+13-landmarks.csv,2,北3条交差点広場（キタサンHIROBA）,合致,あり,13-chikaho-square-event-official.jpg,写真付きで完了
+13-landmarks.csv,3,北2条交差点広場,合致,なし,,数に入れない
+13-landmarks.csv,4,北大通交差点広場（ドオリHIROBA）／大通ビッセ地下ベンチ周辺,合致,あり,14-chikaho-bisse.jpg,写真付きで完了
+13-landmarks.csv,5,憩いの空間（E／W／北1東）,合致,あり,13-chikaho-ikoi-official.jpg,写真付きで完了
+13-landmarks.csv,6,小鳥のひろば,合致,あり,13-aurora-kotori-no-hiroba.jpg,写真付きで完了
+13-landmarks.csv,7,オーロラプラザ,合致,あり,14-aurora-plaza-aumiru.jpg,写真付きで完了
+13-landmarks.csv,8,オーロラスクエア,合致,なし,,数に入れない
+13-landmarks.csv,9,AUMIRU（大型ビジョン）,合致,あり,13-aurora-aumiru-official.jpg,写真付きで完了
+13-landmarks.csv,10,西3丁目クロスポイント総合案内所,合致,あり,13-aurora-infodesk-official.jpg,写真付きで完了
+13-landmarks.csv,11,HILOSHI（大型デジタルサイネージ）,合致,あり,13-pole-hiloshi-official.jpg,写真付きで完了
+13-landmarks.csv,12,ポールスクエアの柱・ベンチ（HILOSHI前）,合致,あり,13-pole-hiloshi-pillar.jpg,写真付きで完了
+13-landmarks.csv,13,ギャラリーステラ,合致,なし,,数に入れない
+13-landmarks.csv,14,狸小路クロスポイント／ポールプラザ（総合案内所）,合致,なし,,数に入れない
+13-landmarks.csv,15,SAPPORO SNOW VISION（柱型デジタルサイネージ）,合致,あり,13-odori-snowvision-north.jpg,写真付きで完了
+13-landmarks.csv,16,つながりの広場デジタルサイネージ,合致,なし,,数に入れない
+13-landmarks.csv,17,すすきのボード（大型広告ボード）,空欄化,なし,,数に入れない
+13-landmarks.csv,18,COCONO SUSUKINO待合スペース（旧ロビ地下）,合致,あり,13-susukino-cocono-waiting.jpg,写真付きで完了
+13-landmarks.csv,19,南北線さっぽろ駅改札・案内サイン,合致,あり,14-sapporo-namboku-gate.jpg,写真付きで完了
+13-landmarks.csv,20,妙夢（白いオブジェ）,空欄化,なし,,数に入れない
+14-materials.csv,2,チ・カ・ホ,合致,あり,14-chikaho-shops.jpg,写真付きで完了
+14-materials.csv,3,チ・カ・ホ,合致,あり,14-chikaho-seating.jpg,写真付きで完了
+14-materials.csv,4,チ・カ・ホ,合致,あり,14-chikaho-bisse.jpg,写真付きで完了
+14-materials.csv,5,オーロラ,合致,あり,14-aurora-kitakitchen.jpg,写真付きで完了
+14-materials.csv,6,オーロラ,合致,あり,13-aurora-aumiru-official.jpg,写真付きで完了
+14-materials.csv,7,オーロラ,合致,あり,14-aurora-plaza-aumiru.jpg,写真付きで完了
+14-materials.csv,8,ポール,合致,あり,14-pole-odori-end.jpg,写真付きで完了
+14-materials.csv,9,ポール,合致,あり,13-pole-hiloshi-official.jpg,写真付きで完了
+14-materials.csv,10,ポール,合致,あり,14-pole-locker-pi-floor.jpg,写真付きで完了
+14-materials.csv,11,大通コンコース,合致,あり,13-odori-snowvision-north.jpg,写真付きで完了
+14-materials.csv,12,大通コンコース,合致,あり,14-odori-snowvision-south.jpg,写真付きで完了
+14-materials.csv,13,すすきのコンコース,合致,あり,14-susukino-pole-entrance.jpg,写真付きで完了
+14-materials.csv,14,すすきのコンコース,合致,あり,13-susukino-cocono-waiting.jpg,写真付きで完了
+14-materials.csv,15,さっぽろ駅コンコース,合致,あり,14-sapporo-namboku-gate.jpg,写真付きで完了
+14-materials.csv,16,さっぽろ駅コンコース,合致,あり,14-sapporo-apia.jpg,写真付きで完了
