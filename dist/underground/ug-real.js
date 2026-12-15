@@ -1767,10 +1767,14 @@ function stnLook(scene,night){
   (arr?o.material:[o.material]).forEach(function(m,fi){
    if(!m||!m.isMeshLambertMaterial||m.userData.stn)return;m.userData.stn=1;
    var e={m:m,day:m.map||null,night:m.map?stnNightTex(m.map):null,lift:arr?STN_LIFT[fi]:0.1};
+   // JR Tower's glass bands: the photos (south face, day and night) show them near-black navy,
+   // not the bright blue of the hand-made texture, so glass-blue bays are darkened and get no lift
+   try{var im=e.day&&e.day.image,px=im&&im.getContext&&im.getContext('2d').getImageData(1,1,1,1).data;
+    if(px&&px[2]>px[0]+40&&px[0]+px[1]+px[2]<330){m.color.multiplyScalar(0.5);e.lift=0;e.glass=1;}}catch(er){}
    m.emissive=new THREE.Color(0xffffff);m.emissiveMap=e.day;m.needsUpdate=true;STN.push(e);});});}
  for(var i=0;i<STN.length;i++){var e=STN[i],m=e.m;
   if(e.day){var nt=night>0.5&&e.night?e.night:e.day;if(m.emissiveMap!==nt)m.emissiveMap=nt;
-   m.emissive.setScalar(nt===e.night?0.75*night:e.lift*(1-night)+0.05);}
+   m.emissive.setScalar(nt===e.night?0.75*night:e.glass?0:e.lift*(1-night)+0.05);}
   else m.emissive.copy(m.color).multiplyScalar(e.lift*(1-night)+0.05);}}
 R.bldTick=function(e){
  if(!CITY_ON||!e)return;var U=cityUniforms(),cf=e.cf||0,h=e.hour;
