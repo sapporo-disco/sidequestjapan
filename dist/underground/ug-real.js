@@ -1478,6 +1478,12 @@ R.hud=function(tour){
   var nm=destTitle(tour.dest);
   H.k.textContent=T3('札幌地下ミッション','札幌地下任務','Sapporo Underground Mission');
   H.t.textContent=T3(nm+'へ行け','前往 '+nm,'Get to '+nm);goList(H,tour);}
+ // ?freeAt=<node name or metres>: open free walk there (for checking a part
+ // in screenshots, e.g. ?from=sapporo&to=stream&freeAt=k3)
+ if(qp.get('freeAt')&&!R._freeAtDone&&tour.path&&R._space){R._freeAtDone=1;var fa=qp.get('freeAt'),arc0=parseFloat(fa);
+  if(isNaN(arc0)&&R._net&&R._net.N&&R._net.N[fa]&&R._net.ugW){var w=R._net.ugW(R._net.N[fa]),bd=1e9;arc0=0;
+   for(var s0=0;s0<tour.total;s0+=2){var q=onPath(tour,s0),d=Math.hypot(q.x-w[0],q.z-w[1]);if(d<bd){bd=d;arc0=s0;}}}
+  if(!isNaN(arc0))setTimeout(function(){R.freeStart(Math.max(0,arc0-(parseFloat(qp.get('back'))||12)));},300);}
  H.root.style.display='block';
  var fa=R.freeAt&&R.freeAt(),arc=fa?fa.arc:(tour.arc||0),head=fa?new THREE.Vector3(fa.x,fa.y,fa.z):onPath(tour,arc);
  var left=Math.max(0,Math.round((tour.total-arc)/10)*10);
