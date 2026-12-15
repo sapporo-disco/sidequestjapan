@@ -1502,10 +1502,7 @@ R.hud=function(tour){
  H.fl.textContent=fl;H.pl.innerHTML='';H.pl.textContent=pl;if(sub){var it=document.createElement('i');it.textContent=sub;H.pl.appendChild(it);}
  hudMap(H,tour,head,fl);
  if(qp.get('fullmap')==='1'&&!MF)mapFull(true);
- // the beep at the ticket gate: the IC pad lights and the doors open at
- // the same step (gate scene, s=-1.75 m), so the card says so then too
- if(tour.phase==='approach'&&tour.gate&&tour.gateS!==undefined&&tour.gateS>-1.75)
-  hudToast(H,'gate','<em>✓</em>'+T3('ピッ　読み取り完了','嗶　感應完成','Beep: card read'),1400);
+ // (the 「ピッ 読み取り完了」 card at the ticket gate was removed 2026-12-16 at アニキ's request)
  // at the foot of the stairs: which exit, and which way at the top
  if(tour.ugrExit&&P&&arc>tour.underLen-3&&arc<tour.exitArc){
   var tw=TURN_TXT[R._turnDir]||'';
@@ -1765,6 +1762,43 @@ function shadowMesh(scene){
  scene.add(m);SH.mesh=m;return m;}
 
 // once per frame, after the time-of-day light is set (underground.js)
+// Sapporo Station / JR Tower (hand-made bodies, Lambert): their north and
+// shaded faces went almost black, and at night the whole complex was dark.
+// Trial: the faces keep their own texture colours in shade (snow bounces
+// light), and at night the window cells of the same texture glow while
+// the walls stay dim. Box = the station complex, x -280..110, z -1070..-900.
+var STN=null;
+function stnNightTex(map){var im=map.image;if(!im||!im.getContext)return null;
+ // small window bays repeat, so lay 4x4 bays on one canvas and light
+ // about 4 in 10 of them (a night office block is never fully lit)
+ var N=im.width<256?4:1,w=im.width,h=im.height,cv=document.createElement('canvas');cv.width=w*N;cv.height=h*N;
+ var g=cv.getContext('2d'),i,j;for(i=0;i<N;i++)for(j=0;j<N;j++)g.drawImage(im,i*w,j*h);
+ var d=g.getImageData(0,0,cv.width,cv.height),a=d.data,mx=0;
+ for(i=0;i<a.length;i+=4)mx=Math.max(mx,a[i]*0.3+a[i+1]*0.59+a[i+2]*0.11);
+ function lit(x,y){var cx=N>1?Math.floor(x/w):Math.floor(x/22),cy=N>1?Math.floor(y/h):Math.floor(y/40);
+  var v=Math.sin(cx*127.1+cy*311.7)*43758.5453;return v-Math.floor(v)<0.42;}
+ for(i=0;i<a.length;i+=4){var L=a[i]*0.3+a[i+1]*0.59+a[i+2]*0.11,px=(i/4)%cv.width,py=Math.floor(i/4/cv.width);
+  if(L<mx*0.8&&lit(px,py)){a[i]=235;a[i+1]=196;a[i+2]=140;}else{a[i]*=0.2;a[i+1]*=0.2;a[i+2]*=0.23;}}
+ g.putImageData(d,0,0);var t=new THREE.CanvasTexture(cv);
+ t.wrapS=map.wrapS;t.wrapT=map.wrapT;t.repeat.set(map.repeat.x/N,map.repeat.y/N);t.offset.copy(map.offset);t.anisotropy=4;return t;}
+// how much a face is lifted in daylight: only faces away from the (south,
+// low December) sun were going dark. Box faces: east, west, roof, bottom,
+// south, north.
+var STN_LIFT=[0.14,0.14,0,0,0.02,0.3];
+function stnLook(scene,night){
+ if(qp.get('stn')==='0')return;
+ if(!STN){STN=[];scene.traverse(function(o){
+  if(!o.isMesh||o.renderOrder!==7||!o.geometry||o.geometry.type!=='BoxGeometry')return;
+  var p=o.position;if(p.x<-280||p.x>110||p.z<-1070||p.z>-900)return;
+  var arr=Array.isArray(o.material);
+  (arr?o.material:[o.material]).forEach(function(m,fi){
+   if(!m||!m.isMeshLambertMaterial||m.userData.stn)return;m.userData.stn=1;
+   var e={m:m,day:m.map||null,night:m.map?stnNightTex(m.map):null,lift:arr?STN_LIFT[fi]:0.1};
+   m.emissive=new THREE.Color(0xffffff);m.emissiveMap=e.day;m.needsUpdate=true;STN.push(e);});});}
+ for(var i=0;i<STN.length;i++){var e=STN[i],m=e.m;
+  if(e.day){var nt=night>0.5&&e.night?e.night:e.day;if(m.emissiveMap!==nt)m.emissiveMap=nt;
+   m.emissive.setScalar(nt===e.night?0.75*night:e.lift*(1-night)+0.05);}
+  else m.emissive.copy(m.color).multiplyScalar(e.lift*(1-night)+0.05);}}
 R.bldTick=function(e){
  if(!CITY_ON||!e)return;var U=cityUniforms(),cf=e.cf||0,h=e.hour;
  var day=Math.max(0,Math.sin((h-6)/12*Math.PI));
@@ -1775,6 +1809,7 @@ R.bldTick=function(e){
  U.uHemiG.value.copy(e.hemi.groundColor).multiplyScalar(e.hemi.intensity).lerp(new THREE.Color(0xd8e2ee).multiplyScalar(e.hemi.intensity*0.55),0.5); // snow bounces light up
  U.uFogCol.value.copy(e.fog.color);
  U.uNight.value=Math.max(0,1-day*1.6);
+ if(e.scene)stnLook(e.scene,U.uNight.value);
  U.uHaze.value=(0.55+0.2*day)*(1-cf);U.uHazeD.value=3000-400*day;
  // the rest of the scene hazes in the same distance
  e.fog.near=Math.min(e.fog.near,700+1500*cf);e.fog.far=Math.min(e.fog.far,4800+800*cf);
