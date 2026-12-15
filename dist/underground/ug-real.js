@@ -1255,8 +1255,8 @@ function fwUI(){if(FW&&FW.ui)return FW.ui;
  addEventListener('keydown',function(e){if(!FW||!FW.on)return;FW.keys[e.code]=1;if(/^(Arrow|Key[WASD])/.test(e.code))e.preventDefault();});
  addEventListener('keyup',function(e){if(FW)FW.keys[e.code]=0;});
  FW=FW||{};FW.ui=ui;return ui;}
-R.freeStart=function(){var tour=R._tour;if(!tour||!tour.path||!R._space)return;FW=FW||{};fwUI();var UI=FW.ui;
- var arc=(tour.phase==='follow'||tour.phase==='approach')?(tour.arc||0):Math.max(0,tour.underLen-30);
+R.freeStart=function(at){var tour=R._tour;if(!tour||!tour.path||!R._space)return;FW=FW||{};fwUI();var UI=FW.ui;
+ var arc=typeof at==='number'?Math.max(0,Math.min(tour.total,at)):(tour.phase==='follow'||tour.phase==='approach')?(tour.arc||0):Math.max(0,tour.underLen-30);
  var h=onPath(tour,arc),a=onPath(tour,Math.max(0,arc-3)),b=onPath(tour,Math.min(tour.total,arc+3));
  FW.on=true;FW.tour=tour;FW.x=h.x;FW.z=h.z;FW.y=h.y;FW.yaw=Math.atan2(b.x-a.x,b.z-a.z);FW.pitch=0;FW.sx=FW.sy=0;FW.keys={};FW.arc=arc;
  FW.wasFrozen=!!tour.freeze;tour.freeze=true;
@@ -1323,8 +1323,10 @@ function hudBuild(){if(HUD)return HUD;
  '#ugHud .chip b{background:#ffd23f;color:#111;border-radius:3px;padding:1px 5px;font-size:11px}#ugHud .chip i{font-style:normal;font-weight:500;color:#b9c0cc;font-size:10px;margin-left:2px}'+
  '#ugHud canvas.mm{position:absolute;right:10px;top:222px;width:118px;height:118px;border-radius:10px;box-shadow:0 0 0 1.5px rgba(255,255,255,.6),0 2px 8px rgba(0,0,0,.4);pointer-events:auto;cursor:pointer}'+
  '#ugHud .mmb{position:absolute;right:10px;top:344px;pointer-events:auto;cursor:pointer;background:rgba(14,17,23,.82);color:#fff;font-size:11px;font-weight:700;border-radius:5px;padding:3px 8px;border:1px solid rgba(255,255,255,.35)}'+
+ '#ugHud select.go{position:absolute;right:10px;top:372px;pointer-events:auto;max-width:150px;background:rgba(14,17,23,.82);color:#fff;font-size:11px;font-weight:700;border-radius:5px;padding:3px 6px;border:1px solid rgba(255,255,255,.35)}'+
  '#ugMapFull{position:fixed;inset:0;z-index:40;background:rgba(6,8,12,.72);display:none;align-items:center;justify-content:center;font-family:system-ui,-apple-system,"Hiragino Sans",sans-serif}#ugMapFull.on{display:flex}'+
  '#ugMapFull .bx{position:relative;background:#10141c;border-radius:12px;padding:10px;box-shadow:0 6px 30px rgba(0,0,0,.6)}#ugMapFull .hd{color:#fff;font-size:14px;font-weight:800;margin:2px 4px 8px}#ugMapFull .hd i{font-style:normal;color:#b9c0cc;font-weight:500;font-size:11px;margin-left:6px}'+
+ '#ugMapFull .ft{display:flex;align-items:center;gap:8px;margin:8px 2px 0;max-width:520px}#ugMapFull .sh{flex:none;background:#ffd23f;color:#111;border:0;border-radius:999px;padding:5px 12px;font-weight:800;font-size:12px;cursor:pointer}#ugMapFull .nt{color:#9aa3b2;font-size:10px;line-height:1.35}'+
  '#ugMapFull .x{position:absolute;right:8px;top:6px;color:#fff;font-size:22px;line-height:1;background:none;border:0;padding:4px 8px;cursor:pointer}#ugMapFull canvas{display:block;border-radius:8px}'+
  '#ugHud .toast{position:absolute;left:50%;top:44%;transform:translate(-50%,-50%) scale(.96);background:rgba(14,17,23,.86);color:#fff;border-radius:999px;padding:8px 18px;font-size:15px;font-weight:800;opacity:0;transition:opacity .25s,transform .25s;white-space:nowrap}'+
  '#ugHud .toast.on{opacity:1;transform:translate(-50%,-50%) scale(1)}#ugHud .toast em{font-style:normal;color:#3ee08a;margin-right:6px}'+
@@ -1333,8 +1335,10 @@ function hudBuild(){if(HUD)return HUD;
  document.head.appendChild(st);
  var root=document.createElement('div');root.id='ugHud';
  root.innerHTML='<div class="tl"><div class="m"><div class="k"></div><div class="t"></div><div class="r"></div></div><div class="chip"><b></b><span></span></div></div><canvas class="mm" width="236" height="236"></canvas><div class="mmb"></div><div class="toast"></div><div class="clear"><div class="c1"></div><div class="c2"></div></div>';
+ var go=document.createElement('select');go.className='go';root.appendChild(go);
+ go.addEventListener('change',function(e){e.stopPropagation();var v=parseFloat(go.value);go.selectedIndex=0;if(!isNaN(v)){if(FW&&FW.on)R.freeStop();R.freeStart(v);}});
  document.body.appendChild(root);
- HUD={root:root,k:root.querySelector('.m .k'),t:root.querySelector('.m .t'),r:root.querySelector('.m .r'),
+ HUD={go:go,root:root,k:root.querySelector('.m .k'),t:root.querySelector('.m .t'),r:root.querySelector('.m .r'),
   chip:root.querySelector('.chip'),fl:root.querySelector('.chip b'),pl:root.querySelector('.chip span'),
   cv:root.querySelector('canvas.mm'),mmb:root.querySelector('.mmb'),toast:root.querySelector('.toast'),clr:root.querySelector('.clear'),
   c1:root.querySelector('.clear .c1'),c2:root.querySelector('.clear .c2'),tour:null,hdg:null,shown:{}};
@@ -1401,10 +1405,22 @@ function hudMap(H,tour,head,fl){
  H.mapTour=tour;H.mapHead=head;H.mapFl=fl;
  if(MF&&MF.on)mapFull(true);}
 var MF=null;
+// Share the route: the same page opens on the same start and hotel.
+function shareRoute(btn){var tour=HUD&&HUD.mapTour,d=tour&&tour.dest;if(!d)return;
+ var sb=document.querySelector('[data-start].on'),from=sb&&sb.dataset.start;
+ var url=location.origin+location.pathname+'?'+(from?'from='+encodeURIComponent(from)+'&':'')+'to='+encodeURIComponent(d.id);
+ var title=T3(destTitle(d)+'への地下ルート','前往 '+destTitle(d)+' 的地下路線','Underground route to '+destTitle(d));
+ function done(){var o=btn.textContent;btn.textContent=T3('リンクをコピーしました','已複製連結','Link copied');setTimeout(function(){btn.textContent=o;},1800);}
+ if(navigator.share){navigator.share({title:title,url:url}).catch(function(){});return;}
+ if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(url).then(done,function(){prompt('URL',url);});return;}
+ prompt('URL',url);}
 function mapFull(on){
  if(!MF){if(!document.body)return;var d=document.createElement('div');d.id='ugMapFull';
-  d.innerHTML='<div class="bx"><div class="hd"></div><button class="x" aria-label="close">×</button><canvas></canvas></div>';
+  d.innerHTML='<div class="bx"><div class="hd"></div><button class="x" aria-label="close">×</button><canvas></canvas><div class="ft"><button class="sh"></button><span class="nt"></span></div></div>';
   document.body.appendChild(d);MF={d:d,cv:d.querySelector('canvas'),hd:d.querySelector('.hd'),on:false};
+  var sh=d.querySelector('.sh');sh.textContent=T3('経路を共有','分享路線','Share this route');
+  sh.addEventListener('click',function(e){e.stopPropagation();shareRoute(sh);});
+  d.querySelector('.nt').textContent=T3('公式の構内図などをもとにした再現です。現地では駅の案内表示に従ってください。','依官方站內圖等資料重現。現場請依車站指標行走。','Rebuilt from official station maps. On site, follow the station signs.');
   d.addEventListener('click',function(e){if(e.target===d||e.target.className==='x')mapFull(false);});}
  MF.on=on;MF.d.classList.toggle('on',on);if(!on)return;
  var H=HUD,tour=H&&H.mapTour;if(!tour)return;
@@ -1419,6 +1435,21 @@ function mapFull(on){
  drawStation(g,W,Hh,(x0+x1)/2,(z0+z1)/2,K,W/2,Hh/2,tour,H.mapHead,H.hdg||0,true);
  g.font='bold 12px system-ui,sans-serif';g.textAlign='right';g.textBaseline='alphabetic';g.fillStyle='#fff';g.fillText(T3('北↑','北↑','N↑'),W-8,Hh-8);
  MF.hd.innerHTML=T3('全体図','全區圖','Full map')+'<i>'+(H.mapFl||'B1')+' · '+T3('黄色＝これから歩く道　□＝出口番号','黃色＝接下來的路　□＝出口編號','yellow = your way, □ = exit numbers')+'</i>';}
+// "Jump to a place" along this route: where each area starts, the exit
+// stairs and the top. Picking one starts the free walk there.
+function goList(H,tour){var g=H.go;g.innerHTML='';
+ function add(lb,arc){var o=document.createElement('option');o.textContent=lb;o.value=arc===null?'':String(Math.round(arc*10)/10);g.appendChild(o);}
+ add(T3('地点へ移動 ▾','移動到地點 ▾','Jump to ▾'),null);
+ var A=R._area,U=tour.underLen||tour.total,last=null,n=0;
+ if(A)for(var a=0;a<U;a+=4){var h=onPath(tour,a);if(h.y>-1.2)continue;var bd=1e9,tg=null;
+  for(var i=0;i<A.p.length;i+=2){var d=Math.hypot(A.p[i][0]-h.x,A.p[i][1]-h.z);if(d<bd){bd=d;tg=A.t[i];}}
+  var an=areaName(tg);if(an&&tg!==last){last=tg;add(an.main,a);n++;}}
+ if(n===0)add(T3('地下通路','地下通道','Underground'),Math.min(U,6));
+ var P=R.exitPlan;
+ if(tour.ugrExit&&P){var nm=P.num?T3(P.num+'番出口',P.num+'號出口','Exit '+P.num):T3('出口','出口','Exit');
+  add(T3(nm+'の階段',nm+'的樓梯',nm+' stairs'),Math.max(0,tour.underLen-4));
+  if(tour.exitArc)add(T3(nm+'を出た所','走出'+nm,'Top of '+nm),tour.exitArc+1);}
+ g.style.display=g.options.length>2?'':'none';}
 R.hud=function(tour){
  var H=hudBuild();if(!H)return;
  var on=!!(tour&&tour.path&&tour.phase!=='overview'&&(tour.phase!=='approach'||tour.atGate));
@@ -1426,7 +1457,7 @@ R.hud=function(tour){
  if(H.tour!==tour){H.tour=tour;H.hdg=null;H.shown={};H.clr.classList.remove('on');H.toast.classList.remove('on');
   var nm=destTitle(tour.dest);
   H.k.textContent=T3('札幌地下ミッション','札幌地下任務','Sapporo Underground Mission');
-  H.t.textContent=T3(nm+'へ行け','前往 '+nm,'Get to '+nm);}
+  H.t.textContent=T3(nm+'へ行け','前往 '+nm,'Get to '+nm);goList(H,tour);}
  H.root.style.display='block';
  var fa=R.freeAt&&R.freeAt(),arc=fa?fa.arc:(tour.arc||0),head=fa?new THREE.Vector3(fa.x,fa.y,fa.z):onPath(tour,arc);
  var left=Math.max(0,Math.round((tour.total-arc)/10)*10);
