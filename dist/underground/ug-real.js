@@ -1607,7 +1607,7 @@ var CITY_FRAG=[
  ' vec3 amb0=mix(uHemiG,uHemiS,n.y*0.5+0.5);',
  ' vec3 amb=amb0*vec3(0.92,0.97,1.08);',
  ' vec3 light=amb*0.70+uHemiS*0.14*(1.0-n.y)+uSunCol*vec3(1.0,0.88,0.72)*dif*1.35;',
- ' vec3 col;float em=0.0;',
+ ' vec3 col;vec3 em=vec3(0.0);',
  ' if(uRoof>0.5){',
  '  float rp=hash(floor(vW.xz/7.0));',
  '  vec3 roof=mix(base*0.55,vec3(0.16,0.18,0.22),0.45);',
