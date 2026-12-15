@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>出口の向きチェッカー（作業用）</title>
+<style>
+body{font-family:-apple-system,"Hiragino Sans",sans-serif;margin:0;background:#f4f4f2;color:#222;font-size:15px}
+header{background:#1d3557;color:#fff;padding:10px 14px}
+header h1{font-size:17px;margin:0}
+header p{margin:4px 0 0;font-size:12px;opacity:.85}
+main{max-width:980px;margin:0 auto;padding:12px}
+section{background:#fff;border-radius:10px;padding:12px;margin-bottom:12px;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+h2{font-size:15px;margin:0 0 8px}
+label{display:block;margin:8px 0 4px;font-weight:600;font-size:13px}
+input[type=text],select,textarea{width:100%;box-sizing:border-box;font-size:15px;padding:6px;border:1px solid #bbb;border-radius:6px}
+.row{display:flex;gap:6px;flex-wrap:wrap}
+.btn{border:1px solid #888;background:#fafafa;border-radius:8px;padding:8px 12px;font-size:15px;cursor:pointer}
+.btn.on{background:#1d3557;color:#fff;border-color:#1d3557}
+#photos{display:flex;gap:8px;flex-wrap:wrap}
+#photos figure{margin:0;flex:1 1 300px}
+#photos img{width:100%;border-radius:6px;display:block}
+#photos figcaption{font-size:12px;color:#555}
+#result{font-size:16px;line-height:1.6}
+#result b{font-size:20px}
+.warn{color:#b00020;font-weight:600}
+pre{white-space:pre-wrap;word-break:break-all;background:#f0f0ee;padding:8px;border-radius:6px;font-size:12px}
+.small{font-size:12px;color:#555}
+svg{width:100%;max-width:360px;display:block;margin:auto}
+</style>
+</head>
+<body>
+<header>
+<h1>出口の向きチェッカー（作業用・非公開）</h1>
+<p>階段を上がって地上に出たとき、体がどちらを向くか（方角）を写真から決める道具。答えは index.csv の1行で出る。</p>
+</header>
+<main>
+
+<section>
+<h2>1. 写真と表を読み込む</h2>
+<label>写真（.jpg）・base64の写真（.jpg.b64）・index.csv（いくつでも選べる）</label>
+<input type="file" id="files" multiple accept=".jpg,.jpeg,.png,.webp,.b64,.csv,text/csv,image/*">
+<label>または写真のURL（ブラウザで開けるもの）</label>
+<div class="row"><input type="text" id="url" placeholder="https://..." style="flex:1"><button class="btn" id="addUrl">表示</button></div>
+<label>出口を選ぶ（index.csv を読み込むと出る）</label>
+<select id="pick"><option value="">—</option></select>
+<div id="photos"></div>
+</section>
+
+<section>
+<h2>2. 出口の名前と、すでに決まっている向き</h2>
+<label>出口（例：大通駅 6番出口）</label>
+<input type="text" id="name">
+<div id="known" class="small"></div>
+</section>
+
+<section>
+<h2>3. 出口はどの道に面している？（地下の看板の住所で決める）</h2>
+<p class="small">地下の看板の住所と、写真で出口と車道の位置を見て決める。例：大通公園の北の端にある出口は、北大通の南側。南1条側の歩道にある出口は、南大通の南側。</p>
+<label>道の向き</label>
+<div class="row" data-k="axis"><button class="btn" data-v="EW">東西に延びる道</button><button class="btn" data-v="NS">南北に延びる道</button></div>
+<label>出口は道のどちら側？</label>
+<div class="row" data-k="side"></div>
+</section>
+
+<section>
+<h2>4. 写真を見て答える</h2>
+<label>車道は写真のどこ？</label>
+<div class="row" data-k="road"><button class="btn" data-v="L">左側を奥へ延びる</button><button class="btn" data-v="R">右側を奥へ延びる</button><button class="btn" data-v="F">手前を横切る（車道の向こうに出口）</button><button class="btn" data-v="B">出口の向こうを横切る</button><button class="btn" data-v="X">分からない</button></div>
+<label>道で決まらない時：カメラの向き（テレビ塔が正面なら東、など目印で）</label>
+<div class="row" data-k="cam"><button class="btn" data-v="北">北</button><button class="btn" data-v="東">東</button><button class="btn" data-v="南">南</button><button class="btn" data-v="西">西</button><button class="btn" data-v="">使わない</button></div>
+<label>出口の開口（人が出てくる口）はどっちを向いている？</label>
+<div class="row" data-k="open"><button class="btn" data-v="C">カメラ側</button><button class="btn" data-v="A">奥（カメラと反対）</button><button class="btn" data-v="L">左</button><button class="btn" data-v="R">右</button><button class="btn" data-v="X">写っていない</button></div>
+<label><input type="checkbox" id="bld"> ビル一体型（建物の扉が出口で、中の階段の向きは写っていない）</label>
+<label>目印（写真に実際に写っている物）</label>
+<input type="text" id="mark" placeholder="例：右奥にテレビ塔、左に北大通の車道">
+</section>
+
+<section>
+<h2>5. 答え</h2>
+<svg id="fig" viewBox="0 0 300 300"></svg>
+<div id="result">—</div>
+<label>index.csv の1行（コピーして使う）</label>
+<pre id="csv"></pre>
+<button class="btn" id="copy">1行をコピー</button>
+</section>
+
+</main>
+<script>
+(function(){
+var ROT={北:0,東:1,南:2,西:3},DIR=['北','東','南','西'];
+function rot(d,n){return DIR[(ROT[d]+n+4)%4];}
+var st={axis:'',side:'',road:'',cam:'',open:''};
+var rows=[],imgs={},known={};
+var EN={N:'北',S:'南',E:'東',W:'西',NE:'北東',NW:'北西',SE:'南東',SW:'南西'};
+fetch('/underground/areas/exits.json?v='+Date.now()).then(function(r){return r.json();}).then(function(d){
+  d.exits.forEach(function(e){known[e.code]=EN[e.climb]||e.climb;});
+  d._closed=d.closed;window._closed=d.closed;showKnown();}).catch(function(){});
+var PRE=[['オーロラ','AT'],['ポールタウン','PT'],['アピア','AP'],['チ・カ・ホ','C'],['チカホ','C'],['北口地下歩道','KN'],['北1条','K1'],['西2丁目','N2'],['バスセンター','BC'],['豊水すすきの','HS'],['大通','O'],['さっぽろ','SP'],['すすきの','S']];
+function code(n){var m=n.match(/([A-Za-z]?-?\d+[A-Za-z]?)\s*番/)||n.match(/(\d+[A-Za-z]?)/);if(!m)return'';
+  var num=m[1].replace('-','').toUpperCase();if(n.indexOf('アピア')>=0)num=num.replace(/^S(?=\d)/,'');
+  for(var i=0;i<PRE.length;i++)if(n.indexOf(PRE[i][0])>=0)return PRE[i][1]+num;return'';}
+function $(id){return document.getElementById(id);}
+function showKnown(){var n=$('name').value,c=code(n),t='';
+  if(c){t='出口データのコード：'+c+'。';t+=known[c]?'確定済みの向き：<b>'+known[c]+'</b>':'まだ向きは入っていない';
+    (window._closed||[]).forEach(function(cl){if(n.indexOf(cl.station.replace('駅',''))===0&&cl.nums.indexOf(c.replace(/^[A-Z]+/,''))>=0)t+=' <span class="warn">閉鎖中（'+cl.src+'）</span>';});}
+  $('known').innerHTML=t;calc();}
+$('name').oninput=showKnown;
+function sideButtons(){var box=document.querySelector('[data-k=side]');box.innerHTML='';
+  var opts=st.axis==='EW'?[['N','北側'],['S','南側']]:st.axis==='NS'?[['E','東側'],['W','西側']]:[];
+  opts.forEach(function(o){var b=document.createElement('button');b.className='btn';b.dataset.v=o[0];b.textContent=o[1];box.appendChild(b);});
+  bind(box);}
+function bind(box){var k=box.dataset.k;Array.prototype.forEach.call(box.children,function(b){
+  if(st[k]===b.dataset.v)b.classList.add('on');
+  b.onclick=function(){st[k]=b.dataset.v;Array.prototype.forEach.call(box.children,function(x){x.classList.toggle('on',x===b);});
+    if(k==='axis'){st.side='';sideButtons();}calc();};});}
+Array.prototype.forEach.call(document.querySelectorAll('[data-k]'),bind);
+$('bld').onchange=calc;$('mark').oninput=calc;
+function calc(){
+  var R='',cam='',why=[];
+  if(st.side){R={N:'南',S:'北',E:'西',W:'東'}[st.side];} // 出口から見た道の方角
+  if(R&&st.road&&st.road!=='X'){
+    cam=st.road==='L'?rot(R,1):st.road==='R'?rot(R,-1):st.road==='F'?rot(R,2):R;
+    why.push('車道は出口から見て'+R+'。車道が写真の'+({L:'左',R:'右',F:'手前',B:'奥'})[st.road]+'なのでカメラは'+cam+'向き');
+  }
+  if(st.cam){if(cam&&cam!==st.cam)why.push('<span class="warn">道から決めたカメラ向き（'+cam+'）と目印のカメラ向き（'+st.cam+'）が食い違う。どちらかが違う</span>');
+    else if(!cam)why.push('目印からカメラは'+st.cam+'向き');cam=cam||st.cam;}
+  var body='';
+  if(cam&&st.open&&st.open!=='X'){body=st.open==='C'?rot(cam,2):st.open==='A'?cam:st.open==='L'?rot(cam,-1):rot(cam,1);
+    why.push('開口が'+({C:'カメラ側',A:'奥',L:'左',R:'右'})[st.open]+'なので、上がって出ると'+body+'向き');}
+  var bld=$('bld').checked,dir=bld?'':body,opn=bld?body:'';
+  if(bld&&body)why.push('ビル一体型なので、方角は空欄。'+body+'は扉（開口）の向き');
+  var c=code($('name').value);
+  if(c&&known[c]&&dir&&known[c]!==dir)why.push('<span class="warn">確定済みの向き（'+known[c]+'）と違う</span>');
+  $('result').innerHTML=(dir?'方角：<b>'+dir+'</b><br>':bld&&body?'開口の向き：<b>'+body+'</b><br>':'まだ決まらない<br>')+why.join('<br>');
+  var pick=rows[$('pick').value]||{};
+  var mark=$('mark').value||pick['目印']||'';
+  var vals=[pick['ファイル名']||'',$('name').value,dir,opn,cam?cam+'向き':'',mark+(why.length?'／'+why.join('。').replace(/<[^>]+>/g,''):''),pick['出典URL']||'',pick['写真URL']||'',bld?'1':''];
+  $('csv').textContent=vals.map(function(v){v=String(v);return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v;}).join(',');
+  draw(R,cam,body);}
+function draw(R,cam,body){
+  var s='<rect x="0" y="0" width="300" height="300" fill="#eef2ea"/>';
+  var ax=st.axis,roadRect='';
+  // 道を描く（出口は中央 150,150）
+  var off={北:[0,-1],南:[0,1],東:[1,0],西:[-1,0]};
+  if(R){var o=off[R];
+    if(ax==='EW')s+='<rect x="0" y="'+(150+o[1]*55-18)+'" width="300" height="36" fill="#999"/>';
+    else s+='<rect x="'+(150+o[0]*55-18)+'" y="0" width="36" height="300" fill="#999"/>';}
+  s+='<rect x="138" y="138" width="24" height="24" fill="#1d3557"/><text x="150" y="182" font-size="12" text-anchor="middle">出口</text>';
+  function arrow(d,len,color,lab){var o=off[d];var x2=150+o[0]*len,y2=150+o[1]*len;
+    return '<line x1="150" y1="150" x2="'+x2+'" y2="'+y2+'" stroke="'+color+'" stroke-width="5" marker-end="url(#m'+color.slice(1)+')"/><text x="'+(x2+o[0]*14)+'" y="'+(y2+o[1]*14+4)+'" font-size="13" text-anchor="middle" fill="'+color+'">'+lab+'</text>';}
+  s+='<defs><marker id="mc0392b" markerWidth="6" markerHeight="6" refX="3" refY="3" orient="auto"><path d="M0,0L6,3L0,6z" fill="#c0392b"/></marker><marker id="m2a7ab0" markerWidth="6" markerHeight="6" refX="3" refY="3" orient="auto"><path d="M0,0L6,3L0,6z" fill="#2a7ab0"/></marker></defs>';
+  if(cam)s+=arrow(cam,70,'#2a7ab0','カメラ');
+  if(body)s+=arrow(body,105,'#c0392b','出る向き');
+  s+='<text x="282" y="24" font-size="16" text-anchor="middle">北</text><path d="M282,30 l-7,18 h14 z" fill="#222"/>';
+  $('fig').innerHTML=s;}
+function addImg(src,cap){var f=document.createElement('figure');f.innerHTML='<img><figcaption></figcaption>';f.querySelector('img').src=src;f.querySelector('figcaption').textContent=cap;$('photos').appendChild(f);}
+function parseCSV(t){var out=[],row=[],cur='',q=false;for(var i=0;i<t.length;i++){var ch=t[i];
+  if(q){if(ch==='"'){if(t[i+1]==='"'){cur+='"';i++;}else q=false;}else cur+=ch;}
+  else if(ch==='"')q=true;else if(ch===','){row.push(cur);cur='';}else if(ch==='\n'){row.push(cur);out.push(row);row=[];cur='';}else if(ch!=='\r')cur+=ch;}
+  if(cur||row.length){row.push(cur);out.push(row);}
+  var h=out.shift()||[];return out.filter(function(r){return r.length>1;}).map(function(r){var o={};h.forEach(function(k,i){o[k.replace(/^﻿/,'')]=r[i]||'';});return o;});}
+$('files').onchange=function(){Array.prototype.forEach.call(this.files,function(f){
+  var rd=new FileReader();
+  if(/\.csv$/i.test(f.name)){rd.onload=function(){rows=parseCSV(rd.result);var p=$('pick');p.innerHTML='<option value="">—</option>';
+      rows.forEach(function(r,i){var o=document.createElement('option');o.value=i;o.textContent=r['出口']+' ／ '+r['ファイル名']+(r['方角']?'（今：'+r['方角']+'）':'');p.appendChild(o);});};rd.readAsText(f);}
+  else if(/\.b64$/i.test(f.name)){rd.onload=function(){var n=f.name.replace(/\.b64$/,'');imgs[n]='data:image/jpeg;base64,'+rd.result.replace(/\s+/g,'');addImg(imgs[n],n);};rd.readAsText(f);}
+  else{rd.onload=function(){imgs[f.name]=rd.result;addImg(rd.result,f.name);};rd.readAsDataURL(f);}
+});};
+$('addUrl').onclick=function(){var u=$('url').value.trim();if(u)addImg(u,u);};
+$('pick').onchange=function(){var r=rows[this.value];if(!r)return;$('name').value=r['出口'];$('mark').value=r['目印']||'';
+  $('bld').checked=!!(r['ビル一体型']&&r['ビル一体型']!=='0');$('photos').innerHTML='';
+  var base=(r['ファイル名']||'').replace(/-(ground|sign)\.jpg$/,'');
+  Object.keys(imgs).forEach(function(n){if(base&&n.indexOf(base+'-')===0)addImg(imgs[n],n);});
+  if(r['写真URL'])r['写真URL'].split(/\s*[;／]\s*/).forEach(function(u){if(/^https:\/\//.test(u))addImg(u,u);});
+  showKnown();};
+$('copy').onclick=function(){navigator.clipboard&&navigator.clipboard.writeText($('csv').textContent);this.textContent='コピーした';var b=this;setTimeout(function(){b.textContent='1行をコピー';},1500);};
+calc();
+})();
+</script>
+</body>
+</html>
