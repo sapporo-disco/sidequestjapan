@@ -1,82 +1,32 @@
 [
 {
-"name": "xit-stream-0.55-before.png",
-"url": "/ja/underground-real/?from=sapporo&to=stream&xs=0.55&xfix=0",
+"name": "bld2-east-after.png",
+"url": "/ja/underground-real/?fxTime=12&pol=1.15&tx=600&tz=-300&dist=750&az=0.184",
 "waitMs": 16000
 },
 {
-"name": "xit-stream-0.55-after.png",
-"url": "/ja/underground-real/?from=sapporo&to=stream&xs=0.55",
+"name": "bld2-east-before.png",
+"url": "/ja/underground-real/?fxTime=12&pol=1.15&tx=600&tz=-300&dist=750&az=0.184&paint=0",
 "waitMs": 16000
 },
 {
-"name": "xit-stream-0.75-before.png",
-"url": "/ja/underground-real/?from=sapporo&to=stream&xs=0.75&xfix=0",
+"name": "bld2-west-after.png",
+"url": "/ja/underground-real/?fxTime=12&pol=1.15&tx=-600&tz=0&dist=650&az=0.184",
 "waitMs": 16000
 },
 {
-"name": "xit-stream-0.75-after.png",
-"url": "/ja/underground-real/?from=sapporo&to=stream&xs=0.75",
+"name": "bld2-west-before.png",
+"url": "/ja/underground-real/?fxTime=12&pol=1.15&tx=-600&tz=0&dist=650&az=0.184&paint=0",
 "waitMs": 16000
 },
 {
-"name": "xit-stream-0.9-before.png",
-"url": "/ja/underground-real/?from=sapporo&to=stream&xs=0.9&xfix=0",
+"name": "bld2-sosei-after.png",
+"url": "/ja/underground-real/?fxTime=12&pol=1.15&tx=200&tz=-450&dist=500&az=0.184",
 "waitMs": 16000
 },
 {
-"name": "xit-stream-0.9-after.png",
-"url": "/ja/underground-real/?from=sapporo&to=stream&xs=0.9",
-"waitMs": 16000
-},
-{
-"name": "xit-stream-1-before.png",
-"url": "/ja/underground-real/?from=sapporo&to=stream&xs=1&xfix=0",
-"waitMs": 16000
-},
-{
-"name": "xit-stream-1-after.png",
-"url": "/ja/underground-real/?from=sapporo&to=stream&xs=1",
-"waitMs": 16000
-},
-{
-"name": "xit-monterey-0.55-before.png",
-"url": "/ja/underground-real/?from=odori&to=monterey&xs=0.55&xfix=0",
-"waitMs": 16000
-},
-{
-"name": "xit-monterey-0.55-after.png",
-"url": "/ja/underground-real/?from=odori&to=monterey&xs=0.55",
-"waitMs": 16000
-},
-{
-"name": "xit-monterey-0.75-before.png",
-"url": "/ja/underground-real/?from=odori&to=monterey&xs=0.75&xfix=0",
-"waitMs": 16000
-},
-{
-"name": "xit-monterey-0.75-after.png",
-"url": "/ja/underground-real/?from=odori&to=monterey&xs=0.75",
-"waitMs": 16000
-},
-{
-"name": "xit-monterey-0.9-before.png",
-"url": "/ja/underground-real/?from=odori&to=monterey&xs=0.9&xfix=0",
-"waitMs": 16000
-},
-{
-"name": "xit-monterey-0.9-after.png",
-"url": "/ja/underground-real/?from=odori&to=monterey&xs=0.9",
-"waitMs": 16000
-},
-{
-"name": "xit-monterey-1-before.png",
-"url": "/ja/underground-real/?from=odori&to=monterey&xs=1&xfix=0",
-"waitMs": 16000
-},
-{
-"name": "xit-monterey-1-after.png",
-"url": "/ja/underground-real/?from=odori&to=monterey&xs=1",
+"name": "bld2-sosei-before.png",
+"url": "/ja/underground-real/?fxTime=12&pol=1.15&tx=200&tz=-450&dist=500&az=0.184&paint=0",
 "waitMs": 16000
 }
 ]
