@@ -1,0 +1,430 @@
+{
+  "id": "05-sapporo-station-1f",
+  "title": "JR札幌駅 1階見取り図データ（概略）",
+  "floor": "1F",
+  "created": "2026-12-15",
+  "coordinate_system": {
+    "type": "normalized_schematic_not_surveyed",
+    "x": "0=西端, 1000=東端",
+    "y": "0=北端, 1000=南端（画面座標）",
+    "warning": "実測・公式図面のトレースではない。相対位置を示す概略座標。寸法・壁・柱・工事仮囲いは未確認。"
+  },
+  "orientation": {
+    "north": "上",
+    "tracks": "東西方向、高架ホームは1階の上",
+    "south_exit_side": "下（大丸・ステラプレイス・南口広場）",
+    "north_exit_side": "上（北口広場）"
+  },
+  "official_floor_guide_urls": [
+    {
+      "name": "札幌ステラプレイス公式（ドメインは検索結果本文で確認、フロアガイド個別ページURLは未確認）",
+      "url": "https://www.stellarplace.net/",
+      "status": "partially_verified_domain_only"
+    },
+    {
+      "name": "JR北海道 妙夢位置の公式プレスリリース（西コンコース「妙夢」前）",
+      "url": "https://www.jrhokkaido.co.jp/press/2014/140826-1.pdf",
+      "status": "verified_from_search_result"
+    },
+    {
+      "name": "JR北海道 札幌駅構内図・JRタワー/アピア公式フロアガイド個別ページ",
+      "url": null,
+      "status": "UNVERIFIED - 検索で公式個別ページURLを確定できなかったため推測URLを載せない"
+    }
+  ],
+  "reference_urls_non_official": [
+    "https://www.sapporostation.com/sapporo-station-layout-and-facilities/",
+    "https://www.sapporostation.com/stellar-place-sapporo/",
+    "https://www.sapporostation.com/apia-underground-shopping-center/",
+    "https://ja.wikipedia.org/wiki/%E6%9C%AD%E5%B9%8C%E9%A7%85"
+  ],
+  "zones": [
+    {
+      "id": "tracks_above",
+      "name_ja": "高架ホーム・線路（1階の上、参考）",
+      "type": "reference",
+      "bbox_norm": {
+        "x": 40,
+        "y": 60,
+        "w": 920,
+        "h": 230
+      },
+      "center_norm": {
+        "x": 500,
+        "y": 175
+      },
+      "confidence": "medium",
+      "note": "東西方向。1番線廃止・2-11番線等の現況は工事で変動しうるため本データでは区画化しない",
+      "tenants_examples_unverified_current": []
+    },
+    {
+      "id": "north_exit",
+      "name_ja": "北口・北口広場",
+      "type": "exit",
+      "bbox_norm": {
+        "x": 300,
+        "y": 0,
+        "w": 380,
+        "h": 70
+      },
+      "center_norm": {
+        "x": 490,
+        "y": 35
+      },
+      "confidence": "medium",
+      "note": "北側出口。西/東コンコースから北へ",
+      "tenants_examples_unverified_current": []
+    },
+    {
+      "id": "west_concourse",
+      "name_ja": "西コンコース（ウエストアベニュー）",
+      "type": "concourse",
+      "bbox_norm": {
+        "x": 270,
+        "y": 60,
+        "w": 130,
+        "h": 760
+      },
+      "center_norm": {
+        "x": 335,
+        "y": 440
+      },
+      "confidence": "medium",
+      "note": "南北通路。南で大丸側・妙夢・南口へ。地下はアピアWEST/南北線方面",
+      "tenants_examples_unverified_current": []
+    },
+    {
+      "id": "east_concourse",
+      "name_ja": "東コンコース（イーストアベニュー）",
+      "type": "concourse",
+      "bbox_norm": {
+        "x": 640,
+        "y": 60,
+        "w": 120,
+        "h": 760
+      },
+      "center_norm": {
+        "x": 700,
+        "y": 440
+      },
+      "confidence": "medium",
+      "note": "南北通路。東側がステラプレイスEAST（東モール）、地下は東豊線方面",
+      "tenants_examples_unverified_current": []
+    },
+    {
+      "id": "west_gate",
+      "name_ja": "西改札口",
+      "type": "ticket_gate",
+      "bbox_norm": {
+        "x": 300,
+        "y": 300,
+        "w": 100,
+        "h": 90
+      },
+      "center_norm": {
+        "x": 350,
+        "y": 345
+      },
+      "confidence": "medium",
+      "note": "西コンコース側改札。正確な改札機列・工事移設は未確認",
+      "tenants_examples_unverified_current": []
+    },
+    {
+      "id": "east_gate",
+      "name_ja": "東改札口",
+      "type": "ticket_gate",
+      "bbox_norm": {
+        "x": 650,
+        "y": 300,
+        "w": 100,
+        "h": 90
+      },
+      "center_norm": {
+        "x": 700,
+        "y": 345
+      },
+      "confidence": "medium",
+      "note": "東コンコース側改札。正確な改札機列・工事移設は未確認",
+      "tenants_examples_unverified_current": []
+    },
+    {
+      "id": "paid_concourse",
+      "name_ja": "改札内コンコース（東西連絡・ホーム階段）",
+      "type": "paid_area",
+      "bbox_norm": {
+        "x": 400,
+        "y": 250,
+        "w": 240,
+        "h": 180
+      },
+      "center_norm": {
+        "x": 520,
+        "y": 340
+      },
+      "confidence": "low",
+      "note": "西・東改札の間、ホームへ上がる階段群。階段位置は未確認のため一括区画",
+      "tenants_examples_unverified_current": []
+    },
+    {
+      "id": "daimaru_1f",
+      "name_ja": "大丸札幌店 1F区画（南西）",
+      "type": "retail_block",
+      "bbox_norm": {
+        "x": 40,
+        "y": 430,
+        "w": 230,
+        "h": 390
+      },
+      "center_norm": {
+        "x": 155,
+        "y": 625
+      },
+      "confidence": "medium",
+      "note": "駅南西。個別店舗区画は未確認",
+      "tenants_examples_unverified_current": [
+        "化粧品等（詳細未確認）"
+      ]
+    },
+    {
+      "id": "stellar_center_1f",
+      "name_ja": "札幌ステラプレイス CENTER 1F（中央モール）",
+      "type": "retail_block",
+      "bbox_norm": {
+        "x": 400,
+        "y": 430,
+        "w": 240,
+        "h": 390
+      },
+      "center_norm": {
+        "x": 520,
+        "y": 625
+      },
+      "confidence": "medium",
+      "note": "西・東コンコースの間。個別区画境界は未確認",
+      "tenants_examples_unverified_current": [
+        "北海道四季マルシェ",
+        "スターバックスコーヒー",
+        "ロクシタン",
+        "トゥモローランド",
+        "青山フラワーマーケット"
+      ]
+    },
+    {
+      "id": "stellar_east_1f",
+      "name_ja": "札幌ステラプレイス EAST 1F（東モール）",
+      "type": "retail_block",
+      "bbox_norm": {
+        "x": 760,
+        "y": 430,
+        "w": 220,
+        "h": 390
+      },
+      "center_norm": {
+        "x": 870,
+        "y": 625
+      },
+      "confidence": "medium",
+      "note": "東コンコースより東。『東モール』はEAST区画の通称として扱う。正式呼称かは未確認",
+      "tenants_examples_unverified_current": [
+        "エノテカ",
+        "PAUL",
+        "Francfranc",
+        "AINZ&TULPE"
+      ]
+    },
+    {
+      "id": "south_exit",
+      "name_ja": "南口・南口広場",
+      "type": "exit",
+      "bbox_norm": {
+        "x": 270,
+        "y": 820,
+        "w": 490,
+        "h": 180
+      },
+      "center_norm": {
+        "x": 515,
+        "y": 910
+      },
+      "confidence": "medium",
+      "note": "大丸/CENTER/EAST南側の広場・駅前通り側。タクシー等詳細未確認",
+      "tenants_examples_unverified_current": []
+    },
+    {
+      "id": "myomu",
+      "name_ja": "妙夢（白い大理石彫刻）",
+      "type": "landmark",
+      "bbox_norm": {
+        "x": 285,
+        "y": 700,
+        "w": 90,
+        "h": 90
+      },
+      "center_norm": {
+        "x": 330,
+        "y": 745
+      },
+      "confidence": "medium",
+      "note": "JR北海道公式資料で『南口JRタワー内 西コンコース「妙夢」前』。大丸寄り西コンコース南側。正確座標未確認",
+      "tenants_examples_unverified_current": []
+    },
+    {
+      "id": "apia_entrance_west",
+      "name_ja": "アピア入口エスカレーター（西側・南口広場/西コンコース寄り）",
+      "type": "vertical_circulation",
+      "bbox_norm": {
+        "x": 330,
+        "y": 800,
+        "w": 80,
+        "h": 90
+      },
+      "center_norm": {
+        "x": 370,
+        "y": 845
+      },
+      "confidence": "low",
+      "note": "B1アピアWEST/南北線方面へ降りる想定。基数・向き・正確位置は未確認、現地/公式図で要確認",
+      "tenants_examples_unverified_current": []
+    },
+    {
+      "id": "apia_entrance_center",
+      "name_ja": "アピア入口エスカレーター（中央・南口広場下）",
+      "type": "vertical_circulation",
+      "bbox_norm": {
+        "x": 500,
+        "y": 830,
+        "w": 90,
+        "h": 90
+      },
+      "center_norm": {
+        "x": 545,
+        "y": 875
+      },
+      "confidence": "low",
+      "note": "B1アピアCENTERへ。ガラス吹抜け周辺の想定位置。正確位置は未確認",
+      "tenants_examples_unverified_current": []
+    },
+    {
+      "id": "apia_entrance_east",
+      "name_ja": "アピア/東豊線方面入口（東側）",
+      "type": "vertical_circulation",
+      "bbox_norm": {
+        "x": 660,
+        "y": 800,
+        "w": 80,
+        "h": 90
+      },
+      "center_norm": {
+        "x": 700,
+        "y": 845
+      },
+      "confidence": "low",
+      "note": "東コンコース南端から地下東豊線方面。アピア直結範囲は未確認",
+      "tenants_examples_unverified_current": []
+    },
+    {
+      "id": "station_shops_west",
+      "name_ja": "駅店舗・案内・券売機等（西改札周辺）",
+      "type": "retail_service",
+      "bbox_norm": {
+        "x": 180,
+        "y": 300,
+        "w": 90,
+        "h": 180
+      },
+      "center_norm": {
+        "x": 225,
+        "y": 390
+      },
+      "confidence": "low",
+      "note": "みどりの窓口・観光案内・キオスク等の集約。個別位置未確認",
+      "tenants_examples_unverified_current": []
+    },
+    {
+      "id": "station_shops_east",
+      "name_ja": "駅店舗・券売機等（東改札周辺）",
+      "type": "retail_service",
+      "bbox_norm": {
+        "x": 760,
+        "y": 300,
+        "w": 110,
+        "h": 180
+      },
+      "center_norm": {
+        "x": 815,
+        "y": 390
+      },
+      "confidence": "low",
+      "note": "個別位置未確認",
+      "tenants_examples_unverified_current": []
+    },
+    {
+      "id": "hotel_tower_east",
+      "name_ja": "JRタワー東棟・ホテル入口方面（参考）",
+      "type": "reference",
+      "bbox_norm": {
+        "x": 800,
+        "y": 180,
+        "w": 160,
+        "h": 240
+      },
+      "center_norm": {
+        "x": 880,
+        "y": 300
+      },
+      "confidence": "low",
+      "note": "東側高層棟下部。1F入口正確位置未確認",
+      "tenants_examples_unverified_current": []
+    }
+  ],
+  "routes": [
+    {
+      "from": "west_gate",
+      "to": "south_exit",
+      "via": [
+        "west_concourse",
+        "myomu"
+      ],
+      "note": "西改札→南へ→妙夢→南口"
+    },
+    {
+      "from": "east_gate",
+      "to": "south_exit",
+      "via": [
+        "east_concourse"
+      ],
+      "note": "東改札→南へ→南口/EAST"
+    },
+    {
+      "from": "west_gate",
+      "to": "north_exit",
+      "via": [
+        "west_concourse"
+      ],
+      "note": "北口へ"
+    },
+    {
+      "from": "east_gate",
+      "to": "north_exit",
+      "via": [
+        "east_concourse"
+      ],
+      "note": "北口へ"
+    },
+    {
+      "from": "south_exit",
+      "to": "apia_entrance_center",
+      "via": [],
+      "note": "南口広場からB1アピアへ（要現地確認）"
+    }
+  ],
+  "unverified": [
+    "全座標は概略（正規化1000x1000）で実測ではない",
+    "公式フロアガイド個別ページURL（JR北海道構内図/アピア/ステラプレイス）は検索で確定できず未確認。推測URLは載せていない",
+    "アピア入口エスカレーターの正確な基数・位置・上下方向",
+    "店舗区画の境界・現テナント（入替あり）",
+    "北海道新幹線工事による仮囲い・改札/通路の移設・通行止め（2026-12-15時点の現況未確認）",
+    "『東モール』が公式呼称か（本データではステラプレイスEAST 1Fとして扱う）",
+    "西口/東口という呼称（本データでは西改札/東改札＋西/東コンコースとして解釈。南口/北口が主要な屋外出口）"
+  ]
+}
