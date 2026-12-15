@@ -1,0 +1,352 @@
+[
+ {
+  "id": "odori-sta-odori-station01",
+  "stair_side": "",
+  "stair_basis_ja": "図で不明。公式構内図p.1 B1では1番は黄色の出口番号アイコン（凡例2「出口」）のみで、地上への階段の向きを示す絵が描かれていない。図全体にも北矢印・方位記号なし。避難経路図も同様。",
+  "stair_source_url": "https://www.city.sapporo.jp/documents/23641/oodooriekikounaizu355.pdf",
+  "stair_page": 1,
+  "elevator": "",
+  "escalator": "",
+  "ev_es_basis_ja": "構内図p.1 B1で1番付近にエレベーター記号＋「地上」表示なし、エスカレーター記号もなし。ただし模式図に記号が無いことは「無い」ことの証明にならないため、EV・ESとも空欄（図で不明）。"
+ },
+ {
+  "id": "odori-sta-odori-station02",
+  "stair_side": "",
+  "stair_basis_ja": "図で不明。公式構内図p.1 B1に2番の階段の絵自体は描かれているが、図は立体模式図で北矢印・方位記号がなく投影方向の方位表示もないため、上り切った時の方角（北/東/南/西）は図だけでは確定できない。避難経路図も同様に方位記号なし。",
+  "stair_source_url": "https://www.city.sapporo.jp/documents/23641/oodooriekikounaizu355.pdf",
+  "stair_page": 1,
+  "elevator": "",
+  "escalator": "",
+  "ev_es_basis_ja": "構内図p.1 B1で2番付近にエレベーター記号＋「地上」表示なし、エスカレーター記号もなし。ただし模式図に記号が無いことは「無い」ことの証明にならないため、EV・ESとも空欄（図で不明）。"
+ },
+ {
+  "id": "odori-sta-odori-station03",
+  "stair_side": "",
+  "stair_basis_ja": "図で不明。公式構内図p.1 B1では3番は黄色の出口番号アイコン（凡例2「出口」）のみで、地上への階段の向きを示す絵が描かれていない。図全体にも北矢印・方位記号なし。避難経路図も同様。",
+  "stair_source_url": "https://www.city.sapporo.jp/documents/23641/oodooriekikounaizu355.pdf",
+  "stair_page": 1,
+  "elevator": "",
+  "escalator": "",
+  "ev_es_basis_ja": "構内図p.1 B1で3番付近にエレベーター記号＋「地上」表示なし、エスカレーター記号もなし。ただし模式図に記号が無いことは「無い」ことの証明にならないため、EV・ESとも空欄（図で不明）。"
+ },
+ {
+  "id": "odori-sta-odori-station04",
+  "stair_side": "",
+  "stair_basis_ja": "図で不明。公式構内図p.1 B1に4番の階段の絵自体は描かれているが、図は立体模式図で北矢印・方位記号がなく投影方向の方位表示もないため、上り切った時の方角（北/東/南/西）は図だけでは確定できない。避難経路図も同様に方位記号なし。",
+  "stair_source_url": "https://www.city.sapporo.jp/documents/23641/oodooriekikounaizu355.pdf",
+  "stair_page": 1,
+  "elevator": "",
+  "escalator": "",
+  "ev_es_basis_ja": "構内図p.1 B1で4番付近にエレベーター記号＋「地上」表示なし、エスカレーター記号もなし。ただし模式図に記号が無いことは「無い」ことの証明にならないため、EV・ESとも空欄（図で不明）。"
+ },
+ {
+  "id": "odori-sta-odori-station05",
+  "stair_side": "",
+  "stair_basis_ja": "図で不明。公式構内図p.1 B1に5番の階段の絵自体は描かれているが、図は立体模式図で北矢印・方位記号がなく投影方向の方位表示もないため、上り切った時の方角（北/東/南/西）は図だけでは確定できない。避難経路図も同様に方位記号なし。",
+  "stair_source_url": "https://www.city.sapporo.jp/documents/23641/oodooriekikounaizu355.pdf",
+  "stair_page": 1,
+  "elevator": "",
+  "escalator": "",
+  "ev_es_basis_ja": "構内図p.1 B1で5番付近にエレベーター記号＋「地上」表示なし、エスカレーター記号もなし。ただし模式図に記号が無いことは「無い」ことの証明にならないため、EV・ESとも空欄（図で不明）。"
+ },
+ {
+  "id": "odori-sta-odori-station06",
+  "stair_side": "",
+  "stair_basis_ja": "図で不明。公式構内図p.1 B1に6番の階段の絵自体は描かれているが、図は立体模式図で北矢印・方位記号がなく投影方向の方位表示もないため、上り切った時の方角（北/東/南/西）は図だけでは確定できない。避難経路図も同様に方位記号なし。",
+  "stair_source_url": "https://www.city.sapporo.jp/documents/23641/oodooriekikounaizu355.pdf",
+  "stair_page": 1,
+  "elevator": "",
+  "escalator": "",
+  "ev_es_basis_ja": "構内図p.1 B1で6番付近にエレベーター記号＋「地上」表示なし、エスカレーター記号もなし。ただし模式図に記号が無いことは「無い」ことの証明にならないため、EV・ESとも空欄（図で不明）。"
+ },
+ {
+  "id": "odori-sta-odori-station07",
+  "stair_side": "",
+  "stair_basis_ja": "図で不明。公式構内図p.1 B1では7番は黄色の出口番号アイコン（凡例2「出口」）のみで、地上への階段の向きを示す絵が描かれていない。図全体にも北矢印・方位記号なし。避難経路図も同様。",
+  "stair_source_url": "https://www.city.sapporo.jp/documents/23641/oodooriekikounaizu355.pdf",
+  "stair_page": 1,
+  "elevator": "",
+  "escalator": "",
+  "ev_es_basis_ja": "構内図p.1 B1で7番付近にエレベーター記号＋「地上」表示なし、エスカレーター記号もなし。ただし模式図に記号が無いことは「無い」ことの証明にならないため、EV・ESとも空欄（図で不明）。"
+ },
+ {
+  "id": "odori-sta-odori-station08",
+  "stair_side": "",
+  "stair_basis_ja": "図で不明。公式構内図p.1 B1では8番は黄色の出口番号アイコン（凡例2「出口」）のみで、地上への階段の向きを示す絵が描かれていない。図全体にも北矢印・方位記号なし。避難経路図も同様。",
+  "stair_source_url": "https://www.city.sapporo.jp/documents/23641/oodooriekikounaizu355.pdf",
+  "stair_page": 1,
+  "elevator": "yes",
+  "escalator": "",
+  "ev_es_basis_ja": "構内図p.1 B1で8番アイコン直下に凡例のエレベーター記号＋「地上」表示。地上行きEVありと図で確認。エスカレーター記号は8番付近になし（無いことの証明にはならないためESは空欄）。"
+ },
+ {
+  "id": "odori-sta-odori-station09",
+  "stair_side": "",
+  "stair_basis_ja": "図で不明。公式構内図p.1 B1では9番は黄色の出口番号アイコン（凡例2「出口」）のみで、地上への階段の向きを示す絵が描かれていない。図全体にも北矢印・方位記号なし。避難経路図も同様。",
+  "stair_source_url": "https://www.city.sapporo.jp/documents/23641/oodooriekikounaizu355.pdf",
+  "stair_page": 1,
+  "elevator": "",
+  "escalator": "",
+  "ev_es_basis_ja": "構内図p.1 B1で9番付近にエレベーター記号＋「地上」表示なし、エスカレーター記号もなし。ただし模式図に記号が無いことは「無い」ことの証明にならないため、EV・ESとも空欄（図で不明）。"
+ },
+ {
+  "id": "odori-sta-odori-station10",
+  "stair_side": "",
+  "stair_basis_ja": "図で不明。公式構内図p.1 B1では10番は黄色の出口番号アイコン（凡例2「出口」）のみで、地上への階段の向きを示す絵が描かれていない。図全体にも北矢印・方位記号なし。避難経路図も同様。",
+  "stair_source_url": "https://www.city.sapporo.jp/documents/23641/oodooriekikounaizu355.pdf",
+  "stair_page": 1,
+  "elevator": "",
+  "escalator": "",
+  "ev_es_basis_ja": "構内図p.1 B1で10番付近にエレベーター記号＋「地上」表示なし、エスカレーター記号もなし。ただし模式図に記号が無いことは「無い」ことの証明にならないため、EV・ESとも空欄（図で不明）。"
+ },
+ {
+  "id": "odori-sta-odori-station11",
+  "stair_side": "",
+  "stair_basis_ja": "図で不明。公式構内図p.1 B1では11番は黄色の出口番号アイコン（凡例2「出口」）のみで、地上への階段の向きを示す絵が描かれていない。図全体にも北矢印・方位記号なし。避難経路図も同様。",
+  "stair_source_url": "https://www.city.sapporo.jp/documents/23641/oodooriekikounaizu355.pdf",
+  "stair_page": 1,
+  "elevator": "",
+  "escalator": "",
+  "ev_es_basis_ja": "構内図p.1 B1で11番付近にエレベーター記号＋「地上」表示なし、エスカレーター記号もなし。ただし模式図に記号が無いことは「無い」ことの証明にならないため、EV・ESとも空欄（図で不明）。"
+ },
+ {
+  "id": "odori-sta-odori-station12",
+  "stair_side": "",
+  "stair_basis_ja": "図で不明。公式構内図p.1 B1に12番の階段の絵自体は描かれているが、図は立体模式図で北矢印・方位記号がなく投影方向の方位表示もないため、上り切った時の方角（北/東/南/西）は図だけでは確定できない。避難経路図も同様に方位記号なし。",
+  "stair_source_url": "https://www.city.sapporo.jp/documents/23641/oodooriekikounaizu355.pdf",
+  "stair_page": 1,
+  "elevator": "",
+  "escalator": "",
+  "ev_es_basis_ja": "構内図p.1 B1で12番付近にエレベーター記号＋「地上」表示なし、エスカレーター記号もなし。ただし模式図に記号が無いことは「無い」ことの証明にならないため、EV・ESとも空欄（図で不明）。"
+ },
+ {
+  "id": "odori-sta-odori-station13",
+  "stair_side": "",
+  "stair_basis_ja": "図で不明。公式構内図p.1 B1に13番の階段の絵自体は描かれているが、図は立体模式図で北矢印・方位記号がなく投影方向の方位表示もないため、上り切った時の方角（北/東/南/西）は図だけでは確定できない。避難経路図も同様に方位記号なし。",
+  "stair_source_url": "https://www.city.sapporo.jp/documents/23641/oodooriekikounaizu355.pdf",
+  "stair_page": 1,
+  "elevator": "",
+  "escalator": "",
+  "ev_es_basis_ja": "構内図p.1 B1で13番付近にエレベーター記号＋「地上」表示なし、エスカレーター記号もなし。ただし模式図に記号が無いことは「無い」ことの証明にならないため、EV・ESとも空欄（図で不明）。"
+ },
+ {
+  "id": "odori-sta-odori-station14",
+  "stair_side": "",
+  "stair_basis_ja": "図で不明。公式構内図p.1 B1では14/14B番は黄色の出口番号アイコン（凡例2「出口」）のみで、地上への階段の向きを示す絵が描かれていない。図全体にも北矢印・方位記号なし。避難経路図も同様。",
+  "stair_source_url": "https://www.city.sapporo.jp/documents/23641/oodooriekikounaizu355.pdf",
+  "stair_page": 1,
+  "elevator": "yes",
+  "escalator": "",
+  "ev_es_basis_ja": "構内図p.1 B1で14番左と14B番右の双方にエレベーター記号＋「地上」表示。地上行きEVありと図で確認。ES記号は付近になし（ESは空欄）。"
+ },
+ {
+  "id": "odori-sta-odori-station15",
+  "stair_side": "",
+  "stair_basis_ja": "図で不明。公式構内図p.1 B1では15番は黄色の出口番号アイコン（凡例2「出口」）のみで、地上への階段の向きを示す絵が描かれていない。図全体にも北矢印・方位記号なし。避難経路図も同様。",
+  "stair_source_url": "https://www.city.sapporo.jp/documents/23641/oodooriekikounaizu355.pdf",
+  "stair_page": 1,
+  "elevator": "",
+  "escalator": "",
+  "ev_es_basis_ja": "構内図p.1 B1で15番付近にエレベーター記号＋「地上」表示なし、エスカレーター記号もなし。ただし模式図に記号が無いことは「無い」ことの証明にならないため、EV・ESとも空欄（図で不明）。"
+ },
+ {
+  "id": "odori-sta-odori-station16",
+  "stair_side": "",
+  "stair_basis_ja": "図で不明。公式構内図p.1 B1では16番は黄色の出口番号アイコン（凡例2「出口」）のみで、地上への階段の向きを示す絵が描かれていない。図全体にも北矢印・方位記号なし。避難経路図も同様。",
+  "stair_source_url": "https://www.city.sapporo.jp/documents/23641/oodooriekikounaizu355.pdf",
+  "stair_page": 1,
+  "elevator": "",
+  "escalator": "",
+  "ev_es_basis_ja": "構内図p.1 B1で16番付近にエレベーター記号＋「地上」表示なし、エスカレーター記号もなし。ただし模式図に記号が無いことは「無い」ことの証明にならないため、EV・ESとも空欄（図で不明）。"
+ },
+ {
+  "id": "odori-sta-odori-station17",
+  "stair_side": "",
+  "stair_basis_ja": "図で不明。公式構内図p.1 B1に17番の階段の絵自体は描かれているが、図は立体模式図で北矢印・方位記号がなく投影方向の方位表示もないため、上り切った時の方角（北/東/南/西）は図だけでは確定できない。避難経路図も同様に方位記号なし。",
+  "stair_source_url": "https://www.city.sapporo.jp/documents/23641/oodooriekikounaizu355.pdf",
+  "stair_page": 1,
+  "elevator": "",
+  "escalator": "",
+  "ev_es_basis_ja": "構内図p.1 B1で17番付近にエレベーター記号＋「地上」表示なし、エスカレーター記号もなし。ただし模式図に記号が無いことは「無い」ことの証明にならないため、EV・ESとも空欄（図で不明）。"
+ },
+ {
+  "id": "odori-sta-odori-station18",
+  "stair_side": "",
+  "stair_basis_ja": "図で不明。公式構内図p.1 B1では18番は黄色の出口番号アイコン（凡例2「出口」）のみで、地上への階段の向きを示す絵が描かれていない。図全体にも北矢印・方位記号なし。避難経路図も同様。",
+  "stair_source_url": "https://www.city.sapporo.jp/documents/23641/oodooriekikounaizu355.pdf",
+  "stair_page": 1,
+  "elevator": "yes",
+  "escalator": "",
+  "ev_es_basis_ja": "構内図p.1 B1で18番左にエレベーター記号＋「地上」表示とEVシャフトの絵。地上行きEVありと図で確認。ES記号は付近になし（ESは空欄）。"
+ },
+ {
+  "id": "odori-sta-odori-station19",
+  "stair_side": "",
+  "stair_basis_ja": "図で不明。公式構内図p.1 B1では19番は黄色の出口番号アイコン（凡例2「出口」）のみで、地上への階段の向きを示す絵が描かれていない。図全体にも北矢印・方位記号なし。避難経路図も同様。",
+  "stair_source_url": "https://www.city.sapporo.jp/documents/23641/oodooriekikounaizu355.pdf",
+  "stair_page": 1,
+  "elevator": "",
+  "escalator": "",
+  "ev_es_basis_ja": "構内図p.1 B1で19番付近にエレベーター記号＋「地上」表示なし、エスカレーター記号もなし。ただし模式図に記号が無いことは「無い」ことの証明にならないため、EV・ESとも空欄（図で不明）。"
+ },
+ {
+  "id": "odori-sta-odori-station20",
+  "stair_side": "",
+  "stair_basis_ja": "図で不明。公式構内図p.1 B1に20番の階段の絵自体は描かれているが、図は立体模式図で北矢印・方位記号がなく投影方向の方位表示もないため、上り切った時の方角（北/東/南/西）は図だけでは確定できない。避難経路図も同様に方位記号なし。",
+  "stair_source_url": "https://www.city.sapporo.jp/documents/23641/oodooriekikounaizu355.pdf",
+  "stair_page": 1,
+  "elevator": "",
+  "escalator": "",
+  "ev_es_basis_ja": "構内図p.1 B1で20番付近にエレベーター記号＋「地上」表示なし、エスカレーター記号もなし。ただし模式図に記号が無いことは「無い」ことの証明にならないため、EV・ESとも空欄（図で不明）。"
+ },
+ {
+  "id": "odori-sta-odori-station22",
+  "stair_side": "",
+  "stair_basis_ja": "図で不明。公式構内図p.1 B1では22番は黄色の出口番号アイコン（凡例2「出口」）のみで、地上への階段の向きを示す絵が描かれていない。図全体にも北矢印・方位記号なし。避難経路図も同様。",
+  "stair_source_url": "https://www.city.sapporo.jp/documents/23641/oodooriekikounaizu355.pdf",
+  "stair_page": 1,
+  "elevator": "",
+  "escalator": "",
+  "ev_es_basis_ja": "構内図p.1 B1で22番付近にエレベーター記号＋「地上」表示なし、エスカレーター記号もなし。ただし模式図に記号が無いことは「無い」ことの証明にならないため、EV・ESとも空欄（図で不明）。"
+ },
+ {
+  "id": "odori-sta-odori-station23",
+  "stair_side": "",
+  "stair_basis_ja": "図で不明。公式構内図p.1 B1に23番の階段の絵自体は描かれているが、図は立体模式図で北矢印・方位記号がなく投影方向の方位表示もないため、上り切った時の方角（北/東/南/西）は図だけでは確定できない。避難経路図も同様に方位記号なし。",
+  "stair_source_url": "https://www.city.sapporo.jp/documents/23641/oodooriekikounaizu355.pdf",
+  "stair_page": 1,
+  "elevator": "",
+  "escalator": "",
+  "ev_es_basis_ja": "構内図p.1 B1で23番付近にエレベーター記号＋「地上」表示なし、エスカレーター記号もなし。ただし模式図に記号が無いことは「無い」ことの証明にならないため、EV・ESとも空欄（図で不明）。"
+ },
+ {
+  "id": "odori-sta-odori-station24",
+  "stair_side": "",
+  "stair_basis_ja": "図で不明。公式構内図p.1 B1では24番は黄色の出口番号アイコン（凡例2「出口」）のみで、地上への階段の向きを示す絵が描かれていない。図全体にも北矢印・方位記号なし。避難経路図も同様。",
+  "stair_source_url": "https://www.city.sapporo.jp/documents/23641/oodooriekikounaizu355.pdf",
+  "stair_page": 1,
+  "elevator": "",
+  "escalator": "",
+  "ev_es_basis_ja": "構内図p.1 B1で24番付近にエレベーター記号＋「地上」表示なし、エスカレーター記号もなし。ただし模式図に記号が無いことは「無い」ことの証明にならないため、EV・ESとも空欄（図で不明）。"
+ },
+ {
+  "id": "odori-sta-odori-station25",
+  "stair_side": "",
+  "stair_basis_ja": "図で不明。公式構内図p.1 B1では25番は黄色の出口番号アイコン（凡例2「出口」）のみで、地上への階段の向きを示す絵が描かれていない。図全体にも北矢印・方位記号なし。避難経路図も同様。",
+  "stair_source_url": "https://www.city.sapporo.jp/documents/23641/oodooriekikounaizu355.pdf",
+  "stair_page": 1,
+  "elevator": "",
+  "escalator": "",
+  "ev_es_basis_ja": "構内図p.1 B1で25番付近にエレベーター記号＋「地上」表示なし、エスカレーター記号もなし。ただし模式図に記号が無いことは「無い」ことの証明にならないため、EV・ESとも空欄（図で不明）。"
+ },
+ {
+  "id": "odori-sta-odori-station26",
+  "stair_side": "",
+  "stair_basis_ja": "図で不明。公式構内図p.1 B1に26番の階段の絵自体は描かれているが、図は立体模式図で北矢印・方位記号がなく投影方向の方位表示もないため、上り切った時の方角（北/東/南/西）は図だけでは確定できない。避難経路図も同様に方位記号なし。",
+  "stair_source_url": "https://www.city.sapporo.jp/documents/23641/oodooriekikounaizu355.pdf",
+  "stair_page": 1,
+  "elevator": "",
+  "escalator": "",
+  "ev_es_basis_ja": "構内図p.1 B1で26番付近にエレベーター記号＋「地上」表示なし、エスカレーター記号もなし。ただし模式図に記号が無いことは「無い」ことの証明にならないため、EV・ESとも空欄（図で不明）。"
+ },
+ {
+  "id": "odori-sta-odori-station27",
+  "stair_side": "",
+  "stair_basis_ja": "図で不明。公式構内図p.1 B1に27番の階段の絵自体は描かれているが、図は立体模式図で北矢印・方位記号がなく投影方向の方位表示もないため、上り切った時の方角（北/東/南/西）は図だけでは確定できない。避難経路図も同様に方位記号なし。",
+  "stair_source_url": "https://www.city.sapporo.jp/documents/23641/oodooriekikounaizu355.pdf",
+  "stair_page": 1,
+  "elevator": "",
+  "escalator": "",
+  "ev_es_basis_ja": "構内図p.1 B1で27番付近にエレベーター記号＋「地上」表示なし、エスカレーター記号もなし。ただし模式図に記号が無いことは「無い」ことの証明にならないため、EV・ESとも空欄（図で不明）。"
+ },
+ {
+  "id": "odori-sta-odori-station30",
+  "stair_side": "",
+  "stair_basis_ja": "図で不明。公式構内図p.1 B1では30番は黄色の出口番号アイコン（凡例2「出口」）のみで、地上への階段の向きを示す絵が描かれていない。図全体にも北矢印・方位記号なし。避難経路図も同様。",
+  "stair_source_url": "https://www.city.sapporo.jp/documents/23641/oodooriekikounaizu355.pdf",
+  "stair_page": 1,
+  "elevator": "",
+  "escalator": "",
+  "ev_es_basis_ja": "構内図p.1で30番直下にエレベーター記号＋「地上 B3 東豊線」表示はあるが、どの出口番号に属するか図に明示なし。30番のEVとは断定できず空欄。ES記号なし（空欄）。"
+ },
+ {
+  "id": "odori-sta-odori-station31",
+  "stair_side": "",
+  "stair_basis_ja": "図で不明。公式構内図p.1 B1に31番の階段の絵自体は描かれているが、図は立体模式図で北矢印・方位記号がなく投影方向の方位表示もないため、上り切った時の方角（北/東/南/西）は図だけでは確定できない。避難経路図も同様に方位記号なし。",
+  "stair_source_url": "https://www.city.sapporo.jp/documents/23641/oodooriekikounaizu355.pdf",
+  "stair_page": 1,
+  "elevator": "",
+  "escalator": "",
+  "ev_es_basis_ja": "構内図p.1で30番直下にエレベーター記号＋「地上 B3 東豊線」表示はあるが、31番に属するか図に明示なし。空欄。ES記号なし（空欄）。"
+ },
+ {
+  "id": "odori-sta-odori-station32",
+  "stair_side": "",
+  "stair_basis_ja": "図で不明。公式構内図p.1 B1では32番は黄色の出口番号アイコン（凡例2「出口」）のみで、地上への階段の向きを示す絵が描かれていない。図全体にも北矢印・方位記号なし。避難経路図も同様。",
+  "stair_source_url": "https://www.city.sapporo.jp/documents/23641/oodooriekikounaizu355.pdf",
+  "stair_page": 1,
+  "elevator": "",
+  "escalator": "",
+  "ev_es_basis_ja": "構内図p.1で32番下・37番上にエレベーター記号＋「地上」表示はあるが、32番／37番どちらに属するか図に明示なし。空欄。ES記号なし（空欄）。"
+ },
+ {
+  "id": "odori-sta-odori-station33",
+  "stair_side": "",
+  "stair_basis_ja": "図で不明。公式構内図p.1 B1に33番の階段の絵自体は描かれているが、図は立体模式図で北矢印・方位記号がなく投影方向の方位表示もないため、上り切った時の方角（北/東/南/西）は図だけでは確定できない。避難経路図も同様に方位記号なし。",
+  "stair_source_url": "https://www.city.sapporo.jp/documents/23641/oodooriekikounaizu355.pdf",
+  "stair_page": 1,
+  "elevator": "",
+  "escalator": "",
+  "ev_es_basis_ja": "構内図p.1 B1で33番付近にエレベーター記号＋「地上」表示なし、エスカレーター記号もなし。ただし模式図に記号が無いことは「無い」ことの証明にならないため、EV・ESとも空欄（図で不明）。"
+ },
+ {
+  "id": "odori-sta-odori-station34",
+  "stair_side": "",
+  "stair_basis_ja": "図で不明。公式構内図p.1 B1に34番の階段の絵自体は描かれているが、図は立体模式図で北矢印・方位記号がなく投影方向の方位表示もないため、上り切った時の方角（北/東/南/西）は図だけでは確定できない。避難経路図も同様に方位記号なし。",
+  "stair_source_url": "https://www.city.sapporo.jp/documents/23641/oodooriekikounaizu355.pdf",
+  "stair_page": 1,
+  "elevator": "",
+  "escalator": "",
+  "ev_es_basis_ja": "構内図p.1 B1で34番付近にエレベーター記号＋「地上」表示なし、エスカレーター記号もなし。ただし模式図に記号が無いことは「無い」ことの証明にならないため、EV・ESとも空欄（図で不明）。"
+ },
+ {
+  "id": "odori-sta-odori-station35",
+  "stair_side": "",
+  "stair_basis_ja": "図で不明。公式構内図p.1 B1では35番は黄色の出口番号アイコン（凡例2「出口」）のみで、地上への階段の向きを示す絵が描かれていない。図全体にも北矢印・方位記号なし。避難経路図も同様。",
+  "stair_source_url": "https://www.city.sapporo.jp/documents/23641/oodooriekikounaizu355.pdf",
+  "stair_page": 1,
+  "elevator": "",
+  "escalator": "",
+  "ev_es_basis_ja": "構内図p.1 B1で35番付近にエレベーター記号＋「地上」表示なし、エスカレーター記号もなし。ただし模式図に記号が無いことは「無い」ことの証明にならないため、EV・ESとも空欄（図で不明）。"
+ },
+ {
+  "id": "odori-sta-odori-station36",
+  "stair_side": "",
+  "stair_basis_ja": "図で不明。公式構内図p.1 B1に36番の階段の絵自体は描かれているが、図は立体模式図で北矢印・方位記号がなく投影方向の方位表示もないため、上り切った時の方角（北/東/南/西）は図だけでは確定できない。避難経路図も同様に方位記号なし。",
+  "stair_source_url": "https://www.city.sapporo.jp/documents/23641/oodooriekikounaizu355.pdf",
+  "stair_page": 1,
+  "elevator": "",
+  "escalator": "",
+  "ev_es_basis_ja": "構内図p.1 B1で36番付近にエレベーター記号＋「地上」表示なし、エスカレーター記号もなし。ただし模式図に記号が無いことは「無い」ことの証明にならないため、EV・ESとも空欄（図で不明）。"
+ },
+ {
+  "id": "odori-sta-odori-station37",
+  "stair_side": "",
+  "stair_basis_ja": "図で不明。公式構内図p.1 B1に37番の階段の絵自体は描かれているが、図は立体模式図で北矢印・方位記号がなく投影方向の方位表示もないため、上り切った時の方角（北/東/南/西）は図だけでは確定できない。避難経路図も同様に方位記号なし。",
+  "stair_source_url": "https://www.city.sapporo.jp/documents/23641/oodooriekikounaizu355.pdf",
+  "stair_page": 1,
+  "elevator": "",
+  "escalator": "",
+  "ev_es_basis_ja": "構内図p.1で32番下・37番上にエレベーター記号＋「地上」表示はあるが、32番／37番どちらに属するか図に明示なし。空欄。ES記号なし（空欄）。"
+ },
+ {
+  "id": "odori-sta-odori-station00",
+  "stair_side": "",
+  "stair_basis_ja": "図で不明。公式構内図（p.1）・避難経路図3点はいずれも立体模式図で北矢印・方位記号がなく、「EV専用」の番号表記もない。階段の上り切り方角は図だけでは確定できない。",
+  "stair_source_url": "https://www.city.sapporo.jp/documents/23641/oodooriekikounaizu355.pdf",
+  "stair_page": 1,
+  "elevator": "",
+  "escalator": "",
+  "ev_es_basis_ja": "構内図・避難経路図に「EV専用」という出口番号表記なし。地上行きEV記号は複数ある（8・14/14B・18付近、30直下、32/37間）が、この行への対応は図で特定できず空欄。ESも空欄。"
+ }
+]

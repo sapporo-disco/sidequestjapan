@@ -1,0 +1,662 @@
+[
+ {
+  "id": "sapporo-sta-subway-sapporo-station02",
+  "stair_side": "north",
+  "stair_basis_ja": "構内図p.1、方位記号は北が上。出口2北端に横線（踏面）の階段記号が通路北端を塞ぐ形で描かれ、南側通路から北へ上る一方向の階段として読める。",
+  "stair_source_url": "https://www.city.sapporo.jp/documents/23641/sapporo.pdf",
+  "stair_page": 1,
+  "elevator": "yes",
+  "escalator": "no",
+  "ev_es_basis_ja": "出口2階段の西側にエレベーター記号あり。出口2付近にエスカレーター記号なし。"
+ },
+ {
+  "id": "sapporo-sta-subway-sapporo-station03",
+  "stair_side": "",
+  "stair_basis_ja": "図で不明。構内図p.1の出口3は縦線・横線の階段記号が折り返す複数フライトで描かれ、地上で上り切る最終フライトの向きが図から一意に読めない。",
+  "stair_source_url": "https://www.city.sapporo.jp/documents/23641/sapporo.pdf",
+  "stair_page": 1,
+  "elevator": "no",
+  "escalator": "no",
+  "ev_es_basis_ja": "出口3付近にエレベーター／エスカレーター記号なし。"
+ },
+ {
+  "id": "sapporo-sta-subway-sapporo-station04",
+  "stair_side": "",
+  "stair_basis_ja": "図で不明。構内図p.1の出口4は縦線の階段記号とその下の横線記号が併記され折り返しが示唆されるが、最終フライトの向きは読めない（図に2024年8月3日から閉鎖の注記あり）。",
+  "stair_source_url": "https://www.city.sapporo.jp/documents/23641/sapporo.pdf",
+  "stair_page": 1,
+  "elevator": "no",
+  "escalator": "no",
+  "ev_es_basis_ja": "出口4付近にエレベーター／エスカレーター記号なし。"
+ },
+ {
+  "id": "sapporo-sta-subway-sapporo-station05",
+  "stair_side": "",
+  "stair_basis_ja": "図で不明。構内図p.1の出口5は横線の階段記号のみで、出口4側との折り返し関係が描かれ最終フライトの向きが一意に読めない（図に2024年8月3日から閉鎖の注記あり）。",
+  "stair_source_url": "https://www.city.sapporo.jp/documents/23641/sapporo.pdf",
+  "stair_page": 1,
+  "elevator": "no",
+  "escalator": "no",
+  "ev_es_basis_ja": "出口5付近にエレベーター／エスカレーター記号なし。"
+ },
+ {
+  "id": "sapporo-sta-subway-sapporo-station06",
+  "stair_side": "",
+  "stair_basis_ja": "図で不明。構内図p.1の出口6は横線フライトと縦線の狭いフライトが折り返す形で、最終フライトの向きが一意に読めない。",
+  "stair_source_url": "https://www.city.sapporo.jp/documents/23641/sapporo.pdf",
+  "stair_page": 1,
+  "elevator": "no",
+  "escalator": "no",
+  "ev_es_basis_ja": "出口6付近にエレベーター／エスカレーター記号なし。"
+ },
+ {
+  "id": "sapporo-sta-subway-sapporo-station08",
+  "stair_side": "west",
+  "stair_basis_ja": "構内図p.1、方位記号は北が上。出口8は西端に縦線（踏面）の階段記号があり、東側通路から西へ上る形で描かれている。",
+  "stair_source_url": "https://www.city.sapporo.jp/documents/23641/sapporo.pdf",
+  "stair_page": 1,
+  "elevator": "no",
+  "escalator": "no",
+  "ev_es_basis_ja": "出口8付近にエレベーター／エスカレーター記号なし。"
+ },
+ {
+  "id": "sapporo-sta-subway-sapporo-station09",
+  "stair_side": "",
+  "stair_basis_ja": "図で不明。構内図p.1の出口9階段記号は北西―南東の斜め方向に描かれており、北・東・南・西のいずれか一方向には図から確定できない。",
+  "stair_source_url": "https://www.city.sapporo.jp/documents/23641/sapporo.pdf",
+  "stair_page": 1,
+  "elevator": "no",
+  "escalator": "no",
+  "ev_es_basis_ja": "出口9付近にエレベーター／エスカレーター記号なし。"
+ },
+ {
+  "id": "sapporo-sta-subway-sapporo-station10",
+  "stair_side": "",
+  "stair_basis_ja": "図で不明。構内図p.1の出口10は縦線・横線の階段記号がL字に折り返す形で、最終フライトの向きが一意に読めない。",
+  "stair_source_url": "https://www.city.sapporo.jp/documents/23641/sapporo.pdf",
+  "stair_page": 1,
+  "elevator": "no",
+  "escalator": "no",
+  "ev_es_basis_ja": "出口10終端付近にエレベーター／エスカレーター記号なし（南側のエレベーター記号は出口11側に描かれている）。"
+ },
+ {
+  "id": "sapporo-sta-subway-sapporo-station11",
+  "stair_side": "",
+  "stair_basis_ja": "図で不明。構内図p.1の出口11は灰色で「札幌駅前通地下歩行空間」への連絡として描かれ、地上へ上る階段記号自体が描かれていない。",
+  "stair_source_url": "https://www.city.sapporo.jp/documents/23641/sapporo.pdf",
+  "stair_page": 1,
+  "elevator": "yes",
+  "escalator": "no",
+  "ev_es_basis_ja": "出口11灰色範囲の西縁にエレベーター記号あり。エスカレーター記号なし。"
+ },
+ {
+  "id": "sapporo-sta-subway-sapporo-station13",
+  "stair_side": "north",
+  "stair_basis_ja": "構内図p.1、方位記号は北が上。出口13は北へ伸びる支線の北端に横線（踏面）の階段記号があり、南側通路から北へ上る形で描かれている。",
+  "stair_source_url": "https://www.city.sapporo.jp/documents/23641/sapporo.pdf",
+  "stair_page": 1,
+  "elevator": "no",
+  "escalator": "no",
+  "ev_es_basis_ja": "出口13付近にエレベーター／エスカレーター記号なし。"
+ },
+ {
+  "id": "sapporo-sta-subway-sapporo-station14",
+  "stair_side": "",
+  "stair_basis_ja": "図で不明。構内図p.1の出口14範囲には縦線状の略記号があるのみで、階段フライトの軸と上る向きが図から読めない。",
+  "stair_source_url": "https://www.city.sapporo.jp/documents/23641/sapporo.pdf",
+  "stair_page": 1,
+  "elevator": "yes",
+  "escalator": "no",
+  "ev_es_basis_ja": "出口14範囲の南側にエレベーター記号あり（バリアフリールート破線が接続）。エスカレーター記号なし。"
+ },
+ {
+  "id": "sapporo-sta-subway-sapporo-station15",
+  "stair_side": "east",
+  "stair_basis_ja": "構内図p.1、方位記号は北が上。出口15東側の腕部に縦線（踏面）の階段記号があり、西側通路から東へ上る形で描かれている（エレベーター記号はその北側）。",
+  "stair_source_url": "https://www.city.sapporo.jp/documents/23641/sapporo.pdf",
+  "stair_page": 1,
+  "elevator": "yes",
+  "escalator": "no",
+  "ev_es_basis_ja": "出口15東端の北側にエレベーター記号あり。エスカレーター記号なし。"
+ },
+ {
+  "id": "sapporo-sta-subway-sapporo-station15b",
+  "stair_side": "west",
+  "stair_basis_ja": "構内図p.1、方位記号は北が上。出口15Bは西端に縦線（踏面）の階段記号があり、東側通路から西へ上る形で描かれている。",
+  "stair_source_url": "https://www.city.sapporo.jp/documents/23641/sapporo.pdf",
+  "stair_page": 1,
+  "elevator": "no",
+  "escalator": "no",
+  "ev_es_basis_ja": "出口15B付近にエレベーター／エスカレーター記号なし。"
+ },
+ {
+  "id": "sapporo-sta-subway-sapporo-station16",
+  "stair_side": "",
+  "stair_basis_ja": "図で不明。構内図p.1の出口16階段記号は南西―北東の斜め方向に描かれており、北・東・南・西のいずれか一方向には図から確定できない。",
+  "stair_source_url": "https://www.city.sapporo.jp/documents/23641/sapporo.pdf",
+  "stair_page": 1,
+  "elevator": "no",
+  "escalator": "yes",
+  "ev_es_basis_ja": "出口16斜め階段の南東側にエスカレーター記号あり。エレベーター記号なし。"
+ },
+ {
+  "id": "sapporo-sta-subway-sapporo-station17",
+  "stair_side": "west",
+  "stair_basis_ja": "構内図p.1、方位記号は北が上。出口17西側腕部に縦線（踏面）の階段記号と西向き矢印線があり、東側通路から西へ上る形で描かれている。",
+  "stair_source_url": "https://www.city.sapporo.jp/documents/23641/sapporo.pdf",
+  "stair_page": 1,
+  "elevator": "no",
+  "escalator": "yes",
+  "ev_es_basis_ja": "出口17腕部の東端（本通路側）にエスカレーター記号あり。エレベーター記号なし。"
+ },
+ {
+  "id": "sapporo-sta-subway-sapporo-station18",
+  "stair_side": "",
+  "stair_basis_ja": "図で不明。構内図p.1の出口18は北向き・南向きの長い矢印線と南端の横線階段記号が併記され、階段として上り切る最終向きが一意に読めない。",
+  "stair_source_url": "https://www.city.sapporo.jp/documents/23641/sapporo.pdf",
+  "stair_page": 1,
+  "elevator": "no",
+  "escalator": "yes",
+  "ev_es_basis_ja": "出口18範囲の北側にエスカレーター記号あり。エレベーター記号なし。"
+ },
+ {
+  "id": "sapporo-sta-subway-sapporo-station19",
+  "stair_side": "west",
+  "stair_basis_ja": "構内図p.1、方位記号は北が上。出口19は西端に縦線（踏面）の階段記号があり、東側通路から西へ上る形で描かれている。",
+  "stair_source_url": "https://www.city.sapporo.jp/documents/23641/sapporo.pdf",
+  "stair_page": 1,
+  "elevator": "no",
+  "escalator": "no",
+  "ev_es_basis_ja": "出口19付近にエレベーター／エスカレーター記号なし（南側通路のエスカレーター記号は駅構内側のものとして描かれている）。"
+ },
+ {
+  "id": "sapporo-sta-subway-sapporo-station20",
+  "stair_side": "north",
+  "stair_basis_ja": "構内図p.1、方位記号は北が上。出口20は北端に横線（踏面）の階段記号があり、南側から北へ上る形で描かれている。",
+  "stair_source_url": "https://www.city.sapporo.jp/documents/23641/sapporo.pdf",
+  "stair_page": 1,
+  "elevator": "no",
+  "escalator": "no",
+  "ev_es_basis_ja": "出口20付近にエレベーター／エスカレーター記号なし。"
+ },
+ {
+  "id": "sapporo-sta-subway-sapporo-station21",
+  "stair_side": "east",
+  "stair_basis_ja": "構内図p.1、方位記号は北が上。出口21は東端に縦線（踏面）の階段記号があり、西側通路から東へ上る形で描かれている。",
+  "stair_source_url": "https://www.city.sapporo.jp/documents/23641/sapporo.pdf",
+  "stair_page": 1,
+  "elevator": "no",
+  "escalator": "yes",
+  "ev_es_basis_ja": "出口21階段の西側にエスカレーター記号あり。出口21終端にエレベーター記号なし。"
+ },
+ {
+  "id": "sapporo-sta-subway-sapporo-station22",
+  "stair_side": "south",
+  "stair_basis_ja": "構内図p.1、方位記号は北が上。出口22は南端に横線（踏面）の階段記号があり、北側通路から南へ上る形で描かれている。",
+  "stair_source_url": "https://www.city.sapporo.jp/documents/23641/sapporo.pdf",
+  "stair_page": 1,
+  "elevator": "no",
+  "escalator": "no",
+  "ev_es_basis_ja": "出口22付近にエレベーター／エスカレーター記号なし。"
+ },
+ {
+  "id": "sapporo-sta-subway-sapporo-station23",
+  "stair_side": "east",
+  "stair_basis_ja": "構内図p.1、方位記号は北が上。出口23は東端に縦線（踏面）の階段記号があり、西側通路から東へ上る形で描かれている。",
+  "stair_source_url": "https://www.city.sapporo.jp/documents/23641/sapporo.pdf",
+  "stair_page": 1,
+  "elevator": "yes",
+  "escalator": "no",
+  "ev_es_basis_ja": "出口23階段の南東側にエレベーター記号あり（バリアフリールート破線が接続）。出口23終端にエスカレーター記号なし。"
+ },
+ {
+  "id": "sapporo-sta-subway-sapporo-station24",
+  "stair_side": "",
+  "stair_basis_ja": "図で不明。構内図p.1の出口24範囲にはエレベーター記号のみが描かれ、階段記号自体が描かれていないため階段の向きは読めない。",
+  "stair_source_url": "https://www.city.sapporo.jp/documents/23641/sapporo.pdf",
+  "stair_page": 1,
+  "elevator": "yes",
+  "escalator": "no",
+  "ev_es_basis_ja": "出口24範囲にエレベーター記号あり（バリアフリールート破線が接続）。エスカレーター記号なし。"
+ },
+ {
+  "id": "apia-apia01",
+  "stair_side": "",
+  "stair_basis_ja": "図で不明。公式フロアマップp.1（B1F）にはS-1〜S-24の出口番号表記が一切なく、壁際の階段記号が無番号のため当該出口に対応付けできない。方位記号も描かれていない。",
+  "stair_source_url": "https://www.apiadome.com/assets/pdf/apia-floor-map-20260901.pdf",
+  "stair_page": 1,
+  "elevator": "",
+  "escalator": "",
+  "ev_es_basis_ja": "図で不明。公式フロアマップp.1（B1F）にはエレベーター／エスカレーター記号はあるが出口番号がなく、当該出口への対応付けができない。"
+ },
+ {
+  "id": "apia-apia02",
+  "stair_side": "",
+  "stair_basis_ja": "図で不明。公式フロアマップp.1（B1F）にはS-1〜S-24の出口番号表記が一切なく、壁際の階段記号が無番号のため当該出口に対応付けできない。方位記号も描かれていない。",
+  "stair_source_url": "https://www.apiadome.com/assets/pdf/apia-floor-map-20260901.pdf",
+  "stair_page": 1,
+  "elevator": "",
+  "escalator": "",
+  "ev_es_basis_ja": "図で不明。公式フロアマップp.1（B1F）にはエレベーター／エスカレーター記号はあるが出口番号がなく、当該出口への対応付けができない。"
+ },
+ {
+  "id": "apia-apia03",
+  "stair_side": "",
+  "stair_basis_ja": "図で不明。公式フロアマップp.1（B1F）にはS-1〜S-24の出口番号表記が一切なく、壁際の階段記号が無番号のため当該出口に対応付けできない。方位記号も描かれていない。",
+  "stair_source_url": "https://www.apiadome.com/assets/pdf/apia-floor-map-20260901.pdf",
+  "stair_page": 1,
+  "elevator": "",
+  "escalator": "",
+  "ev_es_basis_ja": "図で不明。公式フロアマップp.1（B1F）にはエレベーター／エスカレーター記号はあるが出口番号がなく、当該出口への対応付けができない。"
+ },
+ {
+  "id": "apia-apia04",
+  "stair_side": "",
+  "stair_basis_ja": "図で不明。公式フロアマップp.1（B1F）にはS-1〜S-24の出口番号表記が一切なく、壁際の階段記号が無番号のため当該出口に対応付けできない。方位記号も描かれていない。",
+  "stair_source_url": "https://www.apiadome.com/assets/pdf/apia-floor-map-20260901.pdf",
+  "stair_page": 1,
+  "elevator": "",
+  "escalator": "",
+  "ev_es_basis_ja": "図で不明。公式フロアマップp.1（B1F）にはエレベーター／エスカレーター記号はあるが出口番号がなく、当該出口への対応付けができない。"
+ },
+ {
+  "id": "apia-apia05",
+  "stair_side": "",
+  "stair_basis_ja": "図で不明。公式フロアマップp.1（B1F）にはS-1〜S-24の出口番号表記が一切なく、壁際の階段記号が無番号のため当該出口に対応付けできない。方位記号も描かれていない。",
+  "stair_source_url": "https://www.apiadome.com/assets/pdf/apia-floor-map-20260901.pdf",
+  "stair_page": 1,
+  "elevator": "",
+  "escalator": "",
+  "ev_es_basis_ja": "図で不明。公式フロアマップp.1（B1F）にはエレベーター／エスカレーター記号はあるが出口番号がなく、当該出口への対応付けができない。"
+ },
+ {
+  "id": "apia-apia06",
+  "stair_side": "",
+  "stair_basis_ja": "図で不明。公式フロアマップp.1（B1F）にはS-1〜S-24の出口番号表記が一切なく、壁際の階段記号が無番号のため当該出口に対応付けできない。方位記号も描かれていない。",
+  "stair_source_url": "https://www.apiadome.com/assets/pdf/apia-floor-map-20260901.pdf",
+  "stair_page": 1,
+  "elevator": "",
+  "escalator": "",
+  "ev_es_basis_ja": "図で不明。公式フロアマップp.1（B1F）にはエレベーター／エスカレーター記号はあるが出口番号がなく、当該出口への対応付けができない。"
+ },
+ {
+  "id": "apia-apia07",
+  "stair_side": "",
+  "stair_basis_ja": "図で不明。公式フロアマップp.1（B1F）にはS-1〜S-24の出口番号表記が一切なく、壁際の階段記号が無番号のため当該出口に対応付けできない。方位記号も描かれていない。",
+  "stair_source_url": "https://www.apiadome.com/assets/pdf/apia-floor-map-20260901.pdf",
+  "stair_page": 1,
+  "elevator": "",
+  "escalator": "",
+  "ev_es_basis_ja": "図で不明。公式フロアマップp.1（B1F）にはエレベーター／エスカレーター記号はあるが出口番号がなく、当該出口への対応付けができない。"
+ },
+ {
+  "id": "apia-apia08",
+  "stair_side": "",
+  "stair_basis_ja": "図で不明。公式フロアマップp.1（B1F）にはS-1〜S-24の出口番号表記が一切なく、壁際の階段記号が無番号のため当該出口に対応付けできない。方位記号も描かれていない。",
+  "stair_source_url": "https://www.apiadome.com/assets/pdf/apia-floor-map-20260901.pdf",
+  "stair_page": 1,
+  "elevator": "",
+  "escalator": "",
+  "ev_es_basis_ja": "図で不明。公式フロアマップp.1（B1F）にはエレベーター／エスカレーター記号はあるが出口番号がなく、当該出口への対応付けができない。"
+ },
+ {
+  "id": "apia-apia09",
+  "stair_side": "",
+  "stair_basis_ja": "図で不明。公式フロアマップp.1（B1F）にはS-1〜S-24の出口番号表記が一切なく、壁際の階段記号が無番号のため当該出口に対応付けできない。方位記号も描かれていない。",
+  "stair_source_url": "https://www.apiadome.com/assets/pdf/apia-floor-map-20260901.pdf",
+  "stair_page": 1,
+  "elevator": "",
+  "escalator": "",
+  "ev_es_basis_ja": "図で不明。公式フロアマップp.1（B1F）にはエレベーター／エスカレーター記号はあるが出口番号がなく、当該出口への対応付けができない。"
+ },
+ {
+  "id": "apia-apia10",
+  "stair_side": "",
+  "stair_basis_ja": "図で不明。公式フロアマップp.1（B1F）にはS-1〜S-24の出口番号表記が一切なく、壁際の階段記号が無番号のため当該出口に対応付けできない。方位記号も描かれていない。",
+  "stair_source_url": "https://www.apiadome.com/assets/pdf/apia-floor-map-20260901.pdf",
+  "stair_page": 1,
+  "elevator": "",
+  "escalator": "",
+  "ev_es_basis_ja": "図で不明。公式フロアマップp.1（B1F）にはエレベーター／エスカレーター記号はあるが出口番号がなく、当該出口への対応付けができない。"
+ },
+ {
+  "id": "apia-apia11",
+  "stair_side": "",
+  "stair_basis_ja": "図で不明。公式フロアマップp.1（B1F）にはS-1〜S-24の出口番号表記が一切なく、壁際の階段記号が無番号のため当該出口に対応付けできない。方位記号も描かれていない。",
+  "stair_source_url": "https://www.apiadome.com/assets/pdf/apia-floor-map-20260901.pdf",
+  "stair_page": 1,
+  "elevator": "",
+  "escalator": "",
+  "ev_es_basis_ja": "図で不明。公式フロアマップp.1（B1F）にはエレベーター／エスカレーター記号はあるが出口番号がなく、当該出口への対応付けができない。"
+ },
+ {
+  "id": "apia-apia12",
+  "stair_side": "",
+  "stair_basis_ja": "図で不明。公式フロアマップp.1（B1F）にはS-1〜S-24の出口番号表記が一切なく、壁際の階段記号が無番号のため当該出口に対応付けできない。方位記号も描かれていない。",
+  "stair_source_url": "https://www.apiadome.com/assets/pdf/apia-floor-map-20260901.pdf",
+  "stair_page": 1,
+  "elevator": "",
+  "escalator": "",
+  "ev_es_basis_ja": "図で不明。公式フロアマップp.1（B1F）にはエレベーター／エスカレーター記号はあるが出口番号がなく、当該出口への対応付けができない。"
+ },
+ {
+  "id": "apia-apia13",
+  "stair_side": "",
+  "stair_basis_ja": "図で不明。公式フロアマップp.1（B1F）にはS-1〜S-24の出口番号表記が一切なく、壁際の階段記号が無番号のため当該出口に対応付けできない。方位記号も描かれていない。",
+  "stair_source_url": "https://www.apiadome.com/assets/pdf/apia-floor-map-20260901.pdf",
+  "stair_page": 1,
+  "elevator": "",
+  "escalator": "",
+  "ev_es_basis_ja": "図で不明。公式フロアマップp.1（B1F）にはエレベーター／エスカレーター記号はあるが出口番号がなく、当該出口への対応付けができない。"
+ },
+ {
+  "id": "apia-apia14",
+  "stair_side": "",
+  "stair_basis_ja": "図で不明。公式フロアマップp.1（B1F）にはS-1〜S-24の出口番号表記が一切なく、壁際の階段記号が無番号のため当該出口に対応付けできない。方位記号も描かれていない。",
+  "stair_source_url": "https://www.apiadome.com/assets/pdf/apia-floor-map-20260901.pdf",
+  "stair_page": 1,
+  "elevator": "",
+  "escalator": "",
+  "ev_es_basis_ja": "図で不明。公式フロアマップp.1（B1F）にはエレベーター／エスカレーター記号はあるが出口番号がなく、当該出口への対応付けができない。"
+ },
+ {
+  "id": "apia-apia15",
+  "stair_side": "",
+  "stair_basis_ja": "図で不明。公式フロアマップp.1（B1F）にはS-1〜S-24の出口番号表記が一切なく、壁際の階段記号が無番号のため当該出口に対応付けできない。方位記号も描かれていない。",
+  "stair_source_url": "https://www.apiadome.com/assets/pdf/apia-floor-map-20260901.pdf",
+  "stair_page": 1,
+  "elevator": "",
+  "escalator": "",
+  "ev_es_basis_ja": "図で不明。公式フロアマップp.1（B1F）にはエレベーター／エスカレーター記号はあるが出口番号がなく、当該出口への対応付けができない。"
+ },
+ {
+  "id": "apia-apia16",
+  "stair_side": "",
+  "stair_basis_ja": "図で不明。公式フロアマップp.1（B1F）にはS-1〜S-24の出口番号表記が一切なく、壁際の階段記号が無番号のため当該出口に対応付けできない。方位記号も描かれていない。",
+  "stair_source_url": "https://www.apiadome.com/assets/pdf/apia-floor-map-20260901.pdf",
+  "stair_page": 1,
+  "elevator": "",
+  "escalator": "",
+  "ev_es_basis_ja": "図で不明。公式フロアマップp.1（B1F）にはエレベーター／エスカレーター記号はあるが出口番号がなく、当該出口への対応付けができない。"
+ },
+ {
+  "id": "apia-apia17",
+  "stair_side": "",
+  "stair_basis_ja": "図で不明。公式フロアマップp.1（B1F）にはS-1〜S-24の出口番号表記が一切なく、壁際の階段記号が無番号のため当該出口に対応付けできない。方位記号も描かれていない。",
+  "stair_source_url": "https://www.apiadome.com/assets/pdf/apia-floor-map-20260901.pdf",
+  "stair_page": 1,
+  "elevator": "",
+  "escalator": "",
+  "ev_es_basis_ja": "図で不明。公式フロアマップp.1（B1F）にはエレベーター／エスカレーター記号はあるが出口番号がなく、当該出口への対応付けができない。"
+ },
+ {
+  "id": "apia-apia18",
+  "stair_side": "",
+  "stair_basis_ja": "図で不明。公式フロアマップp.1（B1F）にはS-1〜S-24の出口番号表記が一切なく、壁際の階段記号が無番号のため当該出口に対応付けできない。方位記号も描かれていない。",
+  "stair_source_url": "https://www.apiadome.com/assets/pdf/apia-floor-map-20260901.pdf",
+  "stair_page": 1,
+  "elevator": "",
+  "escalator": "",
+  "ev_es_basis_ja": "図で不明。公式フロアマップp.1（B1F）にはエレベーター／エスカレーター記号はあるが出口番号がなく、当該出口への対応付けができない。"
+ },
+ {
+  "id": "apia-apia19",
+  "stair_side": "",
+  "stair_basis_ja": "図で不明。公式フロアマップp.1（B1F）にはS-1〜S-24の出口番号表記が一切なく、壁際の階段記号が無番号のため当該出口に対応付けできない。方位記号も描かれていない。",
+  "stair_source_url": "https://www.apiadome.com/assets/pdf/apia-floor-map-20260901.pdf",
+  "stair_page": 1,
+  "elevator": "",
+  "escalator": "",
+  "ev_es_basis_ja": "図で不明。公式フロアマップp.1（B1F）にはエレベーター／エスカレーター記号はあるが出口番号がなく、当該出口への対応付けができない。"
+ },
+ {
+  "id": "apia-apia20",
+  "stair_side": "",
+  "stair_basis_ja": "図で不明。公式フロアマップp.1（B1F）にはS-1〜S-24の出口番号表記が一切なく、壁際の階段記号が無番号のため当該出口に対応付けできない。方位記号も描かれていない。",
+  "stair_source_url": "https://www.apiadome.com/assets/pdf/apia-floor-map-20260901.pdf",
+  "stair_page": 1,
+  "elevator": "",
+  "escalator": "",
+  "ev_es_basis_ja": "図で不明。公式フロアマップp.1（B1F）にはエレベーター／エスカレーター記号はあるが出口番号がなく、当該出口への対応付けができない。"
+ },
+ {
+  "id": "apia-apia21",
+  "stair_side": "",
+  "stair_basis_ja": "図で不明。公式フロアマップp.1（B1F）にはS-1〜S-24の出口番号表記が一切なく、壁際の階段記号が無番号のため当該出口に対応付けできない。方位記号も描かれていない。",
+  "stair_source_url": "https://www.apiadome.com/assets/pdf/apia-floor-map-20260901.pdf",
+  "stair_page": 1,
+  "elevator": "",
+  "escalator": "",
+  "ev_es_basis_ja": "図で不明。公式フロアマップp.1（B1F）にはエレベーター／エスカレーター記号はあるが出口番号がなく、当該出口への対応付けができない。"
+ },
+ {
+  "id": "apia-apia22",
+  "stair_side": "",
+  "stair_basis_ja": "図で不明。公式フロアマップp.1（B1F）にはS-1〜S-24の出口番号表記が一切なく、壁際の階段記号が無番号のため当該出口に対応付けできない。方位記号も描かれていない。",
+  "stair_source_url": "https://www.apiadome.com/assets/pdf/apia-floor-map-20260901.pdf",
+  "stair_page": 1,
+  "elevator": "",
+  "escalator": "",
+  "ev_es_basis_ja": "図で不明。公式フロアマップp.1（B1F）にはエレベーター／エスカレーター記号はあるが出口番号がなく、当該出口への対応付けができない。"
+ },
+ {
+  "id": "apia-apia23",
+  "stair_side": "",
+  "stair_basis_ja": "図で不明。公式フロアマップp.1（B1F）にはS-1〜S-24の出口番号表記が一切なく、壁際の階段記号が無番号のため当該出口に対応付けできない。方位記号も描かれていない。",
+  "stair_source_url": "https://www.apiadome.com/assets/pdf/apia-floor-map-20260901.pdf",
+  "stair_page": 1,
+  "elevator": "",
+  "escalator": "",
+  "ev_es_basis_ja": "図で不明。公式フロアマップp.1（B1F）にはエレベーター／エスカレーター記号はあるが出口番号がなく、当該出口への対応付けができない。"
+ },
+ {
+  "id": "apia-apia24",
+  "stair_side": "",
+  "stair_basis_ja": "図で不明。公式フロアマップp.1（B1F）にはS-1〜S-24の出口番号表記が一切なく、壁際の階段記号が無番号のため当該出口に対応付けできない。方位記号も描かれていない。",
+  "stair_source_url": "https://www.apiadome.com/assets/pdf/apia-floor-map-20260901.pdf",
+  "stair_page": 1,
+  "elevator": "",
+  "escalator": "",
+  "ev_es_basis_ja": "図で不明。公式フロアマップp.1（B1F）にはエレベーター／エスカレーター記号はあるが出口番号がなく、当該出口への対応付けができない。"
+ },
+ {
+  "id": "apia-apia25",
+  "stair_side": "",
+  "stair_basis_ja": "図で不明。公式フロアマップp.1（B1F）に当該接続先の表記自体がない。",
+  "stair_source_url": "https://www.apiadome.com/assets/pdf/apia-floor-map-20260901.pdf",
+  "stair_page": 1,
+  "elevator": "",
+  "escalator": "",
+  "ev_es_basis_ja": "図で不明。公式フロアマップp.1（B1F）にはエレベーター／エスカレーター記号はあるが出口番号がなく、当該出口への対応付けができない。"
+ },
+ {
+  "id": "apia-apia26",
+  "stair_side": "",
+  "stair_basis_ja": "図で不明。公式フロアマップp.1（B1F）に「アスティ45／ホテルグレイスリー札幌」への矢印表記はあるが、方位記号も階段記号もその矢印に付されていない。",
+  "stair_source_url": "https://www.apiadome.com/assets/pdf/apia-floor-map-20260901.pdf",
+  "stair_page": 1,
+  "elevator": "",
+  "escalator": "",
+  "ev_es_basis_ja": "図で不明。公式フロアマップp.1（B1F）にはエレベーター／エスカレーター記号はあるが出口番号がなく、当該出口への対応付けができない。"
+ },
+ {
+  "id": "apia-apia27",
+  "stair_side": "",
+  "stair_basis_ja": "図で不明。公式フロアマップp.1（B1F）に「アスティ45／ホテルグレイスリー札幌」への矢印表記はあるが、方位記号も階段記号もその矢印に付されていない。",
+  "stair_source_url": "https://www.apiadome.com/assets/pdf/apia-floor-map-20260901.pdf",
+  "stair_page": 1,
+  "elevator": "",
+  "escalator": "",
+  "ev_es_basis_ja": "図で不明。公式フロアマップp.1（B1F）にはエレベーター／エスカレーター記号はあるが出口番号がなく、当該出口への対応付けができない。"
+ },
+ {
+  "id": "apia-apia28",
+  "stair_side": "",
+  "stair_basis_ja": "図で不明。公式フロアマップp.1（B1F）に「大丸札幌店」への矢印表記はあるが、南側／東側の区別も方位記号もなく、階段記号との対応付けができない。",
+  "stair_source_url": "https://www.apiadome.com/assets/pdf/apia-floor-map-20260901.pdf",
+  "stair_page": 1,
+  "elevator": "",
+  "escalator": "",
+  "ev_es_basis_ja": "図で不明。公式フロアマップp.1（B1F）にはエレベーター／エスカレーター記号はあるが出口番号がなく、当該出口への対応付けができない。"
+ },
+ {
+  "id": "apia-apia29",
+  "stair_side": "",
+  "stair_basis_ja": "図で不明。公式フロアマップp.1（B1F）に「大丸札幌店」への矢印表記はあるが、南側／東側の区別も方位記号もなく、階段記号との対応付けができない。",
+  "stair_source_url": "https://www.apiadome.com/assets/pdf/apia-floor-map-20260901.pdf",
+  "stair_page": 1,
+  "elevator": "",
+  "escalator": "",
+  "ev_es_basis_ja": "図で不明。公式フロアマップp.1（B1F）にはエレベーター／エスカレーター記号はあるが出口番号がなく、当該出口への対応付けができない。"
+ },
+ {
+  "id": "apia-apia30",
+  "stair_side": "",
+  "stair_basis_ja": "図で不明。公式フロアマップp.1（B1F）に当該接続先の表記自体がない。",
+  "stair_source_url": "https://www.apiadome.com/assets/pdf/apia-floor-map-20260901.pdf",
+  "stair_page": 1,
+  "elevator": "",
+  "escalator": "",
+  "ev_es_basis_ja": "図で不明。公式フロアマップp.1（B1F）にはエレベーター／エスカレーター記号はあるが出口番号がなく、当該出口への対応付けができない。"
+ },
+ {
+  "id": "apia-apia31",
+  "stair_side": "",
+  "stair_basis_ja": "図で不明。公式フロアマップp.1（B1F）に「東急百貨店」への矢印表記はあるが、方位記号も階段記号もその矢印に付されていない。",
+  "stair_source_url": "https://www.apiadome.com/assets/pdf/apia-floor-map-20260901.pdf",
+  "stair_page": 1,
+  "elevator": "",
+  "escalator": "",
+  "ev_es_basis_ja": "図で不明。公式フロアマップp.1（B1F）にはエレベーター／エスカレーター記号はあるが出口番号がなく、当該出口への対応付けができない。"
+ },
+ {
+  "id": "north-sq-sapporo-station-north-square-underground-passage01",
+  "stair_side": "",
+  "stair_basis_ja": "図で不明。駅周辺図p.1（さっぽろ駅）には「北出口1」のラベルと地下歩道の帯状形状のみが描かれ、階段フライトの記号・踏面線が描かれていないため、上り切る向きは図から読めない。",
+  "stair_source_url": "https://www.stsp.or.jp/wp-content/uploads/2026/06/eki_map_2026.pdf",
+  "stair_page": 1,
+  "elevator": "yes",
+  "escalator": "",
+  "ev_es_basis_ja": "駅周辺図p.1（さっぽろ駅）で「北出口1」ラベルの直北にエレベーター記号あり。エスカレーターは同図の凡例にないため図で不明。"
+ },
+ {
+  "id": "north-sq-sapporo-station-north-square-underground-passage02",
+  "stair_side": "",
+  "stair_basis_ja": "図で不明。駅周辺図p.1（さっぽろ駅）には「北出口2」のラベルと地下歩道の帯状形状のみが描かれ、階段フライトの記号・踏面線が描かれていないため、上り切る向きは図から読めない。",
+  "stair_source_url": "https://www.stsp.or.jp/wp-content/uploads/2026/06/eki_map_2026.pdf",
+  "stair_page": 1,
+  "elevator": "no",
+  "escalator": "",
+  "ev_es_basis_ja": "駅周辺図p.1（さっぽろ駅）の「北出口2」ラベル付近にエレベーター記号なし。エスカレーターは同図の凡例にないため図で不明。"
+ },
+ {
+  "id": "north-sq-sapporo-station-north-square-underground-passage03",
+  "stair_side": "",
+  "stair_basis_ja": "図で不明。駅周辺図p.1（さっぽろ駅）には「北出口3」のラベルと地下歩道の帯状形状のみが描かれ、階段フライトの記号・踏面線が描かれていないため、上り切る向きは図から読めない。",
+  "stair_source_url": "https://www.stsp.or.jp/wp-content/uploads/2026/06/eki_map_2026.pdf",
+  "stair_page": 1,
+  "elevator": "yes",
+  "escalator": "",
+  "ev_es_basis_ja": "駅周辺図p.1（さっぽろ駅）で「北出口3」ラベルの直北にエレベーター記号あり。エスカレーターは同図の凡例にないため図で不明。"
+ },
+ {
+  "id": "north-sq-sapporo-station-north-square-underground-passage04",
+  "stair_side": "",
+  "stair_basis_ja": "図で不明。駅周辺図p.1（さっぽろ駅）には北出口4のラベル自体が描かれておらず、階段フライトの記号もないため、上り切る向きは図から読めない。",
+  "stair_source_url": "https://www.stsp.or.jp/wp-content/uploads/2026/06/eki_map_2026.pdf",
+  "stair_page": 1,
+  "elevator": "",
+  "escalator": "",
+  "ev_es_basis_ja": "図で不明。駅周辺図p.1（さっぽろ駅）に北出口4／7のラベル自体が描かれておらず、エレベーター記号との対応付けができない。エスカレーターは同図の凡例にない。"
+ },
+ {
+  "id": "north-sq-sapporo-station-north-square-underground-passage05",
+  "stair_side": "",
+  "stair_basis_ja": "図で不明。駅周辺図p.1（さっぽろ駅）には「北出口5」のラベルと地下歩道の帯状形状のみが描かれ、階段フライトの記号・踏面線が描かれていないため、上り切る向きは図から読めない。",
+  "stair_source_url": "https://www.stsp.or.jp/wp-content/uploads/2026/06/eki_map_2026.pdf",
+  "stair_page": 1,
+  "elevator": "yes",
+  "escalator": "",
+  "ev_es_basis_ja": "駅周辺図p.1（さっぽろ駅）で「北出口5」ラベルの直北にエレベーター記号あり。エスカレーターは同図の凡例にないため図で不明。"
+ },
+ {
+  "id": "north-sq-sapporo-station-north-square-underground-passage06",
+  "stair_side": "",
+  "stair_basis_ja": "図で不明。駅周辺図p.1（さっぽろ駅）には「北出口6」のラベルと地下歩道の帯状形状のみが描かれ、階段フライトの記号・踏面線が描かれていないため、上り切る向きは図から読めない。",
+  "stair_source_url": "https://www.stsp.or.jp/wp-content/uploads/2026/06/eki_map_2026.pdf",
+  "stair_page": 1,
+  "elevator": "yes",
+  "escalator": "",
+  "ev_es_basis_ja": "駅周辺図p.1（さっぽろ駅）で「北出口6」ラベルの直北にエレベーター記号あり。エスカレーターは同図の凡例にないため図で不明。"
+ },
+ {
+  "id": "north-sq-sapporo-station-north-square-underground-passage07",
+  "stair_side": "",
+  "stair_basis_ja": "図で不明。駅周辺図p.1（さっぽろ駅）には北出口7のラベル自体が描かれておらず、階段フライトの記号もないため、上り切る向きは図から読めない。",
+  "stair_source_url": "https://www.stsp.or.jp/wp-content/uploads/2026/06/eki_map_2026.pdf",
+  "stair_page": 1,
+  "elevator": "",
+  "escalator": "",
+  "ev_es_basis_ja": "図で不明。駅周辺図p.1（さっぽろ駅）に北出口4／7のラベル自体が描かれておらず、エレベーター記号との対応付けができない。エスカレーターは同図の凡例にない。"
+ },
+ {
+  "id": "north-sq-sapporo-station-north-square-underground-passage08",
+  "stair_side": "",
+  "stair_basis_ja": "図で不明。駅周辺図p.1（さっぽろ駅）には「北出口8」のラベルと地下歩道の帯状形状のみが描かれ、階段フライトの記号・踏面線が描かれていないため、上り切る向きは図から読めない。",
+  "stair_source_url": "https://www.stsp.or.jp/wp-content/uploads/2026/06/eki_map_2026.pdf",
+  "stair_page": 1,
+  "elevator": "no",
+  "escalator": "",
+  "ev_es_basis_ja": "駅周辺図p.1（さっぽろ駅）の「北出口8」ラベル付近にエレベーター記号なし。エスカレーターは同図の凡例にないため図で不明。"
+ },
+ {
+  "id": "north-sq-sapporo-station-north-square-underground-passage09",
+  "stair_side": "",
+  "stair_basis_ja": "図で不明。駅周辺図p.1（さっぽろ駅）には「北出口9」のラベルと地下歩道の帯状形状のみが描かれ、階段フライトの記号・踏面線が描かれていないため、上り切る向きは図から読めない。",
+  "stair_source_url": "https://www.stsp.or.jp/wp-content/uploads/2026/06/eki_map_2026.pdf",
+  "stair_page": 1,
+  "elevator": "no",
+  "escalator": "",
+  "ev_es_basis_ja": "駅周辺図p.1（さっぽろ駅）の「北出口9」ラベル付近にエレベーター記号なし。エスカレーターは同図の凡例にないため図で不明。"
+ },
+ {
+  "id": "north-sq-sapporo-station-north-square-underground-passage10",
+  "stair_side": "",
+  "stair_basis_ja": "図で不明。駅周辺図p.1（さっぽろ駅）には「北出口10」のラベルと地下歩道の帯状形状のみが描かれ、階段フライトの記号・踏面線が描かれていないため、上り切る向きは図から読めない。",
+  "stair_source_url": "https://www.stsp.or.jp/wp-content/uploads/2026/06/eki_map_2026.pdf",
+  "stair_page": 1,
+  "elevator": "no",
+  "escalator": "",
+  "ev_es_basis_ja": "駅周辺図p.1（さっぽろ駅）の「北出口10」ラベル付近にエレベーター記号なし。エスカレーターは同図の凡例にないため図で不明。"
+ },
+ {
+  "id": "north-sq-sapporo-station-north-square-underground-passage11",
+  "stair_side": "",
+  "stair_basis_ja": "図で不明。駅周辺図p.1（さっぽろ駅）には「北出口11」のラベルと地下歩道の帯状形状のみが描かれ、階段フライトの記号・踏面線が描かれていないため、上り切る向きは図から読めない。",
+  "stair_source_url": "https://www.stsp.or.jp/wp-content/uploads/2026/06/eki_map_2026.pdf",
+  "stair_page": 1,
+  "elevator": "no",
+  "escalator": "",
+  "ev_es_basis_ja": "駅周辺図p.1（さっぽろ駅）の「北出口11」ラベル付近にエレベーター記号なし。エスカレーターは同図の凡例にないため図で不明。"
+ },
+ {
+  "id": "north-sq-sapporo-station-north-square-underground-passage12",
+  "stair_side": "",
+  "stair_basis_ja": "図で不明。駅周辺図p.1（さっぽろ駅）には「北出口12」のラベルと地下歩道の帯状形状のみが描かれ、階段フライトの記号・踏面線が描かれていないため、上り切る向きは図から読めない。",
+  "stair_source_url": "https://www.stsp.or.jp/wp-content/uploads/2026/06/eki_map_2026.pdf",
+  "stair_page": 1,
+  "elevator": "no",
+  "escalator": "",
+  "ev_es_basis_ja": "駅周辺図p.1（さっぽろ駅）の「北出口12」ラベル付近にエレベーター記号なし。エスカレーターは同図の凡例にないため図で不明。"
+ },
+ {
+  "id": "north-sq-sapporo-station-north-square-underground-passage13",
+  "stair_side": "",
+  "stair_basis_ja": "図で不明。駅周辺図p.1（さっぽろ駅）には「北出口13」のラベルと地下歩道の帯状形状のみが描かれ、階段フライトの記号・踏面線が描かれていないため、上り切る向きは図から読めない。",
+  "stair_source_url": "https://www.stsp.or.jp/wp-content/uploads/2026/06/eki_map_2026.pdf",
+  "stair_page": 1,
+  "elevator": "no",
+  "escalator": "",
+  "ev_es_basis_ja": "駅周辺図p.1（さっぽろ駅）の「北出口13」ラベル付近にエレベーター記号なし。エスカレーターは同図の凡例にないため図で不明。"
+ }
+]

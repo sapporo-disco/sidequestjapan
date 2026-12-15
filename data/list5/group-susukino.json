@@ -1,0 +1,252 @@
+[
+ {
+  "id": "susukino-sta-susukino-station01",
+  "stair_side": "北",
+  "stair_basis_ja": "構内図に方位記号なし。図左のポールタウン（北側）と上側の南4条西3丁目・下側の南4条西4丁目の表記から、図左=北・図上=東・図下=西として読んだ。1番出口階段内の白矢印が図左向き。",
+  "stair_source_url": "https://www.city.sapporo.jp/documents/23641/n08sususkino20240202.pdf",
+  "stair_page": 1,
+  "elevator": "no",
+  "escalator": "no",
+  "ev_es_basis_ja": "1番階段付近にEV・ES記号なし。"
+ },
+ {
+  "id": "susukino-sta-susukino-station02",
+  "stair_side": "西",
+  "stair_basis_ja": "構内図に方位記号なし。図左のポールタウン（北側）と上側の南4条西3丁目・下側の南4条西4丁目の表記から、図左=北・図上=東・図下=西として読んだ。2番出口の最終階段内の白矢印が図下向き（斜め分岐も図下方向へ合流）。",
+  "stair_source_url": "https://www.city.sapporo.jp/documents/23641/n08sususkino20240202.pdf",
+  "stair_page": 1,
+  "elevator": "no",
+  "escalator": "no",
+  "ev_es_basis_ja": "2番階段付近にEV・ES記号なし。"
+ },
+ {
+  "id": "susukino-sta-susukino-station03",
+  "stair_side": "西",
+  "stair_basis_ja": "構内図に方位記号なし。図左のポールタウン（北側）と上側の南4条西3丁目・下側の南4条西4丁目の表記から、図左=北・図上=東・図下=西として読んだ。3番出口階段内の白矢印が折れて最後は図下向き。",
+  "stair_source_url": "https://www.city.sapporo.jp/documents/23641/n08sususkino20240202.pdf",
+  "stair_page": 1,
+  "elevator": "no",
+  "escalator": "no",
+  "ev_es_basis_ja": "3番階段付近にEV・ES記号なし。"
+ },
+ {
+  "id": "susukino-sta-susukino-station04",
+  "stair_side": "西",
+  "stair_basis_ja": "構内図に方位記号なし。図左のポールタウン（北側）と上側の南4条西3丁目・下側の南4条西4丁目の表記から、図左=北・図上=東・図下=西として読んだ。4番出口の長い階段内の白矢印が図下向き。",
+  "stair_source_url": "https://www.city.sapporo.jp/documents/23641/n08sususkino20240202.pdf",
+  "stair_page": 1,
+  "elevator": "yes",
+  "escalator": "yes",
+  "ev_es_basis_ja": "階段上端にES記号、バリアフリールート破線の先（図下端）にEV記号。"
+ },
+ {
+  "id": "susukino-sta-susukino-station05",
+  "stair_side": "西",
+  "stair_basis_ja": "構内図に方位記号なし。図左のポールタウン（北側）と上側の南4条西3丁目・下側の南4条西4丁目の表記から、図左=北・図上=東・図下=西として読んだ。5番出口階段は踏面線が図の横線で、通路側（図上）から開口側（図下）へ上る配置。矢印自体は図にない。",
+  "stair_source_url": "https://www.city.sapporo.jp/documents/23641/n08sususkino20240202.pdf",
+  "stair_page": 1,
+  "elevator": "yes",
+  "escalator": "no",
+  "ev_es_basis_ja": "5番階段の図上側にEV記号とバリアフリールート破線。ES記号なし。"
+ },
+ {
+  "id": "bus-center-sta-bus-center-mae-station00",
+  "stair_side": "",
+  "stair_basis_ja": "図で不明。構内図に方位記号なし。図左の「大通駅方面」と上側の大通東・北1条東、下側の南1条東の表記から、図上=北・図右=東・図下=南・図左=西として読んだ。バスセンター入口の階段矢印は図左向きと図右向きの2本があり、地上側でどちらを向いて上り切るか図だけでは確定できない。",
+  "stair_source_url": "https://www.city.sapporo.jp/documents/23641/basusenntaekikounaizu.pdf",
+  "stair_page": 1,
+  "elevator": "no",
+  "escalator": "yes",
+  "ev_es_basis_ja": "バスセンター入口階段の間にES記号。EV記号なし。"
+ },
+ {
+  "id": "bus-center-sta-bus-center-mae-station01",
+  "stair_side": "南",
+  "stair_basis_ja": "構内図に方位記号なし。図左の「大通駅方面」と上側の大通東・北1条東、下側の南1条東の表記から、図上=北・図右=東・図下=南・図左=西として読んだ。1番出口階段内の白矢印が図下向き。",
+  "stair_source_url": "https://www.city.sapporo.jp/documents/23641/basusenntaekikounaizu.pdf",
+  "stair_page": 1,
+  "elevator": "no",
+  "escalator": "no",
+  "ev_es_basis_ja": "1番階段付近にEV・ES記号なし。"
+ },
+ {
+  "id": "bus-center-sta-bus-center-mae-station02",
+  "stair_side": "北",
+  "stair_basis_ja": "構内図に方位記号なし。図左の「大通駅方面」と上側の大通東・北1条東、下側の南1条東の表記から、図上=北・図右=東・図下=南・図左=西として読んだ。2番出口階段内の白矢印が図上向き。",
+  "stair_source_url": "https://www.city.sapporo.jp/documents/23641/basusenntaekikounaizu.pdf",
+  "stair_page": 1,
+  "elevator": "no",
+  "escalator": "yes",
+  "ev_es_basis_ja": "2番階段の付け根にES記号。EV記号なし（隣の記号はコインロッカー）。"
+ },
+ {
+  "id": "bus-center-sta-bus-center-mae-station03",
+  "stair_side": "西",
+  "stair_basis_ja": "構内図に方位記号なし。図左の「大通駅方面」と上側の大通東・北1条東、下側の南1条東の表記から、図上=北・図右=東・図下=南・図左=西として読んだ。3番出口階段内の白矢印が図左向き。",
+  "stair_source_url": "https://www.city.sapporo.jp/documents/23641/basusenntaekikounaizu.pdf",
+  "stair_page": 1,
+  "elevator": "no",
+  "escalator": "no",
+  "ev_es_basis_ja": "3番階段付近にEV・ES記号なし。"
+ },
+ {
+  "id": "bus-center-sta-bus-center-mae-station04",
+  "stair_side": "東",
+  "stair_basis_ja": "構内図に方位記号なし。図左の「大通駅方面」と上側の大通東・北1条東、下側の南1条東の表記から、図上=北・図右=東・図下=南・図左=西として読んだ。4番出口階段内の白矢印が図右向き。",
+  "stair_source_url": "https://www.city.sapporo.jp/documents/23641/basusenntaekikounaizu.pdf",
+  "stair_page": 1,
+  "elevator": "no",
+  "escalator": "no",
+  "ev_es_basis_ja": "4番階段付近にEV・ES記号なし。"
+ },
+ {
+  "id": "bus-center-sta-bus-center-mae-station05",
+  "stair_side": "南",
+  "stair_basis_ja": "構内図に方位記号なし。図左の「大通駅方面」と上側の大通東・北1条東、下側の南1条東の表記から、図上=北・図右=東・図下=南・図左=西として読んだ。5番出口は図上向きに上り、頂部の階段でUターンして白矢印が最後は図下向き。",
+  "stair_source_url": "https://www.city.sapporo.jp/documents/23641/basusenntaekikounaizu.pdf",
+  "stair_page": 1,
+  "elevator": "no",
+  "escalator": "no",
+  "ev_es_basis_ja": "5番階段付近にEV・ES記号なし。"
+ },
+ {
+  "id": "bus-center-sta-bus-center-mae-station06",
+  "stair_side": "西",
+  "stair_basis_ja": "構内図に方位記号なし。図左の「大通駅方面」と上側の大通東・北1条東、下側の南1条東の表記から、図上=北・図右=東・図下=南・図左=西として読んだ。6番出口階段内の白矢印が図左向き。",
+  "stair_source_url": "https://www.city.sapporo.jp/documents/23641/basusenntaekikounaizu.pdf",
+  "stair_page": 1,
+  "elevator": "no",
+  "escalator": "no",
+  "ev_es_basis_ja": "6番階段付近にEV・ES記号なし。"
+ },
+ {
+  "id": "bus-center-sta-bus-center-mae-station07",
+  "stair_side": "西",
+  "stair_basis_ja": "構内図に方位記号なし。図左の「大通駅方面」と上側の大通東・北1条東、下側の南1条東の表記から、図上=北・図右=東・図下=南・図左=西として読んだ。7番出口階段内の白矢印が図左向き。",
+  "stair_source_url": "https://www.city.sapporo.jp/documents/23641/basusenntaekikounaizu.pdf",
+  "stair_page": 1,
+  "elevator": "yes",
+  "escalator": "no",
+  "ev_es_basis_ja": "7番階段の図右側にEV記号とバリアフリールート破線。ES記号なし。"
+ },
+ {
+  "id": "bus-center-sta-bus-center-mae-station08",
+  "stair_side": "北",
+  "stair_basis_ja": "構内図に方位記号なし。図左の「大通駅方面」と上側の大通東・北1条東、下側の南1条東の表記から、図上=北・図右=東・図下=南・図左=西として読んだ。8番出口階段内の白矢印が図上向き。",
+  "stair_source_url": "https://www.city.sapporo.jp/documents/23641/basusenntaekikounaizu.pdf",
+  "stair_page": 1,
+  "elevator": "yes",
+  "escalator": "no",
+  "ev_es_basis_ja": "8番通路内にEV記号とバリアフリールート破線。ES記号はホーム連絡階段側のもので8番階段にはなし。"
+ },
+ {
+  "id": "bus-center-sta-bus-center-mae-station09",
+  "stair_side": "西",
+  "stair_basis_ja": "構内図に方位記号なし。図左の「大通駅方面」と上側の大通東・北1条東、下側の南1条東の表記から、図上=北・図右=東・図下=南・図左=西として読んだ。9番出口階段内の白矢印が折れて最後は図左向き。",
+  "stair_source_url": "https://www.city.sapporo.jp/documents/23641/basusenntaekikounaizu.pdf",
+  "stair_page": 1,
+  "elevator": "yes",
+  "escalator": "no",
+  "ev_es_basis_ja": "9番の図左側通路端にEV記号とバリアフリールート破線。ES記号はホーム連絡階段側のもので9番階段にはなし。"
+ },
+ {
+  "id": "bus-center-sta-bus-center-mae-station10",
+  "stair_side": "東",
+  "stair_basis_ja": "構内図に方位記号なし。図左の「大通駅方面」と上側の大通東・北1条東、下側の南1条東の表記から、図上=北・図右=東・図下=南・図左=西として読んだ。10番出口階段内の白矢印が折れて最後は図右向き。",
+  "stair_source_url": "https://www.city.sapporo.jp/documents/23641/basusenntaekikounaizu.pdf",
+  "stair_page": 1,
+  "elevator": "no",
+  "escalator": "no",
+  "ev_es_basis_ja": "10番階段付近にEV・ES記号なし。"
+ },
+ {
+  "id": "kita1jo-kita1jo-underground-walkway01",
+  "stair_side": "",
+  "stair_basis_ja": "図で不明。国土交通省PDF p.3概略配置図・地下1階平面図（公共地下歩道）は左上に方位記号（N=図上）があり出口位置と階段記号は読めるが、階段の上り方向を示す矢印や地上側の踊り場・開口が描かれておらず、上り切った時の向きは確定できない。",
+  "stair_source_url": "https://www.mlit.go.jp/road/sisaku/parking/ope_mente/pdf3/1-2.pdf",
+  "stair_page": 3,
+  "elevator": "no",
+  "escalator": "no",
+  "ev_es_basis_ja": "地下1階平面図で当該出口付近にEV記号なし（EV記号は出口3・WC付近のみ）。ES記号は図中になし。"
+ },
+ {
+  "id": "kita1jo-kita1jo-underground-walkway02",
+  "stair_side": "",
+  "stair_basis_ja": "図で不明。国土交通省PDF p.3概略配置図・地下1階平面図（公共地下歩道）は左上に方位記号（N=図上）があり出口位置と階段記号は読めるが、階段の上り方向を示す矢印や地上側の踊り場・開口が描かれておらず、上り切った時の向きは確定できない。",
+  "stair_source_url": "https://www.mlit.go.jp/road/sisaku/parking/ope_mente/pdf3/1-2.pdf",
+  "stair_page": 3,
+  "elevator": "no",
+  "escalator": "no",
+  "ev_es_basis_ja": "地下1階平面図で当該出口付近にEV記号なし（EV記号は出口3・WC付近のみ）。ES記号は図中になし。"
+ },
+ {
+  "id": "kita1jo-kita1jo-underground-walkway03",
+  "stair_side": "",
+  "stair_basis_ja": "図で不明。国土交通省PDF p.3概略配置図・地下1階平面図（公共地下歩道）は左上に方位記号（N=図上）があり出口位置と階段記号は読めるが、階段の上り方向を示す矢印や地上側の踊り場・開口が描かれておらず、上り切った時の向きは確定できない。",
+  "stair_source_url": "https://www.mlit.go.jp/road/sisaku/parking/ope_mente/pdf3/1-2.pdf",
+  "stair_page": 3,
+  "elevator": "yes",
+  "escalator": "no",
+  "ev_es_basis_ja": "地下1階平面図で出口3とWCの図右側に「EV」記号。ES記号は図中になし。"
+ },
+ {
+  "id": "kita1jo-kita1jo-underground-walkway04",
+  "stair_side": "",
+  "stair_basis_ja": "図で不明。国土交通省PDF p.3概略配置図・地下1階平面図（公共地下歩道）は左上に方位記号（N=図上）があり出口位置と階段記号は読めるが、階段の上り方向を示す矢印や地上側の踊り場・開口が描かれておらず、上り切った時の向きは確定できない。",
+  "stair_source_url": "https://www.mlit.go.jp/road/sisaku/parking/ope_mente/pdf3/1-2.pdf",
+  "stair_page": 3,
+  "elevator": "no",
+  "escalator": "no",
+  "ev_es_basis_ja": "地下1階平面図で当該出口付近にEV記号なし（EV記号は出口3・WC付近のみ）。ES記号は図中になし。"
+ },
+ {
+  "id": "kita1jo-kita1jo-underground-walkway05",
+  "stair_side": "",
+  "stair_basis_ja": "図で不明。国土交通省PDF p.3概略配置図・地下1階平面図（公共地下歩道）は左上に方位記号（N=図上）があり出口位置と階段記号は読めるが、階段の上り方向を示す矢印や地上側の踊り場・開口が描かれておらず、上り切った時の向きは確定できない。",
+  "stair_source_url": "https://www.mlit.go.jp/road/sisaku/parking/ope_mente/pdf3/1-2.pdf",
+  "stair_page": 3,
+  "elevator": "no",
+  "escalator": "no",
+  "ev_es_basis_ja": "地下1階平面図で当該出口付近にEV記号なし（EV記号は出口3・WC付近のみ）。ES記号は図中になし。"
+ },
+ {
+  "id": "kita1jo-kita1jo-underground-walkway06",
+  "stair_side": "",
+  "stair_basis_ja": "図で不明。国土交通省PDF p.3概略配置図・地下1階平面図（公共地下歩道）は左上に方位記号（N=図上）があり出口位置と階段記号は読めるが、階段の上り方向を示す矢印や地上側の踊り場・開口が描かれておらず、上り切った時の向きは確定できない。",
+  "stair_source_url": "https://www.mlit.go.jp/road/sisaku/parking/ope_mente/pdf3/1-2.pdf",
+  "stair_page": 3,
+  "elevator": "no",
+  "escalator": "no",
+  "ev_es_basis_ja": "地下1階平面図で当該出口付近にEV記号なし（EV記号は出口3・WC付近のみ）。ES記号は図中になし。"
+ },
+ {
+  "id": "kita1jo-kita1jo-underground-walkway07",
+  "stair_side": "",
+  "stair_basis_ja": "図で不明。国土交通省PDF p.3概略配置図・地下1階平面図（公共地下歩道）は左上に方位記号（N=図上）があり出口位置と階段記号は読めるが、階段の上り方向を示す矢印や地上側の踊り場・開口が描かれておらず、上り切った時の向きは確定できない。",
+  "stair_source_url": "https://www.mlit.go.jp/road/sisaku/parking/ope_mente/pdf3/1-2.pdf",
+  "stair_page": 3,
+  "elevator": "no",
+  "escalator": "no",
+  "ev_es_basis_ja": "地下1階平面図で当該出口付近にEV記号なし（EV記号は出口3・WC付近のみ）。ES記号は図中になし。"
+ },
+ {
+  "id": "kita1jo-kita1jo-underground-walkway08",
+  "stair_side": "",
+  "stair_basis_ja": "図で不明。国土交通省PDF p.3概略配置図・地下1階平面図（公共地下歩道）は左上に方位記号（N=図上）があり出口位置と階段記号は読めるが、階段の上り方向を示す矢印や地上側の踊り場・開口が描かれておらず、上り切った時の向きは確定できない。",
+  "stair_source_url": "https://www.mlit.go.jp/road/sisaku/parking/ope_mente/pdf3/1-2.pdf",
+  "stair_page": 3,
+  "elevator": "no",
+  "escalator": "no",
+  "ev_es_basis_ja": "地下1階平面図で当該出口付近にEV記号なし（EV記号は出口3・WC付近のみ）。ES記号は図中になし。"
+ },
+ {
+  "id": "nishi2-nishi2chome-underground-walkway01",
+  "stair_side": "",
+  "stair_basis_ja": "図で不明。札幌市公式の西2丁目地下歩道資料PDFは検索では見つかったが、2026-12-15時点で公式URLを開くと「ご指定のページは見つかりませんでした」となり図を目視できなかった。大通駅構内図（札幌市交通局）にも西2丁目地下歩道1番出口自体の階段は描かれていない。",
+  "stair_source_url": "",
+  "stair_page": null,
+  "elevator": "図で不明",
+  "escalator": "図で不明",
+  "ev_es_basis_ja": "公式図を目視できなかったためEV・ESとも図で不明。"
+ }
+]

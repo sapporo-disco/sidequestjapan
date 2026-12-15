@@ -1,0 +1,282 @@
+[
+ {
+  "id": "aurora-aurora-town01",
+  "stair_side": "",
+  "stair_basis_ja": "図で不明：図p.1オーロラタウン西端（大通西3）北側には大通ビッセ付近の横縞階段記号等があるが、出口名の表示がなく、大通公園3丁目の西／中央／バス乗り場等の複数出口との対応を一意に特定できない。",
+  "stair_source_url": "https://www.sapporo-chikagai.jp/assets/img/floor/chikamap_j.pdf?261201-1",
+  "stair_page": 1,
+  "elevator": "no",
+  "escalator": "no",
+  "ev_es_basis_ja": "図p.1オーロラタウン内のESアイコンはオーロラスクエア付近とバスセンター前駅B1⇔B2通路のみで本出口付近になく、EVアイコンは隣接ビル／駅・駐車場側のみ。公式FAQでも地下街内に地上へ出るEVはないと明記。"
+ },
+ {
+  "id": "aurora-aurora-town02",
+  "stair_side": "",
+  "stair_basis_ja": "図で不明：図p.1オーロラタウン西側（大通西3〜西2）北側の階段記号は大通ビッセ付近とオーロラコーナー付近等に限られ、出口名の表示がなく本出口との対応を一意に特定できない。",
+  "stair_source_url": "https://www.sapporo-chikagai.jp/assets/img/floor/chikamap_j.pdf?261201-1",
+  "stair_page": 1,
+  "elevator": "no",
+  "escalator": "no",
+  "ev_es_basis_ja": "図p.1オーロラタウン内のESアイコンはオーロラスクエア付近とバスセンター前駅B1⇔B2通路のみで本出口付近になく、EVアイコンは隣接ビル／駅・駐車場側のみ。公式FAQでも地下街内に地上へ出るEVはないと明記。"
+ },
+ {
+  "id": "aurora-aurora-town03",
+  "stair_side": "",
+  "stair_basis_ja": "図で不明：図p.1に新千歳空港行きバス乗り場の表示がなく、対応する階段記号を特定できない。",
+  "stair_source_url": "https://www.sapporo-chikagai.jp/assets/img/floor/chikamap_j.pdf?261201-1",
+  "stair_page": 1,
+  "elevator": "no",
+  "escalator": "no",
+  "ev_es_basis_ja": "図p.1オーロラタウン内のESアイコンはオーロラスクエア付近とバスセンター前駅B1⇔B2通路のみで本出口付近になく、EVアイコンは隣接ビル／駅・駐車場側のみ。公式FAQでも地下街内に地上へ出るEVはないと明記。"
+ },
+ {
+  "id": "aurora-aurora-town04",
+  "stair_side": "",
+  "stair_basis_ja": "図で不明：図p.1南側大通西3の建物表示は「桂和大通ビル51」「明治安田生命札幌大通ビル」で「旧北海道新聞社ビル」の表示がなく、同ビル前の南向き階段ハッチ（縦縞）が本出口か図だけでは確認できない。",
+  "stair_source_url": "https://www.sapporo-chikagai.jp/assets/img/floor/chikamap_j.pdf?261201-1",
+  "stair_page": 1,
+  "elevator": "no",
+  "escalator": "no",
+  "ev_es_basis_ja": "図p.1オーロラタウン内のESアイコンはオーロラスクエア付近とバスセンター前駅B1⇔B2通路のみで本出口付近になく、EVアイコンは隣接ビル／駅・駐車場側のみ。公式FAQでも地下街内に地上へ出るEVはないと明記。"
+ },
+ {
+  "id": "aurora-aurora-town05",
+  "stair_side": "",
+  "stair_basis_ja": "図で不明：図p.1北側に「大通郵便局」の表示はあるが、その位置に階段ハッチが描かれておらず（近傍の階段記号はオーロラコーナー付近）、階段の向きは図で判断できない。",
+  "stair_source_url": "https://www.sapporo-chikagai.jp/assets/img/floor/chikamap_j.pdf?261201-1",
+  "stair_page": 1,
+  "elevator": "no",
+  "escalator": "no",
+  "ev_es_basis_ja": "図p.1オーロラタウン内のESアイコンはオーロラスクエア付近とバスセンター前駅B1⇔B2通路のみで本出口付近になく、EVアイコンは隣接ビル／駅・駐車場側のみ。公式FAQでも地下街内に地上へ出るEVはないと明記。"
+ },
+ {
+  "id": "aurora-aurora-town06",
+  "stair_side": "",
+  "stair_basis_ja": "図で不明：図p.1北側大通西2付近の階段記号はオーロラコーナー付近等に限られ、出口名の表示がなく大通公園2丁目の西／中央／東等の複数出口との対応を一意に特定できない。",
+  "stair_source_url": "https://www.sapporo-chikagai.jp/assets/img/floor/chikamap_j.pdf?261201-1",
+  "stair_page": 1,
+  "elevator": "no",
+  "escalator": "no",
+  "ev_es_basis_ja": "図p.1オーロラタウン内のESアイコンはオーロラスクエア付近とバスセンター前駅B1⇔B2通路のみで本出口付近になく、EVアイコンは隣接ビル／駅・駐車場側のみ。公式FAQでも地下街内に地上へ出るEVはないと明記。"
+ },
+ {
+  "id": "aurora-aurora-town07",
+  "stair_side": "",
+  "stair_basis_ja": "図で不明：図p.1に大通公園2丁目中央に当たる出口名・階段ハッチの明示がなく、対応を一意に特定できない。",
+  "stair_source_url": "https://www.sapporo-chikagai.jp/assets/img/floor/chikamap_j.pdf?261201-1",
+  "stair_page": 1,
+  "elevator": "no",
+  "escalator": "no",
+  "ev_es_basis_ja": "図p.1オーロラタウン内のESアイコンはオーロラスクエア付近とバスセンター前駅B1⇔B2通路のみで本出口付近になく、EVアイコンは隣接ビル／駅・駐車場側のみ。公式FAQでも地下街内に地上へ出るEVはないと明記。"
+ },
+ {
+  "id": "aurora-aurora-town08",
+  "stair_side": "",
+  "stair_basis_ja": "図で不明：図p.1に大通公園2丁目東に当たる出口名・階段ハッチの明示がなく、対応を一意に特定できない（南側オーロラプラザ付近の南向きハッチは公園側出口とは図で結び付けられない）。",
+  "stair_source_url": "https://www.sapporo-chikagai.jp/assets/img/floor/chikamap_j.pdf?261201-1",
+  "stair_page": 1,
+  "elevator": "no",
+  "escalator": "no",
+  "ev_es_basis_ja": "図p.1オーロラタウン内のESアイコンはオーロラスクエア付近とバスセンター前駅B1⇔B2通路のみで本出口付近になく、EVアイコンは隣接ビル／駅・駐車場側のみ。公式FAQでも地下街内に地上へ出るEVはないと明記。"
+ },
+ {
+  "id": "aurora-aurora-town09",
+  "stair_side": "",
+  "stair_basis_ja": "図で不明：図p.1北側に「市役所」の表示はあるが、その位置に階段ハッチが描かれておらず、階段の向きは図で判断できない。",
+  "stair_source_url": "https://www.sapporo-chikagai.jp/assets/img/floor/chikamap_j.pdf?261201-1",
+  "stair_page": 1,
+  "elevator": "no",
+  "escalator": "no",
+  "ev_es_basis_ja": "図p.1オーロラタウン内のESアイコンはオーロラスクエア付近とバスセンター前駅B1⇔B2通路のみで本出口付近になく、EVアイコンは隣接ビル／駅・駐車場側のみ。公式FAQでも地下街内に地上へ出るEVはないと明記。"
+ },
+ {
+  "id": "aurora-aurora-town10",
+  "stair_side": "",
+  "stair_basis_ja": "図で不明：図p.1東端（大通西1）北側にはコクミン28上の幅広い縦縞階段ハッチとテレビ塔下の横縞階段記号があるが、ハルニレ・花時計の表示がなく、1丁目の複数出口（公園／駐輪場／テレビ塔等）との対応を一意に特定できない。",
+  "stair_source_url": "https://www.sapporo-chikagai.jp/assets/img/floor/chikamap_j.pdf?261201-1",
+  "stair_page": 1,
+  "elevator": "no",
+  "escalator": "unconfirmed",
+  "ev_es_basis_ja": "EVは図p.1でオーロラスクエア／隣接ビル／駅・駐車場側にのみアイコンがあり、公式FAQでも地下街内に地上へ出るEVはないと明記するためno。ESはオーロラスクエア付近にアイコンがあるが本出口との対応が図で一意に特定できないためunconfirmed。"
+ },
+ {
+  "id": "aurora-aurora-town11",
+  "stair_side": "",
+  "stair_basis_ja": "図で不明：図p.1東端（大通西1）北側の階段記号はコクミン28上の縦縞ハッチとテレビ塔下の横縞記号等で、出口名の表示がなく1丁目の複数出口との対応を一意に特定できない。",
+  "stair_source_url": "https://www.sapporo-chikagai.jp/assets/img/floor/chikamap_j.pdf?261201-1",
+  "stair_page": 1,
+  "elevator": "no",
+  "escalator": "unconfirmed",
+  "ev_es_basis_ja": "EVは図p.1でオーロラスクエア／隣接ビル／駅・駐車場側にのみアイコンがあり、公式FAQでも地下街内に地上へ出るEVはないと明記するためno。ESはオーロラスクエア付近にアイコンがあるが本出口との対応が図で一意に特定できないためunconfirmed。"
+ },
+ {
+  "id": "aurora-aurora-town12",
+  "stair_side": "",
+  "stair_basis_ja": "図で不明：図p.1に大通西1丁目駐輪場の表示がなく、対応する階段記号を特定できない。",
+  "stair_source_url": "https://www.sapporo-chikagai.jp/assets/img/floor/chikamap_j.pdf?261201-1",
+  "stair_page": 1,
+  "elevator": "no",
+  "escalator": "unconfirmed",
+  "ev_es_basis_ja": "EVは図p.1でオーロラスクエア／隣接ビル／駅・駐車場側にのみアイコンがあり、公式FAQでも地下街内に地上へ出るEVはないと明記するためno。ESはオーロラスクエア付近にアイコンがあるが本出口との対応が図で一意に特定できないためunconfirmed。"
+ },
+ {
+  "id": "aurora-aurora-town13",
+  "stair_side": "",
+  "stair_basis_ja": "図で不明：図p.1にテレビ塔の絵とその下に横縞階段記号はあるが、出口名の表示がなく、コクミン28上の縦縞ハッチ等1丁目の複数出口との対応を一意に特定できないため、向きは確定しない。",
+  "stair_source_url": "https://www.sapporo-chikagai.jp/assets/img/floor/chikamap_j.pdf?261201-1",
+  "stair_page": 1,
+  "elevator": "no",
+  "escalator": "unconfirmed",
+  "ev_es_basis_ja": "EVは図p.1でオーロラスクエア／隣接ビル／駅・駐車場側にのみアイコンがあり、公式FAQでも地下街内に地上へ出るEVはないと明記するためno。ESはオーロラスクエア付近にアイコンがあるが本出口との対応が図で一意に特定できないためunconfirmed。"
+ },
+ {
+  "id": "pole-pole-town01",
+  "stair_side": "北",
+  "stair_basis_ja": "図p.1ポールタウン北端西側、日之出ビル表示の南側（図上は店舗1・2の下）に縦縞の階段ハッチがあり、店舗2・3間の灰色通路から図の左（方位記号Nの向き＝北）へ伸びる。通路側が地下側、ハッチの伸びる先が地上側と読めるため、上り切った向きは北。",
+  "stair_source_url": "https://www.sapporo-chikagai.jp/assets/img/floor/chikamap_j.pdf?261201-1",
+  "stair_page": 1,
+  "elevator": "no",
+  "escalator": "no",
+  "ev_es_basis_ja": "図p.1ポールタウン内のEVアイコンはモユクサッポロ通路、ESアイコンはモユク通路と狸小路4通路のみで、本出口付近にEV・ESアイコンなし。公式FAQでも地下街内に地上へ出るEVはないと明記。"
+ },
+ {
+  "id": "pole-pole-town02",
+  "stair_side": "南",
+  "stair_basis_ja": "図p.1ポールタウン西側「札幌4丁目プレイス／市電のりば」表示の北側（図上は店舗7・8の下）に縦縞の階段ハッチがあり、店舗6・7間の灰色通路から図の右（南）へ伸びるため、上り切った向きは南。図の建物表記は「4丁目プラザ」でなく「札幌4丁目プレイス」である点は要留意。",
+  "stair_source_url": "https://www.sapporo-chikagai.jp/assets/img/floor/chikamap_j.pdf?261201-1",
+  "stair_page": 1,
+  "elevator": "no",
+  "escalator": "no",
+  "ev_es_basis_ja": "図p.1ポールタウン内のEVアイコンはモユクサッポロ通路、ESアイコンはモユク通路と狸小路4通路のみで、本出口付近にEV・ESアイコンなし。公式FAQでも地下街内に地上へ出るEVはないと明記。"
+ },
+ {
+  "id": "pole-pole-town03",
+  "stair_side": "南",
+  "stair_basis_ja": "図p.1ポールタウン東側「PARCO パルコ」表示の下、宝くじ売場の灰色通路の南側（図上は店舗48の上）に縦縞の階段ハッチが図の右（南）へ伸びるため、上り切った向きは南。",
+  "stair_source_url": "https://www.sapporo-chikagai.jp/assets/img/floor/chikamap_j.pdf?261201-1",
+  "stair_page": 1,
+  "elevator": "no",
+  "escalator": "no",
+  "ev_es_basis_ja": "図p.1ポールタウン内のEVアイコンはモユクサッポロ通路、ESアイコンはモユク通路と狸小路4通路のみで、本出口付近にEV・ESアイコンなし。公式FAQでも地下街内に地上へ出るEVはないと明記。"
+ },
+ {
+  "id": "pole-pole-town04",
+  "stair_side": "",
+  "stair_basis_ja": "図で不明：図p.1に「4丁目プラザ南」に当たる出口名・建物名の表示がなく、西側南2条付近の階段ハッチは札幌ナナイロ表示の物1箇所のみで、本出口との対応を図から一意に特定できない。",
+  "stair_source_url": "https://www.sapporo-chikagai.jp/assets/img/floor/chikamap_j.pdf?261201-1",
+  "stair_page": 1,
+  "elevator": "no",
+  "escalator": "no",
+  "ev_es_basis_ja": "図p.1ポールタウン内のEVアイコンはモユクサッポロ通路、ESアイコンはモユク通路と狸小路4通路のみで、本出口付近にEV・ESアイコンなし。公式FAQでも地下街内に地上へ出るEVはないと明記。"
+ },
+ {
+  "id": "pole-pole-town05",
+  "stair_side": "",
+  "stair_basis_ja": "図で不明：図p.1西側南2条の建物表示は「札幌ナナイロ」で「ピヴォ／PIVOT」の表示がなく、同一建物・同一階段かは図だけでは確認できない（候補はナナイロ前の北向きハッチ）。推定で埋めない。",
+  "stair_source_url": "https://www.sapporo-chikagai.jp/assets/img/floor/chikamap_j.pdf?261201-1",
+  "stair_page": 1,
+  "elevator": "no",
+  "escalator": "no",
+  "ev_es_basis_ja": "図p.1ポールタウン内のEVアイコンはモユクサッポロ通路、ESアイコンはモユク通路と狸小路4通路のみで、本出口付近にEV・ESアイコンなし。公式FAQでも地下街内に地上へ出るEVはないと明記。"
+ },
+ {
+  "id": "pole-pole-town06",
+  "stair_side": "",
+  "stair_basis_ja": "図で不明：図p.1東側に「北海道信用金庫」の表示はあるが、店舗54・55間の通路付近に階段ハッチが描かれておらず、階段の向きは図で判断できない。",
+  "stair_source_url": "https://www.sapporo-chikagai.jp/assets/img/floor/chikamap_j.pdf?261201-1",
+  "stair_page": 1,
+  "elevator": "no",
+  "escalator": "no",
+  "ev_es_basis_ja": "図p.1ポールタウン内のEVアイコンはモユクサッポロ通路、ESアイコンはモユク通路と狸小路4通路のみで、本出口付近にEV・ESアイコンなし。公式FAQでも地下街内に地上へ出るEVはないと明記。"
+ },
+ {
+  "id": "pole-pole-town07",
+  "stair_side": "北",
+  "stair_basis_ja": "図p.1ポールタウン西側「札幌ナナイロ」表示の北側（図上は店舗19の下）に縦縞の階段ハッチがあり、店舗19・20間の灰色通路から図の左（北）へ伸びるため、上り切った向きは北。",
+  "stair_source_url": "https://www.sapporo-chikagai.jp/assets/img/floor/chikamap_j.pdf?261201-1",
+  "stair_page": 1,
+  "elevator": "no",
+  "escalator": "no",
+  "ev_es_basis_ja": "図p.1ポールタウン内のEVアイコンはモユクサッポロ通路、ESアイコンはモユク通路と狸小路4通路のみで、本出口付近にEV・ESアイコンなし。公式FAQでも地下街内に地上へ出るEVはないと明記。"
+ },
+ {
+  "id": "pole-pole-town08",
+  "stair_side": "",
+  "stair_basis_ja": "図で不明：図p.1東側南2条西3付近の通路は北海道信用金庫側とモユクサッポロ側の2箇所で、階段ハッチがあるのはモユク側のみ。本出口がどちらか図に出口名がなく一意に特定できない。",
+  "stair_source_url": "https://www.sapporo-chikagai.jp/assets/img/floor/chikamap_j.pdf?261201-1",
+  "stair_page": 1,
+  "elevator": "no",
+  "escalator": "no",
+  "ev_es_basis_ja": "図p.1ポールタウン内のEVアイコンはモユクサッポロ通路、ESアイコンはモユク通路と狸小路4通路のみで、本出口付近にEV・ESアイコンなし。公式FAQでも地下街内に地上へ出るEVはないと明記。"
+ },
+ {
+  "id": "pole-pole-town09",
+  "stair_side": "",
+  "stair_basis_ja": "図で不明：図p.1「狸小路4丁目」表示の通路（ポールプラザ西側）にはエスカレーターアイコンはあるが階段ハッチが描かれておらず、階段の向きは図で判断できない。",
+  "stair_source_url": "https://www.sapporo-chikagai.jp/assets/img/floor/chikamap_j.pdf?261201-1",
+  "stair_page": 1,
+  "elevator": "no",
+  "escalator": "yes",
+  "ev_es_basis_ja": "図p.1狸小路4丁目通路にエスカレーターアイコンあり、エレベーターアイコンなし。公式FAQ（https://www.sapporo-chikagai.jp/qa）でも地下街内に地上へ出るEVはないと明記。"
+ },
+ {
+  "id": "pole-pole-town10",
+  "stair_side": "北",
+  "stair_basis_ja": "図p.1ポールタウン東側「moyuk SAPPORO モユクサッポロ」表示の下（図上は店舗59の上）に縦縞の階段ハッチがあり、店舗59・60間の灰色通路から図の左（北）へ伸びるため、上り切った向きは北。同通路にEV・ESアイコンも並ぶ。",
+  "stair_source_url": "https://www.sapporo-chikagai.jp/assets/img/floor/chikamap_j.pdf?261201-1",
+  "stair_page": 1,
+  "elevator": "yes",
+  "escalator": "yes",
+  "ev_es_basis_ja": "図p.1モユクサッポロ通路にエレベーターアイコンとエスカレーターアイコンが並んで描かれている（凡例で両アイコン確認）。地下街自体の地上EVではない建物側設備として図に明示。"
+ },
+ {
+  "id": "pole-pole-town11",
+  "stair_side": "南",
+  "stair_basis_ja": "図p.1ポールタウン西側「アルシュ」表示の北側（図上は店舗29・30の下）に縦縞の階段ハッチがあり、店舗28・29間の灰色通路から図の右（南）へ伸びるため、上り切った向きは南。",
+  "stair_source_url": "https://www.sapporo-chikagai.jp/assets/img/floor/chikamap_j.pdf?261201-1",
+  "stair_page": 1,
+  "elevator": "no",
+  "escalator": "no",
+  "ev_es_basis_ja": "図p.1ポールタウン内のEVアイコンはモユクサッポロ通路、ESアイコンはモユク通路と狸小路4通路のみで、本出口付近にEV・ESアイコンなし。公式FAQでも地下街内に地上へ出るEVはないと明記。"
+ },
+ {
+  "id": "pole-pole-town12",
+  "stair_side": "南",
+  "stair_basis_ja": "図p.1ポールタウン東側「ザ ノット札幌ビル」表示の下（図上は店舗64の上）に縦縞の階段ハッチがあり、店舗63・64間の灰色通路から図の右（南）へ伸びるため、上り切った向きは南。",
+  "stair_source_url": "https://www.sapporo-chikagai.jp/assets/img/floor/chikamap_j.pdf?261201-1",
+  "stair_page": 1,
+  "elevator": "no",
+  "escalator": "no",
+  "ev_es_basis_ja": "図p.1ポールタウン内のEVアイコンはモユクサッポロ通路、ESアイコンはモユク通路と狸小路4通路のみで、本出口付近にEV・ESアイコンなし。公式FAQでも地下街内に地上へ出るEVはないと明記。"
+ },
+ {
+  "id": "pole-pole-town13",
+  "stair_side": "",
+  "stair_basis_ja": "図で不明：図p.1に「ウインズ札幌」の表示がなく、西側南3条付近にはポールコーナー通路（ハッチなし）と店舗36・37下の北向き階段ハッチの2箇所があるが、本出口との対応を図から一意に特定できない。",
+  "stair_source_url": "https://www.sapporo-chikagai.jp/assets/img/floor/chikamap_j.pdf?261201-1",
+  "stair_page": 1,
+  "elevator": "no",
+  "escalator": "no",
+  "ev_es_basis_ja": "図p.1ポールタウン内のEVアイコンはモユクサッポロ通路、ESアイコンはモユク通路と狸小路4通路のみで、本出口付近にEV・ESアイコンなし。公式FAQでも地下街内に地上へ出るEVはないと明記。"
+ },
+ {
+  "id": "pole-pole-town14",
+  "stair_side": "",
+  "stair_basis_ja": "図で不明：図p.1西側南3条西4付近にはポールコーナー通路（ハッチなし）と店舗36・37下の北向き階段ハッチの2箇所があるが、出口名の表示がなく本出口との対応を一意に特定できない。",
+  "stair_source_url": "https://www.sapporo-chikagai.jp/assets/img/floor/chikamap_j.pdf?261201-1",
+  "stair_page": 1,
+  "elevator": "no",
+  "escalator": "no",
+  "ev_es_basis_ja": "図p.1ポールタウン内のEVアイコンはモユクサッポロ通路、ESアイコンはモユク通路と狸小路4通路のみで、本出口付近にEV・ESアイコンなし。公式FAQでも地下街内に地上へ出るEVはないと明記。"
+ },
+ {
+  "id": "pole-pole-town15",
+  "stair_side": "北",
+  "stair_basis_ja": "図p.1ポールタウン東側「南三条郵便局」表示の下（図上は店舗68の上）に縦縞の階段ハッチがあり、店舗68・69間の灰色通路から図の左（北）へ伸びる。東側南3条西3の通路はザノット側（店舗63・64間）とこの通路の2箇所で、建物表示により区別できるため、上り切った向きは北。",
+  "stair_source_url": "https://www.sapporo-chikagai.jp/assets/img/floor/chikamap_j.pdf?261201-1",
+  "stair_page": 1,
+  "elevator": "no",
+  "escalator": "no",
+  "ev_es_basis_ja": "図p.1ポールタウン内のEVアイコンはモユクサッポロ通路、ESアイコンはモユク通路と狸小路4通路のみで、本出口付近にEV・ESアイコンなし。公式FAQでも地下街内に地上へ出るEVはないと明記。"
+ }
+]

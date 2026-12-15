@@ -1,0 +1,152 @@
+[
+ {
+  "id": "chikaho-chikaho00",
+  "stair_side": "",
+  "stair_basis_ja": "図で不明。全体図p.1は「北3西4 EV」の表示のみで階段記号が無く、EV単独出入口として描かれている。",
+  "stair_source_url": "https://www.sapporo-chikamichi.jp/files/download/52/chikahomap_202609.pdf",
+  "stair_page": 1,
+  "elevator": "yes",
+  "escalator": "図で不明",
+  "ev_es_basis_ja": "EVあり: 全体図p.1「北3西4 EV」枠、十街区MAP p.1でもD-LIFEPLACE札幌北側にピンクのエレベーター記号。ESは両図とも記号・凡例が無く図で不明。"
+ },
+ {
+  "id": "chikaho-chikaho01",
+  "stair_side": "",
+  "stair_basis_ja": "図で不明。全体図p.1は1番札（と直結ビル名等）のみで階段記号が無く、階段の昇降軸・上り切る向きを図から判断できない。街区位置からの推測はしない。",
+  "stair_source_url": "https://www.sapporo-chikamichi.jp/files/download/52/chikahomap_202609.pdf",
+  "stair_page": 1,
+  "elevator": "yes",
+  "escalator": "図で不明",
+  "ev_es_basis_ja": "EVあり: 全体図p.1で1番札に隣接する「EV」枠、十街区MAP p.1でも1番札に隣接するピンクのエレベーター記号（凡例「エレベーター」）。ESは両図ともエスカレーター記号・凡例が無く図で不明。"
+ },
+ {
+  "id": "chikaho-chikaho02",
+  "stair_side": "",
+  "stair_basis_ja": "図で不明。全体図p.1は2番札（と直結ビル名等）のみで階段記号が無く、階段の昇降軸・上り切る向きを図から判断できない。街区位置からの推測はしない。",
+  "stair_source_url": "https://www.sapporo-chikamichi.jp/files/download/52/chikahomap_202609.pdf",
+  "stair_page": 1,
+  "elevator": "no",
+  "escalator": "図で不明",
+  "ev_es_basis_ja": "EVなし（図上）: 全体図p.1で2番札に「EV」枠が無く、十街区MAP p.1でも2番札にピンクのエレベーター記号が無い。EV記号のある出入口は1・4・5・8・9・12番＋北3西4単独で、公式施設概要「付6箇所＋単独1箇所」と一致する。ESは両図ともエスカレーター記号・凡例が無く図で不明（無いとは図から言えない）。"
+ },
+ {
+  "id": "chikaho-chikaho03",
+  "stair_side": "",
+  "stair_basis_ja": "図で不明。全体図p.1は3番札（と直結ビル名等）のみで階段記号が無く、階段の昇降軸・上り切る向きを図から判断できない。街区位置からの推測はしない。",
+  "stair_source_url": "https://www.sapporo-chikamichi.jp/files/download/52/chikahomap_202609.pdf",
+  "stair_page": 1,
+  "elevator": "no",
+  "escalator": "図で不明",
+  "ev_es_basis_ja": "EVなし（図上）: 全体図p.1で3番札に「EV」枠が無く、十街区MAP p.1でも3番札にピンクのエレベーター記号が無い。EV記号のある出入口は1・4・5・8・9・12番＋北3西4単独で、公式施設概要「付6箇所＋単独1箇所」と一致する。ESは両図ともエスカレーター記号・凡例が無く図で不明（無いとは図から言えない）。"
+ },
+ {
+  "id": "chikaho-chikaho04",
+  "stair_side": "",
+  "stair_basis_ja": "図で不明。全体図p.1は4番札（と直結ビル名等）のみで階段記号が無く、階段の昇降軸・上り切る向きを図から判断できない。街区位置からの推測はしない。",
+  "stair_source_url": "https://www.sapporo-chikamichi.jp/files/download/52/chikahomap_202609.pdf",
+  "stair_page": 1,
+  "elevator": "yes",
+  "escalator": "図で不明",
+  "ev_es_basis_ja": "EVあり: 駅前十街区MAP p.1地上MAPで4番札直下にピンクのエレベーター記号（凡例「エレベーター」）。全体図p.1には4番のEV枠表示が無い点は図同士で不一致。公式施設概要「エレベーター付6箇所＋単独1箇所」の6箇所目に当たるため、十街区MAP側を採った。ESは両図ともエスカレーター記号・凡例が無く図で不明（直結ビル内のES有無は図に描かれていない）。"
+ },
+ {
+  "id": "chikaho-chikaho05",
+  "stair_side": "東",
+  "stair_basis_ja": "全体図p.1で5番札の内側・通路東側（図の上側）開口部に階段記号（横線3本を縦に並べた踏面記号）があり、踏面線に直交する昇降軸が東西方向で、番号札が記号の外側（東側）にある。方位対応は駅前十街区MAP p.1の北矢印（図の左=北、従って図の上=東・下=西）による。図に上り矢印・踊り場の記号は無いため、直線階段記号としての読みである旨を明記する。",
+  "stair_source_url": "https://www.sapporo-chikamichi.jp/files/download/52/chikahomap_202609.pdf",
+  "stair_page": 1,
+  "elevator": "yes",
+  "escalator": "図で不明",
+  "ev_es_basis_ja": "EVあり: 全体図p.1で5番札に隣接する「EV」枠、十街区MAP p.1でも5番札に隣接するピンクのエレベーター記号（凡例「エレベーター」）。ESは両図ともエスカレーター記号・凡例が無く図で不明。"
+ },
+ {
+  "id": "chikaho-chikaho06",
+  "stair_side": "西",
+  "stair_basis_ja": "全体図p.1で6番札の内側・通路西側（図の下側）開口部に階段記号（横線3本を縦に並べた踏面記号）があり、踏面線に直交する昇降軸が東西方向で、番号札が記号の外側（西側）にある。方位対応は駅前十街区MAP p.1の北矢印（図の左=北、従って図の上=東・下=西）による。図に上り矢印・踊り場の記号は無いため、直線階段記号としての読みである旨を明記する。",
+  "stair_source_url": "https://www.sapporo-chikamichi.jp/files/download/52/chikahomap_202609.pdf",
+  "stair_page": 1,
+  "elevator": "no",
+  "escalator": "図で不明",
+  "ev_es_basis_ja": "EVなし（図上）: 全体図p.1で6番札に「EV」枠が無く、十街区MAP p.1でも6番札にピンクのエレベーター記号が無い。EV記号のある出入口は1・4・5・8・9・12番＋北3西4単独で、公式施設概要「付6箇所＋単独1箇所」と一致する。ESは両図ともエスカレーター記号・凡例が無く図で不明（無いとは図から言えない）。"
+ },
+ {
+  "id": "chikaho-chikaho07",
+  "stair_side": "東",
+  "stair_basis_ja": "全体図p.1で7番札の内側・通路東側（図の上側）開口部に階段記号（横線3本を縦に並べた踏面記号）があり、踏面線に直交する昇降軸が東西方向で、番号札が記号の外側（東側）にある。方位対応は駅前十街区MAP p.1の北矢印（図の左=北、従って図の上=東・下=西）による。図に上り矢印・踊り場の記号は無いため、直線階段記号としての読みである旨を明記する。",
+  "stair_source_url": "https://www.sapporo-chikamichi.jp/files/download/52/chikahomap_202609.pdf",
+  "stair_page": 1,
+  "elevator": "no",
+  "escalator": "図で不明",
+  "ev_es_basis_ja": "EVなし（図上）: 全体図p.1で7番札に「EV」枠が無く、十街区MAP p.1でも7番札にピンクのエレベーター記号が無い。EV記号のある出入口は1・4・5・8・9・12番＋北3西4単独で、公式施設概要「付6箇所＋単独1箇所」と一致する。ESは両図ともエスカレーター記号・凡例が無く図で不明（無いとは図から言えない）。"
+ },
+ {
+  "id": "chikaho-chikaho08",
+  "stair_side": "西",
+  "stair_basis_ja": "全体図p.1で8番札の内側・通路西側（図の下側）開口部に階段記号（横線3本を縦に並べた踏面記号）があり、踏面線に直交する昇降軸が東西方向で、番号札が記号の外側（西側）にある。方位対応は駅前十街区MAP p.1の北矢印（図の左=北、従って図の上=東・下=西）による。図に上り矢印・踊り場の記号は無いため、直線階段記号としての読みである旨を明記する。",
+  "stair_source_url": "https://www.sapporo-chikamichi.jp/files/download/52/chikahomap_202609.pdf",
+  "stair_page": 1,
+  "elevator": "yes",
+  "escalator": "図で不明",
+  "ev_es_basis_ja": "EVあり: 全体図p.1で8番札に隣接する「EV」枠、十街区MAP p.1でも8番札に隣接するピンクのエレベーター記号（凡例「エレベーター」）。ESは両図ともエスカレーター記号・凡例が無く図で不明。"
+ },
+ {
+  "id": "chikaho-chikaho09",
+  "stair_side": "東",
+  "stair_basis_ja": "全体図p.1で9番札の内側・通路東側（図の上側）開口部に階段記号（横線3本を縦に並べた踏面記号）があり、踏面線に直交する昇降軸が東西方向で、番号札が記号の外側（東側）にある。方位対応は駅前十街区MAP p.1の北矢印（図の左=北、従って図の上=東・下=西）による。図に上り矢印・踊り場の記号は無いため、直線階段記号としての読みである旨を明記する。",
+  "stair_source_url": "https://www.sapporo-chikamichi.jp/files/download/52/chikahomap_202609.pdf",
+  "stair_page": 1,
+  "elevator": "yes",
+  "escalator": "図で不明",
+  "ev_es_basis_ja": "EVあり: 全体図p.1で9番札に隣接する「EV」枠、十街区MAP p.1でも9番札に隣接するピンクのエレベーター記号（凡例「エレベーター」）。ESは両図ともエスカレーター記号・凡例が無く図で不明。"
+ },
+ {
+  "id": "chikaho-chikaho10",
+  "stair_side": "西",
+  "stair_basis_ja": "全体図p.1で10番札の内側・通路西側（図の下側）開口部に階段記号（横線3本を縦に並べた踏面記号）があり、踏面線に直交する昇降軸が東西方向で、番号札が記号の外側（西側）にある。方位対応は駅前十街区MAP p.1の北矢印（図の左=北、従って図の上=東・下=西）による。図に上り矢印・踊り場の記号は無いため、直線階段記号としての読みである旨を明記する。",
+  "stair_source_url": "https://www.sapporo-chikamichi.jp/files/download/52/chikahomap_202609.pdf",
+  "stair_page": 1,
+  "elevator": "no",
+  "escalator": "図で不明",
+  "ev_es_basis_ja": "EVなし（図上）: 全体図p.1で10番札に「EV」枠が無く、十街区MAP p.1でも10番札にピンクのエレベーター記号が無い。EV記号のある出入口は1・4・5・8・9・12番＋北3西4単独で、公式施設概要「付6箇所＋単独1箇所」と一致する。ESは両図ともエスカレーター記号・凡例が無く図で不明（無いとは図から言えない）。"
+ },
+ {
+  "id": "chikaho-chikaho11",
+  "stair_side": "東",
+  "stair_basis_ja": "全体図p.1で11番札の内側・通路東側（図の上側）開口部に階段記号（横線3本を縦に並べた踏面記号）があり、踏面線に直交する昇降軸が東西方向で、番号札が記号の外側（東側）にある。方位対応は駅前十街区MAP p.1の北矢印（図の左=北、従って図の上=東・下=西）による。図に上り矢印・踊り場の記号は無いため、直線階段記号としての読みである旨を明記する。",
+  "stair_source_url": "https://www.sapporo-chikamichi.jp/files/download/52/chikahomap_202609.pdf",
+  "stair_page": 1,
+  "elevator": "no",
+  "escalator": "図で不明",
+  "ev_es_basis_ja": "EVなし（図上）: 全体図p.1で11番札に「EV」枠が無く、十街区MAP p.1でも11番札にピンクのエレベーター記号が無い。EV記号のある出入口は1・4・5・8・9・12番＋北3西4単独で、公式施設概要「付6箇所＋単独1箇所」と一致する。ESは両図ともエスカレーター記号・凡例が無く図で不明（無いとは図から言えない）。"
+ },
+ {
+  "id": "chikaho-chikaho12",
+  "stair_side": "西",
+  "stair_basis_ja": "全体図p.1で12番札の内側・通路西側（図の下側）開口部に階段記号（横線3本を縦に並べた踏面記号）があり、踏面線に直交する昇降軸が東西方向で、番号札が記号の外側（西側）にある。方位対応は駅前十街区MAP p.1の北矢印（図の左=北、従って図の上=東・下=西）による。図に上り矢印・踊り場の記号は無いため、直線階段記号としての読みである旨を明記する。",
+  "stair_source_url": "https://www.sapporo-chikamichi.jp/files/download/52/chikahomap_202609.pdf",
+  "stair_page": 1,
+  "elevator": "yes",
+  "escalator": "図で不明",
+  "ev_es_basis_ja": "EVあり: 全体図p.1で12番札に隣接する「EV」枠、十街区MAP p.1でも12番札に隣接するピンクのエレベーター記号（凡例「エレベーター」）。ESは両図ともエスカレーター記号・凡例が無く図で不明。"
+ },
+ {
+  "id": "chikaho-chikaho13",
+  "stair_side": "",
+  "stair_basis_ja": "図で不明。全体図p.1は13番札（と直結ビル名等）のみで階段記号が無く、階段の昇降軸・上り切る向きを図から判断できない。街区位置からの推測はしない。",
+  "stair_source_url": "https://www.sapporo-chikamichi.jp/files/download/52/chikahomap_202609.pdf",
+  "stair_page": 1,
+  "elevator": "no",
+  "escalator": "図で不明",
+  "ev_es_basis_ja": "EVなし（図上）: 全体図p.1で13番札に「EV」枠が無く、十街区MAP p.1でも13番札にピンクのエレベーター記号が無い。EV記号のある出入口は1・4・5・8・9・12番＋北3西4単独で、公式施設概要「付6箇所＋単独1箇所」と一致する。ESは両図ともエスカレーター記号・凡例が無く図で不明（無いとは図から言えない）。"
+ },
+ {
+  "id": "chikaho-chikaho14",
+  "stair_side": "",
+  "stair_basis_ja": "図で不明。全体図p.1は14番札（と直結ビル名等）のみで階段記号が無く、階段の昇降軸・上り切る向きを図から判断できない。街区位置からの推測はしない。",
+  "stair_source_url": "https://www.sapporo-chikamichi.jp/files/download/52/chikahomap_202609.pdf",
+  "stair_page": 1,
+  "elevator": "no",
+  "escalator": "図で不明",
+  "ev_es_basis_ja": "EVなし（図上）: 全体図p.1で14番札に「EV」枠が無く、十街区MAP p.1でも14番札にピンクのエレベーター記号が無い。EV記号のある出入口は1・4・5・8・9・12番＋北3西4単独で、公式施設概要「付6箇所＋単独1箇所」と一致する。ESは両図ともエスカレーター記号・凡例が無く図で不明（無いとは図から言えない）。"
+ }
+]
