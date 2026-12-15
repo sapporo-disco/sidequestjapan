@@ -1,16 +1,16 @@
 区間,写真ファイル,見える物1行,出典URL,note
-チ・カ・ホ,14-chikaho-shops.jpg,濃灰色の大判タイル状床＋黄色い点字ブロック、暗色の角柱、暗色スラット状天井、店舗前面に植栽鉢,https://seesapporo.com/sapporo-underground-walkway/,写真から見える範囲のみ。素材名は断定しない
-チ・カ・ホ,14-chikaho-seating.jpg,白い丸柱、明色パネル天井＋ダウンライト、灰色床に茶色い円形床面、奥に煉瓦色の壁面,https://seesapporo.com/sapporo-underground-walkway/,憩いの空間付近の座席エリア
-チ・カ・ホ,14-chikaho-bisse.jpg,灰色の石目調タイル床、太い暗色角柱、ベージュ壁面、BISSE入口の発光サイン,https://sitakke.jp/post/20443/2/,大通ビッセ地下接続部
-オーロラ,14-aurora-kitakitchen.jpg,白〜薄灰色タイル床に灰・茶のアクセント、白い天井＋直線照明、柱下部は茶色、丸井今井の橙色壁面,https://seesapporo.com/sapporo-underground-walkway/,きたキッチン／丸井今井前
-オーロラ,13-aurora-aumiru-official.jpg,茶色い小タイル状床、濃紺〜黒の太い角柱、暗色の格子状天井、壁一面の大型画面,https://www.sapporo-chikagai.jp/vision,AUMIRU前。公式写真
-オーロラ,14-aurora-plaza-aumiru.jpg,白い太い角柱、明色タイル床に暗色の縁取り、白い天井＋四角い照明パネル、大型画面,https://sitakke.jp/post/20443/2/,オーロラプラザ／スクエア付近
-ポール,14-pole-odori-end.jpg,暗色で光沢のある床＋黄色いライン、黒い曲面天井に白いスラット照明、店舗サイン,https://seesapporo.com/sapporo-underground-walkway/,ポールタウン大通側入口付近
-ポール,13-pole-hiloshi-official.jpg,ベージュのタイル床＋黄色い点字ブロック、黄色い画面筐体、金属色の柱,https://www.sapporo-chikagai.jp/vision,HILOSHI前。公式写真
-ポール,14-pole-locker-pi-floor.jpg,灰色と白の市松状タイル床＋黄色い点字ブロック、ベージュのパネル壁、白いロッカー列,https://www.sapporo-chikagai.jp/coin-locker/,PI総合案内所横ロッカー前。公式写真
-大通コンコース,13-odori-snowvision-north.jpg,ベージュの床、白い丸柱、明色の天井、柱型サイネージが等間隔に並ぶ,https://www.city.sapporo.jp/st/s109/23624.html,SNOW VISION北エリア。札幌市公式写真（小サイズ）
-大通コンコース,14-odori-snowvision-south.jpg,ベージュの床、石目調の側面を持つ柱型サイネージ、明色天井,https://www.city.sapporo.jp/st/s109/23624.html,SNOW VISION南エリア。札幌市公式写真（小サイズ）
-すすきのコンコース,14-susukino-pole-entrance.jpg,ピンク〜ベージュのタイル床＋黄色い点字ブロック、ガラス扉のPOLE TOWN入口、明色パネル天井,https://seesapporo.com/sapporo-underground-walkway/,すすきの駅側ポールタウン入口。同一構図の2012年写真（Wikimedia CC0）があり撮影年は古い可能性。2024年リニューアル後の現況は未確認
-すすきのコンコース,13-susukino-cocono-waiting.jpg,石目調の階段状ベンチ、木目調の床面、緑の壁面装飾、白い菱形サイン,https://sasaru.media/article/media/20231211_002/,COCONO接続部待合スペース。TV画面キャプチャのため色味は参考程度
-さっぽろ駅コンコース,14-sapporo-namboku-gate.jpg,薄ベージュのタイル床＋黄色い点字ブロック、銀色の柱、明色天井、黒地の吊り下げ案内サイン,https://japanbystation.com/sapporo-station-step-free-lifts,南北線改札前。Wikimedia Commons由来と同ページに記載。駅改修工事中のため現況は変わり得る
-さっぽろ駅コンコース,14-sapporo-apia.jpg,白〜薄灰色の大判タイル床、白い折れ天井＋直線照明、黒い柱型サイネージ、APIAサイン,https://seesapporo.com/sapporo-underground-walkway/,アピア接続部で地下鉄コンコースそのものではない。区間の参考として掲載し区別する
+チ・カ・ホ,14-chikaho-shops.jpg;14-chikaho-seating.jpg;14-chikaho-bisse.jpg,濃灰色の大判タイル状床＋黄色い点字ブロック、暗色の角柱、暗色スラット状天井、店舗前面に植栽鉢,https://seesapporo.com/sapporo-underground-walkway/,写真から見える範囲のみ。素材名は断定しない。区間写真3枚を各行に列記（先頭が当該行の観察写真）
+チ・カ・ホ,14-chikaho-seating.jpg;14-chikaho-shops.jpg;14-chikaho-bisse.jpg,白い丸柱、明色パネル天井＋ダウンライト、灰色床に茶色い円形床面、奥に煉瓦色の壁面,https://seesapporo.com/sapporo-underground-walkway/,憩いの空間付近の座席エリア。区間写真3枚を各行に列記（先頭が当該行の観察写真）
+チ・カ・ホ,14-chikaho-bisse.jpg;14-chikaho-shops.jpg;14-chikaho-seating.jpg,灰色の石目調タイル床、太い暗色角柱、ベージュ壁面、BISSE入口の発光サイン,https://sitakke.jp/post/20443/2/,大通ビッセ地下接続部。区間写真3枚を各行に列記（先頭が当該行の観察写真）
+オーロラ,14-aurora-kitakitchen.jpg;13-aurora-aumiru-official.jpg;14-aurora-plaza-aumiru.jpg,白〜薄灰色タイル床に灰・茶のアクセント、白い天井＋直線照明、柱下部は茶色、丸井今井の橙色壁面,https://seesapporo.com/sapporo-underground-walkway/,きたキッチン／丸井今井前。区間写真3枚を各行に列記（先頭が当該行の観察写真）
+オーロラ,13-aurora-aumiru-official.jpg;14-aurora-kitakitchen.jpg;14-aurora-plaza-aumiru.jpg,茶色い小タイル状床、濃紺〜黒の太い角柱、暗色の格子状天井、壁一面の大型画面,https://www.sapporo-chikagai.jp/vision,AUMIRU前。公式写真。区間写真3枚を各行に列記（先頭が当該行の観察写真）
+オーロラ,14-aurora-plaza-aumiru.jpg;14-aurora-kitakitchen.jpg;13-aurora-aumiru-official.jpg,白い太い角柱、明色タイル床に暗色の縁取り、白い天井＋四角い照明パネル、大型画面,https://sitakke.jp/post/20443/2/,オーロラプラザ／スクエア付近。区間写真3枚を各行に列記（先頭が当該行の観察写真）
+ポール,14-pole-odori-end.jpg;13-pole-hiloshi-official.jpg;14-pole-locker-pi-floor.jpg,暗色で光沢のある床＋黄色いライン、黒い曲面天井に白いスラット照明、店舗サイン,https://seesapporo.com/sapporo-underground-walkway/,ポールタウン大通側入口付近。区間写真3枚を各行に列記（先頭が当該行の観察写真）
+ポール,13-pole-hiloshi-official.jpg;14-pole-odori-end.jpg;14-pole-locker-pi-floor.jpg,ベージュのタイル床＋黄色い点字ブロック、黄色い画面筐体、金属色の柱,https://www.sapporo-chikagai.jp/vision,HILOSHI前。公式写真。区間写真3枚を各行に列記（先頭が当該行の観察写真）
+ポール,14-pole-locker-pi-floor.jpg;14-pole-odori-end.jpg;13-pole-hiloshi-official.jpg,灰色と白の市松状タイル床＋黄色い点字ブロック、ベージュのパネル壁、白いロッカー列,https://www.sapporo-chikagai.jp/coin-locker/,PI総合案内所横ロッカー前。公式写真。区間写真3枚を各行に列記（先頭が当該行の観察写真）
+大通コンコース,13-odori-snowvision-north.jpg;14-odori-snowvision-south.jpg;13-odori-snowvision-pillars.jpg,ベージュの床、白い丸柱、明色の天井、柱型サイネージが等間隔に並ぶ,https://www.city.sapporo.jp/st/s109/23624.html,SNOW VISION北エリア。札幌市公式写真（小サイズ）。区間写真3枚を各行に列記（先頭が当該行の観察写真）
+大通コンコース,14-odori-snowvision-south.jpg;13-odori-snowvision-north.jpg;13-odori-snowvision-pillars.jpg,ベージュの床、石目調の側面を持つ柱型サイネージ、明色天井,https://www.city.sapporo.jp/st/s109/23624.html,SNOW VISION南エリア。札幌市公式写真（小サイズ）。区間写真3枚を各行に列記（先頭が当該行の観察写真）
+すすきのコンコース,14-susukino-pole-entrance.jpg;13-susukino-cocono-waiting.jpg;13-susukino-cocono-stairs.jpg,ピンク〜ベージュのタイル床＋黄色い点字ブロック、ガラス扉のPOLE TOWN入口、明色パネル天井,https://seesapporo.com/sapporo-underground-walkway/,すすきの駅側ポールタウン入口。同一構図の2012年写真（Wikimedia CC0）があり撮影年は古い可能性。2024年リニューアル後の現況は未確認。区間写真3枚を各行に列記（先頭が当該行の観察写真）
+すすきのコンコース,13-susukino-cocono-waiting.jpg;14-susukino-pole-entrance.jpg;13-susukino-cocono-stairs.jpg,石目調の階段状ベンチ、木目調の床面、緑の壁面装飾、白い菱形サイン,https://sasaru.media/article/media/20231211_002/,COCONO接続部待合スペース。TV画面キャプチャのため色味は参考程度。区間写真3枚を各行に列記（先頭が当該行の観察写真）
+さっぽろ駅コンコース,14-sapporo-namboku-gate.jpg;14-sapporo-apia.jpg;13-sapporo-namboku-concourse.jpg,薄ベージュのタイル床＋黄色い点字ブロック、銀色の柱、明色天井、黒地の吊り下げ案内サイン,https://japanbystation.com/sapporo-station-step-free-lifts,南北線改札前。Wikimedia Commons由来と同ページに記載。駅改修工事中のため現況は変わり得る。区間写真3枚を各行に列記（先頭が当該行の観察写真）
+さっぽろ駅コンコース,14-sapporo-apia.jpg;14-sapporo-namboku-gate.jpg;13-sapporo-namboku-concourse.jpg,白〜薄灰色の大判タイル床、白い折れ天井＋直線照明、黒い柱型サイネージ、APIAサイン,https://seesapporo.com/sapporo-underground-walkway/,アピア接続部で地下鉄コンコースそのものではない。区間の参考として掲載し区別する。区間写真3枚を各行に列記（先頭が当該行の観察写真）
