@@ -350,7 +350,8 @@ function buildParts(grp,c){
  L.forEach(function(p){
   if(!p||!p.id||typeof p.build!=='function'||(only&&p.id!==only))return;
   var r=p.r||60;
-  if(p.near&&!c.pts.some(function(q){return Math.hypot(q[0]-p.near[0],q[1]-p.near[1])<r;}))return;
+  var at=typeof p.near==='string'?(c.N||{})[p.near]:p.near;if(typeof p.near==='string'&&!at)return;
+  if(at&&!c.pts.some(function(q){return Math.hypot(q[0]-at[0],q[1]-at[1])<r;}))return;
   var g=new THREE.Group();g.name='part:'+p.id;g.userData.part=p.id;grp.add(g);
   try{p.build(g,c,k);}catch(e){grp.remove(g);if(window.console)console.warn('part '+p.id,e);}});}
 R.corridor=function(grp,c){
