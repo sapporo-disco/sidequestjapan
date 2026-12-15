@@ -1566,13 +1566,13 @@ function cityUniforms(){
   uSkyTop:{value:new C(0x6f9fd8)},uSkyMid:{value:new C(0xa8c4e4)},uSkyLow:{value:new C(0xd8e2ee)},
   uHemiS:{value:new C(0.5,0.55,0.6)},uHemiG:{value:new C(0.2,0.2,0.25)},
   uFogCol:{value:new C(0xa8c4e4)},uNight:{value:0},uHaze:{value:0.75},uHazeD:{value:2300},
-  uHG:{value:null},uHGB:{value:new THREE.Vector4(0,0,1,1)},uHOn:{value:0},uPaint:{value:qp.get('paint')==='0'?0:1}};
+  uHG:{value:null},uHGB:{value:new THREE.Vector4(0,0,1,1)},uHOn:{value:0},uPaint:{value:qp.get('paint')==='0'?0:1},uNL:{value:qp.get('nightLit')==='0'?0:1}};
  return CU;}
 var CITY_FRAG=[
  'precision highp float;',
  'uniform float uOpacity;uniform float uRoof;uniform float uDetail;uniform float uFogNear;uniform float uFogFar;uniform vec4 uHotel;uniform vec4 uZones[79];',
  'uniform vec3 uSun;uniform vec3 uSunCol;uniform vec3 uSkyTop;uniform vec3 uSkyMid;uniform vec3 uSkyLow;uniform vec3 uHemiS;uniform vec3 uHemiG;uniform vec3 uFogCol;',
- 'uniform float uNight;uniform float uHaze;uniform float uHazeD;uniform sampler2D uHG;uniform vec4 uHGB;uniform float uHOn;uniform float uPaint;',
+ 'uniform float uNight;uniform float uHaze;uniform float uHazeD;uniform sampler2D uHG;uniform vec4 uHGB;uniform float uHOn;uniform float uPaint;uniform float uNL;',
  'varying vec3 vW;varying vec3 vC;varying float vDepth;',
  'float hash(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}',
  'vec3 sky(vec3 d){float h=d.y;return h>0.16?mix(uSkyMid,uSkyTop,smoothstep(0.16,0.62,h)):mix(uSkyLow*0.85,uSkyMid,smoothstep(-0.25,0.16,h));}',
@@ -1607,7 +1607,7 @@ var CITY_FRAG=[
  ' vec3 amb0=mix(uHemiG,uHemiS,n.y*0.5+0.5);',
  ' vec3 amb=amb0*vec3(0.92,0.97,1.08);',
  ' vec3 light=amb*0.70+uHemiS*0.14*(1.0-n.y)+uSunCol*vec3(1.0,0.88,0.72)*dif*1.35;',
- ' vec3 col;',
+ ' vec3 col;float em=0.0;',
  ' if(uRoof>0.5){',
  '  float rp=hash(floor(vW.xz/7.0));',
  '  vec3 roof=mix(base*0.55,vec3(0.16,0.18,0.22),0.45);',
@@ -1636,8 +1636,11 @@ var CITY_FRAG=[
  '  vec3 tint=t<0.30?mix(vec3(0.08,0.14,0.17),vec3(0.12,0.18,0.24),fract(bid*11.0)):vec3(0.07,0.09,0.11);',
  '  vec3 glass=tint*(amb*0.9+0.15)+(sky(R)+glow(R))*(0.30+0.70*fres)*(t<0.30?1.0:0.75)*(1.0-0.55*uNight)+uSunCol*spec*1.6;',
  '  float h=hash(cell+vec2(floor(plane*0.37),floor(plane*0.11)));',
- '  float litP=mix(0.02,0.34,uNight);',
+ '  float flr=hash(vec2(cell.y*0.71+floor(plane*0.37),bid*31.0));',
+ '  float litP=mix(0.02,mix(0.34,flr<0.45?0.85:0.22,uNL),uNight);',
  '  vec3 lit=mix(vec3(1.0,0.80,0.55),vec3(1.0,0.92,0.78),fract(h*7.0))*(0.75+0.4*h);',
+ '  vec3 litN=(fract(bid*5.3)<0.55?vec3(1.0,0.78,0.50):vec3(0.86,0.93,1.0))*(0.85+0.3*fract(h*3.1))*1.45;',
+ '  lit=mix(lit,litN,uNL*uNight);',
  '  float win,frame;',
  '  if(t<0.30){',                                                         // glass curtain wall
  '   float mul=1.0-(1.0-step(0.04,f.x))*1.0;',
@@ -1662,18 +1665,20 @@ var CITY_FRAG=[
  '  float area=t<0.30?0.78:(t<0.65?0.34:(t<0.85?0.47:0.36));',
  '  vec3 avg=mix(wall*light,glass+lit*litP*0.6,area);',
  '  col=mix(avg,patt,det);',
+ '  em=(win*det*step(h,litP)*lit+(1.0-det)*lit*litP*area*0.6)*uNL*uNight;',
  '  if(vW.y<4.6){',                                                       // ground-floor shops
  '   float sf=step(0.08,fract(u/6.8))*step(fract(u/6.8),0.92)*step(0.25,vW.y/4.6);',
  '   float sh=hash(vec2(floor(u/6.8),floor(plane*0.37)));',
  '   vec3 shopD=mix(vec3(0.30,0.27,0.22),vec3(0.20,0.24,0.28),step(0.6,sh))+sky(R)*fres*0.5;',
  '   vec3 shopN=sh<0.75?vec3(0.98,0.86,0.66):vec3(0.62,0.72,0.84);',
- '   col=mix(col,mix(shopD,shopN,uNight),sf*0.9);}',
+ '   col=mix(col,mix(shopD,shopN*(1.0+0.5*uNL),uNight),sf*0.9);em+=shopN*sf*uNight*uNL*0.8;}',
  ' }',
  ' vec3 hi=max(col-0.78,0.0);col=min(col,vec3(0.78))+0.22*(1.0-exp(-hi*4.5));',                                             // soft tone curve: bright sun without burning
  ' float hz=(1.0-exp(-max(0.0,vDepth-420.0)/uHazeD))*uHaze;',            // aerial haze into the sky colour
  ' hz*=1.0-0.25*smoothstep(30.0,160.0,vW.y);',
  ' col=mix(col,uFogCol+glow(-V)*(1.0-uNight),hz);',
  ' col=mix(col,uFogCol,smoothstep(uFogNear,uFogFar,vDepth));',
+ ' col+=em*(0.35*hz+0.5*smoothstep(uFogNear,uFogFar,vDepth))*(1.0-smoothstep(uFogFar,uFogFar*1.4,vDepth));',
  ' gl_FragColor=vec4(col,uOpacity);',
  '}'].join('\n');
 R.bldMat=function(m,isRoof){
