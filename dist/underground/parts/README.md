@@ -5,6 +5,19 @@ C 広場3・D 店先160・E 札幌駅1階を、旧 `muse-build/plazas|shop-front
 （underground.js / ug-real.js / 試作ページHTML）は触っていない。
 旧フォルダは残してある（この部品が正。旧は消してよい）。
 
+## 広場3つの作り直し（Claude指示17:30、2026-12-15 Muse担当1）
+
+plaza-kitasan / plaza-odori-meeting / plaza-susukino を NOTES.md の形式
+`(window.UG_PARTS=[]).push({id,near,r,src,build(g,c,k)})` に作り直し、
+試作ページ index.html に script 3行を追加した。位置は c.N.k3 / c.N.nan1 /
+c.N.susukino、壁までの距離は c.halfW（ノード最寄りルート点）で決め、
+halfW の内側には何も置いていない（単体ハーネスで min|x-中心| が
+halfW+0.12 以上を確認）。文字板は FrontSide 片面で通路から読める向き
+（list6の鏡文字修正を維持）。根拠のない物は置いていない:
+「待ち合わせ」文字・鳥の形・小鳥ケージ（距離/側が未確認）・HILOSHIの
+通路中央の塊・床/天井/家具/ベンチ/改札機/COCONO看板は削除。
+残した物と出典は各ファイル冒頭コメント参照。
+
 ## 形式（要Claude確認）
 
 Claude指示17:08は「部品の作り方をNOTES.mdに書いた（試作ページ
@@ -28,9 +41,9 @@ main（f6de68a）と muse-build（034e098）の NOTES.md を確認した範囲�
 
 | ファイル | id | 中身 |
 |---|---|---|
-| plaza-kitasan.js | plaza-kitasan | チ・カ・ホ北3条 キタサン HIROBA |
-| plaza-odori-meeting.js | plaza-odori-meeting | 大通 HILOSHI塔＋小鳥の広場（c.only で分離可） |
-| plaza-susukino.js | plaza-susukino | すすきの駅前 POLE TOWNゲート |
+| plaza-kitasan.js | plaza-kitasan | チ・カ・ホ北3条 キタサン HIROBA（17:30形式・東壁際のみ） |
+| plaza-odori-meeting.js | plaza-odori-meeting | 大通 HILOSHI壁際パネル（17:30形式。小鳥ケージ・鳥・待ち合わせ文字なし） |
+| plaza-susukino.js | plaza-susukino | すすきの駅前 POLE TOWN（17:30形式・壁際の面のみ、通路を横切らない） |
 | shop-fronts.js | shop-fronts | 店先160（オーロラ63/ポール73/ココノ24、順番は公式一覧順で地理順未確認） |
 | sapporo-station-1f.js | sapporo-station-1f | JR札幌駅1階（概略配置、未確認物は省略列挙） |
 
