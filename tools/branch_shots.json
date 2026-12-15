@@ -1,8 +1,42 @@
 [
-{"name":"stn-trial-night.png","url":"/ja/underground-real/?fxTime=3.5&pol=1.2&dist=520&tx=0&tz=-950&az=3.33","waitMs":16000},
-{"name":"stn-trial-night-city0.png","url":"/ja/underground-real/?fxTime=3.5&pol=1.2&dist=520&tx=0&tz=-950&az=3.33&city=0","waitMs":16000},
-{"name":"stn-live-night.png","url":"/ja/underground/?fxTime=3.5&pol=1.2&dist=520&tx=0&tz=-950&az=3.33","waitMs":16000},
-{"name":"stn-trial-noon.png","url":"/ja/underground-real/?fxTime=12&pol=1.2&dist=520&tx=0&tz=-950&az=3.33","waitMs":16000},
-{"name":"stn-trial-noon-city0.png","url":"/ja/underground-real/?fxTime=12&pol=1.2&dist=520&tx=0&tz=-950&az=3.33&city=0","waitMs":16000},
-{"name":"stn-live-noon.png","url":"/ja/underground/?fxTime=12&pol=1.2&dist=520&tx=0&tz=-950&az=3.33","waitMs":16000}
+{
+"name": "stn2-n-night-before.png",
+"url": "/ja/underground-real/?fxTime=3.5&pol=1.2&dist=520&tx=0&tz=-950&az=3.33&stn=0",
+"waitMs": 16000
+},
+{
+"name": "stn2-n-night-after.png",
+"url": "/ja/underground-real/?fxTime=3.5&pol=1.2&dist=520&tx=0&tz=-950&az=3.33",
+"waitMs": 16000
+},
+{
+"name": "stn2-s-night-before.png",
+"url": "/ja/underground-real/?fxTime=3.5&pol=1.2&dist=520&tx=0&tz=-950&az=0.184&stn=0",
+"waitMs": 16000
+},
+{
+"name": "stn2-s-night-after.png",
+"url": "/ja/underground-real/?fxTime=3.5&pol=1.2&dist=520&tx=0&tz=-950&az=0.184",
+"waitMs": 16000
+},
+{
+"name": "stn2-n-noon-before.png",
+"url": "/ja/underground-real/?fxTime=12&pol=1.2&dist=520&tx=0&tz=-950&az=3.33&stn=0",
+"waitMs": 16000
+},
+{
+"name": "stn2-n-noon-after.png",
+"url": "/ja/underground-real/?fxTime=12&pol=1.2&dist=520&tx=0&tz=-950&az=3.33",
+"waitMs": 16000
+},
+{
+"name": "stn2-s-noon-before.png",
+"url": "/ja/underground-real/?fxTime=12&pol=1.2&dist=520&tx=0&tz=-950&az=0.184&stn=0",
+"waitMs": 16000
+},
+{
+"name": "stn2-s-noon-after.png",
+"url": "/ja/underground-real/?fxTime=12&pol=1.2&dist=520&tx=0&tz=-950&az=0.184",
+"waitMs": 16000
+}
 ]
