@@ -24,17 +24,18 @@
 ```
 (window.UG_PARTS=window.UG_PARTS||[]).push({
  id:'plaza-kita3jo',          // ファイル名と同じ
- near:[x,z], r:60,            // ルートがこの点から r m 以内を通る時だけ作る
+ near:'k3', r:40,             // ルートがこのノードから r m 以内を通る時だけ作る（ノード名か [x,z]）
  src:'出典URL（公式図など）', // 寸法・位置・色の根拠。推測は書かない
  build:function(g,c,k){       // g に足す。シーンや他の物は触らない
   var T=window.THREE;
   var m=new T.Mesh(new T.BoxGeometry(2,3,0.3),k.mat(0x333333));
-  m.position.set(x,c.DEPTH+1.5,z); g.add(m);
+  var n=c.N.k3; m.position.set(n[0]+12,c.DEPTH+1.5,n[1]); g.add(m); // 通路の外の壁際
  }});
 ```
-- **座標**: x=東が＋、z=南が＋、単位はm。地下の床の高さは `c.DEPTH`（今 -8）。目印の点は `underground.js` の `var N={`（例 大通 odori:[100,-95]、すすきの susukino:[104,366]）。`c.pts` は今のルートの点 [x,z] の列、`c.halfW` は通路の半分の幅。
+- **座標**: x=東が＋、z=南が＋、単位はm。地下の床の高さは `c.DEPTH`（今 -8）。位置は必ず `c.N.<名前>` から取る（k3=北3条、nan1=南1条、susukino など。`underground.js` の `var N={` の名前）。**ソースに書いてある数字は実行時に変換されるので、そのまま使うとずれる。** `c.pts` は今のルートの点 [x,z] の列、`c.halfW` は通路の半分の幅（この内側には何も置かない）。
+- **文字の板**: 片面（FrontSide）にして通路から読める向きに。両面だと裏から鏡文字になる。根拠の無い文字は書かない。
 - **道具 k**: `k.mat(色, 不透明度)` 材質、`k.canvasTex(w,h,function(g,w,h){…})` 絵の質感（文字・模様）、`k.T3(日,中,英)` 言葉、`k.rng(seed)` 乱数。写真は貼らない（アニキのルール）。
-- **確認**: `?part=<id>` でその部品だけ、`?parts=0` で部品を全部消して比べられる。歩くルートを `?from=odori&to=tvtower` のように付けて見る。
+- **確認**: `?from=sapporo&to=stream&freeAt=k3` でその場所から自由に歩く画面になる（freeAt はノード名かm）。`&part=<id>` でその部品だけ、`&parts=0` で部品なしと見比べる。
 - **公開前の検査**: `node tools/check_all.js` が全部クリーンなこと（壁のすり抜け・改札の横切り・画面の検査に部品も入る）。通路をふさぐ物は置かない。
 - **報告**: 作業メモに【Muse実施】で、ブランチ名・コミット・出典を書く。
 
