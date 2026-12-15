@@ -2,5 +2,6 @@
 {"name":"p-kitasan.png","url":"/ja/underground-real/?from=sapporo&to=stream&freeAt=k3","waitMs":15000},
 {"name":"p-odori.png","url":"/ja/underground-real/?from=sapporo&to=stream&freeAt=nan1","waitMs":15000},
 {"name":"p-susukino.png","url":"/ja/underground-real/?from=sapporo&to=stream&freeAt=susukino","waitMs":15000},
-{"name":"p-odori-none.png","url":"/ja/underground-real/?from=sapporo&to=stream&freeAt=nan1&parts=0","waitMs":15000}
+{"name":"p-jr1f.png","url":"/ja/underground-real/?from=sapporo&to=stream&freeAt=jr","waitMs":15000},
+{"name":"p-jr1f-back.png","url":"/ja/underground-real/?from=sapporo&to=stream&freeAt=jr&back=30","waitMs":15000}
 ]
