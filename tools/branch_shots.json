@@ -1,42 +1,7 @@
 [
 {
-"name": "bld2-east-after.png",
-"url": "/ja/underground-real/?fxTime=12&pol=1.15&tx=600&tz=-300&dist=750&az=0.184",
-"waitMs": 16000
-},
-{
-"name": "bld2-east-before.png",
-"url": "/ja/underground-real/?fxTime=12&pol=1.15&tx=600&tz=-300&dist=750&az=0.184&paint=0",
-"waitMs": 16000
-},
-{
-"name": "bld2-west-after.png",
-"url": "/ja/underground-real/?fxTime=12&pol=1.15&tx=-600&tz=0&dist=650&az=0.184",
-"waitMs": 16000
-},
-{
-"name": "bld2-west-before.png",
-"url": "/ja/underground-real/?fxTime=12&pol=1.15&tx=-600&tz=0&dist=650&az=0.184&paint=0",
-"waitMs": 16000
-},
-{
-"name": "bld2-sosei-after.png",
-"url": "/ja/underground-real/?fxTime=12&pol=1.15&tx=200&tz=-450&dist=500&az=0.184",
-"waitMs": 16000
-},
-{
-"name": "bld2-sosei-before.png",
-"url": "/ja/underground-real/?fxTime=12&pol=1.15&tx=200&tz=-450&dist=500&az=0.184&paint=0",
-"waitMs": 16000
-},
-{
-"name": "stn2-noon-after.png",
-"url": "/ja/underground-real/?fxTime=12&pol=1.2&dist=520&tx=0&tz=-950&az=3.33",
-"waitMs": 16000
-},
-{
-"name": "stn2-noon-before.png",
-"url": "/ja/underground-real/?fxTime=12&pol=1.2&dist=520&tx=0&tz=-950&az=3.33&stn=0",
+"name": "stn3-s-noon-after.png",
+"url": "/ja/underground-real/?fxTime=12&pol=1.2&dist=520&tx=0&tz=-950&az=0.184",
 "waitMs": 16000
 }
 ]
