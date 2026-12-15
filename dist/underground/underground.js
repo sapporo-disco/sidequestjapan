@@ -12570,7 +12570,7 @@ startMarker.add(startRing);
 var startBeam=new THREE.Mesh(new THREE.CylinderGeometry(3,7,110,12,1,true),
  new THREE.MeshBasicMaterial({color:0xe8c25a,transparent:true,opacity:0.20,
   blending:THREE.AdditiveBlending,depthWrite:false,side:THREE.DoubleSide}));
-startBeam.position.y=55;startBeam.renderOrder=11;startMarker.add(startBeam);
+startBeam.position.y=55;startBeam.renderOrder=11; // not added: アニキ 2026-12-16 「消して」 (the light column over the start)
 scene.add(startMarker);
 function placeStartMarker(){var np=ugW(N[STARTS[curStart]]);
  startMarker.position.set(np[0],0,np[1]);}
