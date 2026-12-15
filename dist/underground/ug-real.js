@@ -1439,7 +1439,7 @@ function mapFull(on){
 // stairs and the top. Picking one starts the free walk there.
 function goList(H,tour){var g=H.go;g.innerHTML='';
  function add(lb,arc){var o=document.createElement('option');o.textContent=lb;o.value=arc===null?'':String(Math.round(arc*10)/10);g.appendChild(o);}
- add(T3('地点へ移動 ▾','移動到地點 ▾','Jump to ▾'),null);
+ add(T3('地点へ移動','移動到地點','Jump to'),null);
  var A=R._area,U=tour.underLen||tour.total,last=null,n=0;
  if(A)for(var a=0;a<U;a+=4){var h=onPath(tour,a);if(h.y>-1.2)continue;var bd=1e9,tg=null;
   for(var i=0;i<A.p.length;i+=2){var d=Math.hypot(A.p[i][0]-h.x,A.p[i][1]-h.z);if(d<bd){bd=d;tg=A.t[i];}}
