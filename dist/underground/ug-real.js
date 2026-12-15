@@ -1587,7 +1587,7 @@ var CITY_FRAG=[
  ' vec3 V=normalize(cameraPosition-vW);',
  ' if(dot(n,V)<0.0)n=-n;',
  ' vec3 base=clamp((vC-0.55)*1.55+0.60,0.05,1.0);',
- ' float bid=hash(vC.xy*97.13+vec2(vC.z*13.7,vC.x*3.1));',          // one id per building (its colour)
+ ' vec3 qc=floor(vC*24.0+0.5);float bid=hash(qc.xy*1.731+vec2(qc.z*0.917,qc.x*0.311));',          // one id per building (its colour)
  ' float dif=max(dot(n,uSun),0.0);',
  ' vec3 amb0=mix(uHemiG,uHemiS,n.y*0.5+0.5);',
  ' vec3 amb=amb0*vec3(0.92,0.97,1.08);',
@@ -1599,21 +1599,21 @@ var CITY_FRAG=[
  '  vec3 snow=mix(vec3(0.84,0.88,0.94),vec3(0.94,0.95,0.98),rp);',
  '  col=mix(roof,snow,0.66);',
  '  if(rp>0.93)col*=0.55;',
- '  col*=light+0.30;',
+ '  col*=light+0.30+0.25*uNight;',
  ' }else{',
  '  vec2 tang=normalize(vec2(-n.z,n.x)+vec2(0.0001));',
  '  float u=dot(vW.xz,tang);',
  '  float plane=dot(vW.xz,normalize(n.xz+vec2(0.0001)));',
  '  float t=bid;',
  '  float floorH=3.3+0.9*fract(bid*7.31);',
- '  float colW=t<0.30?1.5+0.6*fract(bid*3.7):(t<0.65?3.2+1.8*fract(bid*5.3):(t<0.85?1.8:2.4+0.8*fract(bid*9.1)));',
+ '  float colW=t<0.30?2.6+0.8*fract(bid*3.7):(t<0.65?3.2+1.8*fract(bid*5.3):(t<0.85?1.8:2.4+0.8*fract(bid*9.1)));',
  '  float fy=vW.y/floorH,fx=u/colW;',
  '  vec2 cell=vec2(floor(fx),floor(fy));vec2 f=fract(vec2(fx,fy));',
  '  float px=max(fwidth(fx),fwidth(fy));',
- '  float det=(1.0-smoothstep(0.50,1.10,px))*(1.0-smoothstep(1700.0,3000.0,vDepth))*uDetail;', // far / tiny: average, no shimmer
+ '  float det=(1.0-smoothstep(0.30,0.75,px))*(1.0-smoothstep(1700.0,3000.0,vDepth))*uDetail;', // far / tiny: average, no shimmer
  '  vec3 wall=base;',
  '  if(t>=0.30&&t<0.65)wall=mix(base,vec3(0.74,0.70,0.64),0.25);',       // tile / concrete
- '  wall*=0.93+0.07*hash(vec2(floor(u*1.7),bid));',                     // weathering streaks
+ '  wall*=0.95+0.05*hash(vec2(floor(u/1.2),bid*17.0));',                     // weathering streaks
  '  wall*=0.78+0.22*smoothstep(0.0,12.0,vW.y);',                         // ground dirt / shade
  '  vec3 R=reflect(-V,n);',
  '  float fres=0.06+0.94*pow(1.0-max(dot(n,V),0.0),4.0);',
