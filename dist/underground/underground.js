@@ -13393,7 +13393,8 @@ function animate(){
  fxFrame(dt,t); // v164 look: time-of-day light, cars, snow
  if(UGR&&UGR.fog)UGR.fog(scene.fog,corridorFade);
  if(UGR&&UGR.bldTick)UGR.bldTick({sun:sun,hemi:hemi,fog:scene.fog,sky:skyUni,hour:fxHour,light:fxState.light,cf:corridorFade,scene:scene,ground:ground,
-  blds:function(){return fillDone?cityBuildings:null;}});
+  blds:function(){return fillDone?cityBuildings:null;},
+  hgrid:function(){return colGrid?{g:colGrid,X0:COL_X0,Z0:COL_Z0,C:COL_CELL,W:COL_W,H:COL_H}:null;}});
  // old routes fade out (no cut when switching hotels)
  for(var fi=fadingRoutes.length-1;fi>=0;fi--){var fr=fadingRoutes[fi];
   fr.t+=dt/0.45;var fo=1-smooth01(fr.t);
