@@ -1559,6 +1559,14 @@ R.surfCam=function(tour,arc,tourPoint,obl){
 // ground. No photos and no image files: everything is computed.
 // ?city=0 turns this part off (before/after on the same page).
 var CITY_ON=qp.get('city')!=='0';
+// Real wall colours of single buildings (Muse research, each row checked by
+// Claude against its source photo before it goes in; data-muse/building_colors.csv
+// on muse-data). rect = PLATEAU roof outline: centre x,z, half width, half depth,
+// angle (rad); top = PLATEAU height; win = facade type (0.1 glass, 0.45 punched,
+// 0.75 ribbon/balcony, 0.9 vertical strips). Max 8.
+var BLD_REAL=[
+ {n:20,name:'シティコート北1条',rect:[482.7,-537.5,13.5,13.6,-1.723],top:44,col:0xcfced4,win:0.75}
+];
 var CU=null; // uniforms shared by every building material (one update per frame)
 function cityUniforms(){
  if(CU)return CU;var V=THREE.Vector3,C=THREE.Color;
@@ -1566,13 +1574,19 @@ function cityUniforms(){
   uSkyTop:{value:new C(0x6f9fd8)},uSkyMid:{value:new C(0xa8c4e4)},uSkyLow:{value:new C(0xd8e2ee)},
   uHemiS:{value:new C(0.5,0.55,0.6)},uHemiG:{value:new C(0.2,0.2,0.25)},
   uFogCol:{value:new C(0xa8c4e4)},uNight:{value:0},uHaze:{value:0.75},uHazeD:{value:2300},
-  uHG:{value:null},uHGB:{value:new THREE.Vector4(0,0,1,1)},uHOn:{value:0},uPaint:{value:qp.get('paint')==='0'?0:1},uNL:{value:qp.get('nightLit')==='0'?0:1}};
+  uHG:{value:null},uHGB:{value:new THREE.Vector4(0,0,1,1)},uHOn:{value:0},uPaint:{value:qp.get('paint')==='0'?0:1},uNL:{value:qp.get('nightLit')==='0'?0:1},
+  uBR:{value:[]},uBC:{value:[]},uBL:{value:[]},uBN:{value:0}};
+ for(var bi=0;bi<8;bi++){var e=BLD_REAL[bi],c=new C(e?e.col:0);
+  CU.uBR.value.push(e?new THREE.Vector4(e.rect[0],e.rect[1],e.rect[2],e.rect[3]):new THREE.Vector4());
+  CU.uBC.value.push(new THREE.Vector4(c.r*0.92,c.g*0.92,c.b*0.92,e?e.rect[4]:0));
+  CU.uBL.value.push(new THREE.Vector4(e?e.top:0,e?e.win:0,0,0));}
+ CU.uBN.value=Math.min(8,BLD_REAL.length);
  return CU;}
 var CITY_FRAG=[
  'precision highp float;',
  'uniform float uOpacity;uniform float uRoof;uniform float uDetail;uniform float uFogNear;uniform float uFogFar;uniform vec4 uHotel;uniform vec4 uZones[79];',
  'uniform vec3 uSun;uniform vec3 uSunCol;uniform vec3 uSkyTop;uniform vec3 uSkyMid;uniform vec3 uSkyLow;uniform vec3 uHemiS;uniform vec3 uHemiG;uniform vec3 uFogCol;',
- 'uniform float uNight;uniform float uHaze;uniform float uHazeD;uniform sampler2D uHG;uniform vec4 uHGB;uniform float uHOn;uniform float uPaint;uniform float uNL;',
+ 'uniform float uNight;uniform float uHaze;uniform float uHazeD;uniform sampler2D uHG;uniform vec4 uHGB;uniform float uHOn;uniform float uPaint;uniform float uNL;uniform vec4 uBR[8];uniform vec4 uBC[8];uniform vec4 uBL[8];uniform float uBN;',
  'varying vec3 vW;varying vec3 vC;varying float vDepth;',
  'float hash(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}',
  'vec3 sky(vec3 d){float h=d.y;return h>0.16?mix(uSkyMid,uSkyTop,smoothstep(0.16,0.62,h)):mix(uSkyLow*0.85,uSkyMid,smoothstep(-0.25,0.16,h));}',
@@ -1602,7 +1616,9 @@ var CITY_FRAG=[
  ' float b2=fract(bid*13.37),b3=fract(bid*29.71);',
  ' vec3 paint=hgt<25.0?palL(int(b2*8.0)):(hgt<60.0?palM(int(b2*7.0)):palH(int(b2*5.0)));',
  ' paint*=0.92+0.16*b3;',
- ' base=mix(base,paint,uPaint);',          // one id per building (its colour)
+ ' base=mix(base,paint,uPaint);',
+ ' float ovT=-1.0;',
+ ' for(int i=0;i<8;i++){if(float(i)<uBN){vec4 r=uBR[i];vec2 d=vW.xz-r.xy;float ca=cos(uBC[i].w),sa=sin(uBC[i].w);vec2 q=vec2(d.x*ca+d.y*sa,-d.x*sa+d.y*ca);if(abs(q.x)<r.z+1.5&&abs(q.y)<r.w+1.5&&vW.y<uBL[i].x+3.0){base=mix(base,uBC[i].rgb,uPaint);ovT=uBL[i].y;}}}',          // one id per building (its colour)
  ' float dif=max(dot(n,uSun),0.0);',
  ' vec3 amb0=mix(uHemiG,uHemiS,n.y*0.5+0.5);',
  ' vec3 amb=amb0*vec3(0.92,0.97,1.08);',
@@ -1619,7 +1635,7 @@ var CITY_FRAG=[
  '  vec2 tang=normalize(vec2(-n.z,n.x)+vec2(0.0001));',
  '  float u=dot(vW.xz,tang);',
  '  float plane=dot(vW.xz,normalize(n.xz+vec2(0.0001)));',
- '  float t=uPaint>0.5?(hgt>=60.0?bid*0.62:(hgt>=25.0?0.12+bid*0.88:0.24+bid*0.76)):bid;',
+ '  float t=(ovT>=0.0&&uPaint>0.5)?ovT:uPaint>0.5?(hgt>=60.0?bid*0.62:(hgt>=25.0?0.12+bid*0.88:0.24+bid*0.76)):bid;',
  '  float floorH=3.3+0.9*fract(bid*7.31);',
  '  float colW=t<0.30?2.6+0.8*fract(bid*3.7):(t<0.65?3.2+1.8*fract(bid*5.3):(t<0.85?1.8:2.4+0.8*fract(bid*9.1)));',
  '  float fy=vW.y/floorH,fx=u/colW;',
