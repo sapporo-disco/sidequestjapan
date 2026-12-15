@@ -1,0 +1,724 @@
+{
+ "meta": {
+  "title": "Side Quest Japan 店先160件（オーロラ63 / ポール73 / ココノ24 / チ・カ・ホ0）",
+  "source": "sqj-abcde/notion.txt リスト2-4（取得日 2026-12-15）",
+  "sourceUrls": [
+   "https://www.sapporo-chikagai.jp/shop/area/aurora",
+   "https://www.sapporo-chikagai.jp/floorguide/aurora",
+   "https://www.sapporo-chikagai.jp/shop/area/pole",
+   "https://www.sapporo-chikagai.jp/floorguide/pole?activemap=no109",
+   "https://cocono-susukino.jp/shop/floor/100",
+   "https://www.sapporo-chikamichi.jp/"
+  ],
+  "orderBasis": "official-list-order",
+  "geographicOrderConfirmed": false,
+  "orderNote": "各区画内の並びは公式エリア別一覧の掲載順（さっぽろ地下街は五十音順、ココノは公式フロアガイド掲載順）であり、通路沿いの地理的順番ではない。公式フロアガイドは地図表示のためテキスト取得では並び順を確定できなかった。区画自体の順序のみ方向順（オーロラ西→東、ポール北→南）。",
+  "signText": "店名そのまま（読み仮名・英字含む公式表記）。5か国語訳は付けない。",
+  "counts": {
+   "chikaho": 0,
+   "aurora": 63,
+   "pole": 73,
+   "cocono": 24,
+   "total": 160
+  },
+  "notes": [
+   "ATM・宝くじ・催事店舗（ポール36番 WWS）を含む公式掲載件数",
+   "チ・カ・ホ本体は常設店舗の公式一覧なし（0件）"
+  ]
+ },
+ "zones": [
+  {
+   "id": "chikaho",
+   "name": "チ・カ・ホ",
+   "direction": "北→南",
+   "shops": []
+  },
+  {
+   "id": "aurora",
+   "name": "オーロラタウン",
+   "direction": "西→東",
+   "extent": "大通西1〜3丁目・延長約312m",
+   "shops": [
+    {
+     "index": 1,
+     "name": "ILC（アイエルシー）"
+    },
+    {
+     "index": 2,
+     "name": "as know as de base（アズ ノゥ アズ ドゥ バズ）"
+    },
+    {
+     "index": 3,
+     "name": "Alphabet's alphabet（アルファベッツアルファベット）"
+    },
+    {
+     "index": 4,
+     "name": "AMPHI / une nana cool（アンフィ / ウンナナクール）"
+    },
+    {
+     "index": 5,
+     "name": "ヴィ・ド・フランス"
+    },
+    {
+     "index": 6,
+     "name": "auショップオーロラ"
+    },
+    {
+     "index": 7,
+     "name": "OSMOSIS（オズモーシス）"
+    },
+    {
+     "index": 8,
+     "name": "おにぎりのありんこ オーロラタウン店"
+    },
+    {
+     "index": 9,
+     "name": "OFUON／MK MICHEL KLEIN（オフオン／エムケーミッシェルクラン）"
+    },
+    {
+     "index": 10,
+     "name": "ORIHICAさっぽろ地下街オーロラタウン店"
+    },
+    {
+     "index": 11,
+     "name": "オーロラタウン宝くじ売場"
+    },
+    {
+     "index": 12,
+     "name": "菓子 ろんど"
+    },
+    {
+     "index": 13,
+     "name": "CAFÉ de CRIÉ（カフェ・ド・クリエ） 札幌オーロラタウン店"
+    },
+    {
+     "index": 14,
+     "name": "粥餐庁（かゆさんちん）"
+    },
+    {
+     "index": 15,
+     "name": "咖喱＆カレーパン 天馬"
+    },
+    {
+     "index": 16,
+     "name": "きたキッチン"
+    },
+    {
+     "index": 17,
+     "name": "キャトル・セゾン"
+    },
+    {
+     "index": 18,
+     "name": "QBハウス"
+    },
+    {
+     "index": 19,
+     "name": "Quark（クォーク）"
+    },
+    {
+     "index": 20,
+     "name": "GRAPEFRUIT MOON（グレープフルーツムーン）"
+    },
+    {
+     "index": 21,
+     "name": "Kent Ave.（ケントアヴェニュー）"
+    },
+    {
+     "index": 22,
+     "name": "コクミン ドラッグ"
+    },
+    {
+     "index": 23,
+     "name": "コクミン 札幌オーロラ店"
+    },
+    {
+     "index": 24,
+     "name": "コミュニケーションスペース（札幌商工会議所）"
+    },
+    {
+     "index": 25,
+     "name": "札幌革職人館"
+    },
+    {
+     "index": 26,
+     "name": "札幌わしたショップ"
+    },
+    {
+     "index": 27,
+     "name": "SHOO・LA・RUE（シューラルー）"
+    },
+    {
+     "index": 28,
+     "name": "gigot（ジゴ）"
+    },
+    {
+     "index": 29,
+     "name": "Jalan Sriwijaya/G.H.BASS/Paraboot札幌店"
+    },
+    {
+     "index": 30,
+     "name": "JUPITER（ジュピター）札幌オーロラタウン店"
+    },
+    {
+     "index": 31,
+     "name": "STONE MARKET（ストーンマーケット） 札幌オーロラタウン店"
+    },
+    {
+     "index": 32,
+     "name": "3COINS OOOPS!（スリーコインズ ウープス）"
+    },
+    {
+     "index": 33,
+     "name": "そばとお酒 八雲"
+    },
+    {
+     "index": 34,
+     "name": "TULLY'S COFFEE ＆TEA（タリーズコーヒー アンドティー）"
+    },
+    {
+     "index": 35,
+     "name": "tutuanna（チュチュアンナ）"
+    },
+    {
+     "index": 36,
+     "name": "tumugu（つむぐ）工房"
+    },
+    {
+     "index": 37,
+     "name": "Té chichi / Lugnoncure（テチチ / ルノンキュール)"
+    },
+    {
+     "index": 38,
+     "name": "とんかつ新宿さぼてんデリカ"
+    },
+    {
+     "index": 39,
+     "name": "Dr.stretch（ドクターストレッチ）"
+    },
+    {
+     "index": 40,
+     "name": "NATURAL BEAUTY BASIC（ナチュラルビューティーベーシック）"
+    },
+    {
+     "index": 41,
+     "name": "Nature（ナチュール）"
+    },
+    {
+     "index": 42,
+     "name": "NEMIKA 札幌店"
+    },
+    {
+     "index": 43,
+     "name": "農家の息子"
+    },
+    {
+     "index": 44,
+     "name": "パウダーパレット オーロラタウン店"
+    },
+    {
+     "index": 45,
+     "name": "富士メガネ オーロラタウン店"
+    },
+    {
+     "index": 46,
+     "name": "flatand due（フラッタンド ドゥーエ）"
+    },
+    {
+     "index": 47,
+     "name": "ヘルシー ネイルサロン マリアール"
+    },
+    {
+     "index": 48,
+     "name": "b.c.ミネットｂｙワコール（ベーセーミネット）"
+    },
+    {
+     "index": 49,
+     "name": "ほけんの窓口 札幌大通店"
+    },
+    {
+     "index": 50,
+     "name": "北海道銀行ATMコーナー"
+    },
+    {
+     "index": 51,
+     "name": "POLA THE BEAUTY（ポーラザビューティー） オーロラタウン店"
+    },
+    {
+     "index": 52,
+     "name": "マクドナルド オーロラタウン店"
+    },
+    {
+     "index": 53,
+     "name": "三菱ＵＦＪ銀行 ＡＴＭコーナー"
+    },
+    {
+     "index": 54,
+     "name": "MUJIcom（ムジコム）さっぽろ地下街オーロラタウン"
+    },
+    {
+     "index": 55,
+     "name": "UCC CAFE PLAZA"
+    },
+    {
+     "index": 56,
+     "name": "洋麺屋五右衛門"
+    },
+    {
+     "index": 57,
+     "name": "吉野家×はなまるうどん 札幌オーロラタウン店"
+    },
+    {
+     "index": 58,
+     "name": "Raffine（ラフィネ）札幌地下街オーロラタウン店"
+    },
+    {
+     "index": 59,
+     "name": "REGAL SHOES（リーガルシューズ）"
+    },
+    {
+     "index": 60,
+     "name": "LUPICIA（ルピシア）"
+    },
+    {
+     "index": 61,
+     "name": "ローソン 札幌オーロラタウン店"
+    },
+    {
+     "index": 62,
+     "name": "私の部屋"
+    },
+    {
+     "index": 63,
+     "name": "ワールドカレンシーショップ 札幌店"
+    }
+   ]
+  },
+  {
+   "id": "pole",
+   "name": "ポールタウン",
+   "direction": "北→南",
+   "extent": "大通→すすきの・延長約400m",
+   "shops": [
+    {
+     "index": 1,
+     "name": "アシックスウォーキング"
+    },
+    {
+     "index": 2,
+     "name": "Atsugi（アツギ）"
+    },
+    {
+     "index": 3,
+     "name": "atelier haruka（アトリエはるか）"
+    },
+    {
+     "index": 4,
+     "name": "an-zu（アンズ）"
+    },
+    {
+     "index": 5,
+     "name": "＆Candy.r（アンドキャンディアール）"
+    },
+    {
+     "index": 6,
+     "name": "urnis/C（アーニスシー）"
+    },
+    {
+     "index": 7,
+     "name": "VIBRAND Sparkl（ヴァイブランドスパークル）"
+    },
+    {
+     "index": 8,
+     "name": "ヴァンクールMAKI"
+    },
+    {
+     "index": 9,
+     "name": "HTBコーナー"
+    },
+    {
+     "index": 10,
+     "name": "果汁工房果琳"
+    },
+    {
+     "index": 11,
+     "name": "cassetto Plus（カセットプラス）"
+    },
+    {
+     "index": 12,
+     "name": "可否茶館"
+    },
+    {
+     "index": 13,
+     "name": "CAFE工房 MISUZU"
+    },
+    {
+     "index": 14,
+     "name": "カフェ・バザール"
+    },
+    {
+     "index": 15,
+     "name": "GALA（ガーラ）"
+    },
+    {
+     "index": 16,
+     "name": "KINOTOYA BAKE（キノトヤ ベイク）ポールタウン店"
+    },
+    {
+     "index": 17,
+     "name": "きものやまと"
+    },
+    {
+     "index": 18,
+     "name": "牛たん焼き仙台辺見 札幌ポールタウン店"
+    },
+    {
+     "index": 19,
+     "name": "クィールサックスバーさっぽろ地下街店"
+    },
+    {
+     "index": 20,
+     "name": "靴下屋なかの"
+    },
+    {
+     "index": 21,
+     "name": "クリスピー・クリーム・ドーナツ"
+    },
+    {
+     "index": 22,
+     "name": "COSMETICS SHIMOZUMA（コスメチック シモヅマ）"
+    },
+    {
+     "index": 23,
+     "name": "COMME CA ISM(コムサイズム)"
+    },
+    {
+     "index": 24,
+     "name": "SAPPOROギフトショップ ようこそ"
+    },
+    {
+     "index": 25,
+     "name": "SATELLITE（サテライト）"
+    },
+    {
+     "index": 26,
+     "name": "SM2 ehkä söpö（サマンサモスモスエヘカソポ）"
+    },
+    {
+     "index": 27,
+     "name": "サーティワンアイスクリーム 札幌ポールタウン店"
+    },
+    {
+     "index": 28,
+     "name": "シューズショップIWAI"
+    },
+    {
+     "index": 29,
+     "name": "ジュアン"
+    },
+    {
+     "index": 30,
+     "name": "JUPITER（ジュピター）札幌ポールタウン店"
+    },
+    {
+     "index": 31,
+     "name": "すき家"
+    },
+    {
+     "index": 32,
+     "name": "STONE MARKET（ストーンマーケット） 札幌ポールタウン店"
+    },
+    {
+     "index": 33,
+     "name": "3COINS（スリーコインズ）"
+    },
+    {
+     "index": 34,
+     "name": "生活の木"
+    },
+    {
+     "index": 35,
+     "name": "セブン銀行ATM"
+    },
+    {
+     "index": 36,
+     "name": "【催事店舗】WWS（ダブリューダブリューエス）"
+    },
+    {
+     "index": 37,
+     "name": "CHARLES & KEITH（チャールズ＆キース）"
+    },
+    {
+     "index": 38,
+     "name": "てもみん札幌地下街ポールタウン店"
+    },
+    {
+     "index": 39,
+     "name": "富澤商店 札幌ポールタウン店"
+    },
+    {
+     "index": 40,
+     "name": "とんかつ和幸"
+    },
+    {
+     "index": 41,
+     "name": "TOKYO SHIRTS（東京シャツ）"
+    },
+    {
+     "index": 42,
+     "name": "Dr.Martens（ドクターマーチン）SAPPORO"
+    },
+    {
+     "index": 43,
+     "name": "DREAM DOLCE札幌ポールタウン店"
+    },
+    {
+     "index": 44,
+     "name": "NATURAL KITCHEN and select（ナチュラルキッチン アンドセレクト）"
+    },
+    {
+     "index": 45,
+     "name": "natural couture（ナチュラルクチュール）"
+    },
+    {
+     "index": 46,
+     "name": "ハッシュパピー"
+    },
+    {
+     "index": 47,
+     "name": "Heartdance（ハートダンス）"
+    },
+    {
+     "index": 48,
+     "name": "HABA（ハーバー）"
+    },
+    {
+     "index": 49,
+     "name": "Bánh mì Saigon Fresh（バインミーサイゴンフレッシュ）ポールタウン店"
+    },
+    {
+     "index": 50,
+     "name": "FONTAINE COUTURE（フォンテーヌクチュール）"
+    },
+    {
+     "index": 51,
+     "name": "FUJIMEGANE KIDS COLLECTION（フジメガネ キッズコレクション）"
+    },
+    {
+     "index": 52,
+     "name": "BRADELIS New York（ブラデリスニューヨーク）"
+    },
+    {
+     "index": 53,
+     "name": "PRONTO（プロント）"
+    },
+    {
+     "index": 54,
+     "name": "ペンギンベーカリーCoco（ココ）"
+    },
+    {
+     "index": 55,
+     "name": "北海道銀行ATMコーナー"
+    },
+    {
+     "index": 56,
+     "name": "ポールタウン宝くじ売場"
+    },
+    {
+     "index": 57,
+     "name": "Marché de Bleuet plus（マルシェドブルーエプリュス）"
+    },
+    {
+     "index": 58,
+     "name": "Mark工房 byUNIFORUM"
+    },
+    {
+     "index": 59,
+     "name": "MISTER MINIT（ミスターミニット）"
+    },
+    {
+     "index": 60,
+     "name": "Maison de FLEUR（メゾンドフルール）"
+    },
+    {
+     "index": 61,
+     "name": "楽天モバイル"
+    },
+    {
+     "index": 62,
+     "name": "Raffine（ラフィネ）札幌地下街ポールタウン店"
+    },
+    {
+     "index": 63,
+     "name": "Laline（ラリン）"
+    },
+    {
+     "index": 64,
+     "name": "リサイクル着物 和ものや傳（でん）"
+    },
+    {
+     "index": 65,
+     "name": "LUDIC PARK PALEMO STORE（ルディックパークパレモストア）"
+    },
+    {
+     "index": 66,
+     "name": "Lumiere（ルミエル）"
+    },
+    {
+     "index": 67,
+     "name": "ルーハシモト ポールタウン店"
+    },
+    {
+     "index": 68,
+     "name": "L'OCCITANE（ロクシタン） さっぽろポールタウン店"
+    },
+    {
+     "index": 69,
+     "name": "ROSHIE（ロシエ）"
+    },
+    {
+     "index": 70,
+     "name": "ROPÉ PICNIC（ロペピクニック）"
+    },
+    {
+     "index": 71,
+     "name": "ローソン 札幌ポールタウン店"
+    },
+    {
+     "index": 72,
+     "name": "WACOAL minette（ワコールミネット）"
+    },
+    {
+     "index": 73,
+     "name": "one after another NICE CLAUP（ワンアフターアナザー ナイスクラップ）"
+    }
+   ]
+  },
+  {
+   "id": "cocono",
+   "name": "ココノ ススキノ地下",
+   "direction": "すすきの駅接続",
+   "shops": [
+    {
+     "index": 1,
+     "name": "スターバックスコーヒー",
+     "floor": "B1F"
+    },
+    {
+     "index": 2,
+     "name": "北海道四季マルシェ",
+     "floor": "B1F"
+    },
+    {
+     "index": 3,
+     "name": "ワインの円山屋",
+     "floor": "B1F"
+    },
+    {
+     "index": 4,
+     "name": "The Smoke Shop",
+     "floor": "B1F"
+    },
+    {
+     "index": 5,
+     "name": "根本酒店",
+     "floor": "B1F"
+    },
+    {
+     "index": 6,
+     "name": "すすきのえーるSTAND",
+     "floor": "B1F"
+    },
+    {
+     "index": 7,
+     "name": "エルムの山麓",
+     "floor": "B1F"
+    },
+    {
+     "index": 8,
+     "name": "SHIN MART",
+     "floor": "B1F"
+    },
+    {
+     "index": 9,
+     "name": "米粉のバウムクーヘン ring ring",
+     "floor": "B1F"
+    },
+    {
+     "index": 10,
+     "name": "DONGURI",
+     "floor": "B1F"
+    },
+    {
+     "index": 11,
+     "name": "青山フラワーマーケット",
+     "floor": "B1F"
+    },
+    {
+     "index": 12,
+     "name": "Fruitscake Factory",
+     "floor": "B1F"
+    },
+    {
+     "index": 13,
+     "name": "小樽なると屋",
+     "floor": "B1F"
+    },
+    {
+     "index": 14,
+     "name": "大地ノ青果店 buon appetito",
+     "floor": "B1F"
+    },
+    {
+     "index": 15,
+     "name": "お菜屋 ふく亭",
+     "floor": "B1F"
+    },
+    {
+     "index": 16,
+     "name": "回転寿司 根室花まる",
+     "floor": "B1F"
+    },
+    {
+     "index": 17,
+     "name": "Patisserie Frères",
+     "floor": "B1F"
+    },
+    {
+     "index": 18,
+     "name": "The TEA",
+     "floor": "B1F"
+    },
+    {
+     "index": 19,
+     "name": "SUN MILK JAPAN",
+     "floor": "B1F"
+    },
+    {
+     "index": 20,
+     "name": "PERFECT BEER KITCHEN パーフェクトビアキッチン",
+     "floor": "B1F"
+    },
+    {
+     "index": 21,
+     "name": "鰻の成瀬",
+     "floor": "B1F"
+    },
+    {
+     "index": 22,
+     "name": "TANUKIの星",
+     "floor": "B1F"
+    },
+    {
+     "index": 23,
+     "name": "魚のネムロふくはら",
+     "floor": "B1F"
+    },
+    {
+     "index": 24,
+     "name": "ダイイチ（スーパーマーケット）",
+     "floor": "B2F"
+    }
+   ]
+  }
+ ]
+}
