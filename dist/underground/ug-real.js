@@ -1027,67 +1027,6 @@ R.aroundExit=function(surf0,ugW,O0,bh){
  var v2x=nw[0]*s,v2z=nw[1]*s;R._xSide=(dw[1]*v2x-dw[0]*v2z)>0?'left':'right';
  if(R._xGaze){R._xGaze.dw=dw;R._xGaze.side=[nw[0]*s,nw[1]*s];var tq=v2(A1,nw,s*8);R._xGaze.turn=[tq[0],1.6,tq[1]];}
  return out.concat(surf.slice(j0));};
-// eye below street level on the exit stairs: the street-level layers
-// (park lawn, plazas, road ribbons) would be seen from underneath and
-// lie over the view like a sheet. Hide the flat ones while the eye is
-// low, put them back as soon as it is up.
-R.lowHide=function(scene,on,gen){
- // gen: the page's surface-layer state; when it changes while on, look again
- if(on===!!R._lowOn&&(!on||gen===R._lowGen))return;
- if(on&&R._lowOn&&R._lowList)R._lowList.forEach(function(m){m.visible=true;});
- R._lowOn=on;R._lowGen=gen;
- if(!on){(R._lowList||[]).forEach(function(m){m.visible=true;});R._lowList=null;return;}
- var THREE=window.THREE,box=new THREE.Box3(),list=[];scene.updateMatrixWorld(true);
- scene.traverse(function(m){if(!m.isMesh||!m.visible||!m.geometry)return;
-  for(var o=m.parent;o;o=o.parent)if(!o.visible)return;
-  if(!m.geometry.boundingBox)m.geometry.computeBoundingBox();
-  if(m.isInstancedMesh){ // every copy must be flat and at street level
-   var im=new THREE.Matrix4(),b1=new THREE.Box3(),flat=true;box.makeEmpty();
-   for(var ii=0;ii<m.count&&ii<6000;ii++){m.getMatrixAt(ii,im);im.premultiply(m.matrixWorld);
-    b1.copy(m.geometry.boundingBox).applyMatrix4(im);
-    if(b1.max.y>2.0||b1.min.y<-0.6||b1.max.y-b1.min.y>1.8){flat=false;break;}box.union(b1);}
-   if(!flat)return;}
-  else box.copy(m.geometry.boundingBox).applyMatrix4(m.matrixWorld);
-  if(box.isEmpty())return;
-  if(box.max.y>2.0||box.min.y<-0.6||box.max.y-box.min.y>1.8)return;
-  if((box.max.x-box.min.x)*(box.max.z-box.min.z)<30)return;
-  m.visible=false;list.push(m);});
- R._lowList=list;};
-// The ticket-gate scene is a room drawn straight ahead of the gate line,
-// but most walks turn within a few metres and the camera walked out
-// through its side wall or a ticket machine (2026-12-14, 79 Odori routes).
-// Open a doorway in the wall where the walk and the camera cross it, and
-// take out what stands in that way. Past the gate line only: the gate
-// lanes themselves are walked through on purpose.
-R.gateDoorway=function(g,tracks){
- var THREE=window.THREE;g.updateMatrixWorld(true);
- var inv=new THREE.Matrix4().copy(g.matrixWorld).invert(),segs=[];
- tracks.forEach(function(tr){if(!tr)return;var prev=null;
-  for(var i=0;i<tr.length;i++){var q=tr[i].clone().applyMatrix4(inv);
-   if(Math.abs(q.x)>40||q.z<-15||q.z>40){prev=null;continue;}
-   if(prev&&(prev.z>1.3||q.z>1.3))segs.push([[prev.x,prev.z],[q.x,q.z]]);prev=q;}});
- if(!segs.length)return;
- function near(x0,x1,z0,z1,r){for(var i=0;i<segs.length;i++){var A=segs[i][0],B=segs[i][1],L=Math.hypot(B[0]-A[0],B[1]-A[1]),ns=Math.max(1,Math.ceil(L/0.25));
-  for(var k=0;k<=ns;k++){var x=A[0]+(B[0]-A[0])*k/ns,z=A[1]+(B[1]-A[1])*k/ns;
-   if(z>1.3&&x>x0-r&&x<x1+r&&z>z0-r&&z<z1+r)return true;}}return false;}
- function crossZ(xw){var zs=[];segs.forEach(function(sg){var A=sg[0],B=sg[1];
-  if((A[0]-xw)*(B[0]-xw)<=0&&A[0]!==B[0]){var t=(xw-A[0])/(B[0]-A[0]);zs.push(A[1]+(B[1]-A[1])*t);}});return zs;}
- var box=new THREE.Box3();
- g.children.slice().forEach(function(m){if(!m.isMesh||!m.geometry)return;
-  if(!m.geometry.boundingBox)m.geometry.computeBoundingBox();
-  m.updateMatrix();box.copy(m.geometry.boundingBox).applyMatrix4(m.matrix);
-  if(box.max.y-box.min.y<0.05||box.min.y>2.3)return; // floors, ceilings, overhead signs
-  if(box.max.z<1.3)return; // the gate line and the platform side
-  var wx=box.max.x-box.min.x,wz=box.max.z-box.min.z,cx=(box.min.x+box.max.x)/2;
-  if(wx<0.05&&wz>3&&m.geometry.type==='PlaneGeometry'){ // a side wall panel
-   var zs=crossZ(cx).filter(function(z){return z>box.min.z-2&&z<box.max.z+2;});if(!zs.length)return;
-   var g0=Math.min.apply(0,zs)-2.6,g1=Math.max.apply(0,zs)+2.6,h=box.max.y-box.min.y,yc=(box.min.y+box.max.y)/2;
-   g.remove(m);
-   [[box.min.z,Math.min(g0,box.max.z)],[Math.max(g1,box.min.z),box.max.z]].forEach(function(r){if(r[1]-r[0]<0.4)return;
-    var p=new THREE.Mesh(new THREE.PlaneGeometry(r[1]-r[0],h),m.material);
-    p.position.set(cx,yc,(r[0]+r[1])/2);p.rotation.copy(m.rotation);p.renderOrder=m.renderOrder;g.add(p);});
-   return;}
-  if(near(box.min.x,box.max.x,box.min.z,box.max.z,1.0))g.remove(m);});};
 // Exits whose top is inside a building (direct connections such as
 // Susukino S1/S2, Sapporo C3/C7): the climb comes up inside the
 // building's own box, and the camera saw the arrow through its wall.
@@ -1112,19 +1051,6 @@ R.inBldHide=function(scene,tour,cam,on){
  R._ibList.forEach(function(e){var b=e.b,p=cam.position,inb=(p.x>b.min.x&&p.x<b.max.x&&p.z>b.min.z&&p.z<b.max.z&&p.y<b.max.y)||
   (hd&&hd.x>b.min.x&&hd.x<b.max.x&&hd.z>b.min.z&&hd.z<b.max.z&&hd.y>-1.5);
   if(inb&&e.m.visible){e.m.visible=false;e.h=true;}else if(!inb&&e.h){e.m.visible=true;e.h=false;}});};
-// The big pale exit dots of the overview map (4.2 m balls at street
-// level): while the tour comes up out of the ground the camera passes
-// right by one, and the arrow showed through it. Not drawn within 18 m of
-// the camera or 25 m of the walker during the exit and the first metres
-// on the street (2026-12-14).
-R.dotHide=function(scene,cam,on,head){
- if(!on){if(R._dots)R._dots.forEach(function(e){if(e.h){e.m.visible=true;e.h=false;}});return;}
- if(!R._dots){R._dots=[];scene.traverse(function(m){var g=m.geometry;
-  if(m.isMesh&&g&&g.type==='SphereGeometry'&&g.parameters&&g.parameters.radius>3&&m.material&&m.material.userData&&m.material.userData.surface)
-   R._dots.push({m:m,q:m.getWorldPosition(new window.THREE.Vector3())});});}
- var p=cam.position;
- R._dots.forEach(function(e){var q=e.q,near=Math.hypot(q.x-p.x,q.z-p.z)<18||(head&&Math.hypot(q.x-head.x,q.z-head.z)<25);
-  if(near&&e.m.visible){e.m.visible=false;e.h=true;}else if(!near&&e.h){e.m.visible=true;e.h=false;}});};
 // is a local point inside the main passage (centre line +/- its width)?
 R._inCorr=function(q,c,pad){var pts=c.pts,hw=c.halfW;
  for(var i=1;i<pts.length;i++){var A=pts[i-1],B=pts[i],ab=sub2(B,A),L2=dot2(ab,ab)||1,t=Math.max(0,Math.min(1,dot2(sub2(q,A),ab)/L2));

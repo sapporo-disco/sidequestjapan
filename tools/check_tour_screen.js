@@ -11,7 +11,7 @@
 // Found this way on 2026-12-14: the gate room's side wall (79 Odori
 // routes), the COCONO wall at exit S4, the Odori park sheet over the
 // stairwell, the Susukino / Sapporo buildings an exit comes up inside.
-// Usage: node tools/check_tour_screen.js [start:dest ...]
+// Usage: node tools/check_tour_screen.js [start:dest ...]   LIVE=1: the live page
 //   no args: one route for every exit (about 3 min). ALL=1: every route.
 // Written 2026-12-14 (Claude).
 const {load}=require('./scene_headless');
@@ -46,7 +46,7 @@ function effOp(m){for(let o=m;o;o=o.parent)if(!o.visible)return 0;const mat=Arra
 const SKIP=/drawRoute|routeChevrons|pulse|placeArrow|makeArrow|walker|People|person/;
 async function checkRoute(file,rt){
  const[s,d]=rt.split(':');
- const r=await load('ja',{file,search:'?from='+s+'&to='+d,drive:true,stacks:true});
+ const r=await load('ja',{file:process.env.LIVE?undefined:file,search:'?from='+s+'&to='+d,drive:true,stacks:true});
  const w=r.ctx,G=()=>w.__G(),cam=G().camera,THREE=r.THREE;
  if(!G().tour)return{skip:'no tour'};
  let T=null,grid=null,M=null,nMesh=-1;const S=4;
@@ -100,5 +100,6 @@ async function checkRoute(file,rt){
   const list=[...res.hits.entries()].filter(([k])=>!(KNOWN[rt]&&KNOWN[rt].test(k))).sort((a,b)=>b[1].n-a[1].n);
   if(list.length)fail++;
   console.log(list.length?'NG':'ok',rt,list.map(([k,h])=>k+' ('+h.n+' frames, first '+h.ex+')').join('; '));}
- if(fail){console.log('check_tour_screen: '+fail+' route(s) show the camera through something');process.exit(1);}
- console.log('check_tour_screen: ok ('+routes.length+' routes)');})();
+ const pg=process.env.LIVE?' (live page)':' (trial page)';
+ if(fail){console.log('check_tour_screen'+pg+': '+fail+' route(s) show the camera through something');process.exit(1);}
+ console.log('check_tour_screen'+pg+': ok ('+routes.length+' routes)');})();
