@@ -100,6 +100,13 @@
 ---
 ここから下が記録（新しいものが上）
 
+## 2026-12-16 本番ページにも壁すり抜けの直し（Claude、underground v184 / ug-real v25、アニキOK「本番にも入れる」）
+
+- 本番（/ja/underground/ ほか全言語）で実際のカメラで全426ルートを調べ、0件にした。
+  - 改札後の部屋の横壁・出口の目印の玉：直しを ug-real.js から underground.js の ugGateDoorway / ugDotHide / ugLowHide に移し、両方のページで動くようにした（試作ページの見た目は前と同じ）。
+  - 本番の出口：カメラが地下で待つ間と、歩く人がまだ坂の途中の間は、道路面などの平らな地上の層を隠す（ugLowHide）。
+- check_all で check_tour_screen を試作・本番の両方で回すようにした（本番は LIVE=1）。
+
 ## 2026-12-15 試作ページ v16（Claude）：部品の仕組み＋バスセンター前の階段の向き
 
 - 部品の仕組みを足した（上の「試作ページに部品を足す」）。ug-real.js の buildParts、tools/ugreal_comb.js が parts/*.js も検査に入れる。

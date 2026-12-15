@@ -9316,6 +9316,83 @@ function chevronGeo(){
  geo.setAttribute('color',new THREE.Float32BufferAttribute(cols,3));
  geo.rotateX(Math.PI/2); // tip toward +Z
  return geo;}
+// Seen-through fixes for the tour, both pages (moved here from ug-real.js
+// on 2026-12-16 so the live page has them too).
+// eye below street level on the exit (stairs on the trial page, the
+// straight climb on the live page): the street-level layers
+// (park lawn, plazas, road ribbons) would be seen from underneath and
+// lie over the view like a sheet. Hide the flat ones while the eye is
+// low, put them back as soon as it is up.
+function ugLowHide(scene,on,gen){
+ // gen: the page's surface-layer state; when it changes while on, look again
+ if(on===!!ugLowHide._on&&(!on||gen===ugLowHide._gen))return;
+ if(on&&ugLowHide._on&&ugLowHide._list)ugLowHide._list.forEach(function(m){m.visible=true;});
+ ugLowHide._on=on;ugLowHide._gen=gen;
+ if(!on){(ugLowHide._list||[]).forEach(function(m){m.visible=true;});ugLowHide._list=null;return;}
+ var box=new THREE.Box3(),list=[];scene.updateMatrixWorld(true);
+ scene.traverse(function(m){if(!m.isMesh||!m.visible||!m.geometry)return;
+  for(var o=m.parent;o;o=o.parent)if(!o.visible)return;
+  if(!m.geometry.boundingBox)m.geometry.computeBoundingBox();
+  if(m.isInstancedMesh){ // every copy must be flat and at street level
+   var im=new THREE.Matrix4(),b1=new THREE.Box3(),flat=true;box.makeEmpty();
+   for(var ii=0;ii<m.count&&ii<6000;ii++){m.getMatrixAt(ii,im);im.premultiply(m.matrixWorld);
+    b1.copy(m.geometry.boundingBox).applyMatrix4(im);
+    if(b1.max.y>2.0||b1.min.y<-0.6||b1.max.y-b1.min.y>1.8){flat=false;break;}box.union(b1);}
+   if(!flat)return;}
+  else box.copy(m.geometry.boundingBox).applyMatrix4(m.matrixWorld);
+  if(box.isEmpty())return;
+  if(box.max.y>2.0||box.min.y<-0.6||box.max.y-box.min.y>1.8)return;
+  if((box.max.x-box.min.x)*(box.max.z-box.min.z)<30)return;
+  m.visible=false;list.push(m);});
+ ugLowHide._list=list;}
+// The ticket-gate scene is a room drawn straight ahead of the gate line,
+// but most walks turn within a few metres and the camera walked out
+// through its side wall or a ticket machine (2026-12-14, 79 Odori routes).
+// Open a doorway in the wall where the walk and the camera cross it, and
+// take out what stands in that way. Past the gate line only: the gate
+// lanes themselves are walked through on purpose.
+function ugGateDoorway(g,tracks){
+ g.updateMatrixWorld(true);
+ var inv=new THREE.Matrix4().copy(g.matrixWorld).invert(),segs=[];
+ tracks.forEach(function(tr){if(!tr)return;var prev=null;
+  for(var i=0;i<tr.length;i++){var q=tr[i].clone().applyMatrix4(inv);
+   if(Math.abs(q.x)>40||q.z<-15||q.z>40){prev=null;continue;}
+   if(prev&&(prev.z>1.3||q.z>1.3))segs.push([[prev.x,prev.z],[q.x,q.z]]);prev=q;}});
+ if(!segs.length)return;
+ function near(x0,x1,z0,z1,r){for(var i=0;i<segs.length;i++){var A=segs[i][0],B=segs[i][1],L=Math.hypot(B[0]-A[0],B[1]-A[1]),ns=Math.max(1,Math.ceil(L/0.25));
+  for(var k=0;k<=ns;k++){var x=A[0]+(B[0]-A[0])*k/ns,z=A[1]+(B[1]-A[1])*k/ns;
+   if(z>1.3&&x>x0-r&&x<x1+r&&z>z0-r&&z<z1+r)return true;}}return false;}
+ function crossZ(xw){var zs=[];segs.forEach(function(sg){var A=sg[0],B=sg[1];
+  if((A[0]-xw)*(B[0]-xw)<=0&&A[0]!==B[0]){var t=(xw-A[0])/(B[0]-A[0]);zs.push(A[1]+(B[1]-A[1])*t);}});return zs;}
+ var box=new THREE.Box3();
+ g.children.slice().forEach(function(m){if(!m.isMesh||!m.geometry)return;
+  if(!m.geometry.boundingBox)m.geometry.computeBoundingBox();
+  m.updateMatrix();box.copy(m.geometry.boundingBox).applyMatrix4(m.matrix);
+  if(box.max.y-box.min.y<0.05||box.min.y>2.3)return; // floors, ceilings, overhead signs
+  if(box.max.z<1.3)return; // the gate line and the platform side
+  var wx=box.max.x-box.min.x,wz=box.max.z-box.min.z,cx=(box.min.x+box.max.x)/2;
+  if(wx<0.05&&wz>3&&m.geometry.type==='PlaneGeometry'){ // a side wall panel
+   var zs=crossZ(cx).filter(function(z){return z>box.min.z-2&&z<box.max.z+2;});if(!zs.length)return;
+   var g0=Math.min.apply(0,zs)-2.6,g1=Math.max.apply(0,zs)+2.6,h=box.max.y-box.min.y,yc=(box.min.y+box.max.y)/2;
+   g.remove(m);
+   [[box.min.z,Math.min(g0,box.max.z)],[Math.max(g1,box.min.z),box.max.z]].forEach(function(r){if(r[1]-r[0]<0.4)return;
+    var p=new THREE.Mesh(new THREE.PlaneGeometry(r[1]-r[0],h),m.material);
+    p.position.set(cx,yc,(r[0]+r[1])/2);p.rotation.copy(m.rotation);p.renderOrder=m.renderOrder;g.add(p);});
+   return;}
+  if(near(box.min.x,box.max.x,box.min.z,box.max.z,1.0))g.remove(m);});}
+// The big pale exit dots of the overview map (4.2 m balls at street
+// level): while the tour comes up out of the ground the camera passes
+// right by one, and the arrow showed through it. Not drawn within 18 m of
+// the camera or 25 m of the walker during the exit and the first metres
+// on the street (2026-12-14).
+function ugDotHide(scene,cam,on,head){
+ if(!on){if(ugDotHide._dots)ugDotHide._dots.forEach(function(e){if(e.h){e.m.visible=true;e.h=false;}});return;}
+ if(!ugDotHide._dots){ugDotHide._dots=[];scene.traverse(function(m){var g=m.geometry;
+  if(m.isMesh&&g&&g.type==='SphereGeometry'&&g.parameters&&g.parameters.radius>3&&m.material&&m.material.userData&&m.material.userData.surface)
+   ugDotHide._dots.push({m:m,q:m.getWorldPosition(new THREE.Vector3())});});}
+ var p=cam.position;
+ ugDotHide._dots.forEach(function(e){var q=e.q,near=Math.hypot(q.x-p.x,q.z-p.z)<18||(head&&Math.hypot(q.x-head.x,q.z-head.z)<25);
+  if(near&&e.m.visible){e.m.visible=false;e.h=true;}else if(!near&&e.h){e.m.visible=true;e.h=false;}});}
 function makeArrow(){
  var geo=chevronGeo(),g=new THREE.Group();
  // soft elongated light trail under the dart
@@ -13067,7 +13144,7 @@ function animate(){
       if(G&&!gateScene){gateScene=buildGateScene({x:G.lx,z:G.lz,y:G.y,az:G.az,style:G.style,
        name:G.name,nameEn:G.nameEn,badges:G.badges,exitA:G.exitA,exitB:G.exitB,side:G.side});
        // trial: a doorway where the walk and the camera really leave the room
-       if(UGR&&UGR.gateDoorway)UGR.gateDoorway(gateScene.group,[tour.path,tour.camPath]);
+       ugGateDoorway(gateScene.group,[tour.path,tour.camPath]);
        routeGroup.add(gateScene.group);}}
      tourFadeOp=it<INTRO_BLACK?1:1-smooth01((it-INTRO_BLACK)/(INTRO_IN-INTRO_BLACK));
      corridorTarget=1;tour.fov=58;tour.approachF=1;
@@ -13377,10 +13454,12 @@ function animate(){
  // trial: flat street layers stay hidden while the eye is still on the exit
  // stairs. Run after the surface toggle above, which turned them back on
  // the moment the eye came out (the park sheet over the stairwell, 2026-12-14)
- if(UGR&&UGR.lowHide)UGR.lowHide(scene,!!(tour&&tour.ugrCamLow&&(tour.phase==='exit'||tour.phase==='surface')),surfaceHidden);
+ // live page: the camera waits below the street, then rises through the
+ // street layers while the walker is still on the ramp up
+ ugLowHide(scene,!!(tour&&(UGR?tour.ugrCamLow:(camera.position.y<0.2||tourPoint(tour.arc||0).pos.y<-0.05))&&(tour.phase==='exit'||tour.phase==='surface')),surfaceHidden);
  if(UGR&&UGR.inBldHide)UGR.inBldHide(scene,tour,camera,!!(tour&&tour.ugrExit&&(tour.phase==='exit'||tour.phase==='surface')));
  if(UGR&&UGR.uiFocus)UGR.uiFocus(tour);
- if(UGR&&UGR.dotHide)UGR.dotHide(scene,camera,!!(tour&&(tour.phase==='exit'||tour.phase==='surface')),tour&&tourPoint(tour.arc||0).pos);
+ ugDotHide(scene,camera,!!(tour&&(tour.phase==='exit'||tour.phase==='surface')),tour&&tourPoint(tour.arc||0).pos);
  if(routeLine)routeLine.material.depthTest=indoorTour;
  if(routeHalo)routeHalo.material.depthTest=indoorTour;
  hemi.intensity=0.92-0.10*corridorFade;
