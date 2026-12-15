@@ -1,201 +1,191 @@
-# ハイアット セントリック 札幌 (hyattCentric)
+# ハイアット セントリック 札幌 (hyattCentric) [src: CSV id=hyattCentric]
 
 ## ja
 
-- 種別: ホテル / エリア: odori
-- 住所: 北1条西5丁目1-4
-- 公式確認状態: 公式確認済
+- 種別: ホテル / エリア: odori [src: CSV id=hyattCentric 元データCSVの記録]
+- 住所: 北1条西5丁目1-4 [unconfirmed: 住所は元データ記載のみで公式URLとの照合記録が無いため未確認]
+- 公式確認状態: 公式確認済 [src: CSV id=hyattCentric 元データCSVの記録]
 
-### 地下ルート（データで裏付けられる範囲）
+### 地下ルート
 
-1. 地下で次の出口を目指す: 「大通駅」
-   - 公式アクセス記載の出口: 「公式に出口番号記載なし（地下鉄大通駅、北一条地下駐車場公共地下歩道直結）」
-   - 地下通路内の曲がり角・分岐の詳細はデータに無く未確認。現地の案内表示に従うこと。
-2. この出口から地上へ上がる
-3. 地上に出たら: 左右未確認; 方位（出口／駅ノードから）: 北へ; 地上距離: 480 m（推定：徒歩分×80m。実測ではない）; 徒歩（サイト記載）: 「徒歩約6分」; 徒歩（公式記載）: 「徒歩約6分」
-   - 出口付近の目印（出口データ記載）: 未確認
+1. 地下で次の出口を目指す（サイト側データの最寄出口）: 「大通駅」 [src: CSV id=hyattCentric 元データCSVの記録]
+   - 公式アクセス記載の出口: 「公式に出口番号記載なし（地下鉄大通駅、北一条地下駐車場公共地下歩道直結）」 [src: https://www.nttud.co.jp/news/detail/id/n28037.html 公式アクセスページ記載の原文引用]
+   - 地下通路内の曲がり角・分岐は未確認。現地の案内表示に従うこと。 [unconfirmed: 未確認]
+2. この出口から地上へ上がる [unconfirmed: 未確認]
+3. 地上に出た後の左右・方位・地上距離・目印は未確認（公式出典なしのため監査で削除） [unconfirmed: 未確認]
+   - 徒歩（公式記載）: 「徒歩約6分」 [src: https://www.nttud.co.jp/news/detail/id/n28037.html 公式アクセスページ記載の原文引用]
 
 ### スーツケース／エレベーター
 
-- この出口の地上行きエレベーター有無は未確認。スーツケース利用可否も未確認。
-- 地上行きエスカレーター有無は未確認。
+- この出口の地上行きエレベーター有無は未確認 [unconfirmed: 未確認]
+- 地上行きエスカレーター有無は未確認 [unconfirmed: 未確認]
 
 ### 雪の注意
 
-- 地上区間は雪・凍結で滑りやすく、スーツケースの車輪も進みにくい。表示距離・徒歩分より余裕を持つこと（積雪状況そのものは未確認）。
+- 雪・凍結の状況と注意は未確認（公式出典なしのため監査で削除） [unconfirmed: 未確認]
 
 ### 未確認事項
 
-- 左右未確認；距離は推定；出口座標なし（repo EXITSに無い）
+- 左右未確認；距離は推定；出口座標なし（repo EXITSに無い） [src: CSV id=hyattCentric 元データCSVの記録]
 
 ### 出典
 
-- 公式URL: https://www.nttud.co.jp/news/detail/id/n28037.html
-- 出口データ出典: 未確認
-- 元データ: `~/workspace/sqj-hard5/02-hotels.csv` (id=hyattCentric); `~/workspace/sqj-list5/out/01-exits.json`
+- 公式URL: https://www.nttud.co.jp/news/detail/id/n28037.html [src: CSV id=hyattCentric]
+- 出口データ出典: 未確認 [unconfirmed: 未確認]
+- 元データ: `~/workspace/sqj-hard5/02-hotels.csv` (id=hyattCentric); `~/workspace/sqj-list5/out/01-exits.json` [src: CSV]
 
-### 原文メモ（日本語・データそのまま）
+### 監査メモ
 
-- 左右の根拠: 出口座標がrepoに無く、上がる向き未確認
-- 距離の根拠: 推定（公式/サイト徒歩分×80m、出口座標がrepoに無いため）
-- 備考: 一致。Hyatt公式ページにアクセス詳細がなく、開発事業者NTT都市開発の開業リリースで確認（JR札幌駅徒歩約10分・地下道直結）。
+- actions: bearing_deleted;distance_deleted;snow_deleted;site_walk_deleted;address_unconfirmed [src: audit 2026-12-15 list6-2]
 
 ## en
 
-- Type: Hotel / Area: odori
-- Address: 北1条西5丁目1-4
-- Official-check status: 公式確認済
+- Type: Hotel / Area: odori [src: CSV id=hyattCentric record in source CSV]
+- Address: 北1条西5丁目1-4 [unconfirmed: address is from source data only, with no record of checking against the official URL]
+- Official-check status: 公式確認済 [src: CSV id=hyattCentric record in source CSV]
 
-### Underground route (as far as the data supports)
+### Underground route
 
-1. Head underground to this exit: 「大通駅」
-   - Exit stated on the official access page: 「公式に出口番号記載なし（地下鉄大通駅、北一条地下駐車場公共地下歩道直結）」
-   - Turns/branches inside the underground passages are not in the data: unconfirmed. Follow on-site signs.
-2. Go up to street level at this exit
-3. Once at street level: left/right unconfirmed; Bearing (from exit/station node): north; Street-level distance: 480 m (estimate: walk minutes ×80m; not measured); Walk (site listing): 「徒歩約6分」; Walk (official listing): 「徒歩約6分」
-   - Landmarks near the exit (per exit data): Unconfirmed
+1. Head underground to this exit (nearest exit in site data): 「大通駅」 [src: CSV id=hyattCentric record in source CSV]
+   - Exit stated on the official access page: 「公式に出口番号記載なし（地下鉄大通駅、北一条地下駐車場公共地下歩道直結）」 [src: https://www.nttud.co.jp/news/detail/id/n28037.html quoted verbatim from the official access page]
+   - Turns/branches inside the underground passages are unconfirmed. Follow on-site signs. [unconfirmed: Unconfirmed]
+2. Go up to street level at this exit [unconfirmed: Unconfirmed]
+3. Left/right, bearing, street distance and landmarks after exiting are unconfirmed (removed in audit: no official source) [unconfirmed: Unconfirmed]
+   - Walk (official listing): 「徒歩約6分」 [src: https://www.nttud.co.jp/news/detail/id/n28037.html quoted verbatim from the official access page]
 
 ### Suitcase / elevator
 
-- Whether this exit has an elevator to street level is unconfirmed, as is suitcase usability.
-- Escalator to street level: unconfirmed.
+- Whether this exit has an elevator to street level is unconfirmed [unconfirmed: Unconfirmed]
+- Escalator to street level: unconfirmed [unconfirmed: Unconfirmed]
 
 ### Snow caution
 
-- The street-level section can be slippery with snow/ice and hard on suitcase wheels. Allow more time than the stated distance/walk time (actual snow conditions: unconfirmed).
+- Snow/ice conditions and cautions are unconfirmed (removed in audit: no official source) [unconfirmed: Unconfirmed]
 
 ### Unconfirmed items
 
-- 左右未確認；距離は推定；出口座標なし（repo EXITSに無い）
+- 左右未確認；距離は推定；出口座標なし（repo EXITSに無い） [src: CSV id=hyattCentric record in source CSV]
 
 ### Sources
 
-- Official URL: https://www.nttud.co.jp/news/detail/id/n28037.html
-- Exit-data sources: Unconfirmed
-- Source data: `~/workspace/sqj-hard5/02-hotels.csv` (id=hyattCentric); `~/workspace/sqj-list5/out/01-exits.json`
+- Official URL: https://www.nttud.co.jp/news/detail/id/n28037.html [src: CSV id=hyattCentric]
+- Exit-data sources: Unconfirmed [unconfirmed: Unconfirmed]
+- Source data: `~/workspace/sqj-hard5/02-hotels.csv` (id=hyattCentric); `~/workspace/sqj-list5/out/01-exits.json` [src: CSV]
 
-### Source notes (Japanese original, verbatim)
+### Audit memo
 
-- 左右の根拠: 出口座標がrepoに無く、上がる向き未確認
-- 距離の根拠: 推定（公式/サイト徒歩分×80m、出口座標がrepoに無いため）
-- 備考: 一致。Hyatt公式ページにアクセス詳細がなく、開発事業者NTT都市開発の開業リリースで確認（JR札幌駅徒歩約10分・地下道直結）。
+- actions: bearing_deleted;distance_deleted;snow_deleted;site_walk_deleted;address_unconfirmed [src: audit 2026-12-15 list6-2]
 
 ## zh-tw
 
-- 類別: 飯店 / 區域: odori
-- 地址: 北1条西5丁目1-4
-- 官方確認狀態: 公式確認済
+- 類別: 飯店 / 區域: odori [src: CSV id=hyattCentric 原始資料CSV記錄]
+- 地址: 北1条西5丁目1-4 [unconfirmed: 地址僅為原始資料記載，無與官方URL照合的記錄]
+- 官方確認狀態: 公式確認済 [src: CSV id=hyattCentric 原始資料CSV記錄]
 
-### 地下路線（以資料能佐證的範圍為限）
+### 地下路線
 
-1. 在地下前往這個出口: 「大通駅」
-   - 官方交通頁記載的出口: 「公式に出口番号記載なし（地下鉄大通駅、北一条地下駐車場公共地下歩道直結）」
-   - 地下通道內的轉彎・分岔細節不在資料中，未確認。請依現場指示牌。
-2. 由這個出口上到地面
-3. 上到地面後: 左右未確認; 方位（自出口／車站節點）: 向北; 地面距離: 480 m（推估：步行分鐘×80m，非實測）; 步行（網站記載）: 「徒歩約6分」; 步行（官方記載）: 「徒歩約6分」
-   - 出口附近地標（出口資料記載）: 未確認
+1. 在地下前往這個出口（網站資料的最寄出口）: 「大通駅」 [src: CSV id=hyattCentric 原始資料CSV記錄]
+   - 官方交通頁記載的出口: 「公式に出口番号記載なし（地下鉄大通駅、北一条地下駐車場公共地下歩道直結）」 [src: https://www.nttud.co.jp/news/detail/id/n28037.html 官方交通頁記載原文引用]
+   - 地下通道內的轉彎・分岔未確認。請依現場指示牌。 [unconfirmed: 未確認]
+2. 由這個出口上到地面 [unconfirmed: 未確認]
+3. 上到地面後的左右・方位・地面距離・地標未確認（無官方出處，監査時刪除） [unconfirmed: 未確認]
+   - 步行（官方記載）: 「徒歩約6分」 [src: https://www.nttud.co.jp/news/detail/id/n28037.html 官方交通頁記載原文引用]
 
 ### 行李箱／電梯
 
-- 此出口有無通往地面的電梯未確認，行李箱可否利用亦未確認。
-- 有無通往地面的電扶梯未確認。
+- 此出口有無通往地面的電梯未確認 [unconfirmed: 未確認]
+- 有無通往地面的電扶梯未確認 [unconfirmed: 未確認]
 
 ### 雪地注意
 
-- 地面路段可能積雪結冰易滑，行李箱輪子也不好推。請比標示距離・步行時間預留更多時間（實際積雪狀況未確認）。
+- 雪・結冰狀況與注意未確認（無官方出處，監査時刪除） [unconfirmed: 未確認]
 
 ### 未確認事項
 
-- 左右未確認；距離は推定；出口座標なし（repo EXITSに無い）
+- 左右未確認；距離は推定；出口座標なし（repo EXITSに無い） [src: CSV id=hyattCentric 原始資料CSV記錄]
 
 ### 出處
 
-- 官方URL: https://www.nttud.co.jp/news/detail/id/n28037.html
-- 出口資料出處: 未確認
-- 原始資料: `~/workspace/sqj-hard5/02-hotels.csv` (id=hyattCentric); `~/workspace/sqj-list5/out/01-exits.json`
+- 官方URL: https://www.nttud.co.jp/news/detail/id/n28037.html [src: CSV id=hyattCentric]
+- 出口資料出處: 未確認 [unconfirmed: 未確認]
+- 原始資料: `~/workspace/sqj-hard5/02-hotels.csv` (id=hyattCentric); `~/workspace/sqj-list5/out/01-exits.json` [src: CSV]
 
-### 原文備註（日文原文，照錄）
+### 監査備註
 
-- 左右の根拠: 出口座標がrepoに無く、上がる向き未確認
-- 距離の根拠: 推定（公式/サイト徒歩分×80m、出口座標がrepoに無いため）
-- 備考: 一致。Hyatt公式ページにアクセス詳細がなく、開発事業者NTT都市開発の開業リリースで確認（JR札幌駅徒歩約10分・地下道直結）。
+- actions: bearing_deleted;distance_deleted;snow_deleted;site_walk_deleted;address_unconfirmed [src: audit 2026-12-15 list6-2]
 
 ## ko
 
-- 종별: 호텔 / 지역: odori
-- 주소: 北1条西5丁目1-4
-- 공식 확인 상태: 公式確認済
+- 종별: 호텔 / 지역: odori [src: CSV id=hyattCentric 원본 데이터 CSV 기록]
+- 주소: 北1条西5丁目1-4 [unconfirmed: 주소는 원본 데이터 기재뿐이며 공식 URL과의 대조 기록이 없음]
+- 공식 확인 상태: 公式確認済 [src: CSV id=hyattCentric 원본 데이터 CSV 기록]
 
-### 지하 경로(데이터로 뒷받침되는 범위까지)
+### 지하 경로
 
-1. 지하에서 이 출구를 향한다: 「大通駅」
-   - 공식 교통 페이지에 기재된 출구: 「公式に出口番号記載なし（地下鉄大通駅、北一条地下駐車場公共地下歩道直結）」
-   - 지하 통로 내의 갈림길·꺾이는 지점의 상세는 데이터에 없어 미확인. 현장 안내 표지를 따를 것.
-2. 이 출구에서 지상으로 올라간다
-3. 지상에 올라온 뒤: 좌우 미확인; 방위(출구/역 노드에서): 북쪽으로; 지상 거리: 480 m(추정: 도보 분×80m. 실측 아님); 도보(사이트 기재): 「徒歩約6分」; 도보(공식 기재): 「徒歩約6分」
-   - 출구 부근의 랜드마크(출구 데이터 기재): 미확인
+1. 지하에서 이 출구를 향한다(사이트 데이터의 최기 출구): 「大通駅」 [src: CSV id=hyattCentric 원본 데이터 CSV 기록]
+   - 공식 교통 페이지에 기재된 출구: 「公式に出口番号記載なし（地下鉄大通駅、北一条地下駐車場公共地下歩道直結）」 [src: https://www.nttud.co.jp/news/detail/id/n28037.html 공식 교통 페이지 기재 원문 인용]
+   - 지하 통로 내의 갈림길·꺾이는 지점은 미확인. 현장 안내 표지를 따를 것. [unconfirmed: 미확인]
+2. 이 출구에서 지상으로 올라간다 [unconfirmed: 미확인]
+3. 지상에 올라온 뒤의 좌우·방위·지상 거리·랜드마크는 미확인(공식 출처가 없어 감사에서 삭제) [unconfirmed: 미확인]
+   - 도보(공식 기재): 「徒歩約6分」 [src: https://www.nttud.co.jp/news/detail/id/n28037.html 공식 교통 페이지 기재 원문 인용]
 
 ### 캐리어/엘리베이터
 
-- 이 출구의 지상행 엘리베이터 유무는 미확인. 캐리어 이용 가능 여부도 미확인.
-- 지상행 에스컬레이터 유무 미확인.
+- 이 출구의 지상행 엘리베이터 유무는 미확인 [unconfirmed: 미확인]
+- 지상행 에스컬레이터 유무 미확인 [unconfirmed: 미확인]
 
 ### 눈길 주의
 
-- 지상 구간은 눈·결빙으로 미끄럽고 캐리어 바퀴도 잘 굴러가지 않는다. 표시 거리·도보 시간보다 여유를 둘 것(적설 상황 자체는 미확인).
+- 눈·결빙 상황과 주의는 미확인(공식 출처가 없어 감사에서 삭제) [unconfirmed: 미확인]
 
 ### 미확인 사항
 
-- 左右未確認；距離は推定；出口座標なし（repo EXITSに無い）
+- 左右未確認；距離は推定；出口座標なし（repo EXITSに無い） [src: CSV id=hyattCentric 원본 데이터 CSV 기록]
 
 ### 출처
 
-- 공식 URL: https://www.nttud.co.jp/news/detail/id/n28037.html
-- 출구 데이터 출처: 미확인
-- 원본 데이터: `~/workspace/sqj-hard5/02-hotels.csv` (id=hyattCentric); `~/workspace/sqj-list5/out/01-exits.json`
+- 공식 URL: https://www.nttud.co.jp/news/detail/id/n28037.html [src: CSV id=hyattCentric]
+- 출구 데이터 출처: 미확인 [unconfirmed: 미확인]
+- 원본 데이터: `~/workspace/sqj-hard5/02-hotels.csv` (id=hyattCentric); `~/workspace/sqj-list5/out/01-exits.json` [src: CSV]
 
-### 원문 메모(일본어 원문 그대로)
+### 감사 메모
 
-- 左右の根拠: 出口座標がrepoに無く、上がる向き未確認
-- 距離の根拠: 推定（公式/サイト徒歩分×80m、出口座標がrepoに無いため）
-- 備考: 一致。Hyatt公式ページにアクセス詳細がなく、開発事業者NTT都市開発の開業リリースで確認（JR札幌駅徒歩約10分・地下道直結）。
+- actions: bearing_deleted;distance_deleted;snow_deleted;site_walk_deleted;address_unconfirmed [src: audit 2026-12-15 list6-2]
 
 ## zh-cn
 
-- 类别: 酒店 / 区域: odori
-- 地址: 北1条西5丁目1-4
-- 官方确认状态: 公式確認済
+- 类别: 酒店 / 区域: odori [src: CSV id=hyattCentric 原始资料CSV记录]
+- 地址: 北1条西5丁目1-4 [unconfirmed: 地址仅为原始资料记载，无与官方URL核对的记录]
+- 官方确认状态: 公式確認済 [src: CSV id=hyattCentric 原始资料CSV记录]
 
-### 地下路线（以资料能佐证的范围为限）
+### 地下路线
 
-1. 在地下前往这个出口: 「大通駅」
-   - 官方交通页记载的出口: 「公式に出口番号記載なし（地下鉄大通駅、北一条地下駐車場公共地下歩道直結）」
-   - 地下通道内的转弯・分岔细节不在资料中，未确认。请依现场指示牌。
-2. 由这个出口上到地面
-3. 上到地面后: 左右未确认; 方位（自出口／车站节点）: 向北; 地面距离: 480 m（推估：步行分钟×80m，非实测）; 步行（网站记载）: 「徒歩約6分」; 步行（官方记载）: 「徒歩約6分」
-   - 出口附近地标（出口资料记载）: 未确认
+1. 在地下前往这个出口（网站资料的最寄出口）: 「大通駅」 [src: CSV id=hyattCentric 原始资料CSV记录]
+   - 官方交通页记载的出口: 「公式に出口番号記載なし（地下鉄大通駅、北一条地下駐車場公共地下歩道直結）」 [src: https://www.nttud.co.jp/news/detail/id/n28037.html 官方交通页记载原文引用]
+   - 地下通道内的转弯・分岔未确认。请依现场指示牌。 [unconfirmed: 未确认]
+2. 由这个出口上到地面 [unconfirmed: 未确认]
+3. 上到地面后的左右・方位・地面距离・地标未确认（无官方出处，审计时删除） [unconfirmed: 未确认]
+   - 步行（官方记载）: 「徒歩約6分」 [src: https://www.nttud.co.jp/news/detail/id/n28037.html 官方交通页记载原文引用]
 
 ### 行李箱／电梯
 
-- 此出口有无通往地面的电梯未确认，行李箱可否利用亦未确认。
-- 有无通往地面的自动扶梯未确认。
+- 此出口有无通往地面的电梯未确认 [unconfirmed: 未确认]
+- 有无通往地面的自动扶梯未确认 [unconfirmed: 未确认]
 
 ### 雪地注意
 
-- 地面路段可能积雪结冰易滑，行李箱轮子也不好推。请比标示距离・步行时间预留更多时间（实际积雪状况未确认）。
+- 雪・结冰状况与注意未确认（无官方出处，审计时删除） [unconfirmed: 未确认]
 
 ### 未确认事项
 
-- 左右未確認；距離は推定；出口座標なし（repo EXITSに無い）
+- 左右未確認；距離は推定；出口座標なし（repo EXITSに無い） [src: CSV id=hyattCentric 原始资料CSV记录]
 
 ### 出处
 
-- 官方URL: https://www.nttud.co.jp/news/detail/id/n28037.html
-- 出口资料出处: 未确认
-- 原始资料: `~/workspace/sqj-hard5/02-hotels.csv` (id=hyattCentric); `~/workspace/sqj-list5/out/01-exits.json`
+- 官方URL: https://www.nttud.co.jp/news/detail/id/n28037.html [src: CSV id=hyattCentric]
+- 出口资料出处: 未确认 [unconfirmed: 未确认]
+- 原始资料: `~/workspace/sqj-hard5/02-hotels.csv` (id=hyattCentric); `~/workspace/sqj-list5/out/01-exits.json` [src: CSV]
 
-### 原文备注（日文原文，照录）
+### 审计备注
 
-- 左右の根拠: 出口座標がrepoに無く、上がる向き未確認
-- 距離の根拠: 推定（公式/サイト徒歩分×80m、出口座標がrepoに無いため）
-- 備考: 一致。Hyatt公式ページにアクセス詳細がなく、開発事業者NTT都市開発の開業リリースで確認（JR札幌駅徒歩約10分・地下道直結）。
+- actions: bearing_deleted;distance_deleted;snow_deleted;site_walk_deleted;address_unconfirmed [src: audit 2026-12-15 list6-2]

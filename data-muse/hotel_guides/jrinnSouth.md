@@ -1,206 +1,196 @@
-# JRイン札幌駅南口 (jrinnSouth)
+# JRイン札幌駅南口 (jrinnSouth) [src: CSV id=jrinnSouth]
 
 ## ja
 
-- 種別: ホテル / エリア: sapporo
-- 住所: 北3条西1丁目10
-- 公式確認状態: 公式確認済
+- 種別: ホテル / エリア: sapporo [src: CSV id=jrinnSouth 元データCSVの記録]
+- 住所: 北3条西1丁目10 [unconfirmed: 住所は元データ記載のみで公式URLとの照合記録が無いため未確認]
+- 公式確認状態: 公式確認済 [src: CSV id=jrinnSouth 元データCSVの記録]
 
-### 地下ルート（データで裏付けられる範囲）
+### 地下ルート
 
-1. 地下で次の出口を目指す: 「地下から23番出口（JA北農ビル入口）」
-   - 公式アクセス記載の出口: 「23番出口（JA北農ビル入口）」
-   - 地下通路内の曲がり角・分岐の詳細はデータに無く未確認。現地の案内表示に従うこと。
-2. この出口から地上へ上がる (地下鉄さっぽろ駅 23番出口)
-3. 地上に出たら: 右へ（推定。階段の実向きは未確認）; 方位（出口／駅ノードから）: 南東へ; 地上距離: 230 m（地図計算：出口座標→建物際）; 徒歩（サイト記載）: 「徒歩分は公式記載なし」; 徒歩（公式記載）: 「公式に徒歩分記載なし」
-   - 出口付近の目印（出口データ記載）: 北農ビル ホクレンビル 共済ビル
+1. 地下で次の出口を目指す（サイト側データの最寄出口）: 「地下から23番出口（JA北農ビル入口）」 [src: CSV id=jrinnSouth 元データCSVの記録]
+   - 公式アクセス記載の出口: 「23番出口（JA北農ビル入口）」 [src: https://www.jr-inn.jp/sapporominami/access 公式アクセスページ記載の原文引用]
+   - 地下通路内の曲がり角・分岐は未確認。現地の案内表示に従うこと。 [unconfirmed: 未確認]
+2. この出口から地上へ上がる (地下鉄さっぽろ駅 23番出口) [src: exit-data sapporo-sta-subway-sapporo-station23]
+3. 地上に出た後の左右・方位・地上距離・目印は未確認（公式出典なしのため監査で削除） [unconfirmed: 未確認]
+   - 徒歩（公式記載）: 「公式に徒歩分記載なし」 [src: https://www.jr-inn.jp/sapporominami/access 公式アクセスページ記載の原文引用]
 
 ### スーツケース／エレベーター
 
-- この出口に地上行きエレベーターあり（出口データ）。スーツケースはEV利用可。
-- 地上行きエスカレーターはデータ上なし。
+- この出口に地上行きエレベーターあり（公式図の記号による） [src: https://www.city.sapporo.jp/documents/23641/sapporo.pdf 出口データの公式図確認メモ（原文は監査メモ）]
+- 地上行きエスカレーターは公式図上に記号なし（データ上なし） [src: https://www.city.sapporo.jp/documents/23641/sapporo.pdf 出口データの公式図確認メモ（原文は監査メモ）]
 
 ### 雪の注意
 
-- 地上区間は雪・凍結で滑りやすく、スーツケースの車輪も進みにくい。表示距離・徒歩分より余裕を持つこと（積雪状況そのものは未確認）。
+- 雪・凍結の状況と注意は未確認（公式出典なしのため監査で削除） [unconfirmed: 未確認]
 
 ### 未確認事項
 
-- データに未確認事項の記載なし（＝全て確認済みという意味ではない）
+- データに未確認事項の記載なし（＝全て確認済みという意味ではない） [src: CSV id=jrinnSouth 元データCSVの記録]
 
 ### 出典
 
-- 公式URL: https://www.jr-inn.jp/sapporominami/access
-- 出口データ出典: https://hokkaidodo.jp/sapporo-underground/s/subway-sapporo-station23/ ; https://hokkaidodo.jp/sapporo-underground/c/subway-sapporo-station/; https://www.city.sapporo.jp/documents/23641/sapporo.pdf
-- 元データ: `~/workspace/sqj-hard5/02-hotels.csv` (id=jrinnSouth); `~/workspace/sqj-list5/out/01-exits.json` (exit id=sapporo-sta-subway-sapporo-station23)
+- 公式URL: https://www.jr-inn.jp/sapporominami/access [src: CSV id=jrinnSouth]
+- 出口データ出典: https://hokkaidodo.jp/sapporo-underground/s/subway-sapporo-station23/ ; https://hokkaidodo.jp/sapporo-underground/c/subway-sapporo-station/; https://www.city.sapporo.jp/documents/23641/sapporo.pdf [src: exit-data sapporo-sta-subway-sapporo-station23]
+- 元データ: `~/workspace/sqj-hard5/02-hotels.csv` (id=jrinnSouth); `~/workspace/sqj-list5/out/01-exits.json` (exit id=sapporo-sta-subway-sapporo-station23) [src: CSV]
 
-### 原文メモ（日本語・データそのまま）
+### 監査メモ
 
-- 左右の根拠: 推定（地下ノード→出口の向きを上がった向きとし、目的地の方位で判定。階段の実向きは未確認）
-- 距離の根拠: 地図計算（repo出口座標→建物際、OSM道路中心線）
-- 備考: 一致。
-- EV/ES根拠（出口データ）: 出口23階段の南東側にエレベーター記号あり（バリアフリールート破線が接続）。出口23終端にエスカレーター記号なし。
+- actions: dir_estimate_deleted;bearing_deleted;distance_deleted;landmark_deleted;snow_deleted;site_walk_deleted;address_unconfirmed;ev_suitcase_clause_deleted [src: audit 2026-12-15 list6-2]
+- EV/ES根拠（日本語原文）: 出口23階段の南東側にエレベーター記号あり（バリアフリールート破線が接続）。出口23終端にエスカレーター記号なし。 [src: exit-data sapporo-sta-subway-sapporo-station23]
 
 ## en
 
-- Type: Hotel / Area: sapporo
-- Address: 北3条西1丁目10
-- Official-check status: 公式確認済
+- Type: Hotel / Area: sapporo [src: CSV id=jrinnSouth record in source CSV]
+- Address: 北3条西1丁目10 [unconfirmed: address is from source data only, with no record of checking against the official URL]
+- Official-check status: 公式確認済 [src: CSV id=jrinnSouth record in source CSV]
 
-### Underground route (as far as the data supports)
+### Underground route
 
-1. Head underground to this exit: 「地下から23番出口（JA北農ビル入口）」
-   - Exit stated on the official access page: 「23番出口（JA北農ビル入口）」
-   - Turns/branches inside the underground passages are not in the data: unconfirmed. Follow on-site signs.
-2. Go up to street level at this exit (Sapporo Station (subway) Exit 23)
-3. Once at street level: turn right (estimate; actual stair direction unconfirmed); Bearing (from exit/station node): southeast; Street-level distance: 230 m (map-calculated: exit coordinates to building); Walk (site listing): 「徒歩分は公式記載なし」; Walk (official listing): 「公式に徒歩分記載なし」
-   - Landmarks near the exit (per exit data): 北農ビル ホクレンビル 共済ビル
+1. Head underground to this exit (nearest exit in site data): 「地下から23番出口（JA北農ビル入口）」 [src: CSV id=jrinnSouth record in source CSV]
+   - Exit stated on the official access page: 「23番出口（JA北農ビル入口）」 [src: https://www.jr-inn.jp/sapporominami/access quoted verbatim from the official access page]
+   - Turns/branches inside the underground passages are unconfirmed. Follow on-site signs. [unconfirmed: Unconfirmed]
+2. Go up to street level at this exit (Sapporo Station (subway) Exit 23) [src: exit-data sapporo-sta-subway-sapporo-station23]
+3. Left/right, bearing, street distance and landmarks after exiting are unconfirmed (removed in audit: no official source) [unconfirmed: Unconfirmed]
+   - Walk (official listing): 「公式に徒歩分記載なし」 [src: https://www.jr-inn.jp/sapporominami/access quoted verbatim from the official access page]
 
 ### Suitcase / elevator
 
-- This exit has an elevator to street level (exit data). Usable with a suitcase.
-- Escalator to street level: none in the data.
+- Elevator to street level at this exit (per symbol on official diagram) [src: https://www.city.sapporo.jp/documents/23641/sapporo.pdf official-diagram check note in exit data (verbatim in audit memo)]
+- No escalator symbol for this exit on the official diagram (none in data) [src: https://www.city.sapporo.jp/documents/23641/sapporo.pdf official-diagram check note in exit data (verbatim in audit memo)]
 
 ### Snow caution
 
-- The street-level section can be slippery with snow/ice and hard on suitcase wheels. Allow more time than the stated distance/walk time (actual snow conditions: unconfirmed).
+- Snow/ice conditions and cautions are unconfirmed (removed in audit: no official source) [unconfirmed: Unconfirmed]
 
 ### Unconfirmed items
 
-- No unconfirmed items recorded in the data (this does not mean everything is verified)
+- No unconfirmed items recorded in the data (this does not mean everything is verified) [src: CSV id=jrinnSouth record in source CSV]
 
 ### Sources
 
-- Official URL: https://www.jr-inn.jp/sapporominami/access
-- Exit-data sources: https://hokkaidodo.jp/sapporo-underground/s/subway-sapporo-station23/ ; https://hokkaidodo.jp/sapporo-underground/c/subway-sapporo-station/; https://www.city.sapporo.jp/documents/23641/sapporo.pdf
-- Source data: `~/workspace/sqj-hard5/02-hotels.csv` (id=jrinnSouth); `~/workspace/sqj-list5/out/01-exits.json` (exit id=sapporo-sta-subway-sapporo-station23)
+- Official URL: https://www.jr-inn.jp/sapporominami/access [src: CSV id=jrinnSouth]
+- Exit-data sources: https://hokkaidodo.jp/sapporo-underground/s/subway-sapporo-station23/ ; https://hokkaidodo.jp/sapporo-underground/c/subway-sapporo-station/; https://www.city.sapporo.jp/documents/23641/sapporo.pdf [src: exit-data sapporo-sta-subway-sapporo-station23]
+- Source data: `~/workspace/sqj-hard5/02-hotels.csv` (id=jrinnSouth); `~/workspace/sqj-list5/out/01-exits.json` (exit id=sapporo-sta-subway-sapporo-station23) [src: CSV]
 
-### Source notes (Japanese original, verbatim)
+### Audit memo
 
-- 左右の根拠: 推定（地下ノード→出口の向きを上がった向きとし、目的地の方位で判定。階段の実向きは未確認）
-- 距離の根拠: 地図計算（repo出口座標→建物際、OSM道路中心線）
-- 備考: 一致。
-- EV/ES根拠（出口データ）: 出口23階段の南東側にエレベーター記号あり（バリアフリールート破線が接続）。出口23終端にエスカレーター記号なし。
+- actions: dir_estimate_deleted;bearing_deleted;distance_deleted;landmark_deleted;snow_deleted;site_walk_deleted;address_unconfirmed;ev_suitcase_clause_deleted [src: audit 2026-12-15 list6-2]
+- EV/ES根拠（日本語原文）: 出口23階段の南東側にエレベーター記号あり（バリアフリールート破線が接続）。出口23終端にエスカレーター記号なし。 [src: exit-data sapporo-sta-subway-sapporo-station23]
 
 ## zh-tw
 
-- 類別: 飯店 / 區域: sapporo
-- 地址: 北3条西1丁目10
-- 官方確認狀態: 公式確認済
+- 類別: 飯店 / 區域: sapporo [src: CSV id=jrinnSouth 原始資料CSV記錄]
+- 地址: 北3条西1丁目10 [unconfirmed: 地址僅為原始資料記載，無與官方URL照合的記錄]
+- 官方確認狀態: 公式確認済 [src: CSV id=jrinnSouth 原始資料CSV記錄]
 
-### 地下路線（以資料能佐證的範圍為限）
+### 地下路線
 
-1. 在地下前往這個出口: 「地下から23番出口（JA北農ビル入口）」
-   - 官方交通頁記載的出口: 「23番出口（JA北農ビル入口）」
-   - 地下通道內的轉彎・分岔細節不在資料中，未確認。請依現場指示牌。
-2. 由這個出口上到地面 (札幌站（地鐵） 23號出口)
-3. 上到地面後: 向右（推估。樓梯實際方向未確認）; 方位（自出口／車站節點）: 向東南; 地面距離: 230 m（地圖計算：出口座標→建物邊）; 步行（網站記載）: 「徒歩分は公式記載なし」; 步行（官方記載）: 「公式に徒歩分記載なし」
-   - 出口附近地標（出口資料記載）: 北農大樓 Hokuren大樓 共濟大樓
+1. 在地下前往這個出口（網站資料的最寄出口）: 「地下から23番出口（JA北農ビル入口）」 [src: CSV id=jrinnSouth 原始資料CSV記錄]
+   - 官方交通頁記載的出口: 「23番出口（JA北農ビル入口）」 [src: https://www.jr-inn.jp/sapporominami/access 官方交通頁記載原文引用]
+   - 地下通道內的轉彎・分岔未確認。請依現場指示牌。 [unconfirmed: 未確認]
+2. 由這個出口上到地面 (札幌站（地鐵） 23號出口) [src: exit-data sapporo-sta-subway-sapporo-station23]
+3. 上到地面後的左右・方位・地面距離・地標未確認（無官方出處，監査時刪除） [unconfirmed: 未確認]
+   - 步行（官方記載）: 「公式に徒歩分記載なし」 [src: https://www.jr-inn.jp/sapporominami/access 官方交通頁記載原文引用]
 
 ### 行李箱／電梯
 
-- 此出口有通往地面的電梯（出口資料），行李箱可利用。
-- 資料上無通往地面的電扶梯。
+- 此出口有通往地面的電梯（依官方圖記號） [src: https://www.city.sapporo.jp/documents/23641/sapporo.pdf 出口資料的官方圖確認備註（原文見監査備註）]
+- 官方圖上此出口無電扶梯記號（資料上無） [src: https://www.city.sapporo.jp/documents/23641/sapporo.pdf 出口資料的官方圖確認備註（原文見監査備註）]
 
 ### 雪地注意
 
-- 地面路段可能積雪結冰易滑，行李箱輪子也不好推。請比標示距離・步行時間預留更多時間（實際積雪狀況未確認）。
+- 雪・結冰狀況與注意未確認（無官方出處，監査時刪除） [unconfirmed: 未確認]
 
 ### 未確認事項
 
-- 資料中無未確認事項記載（不代表全部已確認）
+- 資料中無未確認事項記載（不代表全部已確認） [src: CSV id=jrinnSouth 原始資料CSV記錄]
 
 ### 出處
 
-- 官方URL: https://www.jr-inn.jp/sapporominami/access
-- 出口資料出處: https://hokkaidodo.jp/sapporo-underground/s/subway-sapporo-station23/ ; https://hokkaidodo.jp/sapporo-underground/c/subway-sapporo-station/; https://www.city.sapporo.jp/documents/23641/sapporo.pdf
-- 原始資料: `~/workspace/sqj-hard5/02-hotels.csv` (id=jrinnSouth); `~/workspace/sqj-list5/out/01-exits.json` (exit id=sapporo-sta-subway-sapporo-station23)
+- 官方URL: https://www.jr-inn.jp/sapporominami/access [src: CSV id=jrinnSouth]
+- 出口資料出處: https://hokkaidodo.jp/sapporo-underground/s/subway-sapporo-station23/ ; https://hokkaidodo.jp/sapporo-underground/c/subway-sapporo-station/; https://www.city.sapporo.jp/documents/23641/sapporo.pdf [src: exit-data sapporo-sta-subway-sapporo-station23]
+- 原始資料: `~/workspace/sqj-hard5/02-hotels.csv` (id=jrinnSouth); `~/workspace/sqj-list5/out/01-exits.json` (exit id=sapporo-sta-subway-sapporo-station23) [src: CSV]
 
-### 原文備註（日文原文，照錄）
+### 監査備註
 
-- 左右の根拠: 推定（地下ノード→出口の向きを上がった向きとし、目的地の方位で判定。階段の実向きは未確認）
-- 距離の根拠: 地図計算（repo出口座標→建物際、OSM道路中心線）
-- 備考: 一致。
-- EV/ES根拠（出口データ）: 出口23階段の南東側にエレベーター記号あり（バリアフリールート破線が接続）。出口23終端にエスカレーター記号なし。
+- actions: dir_estimate_deleted;bearing_deleted;distance_deleted;landmark_deleted;snow_deleted;site_walk_deleted;address_unconfirmed;ev_suitcase_clause_deleted [src: audit 2026-12-15 list6-2]
+- EV/ES根拠（日本語原文）: 出口23階段の南東側にエレベーター記号あり（バリアフリールート破線が接続）。出口23終端にエスカレーター記号なし。 [src: exit-data sapporo-sta-subway-sapporo-station23]
 
 ## ko
 
-- 종별: 호텔 / 지역: sapporo
-- 주소: 北3条西1丁目10
-- 공식 확인 상태: 公式確認済
+- 종별: 호텔 / 지역: sapporo [src: CSV id=jrinnSouth 원본 데이터 CSV 기록]
+- 주소: 北3条西1丁目10 [unconfirmed: 주소는 원본 데이터 기재뿐이며 공식 URL과의 대조 기록이 없음]
+- 공식 확인 상태: 公式確認済 [src: CSV id=jrinnSouth 원본 데이터 CSV 기록]
 
-### 지하 경로(데이터로 뒷받침되는 범위까지)
+### 지하 경로
 
-1. 지하에서 이 출구를 향한다: 「地下から23番出口（JA北農ビル入口）」
-   - 공식 교통 페이지에 기재된 출구: 「23番出口（JA北農ビル入口）」
-   - 지하 통로 내의 갈림길·꺾이는 지점의 상세는 데이터에 없어 미확인. 현장 안내 표지를 따를 것.
-2. 이 출구에서 지상으로 올라간다 (삿포로역(지하철) 23번 출구)
-3. 지상에 올라온 뒤: 오른쪽으로(추정. 계단의 실제 방향은 미확인); 방위(출구/역 노드에서): 남동쪽으로; 지상 거리: 230 m(지도 계산: 출구 좌표→건물 옆); 도보(사이트 기재): 「徒歩分は公式記載なし」; 도보(공식 기재): 「公式に徒歩分記載なし」
-   - 출구 부근의 랜드마크(출구 데이터 기재): 호쿠노 빌딩 호쿠렌 빌딩 교사이 빌딩
+1. 지하에서 이 출구를 향한다(사이트 데이터의 최기 출구): 「地下から23番出口（JA北農ビル入口）」 [src: CSV id=jrinnSouth 원본 데이터 CSV 기록]
+   - 공식 교통 페이지에 기재된 출구: 「23番出口（JA北農ビル入口）」 [src: https://www.jr-inn.jp/sapporominami/access 공식 교통 페이지 기재 원문 인용]
+   - 지하 통로 내의 갈림길·꺾이는 지점은 미확인. 현장 안내 표지를 따를 것. [unconfirmed: 미확인]
+2. 이 출구에서 지상으로 올라간다 (삿포로역(지하철) 23번 출구) [src: exit-data sapporo-sta-subway-sapporo-station23]
+3. 지상에 올라온 뒤의 좌우·방위·지상 거리·랜드마크는 미확인(공식 출처가 없어 감사에서 삭제) [unconfirmed: 미확인]
+   - 도보(공식 기재): 「公式に徒歩分記載なし」 [src: https://www.jr-inn.jp/sapporominami/access 공식 교통 페이지 기재 원문 인용]
 
 ### 캐리어/엘리베이터
 
-- 이 출구에는 지상행 엘리베이터가 있다(출구 데이터). 캐리어 이용 가능.
-- 지상행 에스컬레이터는 데이터상 없음.
+- 이 출구에는 지상행 엘리베이터가 있다(공식 도면 기호에 따름) [src: https://www.city.sapporo.jp/documents/23641/sapporo.pdf 출구 데이터의 공식 도면 확인 메모(원문은 감사 메모)]
+- 공식 도면에 이 출구의 에스컬레이터 기호 없음(데이터상 없음) [src: https://www.city.sapporo.jp/documents/23641/sapporo.pdf 출구 데이터의 공식 도면 확인 메모(원문은 감사 메모)]
 
 ### 눈길 주의
 
-- 지상 구간은 눈·결빙으로 미끄럽고 캐리어 바퀴도 잘 굴러가지 않는다. 표시 거리·도보 시간보다 여유를 둘 것(적설 상황 자체는 미확인).
+- 눈·결빙 상황과 주의는 미확인(공식 출처가 없어 감사에서 삭제) [unconfirmed: 미확인]
 
 ### 미확인 사항
 
-- 데이터에 미확인 사항 기재 없음(전부 확인됐다는 뜻은 아님)
+- 데이터에 미확인 사항 기재 없음(전부 확인됐다는 뜻은 아님) [src: CSV id=jrinnSouth 원본 데이터 CSV 기록]
 
 ### 출처
 
-- 공식 URL: https://www.jr-inn.jp/sapporominami/access
-- 출구 데이터 출처: https://hokkaidodo.jp/sapporo-underground/s/subway-sapporo-station23/ ; https://hokkaidodo.jp/sapporo-underground/c/subway-sapporo-station/; https://www.city.sapporo.jp/documents/23641/sapporo.pdf
-- 원본 데이터: `~/workspace/sqj-hard5/02-hotels.csv` (id=jrinnSouth); `~/workspace/sqj-list5/out/01-exits.json` (exit id=sapporo-sta-subway-sapporo-station23)
+- 공식 URL: https://www.jr-inn.jp/sapporominami/access [src: CSV id=jrinnSouth]
+- 출구 데이터 출처: https://hokkaidodo.jp/sapporo-underground/s/subway-sapporo-station23/ ; https://hokkaidodo.jp/sapporo-underground/c/subway-sapporo-station/; https://www.city.sapporo.jp/documents/23641/sapporo.pdf [src: exit-data sapporo-sta-subway-sapporo-station23]
+- 원본 데이터: `~/workspace/sqj-hard5/02-hotels.csv` (id=jrinnSouth); `~/workspace/sqj-list5/out/01-exits.json` (exit id=sapporo-sta-subway-sapporo-station23) [src: CSV]
 
-### 원문 메모(일본어 원문 그대로)
+### 감사 메모
 
-- 左右の根拠: 推定（地下ノード→出口の向きを上がった向きとし、目的地の方位で判定。階段の実向きは未確認）
-- 距離の根拠: 地図計算（repo出口座標→建物際、OSM道路中心線）
-- 備考: 一致。
-- EV/ES根拠（出口データ）: 出口23階段の南東側にエレベーター記号あり（バリアフリールート破線が接続）。出口23終端にエスカレーター記号なし。
+- actions: dir_estimate_deleted;bearing_deleted;distance_deleted;landmark_deleted;snow_deleted;site_walk_deleted;address_unconfirmed;ev_suitcase_clause_deleted [src: audit 2026-12-15 list6-2]
+- EV/ES根拠（日本語原文）: 出口23階段の南東側にエレベーター記号あり（バリアフリールート破線が接続）。出口23終端にエスカレーター記号なし。 [src: exit-data sapporo-sta-subway-sapporo-station23]
 
 ## zh-cn
 
-- 类别: 酒店 / 区域: sapporo
-- 地址: 北3条西1丁目10
-- 官方确认状态: 公式確認済
+- 类别: 酒店 / 区域: sapporo [src: CSV id=jrinnSouth 原始资料CSV记录]
+- 地址: 北3条西1丁目10 [unconfirmed: 地址仅为原始资料记载，无与官方URL核对的记录]
+- 官方确认状态: 公式確認済 [src: CSV id=jrinnSouth 原始资料CSV记录]
 
-### 地下路线（以资料能佐证的范围为限）
+### 地下路线
 
-1. 在地下前往这个出口: 「地下から23番出口（JA北農ビル入口）」
-   - 官方交通页记载的出口: 「23番出口（JA北農ビル入口）」
-   - 地下通道内的转弯・分岔细节不在资料中，未确认。请依现场指示牌。
-2. 由这个出口上到地面 (札幌站（地铁） 23号出口)
-3. 上到地面后: 向右（推估。楼梯实际方向未确认）; 方位（自出口／车站节点）: 向东南; 地面距离: 230 m（地图计算：出口坐标→建筑边）; 步行（网站记载）: 「徒歩分は公式記載なし」; 步行（官方记载）: 「公式に徒歩分記載なし」
-   - 出口附近地标（出口资料记载）: 北农大楼 Hokuren大楼 共济大楼
+1. 在地下前往这个出口（网站资料的最寄出口）: 「地下から23番出口（JA北農ビル入口）」 [src: CSV id=jrinnSouth 原始资料CSV记录]
+   - 官方交通页记载的出口: 「23番出口（JA北農ビル入口）」 [src: https://www.jr-inn.jp/sapporominami/access 官方交通页记载原文引用]
+   - 地下通道内的转弯・分岔未确认。请依现场指示牌。 [unconfirmed: 未确认]
+2. 由这个出口上到地面 (札幌站（地铁） 23号出口) [src: exit-data sapporo-sta-subway-sapporo-station23]
+3. 上到地面后的左右・方位・地面距离・地标未确认（无官方出处，审计时删除） [unconfirmed: 未确认]
+   - 步行（官方记载）: 「公式に徒歩分記載なし」 [src: https://www.jr-inn.jp/sapporominami/access 官方交通页记载原文引用]
 
 ### 行李箱／电梯
 
-- 此出口有通往地面的电梯（出口资料），行李箱可利用。
-- 资料上无通往地面的自动扶梯。
+- 此出口有通往地面的电梯（依官方图记号） [src: https://www.city.sapporo.jp/documents/23641/sapporo.pdf 出口资料的官方图确认备注（原文见审计备注）]
+- 官方图上此出口无自动扶梯记号（资料上无） [src: https://www.city.sapporo.jp/documents/23641/sapporo.pdf 出口资料的官方图确认备注（原文见审计备注）]
 
 ### 雪地注意
 
-- 地面路段可能积雪结冰易滑，行李箱轮子也不好推。请比标示距离・步行时间预留更多时间（实际积雪状况未确认）。
+- 雪・结冰状况与注意未确认（无官方出处，审计时删除） [unconfirmed: 未确认]
 
 ### 未确认事项
 
-- 资料中无未确认事项记载（不代表全部已确认）
+- 资料中无未确认事项记载（不代表全部已确认） [src: CSV id=jrinnSouth 原始资料CSV记录]
 
 ### 出处
 
-- 官方URL: https://www.jr-inn.jp/sapporominami/access
-- 出口资料出处: https://hokkaidodo.jp/sapporo-underground/s/subway-sapporo-station23/ ; https://hokkaidodo.jp/sapporo-underground/c/subway-sapporo-station/; https://www.city.sapporo.jp/documents/23641/sapporo.pdf
-- 原始资料: `~/workspace/sqj-hard5/02-hotels.csv` (id=jrinnSouth); `~/workspace/sqj-list5/out/01-exits.json` (exit id=sapporo-sta-subway-sapporo-station23)
+- 官方URL: https://www.jr-inn.jp/sapporominami/access [src: CSV id=jrinnSouth]
+- 出口资料出处: https://hokkaidodo.jp/sapporo-underground/s/subway-sapporo-station23/ ; https://hokkaidodo.jp/sapporo-underground/c/subway-sapporo-station/; https://www.city.sapporo.jp/documents/23641/sapporo.pdf [src: exit-data sapporo-sta-subway-sapporo-station23]
+- 原始资料: `~/workspace/sqj-hard5/02-hotels.csv` (id=jrinnSouth); `~/workspace/sqj-list5/out/01-exits.json` (exit id=sapporo-sta-subway-sapporo-station23) [src: CSV]
 
-### 原文备注（日文原文，照录）
+### 审计备注
 
-- 左右の根拠: 推定（地下ノード→出口の向きを上がった向きとし、目的地の方位で判定。階段の実向きは未確認）
-- 距離の根拠: 地図計算（repo出口座標→建物際、OSM道路中心線）
-- 備考: 一致。
-- EV/ES根拠（出口データ）: 出口23階段の南東側にエレベーター記号あり（バリアフリールート破線が接続）。出口23終端にエスカレーター記号なし。
+- actions: dir_estimate_deleted;bearing_deleted;distance_deleted;landmark_deleted;snow_deleted;site_walk_deleted;address_unconfirmed;ev_suitcase_clause_deleted [src: audit 2026-12-15 list6-2]
+- EV/ES根拠（日本語原文）: 出口23階段の南東側にエレベーター記号あり（バリアフリールート破線が接続）。出口23終端にエスカレーター記号なし。 [src: exit-data sapporo-sta-subway-sapporo-station23]

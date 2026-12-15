@@ -1,206 +1,196 @@
-# ホテルニューバジェット札幌 (newbudget)
+# ホテルニューバジェット札幌 (newbudget) [src: CSV id=newbudget]
 
 ## ja
 
-- 種別: ホテル / エリア: susukino
-- 住所: 南3条西6丁目7-1
-- 公式確認状態: 公式確認済
+- 種別: ホテル / エリア: susukino [src: CSV id=newbudget 元データCSVの記録]
+- 住所: 南3条西6丁目7-1 [unconfirmed: 住所は元データ記載のみで公式URLとの照合記録が無いため未確認]
+- 公式確認状態: 公式確認済 [src: CSV id=newbudget 元データCSVの記録]
 
-### 地下ルート（データで裏付けられる範囲）
+### 地下ルート
 
-1. 地下で次の出口を目指す: 「すすきの駅2番出口」
-   - 公式アクセス記載の出口: 「すすきの駅2番出口」
-   - 地下通路内の曲がり角・分岐の詳細はデータに無く未確認。現地の案内表示に従うこと。
-2. この出口から地上へ上がる (地下鉄すすきの駅 2番出口)
-3. 地上に出たら: 左へ（推定。階段の実向きは未確認）; 方位（出口／駅ノードから）: 西へ; 地上距離: 420 m（地図計算：出口座標→建物際）; 徒歩（サイト記載）: 「徒歩約5分」; 徒歩（公式記載）: 「徒歩5分」
-   - 出口付近の目印（出口データ記載）: 札幌駅前通 狸小路商店街4丁目 恵愛ビル 札幌市電「すすきの（SC23）」停留場 ウインズ札幌 バス乗り場
+1. 地下で次の出口を目指す（サイト側データの最寄出口）: 「すすきの駅2番出口」 [src: CSV id=newbudget 元データCSVの記録]
+   - 公式アクセス記載の出口: 「すすきの駅2番出口」 [src: https://www.newbudget.com/sapporo/access 公式アクセスページ記載の原文引用]
+   - 地下通路内の曲がり角・分岐は未確認。現地の案内表示に従うこと。 [unconfirmed: 未確認]
+2. この出口から地上へ上がる (地下鉄すすきの駅 2番出口) [src: exit-data susukino-sta-susukino-station02]
+3. 地上に出た後の左右・方位・地上距離・目印は未確認（公式出典なしのため監査で削除） [unconfirmed: 未確認]
+   - 徒歩（公式記載）: 「徒歩5分」 [src: https://www.newbudget.com/sapporo/access 公式アクセスページ記載の原文引用]
 
 ### スーツケース／エレベーター
 
-- この出口に地上行きエレベーターはデータ（公式図確認）上なし。代替EV出口は未確認。接続ビル内のEVも未確認。
-- 地上行きエスカレーターはデータ上なし。
+- この出口の地上行きエレベーターは公式図上に記号なし（データ上なし） [src: https://www.city.sapporo.jp/documents/23641/n08sususkino20240202.pdf 出口データの公式図確認メモ（原文は監査メモ）]
+- 地上行きエスカレーターは公式図上に記号なし（データ上なし） [src: https://www.city.sapporo.jp/documents/23641/n08sususkino20240202.pdf 出口データの公式図確認メモ（原文は監査メモ）]
 
 ### 雪の注意
 
-- 地上区間は雪・凍結で滑りやすく、スーツケースの車輪も進みにくい。表示距離・徒歩分より余裕を持つこと（積雪状況そのものは未確認）。
+- 雪・凍結の状況と注意は未確認（公式出典なしのため監査で削除） [unconfirmed: 未確認]
 
 ### 未確認事項
 
-- データに未確認事項の記載なし（＝全て確認済みという意味ではない）
+- データに未確認事項の記載なし（＝全て確認済みという意味ではない） [src: CSV id=newbudget 元データCSVの記録]
 
 ### 出典
 
-- 公式URL: https://www.newbudget.com/sapporo/access
-- 出口データ出典: https://hokkaidodo.jp/sapporo-underground/s/susukino-station02/ ; https://hokkaidodo.jp/sapporo-underground/c/susukino-station/; https://www.city.sapporo.jp/documents/23641/n08sususkino20240202.pdf
-- 元データ: `~/workspace/sqj-hard5/02-hotels.csv` (id=newbudget); `~/workspace/sqj-list5/out/01-exits.json` (exit id=susukino-sta-susukino-station02)
+- 公式URL: https://www.newbudget.com/sapporo/access [src: CSV id=newbudget]
+- 出口データ出典: https://hokkaidodo.jp/sapporo-underground/s/susukino-station02/ ; https://hokkaidodo.jp/sapporo-underground/c/susukino-station/; https://www.city.sapporo.jp/documents/23641/n08sususkino20240202.pdf [src: exit-data susukino-sta-susukino-station02]
+- 元データ: `~/workspace/sqj-hard5/02-hotels.csv` (id=newbudget); `~/workspace/sqj-list5/out/01-exits.json` (exit id=susukino-sta-susukino-station02) [src: CSV]
 
-### 原文メモ（日本語・データそのまま）
+### 監査メモ
 
-- 左右の根拠: 推定（地下ノード→出口の向きを上がった向きとし、目的地の方位で判定。階段の実向きは未確認）
-- 距離の根拠: 地図計算（repo出口座標→建物際、OSM道路中心線）
-- 備考: （空欄）
-- EV/ES根拠（出口データ）: 2番階段付近にEV・ES記号なし。
+- actions: dir_estimate_deleted;bearing_deleted;distance_deleted;landmark_deleted;snow_deleted;site_walk_deleted;address_unconfirmed [src: audit 2026-12-15 list6-2]
+- EV/ES根拠（日本語原文）: 2番階段付近にEV・ES記号なし。 [src: exit-data susukino-sta-susukino-station02]
 
 ## en
 
-- Type: Hotel / Area: susukino
-- Address: 南3条西6丁目7-1
-- Official-check status: 公式確認済
+- Type: Hotel / Area: susukino [src: CSV id=newbudget record in source CSV]
+- Address: 南3条西6丁目7-1 [unconfirmed: address is from source data only, with no record of checking against the official URL]
+- Official-check status: 公式確認済 [src: CSV id=newbudget record in source CSV]
 
-### Underground route (as far as the data supports)
+### Underground route
 
-1. Head underground to this exit: 「すすきの駅2番出口」
-   - Exit stated on the official access page: 「すすきの駅2番出口」
-   - Turns/branches inside the underground passages are not in the data: unconfirmed. Follow on-site signs.
-2. Go up to street level at this exit (Susukino Station (subway) Exit 2)
-3. Once at street level: turn left (estimate; actual stair direction unconfirmed); Bearing (from exit/station node): west; Street-level distance: 420 m (map-calculated: exit coordinates to building); Walk (site listing): 「徒歩約5分」; Walk (official listing): 「徒歩5分」
-   - Landmarks near the exit (per exit data): Sapporo Ekimae-dori Tanukikoji Shopping Arcade4丁目 恵愛ビル Sapporo streetcar「すすきの（SC23）」stop ウインズ札幌 bus stop
+1. Head underground to this exit (nearest exit in site data): 「すすきの駅2番出口」 [src: CSV id=newbudget record in source CSV]
+   - Exit stated on the official access page: 「すすきの駅2番出口」 [src: https://www.newbudget.com/sapporo/access quoted verbatim from the official access page]
+   - Turns/branches inside the underground passages are unconfirmed. Follow on-site signs. [unconfirmed: Unconfirmed]
+2. Go up to street level at this exit (Susukino Station (subway) Exit 2) [src: exit-data susukino-sta-susukino-station02]
+3. Left/right, bearing, street distance and landmarks after exiting are unconfirmed (removed in audit: no official source) [unconfirmed: Unconfirmed]
+   - Walk (official listing): 「徒歩5分」 [src: https://www.newbudget.com/sapporo/access quoted verbatim from the official access page]
 
 ### Suitcase / elevator
 
-- No elevator to street level at this exit in the data (official-diagram check). Alternative elevator exit: unconfirmed. Elevators inside connected buildings: unconfirmed.
-- Escalator to street level: none in the data.
+- No elevator symbol for this exit on the official diagram (none in data) [src: https://www.city.sapporo.jp/documents/23641/n08sususkino20240202.pdf official-diagram check note in exit data (verbatim in audit memo)]
+- No escalator symbol for this exit on the official diagram (none in data) [src: https://www.city.sapporo.jp/documents/23641/n08sususkino20240202.pdf official-diagram check note in exit data (verbatim in audit memo)]
 
 ### Snow caution
 
-- The street-level section can be slippery with snow/ice and hard on suitcase wheels. Allow more time than the stated distance/walk time (actual snow conditions: unconfirmed).
+- Snow/ice conditions and cautions are unconfirmed (removed in audit: no official source) [unconfirmed: Unconfirmed]
 
 ### Unconfirmed items
 
-- No unconfirmed items recorded in the data (this does not mean everything is verified)
+- No unconfirmed items recorded in the data (this does not mean everything is verified) [src: CSV id=newbudget record in source CSV]
 
 ### Sources
 
-- Official URL: https://www.newbudget.com/sapporo/access
-- Exit-data sources: https://hokkaidodo.jp/sapporo-underground/s/susukino-station02/ ; https://hokkaidodo.jp/sapporo-underground/c/susukino-station/; https://www.city.sapporo.jp/documents/23641/n08sususkino20240202.pdf
-- Source data: `~/workspace/sqj-hard5/02-hotels.csv` (id=newbudget); `~/workspace/sqj-list5/out/01-exits.json` (exit id=susukino-sta-susukino-station02)
+- Official URL: https://www.newbudget.com/sapporo/access [src: CSV id=newbudget]
+- Exit-data sources: https://hokkaidodo.jp/sapporo-underground/s/susukino-station02/ ; https://hokkaidodo.jp/sapporo-underground/c/susukino-station/; https://www.city.sapporo.jp/documents/23641/n08sususkino20240202.pdf [src: exit-data susukino-sta-susukino-station02]
+- Source data: `~/workspace/sqj-hard5/02-hotels.csv` (id=newbudget); `~/workspace/sqj-list5/out/01-exits.json` (exit id=susukino-sta-susukino-station02) [src: CSV]
 
-### Source notes (Japanese original, verbatim)
+### Audit memo
 
-- 左右の根拠: 推定（地下ノード→出口の向きを上がった向きとし、目的地の方位で判定。階段の実向きは未確認）
-- 距離の根拠: 地図計算（repo出口座標→建物際、OSM道路中心線）
-- 備考: （空欄）
-- EV/ES根拠（出口データ）: 2番階段付近にEV・ES記号なし。
+- actions: dir_estimate_deleted;bearing_deleted;distance_deleted;landmark_deleted;snow_deleted;site_walk_deleted;address_unconfirmed [src: audit 2026-12-15 list6-2]
+- EV/ES根拠（日本語原文）: 2番階段付近にEV・ES記号なし。 [src: exit-data susukino-sta-susukino-station02]
 
 ## zh-tw
 
-- 類別: 飯店 / 區域: susukino
-- 地址: 南3条西6丁目7-1
-- 官方確認狀態: 公式確認済
+- 類別: 飯店 / 區域: susukino [src: CSV id=newbudget 原始資料CSV記錄]
+- 地址: 南3条西6丁目7-1 [unconfirmed: 地址僅為原始資料記載，無與官方URL照合的記錄]
+- 官方確認狀態: 公式確認済 [src: CSV id=newbudget 原始資料CSV記錄]
 
-### 地下路線（以資料能佐證的範圍為限）
+### 地下路線
 
-1. 在地下前往這個出口: 「すすきの駅2番出口」
-   - 官方交通頁記載的出口: 「すすきの駅2番出口」
-   - 地下通道內的轉彎・分岔細節不在資料中，未確認。請依現場指示牌。
-2. 由這個出口上到地面 (薄野站（地鐵） 2號出口)
-3. 上到地面後: 向左（推估。樓梯實際方向未確認）; 方位（自出口／車站節點）: 向西; 地面距離: 420 m（地圖計算：出口座標→建物邊）; 步行（網站記載）: 「徒歩約5分」; 步行（官方記載）: 「徒歩5分」
-   - 出口附近地標（出口資料記載）: 札幌站前大道 狸小路商店街4丁目 惠愛大樓 札幌市電「薄野（SC23）」站 WINS札幌（場外馬券場） 巴士乘車處
+1. 在地下前往這個出口（網站資料的最寄出口）: 「すすきの駅2番出口」 [src: CSV id=newbudget 原始資料CSV記錄]
+   - 官方交通頁記載的出口: 「すすきの駅2番出口」 [src: https://www.newbudget.com/sapporo/access 官方交通頁記載原文引用]
+   - 地下通道內的轉彎・分岔未確認。請依現場指示牌。 [unconfirmed: 未確認]
+2. 由這個出口上到地面 (薄野站（地鐵） 2號出口) [src: exit-data susukino-sta-susukino-station02]
+3. 上到地面後的左右・方位・地面距離・地標未確認（無官方出處，監査時刪除） [unconfirmed: 未確認]
+   - 步行（官方記載）: 「徒歩5分」 [src: https://www.newbudget.com/sapporo/access 官方交通頁記載原文引用]
 
 ### 行李箱／電梯
 
-- 資料（官方圖確認）上此出口無通往地面的電梯。替代電梯出口未確認，連通建物內電梯亦未確認。
-- 資料上無通往地面的電扶梯。
+- 官方圖上此出口無電梯記號（資料上無） [src: https://www.city.sapporo.jp/documents/23641/n08sususkino20240202.pdf 出口資料的官方圖確認備註（原文見監査備註）]
+- 官方圖上此出口無電扶梯記號（資料上無） [src: https://www.city.sapporo.jp/documents/23641/n08sususkino20240202.pdf 出口資料的官方圖確認備註（原文見監査備註）]
 
 ### 雪地注意
 
-- 地面路段可能積雪結冰易滑，行李箱輪子也不好推。請比標示距離・步行時間預留更多時間（實際積雪狀況未確認）。
+- 雪・結冰狀況與注意未確認（無官方出處，監査時刪除） [unconfirmed: 未確認]
 
 ### 未確認事項
 
-- 資料中無未確認事項記載（不代表全部已確認）
+- 資料中無未確認事項記載（不代表全部已確認） [src: CSV id=newbudget 原始資料CSV記錄]
 
 ### 出處
 
-- 官方URL: https://www.newbudget.com/sapporo/access
-- 出口資料出處: https://hokkaidodo.jp/sapporo-underground/s/susukino-station02/ ; https://hokkaidodo.jp/sapporo-underground/c/susukino-station/; https://www.city.sapporo.jp/documents/23641/n08sususkino20240202.pdf
-- 原始資料: `~/workspace/sqj-hard5/02-hotels.csv` (id=newbudget); `~/workspace/sqj-list5/out/01-exits.json` (exit id=susukino-sta-susukino-station02)
+- 官方URL: https://www.newbudget.com/sapporo/access [src: CSV id=newbudget]
+- 出口資料出處: https://hokkaidodo.jp/sapporo-underground/s/susukino-station02/ ; https://hokkaidodo.jp/sapporo-underground/c/susukino-station/; https://www.city.sapporo.jp/documents/23641/n08sususkino20240202.pdf [src: exit-data susukino-sta-susukino-station02]
+- 原始資料: `~/workspace/sqj-hard5/02-hotels.csv` (id=newbudget); `~/workspace/sqj-list5/out/01-exits.json` (exit id=susukino-sta-susukino-station02) [src: CSV]
 
-### 原文備註（日文原文，照錄）
+### 監査備註
 
-- 左右の根拠: 推定（地下ノード→出口の向きを上がった向きとし、目的地の方位で判定。階段の実向きは未確認）
-- 距離の根拠: 地図計算（repo出口座標→建物際、OSM道路中心線）
-- 備考: （空欄）
-- EV/ES根拠（出口データ）: 2番階段付近にEV・ES記号なし。
+- actions: dir_estimate_deleted;bearing_deleted;distance_deleted;landmark_deleted;snow_deleted;site_walk_deleted;address_unconfirmed [src: audit 2026-12-15 list6-2]
+- EV/ES根拠（日本語原文）: 2番階段付近にEV・ES記号なし。 [src: exit-data susukino-sta-susukino-station02]
 
 ## ko
 
-- 종별: 호텔 / 지역: susukino
-- 주소: 南3条西6丁目7-1
-- 공식 확인 상태: 公式確認済
+- 종별: 호텔 / 지역: susukino [src: CSV id=newbudget 원본 데이터 CSV 기록]
+- 주소: 南3条西6丁目7-1 [unconfirmed: 주소는 원본 데이터 기재뿐이며 공식 URL과의 대조 기록이 없음]
+- 공식 확인 상태: 公式確認済 [src: CSV id=newbudget 원본 데이터 CSV 기록]
 
-### 지하 경로(데이터로 뒷받침되는 범위까지)
+### 지하 경로
 
-1. 지하에서 이 출구를 향한다: 「すすきの駅2番出口」
-   - 공식 교통 페이지에 기재된 출구: 「すすきの駅2番出口」
-   - 지하 통로 내의 갈림길·꺾이는 지점의 상세는 데이터에 없어 미확인. 현장 안내 표지를 따를 것.
-2. 이 출구에서 지상으로 올라간다 (스스키노역(지하철) 2번 출구)
-3. 지상에 올라온 뒤: 왼쪽으로(추정. 계단의 실제 방향은 미확인); 방위(출구/역 노드에서): 서쪽으로; 지상 거리: 420 m(지도 계산: 출구 좌표→건물 옆); 도보(사이트 기재): 「徒歩約5分」; 도보(공식 기재): 「徒歩5分」
-   - 출구 부근의 랜드마크(출구 데이터 기재): 삿포로역앞대로 다누키코지 상점가4초메 게아이 빌딩 삿포로 시전「스스키노（SC23）」정류장 윈즈 삿포로 버스 승차장
+1. 지하에서 이 출구를 향한다(사이트 데이터의 최기 출구): 「すすきの駅2番出口」 [src: CSV id=newbudget 원본 데이터 CSV 기록]
+   - 공식 교통 페이지에 기재된 출구: 「すすきの駅2番出口」 [src: https://www.newbudget.com/sapporo/access 공식 교통 페이지 기재 원문 인용]
+   - 지하 통로 내의 갈림길·꺾이는 지점은 미확인. 현장 안내 표지를 따를 것. [unconfirmed: 미확인]
+2. 이 출구에서 지상으로 올라간다 (스스키노역(지하철) 2번 출구) [src: exit-data susukino-sta-susukino-station02]
+3. 지상에 올라온 뒤의 좌우·방위·지상 거리·랜드마크는 미확인(공식 출처가 없어 감사에서 삭제) [unconfirmed: 미확인]
+   - 도보(공식 기재): 「徒歩5分」 [src: https://www.newbudget.com/sapporo/access 공식 교통 페이지 기재 원문 인용]
 
 ### 캐리어/엘리베이터
 
-- 이 출구의 지상행 엘리베이터는 데이터(공식 도면 확인)상 없음. 대체 엘리베이터 출구는 미확인. 연결 건물 내 엘리베이터도 미확인.
-- 지상행 에스컬레이터는 데이터상 없음.
+- 공식 도면에 이 출구의 엘리베이터 기호 없음(데이터상 없음) [src: https://www.city.sapporo.jp/documents/23641/n08sususkino20240202.pdf 출구 데이터의 공식 도면 확인 메모(원문은 감사 메모)]
+- 공식 도면에 이 출구의 에스컬레이터 기호 없음(데이터상 없음) [src: https://www.city.sapporo.jp/documents/23641/n08sususkino20240202.pdf 출구 데이터의 공식 도면 확인 메모(원문은 감사 메모)]
 
 ### 눈길 주의
 
-- 지상 구간은 눈·결빙으로 미끄럽고 캐리어 바퀴도 잘 굴러가지 않는다. 표시 거리·도보 시간보다 여유를 둘 것(적설 상황 자체는 미확인).
+- 눈·결빙 상황과 주의는 미확인(공식 출처가 없어 감사에서 삭제) [unconfirmed: 미확인]
 
 ### 미확인 사항
 
-- 데이터에 미확인 사항 기재 없음(전부 확인됐다는 뜻은 아님)
+- 데이터에 미확인 사항 기재 없음(전부 확인됐다는 뜻은 아님) [src: CSV id=newbudget 원본 데이터 CSV 기록]
 
 ### 출처
 
-- 공식 URL: https://www.newbudget.com/sapporo/access
-- 출구 데이터 출처: https://hokkaidodo.jp/sapporo-underground/s/susukino-station02/ ; https://hokkaidodo.jp/sapporo-underground/c/susukino-station/; https://www.city.sapporo.jp/documents/23641/n08sususkino20240202.pdf
-- 원본 데이터: `~/workspace/sqj-hard5/02-hotels.csv` (id=newbudget); `~/workspace/sqj-list5/out/01-exits.json` (exit id=susukino-sta-susukino-station02)
+- 공식 URL: https://www.newbudget.com/sapporo/access [src: CSV id=newbudget]
+- 출구 데이터 출처: https://hokkaidodo.jp/sapporo-underground/s/susukino-station02/ ; https://hokkaidodo.jp/sapporo-underground/c/susukino-station/; https://www.city.sapporo.jp/documents/23641/n08sususkino20240202.pdf [src: exit-data susukino-sta-susukino-station02]
+- 원본 데이터: `~/workspace/sqj-hard5/02-hotels.csv` (id=newbudget); `~/workspace/sqj-list5/out/01-exits.json` (exit id=susukino-sta-susukino-station02) [src: CSV]
 
-### 원문 메모(일본어 원문 그대로)
+### 감사 메모
 
-- 左右の根拠: 推定（地下ノード→出口の向きを上がった向きとし、目的地の方位で判定。階段の実向きは未確認）
-- 距離の根拠: 地図計算（repo出口座標→建物際、OSM道路中心線）
-- 備考: （空欄）
-- EV/ES根拠（出口データ）: 2番階段付近にEV・ES記号なし。
+- actions: dir_estimate_deleted;bearing_deleted;distance_deleted;landmark_deleted;snow_deleted;site_walk_deleted;address_unconfirmed [src: audit 2026-12-15 list6-2]
+- EV/ES根拠（日本語原文）: 2番階段付近にEV・ES記号なし。 [src: exit-data susukino-sta-susukino-station02]
 
 ## zh-cn
 
-- 类别: 酒店 / 区域: susukino
-- 地址: 南3条西6丁目7-1
-- 官方确认状态: 公式確認済
+- 类别: 酒店 / 区域: susukino [src: CSV id=newbudget 原始资料CSV记录]
+- 地址: 南3条西6丁目7-1 [unconfirmed: 地址仅为原始资料记载，无与官方URL核对的记录]
+- 官方确认状态: 公式確認済 [src: CSV id=newbudget 原始资料CSV记录]
 
-### 地下路线（以资料能佐证的范围为限）
+### 地下路线
 
-1. 在地下前往这个出口: 「すすきの駅2番出口」
-   - 官方交通页记载的出口: 「すすきの駅2番出口」
-   - 地下通道内的转弯・分岔细节不在资料中，未确认。请依现场指示牌。
-2. 由这个出口上到地面 (薄野站（地铁） 2号出口)
-3. 上到地面后: 向左（推估。楼梯实际方向未确认）; 方位（自出口／车站节点）: 向西; 地面距离: 420 m（地图计算：出口坐标→建筑边）; 步行（网站记载）: 「徒歩約5分」; 步行（官方记载）: 「徒歩5分」
-   - 出口附近地标（出口资料记载）: 札幌站前大道 狸小路商店街4丁目 惠爱大楼 札幌市电「薄野（SC23）」站 WINS札幌（场外马券场） 巴士乘车处
+1. 在地下前往这个出口（网站资料的最寄出口）: 「すすきの駅2番出口」 [src: CSV id=newbudget 原始资料CSV记录]
+   - 官方交通页记载的出口: 「すすきの駅2番出口」 [src: https://www.newbudget.com/sapporo/access 官方交通页记载原文引用]
+   - 地下通道内的转弯・分岔未确认。请依现场指示牌。 [unconfirmed: 未确认]
+2. 由这个出口上到地面 (薄野站（地铁） 2号出口) [src: exit-data susukino-sta-susukino-station02]
+3. 上到地面后的左右・方位・地面距离・地标未确认（无官方出处，审计时删除） [unconfirmed: 未确认]
+   - 步行（官方记载）: 「徒歩5分」 [src: https://www.newbudget.com/sapporo/access 官方交通页记载原文引用]
 
 ### 行李箱／电梯
 
-- 资料（官方图确认）上此出口无通往地面的电梯。替代电梯出口未确认，连通建筑内电梯亦未确认。
-- 资料上无通往地面的自动扶梯。
+- 官方图上此出口无电梯记号（资料上无） [src: https://www.city.sapporo.jp/documents/23641/n08sususkino20240202.pdf 出口资料的官方图确认备注（原文见审计备注）]
+- 官方图上此出口无自动扶梯记号（资料上无） [src: https://www.city.sapporo.jp/documents/23641/n08sususkino20240202.pdf 出口资料的官方图确认备注（原文见审计备注）]
 
 ### 雪地注意
 
-- 地面路段可能积雪结冰易滑，行李箱轮子也不好推。请比标示距离・步行时间预留更多时间（实际积雪状况未确认）。
+- 雪・结冰状况与注意未确认（无官方出处，审计时删除） [unconfirmed: 未确认]
 
 ### 未确认事项
 
-- 资料中无未确认事项记载（不代表全部已确认）
+- 资料中无未确认事项记载（不代表全部已确认） [src: CSV id=newbudget 原始资料CSV记录]
 
 ### 出处
 
-- 官方URL: https://www.newbudget.com/sapporo/access
-- 出口资料出处: https://hokkaidodo.jp/sapporo-underground/s/susukino-station02/ ; https://hokkaidodo.jp/sapporo-underground/c/susukino-station/; https://www.city.sapporo.jp/documents/23641/n08sususkino20240202.pdf
-- 原始资料: `~/workspace/sqj-hard5/02-hotels.csv` (id=newbudget); `~/workspace/sqj-list5/out/01-exits.json` (exit id=susukino-sta-susukino-station02)
+- 官方URL: https://www.newbudget.com/sapporo/access [src: CSV id=newbudget]
+- 出口资料出处: https://hokkaidodo.jp/sapporo-underground/s/susukino-station02/ ; https://hokkaidodo.jp/sapporo-underground/c/susukino-station/; https://www.city.sapporo.jp/documents/23641/n08sususkino20240202.pdf [src: exit-data susukino-sta-susukino-station02]
+- 原始资料: `~/workspace/sqj-hard5/02-hotels.csv` (id=newbudget); `~/workspace/sqj-list5/out/01-exits.json` (exit id=susukino-sta-susukino-station02) [src: CSV]
 
-### 原文备注（日文原文，照录）
+### 审计备注
 
-- 左右の根拠: 推定（地下ノード→出口の向きを上がった向きとし、目的地の方位で判定。階段の実向きは未確認）
-- 距離の根拠: 地図計算（repo出口座標→建物際、OSM道路中心線）
-- 備考: （空欄）
-- EV/ES根拠（出口データ）: 2番階段付近にEV・ES記号なし。
+- actions: dir_estimate_deleted;bearing_deleted;distance_deleted;landmark_deleted;snow_deleted;site_walk_deleted;address_unconfirmed [src: audit 2026-12-15 list6-2]
+- EV/ES根拠（日本語原文）: 2番階段付近にEV・ES記号なし。 [src: exit-data susukino-sta-susukino-station02]

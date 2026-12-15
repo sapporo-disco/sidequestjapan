@@ -1,201 +1,186 @@
-# 中央バス札幌ターミナル (busTerminal)
+# 中央バス札幌ターミナル (busTerminal) [src: CSV id=busTerminal]
 
 ## ja
 
-- 種別: スポット（ホテルではない） / エリア: spot
-- 住所: 大通東1丁目
-- 公式確認状態: 未確認（スポット・公式裏取り未実施）
+- 種別: スポット（ホテルではない） / エリア: spot [src: CSV id=busTerminal 元データCSVの記録]
+- 住所: 大通東1丁目 [unconfirmed: 住所は元データ記載のみで公式URLとの照合記録が無いため未確認]
+- 公式確認状態: 未確認（スポット・公式裏取り未実施） [src: CSV id=busTerminal 元データCSVの記録]
 
-### 地下ルート（データで裏付けられる範囲）
+### 地下ルート
 
-1. 地下で次の出口を目指す: 「バスセンター前駅2番出口」
-   - 地下通路内の曲がり角・分岐の詳細はデータに無く未確認。現地の案内表示に従うこと。
-2. この出口から地上へ上がる (地下鉄バスセンター前駅 2番出口)
-3. 地上に出たら: 左へ（推定。階段の実向きは未確認）; 方位（出口／駅ノードから）: 北西へ; 地上距離: 80 m（地図計算：出口座標→建物際）; 徒歩（サイト記載）: 「上がれば中央バス札幌ターミナル」
-   - 出口付近の目印（出口データ記載）: ほくでん
+1. 地下で次の出口を目指す（サイト側データの最寄出口）: 「バスセンター前駅2番出口」 [unconfirmed: サイト側データのみで公式確認が無い]
+   - 地下通路内の曲がり角・分岐は未確認。現地の案内表示に従うこと。 [unconfirmed: 未確認]
+2. この出口から地上へ上がる (地下鉄バスセンター前駅 2番出口) [src: exit-data bus-center-sta-bus-center-mae-station02]
+3. 地上に出た後の左右・方位・地上距離・目印は未確認（公式出典なしのため監査で削除） [unconfirmed: 未確認]
 
 ### スーツケース／エレベーター
 
-- この出口に地上行きエレベーターはデータ（公式図確認）上なし。代替EV出口は未確認。接続ビル内のEVも未確認。
-- 地上行きエスカレーターあり（出口データ）。
+- この出口の地上行きエレベーターは公式図上に記号なし（データ上なし） [src: https://www.city.sapporo.jp/documents/23641/basusenntaekikounaizu.pdf 出口データの公式図確認メモ（原文は監査メモ）]
+- 地上行きエスカレーターあり（公式図の記号による） [src: https://www.city.sapporo.jp/documents/23641/basusenntaekikounaizu.pdf 出口データの公式図確認メモ（原文は監査メモ）]
 
 ### 雪の注意
 
-- 地上区間は雪・凍結で滑りやすく、スーツケースの車輪も進みにくい。表示距離・徒歩分より余裕を持つこと（積雪状況そのものは未確認）。
+- 雪・凍結の状況と注意は未確認（公式出典なしのため監査で削除） [unconfirmed: 未確認]
 
 ### 未確認事項
 
-- 未確認（スポット・公式裏取り未実施）
+- 未確認（スポット・公式裏取り未実施） [src: CSV id=busTerminal 元データCSVの記録]
 
 ### 出典
 
-- 公式URL: 未確認
-- 出口データ出典: https://hokkaidodo.jp/sapporo-underground/s/bus-center-mae-station02/ ; https://hokkaidodo.jp/sapporo-underground/c/bus-center-mae-station/; https://www.city.sapporo.jp/documents/23641/basusenntaekikounaizu.pdf
-- 元データ: `~/workspace/sqj-hard5/02-hotels.csv` (id=busTerminal); `~/workspace/sqj-list5/out/01-exits.json` (exit id=bus-center-sta-bus-center-mae-station02)
+- 公式URL: 未確認 [unconfirmed: 未確認]
+- 出口データ出典: https://hokkaidodo.jp/sapporo-underground/s/bus-center-mae-station02/ ; https://hokkaidodo.jp/sapporo-underground/c/bus-center-mae-station/; https://www.city.sapporo.jp/documents/23641/basusenntaekikounaizu.pdf [src: exit-data bus-center-sta-bus-center-mae-station02]
+- 元データ: `~/workspace/sqj-hard5/02-hotels.csv` (id=busTerminal); `~/workspace/sqj-list5/out/01-exits.json` (exit id=bus-center-sta-bus-center-mae-station02) [src: CSV]
 
-### 原文メモ（日本語・データそのまま）
+### 監査メモ
 
-- 左右の根拠: 推定（地下ノード→出口の向きを上がった向きとし、目的地の方位で判定。階段の実向きは未確認）
-- 距離の根拠: 地図計算（repo出口座標→建物際、OSM道路中心線）
-- 備考: repo DESTSのexJa/wJaのみ
-- EV/ES根拠（出口データ）: 2番階段の付け根にES記号。EV記号なし（隣の記号はコインロッカー）。
+- actions: dir_estimate_deleted;bearing_deleted;distance_deleted;landmark_deleted;snow_deleted;site_walk_deleted;address_unconfirmed [src: audit 2026-12-15 list6-2]
+- EV/ES根拠（日本語原文）: 2番階段の付け根にES記号。EV記号なし（隣の記号はコインロッカー）。 [src: exit-data bus-center-sta-bus-center-mae-station02]
 
 ## en
 
-- Type: Spot (not a hotel) / Area: spot
-- Address: 大通東1丁目
-- Official-check status: 未確認（スポット・公式裏取り未実施）
+- Type: Spot (not a hotel) / Area: spot [src: CSV id=busTerminal record in source CSV]
+- Address: 大通東1丁目 [unconfirmed: address is from source data only, with no record of checking against the official URL]
+- Official-check status: 未確認（スポット・公式裏取り未実施） [src: CSV id=busTerminal record in source CSV]
 
-### Underground route (as far as the data supports)
+### Underground route
 
-1. Head underground to this exit: 「バスセンター前駅2番出口」
-   - Turns/branches inside the underground passages are not in the data: unconfirmed. Follow on-site signs.
-2. Go up to street level at this exit (Bus Center-mae Station (subway) Exit 2)
-3. Once at street level: turn left (estimate; actual stair direction unconfirmed); Bearing (from exit/station node): northwest; Street-level distance: 80 m (map-calculated: exit coordinates to building); Walk (site listing): 「上がれば中央バス札幌ターミナル」
-   - Landmarks near the exit (per exit data): ほくでん
+1. Head underground to this exit (nearest exit in site data): 「バスセンター前駅2番出口」 [unconfirmed: site data only, not officially confirmed]
+   - Turns/branches inside the underground passages are unconfirmed. Follow on-site signs. [unconfirmed: Unconfirmed]
+2. Go up to street level at this exit (Bus Center-mae Station (subway) Exit 2) [src: exit-data bus-center-sta-bus-center-mae-station02]
+3. Left/right, bearing, street distance and landmarks after exiting are unconfirmed (removed in audit: no official source) [unconfirmed: Unconfirmed]
 
 ### Suitcase / elevator
 
-- No elevator to street level at this exit in the data (official-diagram check). Alternative elevator exit: unconfirmed. Elevators inside connected buildings: unconfirmed.
-- Escalator to street level: yes (exit data).
+- No elevator symbol for this exit on the official diagram (none in data) [src: https://www.city.sapporo.jp/documents/23641/basusenntaekikounaizu.pdf official-diagram check note in exit data (verbatim in audit memo)]
+- Escalator to street level (per symbol on official diagram) [src: https://www.city.sapporo.jp/documents/23641/basusenntaekikounaizu.pdf official-diagram check note in exit data (verbatim in audit memo)]
 
 ### Snow caution
 
-- The street-level section can be slippery with snow/ice and hard on suitcase wheels. Allow more time than the stated distance/walk time (actual snow conditions: unconfirmed).
+- Snow/ice conditions and cautions are unconfirmed (removed in audit: no official source) [unconfirmed: Unconfirmed]
 
 ### Unconfirmed items
 
-- 未確認（スポット・公式裏取り未実施）
+- 未確認（スポット・公式裏取り未実施） [src: CSV id=busTerminal record in source CSV]
 
 ### Sources
 
-- Official URL: Unconfirmed
-- Exit-data sources: https://hokkaidodo.jp/sapporo-underground/s/bus-center-mae-station02/ ; https://hokkaidodo.jp/sapporo-underground/c/bus-center-mae-station/; https://www.city.sapporo.jp/documents/23641/basusenntaekikounaizu.pdf
-- Source data: `~/workspace/sqj-hard5/02-hotels.csv` (id=busTerminal); `~/workspace/sqj-list5/out/01-exits.json` (exit id=bus-center-sta-bus-center-mae-station02)
+- Official URL: Unconfirmed [unconfirmed: Unconfirmed]
+- Exit-data sources: https://hokkaidodo.jp/sapporo-underground/s/bus-center-mae-station02/ ; https://hokkaidodo.jp/sapporo-underground/c/bus-center-mae-station/; https://www.city.sapporo.jp/documents/23641/basusenntaekikounaizu.pdf [src: exit-data bus-center-sta-bus-center-mae-station02]
+- Source data: `~/workspace/sqj-hard5/02-hotels.csv` (id=busTerminal); `~/workspace/sqj-list5/out/01-exits.json` (exit id=bus-center-sta-bus-center-mae-station02) [src: CSV]
 
-### Source notes (Japanese original, verbatim)
+### Audit memo
 
-- 左右の根拠: 推定（地下ノード→出口の向きを上がった向きとし、目的地の方位で判定。階段の実向きは未確認）
-- 距離の根拠: 地図計算（repo出口座標→建物際、OSM道路中心線）
-- 備考: repo DESTSのexJa/wJaのみ
-- EV/ES根拠（出口データ）: 2番階段の付け根にES記号。EV記号なし（隣の記号はコインロッカー）。
+- actions: dir_estimate_deleted;bearing_deleted;distance_deleted;landmark_deleted;snow_deleted;site_walk_deleted;address_unconfirmed [src: audit 2026-12-15 list6-2]
+- EV/ES根拠（日本語原文）: 2番階段の付け根にES記号。EV記号なし（隣の記号はコインロッカー）。 [src: exit-data bus-center-sta-bus-center-mae-station02]
 
 ## zh-tw
 
-- 類別: 景點（非飯店） / 區域: spot
-- 地址: 大通東1丁目
-- 官方確認狀態: 未確認（スポット・公式裏取り未実施）
+- 類別: 景點（非飯店） / 區域: spot [src: CSV id=busTerminal 原始資料CSV記錄]
+- 地址: 大通東1丁目 [unconfirmed: 地址僅為原始資料記載，無與官方URL照合的記錄]
+- 官方確認狀態: 未確認（スポット・公式裏取り未実施） [src: CSV id=busTerminal 原始資料CSV記錄]
 
-### 地下路線（以資料能佐證的範圍為限）
+### 地下路線
 
-1. 在地下前往這個出口: 「バスセンター前駅2番出口」
-   - 地下通道內的轉彎・分岔細節不在資料中，未確認。請依現場指示牌。
-2. 由這個出口上到地面 (巴士中心前站（地鐵） 2號出口)
-3. 上到地面後: 向左（推估。樓梯實際方向未確認）; 方位（自出口／車站節點）: 向西北; 地面距離: 80 m（地圖計算：出口座標→建物邊）; 步行（網站記載）: 「上がれば中央バス札幌ターミナル」
-   - 出口附近地標（出口資料記載）: 北海道電力
+1. 在地下前往這個出口（網站資料的最寄出口）: 「バスセンター前駅2番出口」 [unconfirmed: 僅網站資料，未經官方確認]
+   - 地下通道內的轉彎・分岔未確認。請依現場指示牌。 [unconfirmed: 未確認]
+2. 由這個出口上到地面 (巴士中心前站（地鐵） 2號出口) [src: exit-data bus-center-sta-bus-center-mae-station02]
+3. 上到地面後的左右・方位・地面距離・地標未確認（無官方出處，監査時刪除） [unconfirmed: 未確認]
 
 ### 行李箱／電梯
 
-- 資料（官方圖確認）上此出口無通往地面的電梯。替代電梯出口未確認，連通建物內電梯亦未確認。
-- 有通往地面的電扶梯（出口資料）。
+- 官方圖上此出口無電梯記號（資料上無） [src: https://www.city.sapporo.jp/documents/23641/basusenntaekikounaizu.pdf 出口資料的官方圖確認備註（原文見監査備註）]
+- 有通往地面的電扶梯（依官方圖記號） [src: https://www.city.sapporo.jp/documents/23641/basusenntaekikounaizu.pdf 出口資料的官方圖確認備註（原文見監査備註）]
 
 ### 雪地注意
 
-- 地面路段可能積雪結冰易滑，行李箱輪子也不好推。請比標示距離・步行時間預留更多時間（實際積雪狀況未確認）。
+- 雪・結冰狀況與注意未確認（無官方出處，監査時刪除） [unconfirmed: 未確認]
 
 ### 未確認事項
 
-- 未確認（スポット・公式裏取り未実施）
+- 未確認（スポット・公式裏取り未実施） [src: CSV id=busTerminal 原始資料CSV記錄]
 
 ### 出處
 
-- 官方URL: 未確認
-- 出口資料出處: https://hokkaidodo.jp/sapporo-underground/s/bus-center-mae-station02/ ; https://hokkaidodo.jp/sapporo-underground/c/bus-center-mae-station/; https://www.city.sapporo.jp/documents/23641/basusenntaekikounaizu.pdf
-- 原始資料: `~/workspace/sqj-hard5/02-hotels.csv` (id=busTerminal); `~/workspace/sqj-list5/out/01-exits.json` (exit id=bus-center-sta-bus-center-mae-station02)
+- 官方URL: 未確認 [unconfirmed: 未確認]
+- 出口資料出處: https://hokkaidodo.jp/sapporo-underground/s/bus-center-mae-station02/ ; https://hokkaidodo.jp/sapporo-underground/c/bus-center-mae-station/; https://www.city.sapporo.jp/documents/23641/basusenntaekikounaizu.pdf [src: exit-data bus-center-sta-bus-center-mae-station02]
+- 原始資料: `~/workspace/sqj-hard5/02-hotels.csv` (id=busTerminal); `~/workspace/sqj-list5/out/01-exits.json` (exit id=bus-center-sta-bus-center-mae-station02) [src: CSV]
 
-### 原文備註（日文原文，照錄）
+### 監査備註
 
-- 左右の根拠: 推定（地下ノード→出口の向きを上がった向きとし、目的地の方位で判定。階段の実向きは未確認）
-- 距離の根拠: 地図計算（repo出口座標→建物際、OSM道路中心線）
-- 備考: repo DESTSのexJa/wJaのみ
-- EV/ES根拠（出口データ）: 2番階段の付け根にES記号。EV記号なし（隣の記号はコインロッカー）。
+- actions: dir_estimate_deleted;bearing_deleted;distance_deleted;landmark_deleted;snow_deleted;site_walk_deleted;address_unconfirmed [src: audit 2026-12-15 list6-2]
+- EV/ES根拠（日本語原文）: 2番階段の付け根にES記号。EV記号なし（隣の記号はコインロッカー）。 [src: exit-data bus-center-sta-bus-center-mae-station02]
 
 ## ko
 
-- 종별: 스폿(호텔 아님) / 지역: spot
-- 주소: 大通東1丁目
-- 공식 확인 상태: 未確認（スポット・公式裏取り未実施）
+- 종별: 스폿(호텔 아님) / 지역: spot [src: CSV id=busTerminal 원본 데이터 CSV 기록]
+- 주소: 大通東1丁目 [unconfirmed: 주소는 원본 데이터 기재뿐이며 공식 URL과의 대조 기록이 없음]
+- 공식 확인 상태: 未確認（スポット・公式裏取り未実施） [src: CSV id=busTerminal 원본 데이터 CSV 기록]
 
-### 지하 경로(데이터로 뒷받침되는 범위까지)
+### 지하 경로
 
-1. 지하에서 이 출구를 향한다: 「バスセンター前駅2番出口」
-   - 지하 통로 내의 갈림길·꺾이는 지점의 상세는 데이터에 없어 미확인. 현장 안내 표지를 따를 것.
-2. 이 출구에서 지상으로 올라간다 (버스센터마에역(지하철) 2번 출구)
-3. 지상에 올라온 뒤: 왼쪽으로(추정. 계단의 실제 방향은 미확인); 방위(출구/역 노드에서): 북서쪽으로; 지상 거리: 80 m(지도 계산: 출구 좌표→건물 옆); 도보(사이트 기재): 「上がれば中央バス札幌ターミナル」
-   - 출구 부근의 랜드마크(출구 데이터 기재): 호쿠덴(홋카이도전력)
+1. 지하에서 이 출구를 향한다(사이트 데이터의 최기 출구): 「バスセンター前駅2番出口」 [unconfirmed: 사이트 데이터뿐이며 공식 확인 없음]
+   - 지하 통로 내의 갈림길·꺾이는 지점은 미확인. 현장 안내 표지를 따를 것. [unconfirmed: 미확인]
+2. 이 출구에서 지상으로 올라간다 (버스센터마에역(지하철) 2번 출구) [src: exit-data bus-center-sta-bus-center-mae-station02]
+3. 지상에 올라온 뒤의 좌우·방위·지상 거리·랜드마크는 미확인(공식 출처가 없어 감사에서 삭제) [unconfirmed: 미확인]
 
 ### 캐리어/엘리베이터
 
-- 이 출구의 지상행 엘리베이터는 데이터(공식 도면 확인)상 없음. 대체 엘리베이터 출구는 미확인. 연결 건물 내 엘리베이터도 미확인.
-- 지상행 에스컬레이터 있음(출구 데이터).
+- 공식 도면에 이 출구의 엘리베이터 기호 없음(데이터상 없음) [src: https://www.city.sapporo.jp/documents/23641/basusenntaekikounaizu.pdf 출구 데이터의 공식 도면 확인 메모(원문은 감사 메모)]
+- 지상행 에스컬레이터 있음(공식 도면 기호에 따름) [src: https://www.city.sapporo.jp/documents/23641/basusenntaekikounaizu.pdf 출구 데이터의 공식 도면 확인 메모(원문은 감사 메모)]
 
 ### 눈길 주의
 
-- 지상 구간은 눈·결빙으로 미끄럽고 캐리어 바퀴도 잘 굴러가지 않는다. 표시 거리·도보 시간보다 여유를 둘 것(적설 상황 자체는 미확인).
+- 눈·결빙 상황과 주의는 미확인(공식 출처가 없어 감사에서 삭제) [unconfirmed: 미확인]
 
 ### 미확인 사항
 
-- 未確認（スポット・公式裏取り未実施）
+- 未確認（スポット・公式裏取り未実施） [src: CSV id=busTerminal 원본 데이터 CSV 기록]
 
 ### 출처
 
-- 공식 URL: 미확인
-- 출구 데이터 출처: https://hokkaidodo.jp/sapporo-underground/s/bus-center-mae-station02/ ; https://hokkaidodo.jp/sapporo-underground/c/bus-center-mae-station/; https://www.city.sapporo.jp/documents/23641/basusenntaekikounaizu.pdf
-- 원본 데이터: `~/workspace/sqj-hard5/02-hotels.csv` (id=busTerminal); `~/workspace/sqj-list5/out/01-exits.json` (exit id=bus-center-sta-bus-center-mae-station02)
+- 공식 URL: 미확인 [unconfirmed: 미확인]
+- 출구 데이터 출처: https://hokkaidodo.jp/sapporo-underground/s/bus-center-mae-station02/ ; https://hokkaidodo.jp/sapporo-underground/c/bus-center-mae-station/; https://www.city.sapporo.jp/documents/23641/basusenntaekikounaizu.pdf [src: exit-data bus-center-sta-bus-center-mae-station02]
+- 원본 데이터: `~/workspace/sqj-hard5/02-hotels.csv` (id=busTerminal); `~/workspace/sqj-list5/out/01-exits.json` (exit id=bus-center-sta-bus-center-mae-station02) [src: CSV]
 
-### 원문 메모(일본어 원문 그대로)
+### 감사 메모
 
-- 左右の根拠: 推定（地下ノード→出口の向きを上がった向きとし、目的地の方位で判定。階段の実向きは未確認）
-- 距離の根拠: 地図計算（repo出口座標→建物際、OSM道路中心線）
-- 備考: repo DESTSのexJa/wJaのみ
-- EV/ES根拠（出口データ）: 2番階段の付け根にES記号。EV記号なし（隣の記号はコインロッカー）。
+- actions: dir_estimate_deleted;bearing_deleted;distance_deleted;landmark_deleted;snow_deleted;site_walk_deleted;address_unconfirmed [src: audit 2026-12-15 list6-2]
+- EV/ES根拠（日本語原文）: 2番階段の付け根にES記号。EV記号なし（隣の記号はコインロッカー）。 [src: exit-data bus-center-sta-bus-center-mae-station02]
 
 ## zh-cn
 
-- 类别: 景点（非酒店） / 区域: spot
-- 地址: 大通東1丁目
-- 官方确认状态: 未確認（スポット・公式裏取り未実施）
+- 类别: 景点（非酒店） / 区域: spot [src: CSV id=busTerminal 原始资料CSV记录]
+- 地址: 大通東1丁目 [unconfirmed: 地址仅为原始资料记载，无与官方URL核对的记录]
+- 官方确认状态: 未確認（スポット・公式裏取り未実施） [src: CSV id=busTerminal 原始资料CSV记录]
 
-### 地下路线（以资料能佐证的范围为限）
+### 地下路线
 
-1. 在地下前往这个出口: 「バスセンター前駅2番出口」
-   - 地下通道内的转弯・分岔细节不在资料中，未确认。请依现场指示牌。
-2. 由这个出口上到地面 (巴士中心前站（地铁） 2号出口)
-3. 上到地面后: 向左（推估。楼梯实际方向未确认）; 方位（自出口／车站节点）: 向西北; 地面距离: 80 m（地图计算：出口坐标→建筑边）; 步行（网站记载）: 「上がれば中央バス札幌ターミナル」
-   - 出口附近地标（出口资料记载）: 北海道电力
+1. 在地下前往这个出口（网站资料的最寄出口）: 「バスセンター前駅2番出口」 [unconfirmed: 仅网站资料，未经官方确认]
+   - 地下通道内的转弯・分岔未确认。请依现场指示牌。 [unconfirmed: 未确认]
+2. 由这个出口上到地面 (巴士中心前站（地铁） 2号出口) [src: exit-data bus-center-sta-bus-center-mae-station02]
+3. 上到地面后的左右・方位・地面距离・地标未确认（无官方出处，审计时删除） [unconfirmed: 未确认]
 
 ### 行李箱／电梯
 
-- 资料（官方图确认）上此出口无通往地面的电梯。替代电梯出口未确认，连通建筑内电梯亦未确认。
-- 有通往地面的自动扶梯（出口资料）。
+- 官方图上此出口无电梯记号（资料上无） [src: https://www.city.sapporo.jp/documents/23641/basusenntaekikounaizu.pdf 出口资料的官方图确认备注（原文见审计备注）]
+- 有通往地面的自动扶梯（依官方图记号） [src: https://www.city.sapporo.jp/documents/23641/basusenntaekikounaizu.pdf 出口资料的官方图确认备注（原文见审计备注）]
 
 ### 雪地注意
 
-- 地面路段可能积雪结冰易滑，行李箱轮子也不好推。请比标示距离・步行时间预留更多时间（实际积雪状况未确认）。
+- 雪・结冰状况与注意未确认（无官方出处，审计时删除） [unconfirmed: 未确认]
 
 ### 未确认事项
 
-- 未確認（スポット・公式裏取り未実施）
+- 未確認（スポット・公式裏取り未実施） [src: CSV id=busTerminal 原始资料CSV记录]
 
 ### 出处
 
-- 官方URL: 未确认
-- 出口资料出处: https://hokkaidodo.jp/sapporo-underground/s/bus-center-mae-station02/ ; https://hokkaidodo.jp/sapporo-underground/c/bus-center-mae-station/; https://www.city.sapporo.jp/documents/23641/basusenntaekikounaizu.pdf
-- 原始资料: `~/workspace/sqj-hard5/02-hotels.csv` (id=busTerminal); `~/workspace/sqj-list5/out/01-exits.json` (exit id=bus-center-sta-bus-center-mae-station02)
+- 官方URL: 未确认 [unconfirmed: 未确认]
+- 出口资料出处: https://hokkaidodo.jp/sapporo-underground/s/bus-center-mae-station02/ ; https://hokkaidodo.jp/sapporo-underground/c/bus-center-mae-station/; https://www.city.sapporo.jp/documents/23641/basusenntaekikounaizu.pdf [src: exit-data bus-center-sta-bus-center-mae-station02]
+- 原始资料: `~/workspace/sqj-hard5/02-hotels.csv` (id=busTerminal); `~/workspace/sqj-list5/out/01-exits.json` (exit id=bus-center-sta-bus-center-mae-station02) [src: CSV]
 
-### 原文备注（日文原文，照录）
+### 审计备注
 
-- 左右の根拠: 推定（地下ノード→出口の向きを上がった向きとし、目的地の方位で判定。階段の実向きは未確認）
-- 距離の根拠: 地図計算（repo出口座標→建物際、OSM道路中心線）
-- 備考: repo DESTSのexJa/wJaのみ
-- EV/ES根拠（出口データ）: 2番階段の付け根にES記号。EV記号なし（隣の記号はコインロッカー）。
+- actions: dir_estimate_deleted;bearing_deleted;distance_deleted;landmark_deleted;snow_deleted;site_walk_deleted;address_unconfirmed [src: audit 2026-12-15 list6-2]
+- EV/ES根拠（日本語原文）: 2番階段の付け根にES記号。EV記号なし（隣の記号はコインロッカー）。 [src: exit-data bus-center-sta-bus-center-mae-station02]
