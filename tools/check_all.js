@@ -5,11 +5,12 @@
 // check_attach (roof / wall pieces off, turned or floating on their building),
 // test_attach_helpers (BLD / wallSign / roofBox ... still put pieces right),
 // check_tour_walls (trial page: walker and tour camera never go through a wall),
+// check_tour_gates (trial page: an underground walk never passes a ticket gate line),
 // check_tour_screen (trial page: the real camera, frame by frame, never sees the
 // arrow through anything drawn on screen).
 const cp=require('child_process'),path=require('path');
 let bad=0;
-for(const t of ['check_ground','check_underground','check_overlap','check_attach','test_attach_helpers','check_tour_walls','check_tour_screen']){
+for(const t of ['check_ground','check_underground','check_overlap','check_attach','test_attach_helpers','check_tour_walls','check_tour_gates','check_tour_screen']){
  console.log('== '+t);
  const r=cp.spawnSync('node',[path.join(__dirname,t+'.js')],{stdio:'inherit'});
  if(r.status!==0){console.log('!! '+t+' failed ('+r.status+')');bad++;}}

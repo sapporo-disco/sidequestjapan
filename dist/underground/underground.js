@@ -823,6 +823,8 @@ var CHIKAHO_EXITS=[
 // (sidewalk, about 14 m off the street centre), not the old guesses.
 EXITS.forEach(function(ex){var m=/^C(\d+)$/.exec(ex[2]);if(!m)return;
  CHIKAHO_EXITS.forEach(function(c){if(c.n===+m[1]){ex[0]=100+c.side*18;ex[1]=chikahoZ(c.y);}});});
+// trial: exits moved to their place on the official station maps
+if(UGR&&UGR.exitsFix)UGR.exitsFix(EXITS,N);
 var STATIONS=[['jr','stJR'],['sapporoSta','stSapporo'],['odori','stOdori'],['susukino','stSusukino'],['hosui','stHosui'],['nakajima','stNakajima'],['bcSta','stBusCenter']];
 var FACILITY_LABELS=[ // [x,y,z,text] shown only when zoomed in; real positions
  [94,44,27,'PARCO'],[83,50,-44,'三越'],[245,52,-74,'丸井今井'],
@@ -8767,6 +8769,11 @@ function gateStart(dense,from){
   // the south gate. Positions are schematic, as elsewhere underground.
   var southbound=dense[dense.length-1][1]>p[1]+29;
   var sN={style:'subway',wallCol:0x8b5e45,roundPil:true,badges:[['N08','#2e9e5e']]};
+  // trial: exit 5 sits on the concourse side of the main gate (official
+  // map), so its walks come out of the south paid area northward
+  if(southbound&&UGR&&UGR._s5)return lead([p[0]+0.75,p[1]+33.5],[p[0]+0.75,p[1]+24.5],5,Object.assign({p:[p[0]+0.75,p[1]+31],d:[0,-1],
+   name:'すすきの駅 南改札口',nameEn:'Susukino, South Ticket Gate',
+   exitA:'5番出口 COCONO SUSUKINO',exitB:'Exit 5'},sN));
   if(southbound)return lead([p[0]+0.75,p[1]+31.2],[p[0]+0.75,p[1]+40],5,Object.assign({p:[p[0]+0.75,p[1]+33],d:[0,1],
    name:'すすきの駅 南改札口',nameEn:'Susukino, South Ticket Gate',
    exitA:'5番出口 COCONO SUSUKINO',exitB:'Exit 5'},sN));
@@ -11808,7 +11815,7 @@ function drawRoute(startKey,dest){
  var segKey=[];
  for(var sk=1;sk<pts.length;sk++)segKey.push(SEG_NAME[r.path[sk-1]+'-'+r.path[sk]]||
   SEG_NAME[r.path[sk]+'-'+r.path[sk-1]]||'chikaho');
- if(UGR&&UGR.reroute){var rr=UGR.reroute(r.path,pts,segKey);if(rr){pts=rr.pts;segKey=rr.keys;}}
+ if(UGR&&UGR.reroute){var rr=UGR.reroute(r.path,pts,segKey,dest);if(rr){pts=rr.pts;segKey=rr.keys;}}
  if(dest._exit){var lp=pts[pts.length-1];
   pts=pts.concat([[dest._exit.x,dest._exit.z]]);
   segKey.push(segKey[segKey.length-1]||'chikaho');
@@ -11841,7 +11848,7 @@ function drawRoute(startKey,dest){
  // stays on the ground floor and the hall has its own red line)
  // trial page: plan the exit stairs first (the band follows the walk out)
  if(UGR&&UGR.trimSpur){var tsp=UGR.trimSpur(dense,segTags,exitPointOf(dest));if(tsp){dense=tsp.dense;segTags=tsp.tags;}}
- if(UGR&&UGR.planExit)UGR.planExit(dest,dense,exitPointOf(dest),EXITS,DEPTH,S,{tags:segTags,ugW:ugW,bh:function(q){var wq=ugW(q);return buildingAt(wq[0],wq[1]);},hw:function(p,tag){
+ if(UGR&&UGR.planExit)UGR.planExit(dest,dense,exitPointOf(dest),EXITS,DEPTH,S,{N:N,tags:segTags,ugW:ugW,bh:function(q){var wq=ugW(q);return buildingAt(wq[0],wq[1]);},hw:function(p,tag){
   // rough passage half width (as buildCorridor, without the smoothing)
   var st=SEG_STYLE[tag]||SEG_STYLE.chikaho,w=st.half||8.8;
   if(tag==='chikaho'){var pw=plazaWeight(p);if(pw>0)w=w+(17-w)*pw;}

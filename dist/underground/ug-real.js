@@ -293,10 +293,35 @@ function gateUV(grp){var G=R._gm;if(!G)return;var THREE=window.THREE;
    if(ay>=ax&&ay>=az){a=v.x;b=v.z;}else if(ax>=az){a=v.z;b=v.y-G.D;}else{a=v.x;b=v.y-G.D;}
    U.setXY(i,a/u,b/u);}
   U.needsUpdate=true;});}
+// The Susukino concourse hall (buildGates) has full-length side walls:
+// a walk to an exit on its west or east side (exits 2, 4, 5) went
+// through them. Open the wall where the walk crosses it or runs along it.
+function hallDoor(grp,pts){
+ var body=R._gm&&R._gm.M&&R._gm.M.body,THREE=window.THREE;if(!body||!pts)return;
+ var tr=[pts];if(R.exitPlan&&R.exitPlan.legs)tr.push(R.exitPlan.legs);
+ grp.children.forEach(function(G){
+  if(!G.isGroup||!G.children.some(function(m){return m.material===body;}))return;
+  var ox=G.position.x,oz=G.position.z;
+  G.children.slice().forEach(function(m){
+   if(!m.isMesh||!m.geometry||m.geometry.type!=='PlaneGeometry')return;
+   if(Math.abs(Math.abs(m.rotation.y)-Math.PI/2)>0.01||Math.abs(Math.abs(m.position.x)-17)>0.3)return;
+   var P=m.geometry.parameters,z0=m.position.z-P.width/2,z1=m.position.z+P.width/2,wx=m.position.x,gaps=[];
+   tr.forEach(function(t){for(var i=1;i<t.length;i++){
+    var A=[t[i-1][0]-ox,t[i-1][1]-oz],B=[t[i][0]-ox,t[i][1]-oz];
+    var L=Math.hypot(B[0]-A[0],B[1]-A[1]),ns=Math.max(1,Math.ceil(L/0.5));
+    for(var k=0;k<=ns;k++){var x=A[0]+(B[0]-A[0])*k/ns,z=A[1]+(B[1]-A[1])*k/ns;
+     if(Math.abs(x-wx)<3.0&&z>z0-2&&z<z1+2)gaps.push(z);}}});
+   if(!gaps.length)return;
+   var g0=Math.min.apply(0,gaps)-2.6,g1=Math.max.apply(0,gaps)+2.6;
+   G.remove(m);
+   [[z0,Math.min(g0,z1)],[Math.max(g1,z0),z1]].forEach(function(r){if(r[1]-r[0]<0.4)return;
+    var q=new THREE.Mesh(new THREE.PlaneGeometry(r[1]-r[0],P.height),m.material);
+    q.position.set(wx,m.position.y,(r[0]+r[1])/2);q.rotation.copy(m.rotation);q.scale.copy(m.scale);q.renderOrder=m.renderOrder;G.add(q);});});});}
 R.corridor=function(grp,c){
  var THREE=window.THREE,pts=c.pts,tags=c.tags,halfW=c.halfW,ceilYs=c.ceilYs,D=c.DEPTH;
  R._corr={pts:pts,halfW:halfW,ugW:c.ugW};R._net={N:c.N,E:c.EDGES||[],X:c.EXITS||[],ugW:c.ugW};
  try{gateUV(grp);}catch(e){if(window.console)console.warn('gateUV',e);}
+ try{hallDoor(grp,pts);}catch(e){if(window.console)console.warn('hallDoor',e);}
  try{R.drawExit(grp,c);}catch(e){if(window.console)console.warn('drawExit',e);}
  if(!PEOPLE)PEOPLE=peopleTex(c.canvasTex);
  var sheenT=glowTex(c.canvasTex,'sheen'),aoT=glowTex(c.canvasTex,'ao'),coveT=glowTex(c.canvasTex,'cove');
@@ -589,8 +614,44 @@ R.bandWalk=function(walk){
  var out=walk.slice(0,bi);
  P.legs.forEach(function(q){var l=out[out.length-1];if(!l||Math.hypot(q[0]-l[0],q[1]-l[1])>0.3)out.push(q);});
  return out;};
+// Ticket gate lines drawn in the passages (buildGates in underground.js,
+// local frame = node + offset): a walk that only goes along the
+// underground must not pass through them (2026-12-15: Odori → STREAM
+// walked through the Susukino main gate, アニキ 「stream すすきの改札
+// 通ってたぞ笑」). Rows as [A,B] with a little margin past the end boxes.
+R.gateRows=function(N){
+ var out=[];if(!N||!N.susukino)return out;var p=N.susukino;
+ [[-6.75,29,6.75,29],[14.6,-2.75,14.6,4.75],[-14.6,-2.75,-14.6,4.75]].forEach(function(r){
+  out.push([[p[0]+r[0],p[1]+r[1]],[p[0]+r[2],p[1]+r[3]]]);});
+ return out;};
+function segX(a,b,c,d){function s(p,q,r){return (q[0]-p[0])*(r[1]-p[1])-(q[1]-p[1])*(r[0]-p[0]);}
+ return s(a,b,c)*s(a,b,d)<0&&s(c,d,a)*s(c,d,b)<0;}
+R.crossesGate=function(pts,rows){
+ for(var i=1;i<pts.length;i++)for(var j=0;j<rows.length;j++)if(segX(pts[i-1],pts[i],rows[j][0],rows[j][1]))return true;
+ return false;};
+// Susukino exit 5 (COCONO SUSUKINO): on the official station map
+// (station_susukino.pdf, 札幌市交通局) its passage leaves the concourse on
+// the west side before the main gate line and its stairs rise west
+// (areas/exits.json), on the 南4条西4丁目 side like exits 2 and 4. The
+// model had it on the street centre behind the main gate, so every walk
+// to it went through the gate. Put its top on the exit 2/4 line, south
+// of the gate line, where it was (36 m south of the station centre).
+R.exitsFix=function(EXITS,N){
+ if(!N||!N.susukino)return;var p=N.susukino,s4=null,s5=null;
+ EXITS.forEach(function(ex){if(ex[2]==='S4')s4=ex;if(ex[2]==='S5')s5=ex;});
+ if(!s5)return;var wx=s4?s4[0]:p[0]-38;
+ s5[0]=wx;s5[1]=p[1]+36;R._s5={ex:s5,p:p};};
+// the walk to exit 5 keeps to the west side of the concourse, clear of
+// the column and the end of the main gate line, then heads west along
+// the exit 5 passage (the stairs branch off it to the south-west)
+R.reroute=function(path,pts,keys,dest){
+ var X=R._s5;if(!X||!dest||path[path.length-1]!=='susukino')return null;
+ var e=dest._exit?[dest._exit.x,dest._exit.z]:dest._spExit;
+ if(!e||Math.hypot(e[0]-X.ex[0],e[1]-X.ex[1])>1)return null;
+ var p=X.p,k=keys[keys.length-1]||'chikaho';
+ return{pts:pts.concat([[p[0],p[1]+20],[p[0]-8,p[1]+24]]),keys:keys.concat([k,k])};};
 R.planExit=function(dest,dense,E,EXITS,DEPTH,S,opt){
- R.exitPlan=null;R._x=null;if(opt&&opt.ugW)R._ugW=opt.ugW;
+ R.exitPlan=null;R._x=null;if(opt&&opt.ugW)R._ugW=opt.ugW;if(opt&&opt.bh)R._bh=opt.bh;
  R._area=null;if(opt&&opt.ugW&&opt.tags&&dense)R._area={p:dense.map(opt.ugW),t:opt.tags.slice()};
  if(!dense||dense.length<2||!E)return;
  var last=dense[dense.length-1];
@@ -644,6 +705,7 @@ R.planExit=function(dest,dense,E,EXITS,DEPTH,S,opt){
     if(r.d<band[bi][2]+(band[bi][3]-band[bi][2])*r.t+0.3)return false;}}
   return true;}
  var pick=null,cands=[],pick0=null,pickIn=null;
+ var gRows=R.gateRows(opt&&opt.N);
  // a street exit (its own point is not in a building) must not be moved
  // sideways into one: S4 was shifted 12 m into COCONO and the climb came
  // up through its wall (2026-12-14). Keep that only if nothing else fits.
@@ -658,9 +720,15 @@ R.planExit=function(dest,dense,E,EXITS,DEPTH,S,opt){
   if(!clear(F)){if(!pick0)pick0=cd;return false;}
   // the way in already reaches the foot: no little detour behind it
   var fr=project(F);if(fr.dd<1.2){P0=fr.q;pr=fr;}
+  // the way in runs on past the stair line: leave it where it crosses
+  // that line instead of walking on and then back (2026-12-15, exit 5)
+  if(!(fr.dd<1.2)&&dot2(sub2(pr.q,P0),d)>0.3){
+   for(var cj=tail.length-1;cj>=1;cj--){var CA=dense[tail[cj-1]],CB=dense[tail[cj]],ua=dot2(sub2(CA,P0),d),ub=dot2(sub2(CB,P0),d);
+    if(ua<=0&&ub>0){var cf=-ua/(ub-ua||1);pr={q:v2(CA,sub2(CB,CA),cf),k:tail[cj-1],ext:false,dd:0};break;}}}
   var walk=tail.slice(0,tail.indexOf(pr.k)+1).map(function(ix){return dense[ix];}).concat(pr.ext?[last,pr.q]:[pr.q]);
   var lg=legsFor(pr.q,P0,F);
   walk=walk.concat(lg.slice(1));
+  if(gRows.length&&R.crossesGate(walk,gRows))return false;
   if(!blocked(T,F,walk)){var pk={T:T,F:F,P0:P0,C:pr.q,k:pr.k,ext:pr.ext,shift:sh,along:cd[1],legs:lg};
    if(!topFree(T)){if(!pickIn)pickIn=pk;return false;}
    pick=pk;return true;}
@@ -747,6 +815,10 @@ R.inExit=function(q){var P=R.exitPlan;if(!P)return false;
 R.wallGap=function(p,side,tag,off,pa,pb){
  var P=R.exitPlan;if(!P||!pa||!pb)return false;
  var dx=pb[0]-pa[0],dz=pb[1]-pa[1],ln=Math.hypot(dx,dz)||1,W=[p[0]+(-dz/ln)*off,p[1]+(dx/ln)*off];
+ // the south part of the Susukino concourse hall (main gate side): the
+ // walk to exit 5 turns there, and its passage walls stood across the
+ // hall in front of the gate (the hall has walls of its own)
+ var S5=R._s5;if(S5&&P.code==='S5'){var hx=W[0]-S5.p[0],hz=W[1]-S5.p[1];if(hz>16&&hz<36.5&&Math.abs(hx)<16.5)return true;}
  if(inRect(W,P.F,P.d,P.run,2.3,0.6))return true;
  for(var i=1;i<P.legs.length;i++){var A=P.legs[i-1],cp=sub2(P.legs[i],A),cl=Math.hypot(cp[0],cp[1]);
   if(cl>0.3&&inRect(W,A,[cp[0]/cl,cp[1]/cl],cl,2.5,2.5))return true;}
@@ -994,7 +1066,12 @@ R.inBldHide=function(scene,tour,cam,on){
    if(T[0]<box.min.x-15||T[0]>box.max.x+15||T[1]<box.min.z-15||T[1]>box.max.z+15)return;
    R._ibList.push({m:m,b:box.clone().expandByScalar(0.6)});});}
  // only undo what this hid: other code shows and hides buildings too
- R._ibList.forEach(function(e){var b=e.b,p=cam.position,inb=p.x>b.min.x&&p.x<b.max.x&&p.z>b.min.z&&p.z<b.max.z&&p.y<b.max.y;
+ // also while the walker is inside it (exit 5 comes up inside COCONO
+ // SUSUKINO and the camera behind still stood outside its wall)
+ var hd=null,pa=tour.path,L=tour.lens;
+ if(pa&&L&&tour.arc!=null){for(var hi=1;hi<pa.length;hi++)if(tour.arc<=L[hi]){var hs=L[hi]-L[hi-1],hf=hs?(tour.arc-L[hi-1])/hs:0;hd=pa[hi-1].clone().lerp(pa[hi],hf);break;}}
+ R._ibList.forEach(function(e){var b=e.b,p=cam.position,inb=(p.x>b.min.x&&p.x<b.max.x&&p.z>b.min.z&&p.z<b.max.z&&p.y<b.max.y)||
+  (hd&&hd.x>b.min.x&&hd.x<b.max.x&&hd.z>b.min.z&&hd.z<b.max.z&&hd.y>-1.5);
   if(inb&&e.m.visible){e.m.visible=false;e.h=true;}else if(!inb&&e.h){e.m.visible=true;e.h=false;}});};
 // The big pale exit dots of the overview map (4.2 m balls at street
 // level): while the tour comes up out of the ground the camera passes
