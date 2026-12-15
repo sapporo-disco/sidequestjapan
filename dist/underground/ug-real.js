@@ -69,12 +69,30 @@ function chikahoCeil(canvasTex){
    rg.addColorStop(0.5,'rgba(255,236,200,0.35)');rg.addColorStop(1,'rgba(255,236,200,0)');
    g.fillStyle=rg;g.fillRect(cx-30,cy-30,60,60);
    g.fillStyle='#fffef9';g.beginPath();g.arc(cx,cy,8,0,6.283);g.fill();}});}
+// Shopfront base panels: the plain brown band under each window gets wood
+// grain in its own tone (texture only: the colour, size and place of the
+// band stay as underground.js draws them).
+function shopGrain(tex,st){
+ var cv=tex.image,g=cv.getContext('2d'),r=rng(st.wall.charCodeAt(1)*131+7);
+ for(var b=0;b<4;b++){var x0=256*b+14,y0=196,w=228,h=44;
+  g.save();g.beginPath();g.rect(x0,y0,w,h);g.clip();
+  for(var k=0;k<22;k++){var y=y0+2+r()*(h-4),a=0.05+r()*0.09,amp=0.6+r()*1.8,f=0.02+r()*0.05,ph=r()*6.28;
+   g.strokeStyle=k%3?'rgba(40,24,10,'+a+')':'rgba(255,226,180,'+(a*0.7)+')';g.lineWidth=0.8+r()*1.4;
+   g.beginPath();for(var x=x0;x<=x0+w;x+=6){var yy=y+Math.sin(x*f+ph)*amp;if(x===x0)g.moveTo(x,yy);else g.lineTo(x,yy);}g.stroke();}
+  // a knot or two, and board joints every ~1/3
+  for(var n=0;n<2;n++){var kx=x0+20+r()*(w-40),ky=y0+8+r()*(h-16);
+   g.strokeStyle='rgba(40,24,10,0.14)';g.lineWidth=1;
+   for(var q=1;q<4;q++){g.beginPath();g.ellipse(kx,ky,q*4.5,q*1.6,0,0,6.283);g.stroke();}}
+  g.fillStyle='rgba(30,18,8,0.30)';[76,152].forEach(function(dx){g.fillRect(x0+dx,y0,1.5,h);});
+  g.fillStyle='rgba(255,236,200,0.16)';g.fillRect(x0,y0,w,1.5);
+  g.restore();}
+ tex.needsUpdate=true;}
 R.tex=function(st,c){
  var fs=st;
  if(st.chikaho&&!st.stn){fs={};for(var k in st)fs[k]=st[k];fs.floorA='#bdbab3';fs.floorB='#aeaaa2';}
  var out={floor:stoneFloor(fs,c.canvasTex)};
  if(st.chikaho&&!st.stn)out.ceil=chikahoCeil(c.canvasTex);
- if(c.shopWallTex)out.wall=aoWall(c.shopWallTex(st));
+ if(c.shopWallTex){var wt=c.shopWallTex(st);if(st.shop&&!st.pole&&!st.stn&&!st.chikaho)shopGrain(wt,st);out.wall=aoWall(wt);}
  return out;};
 
 // ---------------------------------------------------------------- fog
