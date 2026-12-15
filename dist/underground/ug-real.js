@@ -1769,27 +1769,36 @@ function shadowMesh(scene){
 // the walls stay dim. Box = the station complex, x -280..110, z -1070..-900.
 var STN=null;
 function stnNightTex(map){var im=map.image;if(!im||!im.getContext)return null;
- var cv=document.createElement('canvas');cv.width=im.width;cv.height=im.height;
- var g=cv.getContext('2d');g.drawImage(im,0,0);var d=g.getImageData(0,0,cv.width,cv.height),a=d.data,mx=0,i;
+ // small window bays repeat, so lay 4x4 bays on one canvas and light
+ // about 4 in 10 of them (a night office block is never fully lit)
+ var N=im.width<256?4:1,w=im.width,h=im.height,cv=document.createElement('canvas');cv.width=w*N;cv.height=h*N;
+ var g=cv.getContext('2d'),i,j;for(i=0;i<N;i++)for(j=0;j<N;j++)g.drawImage(im,i*w,j*h);
+ var d=g.getImageData(0,0,cv.width,cv.height),a=d.data,mx=0;
  for(i=0;i<a.length;i+=4)mx=Math.max(mx,a[i]*0.3+a[i+1]*0.59+a[i+2]*0.11);
- for(i=0;i<a.length;i+=4){var L=a[i]*0.3+a[i+1]*0.59+a[i+2]*0.11;
-  if(L<mx*0.8){a[i]=255;a[i+1]=214;a[i+2]=150;}else{a[i]*=0.28;a[i+1]*=0.28;a[i+2]*=0.3;}}
+ function lit(x,y){var cx=N>1?Math.floor(x/w):Math.floor(x/22),cy=N>1?Math.floor(y/h):Math.floor(y/40);
+  var v=Math.sin(cx*127.1+cy*311.7)*43758.5453;return v-Math.floor(v)<0.42;}
+ for(i=0;i<a.length;i+=4){var L=a[i]*0.3+a[i+1]*0.59+a[i+2]*0.11,px=(i/4)%cv.width,py=Math.floor(i/4/cv.width);
+  if(L<mx*0.8&&lit(px,py)){a[i]=235;a[i+1]=196;a[i+2]=140;}else{a[i]*=0.2;a[i+1]*=0.2;a[i+2]*=0.23;}}
  g.putImageData(d,0,0);var t=new THREE.CanvasTexture(cv);
- t.wrapS=map.wrapS;t.wrapT=map.wrapT;t.repeat.copy(map.repeat);t.offset.copy(map.offset);t.anisotropy=4;return t;}
+ t.wrapS=map.wrapS;t.wrapT=map.wrapT;t.repeat.set(map.repeat.x/N,map.repeat.y/N);t.offset.copy(map.offset);t.anisotropy=4;return t;}
+// how much a face is lifted in daylight: only faces away from the (south,
+// low December) sun were going dark. Box faces: east, west, roof, bottom,
+// south, north.
+var STN_LIFT=[0.14,0.14,0,0,0.02,0.3];
 function stnLook(scene,night){
  if(qp.get('stn')==='0')return;
- if(!STN){STN=[];var cache={};scene.traverse(function(o){
+ if(!STN){STN=[];scene.traverse(function(o){
   if(!o.isMesh||o.renderOrder!==7||!o.geometry||o.geometry.type!=='BoxGeometry')return;
   var p=o.position;if(p.x<-280||p.x>110||p.z<-1070||p.z>-900)return;
-  (Array.isArray(o.material)?o.material:[o.material]).forEach(function(m){
+  var arr=Array.isArray(o.material);
+  (arr?o.material:[o.material]).forEach(function(m,fi){
    if(!m||!m.isMeshLambertMaterial||m.userData.stn)return;m.userData.stn=1;
-   var e={m:m,day:m.map||null,night:null};
-   if(m.map)e.night=stnNightTex(m.map);
+   var e={m:m,day:m.map||null,night:m.map?stnNightTex(m.map):null,lift:arr?STN_LIFT[fi]:0.1};
    m.emissive=new THREE.Color(0xffffff);m.emissiveMap=e.day;m.needsUpdate=true;STN.push(e);});});}
  for(var i=0;i<STN.length;i++){var e=STN[i],m=e.m;
   if(e.day){var nt=night>0.5&&e.night?e.night:e.day;if(m.emissiveMap!==nt)m.emissiveMap=nt;
-   m.emissive.setScalar(nt===e.night?0.9*night:0.3*(1-night)+0.12);}
-  else m.emissive.copy(m.color).multiplyScalar(0.3*(1-night)+0.08);}}
+   m.emissive.setScalar(nt===e.night?0.75*night:e.lift*(1-night)+0.05);}
+  else m.emissive.copy(m.color).multiplyScalar(e.lift*(1-night)+0.05);}}
 R.bldTick=function(e){
  if(!CITY_ON||!e)return;var U=cityUniforms(),cf=e.cf||0,h=e.hour;
  var day=Math.max(0,Math.sin((h-6)/12*Math.PI));
