@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>地下の位置ピッカー（作業用）</title>
+<style>
+body{font-family:-apple-system,"Hiragino Sans",sans-serif;margin:0;background:#f4f4f2;color:#222;font-size:15px}
+header{background:#1d3557;color:#fff;padding:10px 14px}
+header h1{font-size:17px;margin:0}
+header p{margin:4px 0 0;font-size:12px;opacity:.85}
+main{max-width:980px;margin:0 auto;padding:12px}
+section{background:#fff;border-radius:10px;padding:12px;margin-bottom:12px;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+h2{font-size:15px;margin:0 0 8px}
+label{display:block;margin:8px 0 4px;font-weight:600;font-size:13px}
+input[type=text],select{width:100%;box-sizing:border-box;font-size:15px;padding:6px;border:1px solid #bbb;border-radius:6px}
+.row{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.row>*{flex:1 1 140px}
+.btn{border:1px solid #888;background:#fafafa;border-radius:8px;padding:8px 12px;font-size:15px;cursor:pointer;flex:0 0 auto}
+#map{width:100%;height:62vh;touch-action:none;background:#fbfbf8;border:1px solid #ccc;border-radius:8px;display:block}
+#info{font-size:15px;line-height:1.6}
+pre{white-space:pre-wrap;word-break:break-all;background:#f0f0ee;padding:8px;border-radius:6px;font-size:12px}
+.small{font-size:12px;color:#555}
+.warn{color:#b00020;font-weight:600}
+</style>
+</head>
+<body>
+<header><h1>地下の位置ピッカー（作業用）</h1>
+<p>平面図をタップ → 一番近い通路・node・出口が出る → 表と項目を埋める → CSVの1行をコピー。座標は手で書かない。</p></header>
+<main>
+<section>
+<div class="row">
+ <input type="text" id="jump" placeholder="出口番号か node（例 C13・O2・odori）か「C13 北 20」">
+ <button class="btn" id="go">移動</button>
+ <button class="btn" id="zin">＋</button><button class="btn" id="zout">－</button><button class="btn" id="all">全体</button>
+</div>
+<canvas id="map"></canvas>
+<p class="small">ドラッグで移動、2本指かホイールで拡大。上が北（札幌の碁盤の目）。色の線＝地下の通路、点＝出口。</p>
+<div id="info">まだ点を選んでいません。</div>
+</section>
+<section>
+<h2>CSVの1行を作る</h2>
+<label>どの表</label><select id="file"></select>
+<div id="fields"></div>
+<label>CSVの1行（見出しと同じ並び）</label>
+<pre id="csv"></pre>
+<button class="btn" id="copy">コピー</button> <span class="small" id="copied"></span>
+<p class="small">点検は <code>python3 tools/check_muse_csv.py data/</code>。列の決まりは tools/muse_csv_schema.json。</p>
+</section>
+</main>
+<script>
+(function(){
+var P=null,cv=document.getElementById('map'),cx=cv.getContext('2d');
+var view={x:300,z:-200,s:0.5},pick=null,near=null;
+var COL={apia:'#9a6ad8',sapporoConc:'#7fb2d9',chikaho:'#19b8a6',odoriSta:'#5b8fd6',aurora:'#f09a2e',gallery500:'#d65a7a',busConc:'#e8862e',tohoConc:'#2a8fc8',pole:'#35b56a',nishi2:'#e65aa0'};
+var STEP={'北':[0,-1],'南':[0,1],'東':[1,0],'西':[-1,0]};
+function size(){var r=cv.getBoundingClientRect(),d=window.devicePixelRatio||1;cv.width=r.width*d;cv.height=r.height*d;cx.setTransform(d,0,0,d,0,0);draw();}
+function W(){return cv.getBoundingClientRect();}
+function toS(x,z){var r=W();return [r.width/2+(x-view.x)*view.s,r.height/2+(z-view.z)*view.s];}
+function toM(px,py){var r=W();return [view.x+(px-r.width/2)/view.s,view.z+(py-r.height/2)/view.s];}
+function fit(){var xs=[],zs=[];Object.values(P.nodes).forEach(function(n){xs.push(n[0]);zs.push(n[1]);});
+ var r=W(),x0=Math.min.apply(0,xs),x1=Math.max.apply(0,xs),z0=Math.min.apply(0,zs),z1=Math.max.apply(0,zs);
+ view.x=(x0+x1)/2;view.z=(z0+z1)/2;view.s=Math.min(r.width/(x1-x0+120),r.height/(z1-z0+120));draw();}
+function nearest(x,z){var best=null;
+ P.edges.forEach(function(e){var A=P.nodes[e[0]],B=P.nodes[e[1]],dx=B[0]-A[0],dz=B[1]-A[1],L2=dx*dx+dz*dz||1;
+  var t=Math.max(0,Math.min(1,((x-A[0])*dx+(z-A[1])*dz)/L2)),qx=A[0]+dx*t,qz=A[1]+dz*t,d=Math.hypot(x-qx,z-qz);
+  if(!best||d<best.d)best={d:d,node:t<0.5?e[0]:e[1],seg:e[2],a:e[0],b:e[1],q:[qx,qz]};});
+ var ex=null;P.exits.forEach(function(e){var d=Math.hypot(e[0]-x,e[1]-z);if(!ex||d<ex.d)ex={d:d,code:e[2]};});
+ best.exit=ex;return best;}
+function draw(){if(!P)return;var r=W();cx.clearRect(0,0,r.width,r.height);
+ // 100 m grid
+ cx.strokeStyle='#e6e6e0';cx.lineWidth=1;var a=toM(0,0),b=toM(r.width,r.height);
+ for(var gx=Math.floor(a[0]/100)*100;gx<b[0];gx+=100){var s=toS(gx,0)[0];cx.beginPath();cx.moveTo(s,0);cx.lineTo(s,r.height);cx.stroke();}
+ for(var gz=Math.floor(a[1]/100)*100;gz<b[1];gz+=100){var t=toS(0,gz)[1];cx.beginPath();cx.moveTo(0,t);cx.lineTo(r.width,t);cx.stroke();}
+ cx.lineCap='round';
+ P.edges.forEach(function(e){var A=toS.apply(0,P.nodes[e[0]]),B=toS.apply(0,P.nodes[e[1]]);
+  cx.strokeStyle=COL[e[2]]||'#888';cx.lineWidth=Math.max(3,10*view.s);cx.beginPath();cx.moveTo(A[0],A[1]);cx.lineTo(B[0],B[1]);cx.stroke();});
+ cx.font='12px sans-serif';
+ Object.keys(P.nodes).forEach(function(k){var p=toS.apply(0,P.nodes[k]);
+  cx.fillStyle='#1d3557';cx.beginPath();cx.arc(p[0],p[1],4,0,7);cx.fill();cx.fillText(k,p[0]+6,p[1]-6);});
+ P.exits.forEach(function(e){var p=toS(e[0],e[1]);cx.fillStyle='#b00020';cx.beginPath();cx.arc(p[0],p[1],3.5,0,7);cx.fill();
+  if(view.s>0.6){cx.fillStyle='#7a0016';cx.fillText(e[2],p[0]+5,p[1]+12);}});
+ if(pick){var p=toS(pick[0],pick[1]);cx.strokeStyle='#000';cx.lineWidth=2;cx.beginPath();cx.arc(p[0],p[1],8,0,7);cx.stroke();
+  if(near){var q=toS(near.q[0],near.q[1]);cx.setLineDash([4,4]);cx.beginPath();cx.moveTo(p[0],p[1]);cx.lineTo(q[0],q[1]);cx.stroke();cx.setLineDash([]);}}
+ // north arrow
+ cx.fillStyle='#000';cx.font='bold 14px sans-serif';cx.fillText('北↑',r.width-40,20);}
+function choose(x,z){pick=[Math.round(x*10)/10,Math.round(z*10)/10];near=nearest(pick[0],pick[1]);
+ var w=near.d>15?'<br><span class="warn">通路から'+near.d.toFixed(1)+'m離れている。地上か建物の中なら備考に書く</span>':'';
+ document.getElementById('info').innerHTML='node <b>'+near.node+'</b>　x <b>'+pick[0]+'</b>　z <b>'+pick[1]+'</b><br>通路 '+near.a+'–'+near.b+'（'+near.seg+'）から '+near.d.toFixed(1)+'m、一番近い出口 <b>'+near.exit.code+'</b>（'+near.exit.d.toFixed(0)+'m）'+w;
+ draw();row();}
+// pan / zoom
+var pts={},start=null;
+cv.addEventListener('pointerdown',function(e){cv.setPointerCapture(e.pointerId);pts[e.pointerId]=[e.offsetX,e.offsetY];
+ start={x:e.offsetX,y:e.offsetY,vx:view.x,vz:view.z,s:view.s,moved:false,d:null};
+ var k=Object.keys(pts);if(k.length===2){var A=pts[k[0]],B=pts[k[1]];start.d=Math.hypot(A[0]-B[0],A[1]-B[1]);}});
+cv.addEventListener('pointermove',function(e){if(!pts[e.pointerId]||!start)return;pts[e.pointerId]=[e.offsetX,e.offsetY];
+ var k=Object.keys(pts);
+ if(k.length===2&&start.d){var A=pts[k[0]],B=pts[k[1]];view.s=Math.max(0.05,Math.min(20,start.s*Math.hypot(A[0]-B[0],A[1]-B[1])/start.d));start.moved=true;draw();return;}
+ var dx=e.offsetX-start.x,dy=e.offsetY-start.y;if(Math.abs(dx)+Math.abs(dy)>6)start.moved=true;
+ if(start.moved){view.x=start.vx-dx/view.s;view.z=start.vz-dy/view.s;draw();}});
+cv.addEventListener('pointerup',function(e){var k=Object.keys(pts);delete pts[e.pointerId];
+ if(start&&!start.moved&&k.length===1){var m=toM(e.offsetX,e.offsetY);choose(m[0],m[1]);}
+ if(!Object.keys(pts).length)start=null;});
+cv.addEventListener('wheel',function(e){e.preventDefault();var m=toM(e.offsetX,e.offsetY);view.s=Math.max(0.05,Math.min(20,view.s*(e.deltaY<0?1.2:1/1.2)));
+ var m2=toM(e.offsetX,e.offsetY);view.x+=m[0]-m2[0];view.z+=m[1]-m2[1];draw();},{passive:false});
+document.getElementById('zin').onclick=function(){view.s*=1.5;draw();};
+document.getElementById('zout').onclick=function(){view.s/=1.5;draw();};
+document.getElementById('all').onclick=fit;
+document.getElementById('go').onclick=function(){
+ var a=document.getElementById('jump').value.trim().split(/\s+/),b=a[0],p=null;
+ P.exits.forEach(function(e){if(e[2]===b)p=[e[0],e[1]];});
+ if(!p&&P.nodes[b])p=P.nodes[b].slice();
+ if(!p&&/^-?[\d.]+,-?[\d.]+$/.test(b))p=b.split(',').map(Number);
+ if(!p){document.getElementById('info').innerHTML='<span class="warn">「'+b+'」は出口番号でも node でも座標でもない</span>';return;}
+ for(var i=1;i+1<a.length;i+=2){var s=STEP[a[i]];if(!s)break;p[0]+=s[0]*+a[i+1];p[1]+=s[1]*+a[i+1];}
+ view.x=p[0];view.z=p[1];view.s=Math.max(view.s,2);choose(p[0],p[1]);};
+// CSV row form
+var FILES=null;
+function cols(f){return P.schema.files[f].concat(P.schema.common_end);}
+function fields(){var f=document.getElementById('file').value,h='';
+ cols(f).forEach(function(c){if(c==='node'||c==='x'||c==='z')return;
+  var kinds=P.schema.kinds[f];
+  if(c==='種類'&&kinds){h+='<label>'+c+'</label><select data-c="'+c+'">'+kinds.map(function(k){return '<option>'+k+'</option>';}).join('')+'</select>';return;}
+  if(c==='判定'){h+='<label>判定</label><select data-c="判定"><option>候補</option><option>確定</option><option value="">空欄</option></select>';return;}
+  if(c==='方角'||c==='通路の側'){h+='<label>'+c+'</label><select data-c="'+c+'"><option value="">空欄</option><option>北</option><option>南</option><option>東</option><option>西</option></select>';return;}
+  h+='<label>'+c+'</label><input type="text" data-c="'+c+'">';});
+ document.getElementById('fields').innerHTML=h;
+ Array.prototype.forEach.call(document.querySelectorAll('#fields [data-c]'),function(el){el.oninput=row;el.onchange=row;});row();}
+function q(v){v=String(v==null?'':v);return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v;}
+function row(){var f=document.getElementById('file').value;if(!f)return;var vals={};
+ Array.prototype.forEach.call(document.querySelectorAll('#fields [data-c]'),function(el){vals[el.getAttribute('data-c')]=el.value.trim();});
+ if(pick){vals.node=near.node;vals.x=pick[0];vals.z=pick[1];if('近い出口' in vals&&!vals['近い出口']){var el=document.querySelector('#fields [data-c="近い出口"]');if(el){el.value=near.exit.code;vals['近い出口']=near.exit.code;}}}
+ document.getElementById('csv').textContent=cols(f).join(',')+'\n'+cols(f).map(function(c){return q(vals[c]);}).join(',');}
+document.getElementById('file').onchange=fields;
+document.getElementById('copy').onclick=function(){var t=document.getElementById('csv').textContent.split('\n')[1]||'';
+ (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){document.getElementById('copied').textContent='コピーした';},function(){document.getElementById('copied').textContent='コピーできない：上の2行目を手で選ぶ';});};
+fetch('/ja/node-pick/plan.json').then(function(r){return r.json();}).then(function(p){P=p;
+ var sel=document.getElementById('file');Object.keys(P.schema.files).forEach(function(f){
+  if(P.schema.files[f].indexOf('node')<0)return;var o=document.createElement('option');o.textContent=f;sel.appendChild(o);});
+ sel.value='08-gates.csv';size();fit();fields();});
+window.addEventListener('resize',size);
+})();
+</script>
+</body>
+</html>
