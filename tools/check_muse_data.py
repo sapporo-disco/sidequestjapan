@@ -2,6 +2,9 @@
 import csv,json,re,sys,collections
 UG=open('dist/underground/underground.js',encoding='utf8').read()
 keys=set(re.findall(r"\[-?\d+(?:\.\d+)?,-?\d+(?:\.\d+)?,'([A-Za-z0-9_぀-鿿]+)','[a-zA-Z0-9]+'\]",UG))
+def _ns(name):
+  i=UG.index('var '+name+'=[');j=UG.index('];',i);return set(re.findall(r"\{n:(\d+)",UG[i:j]))
+SETS={'EXITS':keys,'CHIKAHO_EXITS':_ns('CHIKAHO_EXITS'),'STN_EXITS':_ns('STN_EXITS')}
 dests=set(re.findall(r"\{id:'([A-Za-z0-9_]+)'",UG))
 KANA=re.compile(r'[぀-ヿ]');HANG=re.compile(r'[가-힯]')
 TRAD=set('這個為們說區車號從樓館會過點體際線鐵歷營廳灣臺門開關間電話時對還邊進與鐘樂見無數價錢買賣飯麵雞魚鳥櫃廣園藝劃單變類標題頁網溫畫記憶舊')
@@ -19,8 +22,9 @@ for r in ex:
  i=r['id']
  if ids[i]>1:bad['id重複']+=1;rows['id重複'].append(i)
  if not re.search(r'https?://',r['source_urls']):bad['出典URLなし']+=1;rows['出典URLなし'].append(i)
- rk=r['repo_key'].split()[-1] if r['repo_key'] else ''
- if rk and rk not in keys:bad['repo_keyがrepoに無い']+=1;rows['repo_keyがrepoに無い'].append(i+':'+r['repo_key'])
+ for part in filter(None,[q.strip() for q in r['repo_key'].split('/')]):
+  a,_,k=part.partition(' ')
+  if k not in SETS.get(a,set()):bad['repo_keyがrepoに無い']+=1;rows['repo_keyがrepoに無い'].append(i+':'+part)
  if KANA.search(r['name_ko']) or not HANG.search(r['name_ko']):bad['韓国語名に未訳']+=1;rows['韓国語名に未訳'].append(i)
  if KANA.search(r['landmark_zh_cn']+r['landmark_zh_tw']):bad['中国語の目印にカナ']+=1;rows['中国語の目印にカナ'].append(i)
  if TRAD&set(r['name_zh_cn']+r['landmark_zh_cn']+r['address_block_zh_cn']):bad['簡体字に繁体字']+=1;rows['簡体字に繁体字'].append(i)
