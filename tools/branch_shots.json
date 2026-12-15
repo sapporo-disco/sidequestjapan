@@ -1,5 +1,6 @@
 [
-{"name":"real20-before.png","url":"/ja/underground-real/?fxTime=11&pol=1.0&dist=420&tx=483&tz=-537&az=0.184&paint=0","waitMs":16000},
-{"name":"real20-after.png","url":"/ja/underground-real/?fxTime=11&pol=1.0&dist=420&tx=483&tz=-537&az=0.184","waitMs":16000},
-{"name":"real20-top.png","url":"/ja/underground-real/?fxTime=11&pol=0.5&dist=500&tx=483&tz=-537&az=0.184","waitMs":16000}
+{"name":"real-east-before.png","url":"/ja/underground-real/?fxTime=11&pol=1.05&dist=650&tx=680&tz=-200&az=1.754&paint=0","waitMs":16000},
+{"name":"real-east-after.png","url":"/ja/underground-real/?fxTime=11&pol=1.05&dist=650&tx=680&tz=-200&az=1.754","waitMs":16000},
+{"name":"real-west-before.png","url":"/ja/underground-real/?fxTime=11&pol=1.05&dist=650&tx=-560&tz=-100&az=4.896&paint=0","waitMs":16000},
+{"name":"real-west-after.png","url":"/ja/underground-real/?fxTime=11&pol=1.05&dist=650&tx=-560&tz=-100&az=4.896","waitMs":16000}
 ]
