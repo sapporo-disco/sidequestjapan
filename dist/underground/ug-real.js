@@ -335,12 +335,31 @@ function hallDoor(grp,pts){
    [[z0,Math.min(g0,z1)],[Math.max(g1,z0),z1]].forEach(function(r){if(r[1]-r[0]<0.4)return;
     var q=new THREE.Mesh(new THREE.PlaneGeometry(r[1]-r[0],P.height),m.material);
     q.position.set(wx,m.position.y,(r[0]+r[1])/2);q.rotation.copy(m.rotation);q.scale.copy(m.scale);q.renderOrder=m.renderOrder;G.add(q);});});});}
+// ---------------------------------------------------------------- parts
+// Add-on parts (plazas, shopfronts, station halls...) live one per file in
+// dist/underground/parts/*.js and register themselves before this runs:
+//   (window.UG_PARTS=window.UG_PARTS||[]).push({id,near:[x,z],r,src,build(g,c,k)})
+// A part is built into the route's group only when the route passes within
+// r m of near, so it is thrown away with the route. ?parts=0 turns them all
+// off, ?part=<id> keeps only one (for checking). How-to: NOTES.md.
+function buildParts(grp,c){
+ var L=window.UG_PARTS||[],THREE=window.THREE;if(!L.length||qp.get('parts')==='0')return;
+ var only=qp.get('part');
+ var k={T3:T3,rng:rng,hexRgb:hexRgb,rgb:rgb,mix:mix,LANG:LANG,canvasTex:c.canvasTex,
+  mat:function(o,op){if(typeof o==='number'||typeof o==='string')o={color:o};return mkMat(c,o,op===undefined?0.95:op);}};
+ L.forEach(function(p){
+  if(!p||!p.id||typeof p.build!=='function'||(only&&p.id!==only))return;
+  var r=p.r||60;
+  if(p.near&&!c.pts.some(function(q){return Math.hypot(q[0]-p.near[0],q[1]-p.near[1])<r;}))return;
+  var g=new THREE.Group();g.name='part:'+p.id;g.userData.part=p.id;grp.add(g);
+  try{p.build(g,c,k);}catch(e){grp.remove(g);if(window.console)console.warn('part '+p.id,e);}});}
 R.corridor=function(grp,c){
  var THREE=window.THREE,pts=c.pts,tags=c.tags,halfW=c.halfW,ceilYs=c.ceilYs,D=c.DEPTH;
  R._corr={pts:pts,halfW:halfW,ugW:c.ugW};R._net={N:c.N,E:c.EDGES||[],X:c.EXITS||[],ugW:c.ugW};
  try{gateUV(grp);}catch(e){if(window.console)console.warn('gateUV',e);}
  try{hallDoor(grp,pts);}catch(e){if(window.console)console.warn('hallDoor',e);}
  try{R.drawExit(grp,c);}catch(e){if(window.console)console.warn('drawExit',e);}
+ try{buildParts(grp,c);}catch(e){if(window.console)console.warn('parts',e);}
  if(!PEOPLE)PEOPLE=peopleTex(c.canvasTex);
  var sheenT=glowTex(c.canvasTex,'sheen'),aoT=glowTex(c.canvasTex,'ao'),coveT=glowTex(c.canvasTex,'cove');
  var sheenM=mkMat(c,{map:sheenT,transparent:true,blending:THREE.AdditiveBlending},0.42);
@@ -448,7 +467,7 @@ R.corridor=function(grp,c){
 // stair facing per exit from areas/exits.json (read from official station
 // maps). No entry = no data = the live behaviour (no left/right hint).
 R.EXIT_FACE={};
-try{var xh=new XMLHttpRequest();xh.open('GET','/underground/areas/exits.json?v=1',false);xh.send();
+try{var xh=new XMLHttpRequest();xh.open('GET','/underground/areas/exits.json?v=2',false);xh.send();
  if(xh.status===200)JSON.parse(xh.responseText).exits.forEach(function(e){R.EXIT_FACE[e.code]=e.climb;});}catch(e){}
 var D=Math.SQRT1_2;
 var GRID={N:[0,-1],S:[0,1],E:[1,0],W:[-1,0],NE:[D,-D],NW:[-D,-D],SE:[D,D],SW:[-D,D]};

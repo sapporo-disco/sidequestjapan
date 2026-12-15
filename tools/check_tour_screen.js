@@ -90,7 +90,7 @@ async function checkRoute(file,rt){
      if(!h.ex)h.ex=t.phase+' at '+arc.toFixed(0)+' m'+(thru?' through':' near '+nd.toFixed(2)+' m');}}}}
  return{hits};}
 (async()=>{
- const file=comb();OFF=fs.readFileSync(path.join(__dirname,'../dist/underground/ug-real.js'),'utf8').split('\n').length+1;
+ const file=comb();OFF=comb.off;
  let routes=process.argv.slice(2);
  if(!routes.length&&process.env.ALL){const r0=await load('ja',{file});['odori','sapporo','susukino'].forEach(s=>r0.F.DESTS.forEach(d=>routes.push(s+':'+d.id)));}
  if(!routes.length)routes=DEFAULT;

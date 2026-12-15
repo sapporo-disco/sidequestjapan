@@ -14,6 +14,30 @@
    書き換える前に必ず `git pull` して、版番号（`underground.js?v=`）は最新の次の番号にする。
 5. アニキへの報告は今までどおり（ClaudeはNotionの作業メモにも書く）。
 
+## 試作ページ /ja/underground-real/ に部品を足す（Museもこの手順・2026-12-15 Claude）
+
+広場・店先・札幌駅1階のような「部品」は1つ1ファイルで作る。本体（underground.js・ug-real.js）は触らない。
+
+- **置き場所**: `dist/underground/parts/<id>.js`（例 `plaza-kita3jo.js`）。作業は `muse-build` ブランチ。mainには入れない（Claudeが見てから入れる）。
+- **読み込み**: `dist/ja/underground-real/index.html` の `<script src="/underground/ug-real.js?v=…">` の**直前**に `<script src="/underground/parts/<id>.js?v=1"></script>` を1行足す。足し忘れると検査（tools/ugreal_comb.js）がエラーで止まる。本番ページ `/ja/underground/` には足さない。
+- **書き方**（この形だけ）:
+```
+(window.UG_PARTS=window.UG_PARTS||[]).push({
+ id:'plaza-kita3jo',          // ファイル名と同じ
+ near:[x,z], r:60,            // ルートがこの点から r m 以内を通る時だけ作る
+ src:'出典URL（公式図など）', // 寸法・位置・色の根拠。推測は書かない
+ build:function(g,c,k){       // g に足す。シーンや他の物は触らない
+  var T=window.THREE;
+  var m=new T.Mesh(new T.BoxGeometry(2,3,0.3),k.mat(0x333333));
+  m.position.set(x,c.DEPTH+1.5,z); g.add(m);
+ }});
+```
+- **座標**: x=東が＋、z=南が＋、単位はm。地下の床の高さは `c.DEPTH`（今 -8）。目印の点は `underground.js` の `var N={`（例 大通 odori:[100,-95]、すすきの susukino:[104,366]）。`c.pts` は今のルートの点 [x,z] の列、`c.halfW` は通路の半分の幅。
+- **道具 k**: `k.mat(色, 不透明度)` 材質、`k.canvasTex(w,h,function(g,w,h){…})` 絵の質感（文字・模様）、`k.T3(日,中,英)` 言葉、`k.rng(seed)` 乱数。写真は貼らない（アニキのルール）。
+- **確認**: `?part=<id>` でその部品だけ、`?parts=0` で部品を全部消して比べられる。歩くルートを `?from=odori&to=tvtower` のように付けて見る。
+- **公開前の検査**: `node tools/check_all.js` が全部クリーンなこと（壁のすり抜け・改札の横切り・画面の検査に部品も入る）。通路をふさぐ物は置かない。
+- **報告**: 作業メモに【Muse実施】で、ブランチ名・コミット・出典を書く。
+
 ## 地下側で知っておいてほしいこと（Claude）
 
 - 地下は v80 から地上と同じ座標で動いている。地下の通路は駅前通の真下。
@@ -74,6 +98,13 @@
 - 道具の中身：`tools/ground_data.js`（PLATEAU・OSM・車道の読み込み）、`tools/build_landmarks.js`。
 ---
 ここから下が記録（新しいものが上）
+
+## 2026-12-15 試作ページ v16（Claude）：部品の仕組み＋バスセンター前の階段の向き
+
+- 部品の仕組みを足した（上の「試作ページに部品を足す」）。ug-real.js の buildParts、tools/ugreal_comb.js が parts/*.js も検査に入れる。
+- areas/exits.json にバスセンター前駅 BC1〜BC10 の階段の向きを追加（Museが公式構内図から読み、Claudeが図で確認）。
+- Museの list5 の階段の向き42件のうち、さっぽろ駅20番（正しくは西）・22番（正しくは東）は図と違う。チ・カ・ホ8件・ポールタウン8件はまだ使わない（Claude未確認）。
+- v14/v15（店先の木目、地点へ移動・経路を共有）は引き継ぎメモ参照。
 
 ## 2026-12-15 試作ページ v13/v181（Claude）：すすきの改札を通らない道
 - アニキ「stream すすきの改札通ってたぞ笑」。大通→STREAM（5番出口）の道がすすきの南改札（メインの列 z=+29）を横切っていた。全ルートを調べると80ルート（5番行き46・4番行き34）が改札の列を通っていた。
