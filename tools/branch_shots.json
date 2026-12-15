@@ -1,7 +1,5 @@
 [
-{"name":"night-north-before.png","url":"/ja/underground-real/?fxTime=20&pol=1.12&dist=650&tx=100&tz=-330&az=0.184&paint=0&nightLit=0","waitMs":16000},
-{"name":"night-north-after.png","url":"/ja/underground-real/?fxTime=20&pol=1.12&dist=650&tx=100&tz=-330&az=0.184","waitMs":16000},
-{"name":"night-close-before.png","url":"/ja/underground-real/?fxTime=20&pol=1.2&dist=260&tx=100&tz=-330&az=0.184&paint=0&nightLit=0","waitMs":16000},
-{"name":"night-close-after.png","url":"/ja/underground-real/?fxTime=20&pol=1.2&dist=260&tx=100&tz=-330&az=0.184","waitMs":16000},
-{"name":"night-low-after.png","url":"/ja/underground-real/?fxTime=20&pol=1.45&dist=420&tx=100&tz=-330&az=0.184","waitMs":16000}
+{"name":"real20-before.png","url":"/ja/underground-real/?fxTime=11&pol=1.25&dist=180&tx=483&tz=-537&az=0.184&paint=0","waitMs":16000},
+{"name":"real20-after.png","url":"/ja/underground-real/?fxTime=11&pol=1.25&dist=180&tx=483&tz=-537&az=0.184","waitMs":16000},
+{"name":"real20-south.png","url":"/ja/underground-real/?fxTime=11&pol=1.25&dist=180&tx=483&tz=-537","waitMs":16000}
 ]
