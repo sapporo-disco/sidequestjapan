@@ -1,7 +1,6 @@
 [
-{"name":"p-kitasan.png","url":"/ja/underground-real/?from=sapporo&to=stream&freeAt=k3","waitMs":15000},
-{"name":"p-odori.png","url":"/ja/underground-real/?from=sapporo&to=stream&freeAt=nan1","waitMs":15000},
-{"name":"p-susukino.png","url":"/ja/underground-real/?from=sapporo&to=stream&freeAt=susukino","waitMs":15000},
-{"name":"p-jr1f.png","url":"/ja/underground-real/?from=sapporo&to=stream&freeAt=jr","waitMs":15000},
-{"name":"p-jr1f-back.png","url":"/ja/underground-real/?from=sapporo&to=stream&freeAt=jr&back=30","waitMs":15000}
+{"name":"q-k3-30.png","url":"/ja/underground-real/?from=sapporo&to=stream&freeAt=k3&back=30","waitMs":15000},
+{"name":"q-k3-30-none.png","url":"/ja/underground-real/?from=sapporo&to=stream&freeAt=k3&back=30&parts=0","waitMs":15000},
+{"name":"q-nan1-25.png","url":"/ja/underground-real/?from=sapporo&to=stream&freeAt=nan1&back=25","waitMs":15000},
+{"name":"q-susu-25.png","url":"/ja/underground-real/?from=sapporo&to=stream&freeAt=susukino&back=25","waitMs":15000}
 ]
