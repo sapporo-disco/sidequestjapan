@@ -1505,7 +1505,9 @@ var CITY_ON=qp.get('city')!=='0';
 // Claude against its source photo before it goes in; data-muse/building_colors.csv
 // on muse-data). rect = PLATEAU roof outline: centre x,z, half width, half depth,
 // angle (rad), from the OpenStreetMap footprint; top = PLATEAU height; win = facade type (0.1 glass, 0.45 punched,
-// 0.75 ribbon/balcony, 0.9 vertical strips; set from the photo). Max 24.
+// 0.75 ribbon/balcony, 0.9 vertical strips; set from the photo). Max 48.
+// Rows 21-44: Muse's building_colors_2 (2026-12-16), each photo checked by Claude; colours sampled from the
+// photo's wall (a blue cast from shade under the sky taken out); rows whose spot, height or photo did not match were left out (創世スクエア too: it is drawn by hand).
 // All 20 rows checked against Muse's photos in Notion 2026-12-16 (Claude).
 var BLD_REAL=[
  {n:1,name:'シティタワー札幌大通',rect:[626.2,-391.8,15.2,15.1,2.951],top:136,col:0xdbdee5,win:0.75},
@@ -1527,7 +1529,31 @@ var BLD_REAL=[
  {n:17,name:'大通シティハウス',rect:[676.6,-140.4,9.7,23.8,1.381],top:46,col:0xd9c8ae,win:0.75},
  {n:18,name:'リビオ札幌大通',rect:[773.3,19.5,15.5,11.4,-0.169],top:47,col:0xc2c4b9,win:0.75},
  {n:19,name:'レジディア南一条',rect:[535.9,-121.7,14.7,10.6,1.379],top:46,col:0x32405a,win:0.75},
- {n:20,name:'シティコート北1条',rect:[482.0,-534.4,13.4,14.0,2.948],top:46,col:0xcfced4,win:0.75}
+ {n:20,name:'シティコート北1条',rect:[482.0,-534.4,13.4,14.0,2.948],top:46,col:0xcfced4,win:0.75},
+ {n:21,name:'ファインシティ札幌 ザ・タワー大通公園',rect:[-429.3,114.0,11.5,10.2,2.953],top:99,col:0x394751,win:0.75},
+ {n:22,name:'北洋大通センター',rect:[44.4,-266.9,33.5,35.7,1.388],top:97,col:0xdce4e3,win:0.75},
+ {n:23,name:'ザ・ライオンズ大通公園タワー',rect:[-793.4,-89.5,16.9,11.5,2.957],top:95,col:0xdbd7cc,win:0.75},
+ {n:24,name:'札幌フコク生命越山ビル',rect:[-25.9,-566.4,22.6,20.8,2.967],top:60,col:0xa7a8ae,win:0.45},
+ {n:25,name:'D-LIFEPLACE札幌',rect:[-131.8,-692.3,22.2,13.1,2.951],top:58,col:0xabb4b5,win:0.9},
+ {n:26,name:'レジディア大通西',rect:[-543.7,-159.5,15.6,12.2,-0.174],top:44,col:0xa9a9a9,win:0.75},
+ {n:27,name:'レジディア北二条イースト',rect:[578.7,-599.2,13.5,8.9,2.953],top:46,col:0x8b6c4d,win:0.75},
+ {n:28,name:'ラ・クラッセ札幌ステーションプレイス',rect:[587.1,-693.3,10.4,7.1,-0.183],top:47,col:0xbd9779,win:0.45},
+ {n:29,name:'ライオンズ大通公園ステーションレジデンス',rect:[-812.8,70.7,10.5,8.2,2.965],top:45,col:0xe8e6e0,win:0.75},
+ {n:30,name:'ライオンズ札幌大通グランフォート',rect:[715.0,100.0,8.3,14.0,-1.76],top:47,col:0x9499aa,win:0.75},
+ {n:31,name:'ユニーブル大通アルファスクエア',rect:[677.2,-76.9,10.4,10.5,2.962],top:46,col:0x999999,win:0.75},
+ {n:32,name:'ブランズ大通公園',rect:[-747.5,-113.1,9.7,18.0,2.959],top:45,col:0xc6c9cb,win:0.75},
+ {n:33,name:'ドエル札幌アクシア',rect:[532.4,-646.2,9.2,8.4,1.381],top:46,col:0xeef0f0,win:0.75},
+ {n:34,name:'ディークラディア大通',rect:[685.6,-174.6,14.8,6.6,-1.761],top:46,col:0x4a4644,win:0.75},
+ {n:35,name:'クレジデンス札幌・南4条',rect:[662.5,171.2,12.7,10.8,-1.755],top:46,col:0xafafaf,win:0.75},
+ {n:36,name:'クレアシティ大通公園',rect:[-531.9,-127.8,6.1,9.9,-1.743],top:44,col:0xbbbec0,win:0.75},
+ {n:37,name:'クリオ大通ラ・モード',rect:[-512.2,-304.4,13.3,9.2,-0.183],top:45,col:0xa7a7a3,win:0.75},
+ {n:38,name:'アルファタワー札幌南4条',rect:[805.9,168.1,14.8,8.6,-0.197],top:47,col:0xdbdddd,win:0.75},
+ {n:39,name:'札幌ビオス館',rect:[828.8,321.2,17.3,17.5,1.395],top:43,col:0xd9d6cf,win:0.75},
+ {n:40,name:'リビオ札幌時計台通り',rect:[542.0,-465.1,10.9,8.5,-1.746],top:45,col:0xc2c3c3,win:0.75},
+ {n:41,name:'ラ・クラッセ札幌大通サウスシティ',rect:[-473.6,446.8,5.2,12.8,-1.725],top:48,col:0xa59897,win:0.75},
+ {n:42,name:'ライオンズ札幌中央レガシア',rect:[599.2,-625.8,19.2,9.3,1.39],top:47,col:0xc0b7b9,win:0.75},
+ {n:43,name:'ブランズ札幌大通',rect:[476.7,-585.1,12.9,8.6,-1.754],top:46,col:0xc1cbcc,win:0.75},
+ {n:44,name:'デュオヒルズ札幌Mid',rect:[629.9,238.4,11.0,9.6,-0.181],top:47,col:0x989195,win:0.75}
 ];
 var CU=null; // uniforms shared by every building material (one update per frame)
 function cityUniforms(){
@@ -1537,18 +1563,19 @@ function cityUniforms(){
   uHemiS:{value:new C(0.5,0.55,0.6)},uHemiG:{value:new C(0.2,0.2,0.25)},
   uFogCol:{value:new C(0xa8c4e4)},uNight:{value:0},uHaze:{value:0.75},uHazeD:{value:2300},
   uHG:{value:null},uHGB:{value:new THREE.Vector4(0,0,1,1)},uHOn:{value:0},uPaint:{value:qp.get('paint')==='0'?0:1},uNL:{value:qp.get('nightLit')==='0'?0:1},
-  uBR:{value:[]},uBC:{value:[]},uBL:{value:[]},uBN:{value:0}};
- for(var bi=0;bi<24;bi++){var e=BLD_REAL[bi],c=new C(e?e.col:0);
+  uBR:{value:[]},uBC:{value:[]},uBN:{value:0}};
+ // two vec4 per building (uniform room on phones): uBR = centre x,z, half w,d;
+ // uBC = top + red, win*100 + green, blue, angle (top/win in the whole part, colour in the fraction)
+ for(var bi=0;bi<48;bi++){var e=BLD_REAL[bi],c=new C(e?e.col:0);
   CU.uBR.value.push(e?new THREE.Vector4(e.rect[0],e.rect[1],e.rect[2],e.rect[3]):new THREE.Vector4());
-  CU.uBC.value.push(new THREE.Vector4(c.r*0.92,c.g*0.92,c.b*0.92,e?e.rect[4]:0));
-  CU.uBL.value.push(new THREE.Vector4(e?e.top:0,e?e.win:0,0,0));}
- CU.uBN.value=Math.min(24,BLD_REAL.length);
+  CU.uBC.value.push(new THREE.Vector4((e?Math.round(e.top):0)+c.r*0.92*0.999,(e?Math.round(e.win*100):0)+c.g*0.92*0.999,c.b*0.92,e?e.rect[4]:0));}
+ CU.uBN.value=Math.min(48,BLD_REAL.length);
  return CU;}
 var CITY_FRAG=[
  'precision highp float;',
  'uniform float uOpacity;uniform float uRoof;uniform float uDetail;uniform float uFogNear;uniform float uFogFar;uniform vec4 uHotel;uniform vec4 uZones[79];',
  'uniform vec3 uSun;uniform vec3 uSunCol;uniform vec3 uSkyTop;uniform vec3 uSkyMid;uniform vec3 uSkyLow;uniform vec3 uHemiS;uniform vec3 uHemiG;uniform vec3 uFogCol;',
- 'uniform float uNight;uniform float uHaze;uniform float uHazeD;uniform sampler2D uHG;uniform vec4 uHGB;uniform float uHOn;uniform float uPaint;uniform float uNL;uniform vec4 uBR[24];uniform vec4 uBC[24];uniform vec4 uBL[24];uniform float uBN;',
+ 'uniform float uNight;uniform float uHaze;uniform float uHazeD;uniform sampler2D uHG;uniform vec4 uHGB;uniform float uHOn;uniform float uPaint;uniform float uNL;uniform vec4 uBR[48];uniform vec4 uBC[48];uniform float uBN;',
  'varying vec3 vW;varying vec3 vC;varying float vDepth;',
  'float hash(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}',
  'vec3 sky(vec3 d){float h=d.y;return h>0.16?mix(uSkyMid,uSkyTop,smoothstep(0.16,0.62,h)):mix(uSkyLow*0.85,uSkyMid,smoothstep(-0.25,0.16,h));}',
@@ -1580,7 +1607,7 @@ var CITY_FRAG=[
  ' paint*=0.92+0.16*b3;',
  ' base=mix(base,paint,uPaint);',
  ' float ovT=-1.0;',
- ' for(int i=0;i<24;i++){if(float(i)<uBN){vec4 r=uBR[i];vec2 d=vW.xz-r.xy;float ca=cos(uBC[i].w),sa=sin(uBC[i].w);vec2 q=vec2(d.x*ca+d.y*sa,-d.x*sa+d.y*ca);if(abs(q.x)<r.z+1.5&&abs(q.y)<r.w+1.5&&vW.y<uBL[i].x+3.0){base=mix(base,uBC[i].rgb,uPaint);ovT=uBL[i].y;}}}',          // one id per building (its colour)
+ ' for(int i=0;i<48;i++){if(float(i)>=uBN)break;vec4 r=uBR[i];vec2 d=vW.xz-r.xy;if(dot(d,d)<(r.z+2.0)*(r.z+2.0)+(r.w+2.0)*(r.w+2.0)){vec4 bc=uBC[i];float ca=cos(bc.w),sa=sin(bc.w);vec2 q=vec2(d.x*ca+d.y*sa,-d.x*sa+d.y*ca);float tp=floor(bc.x);if(abs(q.x)<r.z+1.5&&abs(q.y)<r.w+1.5&&vW.y<tp+3.0){float wn=floor(bc.y);base=mix(base,vec3((bc.x-tp)/0.999,(bc.y-wn)/0.999,bc.z),uPaint);ovT=wn*0.01;}}}',          // one id per building (its colour)
  ' float dif=max(dot(n,uSun),0.0);',
  ' vec3 amb0=mix(uHemiG,uHemiS,n.y*0.5+0.5);',
  ' vec3 amb=amb0*vec3(0.92,0.97,1.08);',
@@ -1739,10 +1766,14 @@ function stnLook(scene,night){
   (arr?o.material:[o.material]).forEach(function(m,fi){
    if(!m||!m.isMeshLambertMaterial||m.userData.stn)return;m.userData.stn=1;
    var e={m:m,day:m.map||null,night:m.map?stnNightTex(m.map):null,lift:arr?STN_LIFT[fi]:0.1};
+   // JR Tower's glass bands: the photos (south face, day and night) show them near-black navy,
+   // not the bright blue of the hand-made texture, so glass-blue bays are darkened and get no lift
+   try{var im=e.day&&e.day.image,px=im&&im.getContext&&im.getContext('2d').getImageData(1,1,1,1).data;
+    if(px&&px[2]>px[0]+40&&px[0]+px[1]+px[2]<330){m.color.multiplyScalar(0.5);e.lift=0;e.glass=1;}}catch(er){}
    m.emissive=new THREE.Color(0xffffff);m.emissiveMap=e.day;m.needsUpdate=true;STN.push(e);});});}
  for(var i=0;i<STN.length;i++){var e=STN[i],m=e.m;
   if(e.day){var nt=night>0.5&&e.night?e.night:e.day;if(m.emissiveMap!==nt)m.emissiveMap=nt;
-   m.emissive.setScalar(nt===e.night?0.75*night:e.lift*(1-night)+0.05);}
+   m.emissive.setScalar(nt===e.night?0.75*night:e.glass?0:e.lift*(1-night)+0.05);}
   else m.emissive.copy(m.color).multiplyScalar(e.lift*(1-night)+0.05);}}
 R.bldTick=function(e){
  if(!CITY_ON||!e)return;var U=cityUniforms(),cf=e.cf||0,h=e.hour;
