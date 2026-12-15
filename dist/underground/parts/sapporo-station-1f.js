@@ -1,282 +1,182 @@
-// dist/underground/parts/sapporo-station-1f.js — Side Quest Japan 試作ページ部品 (list6, 2026-12-15)
-// Part format: load after THREE, then
-//   window.UG_PARTS['sapporo-station-1f'].build(grp, c)
-// grp is a THREE.Group the part adds itself to; c is optional context
-// (cx/cz/floorY/rotY/cMat/canvasTex/L3 as documented in the body below).
-// This file does NOT auto-integrate into the trial page and does not
-// touch underground.js / ug-real.js; the host decides if/when to call it.
-// NOTE: Claude's 17:08 note said the part format was written in NOTES.md
-// ("試作ページ /ja/underground-real/ に部品を足す"), but that section was
-// not present in NOTES.md on main (f6de68a) or muse-build (034e098) when
-// checked 2026-12-15 17:2x JST, so this self-registering UG_PARTS shape
-// is Muse's proposal. If Claude's format differs, only this header/footer
-// wrapper needs changing; the build body is unchanged in shape.
-// Render-checked headless at 390x844 and 1280x800 (list6); real iPhone
-// not checked. Fixes from that render are marked (list6) inline.
-// Side Quest Japan - JR Sapporo Station 1F part (Task E, 2026-12-15)
-// Source data: ~/workspace/sqj-hard5/05-sapporo-station-1f.json/.md
-//   (normalized schematic 1000x1000, x west->east, y north->south;
-//    NOT surveyed, NOT traced from an official plan)
-// Conventions follow dist/underground/underground.js (the file the task
-// called ug-real.js; no file of that name exists in the repo):
-//   plain script, global THREE, var/function style, MeshBasicMaterial
-//   with depthWrite:false, renderOrder 6..10, canvas-drawn signs,
-//   DEPTH=-8 for the B1 floor, gate machines silver + dark-green band,
-//   yellow gate signs, green midori-no-madoguchi signs.
-// No photos are used; every texture here is drawn on a canvas.
+// sapporo-station-1f.js — JR札幌駅1階 東コンコースの部品（試作ページ用）
+// 形式: NOTES.md「試作ページ /ja/underground-real/ に部品を足す」
+// (Claude 2026-12-15)。本体（underground.js・ug-real.js）は触らない。
+// 写真は貼らない。位置は c.N.jr から取り、通路（c.halfW の内側）には
+// 何も置かない。文字板は FrontSide のみ（裏面の鏡文字を出さない）。
 //
-// Placement policy (see README.md): only items whose existence and
-// rough zone are confirmed are built. Exact spots inside a zone are
-// schematic and flagged userData.schematic=true. Unconfirmed items
-// (central/east Apia entrances, shops, paid-area stairs to platforms,
-// walls/columns) are omitted and listed in SAPPORO_1F_OMITTED.
+// 作り直しの理由（Claude指示17:30、E不合格）:
+// 旧版は元データ（正規化1000x1000の模式図）の座標をそのまま使い、
+// UG_PARTS もオブジェクト形式で、位置も c.N から取っていなかった。
+// 本版は公式図で確かめられた相対配置だけを置き、測れない物は
+// 置かずに下の「置かなかった物」に明記する。
 //
-// Usage (host page, after THREE is loaded):
-//   var part=buildSapporoStation1F({scale:0.18});   // metres per norm unit
-//   part.group.position.set(...); part.group.rotation.y=GRID_ROT;
-//   scene.add(part.group);
-//   // part.labels: [[x,y,z,text],...] in the group's local frame,
-//   // for the host label system (FACILITY_LABELS style).
-// Options: THREE, scale, floorY (default 0), depth (default -8),
-//          signTexture(text,bg,fg)->texture (host override, optional).
-
-var SAPPORO_1F_ZONES={ // copied from 05-sapporo-station-1f.json (bbox_norm)
- westConcourse:{x:270,y:60,w:130,h:760,confidence:'medium'},
- eastConcourse:{x:640,y:60,w:120,h:760,confidence:'medium'},
- westGate:{x:300,y:300,w:100,h:90,confidence:'medium'},
- eastGate:{x:650,y:300,w:100,h:90,confidence:'medium'},
- stationShopsWest:{x:180,y:300,w:90,h:180,confidence:'low'}, // midori etc. aggregated, spot unconfirmed
- stationShopsEast:{x:760,y:300,w:110,h:180,confidence:'low'},
- apiaEntranceWest:{x:330,y:800,w:80,h:90,confidence:'low'}  // count/spot/direction unconfirmed in source
-};
-var SAPPORO_1F_OMITTED=[
- {id:'apia_entrance_center',reason:'confidence low; count, exact spot and direction unconfirmed in source'},
- {id:'apia_entrance_east',reason:'confidence low; Apia connection range unconfirmed in source'},
- {id:'paid_concourse_platform_stairs',reason:'confidence low; stair positions unconfirmed in source'},
- {id:'retail_blocks_and_tenants',reason:'unit boundaries and current tenants unconfirmed; shop names are not drawn'},
- {id:'walls_columns_hoarding',reason:'dimensions, walls, columns and Shinkansen-works hoarding unconfirmed'},
- {id:'myomu',reason:'already modelled in underground.js buildJrConcourse; not duplicated here'},
- {id:'coin_locker_exact_spots',reason:'zone only (west/east concourse + inside gates, JR Hokkaido locker list via underground.js find data); exact banks unconfirmed'},
- {id:'midori_exact_counters',reason:'west/east side only (04-gates.csv); exact counter position unconfirmed in source'}
-];
-
-function buildSapporoStation1F(opts){
- opts=opts||{};
- var THREE=opts.THREE||(typeof window!=='undefined'?window.THREE:null)||
-           (typeof globalThis!=='undefined'?globalThis.THREE:null);
- if(!THREE)throw new Error('buildSapporoStation1F: THREE not available');
- var SCALE=opts.scale||0.18;              // schematic; calibrate on integration
- var FLOOR=opts.floorY||0;
- var DEPTH=(opts.depth===undefined?-8:opts.depth); // underground.js DEPTH
- var grp=new THREE.Group();grp.name='sapporo-station-1f';
- var labels=[],placed=[];
-
- // normalized schematic -> local metres. North is -z, south is +z,
- // matching the underground local frame (z grows toward Susukino).
- function X(nx){return (nx-500)*SCALE;}
- function Z(ny){return (ny-500)*SCALE;}
- function M(c,o){return new THREE.MeshBasicMaterial({color:c,transparent:true,
-  opacity:(o===undefined?0.95:o),depthWrite:false,side:THREE.DoubleSide});}
- function box(w,h,d,x,y,z,mat,ord,schematic){
-  var m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat);
-  m.position.set(x,y,z);m.renderOrder=ord||8;
-  if(schematic)m.userData.schematic=true;
-  grp.add(m);return m;}
- function plane(w,h,x,y,z,rx,ry,mat,ord){
-  var m=new THREE.Mesh(new THREE.PlaneGeometry(w,h),mat);
-  m.rotation.set(rx||0,ry||0,0);m.position.set(x,y,z);
-  m.renderOrder=ord||9;grp.add(m);return m;}
- // canvas sign, same look as buildJrConcourse sign(); skipped headless
- function signPlane(w,h,x,y,z,ry,text,bg,fg){
-  var tex=null;
-  if(opts.signTexture)tex=opts.signTexture(text,bg,fg);
-  else if(typeof document!=='undefined'&&document.createElement){
-   var cv=document.createElement('canvas');cv.width=1024;cv.height=144;
-   var g=cv.getContext('2d');g.fillStyle=bg;g.fillRect(0,0,1024,144);
-   g.fillStyle=fg;g.font='800 64px sans-serif';g.textAlign='center';
-   g.textBaseline='middle';g.fillText(text,512,76,980);
-   tex=new THREE.CanvasTexture(cv);tex.anisotropy=4;}
-  if(!tex)return null;
-  // FrontSide: DoubleSide signs read mirrored from behind (list6 render)
-  var m=plane(w,h,x,y,z,0,ry,new THREE.MeshBasicMaterial({map:tex,
-   transparent:true,depthWrite:false,side:THREE.FrontSide}),10);
-  m.userData.schematic=true;return m;}
- function zoneFloor(zone,color,op){
-  var w=zone.w*SCALE,d=zone.h*SCALE;
-  var m=plane(w,d,X(zone.x+zone.w/2),FLOOR+0.05,Z(zone.y+zone.h/2),
-   -Math.PI/2,0,M(color,op),6);
-  m.userData.schematic=true;return m;}
-
- // ---- concourse floors (medium confidence zones; context only) ----
- zoneFloor(SAPPORO_1F_ZONES.westConcourse,0xe0cdb0,0.9);
- zoneFloor(SAPPORO_1F_ZONES.eastConcourse,0xe0cdb0,0.9);
- placed.push('west_concourse_floor','east_concourse_floor');
- // Paid-area floor between the concourses + south hall floor: without
- // these the middle was void and the escalator bottom landing floated
- // over nothing (list6 render). Schematic extent, flagged as such.
- zoneFloor({x:400,y:60,w:240,h:760},0xd6c6ac,0.85);
- // south hall floor in pieces, leaving the escalator pit open
- zoneFloor({x:270,y:760,w:50,h:150},0xe0cdb0,0.9);
- zoneFloor({x:420,y:760,w:340,h:150},0xe0cdb0,0.9);
- zoneFloor({x:320,y:760,w:100,h:30},0xe0cdb0,0.9);
- placed.push('paid_area_floor_schematic','south_hall_floor_schematic');
-
- // ---- ticket gates (medium confidence bbox; machine count schematic) ----
- // Gate line runs north-south at the paid-area edge of each bbox:
- // west gates on the east edge (paid area is east of the west
- // concourse), east gates on the west edge. Same machine look as
- // buildJrConcourse: silver body 1.55x0.98, dark-green side bands.
- function gates(zone,side,labelJa){
-  var gx=X(side>0?zone.x+zone.w:zone.x);       // paid-area edge
-  var z0=Z(zone.y),z1=Z(zone.y+zone.h),span=z1-z0;
-  var n=8;                                     // schematic count, unconfirmed
-  var silver=M(0xc7ccd2),green=M(0x1f5a45),flap=M(0x9fd8c0,0.45);
-  for(var k=0;k<n;k++){
-   var gz=z0+span*(k+0.5)/n;
-   box(1.55,0.98,0.26,gx,FLOOR+0.49,gz,silver,8,true);
-   box(1.55,0.14,0.02,gx,FLOOR+0.74,gz-0.14,green,8,true);
-   box(1.55,0.14,0.02,gx,FLOOR+0.74,gz+0.14,green,8,true);
-   if(k<n-1)box(0.9,0.55,0.03,gx,FLOOR+0.55,gz+span/n/2,flap,8,true);}
-  // yellow sign over the line, facing the concourse (away from paid area)
-  signPlane(5,0.8,gx-side*0.4,FLOOR+3.2,(z0+z1)/2,
-   side>0?-Math.PI/2:Math.PI/2,labelJa+'  JR','#f2d21b','#1d1d1d');
-  box(0.08,3.2,0.08,gx-side*0.4,FLOOR+1.6,(z0+z1)/2-2.2,M(0x6d7076),8,true);
-  box(0.08,3.2,0.08,gx-side*0.4,FLOOR+1.6,(z0+z1)/2+2.2,M(0x6d7076),8,true);
-  labels.push([gx,FLOOR+4.2,(z0+z1)/2,labelJa]);
-  placed.push(labelJa);}
- gates(SAPPORO_1F_ZONES.westGate,1,'西改札口');
- gates(SAPPORO_1F_ZONES.eastGate,-1,'東改札口');
-
- // ---- midori-no-madoguchi (side confirmed, exact counter not) ----
- // Sign board + plain counter at the outer edge of the aggregated
- // station-shops zone. No interior, no invented neighbouring tenants.
- function midori(zone,side,labelJa){
-  var gx=X(side>0?zone.x+zone.w:zone.x);       // concourse-facing edge of the zone
-  var gz=Z(zone.y+zone.h/2);
-  box(0.4,1.1,7,gx-side*0.6,FLOOR+0.55,gz,M(0xe8e2d4),8,true); // counter
-  box(0.15,2.6,7.4,gx-side*1.2,FLOOR+1.3,gz,M(0xd8d0bf),7,true); // back panel
-  signPlane(6.5,0.8,gx-side*0.25,FLOOR+3.0,gz,
-   side>0?Math.PI/2:-Math.PI/2,labelJa,'#1a6b3a','#ffffff');
-  box(0.08,3.0,0.08,gx-side*0.25,FLOOR+1.5,gz-2.9,M(0x6d7076),8,true);
-  box(0.08,3.0,0.08,gx-side*0.25,FLOOR+1.5,gz+2.9,M(0x6d7076),8,true);
-  labels.push([gx,FLOOR+4.0,gz,labelJa]);
-  placed.push(labelJa);}
- midori(SAPPORO_1F_ZONES.stationShopsWest,1,'西みどりの窓口');
- midori(SAPPORO_1F_ZONES.stationShopsEast,-1,'東みどりの窓口');
-
- // ---- coin lockers (zone confirmed, exact banks not) ----
- // One schematic bank against each concourse's outer wall, north of
- // the gates. Locker doors are a canvas grid, not a counted inventory.
- function lockers(zone,side){
-  var gx=X(side>0?zone.x+8:zone.x+zone.w-8);
-  var gz=Z(zone.y+150);                        // north stretch of concourse
-  var bank=box(0.6,1.9,6,gx,FLOOR+0.95,gz,M(0x8b95a2),8,true);
-  bank.userData.kind='coin-lockers';
-  if(typeof document!=='undefined'&&document.createElement&&!opts.signTexture){
-   var cv=document.createElement('canvas');cv.width=512;cv.height=256;
-   var g=cv.getContext('2d');g.fillStyle='#aeb6bf';g.fillRect(0,0,512,256);
-   g.strokeStyle='rgba(40,46,54,0.8)';g.lineWidth=3;
-   for(var r=0;r<3;r++)for(var c=0;c<8;c++)
-    g.strokeRect(6+c*63,6+r*82,57,76);
-   var tex=new THREE.CanvasTexture(cv);
-   plane(6,1.9,gx+side*0.32,FLOOR+0.95,gz,0,
-    side>0?Math.PI/2:-Math.PI/2,
-    new THREE.MeshBasicMaterial({map:tex,transparent:true,
-     depthWrite:false,side:THREE.FrontSide}),9).userData.schematic=true;}
-  labels.push([gx,FLOOR+2.8,gz,'コインロッカー']);
-  placed.push(side>0?'coin_lockers_west_concourse':'coin_lockers_east_concourse');}
- lockers(SAPPORO_1F_ZONES.westConcourse,1);
- lockers(SAPPORO_1F_ZONES.eastConcourse,-1);
-
- // ---- escalators + stairs down to B1 (west/South-Exit side only) ----
- // Form follows the confirmed arrangement already in underground.js
- // (owner photos/video): two escalator lanes with a staircase beside
- // them, descending southward from the South Exit hall to Apia B1.
- // The hard5 bbox for this entrance is low confidence, so the whole
- // bank is schematic in position; central/east entrances are omitted.
- (function escalatorBank(){
-  var zone=SAPPORO_1F_ZONES.apiaEntranceWest;
-  var cx=X(zone.x+zone.w/2);
-  var topZ=Z(zone.y+10),botZ=Z(zone.y+zone.h-5);
-  var topY=FLOOR,botY=FLOOR+DEPTH;
-  var run=Math.hypot(botZ-topZ,botY-topY);
-  var ang=Math.atan2(topY-botY,botZ-topZ);
-  var midY=(topY+botY)/2,midZ=(topZ+botZ)/2;
-  var LANES=[cx-1.35,cx+1.35],STAIR_X=cx+4.05; // down lane, up lane, stairs
-  var DIVS=[cx-2.7,cx,cx+2.7,cx+5.4];
-  // truss belly + side skirts
-  var belly=box(8.1,0.35,run,cx+1.35,midY-0.55,midZ,M(0x55585e),8,true);
-  belly.rotation.x=ang;
-  DIVS.forEach(function(dx){
-   var sk=box(0.18,0.85,run,dx,midY-0.25,midZ,M(0x6d7076),9,true);
-   sk.rotation.x=ang;
-   var gl=box(0.06,0.82,run-1.5,dx,midY+0.78,midZ,M(0xbfdcea,0.32),9,true);
-   gl.rotation.x=ang;
-   var hr=box(0.15,0.08,run+1.6,dx,midY+1.24,midZ,M(0x1c1d1f),10,true);
-   hr.rotation.x=ang;});
-  // steps: flat treads, dark with a yellow front edge (canvas, no photo)
-  var stepMat=M(0x45484b,0.98);
-  if(typeof document!=='undefined'&&document.createElement){
-   var cv=document.createElement('canvas');cv.width=256;cv.height=64;
-   var g=cv.getContext('2d');g.fillStyle='#45484b';g.fillRect(0,0,256,64);
-   g.fillStyle='rgba(190,195,200,0.35)';
-   for(var gx2=14;gx2<242;gx2+=9)g.fillRect(gx2,0,3,64);
-   g.fillStyle='#f2c41c';g.fillRect(0,0,9,64);g.fillRect(247,0,9,64);
-   g.fillRect(0,56,256,8);
-   var tex=new THREE.CanvasTexture(cv);
-   tex.wrapS=tex.wrapT=THREE.RepeatWrapping;
-   stepMat=new THREE.MeshBasicMaterial({map:tex,transparent:true,
-    opacity:0.98,depthWrite:false,side:THREE.DoubleSide});}
-  var NST=Math.max(8,Math.round(run/0.53));
-  var steps=new THREE.InstancedMesh(
-   new THREE.BoxGeometry(2.25,0.27,0.52),stepMat,NST*LANES.length);
-  var dummy=new THREE.Object3D(),idx=0;
-  LANES.forEach(function(lx){
-   for(var i=0;i<NST;i++){
-    var f=i/(NST-1);
-    dummy.position.set(lx,topY+(botY-topY)*f-0.10,topZ+(botZ-topZ)*f);
-    dummy.rotation.set(0,0,0);dummy.updateMatrix();
-    steps.setMatrixAt(idx++,dummy.matrix);}});
-  steps.renderOrder=9;steps.userData.schematic=true;grp.add(steps);
-  // staircase beside the lanes, same descent
-  var NQ=Math.max(8,Math.round(-DEPTH/0.2));
-  for(var q=0;q<NQ;q++){
-   var qf=q/(NQ-1);
-   box(2.3,0.24,0.6,STAIR_X,topY+(botY-topY)*qf-0.12,
-    topZ+(botZ-topZ)*qf,M(0x5f646a),9,true);}
-  // comb plates + yellow caution lines at both landings
-  LANES.concat([STAIR_X]).forEach(function(lx){
-   plane(2.5,1.7,lx,topY+0.07,topZ-1.15,-Math.PI/2,0,M(0xb5b8bb,0.98),8);
-   plane(2.5,1.7,lx,botY+0.07,botZ+1.15,-Math.PI/2,0,M(0xb5b8bb,0.98),8);});
-  box(8.6,0.03,0.14,cx+1.35,topY+0.08,topZ-1.95,M(0xf2c41c),8,true);
-  box(8.6,0.03,0.14,cx+1.35,botY+0.08,botZ+1.95,M(0xf2c41c),8,true);
-  // black sign over the mouth, as in buildJrConcourse
-  signPlane(8.8,0.95,cx+1.35,topY+4.15,topZ-2.6,Math.PI,
-   '↓ 地下鉄 南北線・東豊線　アピア ↓','#111111','#ffffff');
-  box(0.1,4.15,0.1,cx-2.6,topY+2.07,topZ-2.6,M(0x6d7076),8,true);
-  box(0.1,4.15,0.1,cx+5.3,topY+2.07,topZ-2.6,M(0x6d7076),8,true);
-  labels.push([cx+1.35,topY+5.2,topZ-2.6,'アピアへ（エスカレーター・階段）']);
-  placed.push('escalators_west_to_b1','stairs_west_to_b1');
- })();
-
- return {group:grp,labels:labels,placed:placed,
-         omitted:SAPPORO_1F_OMITTED,scale:SCALE,depth:DEPTH};
+// 根拠（公式出典のみ）:
+// [1] JR北海道 2025-05-23「札幌駅リニューアル 2025年度工事の概要」
+// （北が上）
+// https://www.jrhokkaido.co.jp/CM/Info/press/pdf/20250523_KO_sapporost.pdf
+// 東コンコースは改札内・駅務室ブロックの東側を南北に通る。
+// その西側（駅務室ブロック東面）に北から「みどりの窓口」
+// 「遺失物センター」「券売機」、南端に「有人改札」と
+// 「東改札口」。東側に「ロッカー」（破線区画、北寄り）と
+// 「待合」（破線区画、南寄り）。
+// [2] JR北海道 2024-01-18「新幹線工事に伴う札幌駅東西コンコースへの
+// 影響について」1F（北が上）
+// https://www.jrhokkaido.co.jp/CM/Info/press/pdf/20240118_KO_turohukuinsyukusyou.pdf
+// 西・東コンコースが改札内を挟んで南北に通ること、
+// 西改札口・東改札口がその南端にあること。
+// [3] JR北海道ほか 2025-12-11 多機能ロッカー「マルチエキューブ」
+// 設置場所 JR札幌駅1階東改札口外（2セット36口）
+// https://www.jrhokkaido.co.jp/CM/Info/press/pdf/20251211_KO_multiecube.pdf
+// [4] JR北海道 2026-05-20「札幌駅リニューアル計画の概要について」
+// https://www.jrhokkaido.co.jp/CM/Info/press/pdf/20260520_KO_sapporostation_renewal.pdf
+// 2026年9月頃 東コンコースの有人改札・券売機・改札機を移転、
+// みどりの窓口を一時移転（予定）。移転後の正確な位置は
+// この資料では分からないため、看板にその旨を書き、
+// カウンター・改札機の形そのものは置いていない。
+//
+// 置いた物（[1]の相対順序だけ。寸法・間隔は実測ではない模式配置で、
+// メッシュには userData.schematic=true、看板にも「位置は概略」明記）:
+// - 東コンコースの床板（南北の通路。[2]。北端は sapporo-north 部品の
+// 東コンコース北側の床板の南端に接する位置、南端は本体
+// buildJrConcourse の南口ホールと同じ高さ・南端付近）
+// - ロッカー看板＋ロッカー筐体2基（[1]東側北寄り、[3]2セット36口。
+// 筐体の幅・高さは未実測のため模式。扉の格子は口数を数えられる
+// 形になるので描いていない）
+// - 東みどりの窓口看板（[1]西側、券売機より北。カウンターは置かない）
+// - 券売機看板（[1]西側、みどりの窓口より南。機械は置かない）
+// - 東改札口看板＋床の黄色帯（[1][2]南端。改札機の台数・列は
+// 未確認のため機械は置かない。帯の幅も模式）
+// - 待合の床区画＋看板（[1]東側南寄りの破線区画。家具は置かない）
+// - 東コンコース題字看板（南端、南から読める向き）
+//
+// 置かなかった物（未確認・重複回避のため省略。推測で埋めていない）:
+// - 西コンコース・西改札口・西みどりの窓口・妙夢・南口ホール・
+// アピアへのエスカレーター/階段: 本体 underground.js の
+// buildJrConcourse に既にあるため重複させない。
+// - 北口広場・西/東コンコース北側・食と観光情報館・北側連絡通路
+// 閉鎖・旧パセオ跡地・北口地下歩道/駐車場: sapporo-north 部品に
+// 既にあるため重複させない（東コンコース床板はその南の続きのみ）。
+// - 改札機の台数・列、みどりの窓口/券売機のカウンター・機械の形と
+// 正確な位置: 2026年9月頃の移転（[4]）後の配置が公式図で
+// 確かめられていないため置かない（看板のみ、移転中と明記）。
+// - 遺失物センター: 2025年11月下旬頃に北側へ移転（[1]）した後の
+// 区画の正確な位置・形が確かめられないため置かない。
+// - 東コンコース内のエスカレーター/階段（[1]に記号あり）:
+// 2024年度冬頃から一時使用停止（[2]）の後の現況が確かめられ
+// ないため形は置かない。
+// - 駅務室ブロック・店舗区画・壁・柱・工事仮囲い: 境界・高さ・
+// 現況が測れないため置かない。店名も描かない。
+// - 改札内（ホームへの階段・トイレ・待合等）: 本部品の範囲外。
+// - コインロッカーの正確な口数・配置: 工事期間中で口数に変更が
+// 生じる（JR北海道ロッカー一覧）と明記されているため、
+// [3]の2セット36口以外は書かない。
+//
+// 座標: ローカル枠 x=東+ / z=南+、単位m。1階の床は y=0
+// （地下の床 c.DEPTH=-8 ではない）。基準は c.N.jr のみで、
+// ソースの絶対座標は使わない。東コンコース中心は jr の東70m
+// （sapporo-north の東コンコース北側床板と中心を合わせた相対位置）。
+// 全メッシュが jr から東へ57m以上離れており、ルート通路
+// （halfW は概ね10m以下）の内側には入らない。
+(window.UG_PARTS = window.UG_PARTS || []).push({
+id: 'sapporo-station-1f',
+near: 'jr', r: 120,
+src: 'https://www.jrhokkaido.co.jp/CM/Info/press/pdf/20250523_KO_sapporost.pdf',
+build: function (g, c, k) {
+var T = window.THREE, jr = c.N.jr;
+var EX = jr[0] + 70; // 東コンコース中心（相対位置・模式）
+var EZ = jr[1]; // 南北の基準（相対位置・模式）
+function mat(col, op) { return k.mat(col, op === undefined? 0.97: op);}
+function box(w, h, d, x, y, z, col, op) {
+var m = new T.Mesh(new T.BoxGeometry(w, h, d), mat(col, op));
+m.position.set(x, y, z); m.renderOrder = 9; m.userData.schematic = true;
+g.add(m); return m;
 }
-
-if(typeof module!=='undefined'&&module.exports){
- module.exports={buildSapporoStation1F:buildSapporoStation1F,
-  SAPPORO_1F_ZONES:SAPPORO_1F_ZONES,SAPPORO_1F_OMITTED:SAPPORO_1F_OMITTED};}
-
-// ---- UG_PARTS registration (list6 wrapper) ----
-if (typeof window !== 'undefined') {
-  window.UG_PARTS = window.UG_PARTS || {};
-  window.UG_PARTS['sapporo-station-1f'] = { id: 'sapporo-station-1f', title: 'JR札幌駅1階（改札・みどりの窓口・ロッカー・エスカレーター）',
-    build: function (grp, c) { c = c || {};
-      var part = buildSapporoStation1F({ scale: c.scale,
-        floorY: (c.floorY !== undefined ? c.floorY : 0),
-        depth: c.depth, signTexture: c.signTexture });
-      if (c.cx !== undefined || c.cz !== undefined)
-        part.group.position.set(c.cx || 0, 0, c.cz || 0);
-      if (c.rotY) part.group.rotation.y = c.rotY;
-      grp.add(part.group); return part; } };
+function slab(w, d, x, y, z, col, op) { // flat floor plate
+var m = new T.Mesh(new T.PlaneGeometry(w, d), mat(col, op));
+m.rotation.x = -Math.PI / 2; m.position.set(x, y, z);
+m.renderOrder = 6; m.userData.schematic = true; g.add(m); return m;
 }
+// 文字板は FrontSide のみ。ry=0 は南向き、+PI/2 は東向き、-PI/2 は西向き。
+function sign(w, h, x, y, z, ry, main, sub, bg, fg) {
+var tex = k.canvasTex(1024, Math.round(1024 * h / w), function (cv, W, H) {
+cv.fillStyle = bg || '#173a5e'; cv.fillRect(0, 0, W, H);
+cv.fillStyle = fg || '#ffffff'; cv.textAlign = 'center';
+cv.font = '800 ' + Math.round(H * (sub? 0.42: 0.55)) + 'px sans-serif';
+cv.fillText(main, W / 2, H * (sub? 0.48: 0.68), W * 0.94);
+if (sub) {
+cv.font = '600 ' + Math.round(H * 0.26) + 'px sans-serif';
+cv.fillText(sub, W / 2, H * 0.85, W * 0.94);
+}
+});
+var m = new T.Mesh(new T.PlaneGeometry(w, h),
+k.mat({ map: tex, side: T.FrontSide}, 0.98));
+m.position.set(x, y, z); m.rotation.y = ry || 0; m.renderOrder = 10;
+m.userData.schematic = true; g.add(m); return m;
+}
+function post(x, z) { box(0.18, 3.2, 0.18, x, 1.6, z, 0x8a8f94);}
+// 東西を向く看板（幅は z 方向）の支柱2本
+function postsEW(x, z, half) { post(x, z - half); post(x, z + half);}
+// 南を向く看板（幅は x 方向）の支柱2本
+function postsS(x, z, half) { post(x - half, z); post(x + half, z);}
+
+// ---- 東コンコース床板（南北の通路。北は sapporo-north の続き）----
+slab(26, 84, EX, 0.05, EZ + 10, 0xd8c9a8);
+slab(26, 1.2, EX, 0.08, EZ - 31.4, 0xb8a888); // 北端の境（模式）
+
+// ---- ロッカー（東側・北寄り。[1]破線区画、[3]2セット36口）----
+// 筐体2基は模式寸法。扉格子は描かない（口数を数えられる形にしない）。
+box(0.8, 2.0, 3.6, EX + 11.5, 1.0, EZ - 22, 0xdfe3e6);
+box(0.8, 2.0, 3.6, EX + 11.5, 1.0, EZ - 17.8, 0xd3d9de);
+sign(11, 1.9, EX + 10.6, 3.1, EZ - 19.9, -Math.PI / 2,
+k.T3('ロッカー', '置物櫃', 'Lockers'),
+k.T3('マルチエキューブ 2セット36口（2025年12月）・位置は概略',
+'Multi E-Cube 2組36格（2025年12月）・位置為概略',
+'Multi E-Cube, 2 sets / 36 boxes (Dec 2025), schematic'),
+'#f4f1e8', '#1d3550');
+postsEW(EX + 10.9, EZ - 19.9, 4.6);
+
+// ---- 東みどりの窓口（西側・券売機より北。[1]。カウンターは置かない）----
+sign(12, 2.0, EX - 11.5, 3.2, EZ - 4, Math.PI / 2,
+k.T3('東みどりの窓口', '東綠色窗口', 'East Midori-no-Madoguchi'),
+k.T3('工事で一時移転中・正確な位置は未確認',
+'施工暫時遷移中・正確位置未確認',
+'temporarily relocated, exact spot unverified'),
+'#1a6b3a', '#ffffff');
+postsEW(EX - 11.8, EZ - 4, 5);
+
+// ---- 券売機（西側・みどりの窓口より南。[1]。機械は置かない）----
+sign(10, 1.9, EX - 11.5, 3.1, EZ + 10, Math.PI / 2,
+k.T3('券売機', '售票機', 'Ticket machines'),
+k.T3('工事で移転中・正確な位置は未確認',
+'施工遷移中・正確位置未確認',
+'relocating, exact spot unverified'),
+'#f4f1e8', '#1d3550');
+postsEW(EX - 11.8, EZ + 10, 4.2);
+
+// ---- 東改札口（南端。[1][2]。改札機は置かず、床帯と看板のみ）----
+slab(15, 0.5, EX - 4.5, 0.09, EZ + 25, 0xf2c41c); // 改札線の目印（模式）
+sign(13, 2.1, EX - 4.5, 3.4, EZ + 24.2, 0,
+k.T3('東改札口', '東剪票口', 'East Gates'),
+k.T3('JR線・工事で改札機を移転中（位置は概略）',
+'JR線・施工遷移剪票機中（位置為概略）',
+'JR Line, gates relocating (schematic)'),
+'#f2d21b', '#1d1d1d');
+postsS(EX - 4.5, EZ + 24.5, 5.5);
+
+// ---- 待合（東側・南寄り。[1]破線区画。家具は置かない）----
+slab(10, 9, EX + 7, 0.07, EZ + 36, 0xc9bfa5);
+sign(8, 1.7, EX + 11.5, 2.9, EZ + 36, -Math.PI / 2,
+k.T3('待合', '候車區', 'Waiting area'),
+k.T3('位置は概略', '位置為概略', 'schematic'),
+'#f4f1e8', '#1d3550');
+postsEW(EX + 11.8, EZ + 36, 3.2);
+
+// ---- 題字（南端、南から読める向き）----
+sign(16, 2.4, EX, 4.6, EZ + 49, 0,
+k.T3('JR札幌駅 東コンコース', 'JR札幌站 東大廳', 'JR Sapporo Station East Concourse'),
+k.T3('1階・位置は概略（公式平面図の相対配置）',
+'1樓・位置為概略（官方平面圖相對配置）',
+'1F, schematic from official plan'));
+postsS(EX, EZ + 49.3, 6.5);
+}
+});
