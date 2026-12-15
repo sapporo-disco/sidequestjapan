@@ -1,42 +1,82 @@
 [
 {
-"name": "stn2-n-night-before.png",
-"url": "/ja/underground-real/?fxTime=3.5&pol=1.2&dist=520&tx=0&tz=-950&az=3.33&stn=0",
+"name": "xit-stream-0.55-before.png",
+"url": "/ja/underground-real/?from=sapporo&to=stream&xs=0.55&xfix=0",
 "waitMs": 16000
 },
 {
-"name": "stn2-n-night-after.png",
-"url": "/ja/underground-real/?fxTime=3.5&pol=1.2&dist=520&tx=0&tz=-950&az=3.33",
+"name": "xit-stream-0.55-after.png",
+"url": "/ja/underground-real/?from=sapporo&to=stream&xs=0.55",
 "waitMs": 16000
 },
 {
-"name": "stn2-s-night-before.png",
-"url": "/ja/underground-real/?fxTime=3.5&pol=1.2&dist=520&tx=0&tz=-950&az=0.184&stn=0",
+"name": "xit-stream-0.75-before.png",
+"url": "/ja/underground-real/?from=sapporo&to=stream&xs=0.75&xfix=0",
 "waitMs": 16000
 },
 {
-"name": "stn2-s-night-after.png",
-"url": "/ja/underground-real/?fxTime=3.5&pol=1.2&dist=520&tx=0&tz=-950&az=0.184",
+"name": "xit-stream-0.75-after.png",
+"url": "/ja/underground-real/?from=sapporo&to=stream&xs=0.75",
 "waitMs": 16000
 },
 {
-"name": "stn2-n-noon-before.png",
-"url": "/ja/underground-real/?fxTime=12&pol=1.2&dist=520&tx=0&tz=-950&az=3.33&stn=0",
+"name": "xit-stream-0.9-before.png",
+"url": "/ja/underground-real/?from=sapporo&to=stream&xs=0.9&xfix=0",
 "waitMs": 16000
 },
 {
-"name": "stn2-n-noon-after.png",
-"url": "/ja/underground-real/?fxTime=12&pol=1.2&dist=520&tx=0&tz=-950&az=3.33",
+"name": "xit-stream-0.9-after.png",
+"url": "/ja/underground-real/?from=sapporo&to=stream&xs=0.9",
 "waitMs": 16000
 },
 {
-"name": "stn2-s-noon-before.png",
-"url": "/ja/underground-real/?fxTime=12&pol=1.2&dist=520&tx=0&tz=-950&az=0.184&stn=0",
+"name": "xit-stream-1-before.png",
+"url": "/ja/underground-real/?from=sapporo&to=stream&xs=1&xfix=0",
 "waitMs": 16000
 },
 {
-"name": "stn2-s-noon-after.png",
-"url": "/ja/underground-real/?fxTime=12&pol=1.2&dist=520&tx=0&tz=-950&az=0.184",
+"name": "xit-stream-1-after.png",
+"url": "/ja/underground-real/?from=sapporo&to=stream&xs=1",
+"waitMs": 16000
+},
+{
+"name": "xit-monterey-0.55-before.png",
+"url": "/ja/underground-real/?from=odori&to=monterey&xs=0.55&xfix=0",
+"waitMs": 16000
+},
+{
+"name": "xit-monterey-0.55-after.png",
+"url": "/ja/underground-real/?from=odori&to=monterey&xs=0.55",
+"waitMs": 16000
+},
+{
+"name": "xit-monterey-0.75-before.png",
+"url": "/ja/underground-real/?from=odori&to=monterey&xs=0.75&xfix=0",
+"waitMs": 16000
+},
+{
+"name": "xit-monterey-0.75-after.png",
+"url": "/ja/underground-real/?from=odori&to=monterey&xs=0.75",
+"waitMs": 16000
+},
+{
+"name": "xit-monterey-0.9-before.png",
+"url": "/ja/underground-real/?from=odori&to=monterey&xs=0.9&xfix=0",
+"waitMs": 16000
+},
+{
+"name": "xit-monterey-0.9-after.png",
+"url": "/ja/underground-real/?from=odori&to=monterey&xs=0.9",
+"waitMs": 16000
+},
+{
+"name": "xit-monterey-1-before.png",
+"url": "/ja/underground-real/?from=odori&to=monterey&xs=1&xfix=0",
+"waitMs": 16000
+},
+{
+"name": "xit-monterey-1-after.png",
+"url": "/ja/underground-real/?from=odori&to=monterey&xs=1",
 "waitMs": 16000
 }
 ]

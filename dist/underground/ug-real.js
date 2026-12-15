@@ -1146,6 +1146,7 @@ R.exitPath=function(dense,ugW,DEPTH){
  // stair foot, then the top of the stairs with the number over it
  var sgw=ugW(v2(P.F,P.d,-0.8)),tpw=ugW(v2(P.T,P.d,2.57));
  R._xGaze={sign:[sgw[0],P.DEPTH+2.75,sgw[1]],top:[tpw[0],2.2,tpw[1]],turn:null};
+ var fw0=ugW(P.F),tw0=ugW(P.T),sdx=tw0[0]-fw0[0],sdz=tw0[1]-fw0[1],sdl=Math.hypot(sdx,sdz)||1;R._xGaze.sd=[sdx/sdl,sdz/sdl];
  return{under:under,top:top,nClimb:3};};
 
 // ---------------------------------------------------------------- tour camera
@@ -1209,7 +1210,17 @@ R.tourInit=function(tour,ugW,DEPTH){
   f[a]=ok?bk:2.5;}
  var B=new Float32Array(N2);
  for(var a2=0;a2<N2;a2++){var m=1e9;for(var j=-30;j<=30;j++){var q=a2+j;if(q<0||q>=N2)continue;m=Math.min(m,f[q]+0.8*Math.abs(j));}B[a2]=m;}
- tour._ugrB=B;tour._ugrF=f;};
+ tour._ugrB=B;tour._ugrF=f;
+ // (アニキ 2026-12-16 「地上に出てからが早過ぎる」) the street walk to the
+ // hotel was 0.11 of the base time (about 2-4 s for 100-300 m). It now
+ // takes about 1 s per 9 m, 6-20 s; the other phases keep their seconds.
+ if(XFIX&&tour.ph&&tour.ph.length>3){var D=tour.dur,a=tour.ph.map(function(v){return v*D;});
+  var want=Math.max(6,Math.min(20,(tour.total-tour.exitArc)/9)),add=Math.max(0,want-(a[2]-a[1]));
+  if(add>0){a[2]+=add;a[3]+=add;tour.dur=D+add;tour.ph=a.map(function(v){return v/tour.dur;});}}
+ // screenshot tool: ?xs=0..1 freezes the walk between the stair foot
+ // (0) and the top of the stairs, out on the street (1)
+ if(qp.get('xs')){var k=Math.max(0,Math.min(1,parseFloat(qp.get('xs'))));
+  tour.t=tour.dur*(tour.ph[0]+k*(tour.ph[1]-tour.ph[0]));tour.freeze=true;}};
 function backAt(tour,arc){var B=tour._ugrB;if(!B)return null;var i=Math.max(0,Math.min(B.length-1,arc)),i0=Math.floor(i),i1=Math.min(B.length-1,i0+1);
  return B[i0]+(B[i1]-B[i0])*(i-i0);}
 // Where the eyes go (the walk and the gaze are separate, as a person
@@ -1219,6 +1230,7 @@ function backAt(tour,arc){var B=tour._ugrB;if(!B)return null;var i=Math.max(0,Ma
 // walked, so the view eases over and never snaps.
 function sm(a,b,x){var t=Math.max(0,Math.min(1,(x-a)/(b-a)));return t*t*(3-2*t);}
 function toward(look,p,w){look.x+=(p[0]-look.x)*w;look.y+=(p[1]-look.y)*w;look.z+=(p[2]-look.z)*w;}
+var XFIX=qp.get('xfix')!=='0';
 R._xGaze=null;
 R._gaze=function(tour,arc,look){
  var X=R._xGaze;if(!X||!tour.ugrExit)return;
@@ -1226,7 +1238,7 @@ R._gaze=function(tour,arc,look){
  var ws=sm(u-24,u-12,arc)*(1-sm(u-5,u-1,arc));if(ws>0)toward(look,X.sign,0.7*ws);
  // (only up: sideways the view stays on the line of the stairs)
  var wc=sm(u,u+3,arc)*(1-sm(e-3,e,arc));if(wc>0)look.y+=(X.top[1]-look.y)*0.5*wc;
- if(X.turn){var wt=sm(e-1,e+3,arc)*(1-sm(e+8,e+16,arc));if(wt>0)toward(look,X.turn,0.6*wt);}
+ if(X.turn){var wt=XFIX?sm(e+1.5,e+6,arc)*(1-sm(e+11,e+19,arc)):sm(e-1,e+3,arc)*(1-sm(e+8,e+16,arc));if(wt>0)toward(look,X.turn,0.6*wt);}
  if(arc>u-24&&arc<e+4)tour._ugrFocus=1;};
 
 
@@ -1525,11 +1537,18 @@ R.eyeCam=function(tour,arc,backDist,lookUp,tourPoint){
  var head=tourPoint(arc),ahead=tourPoint(Math.min(tour.total,arc+9)),look=head.pos.clone();
  look.x+=(ahead.pos.x-head.pos.x)*0.6;look.z+=(ahead.pos.z-head.pos.z)*0.6;
  look.y=head.pos.y+(lookUp===undefined?1.1:lookUp);
+ // (アニキ 2026-12-16 「地上に出る前に曲がったりするの直せる？」) from the
+ // stair foot until the eye is out on the street, look straight along the
+ // stairs: the 9 m look-ahead used to swing the view round the corner
+ // at the top while still climbing. The turn comes after, on the street.
+ var Xs=R._xGaze;if(XFIX&&tour.ugrExit&&Xs&&Xs.sd){var u0=tour.underLen,e0=tour.exitArc;
+  var ws=sm(u0-6,u0-1,arc)*(1-sm(e0+1.5,e0+6,arc));
+  if(ws>0){look.x+=(head.pos.x+Xs.sd[0]*5.4-look.x)*ws;look.z+=(head.pos.z+Xs.sd[1]*5.4-look.z)*ws;}}
  R._gaze(tour,arc,look);
  // still under the exit roof: look out of the front (not round the corner
  // into the glass side), already leaning toward the side the walk turns
  if(R._shelterIn&&R._shelterIn(pos.x,pos.z)){look.x=head.pos.x;look.z=head.pos.z;
-  var X=R._xGaze;if(X&&X.dw&&X.side){var e=tour.exitArc,wt=sm(e-2.5,e+0.5,arc);
+  var X=R._xGaze;if(X&&X.dw&&X.side){var e=tour.exitArc,wt=XFIX?sm(e+1.5,e+5,arc):sm(e-2.5,e+0.5,arc);
    look.x+=X.dw[0]*6+X.side[0]*3*wt;look.z+=X.dw[1]*6+X.side[1]*3*wt;}}
  return{pos:pos,look:look};};
 R.exitCam=function(tour,arc,xe,tourPoint){
