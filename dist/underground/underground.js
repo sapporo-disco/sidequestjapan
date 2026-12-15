@@ -9393,6 +9393,152 @@ function ugDotHide(scene,cam,on,head){
  var p=cam.position;
  ugDotHide._dots.forEach(function(e){var q=e.q,near=Math.hypot(q.x-p.x,q.z-p.z)<18||(head&&Math.hypot(q.x-head.x,q.z-head.z)<25);
   if(near&&e.m.visible){e.m.visible=false;e.h=true;}else if(!near&&e.h){e.m.visible=true;e.h=false;}});}
+// Live page exit: the camera waits at eye level below the stairs, then
+// rises out to the oblique street view and went up through the passage
+// ceiling, the stair-shaft cover, light bars and hanging signs
+// (2026-12-16, Odori -> Richmond, アニキ). Hide each overhead part of the
+// passage just before the camera's own move would pass through it, and
+// keep it hidden until the climb is over.
+// Live page: the walk up the exit stairs went through flat ceilings that
+// hang over the stairs (passage ceilings, gate-hall ceilings, light
+// panels). Cut an opening in every such part above the stairs, once per
+// tour, on its own copy of the geometry (2026-12-16).
+function ugStairHoles(scene,tour){
+ if(!tour||tour._holes)return;tour._holes=true;
+ var P=tour.path,L=tour.lens,a0=tour.underLen-3,a1=tour.exitArc+3,seg=[];
+ for(var i=1;i<P.length;i++){if(L[i]<a0||L[i-1]>a1)continue;seg.push([P[i-1],P[i]]);}
+ if(!seg.length)return;
+ function under(x,z){ // lateral distance to the stairs and the walk height there
+  var best=1e9,by=0;seg.forEach(function(sg){var a=sg[0],b=sg[1],dx=b.x-a.x,dz=b.z-a.z,l2=dx*dx+dz*dz||1;
+   var t=Math.max(0,Math.min(1,((x-a.x)*dx+(z-a.z)*dz)/l2)),d=Math.hypot(a.x+dx*t-x,a.z+dz*t-z);
+   if(d<best){best=d;by=a.y+(b.y-a.y)*t;}});return[best,by];}
+ var box=new THREE.Box3(),sb=new THREE.Box3();seg.forEach(function(sg){sb.expandByPoint(sg[0]);sb.expandByPoint(sg[1]);});
+ sb.expandByScalar(4);sb.max.y=3.2;
+ scene.updateMatrixWorld(true);var todo=[];
+ scene.traverse(function(m){if(!m.isMesh||m.isInstancedMesh||!m.geometry||!m.geometry.attributes.position||m.userData.ugShaft)return;
+  if(!m.geometry.boundingBox)m.geometry.computeBoundingBox();
+  box.copy(m.geometry.boundingBox).applyMatrix4(m.matrixWorld);
+  if(box.isEmpty()||box.min.y<DEPTH+1.5||box.max.y>3||!box.intersectsBox(sb))return;todo.push(m);});
+ todo.forEach(function(m){
+  var g=m.geometry.index?m.geometry.toNonIndexed():m.geometry,pos=g.attributes.position,uv=g.attributes.uv;
+  var mw=m.matrixWorld,v=[new THREE.Vector3(),new THREE.Vector3(),new THREE.Vector3()],out=[],ouv=[],cut=false;
+  function emit(a,b,c,ua,ub,uc,depth){ // world points a,b,c; local copies kept beside
+   var cx=(a.w.x+b.w.x+c.w.x)/3,cy=(a.w.y+b.w.y+c.w.y)/3,cz=(a.w.z+b.w.z+c.w.z)/3;
+   var big=Math.max(a.w.distanceTo(b.w),b.w.distanceTo(c.w),c.w.distanceTo(a.w));
+   var near=under(cx,cz);
+   if(big>1.6&&depth<9&&near[0]<big+3){ // split the longest edge
+    var e=[[a,b,c],[b,c,a],[c,a,b]].sort(function(p,q){return q[0].w.distanceTo(q[1].w)-p[0].w.distanceTo(p[1].w);})[0];
+    var mid={l:e[0].l.clone().lerp(e[1].l,0.5),w:e[0].w.clone().lerp(e[1].w,0.5),u:e[0].u&&e[1].u?e[0].u.clone().lerp(e[1].u,0.5):null};
+    emit(e[0],mid,e[2],null,null,null,depth+1);emit(mid,e[1],e[2],null,null,null,depth+1);return;}
+   if(near[0]<2.4&&cy>near[1]+0.5&&cy<near[1]+5){cut=true;return;}
+   [a,b,c].forEach(function(p){out.push(p.l.x,p.l.y,p.l.z);if(uv)ouv.push(p.u?p.u.x:0,p.u?p.u.y:0);});}
+  for(var k=0;k+2<pos.count;k+=3){var q=[];
+   for(var j=0;j<3;j++){var l=new THREE.Vector3().fromBufferAttribute(pos,k+j);
+    q.push({l:l,w:l.clone().applyMatrix4(mw),u:uv?new THREE.Vector2().fromBufferAttribute(uv,k+j):null});}
+   emit(q[0],q[1],q[2],null,null,null,0);}
+  if(!cut)return;
+  var ng=new THREE.BufferGeometry();ng.setAttribute('position',new THREE.Float32BufferAttribute(out,3));
+  if(uv)ng.setAttribute('uv',new THREE.Float32BufferAttribute(ouv,2));ng.computeVertexNormals();
+  m.geometry=ng;});}
+// Both pages: the walking camera brushed pillars, gate machines, gate
+// panels and door frames (inside the 0.35 m near plane, so they were cut
+// open on screen; 2026-12-16 check of all routes). A small part the
+// camera comes within half a metre of is hidden until it is 1.5 m away.
+// Both pages: the walk went straight through a wall or glass screen that
+// stands across it (gate-hall walls, the Pole Town glass, 2026-12-16).
+// Cut a doorway, 3.6 m wide and 2.6 m high, where the walk crosses any
+// part below the street, on that part's own copy of the geometry.
+function ugWalkHoles(scene,tour){
+ if(!tour||tour._doors)return;tour._doors=true;
+ var P=tour.path,L=tour.lens,seg=[];
+ for(var i=1;i<P.length;i++){if(L[i-1]>tour.underLen+1)break;seg.push([P[i-1],P[i]]);}
+ if(!seg.length)return;
+ var cross=[],ray=new THREE.Ray(),hit=new THREE.Vector3(),box=new THREE.Box3(),sb=new THREE.Box3();
+ seg.forEach(function(sg){sb.expandByPoint(sg[0]);sb.expandByPoint(sg[1]);});sb.expandByScalar(3);
+ scene.updateMatrixWorld(true);var todo=[];
+ scene.traverse(function(m){if(!m.isMesh||m.isInstancedMesh||!m.visible||!m.geometry||!m.geometry.attributes.position)return;
+  if(!m.geometry.boundingBox)m.geometry.computeBoundingBox();
+  box.copy(m.geometry.boundingBox).applyMatrix4(m.matrixWorld);
+  if(box.isEmpty()||box.max.y>3.5||!box.intersectsBox(sb))return;
+  if(box.max.y-box.min.y<1.2)return; // floors, ceilings, low kerbs
+  todo.push(m);});
+ todo.forEach(function(m){
+  var g=m.geometry.index?m.geometry.toNonIndexed():m.geometry,pos=g.attributes.position,mw=m.matrixWorld,pts=[],T=[];
+  for(var k=0;k<pos.count;k++)pts.push(new THREE.Vector3().fromBufferAttribute(pos,k).applyMatrix4(mw));
+  var hits=[];
+  seg.forEach(function(sg){var d=sg[1].clone().sub(sg[0]),len=d.length();if(len<1e-3)return;d.divideScalar(len);
+   [1.0,1.8].forEach(function(h){ray.origin.copy(sg[0]).setY(sg[0].y+h);ray.direction.copy(d).setY((sg[1].y-sg[0].y)/len).normalize();
+    for(var k=0;k+2<pts.length;k+=3)if(ray.intersectTriangle(pts[k],pts[k+1],pts[k+2],false,hit)&&hit.distanceTo(ray.origin)<=len+0.01){
+     hits.push({p:hit.clone(),y:sg[0].y});break;}});});
+  if(!hits.length)return;
+  ugCutMesh(m,g,function(c){for(var j=0;j<hits.length;j++){var q=hits[j];
+   if(Math.hypot(c.x-q.p.x,c.z-q.p.z)<1.8&&c.y<q.y+2.6)return 2;
+   if(Math.hypot(c.x-q.p.x,c.z-q.p.z)<6&&c.y<q.y+5)return 1;}return 0;});});}
+// Rebuild m's geometry without the triangles where where(centroid) is 2;
+// split big triangles where it is 1 so the cut has a clean edge.
+function ugCutMesh(m,g,where){
+ var pos=g.attributes.position,uv=g.attributes.uv,mw=m.matrixWorld,out=[],ouv=[],cut=false;
+ function emit(a,b,c,depth){
+  var cen=a.w.clone().add(b.w).add(c.w).divideScalar(3),wv=where(cen);
+  var big=Math.max(a.w.distanceTo(b.w),b.w.distanceTo(c.w),c.w.distanceTo(a.w));
+  if(wv&&big>0.7&&depth<12){
+   var e=[[a,b,c],[b,c,a],[c,a,b]].sort(function(p,q){return q[0].w.distanceTo(q[1].w)-p[0].w.distanceTo(p[1].w);})[0];
+   var mid={l:e[0].l.clone().lerp(e[1].l,0.5),w:e[0].w.clone().lerp(e[1].w,0.5),u:e[0].u?e[0].u.clone().lerp(e[1].u,0.5):null};
+   emit(e[0],mid,e[2],depth+1);emit(mid,e[1],e[2],depth+1);return;}
+  if(wv===2){cut=true;return;}
+  [a,b,c].forEach(function(p){out.push(p.l.x,p.l.y,p.l.z);if(uv)ouv.push(p.u.x,p.u.y);});}
+ for(var k=0;k+2<pos.count;k+=3){var q=[];
+  for(var j=0;j<3;j++){var l=new THREE.Vector3().fromBufferAttribute(pos,k+j);
+   q.push({l:l,w:l.clone().applyMatrix4(mw),u:uv?new THREE.Vector2().fromBufferAttribute(uv,k+j):null});}
+  emit(q[0],q[1],q[2],0);}
+ if(!cut)return false;
+ var ng=new THREE.BufferGeometry();ng.setAttribute('position',new THREE.Float32BufferAttribute(out,3));
+ if(uv)ng.setAttribute('uv',new THREE.Float32BufferAttribute(ouv,2));ng.computeVertexNormals();
+ m.geometry=ng;return true;}
+function ugBumpHide(scene,cam,on,gen){
+ var S=ugBumpHide;
+ if(!on||gen!==S._gen){(S._hid||[]).forEach(function(m){m.visible=true;});S._hid=[];S._c=null;S._gen=gen;if(!on)return;}
+ S._n=(S._n||0)+1;
+ if(!S._c||S._n%45===0){S._c=[];var box=new THREE.Box3();scene.updateMatrixWorld(true);
+  scene.traverse(function(m){if(!m.isMesh||m.isInstancedMesh||!m.geometry||!m.geometry.attributes.position)return;
+   if(!m.geometry.boundingBox)m.geometry.computeBoundingBox();
+   box.copy(m.geometry.boundingBox).applyMatrix4(m.matrixWorld);
+   if(box.isEmpty()||box.max.y>3||box.min.y<DEPTH-3)return;
+   if(Math.max(box.max.x-box.min.x,box.max.z-box.min.z)>4.5)return; // walls, floors, ceilings stay
+   S._c.push({m:m,b:box.clone(),h:S._hid.indexOf(m)>=0});});}
+ var p=cam.position;
+ for(var i=0;i<S._c.length;i++){var c=S._c[i],d=c.b.distanceToPoint(p);
+  if(d<0.5&&c.m.visible){c.m.visible=false;c.h=true;S._hid.push(c.m);}
+  else if(c.h&&d>1.5){c.m.visible=true;c.h=false;var k=S._hid.indexOf(c.m);if(k>=0)S._hid.splice(k,1);}}}
+function ugRiseHide(scene,cam,on,head){
+ var S=ugRiseHide;
+ if(!on){if(S._on){(S._hid||[]).forEach(function(m){m.visible=true;});S._hid=null;S._c=null;S._prev=null;S._on=false;}return;}
+ if(!S._on){S._on=true;S._hid=[];S._prev=cam.position.clone();S._y0=cam.position.y;S._c=[];
+  var box=new THREE.Box3();scene.updateMatrixWorld(true);
+  scene.traverse(function(m){if(!m.isMesh||m.isInstancedMesh||!m.visible||!m.geometry||!m.geometry.attributes.position)return;
+   if(!m.geometry.boundingBox)m.geometry.computeBoundingBox();
+   box.copy(m.geometry.boundingBox).applyMatrix4(m.matrixWorld);
+   // overhead, below the street: not floors, walls or pillars, not buildings
+   if(box.isEmpty()||box.min.y<DEPTH+1.5||box.max.y>3)return;
+   var pos=m.geometry.attributes.position,ix=m.geometry.index,n=ix?ix.count:pos.count;
+   if(n>60000)return;
+   var t=[],v=new THREE.Vector3();
+   for(var k=0;k<n;k++){v.fromBufferAttribute(pos,ix?ix.getX(k):k).applyMatrix4(m.matrixWorld);t.push(v.clone());}
+   S._c.push({m:m,b:box.clone().expandByScalar(1.5),t:t});});
+  return;}
+ var p=S._prev,d=cam.position.clone().sub(p),len=d.length();
+ S._prev=cam.position.clone();
+ function cast(o,dir,far){
+  var ray=new THREE.Ray(o,dir),hit=new THREE.Vector3(),seg=new THREE.Box3().setFromPoints([o,o.clone().addScaledVector(dir,far)]);
+  for(var i=0;i<S._c.length;i++){var c=S._c[i];if(!c.m.visible||!c.b.intersectsBox(seg))continue;
+   for(var k=0;k+2<c.t.length;k+=3){
+    if(ray.intersectTriangle(c.t[k],c.t[k+1],c.t[k+2],false,hit)&&hit.distanceTo(o)<=far){
+     c.m.visible=false;S._hid.push(c.m);break;}}}}
+ if(len>1e-4&&len<20)cast(p,d.divideScalar(len),len+1.2);
+ // once the camera has started up, also what stands between it and the
+ // arrow climbing ahead of it (the stair cover, 2026-12-16)
+ if(head&&cam.position.y>S._y0+0.3){var hd=head.clone().setY(head.y+1).sub(cam.position),hl=hd.length();
+  if(hl>0.1)cast(cam.position.clone(),hd.divideScalar(hl),hl);}}
 function makeArrow(){
  var geo=chevronGeo(),g=new THREE.Group();
  // soft elongated light trail under the dart
@@ -10835,7 +10981,9 @@ function buildGates(grp,routePts){
        brown=sm(0x6b4a32),glass=sm(0xbfd8e6,0.4),step=sm(0xcfc9bc);
    // gate row standing in front of the west wall, facing the passage
    function gateRow(xw,z0,n,label){
-    plane(g,n*1.15+2,3.0,xw-0.25,DEPTH+1.5,z0+n*0.575,paid,Math.PI/2,8);
+    // paid side as a tinted floor, not a wall: the walk from Odori
+    // starts on this side and came out through the wall (2026-12-16)
+    var pf=plane(g,n*1.15+2,3.0,xw-1.75,DEPTH+0.24,z0+n*0.575,paid,0,7);pf.geometry=pf.geometry.clone().rotateX(-Math.PI/2).rotateY(Math.PI/2);
     for(var k=0;k<n;k++){var gz=z0+k*1.15+0.6;
      box(g,1.6,1.0,0.26,xw+0.8,DEPTH+0.5,gz,grey,9);
      box(g,0.3,0.08,0.3,xw+1.5,DEPTH+1.03,gz,sm(k%2?0x3fd27a:0xff5a4a,0.95),10);}
@@ -11011,13 +11159,24 @@ function buildEntrances(grp,routePts){
   // row of glass doors with mullions and push bars, as in the photos
   var dirx=Math.cos(ry),dirz=-Math.sin(ry);
   var n=Math.max(4,Math.round(width/7));
+  // the walk goes through one of the doors: leave that door open and
+  // take out the frames beside it (the walker and camera passed through
+  // a frame at Pole Town, 2026-12-16)
+  function routeD(px,pz){var best=1e9;
+   for(var k=1;k<(routePts||[]).length;k++){var a=routePts[k-1],b=routePts[k];
+    var dx=b[0]-a[0],dz=b[1]-a[1],l2=dx*dx+dz*dz||1,t=Math.max(0,Math.min(1,((px-a[0])*dx+(pz-a[1])*dz)/l2));
+    best=Math.min(best,Math.hypot(a[0]+dx*t-px,a[1]+dz*t-pz));}return best;}
+  var half=width/n/2;
   for(var i=0;i<n;i++){
    var off=(i-(n-1)/2)*(width/n);
    var x=cx+dirx*off,z=cz+dirz*off;
+   var open=routeD(x,z)<half+1.5;
+   if(!open){
    plane(g,width/n-0.5,2.6,x,DEPTH+1.3,z,glassMat,ry,10);
-   box(g,0.16,2.7,0.16,x+dirx*(width/n/2),DEPTH+1.35,z+dirz*(width/n/2),frameMat,10);
    var bar=box(g,width/n-1.6,0.09,0.09,x,DEPTH+1.05,z,frameMat,11);
-   bar.rotation.y=ry;
+   bar.rotation.y=ry;}
+   var mx=x+dirx*half,mz=z+dirz*half;
+   if(routeD(mx,mz)>2.5)box(g,0.16,2.7,0.16,mx,DEPTH+1.35,mz,frameMat,10);
   }
   box(g,width,0.25,0.25,cx,DEPTH+2.72,cz,frameMat,10).rotation.y=ry;
  }
@@ -11404,9 +11563,19 @@ function buildCorridor(dense,segTags){
   var rw=idx.map(function(i){return halfW[i];});
   var floor=offsetRibbon(rp,0,rw.map(function(w){return w*2+0.6;}),DEPTH+0.15,m.floor,0.5);
   floor.renderOrder=8;grp.add(floor);
-  var ceil=offsetRibbon(rp,0,rw.map(function(w){return w*2+1.6;}),
-   idx.map(function(i){return ceilYs[i];}),m.ceil,0.45);
-  ceil.renderOrder=8;grp.add(ceil);
+  // live page: no flat ceiling (or ceiling lights) over the exit stairs,
+  // where the stair-shaft cover rises instead; the arrow climbed through
+  // it in view of the camera (2026-12-16, Odori -> Richmond)
+  var shaftA=(UGR&&UGR.exitPlan)||origN<3?1e9:origN-3,shaftB=origN-1;
+  var cPieces=[[]];idx.forEach(function(i){
+   if(i>shaftA&&i<shaftB){if(cPieces[cPieces.length-1].length)cPieces.push([]);return;}
+   if(i===shaftB&&cPieces[cPieces.length-1].length&&cPieces[cPieces.length-1][cPieces[cPieces.length-1].length-1]===shaftA)cPieces.push([]);
+   cPieces[cPieces.length-1].push(i);});
+  cPieces=cPieces.filter(function(c){return c.length>1;});
+  cPieces.forEach(function(ci){
+   var ceil=offsetRibbon(ci.map(function(i){return pts[i];}),0,ci.map(function(i){return halfW[i]*2+1.6;}),
+    ci.map(function(i){return ceilYs[i];}),m.ceil,0.45);
+   ceil.renderOrder=8;grp.add(ceil);});
   // tactile paving line down one side of the passage
   var tacOffs=m.st.chikaho?[-5.1,5.1]:(m.st.pole?[-3.4,3.4]:null);
   (tacOffs||[null]).forEach(function(to){
@@ -11433,10 +11602,10 @@ function buildCorridor(dense,segTags){
     chunk.push(p);chunkOff.push(off);chunkCeil.push(ws[wj].cy);chunkS.push(ws[wj]);}
    flush();});
   // twin ceiling light strips, following the width
-  (m.st.chikaho?[]:[-0.42,0.42]).forEach(function(f){
-   var strip=offsetRibbon(rp,rw.map(function(w){return w*f;}),0.9,
-    idx.map(function(i){return ceilYs[i]-0.07;}),lightMat);
-   strip.renderOrder=9;grp.add(strip);});
+  (m.st.chikaho?[]:[-0.42,0.42]).forEach(function(f){cPieces.forEach(function(ci){
+   var strip=offsetRibbon(ci.map(function(i){return pts[i];}),ci.map(function(i){return halfW[i]*f;}),0.9,
+    ci.map(function(i){return ceilYs[i]-0.07;}),lightMat);
+   strip.renderOrder=9;grp.add(strip);});});
   for(var j=1;j<idx.length-1;j++){
    var gi2=idx[j],a=pts[idx[j-1]],b=pts[idx[j+1]];
    var dx=b[0]-a[0],dz=b[1]-a[1],ln=Math.hypot(dx,dz)||1,nx=-dz/ln,nz=dx/ln;
@@ -11467,7 +11636,8 @@ function buildCorridor(dense,segTags){
     base.position.set(px+nx*off,DEPTH+0.45,pz+nz*off);base.renderOrder=9;grp.add(base);
     var band=new THREE.Mesh(new THREE.BoxGeometry(1.8,0.35,1.8),pillarBand);
     band.position.set(px+nx*off,Math.min(ceilYs[gi2]-0.6,DEPTH+3.9),pz+nz*off);band.renderOrder=9;grp.add(band);});
-   if(!chk){
+   var inShaft=gi2>shaftA&&gi2<origN; // under the rising stair cover: no bar or hanging sign
+   if(!chk&&!inShaft){
    var bar=new THREE.Mesh(new THREE.BoxGeometry(hw*2-2,0.35,1.1),lightMat);
    bar.position.set(px,ceilYs[gi2]-0.19,pz);bar.rotation.y=ang;bar.renderOrder=9;grp.add(bar);}
    if(m.st.shop&&j%2===0){
@@ -11485,7 +11655,7 @@ function buildCorridor(dense,segTags){
     var per=new THREE.Mesh(new THREE.PlaneGeometry(0.55,1.7),personMat);
     per.position.set(px+nx*ps*(hw-2.2),DEPTH+0.85,pz+nz*ps*(hw-2.2));
     per.rotation.y=ang+(ps>0?Math.PI:0);per.renderOrder=9;grp.add(per);}
-   if(j%4===1||(m.st.shop&&j%2===1)){
+   if(!inShaft&&(j%4===1||(m.st.shop&&j%2===1))){
     var segName=S[run.tag]||run.tag;
     var nearSt=null,nearD=1e18;
     STATIONS.forEach(function(st2){var q=N[st2[0]];
@@ -11519,11 +11689,11 @@ function buildCorridor(dense,segTags){
   var hw2=halfW[n-1];
   var cover=offsetRibbon(tail,0,hw2*2+2.4,
    tail.map(function(q,i){return ceilY+(2.2-ceilY)*(i/(tail.length-1));}),m2.ceil,0.45);
-  cover.renderOrder=8;grp.add(cover);
+  cover.renderOrder=8;cover.userData.ugShaft=true;grp.add(cover);
   [-1,1].forEach(function(sd){
    var w=wallRibbon(tail,sd*(hw2+0.3),DEPTH,
     tail.map(function(q,i){return ceilY+(2.2-ceilY)*(i/(tail.length-1));}),m2.wall);
-   w.renderOrder=8;grp.add(w);});
+   w.renderOrder=8;w.userData.ugShaft=true;grp.add(w);});
  })();
  (function(){ // lit end cap far past the exit: passage continues, no black hole
   var a=pts[pts.length-2],b=pts[pts.length-1];
@@ -11638,8 +11808,16 @@ function buildOdoriDome(grp,pts){
  glow2.rotation.x=Math.PI/2;glow2.scale.set(1,0.78,1);
  glow2.position.set(od[0],DEPTH+7.35,od[1]);glow2.renderOrder=10;g.add(glow2);
  var colM=M(0xe9e4d8,0.95),baseM=M(0x4a4d52,0.95);
+ // the walk and the camera coming in behind the start brushed one column
+ // (camera 0.39 m off it at Odori start, 2026-12-16): leave out a column
+ // standing on that line
+ var track=pts&&pts.length>1?[[pts[0][0]-(pts[1][0]-pts[0][0])/(Math.hypot(pts[1][0]-pts[0][0],pts[1][1]-pts[0][1])||1)*34,
+  pts[0][1]-(pts[1][1]-pts[0][1])/(Math.hypot(pts[1][0]-pts[0][0],pts[1][1]-pts[0][1])||1)*34]].concat(pts):[];
+ function onTrack(x,z){for(var k=1;k<track.length;k++){var A=track[k-1],B=track[k],dx=B[0]-A[0],dz=B[1]-A[1],l2=dx*dx+dz*dz||1;
+  var t=Math.max(0,Math.min(1,((x-A[0])*dx+(z-A[1])*dz)/l2));if(Math.hypot(A[0]+dx*t-x,A[1]+dz*t-z)<2.2)return true;}return false;}
  for(var i=0;i<8;i++){var a=i*Math.PI/4+Math.PI/8;
   var cx=od[0]+Math.cos(a)*20,cz=od[1]+Math.sin(a)*15.6;
+  if(onTrack(cx,cz))continue;
   var col=new THREE.Mesh(new THREE.CylinderGeometry(0.55,0.55,5.6,14),colM);
   col.position.set(cx,DEPTH+2.8,cz);col.renderOrder=9;g.add(col);
   var bs=new THREE.Mesh(new THREE.CylinderGeometry(0.72,0.72,0.5,14),baseM);
@@ -13459,6 +13637,10 @@ function animate(){
  ugLowHide(scene,!!(tour&&(UGR?tour.ugrCamLow:(camera.position.y<0.2||tourPoint(tour.arc||0).pos.y<-0.05))&&(tour.phase==='exit'||tour.phase==='surface')),surfaceHidden);
  if(UGR&&UGR.inBldHide)UGR.inBldHide(scene,tour,camera,!!(tour&&tour.ugrExit&&(tour.phase==='exit'||tour.phase==='surface')));
  if(UGR&&UGR.uiFocus)UGR.uiFocus(tour);
+ if(tour&&(tour.phase==='approach'||tour.phase==='follow'))ugWalkHoles(scene,tour);
+ ugBumpHide(scene,camera,!!(tour&&(tour.phase==='approach'||tour.phase==='follow'||tour.phase==='exit')),tour);
+ if(tour&&!UGR&&(tour.phase==='follow'||tour.phase==='exit'))ugStairHoles(scene,tour);
+ ugRiseHide(scene,camera,!!(tour&&!UGR&&(tour.phase==='exit'||tour.phase==='surface')),tour&&tourPoint(tour.arc||0).pos);
  ugDotHide(scene,camera,!!(tour&&(tour.phase==='exit'||tour.phase==='surface')),tour&&tourPoint(tour.arc||0).pos);
  if(routeLine)routeLine.material.depthTest=indoorTour;
  if(routeHalo)routeHalo.material.depthTest=indoorTour;
