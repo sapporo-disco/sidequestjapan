@@ -116,12 +116,15 @@ async function checkRoute(file,rt){
  // per chunk and merge). A NEW hit on any route fails.
  const KF=path.join(__dirname,'check_tour_screen_known.json'),pk=process.env.LIVE?'live':'trial';
  const known=fs.existsSync(KF)?JSON.parse(fs.readFileSync(KF,'utf8')):{};known.live=known.live||{};known.trial=known.trial||{};
- const norm=k=>k.replace(/\(\d+\)/g,'').replace(/@\d+/g,'@').replace(/\s+/g,' ').trim();
+ // Key on the innermost frame's bare name only: line numbers move with every
+ // edit (and are negative on the trial page), and Node versions name outer
+ // frames differently (R.drawExit vs @, Object.offsetRibbon vs offsetRibbon).
+ const norm=k=>{const cam=/\[camera\]/.test(k);const f=k.split(' < ')[0].replace(/\[camera\]/,'').replace(/\(-?\d+\)/g,'').replace(/@-?\d+/g,'@').trim().split('.').pop();return f+(cam?' [camera]':'');};
  for(const rt of routes){let res;try{res=await checkRoute(file,rt);}catch(e){res={hits:new Map([['error '+e.message,{n:1,ex:'',body:true}]])};}
   if(res.skip){console.log('-',rt,res.skip);continue;}
   let list=[...res.hits.entries()].filter(([k])=>!(KNOWN[rt]&&KNOWN[rt].test(k))).sort((a,b)=>b[1].n-a[1].n);
   if(process.env.WRITE_KNOWN){const ks=[...new Set(list.filter(([k])=>!/^error/.test(k)).map(([k])=>norm(k)))].sort();if(ks.length)known[pk][rt]=ks;else delete known[pk][rt];}
-  const was=list.length;list=list.filter(([k])=>!(known[pk][rt]||[]).includes(norm(k)));
+  const was=list.length;const kn=new Set((known[pk][rt]||[]).map(norm));list=list.filter(([k])=>!kn.has(norm(k)));
   if(was>list.length)nKnown++;
   if(list.length)fail++;
   console.log(list.length?'NG':'ok',rt,list.map(([k,h])=>k+' ('+h.n+' frames, first '+h.ex+')').join('; '));}
