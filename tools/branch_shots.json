@@ -1,6 +1,6 @@
 [
 {"name":"day-oblique-before.png","url":"/ja/underground-real/?fxTime=11&pol=1.12&dist=650&tx=100&tz=-330&city=0","waitMs":16000},
-{"name":"day-oblique-after.png","url":"/ja/underground-real/?fxTime=11&pol=1.12&dist=650&tx=100&tz=-330","waitMs":16000},
+{"name":"day-oblique-after.png","url":"/ja/underground-real/?fxTime=11&pol=1.12&dist=650&tx=100&tz=-330&cityLog=1","waitMs":16000},
 {"name":"day-overview-before.png","url":"/ja/underground-real/?fxTime=11&city=0","waitMs":16000},
 {"name":"day-overview-after.png","url":"/ja/underground-real/?fxTime=11","waitMs":16000},
 {"name":"eve-oblique-before.png","url":"/ja/underground-real/?fxTime=15.5&pol=1.12&dist=650&tx=100&tz=-330&city=0","waitMs":16000},

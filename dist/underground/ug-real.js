@@ -1588,8 +1588,9 @@ var CITY_FRAG=[
  ' vec3 base=clamp((vC-0.55)*1.55+0.60,0.05,1.0);',
  ' float bid=hash(vC.xy*97.13+vec2(vC.z*13.7,vC.x*3.1));',          // one id per building (its colour)
  ' float dif=max(dot(n,uSun),0.0);',
- ' vec3 amb=mix(uHemiG,uHemiS,n.y*0.5+0.5);',
- ' vec3 light=amb*0.62+uSunCol*dif*1.35;',
+ ' vec3 amb0=mix(uHemiG,uHemiS,n.y*0.5+0.5);',
+ ' vec3 amb=amb0*vec3(0.92,0.97,1.08);',
+ ' vec3 light=amb*0.58+uSunCol*vec3(1.0,0.90,0.76)*dif*1.75;',
  ' vec3 col;',
  ' if(uRoof>0.5){',
  '  float rp=hash(floor(vW.xz/7.0));',
@@ -1597,7 +1598,7 @@ var CITY_FRAG=[
  '  vec3 snow=mix(vec3(0.84,0.88,0.94),vec3(0.94,0.95,0.98),rp);',
  '  col=mix(roof,snow,0.66);',
  '  if(rp>0.93)col*=0.55;',
- '  col*=light;',
+ '  col*=light+0.30;',
  ' }else{',
  '  vec2 tang=normalize(vec2(-n.z,n.x)+vec2(0.0001));',
  '  float u=dot(vW.xz,tang);',
@@ -1608,7 +1609,7 @@ var CITY_FRAG=[
  '  float fy=vW.y/floorH,fx=u/colW;',
  '  vec2 cell=vec2(floor(fx),floor(fy));vec2 f=fract(vec2(fx,fy));',
  '  float px=max(fwidth(fx),fwidth(fy));',
- '  float det=(1.0-smoothstep(0.22,0.55,px))*(1.0-smoothstep(1300.0,2600.0,vDepth))*uDetail;', // far / tiny: average, no shimmer
+ '  float det=(1.0-smoothstep(0.50,1.10,px))*(1.0-smoothstep(1700.0,3000.0,vDepth))*uDetail;', // far / tiny: average, no shimmer
  '  vec3 wall=base;',
  '  if(t>=0.30&&t<0.65)wall=mix(base,vec3(0.74,0.70,0.64),0.25);',       // tile / concrete
  '  wall*=0.93+0.07*hash(vec2(floor(u*1.7),bid));',                     // weathering streaks
@@ -1617,7 +1618,7 @@ var CITY_FRAG=[
  '  float fres=0.06+0.94*pow(1.0-max(dot(n,V),0.0),4.0);',
  '  float spec=pow(max(dot(R,uSun),0.0),70.0);',
  '  vec3 tint=t<0.30?mix(vec3(0.08,0.14,0.17),vec3(0.12,0.18,0.24),fract(bid*11.0)):vec3(0.07,0.09,0.11);',
- '  vec3 glass=tint*(amb*0.9+0.15)+sky(R)*fres*(t<0.30?0.95:0.70)*(1.0-0.55*uNight)+uSunCol*spec*1.6;',
+ '  vec3 glass=tint*(amb*0.9+0.15)+sky(R)*(0.30+0.70*fres)*(t<0.30?1.0:0.75)*(1.0-0.55*uNight)+uSunCol*spec*1.6;',
  '  float h=hash(cell+vec2(floor(plane*0.37),floor(plane*0.11)));',
  '  float litP=mix(0.02,0.34,uNight);',
  '  vec3 lit=mix(vec3(1.0,0.80,0.55),vec3(1.0,0.92,0.78),fract(h*7.0))*(0.75+0.4*h);',
@@ -1652,8 +1653,8 @@ var CITY_FRAG=[
  '   vec3 shopN=sh<0.75?vec3(0.98,0.86,0.66):vec3(0.62,0.72,0.84);',
  '   col=mix(col,mix(shopD,shopN,uNight),sf*0.9);}',
  ' }',
- ' col=1.0-exp(-col*1.35);',                                             // soft tone curve: bright sun without burning
- ' float hz=(1.0-exp(-max(0.0,vDepth-180.0)/uHazeD))*uHaze;',            // aerial haze into the sky colour
+ ' vec3 hi=max(col-0.78,0.0);col=min(col,vec3(0.78))+0.22*(1.0-exp(-hi*4.5));',                                             // soft tone curve: bright sun without burning
+ ' float hz=(1.0-exp(-max(0.0,vDepth-420.0)/uHazeD))*uHaze;',            // aerial haze into the sky colour
  ' hz*=1.0-0.25*smoothstep(30.0,160.0,vW.y);',
  ' col=mix(col,uFogCol,hz);',
  ' col=mix(col,uFogCol,smoothstep(uFogNear,uFogFar,vDepth));',
@@ -1703,7 +1704,7 @@ function shadowMesh(scene){
  var m=new THREE.Mesh(new THREE.PlaneGeometry(SH.W,SH.H),new THREE.MeshBasicMaterial({
   color:0x1d2a44,alphaMap:SH.tex,transparent:true,opacity:0,depthWrite:false,
   polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-2}));
- m.rotation.x=-Math.PI/2;m.position.set(SH.X0+SH.W/2,0.62,SH.Z0+SH.H/2);m.renderOrder=4;
+ m.rotation.x=-Math.PI/2;m.position.set(SH.X0+SH.W/2,0.62,SH.Z0+SH.H/2);m.renderOrder=5; // after the asphalt (4): shadows fall on the roads too
  scene.add(m);SH.mesh=m;return m;}
 
 // once per frame, after the time-of-day light is set (underground.js)
@@ -1717,14 +1718,14 @@ R.bldTick=function(e){
  U.uHemiG.value.copy(e.hemi.groundColor).multiplyScalar(e.hemi.intensity).lerp(new THREE.Color(0xd8e2ee).multiplyScalar(e.hemi.intensity*0.55),0.5); // snow bounces light up
  U.uFogCol.value.copy(e.fog.color);
  U.uNight.value=Math.max(0,1-day*1.6);
- U.uHaze.value=(0.55+0.25*day)*(1-cf);U.uHazeD.value=2600-500*day;
+ U.uHaze.value=(0.55+0.2*day)*(1-cf);U.uHazeD.value=3000-400*day;
  // the rest of the scene hazes in the same distance
  e.fog.near=Math.min(e.fog.near,700+1500*cf);e.fog.far=Math.min(e.fog.far,4800+800*cf);
  // ground shadows
  var blds=e.blds&&e.blds();if(!blds||!blds.length)return;
  var sunOn=e.light?Math.max(0,Math.min(1,(e.sun.intensity-0.15)/0.45)):0;
  var key=(Math.round(h*4)/4)+'|'+blds.length;
- if(sunOn>0&&key!==SH.key){SH.key=key;shadowDraw(blds,sunDirAt(h));}
+ if(sunOn>0&&key!==SH.key){SH.key=key;shadowDraw(blds,sunDirAt(h));if(qp.get('cityLog'))console.warn('[city] shadows '+blds.length+' sun '+sunOn.toFixed(2));}
  if(!SH.tex)return;var m=shadowMesh(e.scene),g=e.ground;
  m.visible=!!(g&&g.visible)&&sunOn>0.01;
  m.material.opacity=0.55*sunOn*(1-cf)*Math.min(1,(g?g.material.opacity:0)/0.82);};
