@@ -93,5 +93,7 @@
  "sign|texPlane<akarenga|Plane": 2,
  "sign|signPlane<whiteIllumination|Plane": 2,
  "sign|signPlane<koban|Plane": 4,
- "sign|signPlane<buildTram|Plane": 8
+ "sign|signPlane<buildTram|Plane": 8,
+ "river|soseiRiver<strip<soseiRiver|": 268,
+ "river|kamokamoRiver<ribbon<strip|": 104
 }
