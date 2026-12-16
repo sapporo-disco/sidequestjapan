@@ -1,6 +1,6 @@
 # 3D 区画写真（自動撮影）
 
-撮影 2026/12/17 1:03:42 JST・commit c119484
+撮影 2026/12/17 3:25:22 JST・commit 3069e20
 
 丸の色 = tools/check_world.js が実際の地図データ（PLATEAU・OSM）とズレていると判定した物：赤 道路上、橙 建物が道路にはみ出し、紫 下に実際の建物がない、黄 通りに対して斜め、茶 実際の屋根より高すぎ、緑 公園・広場が道路をふさぐ、水色 広場・校庭が建物の上、ピンク 看板が建物から離れている、青 川が水面の外。
 全体で 道路上 2742 件・看板 155 件・川 0 件・はみ出し 4 件・建物なし 24 件・斜め 22 件・高すぎ 13 件・道路ふさぎ 29 件・建物の上の広場 34 件。
@@ -173,7 +173,7 @@
 
 ### 北2条〜北1条・駅前通（x 0, z -450）ズレ 78
 
-<img src="live_-450_0_top.png" width="420"> <img src="live_-450_0_map.png" width="420"> <img src="live_-450_0_ob.png" width="420"> <img src="live_-450_0_ob_diff.png" width="420">
+<img src="live_-450_0_top.png" width="420"> <img src="live_-450_0_map.png" width="420"> <img src="live_-450_0_ob.png" width="420">
 
 - 道路上 ekimaeDori<landmarks|Box (-84,-640)
 - 道路上 signPlane<wallText|Plane (-88.1,-639.2)
@@ -245,7 +245,7 @@
 
 ### 大通・駅前通（x 0, z -150）ズレ 76
 
-<img src="live_-150_0_top.png" width="420"> <img src="live_-150_0_map.png" width="420"> <img src="live_-150_0_ob.png" width="420"> <img src="live_-150_0_top_diff.png" width="420"> <img src="live_-150_0_ob_diff.png" width="420">
+<img src="live_-150_0_top.png" width="420"> <img src="live_-150_0_map.png" width="420"> <img src="live_-150_0_ob.png" width="420">
 
 - 実際の屋根より高すぎ maruiImai<landmarks|Box (222.3,-80.9)
 - 道路上 texPlane<fourPla|Plane (8.7,15.1)
@@ -263,7 +263,7 @@
 
 ### 大通・東（x 300, z -150）ズレ 210
 
-<img src="live_-150_300_top.png" width="420"> <img src="live_-150_300_map.png" width="420"> <img src="live_-150_300_ob.png" width="420"> <img src="live_-150_300_top_diff.png" width="420"> <img src="live_-150_300_ob_diff.png" width="420">
+<img src="live_-150_300_top.png" width="420"> <img src="live_-150_300_map.png" width="420"> <img src="live_-150_300_ob.png" width="420">
 
 - 実際の屋根より高すぎ maruiImai<landmarks|Box (222.3,-80.9)
 - 建物が道路にはみ出し busTerminal<landmarks|Box (502,-272.4)
@@ -316,7 +316,7 @@
 
 ### 狸小路・駅前通（x 0, z 150）ズレ 55
 
-<img src="live_150_0_top.png" width="420"> <img src="live_150_0_map.png" width="420"> <img src="live_150_0_ob.png" width="420"> <img src="live_150_0_ob_diff.png" width="420">
+<img src="live_150_0_top.png" width="420"> <img src="live_150_0_map.png" width="420"> <img src="live_150_0_ob.png" width="420">
 
 - 広場・校庭が建物の上 cocono<landmarks|Plane (47.3,407.7)
 - 公園・広場が道路をふさぐ susukinoNorth<landmarks|Plane (86.3,337.7)
@@ -438,7 +438,7 @@
 - 道路上 winterTree<soseiRiver|Cylinder (495.6,279.7)
 - …ほか
 
-### すすきの南・西（x -300, z 750）ズレ 2
+### すすきの南・西（x -300, z 750）ズレ 0
 
 <img src="live_750_-300_top.png" width="420"> <img src="live_750_-300_map.png" width="420"> <img src="live_750_-300_ob.png" width="420">
 
