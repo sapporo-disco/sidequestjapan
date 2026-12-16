@@ -1689,7 +1689,7 @@ function hudDrawMap(pos,hx,hz){
  g.moveTo(R,R-9*hudDpr);g.lineTo(R+6*hudDpr,R+6*hudDpr);g.lineTo(R,R+2*hudDpr);g.lineTo(R-6*hudDpr,R+6*hudDpr);g.closePath();
  g.stroke();g.fill();g.restore();}
 function updateTourHud(){
- if(!tour||tour.skip||!tour.path||tour.phase==='arrival'||tour.phase==='overview'||tourFadeOp>0.5){hudHide();return;}
+ if(!tour||tour.skip||!tour.path||tour.phase==='arrival'||tour.phase==='overview'||tourFadeOp>0.5||(tour.phase==='surface'&&tour.exitArc-tour.underLen<1)){hudHide();return;}
  var arc=tour.arc||0,i,k=null;
  for(i=1;i<tour.lens.length;i++)if(tour.lens[i]>=arc)break;
  if(tour.areaKeys)k=tour.areaKeys[Math.min(i,tour.areaKeys.length-1)];
