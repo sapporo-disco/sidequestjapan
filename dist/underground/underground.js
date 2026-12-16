@@ -2209,7 +2209,12 @@ function buildingMaterial0(isRoof){
    '  vec2 tang=normalize(vec2(-n.z,n.x)+vec2(0.0001));',
    '  float u=dot(vW.xz,tang);',
    '  float plane=dot(vW.xz,normalize(n.xz+vec2(0.0001)));',
-   '  float floorH=3.6,colW=4.3;',
+   '  float bh=hash(vec2(floor(plane*0.37),floor(plane*0.11)));',
+   '  float sta=step(vW.z,-450.0);', // Sapporo Sta. district facades (v193)
+   '  float odo=step(-450.0,vW.z)*step(vW.z,150.0);', // Odori facades (v193)
+   '  float sus=step(150.0,vW.z)*step(vW.z,750.0);', // Susukino facades (v193)
+   '  float nak=step(750.0,vW.z);', // Nakajima Park facades (v193)
+   '  float floorH=mix(3.6,3.3+0.7*bh,max(sta,odo)),colW=mix(4.3,3.6+1.8*bh,max(sta,odo));',
    '  float fy=vW.y/floorH,fx=u/colW;',
    '  vec2 cell=vec2(floor(fx),floor(fy));',
    '  vec2 f=vec2(fract(fx),fract(fy));',
@@ -2217,7 +2222,10 @@ function buildingMaterial0(isRoof){
    '  col*=0.82+0.18*slab;',
    '  float pil=smoothstep(0.0,0.05,fract(u/10.2))*smoothstep(1.0,0.95,fract(u/10.2));',
    '  col*=0.90+0.10*pil;',
-   '  float win=step(0.22,f.x)*step(f.x,0.80)*step(0.30,f.y)*step(f.y,0.86);',
+   '  float wx0=mix(0.22,0.10+0.18*bh,max(sta,odo)),wx1=mix(0.80,0.90-0.14*bh,max(sta,odo));',
+   '  float wy0=mix(0.30,0.16+0.16*bh,max(sta,odo)),wy1=mix(0.86,0.92-0.08*bh,max(sta,odo));',
+   '  float win=step(wx0,f.x)*step(f.x,wx1)*step(wy0,f.y)*step(f.y,wy1);',
+   '  float mull=step(abs(f.x-0.5),0.018)*win;',
    '  float h=hash(cell+vec2(floor(plane*0.37),floor(plane*0.11)));',
    '  vec3 glass=mix(vec3(0.16,0.22,0.30),vec3(0.42,0.52,0.62),f.y);',
    '  vec3 lit=mix(vec3(0.98,0.82,0.58),vec3(1.0,0.90,0.72),h);',
@@ -2226,11 +2234,36 @@ function buildingMaterial0(isRoof){
    '  col=mix(col,vec3(0.08,0.09,0.11),frame*(1.0-win)*0.8);',
    '  float wfade=1.0-smoothstep(900.0,2100.0,vDepth)*0.55;',
    '  col=mix(col,winCol,win*wfade*uDetail);',
+   '  col=mix(col,vec3(0.10,0.12,0.15),mull*max(sta,odo)*0.85);', // window mullions, station glass
+   '  float grain=hash(floor(vec2(u*2.2,vW.y*2.2)));',
+   '  col*=1.0+max(sta,odo)*(grain-0.5)*0.07;', // stone/tile grain
+   '  float tile=step(fract(vW.y/0.9),0.045)+step(fract(u/1.8),0.03);',
+   '  col*=1.0-max(sta,odo)*clamp(tile,0.0,1.0)*0.10;',
    '  if(vW.y<4.6){',
    '   float shop=step(0.08,fract(u/6.8))*step(fract(u/6.8),0.92)*step(0.25,vW.y/4.6);',
    '   float sh=hash(vec2(floor(u/6.8),floor(plane*0.37)));',
    '   vec3 shopCol=sh<0.75?vec3(0.98,0.86,0.66):vec3(0.58,0.68,0.80);',
    '   col=mix(col,shopCol,shop*0.9);}',
+   '  if(sta>0.5&&vW.y>=4.6&&vW.y<6.1){', // muted sign band over station shopfronts
+   '   float sb=hash(vec2(floor(u/9.0),floor(plane*0.37)));',
+   '   vec3 band=mix(vec3(0.16,0.20,0.26),vec3(0.42,0.36,0.28),step(0.6,sb));',
+   '   col=mix(col,band,0.92);}',
+   '  if(odo>0.5&&vW.y>=4.6&&vW.y<6.4){', // Odori dept-store sign band
+   '   float sb2=hash(vec2(floor(u/11.0),floor(plane*0.37)));',
+   '   vec3 band2=mix(vec3(0.30,0.24,0.18),vec3(0.55,0.16,0.14),step(0.72,sb2));',
+   '   col=mix(col,band2,0.92);}',
+   '  if(sus>0.5&&vW.y>=4.6&&vW.y<9.2){', // Susukino tenant sign bands (no text)
+   '   float sb3=hash(vec2(floor(u/7.0),floor(plane*0.37)+floor(vW.y/4.6)));',
+   '   vec3 neon=sb3<0.25?vec3(0.85,0.16,0.22):sb3<0.5?vec3(0.10,0.35,0.75):sb3<0.75?vec3(0.95,0.72,0.12):vec3(0.12,0.55,0.45);',
+   '   float slit=step(0.12,fract(u/7.0))*step(fract(u/7.0),0.88);',
+   '   col=mix(col,neon,slit*0.88);}',
+   '  float balc=step(0.68,bh)*sus*step(0.78,f.y)*step(f.y,0.97)*step(9.2,vW.y);',
+   '  col=mix(col,col*0.62,balc*0.8);', // balcony slabs
+   '  float balc2=step(0.45,bh)*nak*step(0.74,f.y)*step(f.y,0.97)*step(4.6,vW.y);',
+   '  col=mix(col,col*0.66,balc2*0.85);', // residential balconies
+   '  if(nak>0.5&&vW.y<4.6){', // quiet entrance, no shopfront glow
+   '   float door=step(0.42,fract(u/12.0))*step(fract(u/12.0),0.58);',
+   '   col=mix(col*0.82,vec3(0.55,0.62,0.70),door*0.7);}',
    ' }',
    ' float fogF=smoothstep(uFogNear,uFogFar,vDepth);',
    ' col=mix(col,vec3(0.078,0.11,0.19),fogF*0.85);',
