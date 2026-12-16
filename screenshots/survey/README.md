@@ -1,8 +1,8 @@
 # 3D 区画写真（自動撮影）
 
-撮影 2026/12/16 16:16:16 JST・commit 447e8c5
+撮影 2026/12/16 16:27:13 JST・commit fbba419
 
-赤丸 = 道路の上にある物、ピンク丸 = 建物から4m以上離れた看板（tools/check_world.js の判定。全体で 道路上 3228 件・看板 147 件）。
+赤丸 = 道路の上にある物、ピンク丸 = 建物から4m以上離れた看板、青丸 = 実際の水面から8m以上外れた川（tools/check_world.js の判定。全体で 道路上 2745 件・看板 147 件・川 0 件）。
 「差分」= 前回の撮影から変わった所を赤く塗った画像（0.5%以上変わった区画だけ）。真上の写真は上が北。
 
 ## 本番 /ja/underground/
@@ -29,36 +29,36 @@
 
 <img src="live_-1050_0_top.png" width="420"> <img src="live_-1050_0_ob.png" width="420">
 
-- 道路上 river|soseiRiver<strip<soseiRiver| (233.2,-1063.4)
-- 道路上 river|soseiRiver<strip<soseiRiver| (244.2,-1001.8)
-- 道路上 river|soseiRiver<strip<soseiRiver| (255.2,-940.3)
-- 道路上 river|soseiRiver<strip<soseiRiver| (239.9,-1064.6)
-- 道路上 river|soseiRiver<strip<soseiRiver| (250.9,-1003)
-- 道路上 river|soseiRiver<strip<soseiRiver| (244,-1065.3)
-- 道路上 river|soseiRiver<strip<soseiRiver| (255,-1003.8)
 - 道路上 texPlane<himawari|Plane (17.7,-875.7)
 - 道路上 texPlane<tokyu|Plane (118.7,-895.4)
 - 道路上 northPlaza<landmarks|Box (-55.9,-1187.2)
 - 道路上 signPlane<northPlaza|Plane (-57.8,-1219.4)
 - 道路上 northPlaza<landmarks|Sphere (-168.8,-1160.1)
+- 道路上 koban<landmarks|Plane (-171.9,-857)
+- 道路上 koban<landmarks|Sphere (-163.5,-856)
+- 道路上 winterTree<soseiRiver|Cylinder (246,-1068)
+- 道路上 winterTree<soseiRiver|Cylinder (249.1,-1050.8)
+- 道路上 winterTree<soseiRiver|Cylinder (252.2,-1033.6)
+- 道路上 winterTree<soseiRiver|Cylinder (255.2,-1016.3)
+- 道路上 winterTree<soseiRiver|Cylinder (258.3,-999.1)
 - …ほか
 
-### 札幌駅北口・東（x 300, z -1050）赤丸 65
+### 札幌駅北口・東（x 300, z -1050）赤丸 39
 
-<img src="live_-1050_300_top.png" width="420"> <img src="live_-1050_300_ob.png" width="420">
+<img src="live_-1050_300_top.png" width="420"> <img src="live_-1050_300_ob.png" width="420"> <img src="live_-1050_300_top_diff.png" width="420"> <img src="live_-1050_300_ob_diff.png" width="420">
 
-- 道路上 river|soseiRiver<strip<soseiRiver| (284.8,-1072.6)
-- 道路上 river|soseiRiver<strip<soseiRiver| (295.8,-1011.2)
-- 道路上 river|soseiRiver<strip<soseiRiver| (306.8,-949.7)
-- 道路上 river|soseiRiver<strip<soseiRiver| (318.3,-888.2)
-- 道路上 river|soseiRiver<strip<soseiRiver| (329.8,-826.8)
-- 道路上 river|soseiRiver<strip<soseiRiver| (278.1,-1071.4)
-- 道路上 river|soseiRiver<strip<soseiRiver| (289.1,-1010)
-- 道路上 river|soseiRiver<strip<soseiRiver| (300.1,-948.5)
-- 道路上 river|soseiRiver<strip<soseiRiver| (311.6,-887)
-- 道路上 river|soseiRiver<strip<soseiRiver| (323.1,-825.5)
-- 道路上 river|soseiRiver<strip<soseiRiver| (274,-1070.7)
-- 道路上 river|soseiRiver<strip<soseiRiver| (296,-947.7)
+- 道路上 texPlane<tokyu|Plane (118.7,-895.4)
+- 道路上 winterTree<soseiRiver|Cylinder (246,-1068)
+- 道路上 winterTree<soseiRiver|Cylinder (272,-1068)
+- 道路上 winterTree<soseiRiver|Cylinder (249.1,-1050.8)
+- 道路上 winterTree<soseiRiver|Cylinder (275.1,-1050.8)
+- 道路上 winterTree<soseiRiver|Cylinder (252.2,-1033.6)
+- 道路上 winterTree<soseiRiver|Cylinder (278.2,-1033.6)
+- 道路上 winterTree<soseiRiver|Cylinder (255.2,-1016.3)
+- 道路上 winterTree<soseiRiver|Cylinder (281.2,-1016.3)
+- 道路上 winterTree<soseiRiver|Cylinder (258.3,-999.1)
+- 道路上 winterTree<soseiRiver|Cylinder (284.3,-999.1)
+- 道路上 winterTree<soseiRiver|Cylinder (261.4,-981.9)
 - …ほか
 
 ### 札幌駅北口・創成川東（x 600, z -1050）赤丸 9
@@ -100,10 +100,6 @@
 
 <img src="live_-750_0_top.png" width="420"> <img src="live_-750_0_ob.png" width="420">
 
-- 道路上 river|soseiRiver<strip<soseiRiver| (244.2,-1001.8)
-- 道路上 river|soseiRiver<strip<soseiRiver| (255.2,-940.3)
-- 道路上 river|soseiRiver<strip<soseiRiver| (250.9,-1003)
-- 道路上 river|soseiRiver<strip<soseiRiver| (255,-1003.8)
 - 道路上 texPlane<himawari|Plane (17.7,-875.7)
 - 道路上 texPlane<tokyu|Plane (118.7,-895.4)
 - 道路上 ekimaeDori<landmarks|Box (-84,-640)
@@ -112,42 +108,46 @@
 - 道路上 koban<landmarks|Sphere (-163.5,-856)
 - 道路上 winterTree<soseiRiver|Cylinder (258.3,-999.1)
 - 道路上 winterTree<akarenga|Cylinder (-250,-693)
+- 道路上 winterTree<akarenga|Cylinder (-225,-685)
+- 道路上 winterTree<akarenga|Cylinder (-223,-672)
+- 道路上 winterTree<akarenga|Cylinder (-216,-635)
+- 道路上 winterTree<akarenga|Cylinder (-214,-627)
 - …ほか
 
-### 札幌駅南口・東（x 300, z -750）赤丸 111
+### 札幌駅南口・東（x 300, z -750）赤丸 73
 
-<img src="live_-750_300_top.png" width="420"> <img src="live_-750_300_ob.png" width="420">
+<img src="live_-750_300_top.png" width="420"> <img src="live_-750_300_ob.png" width="420"> <img src="live_-750_300_top_diff.png" width="420"> <img src="live_-750_300_ob_diff.png" width="420">
 
-- 道路上 river|soseiRiver<strip<soseiRiver| (306.8,-949.7)
-- 道路上 river|soseiRiver<strip<soseiRiver| (318.3,-888.2)
-- 道路上 river|soseiRiver<strip<soseiRiver| (329.8,-826.8)
-- 道路上 river|soseiRiver<strip<soseiRiver| (344.8,-745.3)
-- 道路上 river|soseiRiver<strip<soseiRiver| (359.7,-663.8)
-- 道路上 river|soseiRiver<strip<soseiRiver| (370.2,-609.9)
-- 道路上 river|soseiRiver<strip<soseiRiver| (380.7,-556)
-- 道路上 river|soseiRiver<strip<soseiRiver| (382.7,-545.9)
-- 道路上 river|soseiRiver<strip<soseiRiver| (384.8,-535.7)
-- 道路上 river|soseiRiver<strip<soseiRiver| (300.1,-948.5)
-- 道路上 river|soseiRiver<strip<soseiRiver| (311.6,-887)
-- 道路上 river|soseiRiver<strip<soseiRiver| (323.1,-825.5)
+- 道路上 texPlane<tokyu|Plane (118.7,-895.4)
+- 道路上 winterTree<soseiRiver|Cylinder (258.3,-999.1)
+- 道路上 winterTree<soseiRiver|Cylinder (284.3,-999.1)
+- 道路上 winterTree<soseiRiver|Cylinder (261.4,-981.9)
+- 道路上 winterTree<soseiRiver|Cylinder (287.4,-981.9)
+- 道路上 winterTree<soseiRiver|Cylinder (264.5,-964.7)
+- 道路上 winterTree<soseiRiver|Cylinder (290.5,-964.7)
+- 道路上 winterTree<soseiRiver|Cylinder (267.6,-947.5)
+- 道路上 winterTree<soseiRiver|Cylinder (293.6,-947.5)
+- 道路上 winterTree<soseiRiver|Cylinder (268,-945)
+- 道路上 winterTree<soseiRiver|Cylinder (294,-945)
+- 道路上 winterTree<soseiRiver|Cylinder (271.2,-927.8)
 - …ほか
 
 ### 札幌駅南口・創成川東（x 600, z -750）赤丸 19
 
 <img src="live_-750_600_top.png" width="420"> <img src="live_-750_600_ob.png" width="420">
 
-- 道路上 river|soseiRiver<strip<soseiRiver| (344.8,-745.3)
-- 道路上 river|soseiRiver<strip<soseiRiver| (359.7,-663.8)
-- 道路上 river|soseiRiver<strip<soseiRiver| (370.2,-609.9)
-- 道路上 river|soseiRiver<strip<soseiRiver| (380.7,-556)
-- 道路上 river|soseiRiver<strip<soseiRiver| (382.7,-545.9)
-- 道路上 river|soseiRiver<strip<soseiRiver| (384.8,-535.7)
-- 道路上 river|soseiRiver<strip<soseiRiver| (353.1,-662.6)
-- 道路上 river|soseiRiver<strip<soseiRiver| (363.6,-608.7)
-- 道路上 river|soseiRiver<strip<soseiRiver| (374,-554.7)
-- 道路上 river|soseiRiver<strip<soseiRiver| (376.1,-544.6)
-- 道路上 river|soseiRiver<strip<soseiRiver| (378.1,-534.5)
-- 道路上 river|soseiRiver<strip<soseiRiver| (348.9,-661.8)
+- 道路上 winterTree<soseiRiver|Cylinder (342.2,-685.1)
+- 道路上 winterTree<soseiRiver|Cylinder (346.4,-662.3)
+- 道路上 winterTree<soseiRiver|Cylinder (349.9,-643.9)
+- 道路上 winterTree<soseiRiver|Cylinder (352.9,-628.8)
+- 道路上 winterTree<soseiRiver|Cylinder (355.8,-613.6)
+- 道路上 winterTree<soseiRiver|Cylinder (358.8,-598.5)
+- 道路上 winterTree<soseiRiver|Cylinder (361.7,-583.4)
+- 道路上 winterTree<soseiRiver|Cylinder (364.6,-568.3)
+- 道路上 winterTree<soseiRiver|Cylinder (341.6,-553.2)
+- 道路上 winterTree<soseiRiver|Cylinder (367.6,-553.2)
+- 道路上 winterTree<soseiRiver|Cylinder (342.6,-548.2)
+- 道路上 winterTree<soseiRiver|Cylinder (368.6,-548.2)
 - …ほか
 
 ### 北2条〜北1条・西（x -300, z -450）赤丸 29
@@ -176,144 +176,144 @@
 - 道路上 signPlane<wallText|Plane (-88.1,-639.2)
 - 道路上 soseiSquare<landmarks|Sphere (224,-419)
 - 道路上 clockTower<landmarks|Box (157.6,-404.2)
-- 道路上 hut<munichMarket|Box (131.2,-208.2)
-- 道路上 hut<munichMarket|Plane (131.7,-205.5)
-- 道路上 winterTree|Cylinder (257.7,-238.9)
-- 道路上 winterTree|Cylinder (130.9,-215.3)
-- 道路上 winterTree|Cylinder (125.4,-201.1)
-- 道路上 winterTree|Cylinder (4.1,-191.7)
-- 道路上 winterTree|Cylinder (19.8,-194.6)
 - 道路上 winterTree<akarenga|Cylinder (-250,-693)
+- 道路上 winterTree<akarenga|Cylinder (-225,-685)
+- 道路上 winterTree<akarenga|Cylinder (-223,-672)
+- 道路上 winterTree<akarenga|Cylinder (-216,-635)
+- 道路上 winterTree<akarenga|Cylinder (-214,-627)
+- 道路上 winterTree|Cylinder (116,-329)
+- 道路上 winterTree|Cylinder (79,-453)
+- 道路上 winterTree|Cylinder (90,-394)
 - …ほか
 
-### 北2条〜北1条・東（x 300, z -450）赤丸 201
+### 北2条〜北1条・東（x 300, z -450）赤丸 135
 
-<img src="live_-450_300_top.png" width="420"> <img src="live_-450_300_ob.png" width="420">
+<img src="live_-450_300_top.png" width="420"> <img src="live_-450_300_ob.png" width="420"> <img src="live_-450_300_top_diff.png" width="420"> <img src="live_-450_300_ob_diff.png" width="420">
 
-- 道路上 river|soseiRiver<strip<soseiRiver| (359.7,-663.8)
-- 道路上 river|soseiRiver<strip<soseiRiver| (370.2,-609.9)
-- 道路上 river|soseiRiver<strip<soseiRiver| (380.7,-556)
-- 道路上 river|soseiRiver<strip<soseiRiver| (382.7,-545.9)
-- 道路上 river|soseiRiver<strip<soseiRiver| (384.8,-535.7)
-- 道路上 river|soseiRiver<strip<soseiRiver| (393.3,-488.7)
-- 道路上 river|soseiRiver<strip<soseiRiver| (401.8,-441.7)
-- 道路上 river|soseiRiver<strip<soseiRiver| (408.3,-406.8)
-- 道路上 river|soseiRiver<strip<soseiRiver| (414.7,-371.9)
-- 道路上 river|soseiRiver<strip<soseiRiver| (422.2,-334)
-- 道路上 river|soseiRiver<strip<soseiRiver| (429.7,-296.1)
-- 道路上 river|soseiRiver<strip<soseiRiver| (431.7,-286.8)
+- 道路上 soseiSquare<landmarks|Sphere (224,-419)
+- 道路上 soseiSquare<landmarks|Sphere (356,-419)
+- 道路上 clockTower<landmarks|Box (157.6,-404.2)
+- 道路上 winterTree<soseiRiver|Cylinder (312,-707.9)
+- 道路上 winterTree<soseiRiver|Cylinder (338,-707.9)
+- 道路上 winterTree<soseiRiver|Cylinder (316.2,-685.1)
+- 道路上 winterTree<soseiRiver|Cylinder (342.2,-685.1)
+- 道路上 winterTree<soseiRiver|Cylinder (320.4,-662.3)
+- 道路上 winterTree<soseiRiver|Cylinder (346.4,-662.3)
+- 道路上 winterTree<soseiRiver|Cylinder (321,-659)
+- 道路上 winterTree<soseiRiver|Cylinder (323.9,-643.9)
+- 道路上 winterTree<soseiRiver|Cylinder (349.9,-643.9)
 - …ほか
 
 ### 北2条〜北1条・創成川東（x 600, z -450）赤丸 17
 
-<img src="live_-450_600_top.png" width="420"> <img src="live_-450_600_ob.png" width="420">
+<img src="live_-450_600_top.png" width="420"> <img src="live_-450_600_ob.png" width="420"> <img src="live_-450_600_ob_diff.png" width="420">
 
-- 道路上 river|soseiRiver<strip<soseiRiver| (359.7,-663.8)
-- 道路上 river|soseiRiver<strip<soseiRiver| (370.2,-609.9)
-- 道路上 river|soseiRiver<strip<soseiRiver| (380.7,-556)
-- 道路上 river|soseiRiver<strip<soseiRiver| (382.7,-545.9)
-- 道路上 river|soseiRiver<strip<soseiRiver| (384.8,-535.7)
-- 道路上 river|soseiRiver<strip<soseiRiver| (393.3,-488.7)
-- 道路上 river|soseiRiver<strip<soseiRiver| (401.8,-441.7)
-- 道路上 river|soseiRiver<strip<soseiRiver| (408.3,-406.8)
-- 道路上 river|soseiRiver<strip<soseiRiver| (414.7,-371.9)
-- 道路上 river|soseiRiver<strip<soseiRiver| (422.2,-334)
-- 道路上 river|soseiRiver<strip<soseiRiver| (429.7,-296.1)
-- 道路上 river|soseiRiver<strip<soseiRiver| (431.7,-286.8)
+- 道路上 soseiSquare<landmarks|Sphere (356,-419)
+- 道路上 winterTree<soseiRiver|Cylinder (342.2,-685.1)
+- 道路上 winterTree<soseiRiver|Cylinder (346.4,-662.3)
+- 道路上 winterTree<soseiRiver|Cylinder (349.9,-643.9)
+- 道路上 winterTree<soseiRiver|Cylinder (352.9,-628.8)
+- 道路上 winterTree<soseiRiver|Cylinder (355.8,-613.6)
+- 道路上 winterTree<soseiRiver|Cylinder (358.8,-598.5)
+- 道路上 winterTree<soseiRiver|Cylinder (361.7,-583.4)
+- 道路上 winterTree<soseiRiver|Cylinder (364.6,-568.3)
+- 道路上 winterTree<soseiRiver|Cylinder (341.6,-553.2)
+- 道路上 winterTree<soseiRiver|Cylinder (367.6,-553.2)
+- 道路上 winterTree<soseiRiver|Cylinder (342.6,-548.2)
 - …ほか
 
-### 大通・西（x -300, z -150）赤丸 45
+### 大通・西（x -300, z -150）赤丸 18
 
-<img src="live_-150_-300_top.png" width="420"> <img src="live_-150_-300_ob.png" width="420">
+<img src="live_-150_-300_top.png" width="420"> <img src="live_-150_-300_ob.png" width="420"> <img src="live_-150_-300_top_diff.png" width="420"> <img src="live_-150_-300_ob_diff.png" width="420">
 
-- 道路上 winterTree|Cylinder (-122.7,-168.1)
-- 道路上 winterTree|Cylinder (-113.2,-117)
-- 道路上 winterTree|Cylinder (-249.6,-144.5)
-- 道路上 winterTree|Cylinder (-240,-93.4)
-- 道路上 winterTree|Cylinder (-255,-130.3)
-- 道路上 winterTree|Cylinder (-250.3,-104.7)
-- 道路上 winterTree|Cylinder (-376.4,-120.9)
-- 道路上 winterTree|Cylinder (-366.9,-69.8)
-- 道路上 winterTree|Cylinder (-503.2,-97.3)
-- 道路上 winterTree|Cylinder (-493.7,-46.2)
-- 道路上 winterTree|Cylinder (-508.7,-83.1)
-- 道路上 winterTree|Cylinder (-503.9,-57.5)
+- 道路上 winterTree|Cylinder (-243,-63)
+- 道路上 winterTree|Cylinder (-265,-255)
+- 道路上 winterTree|Cylinder (-281,-266)
+- 道路上 winterTree|Cylinder (-276,-239)
+- 道路上 winterTree|Cylinder (-274,-230)
+- 道路上 winterTree|Cylinder (-238,-110)
+- 道路上 winterTree|Cylinder (-377,-87)
+- 道路上 winterTree|Cylinder (-381,-108)
+- 道路上 winterTree|Icosahedron (-243.1,-62.9)
+- 道路上 winterTree|Icosahedron (-456,-395.4)
+- 道路上 winterTree|Icosahedron (-477.6,-391.1)
+- 道路上 winterTree|Icosahedron (-162.1,-343.2)
 - …ほか
 
-### 大通・駅前通（x 0, z -150）赤丸 118
+### 大通・駅前通（x 0, z -150）赤丸 71
 
-<img src="live_-150_0_top.png" width="420"> <img src="live_-150_0_ob.png" width="420">
+<img src="live_-150_0_top.png" width="420"> <img src="live_-150_0_ob.png" width="420"> <img src="live_-150_0_top_diff.png" width="420"> <img src="live_-150_0_ob_diff.png" width="420">
 
 - 道路上 texPlane<fourPla|Plane (8.7,15.1)
 - 道路上 ekimaeDori<landmarks|Box (16,-120)
 - 道路上 signPlane<wallText|Plane (11.9,-119.2)
 - 道路上 clockTower<landmarks|Box (157.6,-404.2)
-- 道路上 hut<munichMarket|Box (131.2,-208.2)
-- 道路上 hut<munichMarket|Plane (131.7,-205.5)
-- 道路上 hut<munichMarket|Box (138.2,-170.9)
-- 道路上 hut<munichMarket|Plane (137.7,-173.6)
-- 道路上 winterTree|Cylinder (257.7,-238.9)
-- 道路上 winterTree|Cylinder (130.9,-215.3)
-- 道路上 winterTree|Cylinder (140.4,-164.2)
-- 道路上 winterTree|Cylinder (125.4,-201.1)
+- 道路上 winterTree|Cylinder (-243,-63)
+- 道路上 winterTree|Cylinder (116,-329)
+- 道路上 winterTree|Cylinder (90,-394)
+- 道路上 winterTree|Cylinder (35,-358)
+- 道路上 winterTree|Cylinder (-238,-110)
+- 道路上 winterTree|Icosahedron (-243.1,-62.9)
+- 道路上 winterTree|Icosahedron (244.2,-277.9)
+- 道路上 winterTree|Icosahedron (231,-350)
 - …ほか
 
-### 大通・東（x 300, z -150）赤丸 286
+### 大通・東（x 300, z -150）赤丸 197
 
-<img src="live_-150_300_top.png" width="420"> <img src="live_-150_300_ob.png" width="420">
+<img src="live_-150_300_top.png" width="420"> <img src="live_-150_300_ob.png" width="420"> <img src="live_-150_300_top_diff.png" width="420"> <img src="live_-150_300_ob_diff.png" width="420">
 
-- 道路上 river|soseiRiver<strip<soseiRiver| (408.3,-406.8)
-- 道路上 river|soseiRiver<strip<soseiRiver| (414.7,-371.9)
-- 道路上 river|soseiRiver<strip<soseiRiver| (422.2,-334)
-- 道路上 river|soseiRiver<strip<soseiRiver| (429.7,-296.1)
-- 道路上 river|soseiRiver<strip<soseiRiver| (431.7,-286.8)
-- 道路上 river|soseiRiver<strip<soseiRiver| (433.6,-277.4)
-- 道路上 river|soseiRiver<strip<soseiRiver| (439.2,-251.2)
-- 道路上 river|soseiRiver<strip<soseiRiver| (444.7,-225)
-- 道路上 river|soseiRiver<strip<soseiRiver| (456.7,-160.8)
-- 道路上 river|soseiRiver<strip<soseiRiver| (468.8,-96.7)
-- 道路上 river|soseiRiver<strip<soseiRiver| (484.3,-9.1)
-- 道路上 river|soseiRiver<strip<soseiRiver| (499.8,78.5)
+- 道路上 clockTower<landmarks|Box (157.6,-404.2)
+- 道路上 winterTree<soseiRiver|Cylinder (368.5,-407.6)
+- 道路上 winterTree<soseiRiver|Cylinder (394.5,-407.6)
+- 道路上 winterTree<soseiRiver|Cylinder (370.3,-397.8)
+- 道路上 winterTree<soseiRiver|Cylinder (396.3,-397.8)
+- 道路上 winterTree<soseiRiver|Cylinder (372.1,-388)
+- 道路上 winterTree<soseiRiver|Cylinder (398.1,-388)
+- 道路上 winterTree<soseiRiver|Cylinder (373.9,-378.2)
+- 道路上 winterTree<soseiRiver|Cylinder (399.9,-378.2)
+- 道路上 winterTree<soseiRiver|Cylinder (375.7,-368.4)
+- 道路上 winterTree<soseiRiver|Cylinder (401.7,-368.4)
+- 道路上 winterTree<soseiRiver|Cylinder (378.1,-356.4)
 - …ほか
 
-### 大通・創成川東（x 600, z -150）赤丸 218
+### 大通・創成川東（x 600, z -150）赤丸 180
 
-<img src="live_-150_600_top.png" width="420"> <img src="live_-150_600_ob.png" width="420">
+<img src="live_-150_600_top.png" width="420"> <img src="live_-150_600_ob.png" width="420"> <img src="live_-150_600_top_diff.png" width="420"> <img src="live_-150_600_ob_diff.png" width="420">
 
-- 道路上 river|soseiRiver<strip<soseiRiver| (408.3,-406.8)
-- 道路上 river|soseiRiver<strip<soseiRiver| (414.7,-371.9)
-- 道路上 river|soseiRiver<strip<soseiRiver| (422.2,-334)
-- 道路上 river|soseiRiver<strip<soseiRiver| (429.7,-296.1)
-- 道路上 river|soseiRiver<strip<soseiRiver| (431.7,-286.8)
-- 道路上 river|soseiRiver<strip<soseiRiver| (433.6,-277.4)
-- 道路上 river|soseiRiver<strip<soseiRiver| (439.2,-251.2)
-- 道路上 river|soseiRiver<strip<soseiRiver| (444.7,-225)
-- 道路上 river|soseiRiver<strip<soseiRiver| (456.7,-160.8)
-- 道路上 river|soseiRiver<strip<soseiRiver| (468.8,-96.7)
-- 道路上 river|soseiRiver<strip<soseiRiver| (484.3,-9.1)
-- 道路上 river|soseiRiver<strip<soseiRiver| (499.8,78.5)
+- 道路上 winterTree<soseiRiver|Cylinder (368.5,-407.6)
+- 道路上 winterTree<soseiRiver|Cylinder (394.5,-407.6)
+- 道路上 winterTree<soseiRiver|Cylinder (370.3,-397.8)
+- 道路上 winterTree<soseiRiver|Cylinder (396.3,-397.8)
+- 道路上 winterTree<soseiRiver|Cylinder (372.1,-388)
+- 道路上 winterTree<soseiRiver|Cylinder (398.1,-388)
+- 道路上 winterTree<soseiRiver|Cylinder (373.9,-378.2)
+- 道路上 winterTree<soseiRiver|Cylinder (399.9,-378.2)
+- 道路上 winterTree<soseiRiver|Cylinder (375.7,-368.4)
+- 道路上 winterTree<soseiRiver|Cylinder (401.7,-368.4)
+- 道路上 winterTree<soseiRiver|Cylinder (378.1,-356.4)
+- 道路上 winterTree<soseiRiver|Cylinder (404.1,-356.4)
 - …ほか
 
 ### 狸小路・西（x -300, z 150）赤丸 3
 
-<img src="live_150_-300_top.png" width="420"> <img src="live_150_-300_ob.png" width="420">
+<img src="live_150_-300_top.png" width="420"> <img src="live_150_-300_ob.png" width="420"> <img src="live_150_-300_ob_diff.png" width="420">
 
-- 道路上 winterTree|Cylinder (-240,-93.4)
-- 道路上 winterTree|Cylinder (-250.3,-104.7)
-- 道路上 winterTree|Cylinder (-366.9,-69.8)
-- 道路上 winterTree|Cylinder (-503.2,-97.3)
-- 道路上 winterTree|Cylinder (-493.7,-46.2)
-- 道路上 winterTree|Cylinder (-508.7,-83.1)
-- 道路上 winterTree|Cylinder (-503.9,-57.5)
 - 道路上 winterTree|Cylinder (-243,-63)
 - 道路上 winterTree|Cylinder (-377,-87)
 - 道路上 winterTree|Cylinder (-381,-108)
-- 道路上 winterTree|Icosahedron (-238.6,-92.2)
-- 道路上 winterTree|Icosahedron (-249.3,-106.6)
+- 道路上 winterTree|Icosahedron (-243.1,-62.9)
+- 道路上 winterTree|Icosahedron (-129.5,399.1)
+- 道路上 winterTree|Icosahedron (-127.5,398.8)
+- 道路上 winterTree|Icosahedron (-86.9,4.6)
+- 道路上 winterTree|Icosahedron (-381.1,-108.7)
+- 道路上 doginSite<landmarks|Box (-99,-49)
+- 道路上 doginSite<landmarks|Box (-51,-49)
+- 看板 signPlane<drugstoreSigns|Plane (-97.5,279.8)
+- 看板 signPlane<drugstoreSigns|Plane (-140.8,217.4)
 
 ### 狸小路・駅前通（x 0, z 150）赤丸 49
 
-<img src="live_150_0_top.png" width="420"> <img src="live_150_0_ob.png" width="420">
+<img src="live_150_0_top.png" width="420"> <img src="live_150_0_ob.png" width="420"> <img src="live_150_0_ob_diff.png" width="420">
 
 - 道路上 clockPole<susukinoNorth|Box (119.7,345.6)
 - 道路上 signPlane<touristFacilities|Plane (25,398)
@@ -322,47 +322,47 @@
 - 道路上 signPlane<wallText|Plane (61.9,180.8)
 - 道路上 ekimaeDori<landmarks|Box (30,330)
 - 道路上 signPlane<wallText|Plane (25.9,330.8)
-- 道路上 winterTree|Cylinder (-240,-93.4)
-- 道路上 winterTree|Cylinder (-250.3,-104.7)
 - 道路上 winterTree|Cylinder (-243,-63)
-- 道路上 winterTree|Icosahedron (-238.6,-92.2)
-- 道路上 winterTree|Icosahedron (-249.3,-106.6)
+- 道路上 winterTree|Icosahedron (-243.1,-62.9)
+- 道路上 winterTree|Icosahedron (-129.5,399.1)
+- 道路上 winterTree|Icosahedron (-127.5,398.8)
+- 道路上 winterTree|Icosahedron (28.4,369.6)
 - …ほか
 
-### 狸小路・東（x 300, z 150）赤丸 95
+### 狸小路・東（x 300, z 150）赤丸 75
 
-<img src="live_150_300_top.png" width="420"> <img src="live_150_300_ob.png" width="420">
+<img src="live_150_300_top.png" width="420"> <img src="live_150_300_ob.png" width="420"> <img src="live_150_300_top_diff.png" width="420"> <img src="live_150_300_ob_diff.png" width="420">
 
-- 道路上 river|soseiRiver<strip<soseiRiver| (468.8,-96.7)
-- 道路上 river|soseiRiver<strip<soseiRiver| (484.3,-9.1)
-- 道路上 river|soseiRiver<strip<soseiRiver| (499.8,78.5)
-- 道路上 river|soseiRiver<strip<soseiRiver| (507.3,121.5)
-- 道路上 river|soseiRiver<strip<soseiRiver| (514.8,164.5)
-- 道路上 river|soseiRiver<strip<soseiRiver| (524.8,220.9)
-- 道路上 river|soseiRiver<strip<soseiRiver| (534.8,277.4)
-- 道路上 river|soseiRiver<strip<soseiRiver| (551.3,369.9)
-- 道路上 river|soseiRiver<strip<soseiRiver| (462.1,-95.5)
-- 道路上 river|soseiRiver<strip<soseiRiver| (477.6,-7.9)
-- 道路上 river|soseiRiver<strip<soseiRiver| (493.1,79.6)
-- 道路上 river|soseiRiver<strip<soseiRiver| (500.6,122.6)
+- 道路上 clockPole<susukinoNorth|Box (119.7,345.6)
+- 道路上 signPlane<nijoMarket|Plane (554.1,170.4)
+- 道路上 ekimaeDori<landmarks|Box (66,180)
+- 道路上 signPlane<wallText|Plane (61.9,180.8)
+- 道路上 winterTree<soseiRiver|Cylinder (429.5,-94.6)
+- 道路上 winterTree<soseiRiver|Cylinder (455.5,-94.6)
+- 道路上 winterTree<soseiRiver|Cylinder (430,-92)
+- 道路上 winterTree<soseiRiver|Cylinder (456,-92)
+- 道路上 winterTree<soseiRiver|Cylinder (434.3,-67.5)
+- 道路上 winterTree<soseiRiver|Cylinder (460.3,-67.5)
+- 道路上 winterTree<soseiRiver|Cylinder (438.7,-43)
+- 道路上 winterTree<soseiRiver|Cylinder (464.7,-43)
 - …ほか
 
-### 狸小路・創成川東（x 600, z 150）赤丸 228
+### 狸小路・創成川東（x 600, z 150）赤丸 176
 
-<img src="live_150_600_top.png" width="420"> <img src="live_150_600_ob.png" width="420">
+<img src="live_150_600_top.png" width="420"> <img src="live_150_600_ob.png" width="420"> <img src="live_150_600_top_diff.png" width="420"> <img src="live_150_600_ob_diff.png" width="420">
 
-- 道路上 river|soseiRiver<strip<soseiRiver| (468.8,-96.7)
-- 道路上 river|soseiRiver<strip<soseiRiver| (484.3,-9.1)
-- 道路上 river|soseiRiver<strip<soseiRiver| (499.8,78.5)
-- 道路上 river|soseiRiver<strip<soseiRiver| (507.3,121.5)
-- 道路上 river|soseiRiver<strip<soseiRiver| (514.8,164.5)
-- 道路上 river|soseiRiver<strip<soseiRiver| (524.8,220.9)
-- 道路上 river|soseiRiver<strip<soseiRiver| (534.8,277.4)
-- 道路上 river|soseiRiver<strip<soseiRiver| (551.3,369.9)
-- 道路上 river|soseiRiver<strip<soseiRiver| (462.1,-95.5)
-- 道路上 river|soseiRiver<strip<soseiRiver| (477.6,-7.9)
-- 道路上 river|soseiRiver<strip<soseiRiver| (493.1,79.6)
-- 道路上 river|soseiRiver<strip<soseiRiver| (500.6,122.6)
+- 道路上 nijoMarket<landmarks|Box (606,165)
+- 道路上 nijoMarket<landmarks|Sphere (570.9,173.1)
+- 道路上 nijoMarket<landmarks|Sphere (629.9,162.1)
+- 道路上 nijoMarket<landmarks|Sphere (641.7,159.9)
+- 道路上 signPlane<nijoMarket|Plane (554.1,170.4)
+- 道路上 signPlane<nijoMarket|Plane (575.7,166.4)
+- 道路上 winterTree<soseiRiver|Cylinder (429.5,-94.6)
+- 道路上 winterTree<soseiRiver|Cylinder (455.5,-94.6)
+- 道路上 winterTree<soseiRiver|Cylinder (430,-92)
+- 道路上 winterTree<soseiRiver|Cylinder (456,-92)
+- 道路上 winterTree<soseiRiver|Cylinder (434.3,-67.5)
+- 道路上 winterTree<soseiRiver|Cylinder (460.3,-67.5)
 - …ほか
 
 ### すすきの・西（x -300, z 450）赤丸 4
@@ -398,37 +398,37 @@
 
 ### すすきの・東（x 300, z 450）赤丸 9
 
-<img src="live_450_300_top.png" width="420"> <img src="live_450_300_ob.png" width="420">
+<img src="live_450_300_top.png" width="420"> <img src="live_450_300_ob.png" width="420"> <img src="live_450_300_ob_diff.png" width="420">
 
-- 道路上 river|soseiRiver<strip<soseiRiver| (524.8,220.9)
-- 道路上 river|soseiRiver<strip<soseiRiver| (534.8,277.4)
-- 道路上 river|soseiRiver<strip<soseiRiver| (551.3,369.9)
-- 道路上 river|soseiRiver<strip<soseiRiver| (518.1,222.1)
-- 道路上 river|soseiRiver<strip<soseiRiver| (528.1,278.6)
-- 道路上 river|soseiRiver<strip<soseiRiver| (544.6,371.1)
-- 道路上 river|soseiRiver<strip<soseiRiver| (524,279.3)
-- 道路上 river|soseiRiver<strip<soseiRiver| (540.5,371.8)
-- 道路上 river|soseiRiver<strip<soseiRiver| (557,464.3)
-- 道路上 river|soseiRiver<strip<soseiRiver| (473.2,230.1)
-- 道路上 river|soseiRiver<strip<soseiRiver| (483.2,286.6)
-- 道路上 river|soseiRiver<strip<soseiRiver| (499.7,379.1)
+- 道路上 clockPole<susukinoNorth|Box (119.7,345.6)
+- 道路上 signPlane<hotelBlock|Plane (193.2,492.2)
+- 道路上 board<susukinoDetail|Plane (113.8,511)
+- 道路上 board<susukinoDetail|Plane (155.2,508)
+- 道路上 winterTree<soseiRiver|Cylinder (481.6,200.6)
+- 道路上 winterTree<soseiRiver|Cylinder (507.6,200.6)
+- 道路上 winterTree<soseiRiver|Cylinder (484.4,216.5)
+- 道路上 winterTree<soseiRiver|Cylinder (510.4,216.5)
+- 道路上 winterTree<soseiRiver|Cylinder (487.2,232.3)
+- 道路上 winterTree<soseiRiver|Cylinder (513.2,232.3)
+- 道路上 winterTree<soseiRiver|Cylinder (490,248.1)
+- 道路上 winterTree<soseiRiver|Cylinder (516,248.1)
 
-### すすきの・創成川東（x 600, z 450）赤丸 109
+### すすきの・創成川東（x 600, z 450）赤丸 69
 
-<img src="live_450_600_top.png" width="420"> <img src="live_450_600_ob.png" width="420">
+<img src="live_450_600_top.png" width="420"> <img src="live_450_600_ob.png" width="420"> <img src="live_450_600_top_diff.png" width="420"> <img src="live_450_600_ob_diff.png" width="420">
 
-- 道路上 river|soseiRiver<strip<soseiRiver| (524.8,220.9)
-- 道路上 river|soseiRiver<strip<soseiRiver| (534.8,277.4)
-- 道路上 river|soseiRiver<strip<soseiRiver| (551.3,369.9)
-- 道路上 river|soseiRiver<strip<soseiRiver| (567.8,462.3)
-- 道路上 river|soseiRiver<strip<soseiRiver| (577.8,515.2)
-- 道路上 river|soseiRiver<strip<soseiRiver| (587.7,568.1)
-- 道路上 river|soseiRiver<strip<soseiRiver| (518.1,222.1)
-- 道路上 river|soseiRiver<strip<soseiRiver| (528.1,278.6)
-- 道路上 river|soseiRiver<strip<soseiRiver| (544.6,371.1)
-- 道路上 river|soseiRiver<strip<soseiRiver| (561.1,463.5)
-- 道路上 river|soseiRiver<strip<soseiRiver| (571.1,516.5)
-- 道路上 river|soseiRiver<strip<soseiRiver| (581.1,569.4)
+- 道路上 winterTree<soseiRiver|Cylinder (481.6,200.6)
+- 道路上 winterTree<soseiRiver|Cylinder (507.6,200.6)
+- 道路上 winterTree<soseiRiver|Cylinder (484.4,216.5)
+- 道路上 winterTree<soseiRiver|Cylinder (510.4,216.5)
+- 道路上 winterTree<soseiRiver|Cylinder (487.2,232.3)
+- 道路上 winterTree<soseiRiver|Cylinder (513.2,232.3)
+- 道路上 winterTree<soseiRiver|Cylinder (490,248.1)
+- 道路上 winterTree<soseiRiver|Cylinder (516,248.1)
+- 道路上 winterTree<soseiRiver|Cylinder (492.8,263.9)
+- 道路上 winterTree<soseiRiver|Cylinder (518.8,263.9)
+- 道路上 winterTree<soseiRiver|Cylinder (495.6,279.7)
+- 道路上 winterTree<soseiRiver|Cylinder (521.6,279.7)
 - …ほか
 
 ### すすきの南・西（x -300, z 750）赤丸 2
@@ -444,50 +444,50 @@
 
 - 道路上 builtBlocks|Extrude (88.5,901)
 - 道路上 texPlane<loveFacade|Plane (89,907.7)
-- 道路上 river|kamokamoRiver<ribbon<strip| (250,907)
 - 道路上 signPlane<hotelBlock|Plane (193.2,492.2)
 - 道路上 signPlane<hotelBlock|Plane (147.5,1008.7)
 - 道路上 board<susukinoDetail|Plane (113.8,511)
 - 道路上 board<susukinoDetail|Plane (155.2,508)
-- 道路上 kamokamoRiver<landmarks|Box (199,950)
-- 道路上 kamokamoRiver<landmarks|Box (199.7,953.5)
 - 看板 signPlane<loveFacade|Plane (-35.9,850.6)
 - 看板 signPlane<loveFacade|Plane (162.5,919.3)
 - 看板 signPlane<loveFacade|Plane (118.5,1004.3)
+- 看板 signPlane<loveFacade|Plane (107.8,898.8)
+- 看板 signPlane<loveFacade|Plane (88.9,906.3)
+- 看板 signPlane<loveFacade|Plane (67.1,954.6)
 
-### すすきの南・東（x 300, z 750）赤丸 12
+### すすきの南・東（x 300, z 750）赤丸 8
 
-<img src="live_750_300_top.png" width="420"> <img src="live_750_300_ob.png" width="420">
+<img src="live_750_300_top.png" width="420"> <img src="live_750_300_ob.png" width="420"> <img src="live_750_300_top_diff.png" width="420"> <img src="live_750_300_ob_diff.png" width="420">
 
-- 道路上 river|soseiRiver<strip<soseiRiver| (526.2,524.8)
-- 道路上 river|soseiRiver<strip<soseiRiver| (536.3,577.9)
-- 道路上 river|soseiRiver<strip<soseiRiver| (532.9,523.5)
-- 道路上 river|soseiRiver<strip<soseiRiver| (542.9,576.6)
-- 道路上 river|soseiRiver<strip<soseiRiver| (537.1,522.8)
-- 道路上 river|soseiRiver<strip<soseiRiver| (547.1,575.8)
-- 道路上 soseiRiver|Box (559,557.6)
 - 道路上 builtBlocks|Extrude (88.5,901)
 - 道路上 texPlane<loveFacade|Plane (89,907.7)
-- 道路上 river|kamokamoRiver<ribbon<strip| (491.5,645.5)
-- 道路上 river|kamokamoRiver<ribbon<strip| (374,750.5)
-- 道路上 river|kamokamoRiver<ribbon<strip| (328.5,823)
+- 道路上 signPlane<hotelBlock|Plane (193.2,492.2)
+- 道路上 signPlane<hotelBlock|Plane (147.5,1008.7)
+- 道路上 board<susukinoDetail|Plane (113.8,511)
+- 道路上 board<susukinoDetail|Plane (155.2,508)
+- 道路上 winterTree<soseiRiver|Cylinder (534.6,496.7)
+- 道路上 winterTree<soseiRiver|Cylinder (537.4,511.5)
+- 道路上 winterTree<soseiRiver|Cylinder (540.2,526.4)
+- 道路上 winterTree<soseiRiver|Cylinder (543,541.2)
+- 道路上 winterTree<soseiRiver|Cylinder (545.8,556)
+- 道路上 winterTree<soseiRiver|Cylinder (548.6,570.9)
 
-### すすきの南・創成川東（x 600, z 750）赤丸 10
+### すすきの南・創成川東（x 600, z 750）赤丸 3
 
-<img src="live_750_600_top.png" width="420"> <img src="live_750_600_ob.png" width="420">
+<img src="live_750_600_top.png" width="420"> <img src="live_750_600_ob.png" width="420"> <img src="live_750_600_top_diff.png" width="420"> <img src="live_750_600_ob_diff.png" width="420">
 
-- 道路上 river|soseiRiver<strip<soseiRiver| (577.8,515.2)
-- 道路上 river|soseiRiver<strip<soseiRiver| (587.7,568.1)
-- 道路上 river|soseiRiver<strip<soseiRiver| (571.1,516.5)
-- 道路上 river|soseiRiver<strip<soseiRiver| (581.1,569.4)
-- 道路上 river|soseiRiver<strip<soseiRiver| (566.9,517.2)
-- 道路上 river|soseiRiver<strip<soseiRiver| (576.9,570.2)
-- 道路上 river|soseiRiver<strip<soseiRiver| (526.2,524.8)
-- 道路上 river|soseiRiver<strip<soseiRiver| (536.3,577.9)
-- 道路上 river|soseiRiver<strip<soseiRiver| (532.9,523.5)
-- 道路上 river|soseiRiver<strip<soseiRiver| (542.9,576.6)
-- 道路上 river|soseiRiver<strip<soseiRiver| (537.1,522.8)
-- 道路上 river|soseiRiver<strip<soseiRiver| (547.1,575.8)
+- 道路上 winterTree<soseiRiver|Cylinder (534.6,496.7)
+- 道路上 winterTree<soseiRiver|Cylinder (560.6,496.7)
+- 道路上 winterTree<soseiRiver|Cylinder (537.4,511.5)
+- 道路上 winterTree<soseiRiver|Cylinder (563.4,511.5)
+- 道路上 winterTree<soseiRiver|Cylinder (540.2,526.4)
+- 道路上 winterTree<soseiRiver|Cylinder (566.2,526.4)
+- 道路上 winterTree<soseiRiver|Cylinder (543,541.2)
+- 道路上 winterTree<soseiRiver|Cylinder (569,541.2)
+- 道路上 winterTree<soseiRiver|Cylinder (545.8,556)
+- 道路上 winterTree<soseiRiver|Cylinder (571.8,556)
+- 道路上 winterTree<soseiRiver|Cylinder (548.6,570.9)
+- 道路上 winterTree<soseiRiver|Cylinder (574.6,570.9)
 
 ### 中島公園北・西（x -300, z 1050）赤丸 1
 
@@ -495,39 +495,39 @@
 
 - 看板 signPlane<drugstoreSigns|Plane (-233,1132.8)
 
-### 中島公園北・駅前通（x 0, z 1050）赤丸 10
+### 中島公園北・駅前通（x 0, z 1050）赤丸 9
 
-<img src="live_1050_0_top.png" width="420"> <img src="live_1050_0_ob.png" width="420">
+<img src="live_1050_0_top.png" width="420"> <img src="live_1050_0_ob.png" width="420"> <img src="live_1050_0_top_diff.png" width="420"> <img src="live_1050_0_ob_diff.png" width="420">
 
 - 道路上 builtBlocks|Extrude (88.5,901)
 - 道路上 texPlane<loveFacade|Plane (89,907.7)
-- 道路上 river|kamokamoRiver<ribbon<strip| (250,907)
-- 道路上 river|kamokamoRiver<ribbon<strip| (164.5,1115.5)
-- 道路上 river|kamokamoRiver<ribbon<strip| (149,1294)
-- 道路上 river|kamokamoRiver<ribbon<strip| (114.5,1303)
 - 道路上 signPlane<hotelBlock|Plane (147.5,1008.7)
 - 道路上 winterTree<nakajimaDetail|Cylinder (92,1254)
-- 道路上 kamokamoRiver<landmarks|Box (199,950)
-- 道路上 kamokamoRiver<landmarks|Box (199.7,953.5)
 - 看板 signPlane<loveFacade|Plane (-35.9,850.6)
 - 看板 signPlane<loveFacade|Plane (162.5,919.3)
+- 看板 signPlane<loveFacade|Plane (118.5,1004.3)
+- 看板 signPlane<loveFacade|Plane (107.8,898.8)
+- 看板 signPlane<loveFacade|Plane (88.9,906.3)
+- 看板 signPlane<loveFacade|Plane (67.1,954.6)
+- 看板 signPlane<loveFacade|Plane (51.1,867.8)
+- 看板 signPlane<loveFacade|Plane (-2.1,969.8)
 
-### 中島公園北・東（x 300, z 1050）赤丸 11
+### 中島公園北・東（x 300, z 1050）赤丸 7
 
-<img src="live_1050_300_top.png" width="420"> <img src="live_1050_300_ob.png" width="420">
+<img src="live_1050_300_top.png" width="420"> <img src="live_1050_300_ob.png" width="420"> <img src="live_1050_300_top_diff.png" width="420"> <img src="live_1050_300_ob_diff.png" width="420">
 
 - 道路上 builtBlocks|Extrude (88.5,901)
 - 道路上 texPlane<loveFacade|Plane (89,907.7)
-- 道路上 river|kamokamoRiver<ribbon<strip| (328.5,823)
-- 道路上 river|kamokamoRiver<ribbon<strip| (250,907)
-- 道路上 river|kamokamoRiver<ribbon<strip| (164.5,1115.5)
-- 道路上 river|kamokamoRiver<ribbon<strip| (149,1294)
-- 道路上 river|kamokamoRiver<ribbon<strip| (114.5,1303)
 - 道路上 signPlane<hotelBlock|Plane (147.5,1008.7)
 - 道路上 winterTree<nakajimaDetail|Cylinder (92,1254)
-- 道路上 kamokamoRiver<landmarks|Box (199,950)
-- 道路上 kamokamoRiver<landmarks|Box (199.7,953.5)
 - 看板 signPlane<loveFacade|Plane (162.5,919.3)
+- 看板 signPlane<loveFacade|Plane (118.5,1004.3)
+- 看板 signPlane<loveFacade|Plane (107.8,898.8)
+- 看板 signPlane<loveFacade|Plane (88.9,906.3)
+- 看板 signPlane<loveFacade|Plane (67.1,954.6)
+- 看板 signPlane<loveFacade|Plane (51.1,867.8)
+- 看板 signPlane<parkHotel|Plane (313,1212)
+- 看板 signPlane<parkHotel|Plane (233,1228)
 
 ### 中島公園北・創成川東（x 600, z 1050）赤丸 0
 
@@ -541,35 +541,21 @@
 
 <img src="live_1350_-300_top.png" width="420"> <img src="live_1350_-300_ob.png" width="420">
 
-- 道路上 river|kamokamoRiver<ribbon<strip| (-43,1553)
 - 看板 signPlane<drugstoreSigns|Plane (-233,1132.8)
 
-### 中島公園・駅前通（x 0, z 1350）赤丸 10
+### 中島公園・駅前通（x 0, z 1350）赤丸 2
 
-<img src="live_1350_0_top.png" width="420"> <img src="live_1350_0_ob.png" width="420">
+<img src="live_1350_0_top.png" width="420"> <img src="live_1350_0_ob.png" width="420"> <img src="live_1350_0_top_diff.png" width="420"> <img src="live_1350_0_ob_diff.png" width="420">
 
-- 道路上 river|kamokamoRiver<ribbon<strip| (164.5,1115.5)
-- 道路上 river|kamokamoRiver<ribbon<strip| (149,1294)
-- 道路上 river|kamokamoRiver<ribbon<strip| (114.5,1303)
-- 道路上 river|kamokamoRiver<ribbon<strip| (80,1312)
-- 道路上 river|kamokamoRiver<ribbon<strip| (52.5,1340)
-- 道路上 river|kamokamoRiver<ribbon<strip| (25,1368)
-- 道路上 river|kamokamoRiver<ribbon<strip| (2.5,1415)
-- 道路上 river|kamokamoRiver<ribbon<strip| (-20,1462)
-- 道路上 river|kamokamoRiver<ribbon<strip| (-31.5,1507.5)
-- 道路上 river|kamokamoRiver<ribbon<strip| (-43,1553)
-- 道路上 river|kamokamoRiver<ribbon<strip| (-31,1596)
 - 道路上 winterTree<nakajimaDetail|Cylinder (92,1254)
+- 看板 signPlane<drugstoreSigns|Plane (-233,1132.8)
+- 看板 signPlane<touristFacilities|Plane (170,1318)
+- 看板 signPlane<parkHotel|Plane (233,1228)
 
-### 中島公園・東（x 300, z 1350）赤丸 12
+### 中島公園・東（x 300, z 1350）赤丸 10
 
-<img src="live_1350_300_top.png" width="420"> <img src="live_1350_300_ob.png" width="420">
+<img src="live_1350_300_top.png" width="420"> <img src="live_1350_300_ob.png" width="420"> <img src="live_1350_300_top_diff.png" width="420"> <img src="live_1350_300_ob_diff.png" width="420">
 
-- 道路上 river|kamokamoRiver<ribbon<strip| (164.5,1115.5)
-- 道路上 river|kamokamoRiver<ribbon<strip| (149,1294)
-- 道路上 river|kamokamoRiver<ribbon<strip| (114.5,1303)
-- 道路上 river|kamokamoRiver<ribbon<strip| (80,1312)
-- 道路上 river|kamokamoRiver<ribbon<strip| (52.5,1340)
 - 道路上 winterTree<nakajimaDetail|Cylinder (92,1254)
 - 道路上 parkHotel<landmarks|Box (353,1342)
 - 道路上 parkHotel<landmarks|Box (361,1314)
@@ -577,6 +563,10 @@
 - 看板 signPlane<touristFacilities|Plane (170,1318)
 - 看板 signPlane<parkHotel|Plane (313,1212)
 - 看板 signPlane<parkHotel|Plane (233,1228)
+- 看板 signPlane<parkHotel|Plane (278.8,1228)
+- 看板 signPlane<intercontinental|Plane (428,1209.4)
+- 看板 signPlane<intercontinental|Plane (428,1204.4)
+- 看板 signPlane<landmarks|Plane (412,1202)
 
 ### 中島公園・創成川東（x 600, z 1350）赤丸 1
 
@@ -593,35 +583,13 @@
 
 <img src="live_1650_-300_top.png" width="420"> <img src="live_1650_-300_ob.png" width="420">
 
-- 道路上 river|kamokamoRiver<ribbon<strip| (-43,1553)
+### 中島公園南・駅前通（x 0, z 1650）赤丸 0
 
-### 中島公園南・駅前通（x 0, z 1650）赤丸 9
+<img src="live_1650_0_top.png" width="420"> <img src="live_1650_0_ob.png" width="420"> <img src="live_1650_0_top_diff.png" width="420"> <img src="live_1650_0_ob_diff.png" width="420">
 
-<img src="live_1650_0_top.png" width="420"> <img src="live_1650_0_ob.png" width="420">
+### 中島公園南・東（x 300, z 1650）赤丸 0
 
-- 道路上 river|kamokamoRiver<ribbon<strip| (2.5,1415)
-- 道路上 river|kamokamoRiver<ribbon<strip| (-20,1462)
-- 道路上 river|kamokamoRiver<ribbon<strip| (-31.5,1507.5)
-- 道路上 river|kamokamoRiver<ribbon<strip| (-43,1553)
-- 道路上 river|kamokamoRiver<ribbon<strip| (-31,1596)
-- 道路上 river|kamokamoRiver<ribbon<strip| (-19,1639)
-- 道路上 river|kamokamoRiver<ribbon<strip| (-4.5,1675.5)
-- 道路上 river|kamokamoRiver<ribbon<strip| (10,1712)
-- 道路上 river|kamokamoRiver<ribbon<strip| (43,1737.5)
-- 道路上 river|kamokamoRiver<ribbon<strip| (76,1763)
-- 道路上 river|kamokamoRiver<ribbon<strip| (110.5,1787)
-- 道路上 river|kamokamoRiver<ribbon<strip| (145,1811)
-
-### 中島公園南・東（x 300, z 1650）赤丸 1
-
-<img src="live_1650_300_top.png" width="420"> <img src="live_1650_300_ob.png" width="420">
-
-- 道路上 river|kamokamoRiver<ribbon<strip| (43,1737.5)
-- 道路上 river|kamokamoRiver<ribbon<strip| (76,1763)
-- 道路上 river|kamokamoRiver<ribbon<strip| (110.5,1787)
-- 道路上 river|kamokamoRiver<ribbon<strip| (145,1811)
-- 道路上 river|kamokamoRiver<ribbon<strip| (169,1847.5)
-- 道路上 river|kamokamoRiver<ribbon<strip| (193,1884)
+<img src="live_1650_300_top.png" width="420"> <img src="live_1650_300_ob.png" width="420"> <img src="live_1650_300_top_diff.png" width="420"> <img src="live_1650_300_ob_diff.png" width="420">
 
 ### 中島公園南・創成川東（x 600, z 1650）赤丸 0
 
