@@ -17,6 +17,7 @@
 //  height : building far above the real roof under it (> 1.15 x real + 4 m)
 //  ground : low park / plaza surface with >= 12% of its footprint on a road (closes the street)
 //  yard   : low plaza / schoolyard surface with >= 30% drawn over real buildings
+//  plain  : landmark building (userData.lm extrude) with windows / signs on < 30% of its walls (blank grey box)
 //  moved  : position snapshot per maker; anything that moves and is not listed in
 //           tools/world_moves_ok.json fails.
 // Known findings: tools/world_known.json (count per maker); counts may only go down.
@@ -25,9 +26,11 @@
 //  node tools/check_world.js              pass/fail + every NEW finding with x,z (metres east / south)
 //  node tools/check_world.js --list       every finding, by kind and maker
 //  node tools/check_world.js --out f.json all findings as JSON {pts:[{x,z,kind,maker,...}]}
+//  node tools/check_world.js --export f.json  every drawn object (outline from above, bottom/top, yaw, colour,
+//                                         maker + source line, river centre lines), taken from the running code
 //  node tools/check_world.js --json       same, to screenshots/survey/drift.json (survey circles)
 //  node tools/check_world.js --selftest   plants a misplaced sample of every kind in 4 areas
-//                                         (+ moves a real object 3 m) and fails unless all are caught
+//                                         (+ moves a real object 3 m) and fails unless all are caught (10 kinds)
 //  node tools/check_world.js --at x z     road / building at one point; --why x z  sign anchor debug
 //  After a deliberate fix: list the maker in tools/world_moves_ok.json, then --update
 //  (rewrites the snapshot, shrinks world_known.json; --add-kind K takes in a new kind once).
@@ -36,7 +39,7 @@ const path=require('path'),fs=require('fs'),crypto=require('crypto');
 const ROOT=path.join(__dirname,'..');
 const {load}=require('./scene_headless');
 const args=process.argv.slice(2),UPDATE=args.includes('--update'),ADDK=args.includes('--add-kind')?args[args.indexOf('--add-kind')+1]+'|':null,JSON_OUT=args.includes('--json');
-const OUTI=args.indexOf('--out'),SELFTEST=args.includes('--selftest');
+const OUTI=args.indexOf('--out'),EXPI=args.indexOf('--export'),EXPORT=[],SELFTEST=args.includes('--selftest');
 const KNOWN=path.join(__dirname,'world_known.json'),SNAP=path.join(__dirname,'world_snapshot.json'),MOVES=path.join(__dirname,'world_moves_ok.json');
 const city=JSON.parse(fs.readFileSync(path.join(ROOT,'dist/sky/city2.json')));
 const SKIP_ROAD=/^(pedestrian|footway|service|path|steps|cycleway|track|living_street)$/;
@@ -133,6 +136,8 @@ function plantSelftest(scene,THREE){ST.spots=[];
  // block far taller than the real roof
  let rh=0;for(let i=0;i<6;i++)for(let j=0;j<6;j++)if(realAt(B.x-5+(i+.5)*10/6,B.z-5+(j+.5)*10/6,1))rh=Math.max(rh,realH);const H=rh*1.15+40;add('selfTestTall'+n,new THREE.BoxGeometry(10,H,10),0x999999,B.x,H/2,B.z,-B.ra,'height');
  // plaza painted over a real building
+ {const sh=new THREE.Shape([new THREE.Vector2(-10,-10),new THREE.Vector2(10,-10),new THREE.Vector2(10,10),new THREE.Vector2(-10,10)]);
+  const m=add('selfTestPlainBody'+n,new THREE.ExtrudeGeometry(sh,{depth:B.h,bevelEnabled:false}),0x999999,B.x,0,B.z,0,'plain');m.rotation.x=-Math.PI/2;m.userData.lm='selfTestPlain'+n;ST.planted[ST.planted.length-1].name='selfTestPlain'+n;}
  add('selfTestYard'+n,new THREE.BoxGeometry(20,0.4,20),0xbbbbbb,B.x,0.2,B.z,-B.ra,'yard');});
  // move a real existing object by 3 m: the position snapshot must notice
  let target=null;scene.traverse(o=>{if(target||!o.isMesh||o.isInstancedMesh||!o.userData.st||!o.visible)return;const g=o.geometry;if(!g||g.type!=='BoxGeometry')return;const mk=maker(o.userData.st);if(mk==='(top)'||/Tree|Tram/.test(mk))return;target=o;});
@@ -141,13 +146,28 @@ function selftestReport(pts,snap){let miss=0;
  if(ST.err){console.log('selftest: FAIL',ST.err);process.exit(1);}
  console.log('selftest spots:',JSON.stringify(ST.spots));
  if(process.env.ST_DEBUG)console.log(JSON.stringify(pts.filter(p=>/selfTest/.test(p.maker))));
- for(const t of ST.planted){const hit=pts.find(p=>p.kind===t.kind&&new RegExp(t.name.split('<').pop()+'[|<]').test(String(p.maker)));
+ for(const t of ST.planted){const hit=pts.find(p=>p.kind===t.kind&&new RegExp(t.name.split('<').pop()+'($|[|<])').test(String(p.maker)));
   console.log(hit?'  caught':'  MISSED',t.kind.padEnd(7),t.name);if(!hit)miss++;}
  const oldSnap=fs.existsSync(SNAP)?JSON.parse(fs.readFileSync(SNAP)):{};
  if(ST.moved){const l=(snap[ST.moved]||[]).slice().sort();const h=l.length+':'+crypto.createHash('sha1').update(l.join(';')).digest('hex').slice(0,12);
   const ok=oldSnap[ST.moved]&&oldSnap[ST.moved]!==h;console.log(ok?'  caught':'  MISSED','moved  ',ST.moved,'by 3 m');if(!ok)miss++;}
  else{console.log('  MISSED moved   (no object to move)');miss++;}
  console.log(miss?`selftest: FAIL (${miss} missed)`:'selftest: ok (every kind caught)');process.exit(miss?1:0);}
+// --export: every drawn object as the renderer has it (taken from the running drawing code, no typed coordinates)
+function hull(P){P.sort((a,b)=>a[0]-b[0]||a[1]-b[1]);const cr=(o,a,b)=>(a[0]-o[0])*(b[1]-o[1])-(a[1]-o[1])*(b[0]-o[0]);const lo=[],up=[];
+ for(const p of P){while(lo.length>=2&&cr(lo[lo.length-2],lo[lo.length-1],p)<=0)lo.pop();lo.push(p);}
+ for(let i=P.length-1;i>=0;i--){const p=P[i];while(up.length>=2&&cr(up[up.length-2],up[up.length-1],p)<=0)up.pop();up.push(p);}
+ up.pop();lo.pop();return lo.concat(up);}
+function exportObj(o,g,mw,st,y0,y1){const P=g.attributes.position,step=Math.max(1,Math.floor(P.count/1500)),pts=[],w=new THREE_V(),e=mw.elements;
+ for(let i=0;i<P.count;i+=step){w.fromBufferAttribute(P,i).applyMatrix4(mw);pts.push([Math.round(w.x*10)/10,Math.round(w.z*10)/10]);}
+ const mk=maker(st),mt=[].concat(o.material)[0],chain=[];String(st||'').split('\n').forEach(l=>{const m=l.match(/at (?:new )?([\w$.<>]+) \(.*underground\.js:(\d+)/);if(m&&!HELPERS.test(m[1])&&chain.length<5)chain.push(m[1].replace(/^.*\./,'')+':'+m[2]);}),rec={maker:mk,chain:chain.join('<'),line:lineOf(st),geo:g.type.replace('BufferGeometry','').replace('Geometry',''),y0:+y0.toFixed(1),y1:+y1.toFixed(1),
+  yaw:+(Math.atan2(-e[2],e[0])*180/Math.PI).toFixed(1),hull:hull(pts)};
+ if(o.userData.lm)rec.lm=o.userData.lm;if(mt&&mt.color)rec.color='#'+mt.color.getHexString();if(mt&&mt.map)rec.textured=true;
+ if(/signPlane|texPlane/.test(mk))rec.sign=true;
+ // a water ribbon: pairs of edge points -> centre line
+ if(/[Rr]iver/.test(String(st||''))&&mt&&mt.color&&mt.color.b>0.25&&y1<1.5){const C=[];for(let i=0;i+1<P.count;i+=2){const a=new THREE_V().fromBufferAttribute(P,i).applyMatrix4(mw),b=new THREE_V().fromBufferAttribute(P,i+1).applyMatrix4(mw);C.push([+((a.x+b.x)/2).toFixed(1),+((a.z+b.z)/2).toFixed(1)]);}rec.centerline=C;}
+ const c=rec.hull.reduce((s,p)=>[s[0]+p[0],s[1]+p[1]],[0,0]);rec.x=+(c[0]/(rec.hull.length||1)).toFixed(1);rec.z=+(c[1]/(rec.hull.length||1)).toFixed(1);
+ EXPORT.push(rec);}
 let THREE_V=null;const LOWB={on:true};
 (async()=>{
  const t0=Date.now();const r=await load(process.env.CW_LANG||'ja',{stacks:true});const {scene,THREE}=r;THREE_V=THREE.Vector3;if(SELFTEST)plantSelftest(scene,THREE);scene.updateMatrixWorld(true);
@@ -157,6 +177,7 @@ let THREE_V=null;const LOWB={on:true};
   let y0=1e9,y1=-1e9,x0=1e9,x1=-1e9,z0=1e9,z1=-1e9;
   for(const x of [bb.min.x,bb.max.x])for(const y of [bb.min.y,bb.max.y])for(const z of [bb.min.z,bb.max.z]){v.set(x,y,z).applyMatrix4(mw);
    y0=Math.min(y0,v.y);y1=Math.max(y1,v.y);x0=Math.min(x0,v.x);x1=Math.max(x1,v.x);z0=Math.min(z0,v.z);z1=Math.max(z1,v.z);}
+  if(EXPI>=0&&g.attributes&&g.attributes.position)exportObj(o,g,mw,st,y0,y1);
   const mc=o.material&&o.material.color,blue=mc&&mc.b>0.25&&mc.b>mc.r*1.5&&mc.b>mc.g*1.1;
   // only the water surface itself (blue) must lie on the real water; banks, roads and parks are offset on purpose
   if(blue&&y1<1.5&&y0>-0.5&&/at (?:new )?\w*[Rr]iver\w* \(/.test(String(st||''))&&g.attributes&&g.attributes.position){const rn=(String(st).match(/at (?:new )?(\w*[Rr]iver\w*) \(/)||[])[1];const mk0='river|'+rn+'<'+maker(st)+'|'+g.type.replace('BufferGeometry','').replace('Geometry','');
@@ -211,14 +232,26 @@ let THREE_V=null;const LOWB={on:true};
    lv.set(g.cx,g.yc,g.cz).applyMatrix4(so.inv);const b=so.bb;const ddx=Math.max(b.min.x-lv.x,0,lv.x-b.max.x),ddz=Math.max(b.min.z-lv.z,0,lv.z-b.max.z);
    const dd=Math.hypot(ddx,ddz)*so.sc;if(WHY>=0&&Math.hypot(g.cx-+args[WHY+1],g.cz-+args[WHY+2])<2&&dd<5)console.log('  why',g.mk,'near',so.mk,dd.toFixed(1),so.y0.toFixed(1),so.y1.toFixed(1));best=Math.min(best,dd);}
   if(best>3){const d=best>1e8?99:best;(signOff[g.mk]=signOff[g.mk]||[]).push([+g.cx.toFixed(1),+g.cz.toFixed(1),+d.toFixed(1),lineOf(g.st)]);pts.push({x:+g.cx.toFixed(1),z:+g.cz.toFixed(1),y:+g.y1.toFixed(1),kind:'sign',maker:g.mk,d:+d.toFixed(1)});}}
- const cur={};for(const [k,l] of Object.entries(onRoad))cur['road|'+k]=l.length;for(const [k,l] of Object.entries(signOff))cur['sign|'+k]=l.length;for(const [k,n] of Object.entries(riverOff))cur[k]=n;for(const [k,l] of Object.entries(overRoad))cur['over|'+k]=l.length;for(const [k,l] of Object.entries(noBldg))cur['bldg|'+k]=l.length;for(const [k,l] of Object.entries(angleOff))cur['angle|'+k]=l.length;for(const [k,l] of Object.entries(tooTall))cur['height|'+k]=l.length;for(const [k,l] of Object.entries(onGround))cur['ground|'+k]=l.length;for(const [k,l] of Object.entries(onBldg))cur['yard|'+k]=l.length;
+ // plain box: a landmark building (userData.lm extrude) whose outer walls carry windows / signs on
+ // less than 30% of their area, so it shows as a blank grey box (Ramen Yokocho, 2026-12-16; idea from Muse's audit)
+ const plainBox={};{const lms=[],planes=[],bx=new THREE.Box3();
+  scene.traverse(o=>{if(!o.isMesh||!o.visible||!o.geometry)return;
+   if(o.userData.lm&&o.geometry.type==='ExtrudeGeometry'){bx.setFromObject(o);lms.push({lm:o.userData.lm,x0:bx.min.x,x1:bx.max.x,z0:bx.min.z,z1:bx.max.z,y0:bx.min.y,y1:bx.max.y});return;}
+   const mt=[].concat(o.material)[0];if(!mt||!mt.map||!/signPlane|texPlane/.test(maker(o.userData.st)))return;bx.setFromObject(o);
+   planes.push({cx:(bx.min.x+bx.max.x)/2,cz:(bx.min.z+bx.max.z)/2,w:Math.max(bx.max.x-bx.min.x,bx.max.z-bx.min.z),h:bx.max.y-bx.min.y,y1:bx.max.y});});
+  for(const b of lms){const h=b.y1-Math.max(0,b.y0);if(h<6)continue;const wall=2*((b.x1-b.x0)+(b.z1-b.z0))*h;let cov=0;
+   for(const p of planes)if(p.cx>b.x0-4&&p.cx<b.x1+4&&p.cz>b.z0-4&&p.cz<b.z1+4&&p.y1>2)cov+=p.w*p.h;
+   const ratio=cov/wall;if(ratio<0.3){const cx=(b.x0+b.x1)/2,cz=(b.z0+b.z1)/2;(plainBox[b.lm]=plainBox[b.lm]||[]).push([+cx.toFixed(1),+cz.toFixed(1),Math.round(ratio*100)]);
+    pts.push({x:+cx.toFixed(1),z:+cz.toFixed(1),y:+b.y1.toFixed(1),kind:'plain',maker:b.lm,pct:Math.round(ratio*100)});}}}
+ const cur={};for(const [k,l] of Object.entries(plainBox))cur['plain|'+k]=l.length;for(const [k,l] of Object.entries(onRoad))cur['road|'+k]=l.length;for(const [k,l] of Object.entries(signOff))cur['sign|'+k]=l.length;for(const [k,n] of Object.entries(riverOff))cur[k]=n;for(const [k,l] of Object.entries(overRoad))cur['over|'+k]=l.length;for(const [k,l] of Object.entries(noBldg))cur['bldg|'+k]=l.length;for(const [k,l] of Object.entries(angleOff))cur['angle|'+k]=l.length;for(const [k,l] of Object.entries(tooTall))cur['height|'+k]=l.length;for(const [k,l] of Object.entries(onGround))cur['ground|'+k]=l.length;for(const [k,l] of Object.entries(onBldg))cur['yard|'+k]=l.length;
  const hash={};for(const [k,l] of Object.entries(snap)){l.sort();hash[k]=l.length+':'+crypto.createHash('sha1').update(l.join(';')).digest('hex').slice(0,12);}
  const total=Object.values(cur).reduce((a,b)=>a+b,0);
  const roadN=Object.values(onRoad).reduce((a,l)=>a+l.length,0),signN=Object.values(signOff).reduce((a,l)=>a+l.length,0);
- const riverN=Object.values(riverOff).reduce((a,b)=>a+b,0),overN=Object.values(overRoad).reduce((a,l)=>a+l.length,0),bldgN=Object.values(noBldg).reduce((a,l)=>a+l.length,0),angleN=Object.values(angleOff).reduce((a,l)=>a+l.length,0),heightN=Object.values(tooTall).reduce((a,l)=>a+l.length,0),groundN=Object.values(onGround).reduce((a,l)=>a+l.length,0),yardN=Object.values(onBldg).reduce((a,l)=>a+l.length,0);
- console.log(`world: ${roadN} on roads, ${signN} signs away from buildings, ${riverN} river points off the real water, ${overN} buildings over a road edge, ${bldgN} buildings with no real building under them, ${angleN} buildings turned off their street, ${heightN} buildings far above the real roof, ${groundN} park/plaza surfaces across a road, ${yardN} yards/plazas drawn over real buildings (${((Date.now()-t0)/1000).toFixed(1)}s)`);
- if(JSON_OUT){const d=path.join(ROOT,'screenshots/survey');fs.mkdirSync(d,{recursive:true});fs.writeFileSync(path.join(d,'drift.json'),JSON.stringify({roadN,signN,riverN,overN,bldgN,angleN,heightN,groundN,yardN,pts}));}
- if(OUTI>=0)fs.writeFileSync(args[OUTI+1],JSON.stringify({file:process.env.UG_FILE||'dist/underground/underground.js',roadN,signN,riverN,overN,bldgN,angleN,heightN,groundN,yardN,pts}));
+ const riverN=Object.values(riverOff).reduce((a,b)=>a+b,0),overN=Object.values(overRoad).reduce((a,l)=>a+l.length,0),bldgN=Object.values(noBldg).reduce((a,l)=>a+l.length,0),angleN=Object.values(angleOff).reduce((a,l)=>a+l.length,0),heightN=Object.values(tooTall).reduce((a,l)=>a+l.length,0),groundN=Object.values(onGround).reduce((a,l)=>a+l.length,0),plainN=Object.values(plainBox).reduce((a,l)=>a+l.length,0),yardN=Object.values(onBldg).reduce((a,l)=>a+l.length,0);
+ console.log(`world: ${roadN} on roads, ${signN} signs away from buildings, ${riverN} river points off the real water, ${overN} buildings over a road edge, ${bldgN} buildings with no real building under them, ${angleN} buildings turned off their street, ${heightN} buildings far above the real roof, ${groundN} park/plaza surfaces across a road, ${yardN} yards/plazas drawn over real buildings, ${plainN} landmark buildings with blank walls (${((Date.now()-t0)/1000).toFixed(1)}s)`);
+ if(JSON_OUT){const d=path.join(ROOT,'screenshots/survey');fs.mkdirSync(d,{recursive:true});fs.writeFileSync(path.join(d,'drift.json'),JSON.stringify({roadN,signN,riverN,overN,bldgN,angleN,heightN,groundN,yardN,plainN,pts}));}
+ if(EXPI>=0){fs.writeFileSync(args[EXPI+1],JSON.stringify({about:'every drawn object above ground, taken from the running 3D code by tools/check_world.js --export. x = metres east, z = metres south of 43.059,141.352. hull = outline seen from above, y0/y1 = bottom/top (m), yaw = turn of the local x axis (deg), line = underground.js line of the maker, centerline = river ribbons.',file:process.env.UG_FILE||'dist/underground/underground.js',count:EXPORT.length,objects:EXPORT}));console.log('exported',EXPORT.length,'objects to',args[EXPI+1]);}
+ if(OUTI>=0)fs.writeFileSync(args[OUTI+1],JSON.stringify({file:process.env.UG_FILE||'dist/underground/underground.js',roadN,signN,riverN,overN,bldgN,angleN,heightN,groundN,yardN,plainN,pts}));
  if(SELFTEST)return selftestReport(pts,snap);
  if(args.includes('--list')){for(const [k,l] of Object.entries(onRoad).sort((a,b)=>b[1].length-a[1].length))console.log(' road',String(l.length).padStart(5),k,JSON.stringify(l.slice(0,3)));
   for(const [k,l] of Object.entries(signOff).sort((a,b)=>b[1].length-a[1].length))console.log(' sign',String(l.length).padStart(5),k,JSON.stringify(l.slice(0,4)));
@@ -227,7 +260,8 @@ let THREE_V=null;const LOWB={on:true};
   for(const [k,l] of Object.entries(angleOff).sort((a,b)=>b[1].length-a[1].length))console.log(' angle',String(l.length).padStart(5),k,JSON.stringify(l.slice(0,4)));
   for(const [k,l] of Object.entries(tooTall).sort((a,b)=>b[1].length-a[1].length))console.log(' height',String(l.length).padStart(5),k,JSON.stringify(l.slice(0,4)));
   for(const [k,l] of Object.entries(onGround).sort((a,b)=>b[1].length-a[1].length))console.log(' ground',String(l.length).padStart(5),k,JSON.stringify(l.slice(0,4)));
-  for(const [k,l] of Object.entries(onBldg).sort((a,b)=>b[1].length-a[1].length))console.log(' yard',String(l.length).padStart(5),k,JSON.stringify(l.slice(0,4)));}
+  for(const [k,l] of Object.entries(onBldg).sort((a,b)=>b[1].length-a[1].length))console.log(' yard',String(l.length).padStart(5),k,JSON.stringify(l.slice(0,4)));
+  for(const [k,l] of Object.entries(plainBox))console.log(' plain',String(l.length).padStart(5),k,JSON.stringify(l.slice(0,4)));}
  const known=fs.existsSync(KNOWN)?JSON.parse(fs.readFileSync(KNOWN)):{};
  const oldSnap=fs.existsSync(SNAP)?JSON.parse(fs.readFileSync(SNAP)):null;
  const movesOk=fs.existsSync(MOVES)?JSON.parse(fs.readFileSync(MOVES)):[];
@@ -236,7 +270,7 @@ let THREE_V=null;const LOWB={on:true};
   fs.writeFileSync(KNOWN,JSON.stringify(nk,null,1)+'\n');fs.writeFileSync(SNAP,JSON.stringify(hash,null,0).replace(/,"/g,',\n"')+'\n');fs.writeFileSync(MOVES,'[]\n');
   console.log('updated world_known.json, world_snapshot.json; cleared world_moves_ok.json');return;}
  let bad=0;
- for(const [k,n] of Object.entries(cur)){const kn=known[k]||0;if(n>kn){bad++;console.log(`  NEW ${k}: ${n} (known ${kn})`,JSON.stringify((k.startsWith('road|')?onRoad[k.slice(5)]:k.startsWith('sign|')?signOff[k.slice(5)]:k.startsWith('over|')?overRoad[k.slice(5)]:k.startsWith('bldg|')?noBldg[k.slice(5)]:k.startsWith('angle|')?angleOff[k.slice(6)]:k.startsWith('height|')?tooTall[k.slice(7)]:k.startsWith('ground|')?onGround[k.slice(7)]:k.startsWith('yard|')?onBldg[k.slice(5)]:[]).slice(0,4)));}}
+ for(const [k,n] of Object.entries(cur)){const kn=known[k]||0;if(n>kn){bad++;console.log(`  NEW ${k}: ${n} (known ${kn})`,JSON.stringify((k.startsWith('road|')?onRoad[k.slice(5)]:k.startsWith('sign|')?signOff[k.slice(5)]:k.startsWith('over|')?overRoad[k.slice(5)]:k.startsWith('bldg|')?noBldg[k.slice(5)]:k.startsWith('angle|')?angleOff[k.slice(6)]:k.startsWith('height|')?tooTall[k.slice(7)]:k.startsWith('ground|')?onGround[k.slice(7)]:k.startsWith('yard|')?onBldg[k.slice(5)]:k.startsWith('plain|')?plainBox[k.slice(6)]:[]).slice(0,4)));}}
  for(const [k,kn] of Object.entries(known)){const n=cur[k]||0;if(n<kn)console.log(`  fixed ${k}: ${kn} -> ${n} (run --update to shrink the list)`);}
  if(oldSnap){const moved=[];const all=new Set([...Object.keys(oldSnap),...Object.keys(hash)]);
   for(const k of all)if(oldSnap[k]!==hash[k]&&!movesOk.some(p=>k.includes(p)))moved.push(k);
