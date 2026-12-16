@@ -10,7 +10,7 @@ var CFG=window.UG_CFG||{}, S=Object.assign({},CFG.strings||{},CFG), qp=new URLSe
 var UGR=window.UG_REAL||null;
 // follow camera stays inside the corridor at bends (ugSafeBack): trial page on
 // (?camfix=0 off), live page only with ?camfix=1 until it is switched on there
-var UG_CAMFIX=UGR?!/[?&]camfix=0/.test(location.search):/[?&]camfix=1/.test(location.search);
+var UG_CAMFIX=!/[?&]camfix=0/.test(location.search); // both pages (v189); ?camfix=0 shows the old camera
 // ---------- languages: ja / zh-Hant / en ----------
 // The map was built as Japanese vs Traditional Chinese. English is the
 // third branch: L3(ja,zh) picks ja, zh, or English. English comes from
