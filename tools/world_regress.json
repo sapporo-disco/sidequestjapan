@@ -1,0 +1,95 @@
+{
+ "_about": "Drift cases アニキ found on the live map (2026-12-16). Every case must be caught by check_world on the old live code (tools/regress/underground_v189.js.gz). status fixed: must be gone from the current code. status open: still wrong today, must still be caught until it is fixed (then change it to fixed). Run: node tools/world_regress.js",
+ "cases": [
+  {
+   "name": "大通公園の芝生が南北の道路をふさぐ (西1丁目側)",
+   "kind": "ground",
+   "x": 40.3,
+   "z": -172,
+   "r": 15,
+   "status": "fixed"
+  },
+  {
+   "name": "大通公園の芝生が南北の道路をふさぐ (東側)",
+   "kind": "ground",
+   "x": 294,
+   "z": -219.2,
+   "r": 15,
+   "status": "fixed"
+  },
+  {
+   "name": "駅前通の車道に白い木 (大通)",
+   "kind": "road",
+   "maker": "winterTree",
+   "x": 3.9,
+   "z": -191,
+   "r": 12,
+   "status": "fixed"
+  },
+  {
+   "name": "駅前通の車道に白い木 (大通北)",
+   "kind": "road",
+   "maker": "winterTree",
+   "x": 13.4,
+   "z": -141.2,
+   "r": 12,
+   "status": "fixed"
+  },
+  {
+   "name": "鴨々川が実際の川筋から外れて斜めに走る",
+   "kind": "river",
+   "maker": "kamokamo",
+   "status": "fixed"
+  },
+  {
+   "name": "インターコンチネンタルが通りに対して斜め",
+   "kind": "angle",
+   "maker": "intercontinental",
+   "x": 428,
+   "z": 1232,
+   "r": 40,
+   "status": "open"
+  },
+  {
+   "name": "インターコンチネンタルの建物が実際の建物の上にない",
+   "kind": "bldg",
+   "maker": "intercontinental",
+   "x": 428,
+   "z": 1232,
+   "r": 40,
+   "status": "open"
+  },
+  {
+   "name": "シアターキノの看板が建物から浮いている",
+   "kind": "sign",
+   "x": -190,
+   "z": 244,
+   "r": 10,
+   "status": "fixed"
+  },
+  {
+   "name": "資生館小学校の校庭が狸小路の建物の上に描かれている (看板もそこに付く)",
+   "kind": "yard",
+   "maker": "shiseikan",
+   "x": -371,
+   "z": 277,
+   "r": 15,
+   "status": "fixed"
+  },
+  {
+   "name": "中島公園角のドームが実際の建物の上にない",
+   "kind": "bldg",
+   "maker": "parkHotel",
+   "x": 353,
+   "z": 1164,
+   "r": 40,
+   "status": "fixed"
+  },
+  {
+   "name": "ラーメン横丁が窓も看板もない灰色の箱",
+   "kind": "plain",
+   "maker": "ramenYokocho",
+   "status": "fixed"
+  }
+ ]
+}

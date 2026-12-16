@@ -81,13 +81,18 @@ function margin(h,x,z){let m=1e9;for(let i=0;i<h.length;i++){const a=h[i],b=h[(i
   const pts=[];let y0=1e9,y1=-1e9;
   for(const x of [bb.min.x,bb.max.x])for(const y of [bb.min.y,bb.max.y])for(const z of [bb.min.z,bb.max.z]){
    v.set(x,y,z).applyMatrix4(mw);pts.push([v.x,v.z]);y0=Math.min(y0,v.y);y1=Math.max(y1,v.y);}
+  // an outline body (ExtrudeGeometry, e.g. an L-shaped school) is its own
+  // corners, not its bounding box: the box covered the yard and the street
+  // (ROAD only; DOUBLE keeps the box hull, which the page itself uses)
+  let rp=null;if(g.type==='ExtrudeGeometry'&&g.attributes.position){const pa=g.attributes.position;rp=[];
+   for(let i=0;i<pa.count;i++){v.fromBufferAttribute(pa,i).applyMatrix4(mw);rp.push([v.x,v.z]);}}
   if(y1<=0.5||y1-y0<6||y0<-1||y0>1.5)return; // standing on the ground
   const hl=hull(pts),a=area(hl);if(a<60)return;
   const mats=[].concat(o.material);const op=Math.max(...mats.map(mm=>mm.transparent?mm.opacity:1));
   if(op<0.8)return;
   if(mats.some(mm=>mm.depthTest===false))seeThrough.push({cx:(Math.min(...pts.map(p=>p[0]))+Math.max(...pts.map(p=>p[0])))/2,cz:(Math.min(...pts.map(p=>p[1]))+Math.max(...pts.map(p=>p[1])))/2,st:frames(st)});
   let cx=0,cz=0;hl.forEach(p=>{cx+=p[0];cz+=p[1];});cx/=hl.length;cz/=hl.length;
-  bodies.push({h:hl,a,y0,y1,cx,cz,st:frames(st),geo:g.type});}
+  bodies.push({h:hl,hr:rp?hull(rp):hl,a,y0,y1,cx,cz,st:frames(st),geo:g.type});}
  (function walk(o){if(!o.visible)return;o.children.forEach(walk);
   if(!o.isMesh||o.material.type==='ShaderMaterial')return;
   const g=o.geometry,t=g&&g.type;
@@ -171,11 +176,11 @@ function margin(h,x,z){let m=1e9;for(let i=0;i<h.length;i++){const a=h[i],b=h[(i
     if(id&&cellAt(x+1.5,z)===id&&cellAt(x-1.5,z)===id&&cellAt(x,z+1.5)===id&&cellAt(x,z-1.5)===id){
      const k='C'+id+'|'+ri;const e=road.get(k)||{len:0,kind:'data',id,ri,x,z};e.len+=seg;road.set(k,e);}
     (gIdx[Math.floor(x/50)+','+Math.floor(z/50)]||[]).forEach(bi=>{const b=ground[bi];
-     if(margin(b.h,x,z)>=1.5){const k='B'+bi+'|'+ri;const e=road.get(k)||{len:0,kind:'hand',bi,ri,x,z};e.len+=seg;road.set(k,e);}});}}});
+     if(margin(b.hr,x,z)>=1.5){const k='B'+bi+'|'+ri;const e=road.get(k)||{len:0,kind:'hand',bi,ri,x,z};e.len+=seg;road.set(k,e);}});}}});
  // hand bodies on the carriageway (area)
  ground.forEach((b,bi)=>{let n=0,ri=-1;
   const mnx=Math.min(...b.h.map(p=>p[0])),mxx=Math.max(...b.h.map(p=>p[0])),mnz=Math.min(...b.h.map(p=>p[1])),mxz=Math.max(...b.h.map(p=>p[1]));
-  for(let z=Math.floor(mnz)+0.5;z<mxz;z++)for(let x=Math.floor(mnx)+0.5;x<mxx;x++){if(margin(b.h,x,z)<0)continue;
+  for(let z=Math.floor(mnz)+0.5;z<mxz;z++)for(let x=Math.floor(mnx)+0.5;x<mxx;x++){if(margin(b.hr,x,z)<0)continue;
    if(ALLOW_ROAD.some(al=>Math.hypot(al[0]-x,al[1]-z)<al[2]))continue;
    if(carriage(x,z)>=1.5)n++;}
   if(n>=40){const k='B'+bi+'|w';if(![...road.keys()].some(kk=>kk.startsWith('B'+bi+'|')))road.set(k,{len:0,area:n,kind:'hand',bi,ri:-1,x:b.cx,z:b.cz});}});

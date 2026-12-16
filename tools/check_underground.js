@@ -18,3 +18,11 @@ const OFFROAD={O5:'Odori Park 4-chome',plaza4:'4PLA (building connection)',O36:'
 let bad=0;ctx.EXITS.forEach(ex=>{const w=ctx.ugW(ex),d=near(w);if(d>12&&!OFFROAD[ex[2]])bad++;
  console.log(ex[2].padEnd(12),w.map(v=>v.toFixed(0)).join(','),'road '+d.toFixed(1)+'m'+(d>12?(OFFROAD[ex[2]]?'  (ok: '+OFFROAD[ex[2]]+')':'  <-- far'):''));});
 console.log(bad?bad+' exits far from a road':'ALL EXITS within 12m of a road edge');
+// --selftest: move every exit 25-60 m off into a block (no road edge within 15 m) and make sure
+// the same rule flags each one; fails if a moved exit would pass.
+if(process.argv.includes('--selftest')){let tried=0,missed=0;
+ ctx.EXITS.forEach(ex=>{if(OFFROAD[ex[2]])return;let moved=null;
+  for(const r of [25,35,45,60]){for(let k=0;k<8&&!moved;k++){const a=k*Math.PI/4,m=[ex[0]+r*Math.cos(a),ex[1]+r*Math.sin(a),...ex.slice(2)];if(near(ctx.ugW(m))>15)moved=m;}if(moved)break;}
+  if(!moved)return;tried++;const d=near(ctx.ugW(moved));if(!(d>12&&!OFFROAD[moved[2]])){missed++;console.log('  MISSED exit',ex[2]);}});
+ console.log(missed||!tried?`exit selftest: FAIL (${missed} of ${tried} moved exits not caught)`:`exit selftest: ok (${tried} moved exits all caught)`);process.exit(missed||!tried?1:0);}
+if(bad)process.exitCode=1;

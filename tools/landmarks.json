@@ -143,6 +143,27 @@
    "photos_note": "v113 (2026-12-11 Claude): position and size were checked against PLATEAU/OSM; photo source was not recorded"
   },
   {
+   "id": "donkiSusukino",
+   "name": "ドン・キホーテすすきの店",
+   "parts": [
+    {
+     "osm": [
+      152,
+      463
+     ]
+    },
+    {
+     "osm": [
+      141,
+      457
+     ]
+    }
+   ],
+   "model": "hand",
+   "photos": [],
+   "photos_note": "2026-12-16 Claude: moved onto the 8F building on the east side of Ekimae-dori (アニキ 「駅前通りに面してるはずだ」); footprint and height from OSM. The old box stood 50 m east, mid-block. Muse's Susukino position table (data-muse/susukino_positions/) to confirm."
+  },
+  {
    "id": "kaniShogun",
    "name": "かに将軍 札幌本店",
    "parts": [
@@ -257,7 +278,7 @@
     }
    ],
    "model": "block",
-   "color": "#d8c8c4",
+   "color": "#8a7364",
    "photos": [
     "https://hotel-a1.com/top.html"
    ]
@@ -278,7 +299,7 @@
     }
    ],
    "model": "block",
-   "color": "#c3ccd6",
+   "color": "#b8c4cc",
    "photos": [
     "https://www.hotenavi.com/hotel-es/"
    ]
@@ -331,7 +352,7 @@
     }
    ],
    "model": "block",
-   "color": "#d8cbb8",
+   "color": "#c9b299",
    "photos": [
     "https://www.blue-hotel.com/sjuprim/"
    ]
@@ -351,7 +372,7 @@
     }
    ],
    "model": "block",
-   "color": "#c9d2d8",
+   "color": "#e8e6e1",
    "photos": [
     "http://hotel-affetto.jp/"
    ]
@@ -371,7 +392,7 @@
     }
    ],
    "model": "block",
-   "color": "#e0cfc4",
+   "color": "#cbb8ac",
    "photos": [
     "https://www.hotenavi.com/bh-014/"
    ]
@@ -391,7 +412,7 @@
     }
    ],
    "model": "block",
-   "color": "#2c2a55",
+   "color": "#3a4a55",
    "photos": [
     "https://www.hotenavi.com/la-mer/"
    ]
@@ -411,7 +432,7 @@
     }
    ],
    "model": "block",
-   "color": "#8d9299",
+   "color": "#edeef0",
    "photos": [
     "https://www.hotenavi.com/jla-mer/"
    ]
@@ -431,7 +452,7 @@
     }
    ],
    "model": "block",
-   "color": "#e8e6e2",
+   "color": "#e8e6df",
    "photos": [
     "https://www.hotenavi.com/rima-luxe/"
    ]
@@ -451,7 +472,7 @@
     }
    ],
    "model": "block",
-   "color": "#7a4a3a",
+   "color": "#101114",
    "photos": [
     "https://www.hotenavi.com/bh-006/"
    ]
@@ -471,7 +492,7 @@
     }
    ],
    "model": "block",
-   "color": "#9aa0a6",
+   "color": "#8fa3b0",
    "photos": [
     "https://blue-hotel.com/love2/"
    ]
@@ -491,7 +512,7 @@
     }
    ],
    "model": "block",
-   "color": "#b8a9a0",
+   "color": "#d97bb8",
    "photos": [
     "https://luminar.jp"
    ]
@@ -511,7 +532,7 @@
     }
    ],
    "model": "block",
-   "color": "#b8a9a0",
+   "color": "#8a4a56",
    "photos": [
     "https://www.hotenavi.com/rima-style/"
    ]
@@ -531,7 +552,7 @@
     }
    ],
    "model": "block",
-   "color": "#4c4a52",
+   "color": "#9b9b97",
    "photos": [
     "https://www.hotenavi.com/vla-mer/"
    ]
@@ -551,7 +572,7 @@
     }
    ],
    "model": "block",
-   "color": "#b8a9a0",
+   "color": "#c8a06b",
    "photos": [
     "https://www.hotenavi.com/crx/"
    ]
@@ -571,7 +592,7 @@
     }
    ],
    "model": "block",
-   "color": "#b8a9a0",
+   "color": "#f2f2ef",
    "photos": [
     "https://www.hotenavi.com/landl/"
    ]
