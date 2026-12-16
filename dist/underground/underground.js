@@ -1764,6 +1764,16 @@ function osmPolygon(pts,color,op,y,order){
 var ODORI_BLK=[[335.2,112.1],[202.4,115.4],[77.5,103],[-61.9,106.6],[-185.3,115.4],
  [-316.2,115.1],[-443.8,115.4],[-577.7,121],[-698.7,121],[-829.4,109],[-969.5,95.4],[-1089.5,113.3]];
 var ODORI_LZ=-2.4,ODORI_D=67;
+// what else stands inside the park blocks (world x, z, half sizes along
+// the grid): the TV Tower on the east part of W1 and the Odori koban.
+// Park trees, lamps, hedges and the winter market keep off them.
+var ODORI_KEEP=[[358,-230,25,23],[346,-255,10,8]].map(function(o){
+ var oz=o[1]+164.5;return [o[0]*Math.cos(0.184)-oz*Math.sin(0.184),
+  o[0]*Math.sin(0.184)+oz*Math.cos(0.184)-ODORI_LZ,o[2],o[3]];});
+function odoriFree(lx,lz,pad){pad=pad||0;
+ for(var i=0;i<ODORI_KEEP.length;i++){var k=ODORI_KEEP[i];
+  if(Math.abs(lx-k[0])<k[2]+pad&&Math.abs(lz-k[1])<k[3]+pad)return false;}
+ return true;}
 // Odori Park: W1-W12, about 1.5km, 68m wide, 12 blocks (official).
 // W1 TV Tower, W3 fountain (24.2m pond), W12 rose garden + canal.
 // Local x: W1 centre 299, blocks every 129m westward; group tilted
@@ -1792,14 +1802,15 @@ var ODORI_LZ=-2.4,ODORI_D=67;
   // tree rows along both edges + inner rows
   var thw=bl/2-7;   // 7 trees per edge row, kept 7m inside the block ends so crowns stay off the cross streets
   for(var ti=0;ti<7;ti++){var tx=-thw+ti*thw/3;[-26,26].forEach(function(tz){
-   winterTree(g,cx+tx,tz,15+(ti%3)*2.5,cx+tx+tz,((ti-3+b)%4===0));});}
+   if(odoriFree(cx+tx,tz,4))winterTree(g,cx+tx,tz,15+(ti%3)*2.5,cx+tx+tz,((ti-3+b)%4===0));});}
   for(var tx2=-40;tx2<=40;tx2+=20){[-13,13].forEach(function(tz){
-   winterTree(g,cx+tx2,tz,12+((tx2+40)/20%2)*3,cx-tx2+tz,((tx2/20+b)%5===0));});}
+   if(odoriFree(cx+tx2,tz,4))winterTree(g,cx+tx2,tz,12+((tx2+40)/20%2)*3,cx-tx2+tz,((tx2/20+b)%5===0));});}
   // lamps + benches along central path
   for(var lx=-40;lx<=40;lx+=20){
-   box(0.6,9,0.6,cx+lx,4.5,-7,trunkMat,5);
-   batchAdd('sph86',lampMat,6,gm,cx+lx,9.6,-7,1.4,1.4,1.4);
-   box(6,1,2,cx+lx+10,2.6,7,trunkMat,5);}              // bench
+   if(odoriFree(cx+lx,-7,1)){
+    box(0.6,9,0.6,cx+lx,4.5,-7,trunkMat,5);
+    batchAdd('sph86',lampMat,6,gm,cx+lx,9.6,-7,1.4,1.4,1.4);}
+   if(odoriFree(cx+lx+10,7,2))box(6,1,2,cx+lx+10,2.6,7,trunkMat,5);}              // bench
   if(b===11){ // W12 rose garden + canal (82m x 2.1m, official)
    // sunken garden: canal on the east-west axis (82m x 2.1m official),
    // rose beds on both sides, frozen in winter
@@ -1840,12 +1851,14 @@ var ODORI_LZ=-2.4,ODORI_D=67;
  // border flower beds + low hedges along both edges, every block
  for(var b2=0;b2<12;b2++){var bx=cxOf(b2+1);
   [-1,1].forEach(function(sd){
-   box(100,0.9,3.2,bx,2.35,sd*21.5,hedgeMat,5);
-   for(var fx2=-46;fx2<=46;fx2+=7.5)
+   // hedge in 10m pieces, left out where the tower or koban stands
+   for(var hp=-45;hp<=45;hp+=10)if(odoriFree(bx+hp,sd*21.5,6))
+    box(10,0.9,3.2,bx+hp,2.35,sd*21.5,hedgeMat,5);
+   for(var fx2=-46;fx2<=46;fx2+=7.5)if(odoriFree(bx+fx2,sd*21.5,2))
     batchAdd('ico',hedgeMat,5,gm,bx+fx2,3.0,sd*21.5,2.3,1.0,1.7);});
   // snow drifts piled along the paths, cleared centre
   for(var dx=-42;dx<=42;dx+=21)[-1,1].forEach(function(sd){
-   batchAdd('ico',snowMat,5,gm,bx+dx+((b2*7)%5),2.5,sd*8.5,7.5,1.5,2.6);});}
+   if(odoriFree(bx+dx,sd*8.5,4))batchAdd('ico',snowMat,5,gm,bx+dx+((b2*7)%5),2.5,sd*8.5,7.5,1.5,2.6);});}
  // W2: wall fountain (33m long, 1.8m high) + border beds
  box(33,1.8,1.6,cxOf(2),3.0,-12,stoneMat,6);
  box(33,0.5,3.4,cxOf(2),2.25,-9.5,iceMat,5);
@@ -8199,7 +8212,9 @@ wallText(BLD({cx:90,cz:-842,w:96,d:92,h:42}),'S',32,16,20,3.6,'快活CLUB 札幌
  if(WI.odori)(function munichMarket(){
   var g=new THREE.Group();g.position.set(ODORI_LZ*Math.sin(0.184),0,-164.5+ODORI_LZ*Math.cos(0.184));g.rotation.y=0.184;
   scene.add(g);
-  var W1=ODORI_BLK[0][0],W2=ODORI_BLK[1][0],L=[]; // block centres from the map
+  // W1: the open west part of the block (the TV Tower stands on the
+  // east part), so the Lichterbogen sits at its middle; W2 block centre
+  var W1=ODORI_BLK[0][0]-ODORI_BLK[0][1]/2+30+29.4,W2=ODORI_BLK[1][0],L=[];
   function crown(x,y,z,rx,ry,rz,n,seed,colors){
    for(var i=0;i<n;i++){
     var a=wiRnd(seed+i*3)*6.283,f=wiRnd(seed+i*3+1),e=wiRnd(seed+i*3+2);
@@ -8233,14 +8248,8 @@ wallText(BLD({cx:90,cz:-842,w:96,d:92,h:42}),'S',32,16,20,3.6,'快活CLUB 札幌
     blending:THREE.AdditiveBlending,depthWrite:false}));
    l.renderOrder=12;g.add(l);}
   var GOLD=[0xffc95e,0xffe3ae],WARM=[0xffe3ae,0xffc95e,0xffffff];
-  // W1 Wish Birds: pair of gold wings + garland gate at the east end
-  [-1,1].forEach(function(sd){
-   for(var w=0;w<4;w++)
-    arch(W1+18+sd*(5+w*3.2),2.2,sd*2,14-w*2,10.5-w*1.5,0.34,0xffc95e,sd*0.5);
-   crown(W1+18+sd*8,7.5,sd*2,6.5,4.2,3.6,110,sd*7+1,GOLD);});
-  arch(W1+48,2.2,0,19,12.5,0.4,0xffc95e,Math.PI/2);
-  crown(W1+48,11.5,0,2.2,2.2,9.5,90,31,GOLD);
-  star(W1+18,15.8,0,3.0,0xffc95e);
+  // W1 Wish Birds (gold wings + garland gate at the east end) left out:
+  // the east end of the W1 block is the TV Tower's ground
   // wooden huts (Hutte): brown walls, steep roof with snow, warm
   // serving window and a red awning, facing the central path
   var hutWall=new THREE.MeshLambertMaterial({color:0x7a5233,
@@ -8308,14 +8317,14 @@ wallText(BLD({cx:90,cz:-842,w:96,d:92,h:42}),'S',32,16,20,3.6,'快活CLUB 札幌
    arch(W1-30+Math.cos(aa)*13,2.2,Math.sin(aa)*13,
     11,9.5,0.55,0xa8763e,aa+Math.PI/2);}
   for(var hx2=-52;hx2<=8;hx2+=11){
-   if(Math.abs(hx2+30)>12){hut(W1+hx2,-19,0);hut(W1+hx2,19,Math.PI);}}
+   if(Math.abs(hx2+30)>12&&odoriFree(W1+hx2,-19,4)&&odoriFree(W1+hx2,19,4)){hut(W1+hx2,-19,0);hut(W1+hx2,19,Math.PI);}}
   // string lights over both market blocks + lit tree rows
   [W1,W2].forEach(function(cx){
-   for(var sx=-52;sx<=52;sx+=3){
+   for(var sx=-52;sx<=52;sx+=3){if(!odoriFree(cx+sx,0,2))continue;
     L.push([cx+sx,8.6-Math.abs(Math.sin(sx*0.24))*1.1,-13,0xffe3ae]);
     L.push([cx+sx,8.6-Math.abs(Math.cos(sx*0.24))*1.1,13,0xffe3ae]);}
    for(var tx=-48;tx<=48;tx+=16){[-26,26].forEach(function(tz){
-    wiTree(L,cx+tx,tz,15,WARM,cx+tx+tz,60);});}});
+    if(odoriFree(cx+tx,tz,4))wiTree(L,cx+tx,tz,15,WARM,cx+tx+tz,60);});}});
   wiPoints(L,g,2.8);
  })();
 
