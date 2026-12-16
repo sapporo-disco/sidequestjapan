@@ -3140,10 +3140,10 @@ var LM_BUILT={"zepp":{"name":"Zepp Sapporo","model":"hand","cx":100.7,"cz":1066.
 "label":"HOTEL Pharaoh's","label_zh":"HOTEL Pharaoh's","label_en":"HOTEL Pharaoh's","color":"#e8e4da"},
 "loveA1":{"name":"ホテルA-1","model":"block","cx":-662.3,"cz":442.3,"w":18.4,"d":14.1,"rot":0.0867,"h":19,"parts":[{"poly":[[-656,435.5],[-655.5,437],[-653.5,437],[-652.5,448.5],[-670.5,450],[-672,436.5],[-659.5,435]],
 "h":19,"src":"PLATEAU"}],
-"label":"ホテルA-1","label_zh":"A-1飯店","label_en":"Hotel A-1","color":"#d8c8c4"},
+"label":"ホテルA-1","label_zh":"A-1飯店","label_en":"Hotel A-1","color":"#8a7364"},
 "loveEs":{"name":"HOTEL es'","model":"block","cx":770.4,"cz":437.5,"w":18.4,"d":17.6,"rot":0.1877,"h":8.3,"parts":[{"poly":[[777.6,427.2],[781.1,444.4],[763,447.7],[759.7,430.6]],
 "h":8.3,"src":"OSM city2"}],
-"label":"HOTEL es'","label_zh":"HOTEL es'","label_en":"HOTEL es'","color":"#c3ccd6"},
+"label":"HOTEL es'","label_zh":"HOTEL es'","label_en":"HOTEL es'","color":"#b8c4cc"},
 "loveWatergate":{"name":"ウォーターゲート札幌","model":"block","cx":-332.2,"cz":685.9,"w":33.8,"d":40.5,"rot":0.1992,"h":36.1,"parts":[{"poly":[[-320,666],[-315,695.5],[-329,698],[-330,690.5],[-336,691.5],[-337,687],[-348.5,689],[-350,680.5],[-348,680.5],[-349.5,671.5]],
 "h":36.1,"src":"PLATEAU"},{"poly":[[-347.8,686.4],[-349.3,686.7],[-351.1,677.8],[-349.7,677.5],[-351.4,669.1],[-319.7,662.7],[-315.7,682.7],[-320.9,683.7],[-321.3,681.5],[-347.8,686.9]],
 "h":19.3,"src":"OSM city2"},{"poly":[[-341.4,691.2],[-333.1,689.8],[-329,692.5],[-326.2,705.3],[-336.1,707.1],[-339.8,704.5],[-341.3,695.5],[-340.8,695.2]],
@@ -3151,43 +3151,43 @@ var LM_BUILT={"zepp":{"name":"Zepp Sapporo","model":"hand","cx":100.7,"cz":1066.
 "label":"ウォーターゲート札幌","label_zh":"Watergate札幌","label_en":"Watergate Sapporo","color":"#4a4a4e"},
 "loveSjuprim":{"name":"Blue Hotel Sju(:)pri:m","model":"block","cx":322.5,"cz":690.4,"w":21.3,"d":23.9,"rot":0.1722,"h":36.4,"parts":[{"poly":[[331,678],[334,694.5],[327.5,695.5],[328.5,701.5],[314,704],[310,681],[330,677]],
 "h":36.4,"src":"PLATEAU"}],
-"label":"Blue Hotel Sju(:)pri:m","label_zh":"Blue Hotel Sju(:)pri:m","label_en":"Blue Hotel Sju(:)pri:m","color":"#d8cbb8"},
+"label":"Blue Hotel Sju(:)pri:m","label_zh":"Blue Hotel Sju(:)pri:m","label_en":"Blue Hotel Sju(:)pri:m","color":"#c9b299"},
 "loveAffetto":{"name":"C-HOTEL affetto","model":"block","cx":-30.8,"cz":834.5,"w":31.5,"d":38.9,"rot":0.1471,"h":36,"parts":[{"poly":[[-35.5,816],[-35.5,818],[-24,816],[-24,818],[-18.5,817],[-13,847.5],[-23,849],[-22.5,853],[-26.5,853.5],[-27.5,850.5],[-44,853],[-46,839.5],[-39.5,838.5],[-39.5,837.5],[-37.5,836.5],[-37.5,833],[-36.5,833],[-38.5,816]],
 "h":36,"src":"PLATEAU"}],
-"label":"C-HOTEL affetto","label_zh":"C-HOTEL affetto","label_en":"C-HOTEL affetto","color":"#c9d2d8"},
+"label":"C-HOTEL affetto","label_zh":"C-HOTEL affetto","label_en":"C-HOTEL affetto","color":"#e8e6e1"},
 "loveZ":{"name":"ラヴホテルZ","model":"block","cx":102.5,"cz":929,"w":15.1,"d":22.3,"rot":0.1326,"h":22.9,"parts":[{"poly":[[108,917],[111.5,939],[96.5,941],[96.5,923],[98,923],[97.5,918.5]],
 "h":22.9,"src":"PLATEAU"}],
-"label":"ラヴホテルZ","label_zh":"Love Hotel Z","label_en":"Love Hotel Z","color":"#e0cfc4"},
+"label":"ラヴホテルZ","label_zh":"Love Hotel Z","label_en":"Love Hotel Z","color":"#cbb8ac"},
 "loveLaMer":{"name":"ラ・メール","model":"block","cx":174.7,"cz":911.3,"w":40.7,"d":16.5,"rot":0.1559,"h":39.5,"parts":[{"poly":[[193.5,900],[193,903],[192,903],[190,915],[169.5,916],[169.5,920.5],[155.5,920.5],[154.5,913.5],[159.5,913],[158.5,905.5]],
 "h":39.5,"src":"PLATEAU"}],
-"label":"ラ・メール","label_zh":"La Mer","label_en":"La Mer","color":"#2c2a55"},
+"label":"ラ・メール","label_zh":"La Mer","label_en":"La Mer","color":"#3a4a55"},
 "loveLaMerJunior":{"name":"ラ・メールジュニア","model":"block","cx":87.8,"cz":872.3,"w":23.8,"d":11.6,"rot":0.1722,"h":22.9,"parts":[{"poly":[[98.5,864.5],[100,876],[77,880],[75.5,869.5]],
 "h":22.9,"src":"PLATEAU"}],
-"label":"ラ・メールジュニア","label_zh":"La Mer Junior","label_en":"La Mer Junior","color":"#8d9299"},
+"label":"ラ・メールジュニア","label_zh":"La Mer Junior","label_en":"La Mer Junior","color":"#edeef0"},
 "loveRimaLuxe":{"name":"Rima Style LUXE","model":"block","cx":121.5,"cz":990.5,"w":21,"d":30,"rot":0,"h":24.7,"parts":[{"poly":[[132,975.5],[132,985.5],[126,985.5],[126,1005.5],[111,1005.5],[111,977.5],[116.5,977.5],[116.5,975.5]],
 "h":24.7,"src":"PLATEAU"}],
-"label":"Rima Style LUXE","label_zh":"Rima Style LUXE","label_en":"Rima Style LUXE","color":"#e8e6e2"},
+"label":"Rima Style LUXE","label_zh":"Rima Style LUXE","label_en":"Rima Style LUXE","color":"#e8e6df"},
 "loveSusukino1":{"name":"ススキノラヴホテル1","model":"block","cx":104.1,"cz":889.4,"w":11.4,"d":23.8,"rot":0.1932,"h":32.3,"parts":[{"poly":[[107.5,877],[112,900],[103.5,900],[103.5,897.5],[100,898],[103,877.5]],
 "h":32.3,"src":"PLATEAU"}],
-"label":"ススキノラヴホテル1","label_zh":"薄野Love Hotel 1","label_en":"Susukino Love Hotel 1","color":"#7a4a3a"},
+"label":"ススキノラヴホテル1","label_zh":"薄野Love Hotel 1","label_en":"Susukino Love Hotel 1","color":"#101114"},
 "loveSusukino2":{"name":"ススキノラヴホテル2","model":"block","cx":88.5,"cz":901.2,"w":18.1,"d":13,"rot":0.0768,"h":23.9,"parts":[{"poly":[[97,894],[98,907],[80,908],[79,895.5]],
 "h":23.9,"src":"PLATEAU"}],
-"label":"ススキノラヴホテル2","label_zh":"薄野Love Hotel 2","label_en":"Susukino Love Hotel 2","color":"#9aa0a6"},
+"label":"ススキノラヴホテル2","label_zh":"薄野Love Hotel 2","label_en":"Susukino Love Hotel 2","color":"#8fa3b0"},
 "loveLuminar":{"name":"ルミナール","model":"block","cx":88.2,"cz":921.5,"w":15.2,"d":8.7,"rot":0.1651,"h":22.5,"parts":[{"poly":[[95,916],[94,925],[81.5,927],[80,918.5]],
 "h":22.5,"src":"PLATEAU"}],
-"label":"ルミナール","label_zh":"Luminar","label_en":"Luminar","color":"#b8a9a0"},
+"label":"ルミナール","label_zh":"Luminar","label_en":"Luminar","color":"#d97bb8"},
 "loveRimaStyle":{"name":"RIMA STYLE","model":"block","cx":64.1,"cz":945.5,"w":21.1,"d":21.8,"rot":0.1698,"h":23.2,"parts":[{"poly":[[72.5,933],[74.5,944.5],[72,944.5],[72,946.5],[75,946.5],[76,954.5],[58.5,957],[57,947.5],[54.5,948],[54.5,946],[53.5,946],[52.5,939],[55,939],[55,936]],
 "h":23.2,"src":"PLATEAU"}],
-"label":"RIMA STYLE","label_zh":"RIMA STYLE","label_en":"RIMA STYLE","color":"#b8a9a0"},
+"label":"RIMA STYLE","label_zh":"RIMA STYLE","label_en":"RIMA STYLE","color":"#8a4a56"},
 "loveLets":{"name":"HOTEL LET'S SUSUKINO","model":"block","cx":52.1,"cz":864.9,"w":17.7,"d":8,"rot":0.1371,"h":29.1,"parts":[{"poly":[[60.5,860.5],[60,865],[58.5,868],[44,870],[43,863.5],[51,861]],
 "h":29.1,"src":"PLATEAU"}],
-"label":"HOTEL LET'S SUSUKINO","label_zh":"HOTEL LET'S SUSUKINO","label_en":"HOTEL LET'S SUSUKINO","color":"#4c4a52"},
+"label":"HOTEL LET'S SUSUKINO","label_zh":"HOTEL LET'S SUSUKINO","label_en":"HOTEL LET'S SUSUKINO","color":"#9b9b97"},
 "loveCrx":{"name":"CRX","model":"block","cx":-5.1,"cz":962.8,"w":11.7,"d":17.3,"rot":0.1489,"h":37.2,"parts":[{"poly":[[-8,954.5],[-8,956],[-0.5,955],[2,970.5],[-6,971.5],[-6,969.5],[-10,969.5],[-11.5,959.5],[-10,959.5],[-10.5,955]],
 "h":37.2,"src":"PLATEAU"}],
-"label":"CRX","label_zh":"CRX","label_en":"CRX","color":"#b8a9a0"},
+"label":"CRX","label_zh":"CRX","label_en":"CRX","color":"#c8a06b"},
 "loveLL":{"name":"L&L","model":"block","cx":29.5,"cz":991.5,"w":17.4,"d":25.5,"rot":0.1651,"h":25.4,"parts":[{"poly":[[36,977.5],[38.5,992.5],[35,993],[36.5,1001],[31.5,1002],[31.5,1004],[23,1005.5],[19,980.5]],
 "h":25.4,"src":"PLATEAU"}],
-"label":"L&L","label_zh":"L&L","label_en":"L&L","color":"#b8a9a0"},
+"label":"L&L","label_zh":"L&L","label_en":"L&L","color":"#f2f2ef"},
 "rokkatei":{"name":"六花亭 札幌本店","model":"hand","cx":-441.6,"cz":-773.9,"w":18.9,"d":28.5,"rot":0.1587,"h":48.8,"parts":[{"poly":[[-434.5,-789.5],[-430.5,-764.5],[-436,-763.5],[-435.5,-760.5],[-448,-758.5],[-448,-760.5],[-449,-760.5],[-452.5,-786.5]],
 "h":48.8,"src":"PLATEAU"}],
 "label":"六花亭 札幌本店","label_zh":"六花亭札幌本店","label_en":"Rokkatei Sapporo Main Store"},
@@ -3326,22 +3326,22 @@ function roofSign(b,lx,lz,w,h,text,bg,fg,face){
 // supplementary photo noted in the work memo (official unconfirmed).
 var LOVE_FACADE={
  lovePharaoh:{wall:'#e8e4da',win:'few',winC:'#3a3f4a',band:'#1e2430',bandH:0.30,stripe:'#33415e',sign:['#14181f','#e8c96a',"Pharaoh's Hotel"]},
- loveA1:{wall:'#d8c8c4',win:'grid',winC:'#5a4a44',sign:['#7a3b3b','#ffffff','HOTEL A-1']},
- loveEs:{wall:'#c3ccd6',win:'slit',winC:'#46525f',band:'#5a4a72',bandH:0.18,stripe:'#d83a2e',sign:['#2e3440','#ff5040','eS HOTEL']},
+ loveA1:{wall:'#8a7364',win:'grid',winC:'#3e342c',sign:['#ffffff','#d22630','ホテル A-1']},
+ loveEs:{wall:'#b8c4cc',win:'slit',winC:'#46525f',band:'#5a4a72',bandH:0.18,stripe:'#2e6fd8',sign:['#2e3440','#ff5040',"e' HOTEL"]},
  loveWatergate:{wall:'#4a4a4e',win:'grid',winC:'#d8c49a',band:'#2b2622',bandH:0.45,sign:['#23201d','#ffffff','HOTEL WATER GATE']},
- loveSjuprim:{wall:'#d8cbb8',win:'slit',winC:'#5c554c',stripe:'#2e6fd8',sign:['#1e2a3a','#5aa2ff','Blue Hotel']},
- loveAffetto:{wall:'#c9d2d8',win:'grid',winC:'#46545e',sign:['#33424e','#ffffff','C-HOTEL affetto']},
- loveZ:{wall:'#e0cfc4',win:'few',winC:'#6a554c',band:'#4a3a36',bandH:0.20,sign:['#ffffff','#d81b7a','Z ♥']},
- loveLaMer:{wall:'#2c2a55',win:'glass',winC:'#4a4a86',band:'#b08a4f',bandH:0.30,sign:['#f06423','#ffffff','HOTEL LaMer']},
- loveLaMerJunior:{wall:'#8d9299',win:'few',winC:'#3e444c',stripe:'#d84f35',sign:['#2fa8a0','#e0342c','LaMer Jr']},
- loveRimaLuxe:{wall:'#e8e6e2',win:'grid',winC:'#33383e',band:'#26262a',bandH:0.45,stripe:'#a08aa8',sign:['#26262a','#ffffff','Rima Style LUXE']},
- loveSusukino1:{wall:'#7a4a3a',win:'few',winC:'#2e211c',band:'#a52a24',bandH:0.28,stripe:'#1c1c1e',sign:['#1c1c1e','#ffb02e','LOVE HOTEL ONE']},
- loveSusukino2:{wall:'#9aa0a6',win:'grid',winC:'#40464e',stripe:'#c0272d',sign:['#33383e','#ff5a5a','LOVE HOTEL 2']},
- loveLuminar:{wall:'#b8a9a0',win:'grid',winC:'#55483f',sign:['#3a2430','#ffd9e4','ルミナール']},
- loveRimaStyle:{wall:'#b8a9a0',win:'grid',winC:'#55483f',sign:['#3a2430','#ffd9e4','RIMA STYLE']},
- loveLets:{wall:'#4c4a52',win:'few',winC:'#2c2a30',stripe:'#3a7bd5',sign:['#2c2a30','#fff3c9',"HOTEL LET'S"]},
- loveCrx:{wall:'#b8a9a0',win:'grid',winC:'#55483f',sign:['#3a2430','#ffd9e4','CRX']},
- loveLL:{wall:'#b8a9a0',win:'grid',winC:'#55483f',sign:['#3a2430','#ffd9e4','L&L']}
+ loveSjuprim:{wall:'#c9b299',win:'band',winC:'#2e3a44',band:'#2e6fd8',bandH:0.20,stripe:'#2e6fd8',sign:['#e8e4da','#1e5fd8','Blue Hotel']},
+ loveAffetto:{wall:'#e8e6e1',win:'few',winC:'#46545e',band:'#8a8d90',bandH:0.16,sign:['#e8e6e1','#5a5e62','affetto']},
+ loveZ:{wall:'#cbb8ac',win:'grid',winC:'#6a554c',band:'#3a3436',bandH:0.16,sign:['#ffffff','#d81b7a','HOTEL Z ♥']},
+ loveLaMer:{wall:'#3a4a55',win:'glass',winC:'#5a7484',band:'#c9b299',bandH:0.22,sign:['#ffffff','#c0272d','Hotel LaMer']},
+ loveLaMerJunior:{wall:'#edeef0',win:'band',winC:'#2e6fd8',band:'#2e7fa8',bandH:0.16,stripe:'#2e6fd8',sign:['#10283f','#2fd8c8','LaMer Jr']},
+ loveRimaLuxe:{wall:'#e8e6df',win:'grid',winC:'#33383e',band:'#1c1e22',bandH:0.30,stripe:'#8e5a6b',sign:['#8e5a6b','#ffffff','LUXE']},
+ loveSusukino1:{wall:'#101114',win:'few',winC:'#101114',band:'#101114',bandH:0.55,stripe:'#c9cdd1',sign:['#101114','#ff6a2e','LOVE HOTEL ONE']},
+ loveSusukino2:{wall:'#8fa3b0',win:'grid',winC:'#40464e',band:'#d81f26',bandH:0.16,stripe:'#d81f26',sign:['#8fa3b0','#d81f26','LOVE ♥']},
+ loveLuminar:{wall:'#d97bb8',win:'grid',winC:'#5a2a44',band:'#2a2026',bandH:0.14,sign:['#ffffff','#e06a1e','プチホテル ルミナール']},
+ loveRimaStyle:{wall:'#8a4a56',win:'few',winC:'#23252a',band:'#23252a',bandH:0.35,stripe:'#23252a',sign:['#a02030','#ffffff','HOTEL Rima style']},
+ loveLets:{wall:'#9b9b97',win:'grid',winC:'#2e3438',band:'#3a7bd5',bandH:0.10,sign:['#9b9b97','#f2c400',"HOTEL LET'S"]},
+ loveCrx:{wall:'#c8a06b',win:'slit',winC:'#3a2e22',band:'#b08a54',bandH:0.18,sign:['#c8a06b','#ffffff','Hotel Crx']},
+ loveLL:{wall:'#f2f2ef',win:'grid',winC:'#2e4a5e',band:'#2e7fc2',bandH:0.22,stripe:'#2e7fc2',sign:['#10283f','#ff8a2e','HOTEL LL']}
 };
 function loveFacadeTex(st,fw,fh,front){
  return canvasTex(512,512,function(g){
@@ -3356,7 +3356,8 @@ function loveFacadeTex(st,fw,fh,front){
    var cw=(512-36)/cols,ch=(bottom-top)/floors;
    var lit=((r*31+c*17)%100)<22;
    g.fillStyle=lit?'rgba(255,205,130,0.96)':st.winC;
-   if(st.win==='glass')g.fillRect(x+2,y+2,cw-4,ch-4);
+   if(st.win==='band')g.fillRect(x+1,y+ch*0.28,cw-2,ch*0.44);
+   else if(st.win==='glass')g.fillRect(x+2,y+2,cw-4,ch-4);
    else if(st.win==='slit')g.fillRect(x+cw*0.38,y+ch*0.12,cw*0.24,ch*0.76);
    else if(st.win==='few'){if((r+c)%3===0)g.fillRect(x+cw*0.28,y+ch*0.24,cw*0.44,ch*0.5);}
    else g.fillRect(x+cw*0.2,y+ch*0.2,cw*0.6,ch*0.58);}
@@ -3388,11 +3389,11 @@ function outlineEdges(f,minLen){
    var mx=(a[0]+b[0])/2,mz=(a[1]+b[1])/2;
    var nx=dz/len,nz=-dx/len;
    if((mx-cx)*nx+(mz-cz)*nz<0){nx=-nx;nz=-nz;}
-   out.push({mx:mx,mz:mz,len:len,ry:Math.atan2(-dz,dx),nx:nx,nz:nz,h:pt.h||f.h});}});
+   out.push({mx:mx,mz:mz,len:len,ry:Math.atan2(nx,nz),nx:nx,nz:nz,h:pt.h||f.h});}}); // ry: plane normal (sin,cos) must point outward, else facade is back-facing and invisible (La Mer plain navy, 2026-12-16)
  return out;}
 function loveFacade(id,f){
  var st=LOVE_FACADE[id];if(!st)return;
- var edges=outlineEdges(f,8);
+ var edges=outlineEdges(f,5);
  if(!edges.length)edges=[{mx:f.cx,mz:f.cz+f.d/2,len:f.w,ry:-f.rot,nx:0,nz:1,h:f.h}];
  var front=edges.reduce(function(a,e){return e.mz>a.mz?e:a;},edges[0]);
  // loveRimaLuxe sits inside the oriental hotel block; wall planes
@@ -3408,7 +3409,8 @@ function loveFacade(id,f){
   f.parts.forEach(function(pt){
    var sh=new THREE.Shape();pt.poly.forEach(function(p,i){if(i)sh.lineTo(p[0],-p[1]);else sh.moveTo(p[0],-p[1]);});
    var g=new THREE.ExtrudeGeometry(sh,{depth:pt.h||f.h,bevelEnabled:false});
-   var m=new THREE.Mesh(g,new THREE.MeshLambertMaterial({color:f.color?parseInt(String(f.color).replace('#',''),16):0xc9ced6,transparent:true,opacity:0.94,depthWrite:true}));
+   var m=new THREE.Mesh(g,[new THREE.MeshLambertMaterial({color:0xdfe5ea,transparent:true,opacity:0.98,depthWrite:true}),
+    new THREE.MeshLambertMaterial({color:f.color?parseInt(String(f.color).replace('#',''),16):0xc9ced6,transparent:true,opacity:0.94,depthWrite:true})]); // caps=snowy roof, sides=wall colour
    m.rotation.x=-Math.PI/2;m.renderOrder=7;m.userData.lm=id;scene.add(m);});
   // Love hotels (2026-12-11): the block alone does not say which hotel
   // it is, so each gets a roof sign with its name (both sides). The

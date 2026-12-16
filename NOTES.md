@@ -100,6 +100,11 @@
 ---
 ここから下が記録（新しいものが上）
 
+## 2026-12-16 underground v191（Muse）：すすきのホテル17棟の外観作り直し
+- ラ・メールが濃紺の無地だった原因：outlineEdges の ry が辺の方向で、ファサード面の法線が建物の内向きになり裏面で見えていなかった（17棟ほぼ全部）。ry=atan2(nx,nz) に直し、窓・看板・入口が見えるようにした。位置・向き・大きさは不変。
+- 17棟（Pharaoh's・A-1・es'・ウォーターゲート・Blue Hotel・affetto・Z・ラ・メール・ラ・メールジュニア・Rima Style LUXE・ススキノラヴホテル1/2・ルミナール・RIMA STYLE・LET'S・CRX・L&L）の壁色・窓・低層・看板を外観写真で照合して更新。block の屋根は雪色に。tools/landmarks.json の color も合わせた。
+- 一般ホテル（位置表31棟）はPLATEAU建物の窓描画のままで、名前・看板は未追加（作業メモに一覧）。
+
 ## 2026-12-16 本番にも入れた（Claude、underground v189）
 
 - UG_CAMFIX を本番でもオン（`?camfix=0` で前のカメラ）。本番の既知リスト（tools/check_tour_screen_known.json の live）は373ルート→0。試作の既知は18→7ルート（WRITE_KNOWN で作り直し）。
