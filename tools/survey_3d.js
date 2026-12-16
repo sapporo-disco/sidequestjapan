@@ -41,7 +41,7 @@ const sleep=ms=>new Promise(r=>setTimeout(r,ms));
   await tab.goto(`${base}${pg.url}?survey=1&fxTime=13&tx=0&tz=-400&pol=0.03&dist=520&az=0.184`,{waitUntil:'networkidle2',timeout:120000}).catch(e=>console.log('  goto:',e.message.slice(0,100)));
   await tab.waitForFunction(()=>!!window.__UG_CAM&&!!document.querySelector('canvas'),{timeout:120000});
   await sleep(20000);
-  await tab.addStyleTag({content:'body *{visibility:hidden!important} canvas,#svO,#svO *{visibility:visible!important}'});
+  await tab.addStyleTag({content:'body *{visibility:hidden!important} canvas,#svO,#svO *,#svM,#svM *{visibility:visible!important}'});
   for(const [z,rn] of ROWS)for(const [x,cn] of COLS)for(const view of [{k:'top',pol:0.03,dist:430,az:0.184},{k:'ob',pol:0.95,dist:520,az:0.184}]){
    const name=`${pg.key}_${z}_${x}_${view.k}.png`;
    await tab.evaluate((c)=>window.__UG_CAM(c),{tx:x,tz:z,pol:view.pol,dist:view.dist,az:view.az});

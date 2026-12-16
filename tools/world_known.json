@@ -1,4 +1,6 @@
 {
+ "plain|loveRimaLuxe": 1,
+ "plain|ramenYokocho": 1,
  "road|texPlane<loveFacade|Plane": 2,
  "road|clockPole<susukinoNorth|Box": 3,
  "road|nijoMarket<landmarks|Box": 16,
@@ -65,6 +67,7 @@
  "sign|signPlane<intercontinental|Plane": 4,
  "sign|signPlane<daibiruSite|Plane": 2,
  "sign|signPlane<sumitomoSite|Plane": 4,
+ "sign|signPlane<hotelBlock|Plane": 6,
  "sign|signPlane<doginSite|Plane": 2,
  "sign|texPlane<kaniShogun|Plane": 3,
  "sign|texPlane<chitosetsuru|Plane": 2,
@@ -78,6 +81,8 @@
  "sign|texPlane<akarenga|Plane": 2,
  "sign|signPlane<whiteIllumination|Plane": 2,
  "sign|signPlane<koban|Plane": 6,
+ "sign|signPlane<nakajimaPark|Plane": 2,
+ "sign|signPlane<nakajimaDetail|Plane": 2,
  "sign|signPlane<buildTram|Plane": 8,
  "over|nijoMarket<landmarks|Box": 1,
  "over|busTerminal<landmarks|Box": 1,
@@ -137,8 +142,5 @@
  "yard|soseiSquare<landmarks|Box": 1,
  "yard|clockTower<landmarks|Box": 2,
  "yard|nakajimaPark<landmarks|Box": 1,
- "yard|(top)|Plane": 4,
- "sign|signPlane<hotelBlock|Plane": 6,
- "sign|signPlane<nakajimaPark|Plane": 2,
- "sign|signPlane<nakajimaDetail|Plane": 2
+ "yard|(top)|Plane": 4
 }
