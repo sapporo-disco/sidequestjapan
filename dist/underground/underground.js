@@ -2340,7 +2340,7 @@ function buildingH(x,z){
   if(ix>=0&&ix<COL_W&&iz>=0&&iz<COL_H){
    var v=colGrid[iz*COL_W+ix];if(v>m)m=v;}}
  return m;}
-var camColDist=null,camOverrideActive=false,camLift=0;
+var camColDist=null,camOverrideActive=false,camLift=0,userCam=false;
 function resolveCameraCollision(dt){
  if(camOverrideActive){camColDist=null;return;}
  // The tour's opening glide and the walk are choreographed: the walk
@@ -2374,7 +2374,10 @@ function resolveCameraCollision(dt){
  // That snapped the camera in and out every frame while pinching
  // (2026-12-16 アニキ「近づいたら飛ぶ」). Only lift it smoothly over the
  // roof under it.
- if(!tour){camColDist=null;
+ if(tour)userCam=false;
+ // Only once the visitor moves the map themselves (pan/pinch/wheel):
+ // the framing left by a finished tour keeps the pull-in.
+ if(!tour&&userCam){camColDist=null;
   var rhF=buildingH(camera.position.x,camera.position.z),
       needF=rhF>0?Math.max(0,rhF+4-camera.position.y):0;
   camLift+=(needF-camLift)*Math.min(1,dt*(needF>camLift?9:2.5));
@@ -12811,7 +12814,7 @@ function clampOrbit(){
 // finger 1:1 instead of lagging behind it.
 function metresPerPixel(){
  return 2*orbit.dist*Math.tan(camera.fov*Math.PI/360)/Math.max(1,innerHeight);}
-function panBy(dx,dy){var s=metresPerPixel(),sa=Math.sin(orbit.az),ca=Math.cos(orbit.az);
+function panBy(dx,dy){userCam=true;var s=metresPerPixel(),sa=Math.sin(orbit.az),ca=Math.cos(orbit.az);
  // screen-right on the ground is (ca,-sa); screen-down is toward the camera
  var fx=sa,fz=ca; // horizontal direction from target to camera
  target.x-=dx*s*ca;target.z+=dx*s*sa;
@@ -12822,7 +12825,7 @@ function panBy(dx,dy){var s=metresPerPixel(),sa=Math.sin(orbit.az),ca=Math.cos(o
 // Zoom around a screen point: the ground under the fingers stays
 // under the fingers, and pinching back out returns to the exact
 // same framing (no one-way drift toward the hotel).
-function zoomAt(factor,sx,sy){
+function zoomAt(factor,sx,sy){userCam=true;
  var oldDist=targetDist;
  var newDist=Math.max(55,Math.min(2100,oldDist*factor));
  if(newDist===oldDist)return;

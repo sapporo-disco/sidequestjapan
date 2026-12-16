@@ -27,7 +27,13 @@ const DEFAULT=('odori:nikko odori:forza odori:richEkimae odori:cross odori:grand
 // Known and accepted, one route only (Odori station to Odori park, 43 m
 // underground, overview camera): the camera brushes a post of the event
 // booth and comes up over the road layer. Only shrink this list.
-const KNOWN={'odori:odoripark':/^box \(|^@27\d\d$/};
+// The road-layer hit is keyed by what the source line draws (asphalt /
+// shoulder ribbons), not by its line number, which moves with every edit
+// above it (2026-12-16: 27xx -> 28xx broke the old regex).
+const UGSRC=fs.readFileSync(path.join(__dirname,'../dist/underground/underground.js'),'utf8').split('\n');
+const roadLine=k=>{const m=/^@(\d+)$/.exec(k);if(!m)return false;const n=+m[1];
+ return [n-2,n-1,n].some(i=>/roadGeo\(|var (shoulder|asphalt)=/.test(UGSRC[i-1]||''));};
+const KNOWN={'odori:odoripark':{test:k=>/^box \(/.test(k)||roadLine(k)}};
 function ptTri(p,t){const[a,b,c]=t;const sub=(u,v)=>[u[0]-v[0],u[1]-v[1],u[2]-v[2]],dot=(u,v)=>u[0]*v[0]+u[1]*v[1]+u[2]*v[2];
  const ab=sub(b,a),ac=sub(c,a),ap=sub(p,a);const d1=dot(ab,ap),d2=dot(ac,ap);let q;
  if(d1<=0&&d2<=0)q=a;else{const bp=sub(p,b),d3=dot(ab,bp),d4=dot(ac,bp);
