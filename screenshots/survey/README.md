@@ -1,6 +1,6 @@
 # 3D 区画写真（自動撮影）
 
-撮影 2026/12/16 16:27:13 JST・commit fbba419
+撮影 2026/12/16 16:44:06 JST・commit 0aa8bc6
 
 赤丸 = 道路の上にある物、ピンク丸 = 建物から4m以上離れた看板、青丸 = 実際の水面から8m以上外れた川（tools/check_world.js の判定。全体で 道路上 2745 件・看板 147 件・川 0 件）。
 「差分」= 前回の撮影から変わった所を赤く塗った画像（0.5%以上変わった区画だけ）。真上の写真は上が北。
@@ -45,7 +45,7 @@
 
 ### 札幌駅北口・東（x 300, z -1050）赤丸 39
 
-<img src="live_-1050_300_top.png" width="420"> <img src="live_-1050_300_ob.png" width="420"> <img src="live_-1050_300_top_diff.png" width="420"> <img src="live_-1050_300_ob_diff.png" width="420">
+<img src="live_-1050_300_top.png" width="420"> <img src="live_-1050_300_ob.png" width="420">
 
 - 道路上 texPlane<tokyu|Plane (118.7,-895.4)
 - 道路上 winterTree<soseiRiver|Cylinder (246,-1068)
@@ -116,7 +116,7 @@
 
 ### 札幌駅南口・東（x 300, z -750）赤丸 73
 
-<img src="live_-750_300_top.png" width="420"> <img src="live_-750_300_ob.png" width="420"> <img src="live_-750_300_top_diff.png" width="420"> <img src="live_-750_300_ob_diff.png" width="420">
+<img src="live_-750_300_top.png" width="420"> <img src="live_-750_300_ob.png" width="420">
 
 - 道路上 texPlane<tokyu|Plane (118.7,-895.4)
 - 道路上 winterTree<soseiRiver|Cylinder (258.3,-999.1)
@@ -188,7 +188,7 @@
 
 ### 北2条〜北1条・東（x 300, z -450）赤丸 135
 
-<img src="live_-450_300_top.png" width="420"> <img src="live_-450_300_ob.png" width="420"> <img src="live_-450_300_top_diff.png" width="420"> <img src="live_-450_300_ob_diff.png" width="420">
+<img src="live_-450_300_top.png" width="420"> <img src="live_-450_300_ob.png" width="420"> <img src="live_-450_300_ob_diff.png" width="420">
 
 - 道路上 soseiSquare<landmarks|Sphere (224,-419)
 - 道路上 soseiSquare<landmarks|Sphere (356,-419)
@@ -206,7 +206,7 @@
 
 ### 北2条〜北1条・創成川東（x 600, z -450）赤丸 17
 
-<img src="live_-450_600_top.png" width="420"> <img src="live_-450_600_ob.png" width="420"> <img src="live_-450_600_ob_diff.png" width="420">
+<img src="live_-450_600_top.png" width="420"> <img src="live_-450_600_ob.png" width="420">
 
 - 道路上 soseiSquare<landmarks|Sphere (356,-419)
 - 道路上 winterTree<soseiRiver|Cylinder (342.2,-685.1)
@@ -224,7 +224,7 @@
 
 ### 大通・西（x -300, z -150）赤丸 18
 
-<img src="live_-150_-300_top.png" width="420"> <img src="live_-150_-300_ob.png" width="420"> <img src="live_-150_-300_top_diff.png" width="420"> <img src="live_-150_-300_ob_diff.png" width="420">
+<img src="live_-150_-300_top.png" width="420"> <img src="live_-150_-300_ob.png" width="420">
 
 - 道路上 winterTree|Cylinder (-243,-63)
 - 道路上 winterTree|Cylinder (-265,-255)
@@ -242,7 +242,7 @@
 
 ### 大通・駅前通（x 0, z -150）赤丸 71
 
-<img src="live_-150_0_top.png" width="420"> <img src="live_-150_0_ob.png" width="420"> <img src="live_-150_0_top_diff.png" width="420"> <img src="live_-150_0_ob_diff.png" width="420">
+<img src="live_-150_0_top.png" width="420"> <img src="live_-150_0_ob.png" width="420">
 
 - 道路上 texPlane<fourPla|Plane (8.7,15.1)
 - 道路上 ekimaeDori<landmarks|Box (16,-120)
@@ -260,7 +260,7 @@
 
 ### 大通・東（x 300, z -150）赤丸 197
 
-<img src="live_-150_300_top.png" width="420"> <img src="live_-150_300_ob.png" width="420"> <img src="live_-150_300_top_diff.png" width="420"> <img src="live_-150_300_ob_diff.png" width="420">
+<img src="live_-150_300_top.png" width="420"> <img src="live_-150_300_ob.png" width="420"> <img src="live_-150_300_top_diff.png" width="420">
 
 - 道路上 clockTower<landmarks|Box (157.6,-404.2)
 - 道路上 winterTree<soseiRiver|Cylinder (368.5,-407.6)
@@ -278,7 +278,7 @@
 
 ### 大通・創成川東（x 600, z -150）赤丸 180
 
-<img src="live_-150_600_top.png" width="420"> <img src="live_-150_600_ob.png" width="420"> <img src="live_-150_600_top_diff.png" width="420"> <img src="live_-150_600_ob_diff.png" width="420">
+<img src="live_-150_600_top.png" width="420"> <img src="live_-150_600_ob.png" width="420">
 
 - 道路上 winterTree<soseiRiver|Cylinder (368.5,-407.6)
 - 道路上 winterTree<soseiRiver|Cylinder (394.5,-407.6)
@@ -296,7 +296,7 @@
 
 ### 狸小路・西（x -300, z 150）赤丸 3
 
-<img src="live_150_-300_top.png" width="420"> <img src="live_150_-300_ob.png" width="420"> <img src="live_150_-300_ob_diff.png" width="420">
+<img src="live_150_-300_top.png" width="420"> <img src="live_150_-300_ob.png" width="420">
 
 - 道路上 winterTree|Cylinder (-243,-63)
 - 道路上 winterTree|Cylinder (-377,-87)
@@ -313,7 +313,7 @@
 
 ### 狸小路・駅前通（x 0, z 150）赤丸 49
 
-<img src="live_150_0_top.png" width="420"> <img src="live_150_0_ob.png" width="420"> <img src="live_150_0_ob_diff.png" width="420">
+<img src="live_150_0_top.png" width="420"> <img src="live_150_0_ob.png" width="420">
 
 - 道路上 clockPole<susukinoNorth|Box (119.7,345.6)
 - 道路上 signPlane<touristFacilities|Plane (25,398)
@@ -331,7 +331,7 @@
 
 ### 狸小路・東（x 300, z 150）赤丸 75
 
-<img src="live_150_300_top.png" width="420"> <img src="live_150_300_ob.png" width="420"> <img src="live_150_300_top_diff.png" width="420"> <img src="live_150_300_ob_diff.png" width="420">
+<img src="live_150_300_top.png" width="420"> <img src="live_150_300_ob.png" width="420">
 
 - 道路上 clockPole<susukinoNorth|Box (119.7,345.6)
 - 道路上 signPlane<nijoMarket|Plane (554.1,170.4)
@@ -349,7 +349,7 @@
 
 ### 狸小路・創成川東（x 600, z 150）赤丸 176
 
-<img src="live_150_600_top.png" width="420"> <img src="live_150_600_ob.png" width="420"> <img src="live_150_600_top_diff.png" width="420"> <img src="live_150_600_ob_diff.png" width="420">
+<img src="live_150_600_top.png" width="420"> <img src="live_150_600_ob.png" width="420">
 
 - 道路上 nijoMarket<landmarks|Box (606,165)
 - 道路上 nijoMarket<landmarks|Sphere (570.9,173.1)
@@ -398,7 +398,7 @@
 
 ### すすきの・東（x 300, z 450）赤丸 9
 
-<img src="live_450_300_top.png" width="420"> <img src="live_450_300_ob.png" width="420"> <img src="live_450_300_ob_diff.png" width="420">
+<img src="live_450_300_top.png" width="420"> <img src="live_450_300_ob.png" width="420">
 
 - 道路上 clockPole<susukinoNorth|Box (119.7,345.6)
 - 道路上 signPlane<hotelBlock|Plane (193.2,492.2)
@@ -415,7 +415,7 @@
 
 ### すすきの・創成川東（x 600, z 450）赤丸 69
 
-<img src="live_450_600_top.png" width="420"> <img src="live_450_600_ob.png" width="420"> <img src="live_450_600_top_diff.png" width="420"> <img src="live_450_600_ob_diff.png" width="420">
+<img src="live_450_600_top.png" width="420"> <img src="live_450_600_ob.png" width="420">
 
 - 道路上 winterTree<soseiRiver|Cylinder (481.6,200.6)
 - 道路上 winterTree<soseiRiver|Cylinder (507.6,200.6)
@@ -457,7 +457,7 @@
 
 ### すすきの南・東（x 300, z 750）赤丸 8
 
-<img src="live_750_300_top.png" width="420"> <img src="live_750_300_ob.png" width="420"> <img src="live_750_300_top_diff.png" width="420"> <img src="live_750_300_ob_diff.png" width="420">
+<img src="live_750_300_top.png" width="420"> <img src="live_750_300_ob.png" width="420">
 
 - 道路上 builtBlocks|Extrude (88.5,901)
 - 道路上 texPlane<loveFacade|Plane (89,907.7)
@@ -474,7 +474,7 @@
 
 ### すすきの南・創成川東（x 600, z 750）赤丸 3
 
-<img src="live_750_600_top.png" width="420"> <img src="live_750_600_ob.png" width="420"> <img src="live_750_600_top_diff.png" width="420"> <img src="live_750_600_ob_diff.png" width="420">
+<img src="live_750_600_top.png" width="420"> <img src="live_750_600_ob.png" width="420">
 
 - 道路上 winterTree<soseiRiver|Cylinder (534.6,496.7)
 - 道路上 winterTree<soseiRiver|Cylinder (560.6,496.7)
@@ -497,7 +497,7 @@
 
 ### 中島公園北・駅前通（x 0, z 1050）赤丸 9
 
-<img src="live_1050_0_top.png" width="420"> <img src="live_1050_0_ob.png" width="420"> <img src="live_1050_0_top_diff.png" width="420"> <img src="live_1050_0_ob_diff.png" width="420">
+<img src="live_1050_0_top.png" width="420"> <img src="live_1050_0_ob.png" width="420">
 
 - 道路上 builtBlocks|Extrude (88.5,901)
 - 道路上 texPlane<loveFacade|Plane (89,907.7)
@@ -514,7 +514,7 @@
 
 ### 中島公園北・東（x 300, z 1050）赤丸 7
 
-<img src="live_1050_300_top.png" width="420"> <img src="live_1050_300_ob.png" width="420"> <img src="live_1050_300_top_diff.png" width="420"> <img src="live_1050_300_ob_diff.png" width="420">
+<img src="live_1050_300_top.png" width="420"> <img src="live_1050_300_ob.png" width="420">
 
 - 道路上 builtBlocks|Extrude (88.5,901)
 - 道路上 texPlane<loveFacade|Plane (89,907.7)
@@ -545,7 +545,7 @@
 
 ### 中島公園・駅前通（x 0, z 1350）赤丸 2
 
-<img src="live_1350_0_top.png" width="420"> <img src="live_1350_0_ob.png" width="420"> <img src="live_1350_0_top_diff.png" width="420"> <img src="live_1350_0_ob_diff.png" width="420">
+<img src="live_1350_0_top.png" width="420"> <img src="live_1350_0_ob.png" width="420">
 
 - 道路上 winterTree<nakajimaDetail|Cylinder (92,1254)
 - 看板 signPlane<drugstoreSigns|Plane (-233,1132.8)
@@ -554,7 +554,7 @@
 
 ### 中島公園・東（x 300, z 1350）赤丸 10
 
-<img src="live_1350_300_top.png" width="420"> <img src="live_1350_300_ob.png" width="420"> <img src="live_1350_300_top_diff.png" width="420"> <img src="live_1350_300_ob_diff.png" width="420">
+<img src="live_1350_300_top.png" width="420"> <img src="live_1350_300_ob.png" width="420">
 
 - 道路上 winterTree<nakajimaDetail|Cylinder (92,1254)
 - 道路上 parkHotel<landmarks|Box (353,1342)
@@ -585,11 +585,11 @@
 
 ### 中島公園南・駅前通（x 0, z 1650）赤丸 0
 
-<img src="live_1650_0_top.png" width="420"> <img src="live_1650_0_ob.png" width="420"> <img src="live_1650_0_top_diff.png" width="420"> <img src="live_1650_0_ob_diff.png" width="420">
+<img src="live_1650_0_top.png" width="420"> <img src="live_1650_0_ob.png" width="420">
 
 ### 中島公園南・東（x 300, z 1650）赤丸 0
 
-<img src="live_1650_300_top.png" width="420"> <img src="live_1650_300_ob.png" width="420"> <img src="live_1650_300_top_diff.png" width="420"> <img src="live_1650_300_ob_diff.png" width="420">
+<img src="live_1650_300_top.png" width="420"> <img src="live_1650_300_ob.png" width="420">
 
 ### 中島公園南・創成川東（x 600, z 1650）赤丸 0
 
