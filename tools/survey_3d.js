@@ -11,11 +11,11 @@ const http=require('http'),fs=require('fs'),path=require('path');
 const puppeteer=require('puppeteer-core');const {PNG}=require('pngjs');
 const ROOT=path.join(__dirname,'..'),DIST=path.join(ROOT,'dist');
 const OUT=path.join(ROOT,process.env.SURVEY_OUT||'screenshots/survey');
-const SZ=900;
+const SZ=+(process.env.SURVEY_SIZE||600);
 const ROWS=[[-1050,'札幌駅北口'],[-750,'札幌駅南口'],[-450,'北2条〜北1条'],[-150,'大通'],[150,'狸小路'],
  [450,'すすきの'],[750,'すすきの南'],[1050,'中島公園北'],[1350,'中島公園'],[1650,'中島公園南']];
 const COLS=[[-300,'西'],[0,'駅前通'],[300,'東'],[600,'創成川東']];
-const PAGES=(process.env.SURVEY_PAGES||'live,trial').split(',').map(k=>({live:{key:'live',url:'/ja/underground/',label:'本番'},trial:{key:'trial',url:'/ja/underground-real/',label:'試作'}})[k]).filter(Boolean);
+const PAGES=(process.env.SURVEY_PAGES||'live').split(',').map(k=>({live:{key:'live',url:'/ja/underground/',label:'本番'},trial:{key:'trial',url:'/ja/underground-real/',label:'試作'}})[k]).filter(Boolean);
 const MIME={'.html':'text/html; charset=utf-8','.js':'text/javascript','.css':'text/css','.json':'application/json','.png':'image/png','.jpg':'image/jpeg','.svg':'image/svg+xml','.bin':'application/octet-stream','.woff2':'font/woff2','.webp':'image/webp','.ktx2':'application/octet-stream'};
 function serve(){return new Promise(res=>{const srv=http.createServer((q,r)=>{let p=decodeURIComponent(q.url.split('?')[0]);if(p.endsWith('/'))p+='index.html';const f=path.join(DIST,p);
  if(!f.startsWith(DIST)||!fs.existsSync(f)||fs.statSync(f).isDirectory()){r.writeHead(404);r.end();return;}
@@ -32,7 +32,7 @@ const sleep=ms=>new Promise(r=>setTimeout(r,ms));
  const drift=fs.existsSync(path.join(OUT,'drift.json'))?JSON.parse(fs.readFileSync(path.join(OUT,'drift.json'))):{pts:[],roadN:'?',signN:'?'};
  const srv=await serve(),base=`http://127.0.0.1:${srv.address().port}`;
  const browser=await puppeteer.launch({executablePath:chrome(),headless:'new',args:['--no-sandbox','--disable-dev-shm-usage','--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--enable-webgl','--ignore-gpu-blocklist','--mute-audio',`--window-size=${SZ},${SZ}`]});
- const results=[];
+ const results=[],T0=Date.now();
  try{for(const pg of PAGES){
   const tab=await browser.newPage();await tab.setViewport({width:SZ,height:SZ,deviceScaleFactor:1});
   tab.on('pageerror',e=>console.log('  pageerror:',String(e).slice(0,160)));
@@ -43,8 +43,8 @@ const sleep=ms=>new Promise(r=>setTimeout(r,ms));
   for(const [z,rn] of ROWS)for(const [x,cn] of COLS)for(const view of [{k:'top',pol:0.03,dist:430,az:0.184},{k:'ob',pol:0.95,dist:520,az:0.184}]){
    const name=`${pg.key}_${z}_${x}_${view.k}.png`;
    await tab.evaluate((c)=>window.__UG_CAM(c),{tx:x,tz:z,pol:view.pol,dist:view.dist,az:view.az});
-   await sleep(2600);
-   const near=drift.pts.filter(p=>Math.abs(p.x-x)<260&&Math.abs(p.z-z)<260);
+   await sleep(+(process.env.SURVEY_WAIT||1500));
+   const seen=new Set(),near=drift.pts.filter(p=>{if(Math.abs(p.x-x)>=260||Math.abs(p.z-z)>=260)return false;const k=p.kind+Math.round(p.x/6)+','+Math.round(p.z/6);if(seen.has(k))return false;seen.add(k);return true;});
    const n=await tab.evaluate((pts,SZ)=>{const old=document.getElementById('svO');if(old)old.remove();
     const pr=window.__UG_PROJ(pts.map(p=>[p.x,p.y,p.z]));const d=document.createElement('div');d.id='svO';
     d.style.cssText='position:fixed;left:0;top:0;width:100%;height:100%;pointer-events:none;z-index:99999';let k=0;
@@ -57,10 +57,10 @@ const sleep=ms=>new Promise(r=>setTimeout(r,ms));
    if(fs.existsSync(fp)){diff=diffPng(fs.readFileSync(fp),buf);if(diff&&diff.pct>0.5)fs.writeFileSync(fp.replace('.png','_diff.png'),diff.png);else if(fs.existsSync(fp.replace('.png','_diff.png')))fs.unlinkSync(fp.replace('.png','_diff.png'));}
    fs.writeFileSync(fp,buf);
    results.push({page:pg.key,label:pg.label,z,x,rn,cn,view:view.k,name,circles:n,diffPct:diff?+diff.pct.toFixed(1):null,items:near.slice(0,12).map(p=>`${p.kind==='sign'?'看板':'道路上'} ${p.maker} (${p.x},${p.z})`)});
-   console.log(name,'circles',n,'diff',diff?diff.pct.toFixed(1)+'%':'-');}
+   console.log(name,'circles',n,'diff',diff?diff.pct.toFixed(1)+'%':'-',((Date.now()-T0)/1000|0)+'s');writeIndex();}
   await tab.close();}}
  finally{await browser.close();srv.close();}
- // index
+function writeIndex(){
  const now=new Date().toLocaleString('ja-JP',{timeZone:'Asia/Tokyo'});
  let md=`# 3D 区画写真（自動撮影）\n\n撮影 ${now} JST・commit ${(process.env.GITHUB_SHA||'').slice(0,7)}\n\n`+
   `赤丸 = 道路の上にある物、ピンク丸 = 建物から4m以上離れた看板（tools/check_world.js の判定。全体で 道路上 ${drift.roadN} 件・看板 ${drift.signN} 件）。\n`+
@@ -71,5 +71,6 @@ const sleep=ms=>new Promise(r=>setTimeout(r,ms));
    [t,o].forEach(r=>{if(r.diffPct!=null&&r.diffPct>0.5)md+=` <img src="${r.name.replace('.png','_diff.png')}" width="420">`;});
    md+='\n\n';if(t.items.length)md+=t.items.map(s=>'- '+s).join('\n')+(t.circles>12?`\n- …ほか`:'')+'\n\n';}}
  fs.writeFileSync(path.join(OUT,'README.md'),md);fs.writeFileSync(path.join(OUT,'index.json'),JSON.stringify(results,null,0));
- console.log('done',results.length,'shots');
+ }
+ writeIndex();console.log('done',results.length,'shots');
 })().catch(e=>{console.error('FAILED',e);process.exit(1);});

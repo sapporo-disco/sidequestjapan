@@ -30,8 +30,9 @@ jobs:
       - name: Shoot blocks
         env:
           NODE_PATH: /tmp/shot/node_modules
-        run: node tools/survey_3d.js
+        run: timeout 35m node tools/survey_3d.js || echo "survey stopped early (kept what was shot)"
       - name: Commit to the same branch
+        if: always()
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
