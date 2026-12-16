@@ -10,13 +10,17 @@
 // arrow through anything drawn on screen; run again with LIVE=1 for the live page),
 // check_ug_plan (position picker plan.json still matches underground.js),
 // check_exit_list (every exit a hotel names, or the concourse draws, is routable).
-// check_world (nothing NEW on roads, no NEW sign away from buildings, nothing moved that is not declared in world_moves_ok.json).
+// check_world (nothing NEW against PLATEAU/OSM: on roads, signs off buildings, river off the water, buildings over road edges /
+//   off real footprints / turned off their street / above the real roof, parks across roads, yards over buildings;
+//   nothing moved that is not declared in world_moves_ok.json),
+// check_world --selftest and check_underground --selftest (deliberately misplaced samples of every kind must all be caught),
+// world_regress (the drift cases found on the live map must be caught on the old live code).
 const cp=require('child_process'),path=require('path');
 let bad=0;
-for(const t of ['check_ground','check_underground','check_overlap','check_attach','test_attach_helpers','check_tour_walls','check_tour_gates','check_tour_screen','check_tour_screen LIVE','check_ug_plan','check_exit_list','check_world']){
- const [name,live]=t.split(' ');
+for(const t of ['check_ground','check_underground','check_overlap','check_attach','test_attach_helpers','check_tour_walls','check_tour_gates','check_tour_screen','check_tour_screen LIVE','check_ug_plan','check_exit_list','check_world','check_world --selftest','check_underground --selftest','world_regress']){
+ const [name,arg]=t.split(' '),live=arg==='LIVE';
  console.log('== '+t);
- const r=cp.spawnSync('node',[path.join(__dirname,name+'.js')],{stdio:'inherit',env:live?Object.assign({},process.env,{LIVE:'1'}):process.env});
+ const r=cp.spawnSync('node',[path.join(__dirname,name+'.js')].concat(arg&&!live?[arg]:[]),{stdio:'inherit',env:live?Object.assign({},process.env,{LIVE:'1'}):process.env});
  if(r.status!==0){console.log('!! '+t+' failed ('+r.status+')');bad++;}}
 console.log(bad?bad+' check(s) failed: do not publish':'all checks clean');
 process.exit(bad?1:0);
