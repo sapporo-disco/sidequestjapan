@@ -1323,7 +1323,7 @@ var HOTEL_PERM=[
  ['theb',229,207,18,19,38,'stripes','#e8e4dc','#8a6a52','the b','#222222','#ffffff',5],
  ['smilePremium',447,269,37,29,44,'stripes','#e9e6e0','#7a5a5e','Smile Hotel PREMIUM','#1e1e22','#ffffff',9],
  ['holidayExpress',-232,535,28,22,44,'grid','#cdb2a2','#0057a8','Holiday Inn Express','#0057a8','#ffffff',6],
- ['axia',-73,718,15,18,32,'grid','#c9b8a2','#c0392b','アクシアイン','#c0392b','#ffffff',6],
+ ['axia',-76.3,700.9,13,18,31,'grid','#c9b8a2','#c0392b','アクシアイン','#c0392b','#ffffff',6],
  ['nets',121,747,15,28,34,'balc','#e3d5c0','#b07a4a','NETS','#ffffff','#b03a3a',0],
  ['androoms',535,651,26,14,46,'dark','#3d4249','#a67c52','androoms','#22262c','#e8dcc8',5],
  ['ibis',257,970,49,41,54,'grid','#eef0ee','#7ab648','ibis styles','#7ab648','#ffffff',8],
@@ -2162,7 +2162,7 @@ function buildingMaterial0(isRoof){
     [345,1235,64,46],[412,1232,54,64],[132,-394,27,26],
     [297,119,30,34],[38,167,28,32],[244,-885,42,38],[32,-859,26,56],
     [90,-842,62,46],[231,-598,42,50],[-136,-545,58,104],[-151,-669,62,104],
-    [-313,-924,54,34],[-297,-854,50,95],[-77,445,64,52],[105,-563,24,68],[-168,-60,38,48],[279,388,10,54],[322,450,14,46],[-420,-834,52,52],[-571,-823,51,87],[68,-694,17,64],[270,-731,38,88],[-306,-784,58,74],[-100,-355,52,62],[-195,-349,34,30],
+    [-313,-924,54,34],[-297,-854,50,95],[-77,445,64,52],[105,-563,24,68],[-168,-60,38,48],[279,388,10,54],[326.6,509,23,57],[-420,-834,52,52],[-571,-823,51,87],[72.3,-714.3,23,72],[270,-731,38,88],[-306,-784,58,74],[-100,-355,52,62],[-195,-349,34,30],
     [697,-692,32,24],[707,-642,32,24],[-75,-65,48,30],[165,530,32,36],[251,307,17,36],[548,201,32,50],[290,-470,72,135],[288,-351,45,24],[244,-812,21,32],[292,-595,45,98],[194,-337,26,80],
     [-37,-633,34,62],[488,-282,58,27],[855,-693,108,46],[880,-578,108,34],[-25,-564,36,61],[-132,-692,34,62],[-204,-809,28,72],[0,-805,82,70],
     [206,-702,29,50],[-49,-699,35,74],[411,-25,13,50],[314,-148,33,42],[17,171,26,42],[-139,122,18,48],[-350,-339,19,52],[303,378,30,48],[190,475,27,36],[343,571,32,54],[-191,539,19,50],[-419,-707,40,48],[-912,350,26,109],[-289,-730,32,52],
@@ -5498,12 +5498,25 @@ wallText(BLD({cx:90,cz:-842,w:96,d:92,h:42}),'S',32,16,20,3.6,'快活CLUB 札幌
   // (2026-12-16) The north terrace, green dome and east lawn stood 45 m
   // north of the hotel's real outline (OSM, fill_buildings), over open
   // ground and the street. Taken out until their real place is known.
-  // large parking lot to the south, rows of bays
-  lmBox(98,0.5,54,cx-2,0.25,cz+106,0x4a545e,0.95);
-  for(var bx=-44;bx<=44;bx+=8){
-   lmBox(0.5,0.62,20,cx-2+bx,0.32,cz+92,0xe8eef4,0.8);
-   lmBox(0.5,0.62,20,cx-2+bx,0.32,cz+120,0xe8eef4,0.8);}
-  lmBox(98,0.62,1.2,cx-2,0.32,cz+106,0xe8eef4,0.7);
+  // (2026-12-16) The parking lot drawn here lay over the restaurant
+  // wing and the street; taken out. The dome is real (official history,
+  // granvista.co.jp: the Grill Marimo, now The Terrace Room, has a
+  // domed roof reaching into the garden; Muse places.json). It sits on
+  // the south-east wing of the hotel's OSM outline (way 165922218),
+  // centred at 43.04702,141.35622. Wing outline below = that part of
+  // the OSM outline, unchanged. Wing height (one storey) and dome size
+  // are not in the sources: kept low and inside the outline; dome under
+  // snow, its colour is not confirmed.
+  var WING=[[355,1305],[346,1312],[348,1315],[344,1318],[345,1320],[340,1323],[347,1331],
+   [339,1337],[341,1340],[338,1342],[336,1340],[323,1349],[319,1351],[304,1331],[327,1313]];
+  var wsh=new THREE.Shape();WING.forEach(function(q,i){if(i)wsh.lineTo(q[0],-q[1]);else wsh.moveTo(q[0],-q[1]);});
+  var wing=new THREE.Mesh(new THREE.ExtrudeGeometry(wsh,{depth:5,bevelEnabled:false}),
+   [new THREE.MeshLambertMaterial({color:0xdfe7ef,transparent:true,opacity:0.98,depthWrite:true}),
+    new THREE.MeshLambertMaterial({color:0x8f9c96,transparent:true,opacity:0.96,depthWrite:true})]);
+  wing.rotation.x=-Math.PI/2;wing.renderOrder=7;wing.userData.lm='parkHotel';scene.add(wing);
+  var pdome=new THREE.Mesh(new THREE.SphereGeometry(8,24,12,0,Math.PI*2,0,Math.PI/2),
+   new THREE.MeshLambertMaterial({color:0xdfe7ef,transparent:true,opacity:0.98}));
+  pdome.scale.y=0.55;pdome.position.set(334,5,1330);pdome.renderOrder=8;scene.add(pdome);
  })();
  // --- InterContinental Sapporo in Lilac Square (Minami 10 Nishi 1,
  // east of Nakajima Park): opened 2025-10-01, 14 storeys, 59.99 m;
@@ -5658,7 +5671,8 @@ wallText(BLD({cx:90,cz:-842,w:96,d:92,h:42}),'S',32,16,20,3.6,'快活CLUB 札幌
  // bands, a chamfered corner carrying the black screen and
  // 'Himawari Tower', vertical teal letters on the west glass.
  (function himawari(){
-  var cx=32,cz=-859,w=24,h=52,d=40;
+  // height: PLATEAU roof 35.9m (6 storeys, official); was 52
+  var cx=32,cz=-859,w=24,h=35.9,d=40;
   function P(lx,lz){return gridP(cx,cz,lx,lz);}
   var glassTex=canvasTex(512,1024,function(g){
    var gr=g.createLinearGradient(0,0,512,1024);
@@ -6062,9 +6076,12 @@ wallText(BLD({cx:90,cz:-842,w:96,d:92,h:42}),'S',32,16,20,3.6,'快活CLUB 札幌
  // white grid, pink mercure sign, pale glass podium.
  hotelBlock(279,388,17,11,52,'darkgrid','#3a3230','#d81e7a',
   'mercure HOTEL','#2c2624','#ff4fa0',9);
- // Sapporo Granbell Hotel Tanukikoji (Minami 5 Nishi 2, 13F):
- // pale piers and dark window bands over a black podium.
- hotelBlock(322,450,16,24,44,'fins','#d8d2c6','#2e3238',
+ // Susukino Granbell Hotel (Minami 5 Nishi 2, 17F, 58.85m, 2021):
+ // pale piers and dark window bands over a black podium. Footprint
+ // from PLATEAU (20x44m, roof 54.9m, centre 326.6,509), height
+ // official (Muse, skyskysky). The old box (322,450) stood on a 33m
+ // neighbour 59m north.
+ hotelBlock(326.6,509,20,44,58.85,'fins','#d8d2c6','#2e3238',
   'GRANBELL HOTEL','#1e2226','#cfe4ff',8);
  // Mitsui Garden Hotel Sapporo (Kita 5 Nishi 6-18-3, 14F) and
  // its West annex (Kita 5 Nishi 6-2-4, 13F): two towers side by
@@ -6082,8 +6099,10 @@ wallText(BLD({cx:90,cz:-842,w:96,d:92,h:42}),'S',32,16,20,3.6,'快活CLUB 札幌
  hotelBlock(-571,-823,80,62,85,'grid','#eceae6','#2e4a6b',
   'KEIO PLAZA HOTEL','#e8e2d4','#2e3438',12);
  // Hotel Forza Sapporo Ekimae (Kita 3 Nishi 2, 19F): white
- // finned tower on Ekimae-dori.
- hotelBlock(68,-694,32,10,62,'fins','#f2f2ee','#2b2b2b',
+ // finned tower on Ekimae-dori. Footprint from PLATEAU (40x22m,
+ // roof 69.9m, centre 72.3,-714.3), height official 70.4m (2020).
+ // The old box (68,-694) stood on the 38m building north of it.
+ hotelBlock(72.3,-714.3,40,22,70.4,'fins','#f2f2ee','#2b2b2b',
   L3('ホテルフォルツァ札幌駅前','HOTEL FORZA'),'#2b2b2b','#ffffff',8);
  // ANA Crowne Plaza Sapporo (Kita 3 Nishi 1, 26F): white panel
  // slab, small square windows, red-brick podium, ANA sign.

@@ -40,6 +40,11 @@ const ROOT=path.join(__dirname,'..');
 const {load}=require('./scene_headless');
 const args=process.argv.slice(2),UPDATE=args.includes('--update'),ADDK=args.includes('--add-kind')?args[args.indexOf('--add-kind')+1]+'|':null,JSON_OUT=args.includes('--json');
 const OUTI=args.indexOf('--out'),EXPI=args.indexOf('--export'),EXPORT=[],SELFTEST=args.includes('--selftest');
+// official heights / floor counts (tools/real_heights.json, each row with its source): a hand-drawn
+// building near a row may rise to the official height, or floors*3.6+6 m, where PLATEAU predates it
+const REALH=(()=>{try{return JSON.parse(fs.readFileSync(path.join(__dirname,'real_heights.json'),'utf8')).rows;}catch(e){return [];}})();
+function officialTop(x,z){let t=0;for(const r of REALH){if(Math.hypot(x-r.x,z-r.z)>(r.r||15))continue;
+ const v=r.h?r.h*1.05+2:r.floors?r.floors*3.6+6:0;if(v>t)t=v;}return t;}
 const KNOWN=path.join(__dirname,'world_known.json'),SNAP=path.join(__dirname,'world_snapshot.json'),MOVES=path.join(__dirname,'world_moves_ok.json');
 const city=JSON.parse(fs.readFileSync(path.join(ROOT,'dist/sky/city2.json')));
 const SKIP_ROAD=/^(pedestrian|footway|service|path|steps|cycleway|track|living_street)$/;
@@ -214,7 +219,7 @@ let THREE_V=null;const LOWB={on:true};
     if(d>4*Math.PI/180){(angleOff[mk]=angleOff[mk]||[]).push([+cx.toFixed(1),+cz.toFixed(1),+(d*180/Math.PI).toFixed(1),lineOf(st)]);pts.push({x:+cx.toFixed(1),z:+cz.toFixed(1),y:+y1.toFixed(1),kind:'angle',maker:mk,deg:+(d*180/Math.PI).toFixed(1)});}}}
   if(big){const fr=inr/(N*N),fb=inb/(N*N);
    // stands on real buildings but rises well above their real (PLATEAU / OSM) roofs: a stray block
-   if(fb>=0.5&&maxRH>3&&y1>maxRH*1.15+4){(tooTall[mk]=tooTall[mk]||[]).push([+cx.toFixed(1),+cz.toFixed(1),+(y1-maxRH).toFixed(1),lineOf(st)]);pts.push({x:+cx.toFixed(1),z:+cz.toFixed(1),y:+y1.toFixed(1),kind:'height',maker:mk,over:+(y1-maxRH).toFixed(1)});}
+   if(fb>=0.5&&maxRH>3&&y1>maxRH*1.15+4&&!(officialTop(cx,cz)>=y1)){(tooTall[mk]=tooTall[mk]||[]).push([+cx.toFixed(1),+cz.toFixed(1),+(y1-maxRH).toFixed(1),lineOf(st)]);pts.push({x:+cx.toFixed(1),z:+cz.toFixed(1),y:+y1.toFixed(1),kind:'height',maker:mk,over:+(y1-maxRH).toFixed(1)});}
    if(fr>=0.15&&fr<0.5){(overRoad[mk]=overRoad[mk]||[]).push([+cx.toFixed(1),+cz.toFixed(1),Math.round(fr*100),lineOf(st)]);pts.push({x:+cx.toFixed(1),z:+cz.toFixed(1),y:+y1.toFixed(1),kind:'over',maker:mk,pct:Math.round(fr*100)});}
    if(fb<0.3&&fr<0.5&&!(y1<25&&inGreen(cx,cz))){(noBldg[mk]=noBldg[mk]||[]).push([+cx.toFixed(1),+cz.toFixed(1),Math.round(fb*100),lineOf(st)]);pts.push({x:+cx.toFixed(1),z:+cz.toFixed(1),y:+y1.toFixed(1),kind:'bldg',maker:mk,pct:Math.round(fb*100)});}}
   const isSign=/signPlane|texPlane/.test(mk);

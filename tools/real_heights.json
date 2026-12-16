@@ -1,0 +1,284 @@
+{
+ "about": "Official heights / floor counts of buildings drawn by hand (Muse research, muse-data a364eac, each row with its source; checked by Claude 2026-12-16). check_world.js: a hand-drawn building within r m of a row may rise to h*1.05+2 m (official height) or, with floors only, floors*3.6+6 m (storeys plus roof plant), even where PLATEAU is lower (PLATEAU was surveyed before many of these hotels were built). Rows left out: Tokyu REI (encyclopedia only), North Plaza (the finding is another building), Hoheikan, and hotels with neither height nor floors.",
+ "rows": [
+  {
+   "name": "丸井今井札幌本店 大通館",
+   "x": 222.3,
+   "z": -80.9,
+   "r": 15,
+   "floors": 10,
+   "src": "https://www.nikken-cm.com/project/sapporo_marui_mitsukoshi/"
+  },
+  {
+   "name": "札幌パークホテル",
+   "x": 319,
+   "z": 1230,
+   "r": 15,
+   "floors": 11,
+   "year": 1964,
+   "src": "https://www.sakakura.co.jp/works/hospitality/1691/"
+  },
+  {
+   "name": "札幌駅前ひまわりタワー店（HIMAWARI TOWER）",
+   "x": 32,
+   "z": -859,
+   "r": 15,
+   "floors": 6,
+   "year": 2004,
+   "src": "https://hokkaido.himawari-lp.com/tower"
+  },
+  {
+   "name": "東急百貨店さっぽろ店",
+   "x": 45.8,
+   "z": -866.3,
+   "r": 15,
+   "floors": 10,
+   "year": 1973,
+   "src": "https://www.tokyu-dept.co.jp/sapporo/renewal/index.html"
+  },
+  {
+   "name": "メルキュール札幌（建物名：札幌M-SQUARE）",
+   "x": 279,
+   "z": 388,
+   "r": 15,
+   "floors": 15,
+   "year": 2009,
+   "src": "https://www.mitsuifudosan.co.jp/corporate/news/2009/0520"
+  },
+  {
+   "name": "すすきのグランベルホテル",
+   "x": 326.6,
+   "z": 509,
+   "r": 15,
+   "h": 58.85,
+   "floors": 17,
+   "year": 2021,
+   "src": "https://skyskysky.net/construction/202192.html"
+  },
+  {
+   "name": "ホテルフォルツァ札幌駅前",
+   "x": 72.3,
+   "z": -714.3,
+   "r": 15,
+   "h": 70.4,
+   "floors": 19,
+   "year": 2020,
+   "src": "https://skyskysky.net/construction/202100.html"
+  },
+  {
+   "name": "THE GATE HOTEL 札幌 by HULIC（建物名：HULIC SQUARE SAPPORO／ヒューリックスクエア札幌）",
+   "x": -49,
+   "z": -699,
+   "r": 15,
+   "h": 79.9,
+   "floors": 20,
+   "year": 2025,
+   "src": "https://skyskysky.net/building-japan/01hokkaido/01/202559.html"
+  },
+  {
+   "name": "ホテル札幌ガーデンパレス",
+   "x": -350,
+   "z": -339,
+   "r": 15,
+   "floors": 14,
+   "year": 1991,
+   "src": "https://www.hotelgp-sapporo.com/facility"
+  },
+  {
+   "name": "ヴィアインプライム札幌大通",
+   "x": 269,
+   "z": 200,
+   "r": 15,
+   "floors": 14,
+   "year": 2023,
+   "src": "https://www.konoike.co.jp/archi_design/work/detail/89"
+  },
+  {
+   "name": "クインテッサホテル札幌すすきの",
+   "x": 96,
+   "z": 681,
+   "r": 15,
+   "h": 46.57,
+   "floors": 13,
+   "year": 2020,
+   "src": "https://www.tobishima.co.jp/result/detail/20200706090510.html"
+  },
+  {
+   "name": "札幌エクセルホテル東急",
+   "x": 8,
+   "z": 1072,
+   "r": 15,
+   "h": 82.5,
+   "floors": 20,
+   "year": 1996,
+   "src": "https://www.blue-style.com/building/%E6%9C%AD%E5%B9%8C%E3%82%A8%E3%82%AF%E3%82%BB%E3%83%AB%E3%83%9B%E3%83%86%E3%83%AB%E6%9D%B1%E6%80%A5"
+  },
+  {
+   "name": "ランプライトブックスホテル札幌",
+   "x": -399,
+   "z": 250,
+   "r": 15,
+   "floors": 9,
+   "year": 2021,
+   "src": "https://www.solarehotels.co.jp/solare-wp/wp-content/uploads/2021/04/16cdd094b4e31a7fcebd7d54612252eb.pdf"
+  },
+  {
+   "name": "ホテルマイステイズプレミア札幌パーク",
+   "x": 407,
+   "z": 1047,
+   "r": 15,
+   "h": 96,
+   "floors": 26,
+   "year": 1998,
+   "src": "http://www.eonet.ne.jp/m/~building-pc/sapporo/sapporo-96art.htm"
+  },
+  {
+   "name": "ホテルリソル札幌 中島公園",
+   "x": 88,
+   "z": 1127,
+   "r": 15,
+   "floors": 12,
+   "year": 1993,
+   "src": "https://prtimes.jp/main/html/rd/p/000000055.000136681.html"
+  },
+  {
+   "name": "ホテルライフォート札幌",
+   "x": 410,
+   "z": 1324,
+   "r": 15,
+   "floors": 17,
+   "year": 1997,
+   "src": "https://www.sapporo.travel/hotel/detail/hotel_214/"
+  },
+  {
+   "name": "アパホテル〈札幌大通駅前西〉",
+   "x": -655,
+   "z": 86,
+   "r": 15,
+   "floors": 14,
+   "year": 2025,
+   "src": "https://www.apahotel.com/news/detail/38230/"
+  },
+  {
+   "name": "ホテルアクシアイン札幌すすきの",
+   "x": -76.3,
+   "z": 700.9,
+   "r": 15,
+   "h": 31,
+   "floors": 10,
+   "year": 2017,
+   "src": "https://hre-net.com/keizai/kanko/22315/"
+  },
+  {
+   "name": "ホテル・アンドルームス札幌すすきの",
+   "x": 535,
+   "z": 651,
+   "r": 15,
+   "floors": 13,
+   "year": 2022,
+   "src": "https://www.tokyu-land.co.jp/news/2022/000744.html"
+  },
+  {
+   "name": "ホテルクラッセステイ札幌",
+   "x": 370,
+   "z": 922,
+   "r": 15,
+   "floors": 10,
+   "year": 2019,
+   "src": "https://www.nichido.net/hotel-classestay/concept.html"
+  },
+  {
+   "name": "ホテルマイステイズ札幌すすきの",
+   "x": 18,
+   "z": 768,
+   "r": 15,
+   "floors": 11,
+   "year": 1981,
+   "src": "https://www.invincible-inv.co.jp/portfolio/detail.html?cd=D75"
+  },
+  {
+   "name": "ホテルマイステイズ札幌中島公園別館",
+   "x": 427,
+   "z": 1445,
+   "r": 15,
+   "floors": 10,
+   "year": 1991,
+   "src": "https://www.invincible-inv.co.jp/portfolio/detail.html?cd=D77"
+  },
+  {
+   "name": "KOKO HOTEL 札幌すすきの 2nd",
+   "x": -7,
+   "z": 630,
+   "r": 15,
+   "floors": 14,
+   "year": 2019,
+   "src": "https://www.koko-hotels.com/sapporo_susukino_2nd/"
+  },
+  {
+   "name": "ダイワロイネットホテル札幌中島公園",
+   "x": 23,
+   "z": 1175,
+   "r": 15,
+   "floors": 11,
+   "year": 2022,
+   "src": "https://prtimes.jp/main/html/rd/p/000001721.000002296.html"
+  },
+  {
+   "name": "グランドメルキュール札幌大通公園",
+   "x": -993,
+   "z": -212,
+   "r": 15,
+   "h": 87,
+   "floors": 21,
+   "year": 1992,
+   "src": "http://skyskysky.net/building-japan/01hokkaido/01/036.html"
+  },
+  {
+   "name": "ビスポークホテル札幌",
+   "x": 346,
+   "z": 94,
+   "r": 15,
+   "floors": 13,
+   "year": 2021,
+   "src": "https://www.nesthotel.co.jp/corporate/news/361/"
+  },
+  {
+   "name": "札幌グランベルホテル狸小路",
+   "x": -501,
+   "z": 328,
+   "r": 15,
+   "floors": 13,
+   "year": 2021,
+   "src": "https://www.belluna.co.jp/news/newsrelease/2021/20210324.html"
+  },
+  {
+   "name": "ホテルマイステイズ札幌中島公園",
+   "x": 405,
+   "z": 1826,
+   "r": 15,
+   "floors": 7,
+   "year": 1991,
+   "src": "https://www.invincible-inv.co.jp/portfolio/detail.html?cd=D76"
+  },
+  {
+   "name": "アーバンネット札幌リンクタワー",
+   "x": -242.1,
+   "z": -394.2,
+   "r": 15,
+   "h": 111,
+   "floors": 26,
+   "year": 2026,
+   "src": "https://www.city.sapporo.jp/s361/213760.html"
+  },
+  {
+   "name": "アーバンネット札幌リンクタワー",
+   "x": -214.1,
+   "z": -399.4,
+   "r": 15,
+   "h": 111,
+   "floors": 26,
+   "year": 2026,
+   "src": "https://www.city.sapporo.jp/s361/213760.html"
+  }
+ ]
+}
