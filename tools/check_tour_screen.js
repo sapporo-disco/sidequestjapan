@@ -44,6 +44,10 @@ function origin(m){const l=(m.userData.st||'').split('\n').filter(x=>/undergroun
 function effOp(m){for(let o=m;o;o=o.parent)if(!o.visible)return 0;const mat=Array.isArray(m.material)?m.material[0]:m.material;
  if(!mat||mat.visible===false||mat.colorWrite===false)return 0;return mat.transparent?mat.opacity:1;}
 const SKIP=/drawRoute|routeChevrons|pulse|placeArrow|makeArrow|walker|People|person/;
+// test only the two innermost frames: the whole corridor (walls, ceilings,
+// stair shafts) is built from inside drawRoute, and matching the full
+// stack left it out of the check (2026-12-16, exit ceiling on live).
+const skipMesh=m=>SKIP.test((m.userData.st||'').split('\n').filter(x=>/underground\.js|ug-real/.test(x)).slice(0,2).join('\n'));
 async function checkRoute(file,rt){
  const[s,d]=rt.split(':');
  const r=await load('ja',{file:process.env.LIVE?undefined:file,search:'?from='+s+'&to='+d,drive:true,stacks:true});
@@ -55,7 +59,7 @@ async function checkRoute(file,rt){
   let bx0=1e9,bx1=-1e9,bz0=1e9,bz1=-1e9;t.path.forEach(p=>{bx0=Math.min(bx0,p.x);bx1=Math.max(bx1,p.x);bz0=Math.min(bz0,p.z);bz1=Math.max(bz1,p.z);});
   r.scene.updateMatrixWorld(true);
   r.scene.traverse(m=>{if(!m.isMesh)return;const g=m.geometry;if(!g||!g.attributes.position)return;
-   if(SKIP.test(m.userData.st||''))return;
+   if(skipMesh(m))return;
    const pos=g.attributes.position,ix=g.index,n=ix?ix.count:pos.count,inst=m.isInstancedMesh?m.count:1;
    if(n>200000)return;
    for(let k2=0;k2<inst;k2++){
@@ -71,7 +75,18 @@ async function checkRoute(file,rt){
      if((x1-x0+1)*(z1-z0+1)>3000)continue;
      const id=T.length;T.push([a,b,c,mid]);
      for(let x=x0;x<=x1;x++)for(let z=z0;z<=z1;z++){const kk=x+','+z;if(!grid.has(kk))grid.set(kk,[]);grid.get(kk).push(id);}}}});}
- const hits=new Map();
+ const hits=new Map();let prevCam=null;
+ function hitTest(A,B,nearCheck,label){ // segment A->B against what is drawn now
+  const dv=[B[0]-A[0],B[1]-A[1],B[2]-A[2]],len=Math.hypot(...dv);if(len<1e-6)return;dv[0]/=len;dv[1]/=len;dv[2]/=len;
+  const seen=new Set(),ns=Math.ceil(len/2)+1,hitM=new Set();
+  for(let i=0;i<=ns;i++){const x=A[0]+(B[0]-A[0])*i/ns,z=A[2]+(B[2]-A[2])*i/ns;
+   for(let dx=-1;dx<=1;dx++)for(let dz=-1;dz<=1;dz++){const l=grid.get((Math.floor(x/S)+dx)+','+(Math.floor(z/S)+dz));if(!l)continue;
+    for(const id of l){if(seen.has(id))continue;seen.add(id);const tt=T[id];if(hitM.has(tt[3]))continue;
+     const thru=tri(tt[0],tt[1],tt[2],A,dv,len),nd=thru||!nearCheck?9:ptTri(A,tt);
+     if(!thru&&nd>=0.4)continue;const m=M[tt[3]];if(effOp(m)<0.25)continue;hitM.add(tt[3]);
+     const body=!thru||/^camera moving/.test(label); // the camera itself, not the line to the arrow
+     const k=origin(m)+(body?' [camera]':'');if(!hits.has(k))hits.set(k,{n:0,ex:'',body});const h=hits.get(k);h.n++;
+     if(!h.ex)h.ex=label+(thru?' through':' near '+nd.toFixed(2)+' m');}}}}
  for(let f=0;f<2400;f++){r.step(1/30);const t=G().tour;if(!t)break;
   if(t.phase==='arrival'||t.phase==='overview'||t.phase==='surface')break;
   if(t.phase==='approach'&&cam.position.y>3)continue; // still flying in from above
@@ -79,27 +94,43 @@ async function checkRoute(file,rt){
   const pa=t.path,Ls=t.lens,arc=t.arc||0;let hp=pa[pa.length-1];
   for(let i=1;i<pa.length;i++)if(arc<=Ls[i]){const sg=Ls[i]-Ls[i-1],q=sg?(arc-Ls[i-1])/sg:0;hp=pa[i-1].clone().lerp(pa[i],q);break;}
   const A=[cam.position.x,cam.position.y,cam.position.z],B=[hp.x,hp.y+1.0,hp.z];
-  const dv=[B[0]-A[0],B[1]-A[1],B[2]-A[2]],len=Math.hypot(...dv);if(len<1e-6)continue;dv[0]/=len;dv[1]/=len;dv[2]/=len;
-  const seen=new Set(),ns=Math.ceil(len/2)+1,hitM=new Set();
-  for(let i=0;i<=ns;i++){const x=A[0]+(B[0]-A[0])*i/ns,z=A[2]+(B[2]-A[2])*i/ns;
-   for(let dx=-1;dx<=1;dx++)for(let dz=-1;dz<=1;dz++){const l=grid.get((Math.floor(x/S)+dx)+','+(Math.floor(z/S)+dz));if(!l)continue;
-    for(const id of l){if(seen.has(id))continue;seen.add(id);const tt=T[id];if(hitM.has(tt[3]))continue;
-     const thru=tri(tt[0],tt[1],tt[2],A,dv,len),nd=thru?9:ptTri(A,tt);
-     if(!thru&&nd>=0.4)continue;const m=M[tt[3]];if(effOp(m)<0.25)continue;hitM.add(tt[3]);
-     const k=origin(m);if(!hits.has(k))hits.set(k,{n:0,ex:''});const h=hits.get(k);h.n++;
-     if(!h.ex)h.ex=t.phase+' at '+arc.toFixed(0)+' m'+(thru?' through':' near '+nd.toFixed(2)+' m');}}}}
+  hitTest(A,B,true,t.phase+' at '+arc.toFixed(0)+' m');
+  // the camera itself moving through something between two frames (it
+  // rose through the exit's stair-shaft ceiling, 2026-12-16). A jump of
+  // more than 20 m is the cut into the gate scene, behind the fade.
+  if(prevCam&&Math.hypot(A[0]-prevCam[0],A[1]-prevCam[1],A[2]-prevCam[2])<20)hitTest(prevCam,A,false,'camera moving, '+t.phase+' at '+arc.toFixed(0)+' m');
+  prevCam=A;}
  return{hits};}
 (async()=>{
- const file=comb();OFF=comb.off;
+ const file=comb();OFF=process.env.LIVE?0:comb.off;
  let routes=process.argv.slice(2);
  if(!routes.length&&process.env.ALL){const r0=await load('ja',{file});['odori','sapporo','susukino'].forEach(s=>r0.F.DESTS.forEach(d=>routes.push(s+':'+d.id)));}
  if(!routes.length)routes=DEFAULT;
- let fail=0;
- for(const rt of routes){let res;try{res=await checkRoute(file,rt);}catch(e){res={hits:new Map([['error '+e.message,{n:1,ex:''}]])};}
+ let fail=0,nKnown=0;
+ // What the check already found when it was widened to the whole
+ // passage (2026-12-16; before, everything built by drawRoute was left
+ // out): listed per route in check_tour_screen_known.json and allowed
+ // until fixed. [camera] = the camera itself goes through or within
+ // 0.4 m of the part; the rest = the line from the camera to the arrow.
+ // Only shrink that list (regenerate: WRITE_KNOWN=1, or KNOWN_OUT=file
+ // per chunk and merge). A NEW hit on any route fails.
+ const KF=path.join(__dirname,'check_tour_screen_known.json'),pk=process.env.LIVE?'live':'trial';
+ const known=fs.existsSync(KF)?JSON.parse(fs.readFileSync(KF,'utf8')):{};known.live=known.live||{};known.trial=known.trial||{};
+ // Key on the innermost frame's bare name only: line numbers move with every
+ // edit (and are negative on the trial page), and Node versions name outer
+ // frames differently (R.drawExit vs @, Object.offsetRibbon vs offsetRibbon).
+ const norm=k=>{const cam=/\[camera\]/.test(k);const f=k.split(' < ')[0].replace(/\[camera\]/,'').replace(/\(-?\d+\)/g,'').replace(/@-?\d+/g,'@').trim().split('.').pop();return f+(cam?' [camera]':'');};
+ for(const rt of routes){let res;try{res=await checkRoute(file,rt);}catch(e){res={hits:new Map([['error '+e.message,{n:1,ex:'',body:true}]])};}
   if(res.skip){console.log('-',rt,res.skip);continue;}
-  const list=[...res.hits.entries()].filter(([k])=>!(KNOWN[rt]&&KNOWN[rt].test(k))).sort((a,b)=>b[1].n-a[1].n);
+  let list=[...res.hits.entries()].filter(([k])=>!(KNOWN[rt]&&KNOWN[rt].test(k))).sort((a,b)=>b[1].n-a[1].n);
+  if(process.env.WRITE_KNOWN){const ks=[...new Set(list.filter(([k])=>!/^error/.test(k)).map(([k])=>norm(k)))].sort();if(ks.length)known[pk][rt]=ks;else delete known[pk][rt];}
+  const was=list.length;const kn=new Set((known[pk][rt]||[]).map(norm));list=list.filter(([k])=>!kn.has(norm(k)));
+  if(was>list.length)nKnown++;
   if(list.length)fail++;
   console.log(list.length?'NG':'ok',rt,list.map(([k,h])=>k+' ('+h.n+' frames, first '+h.ex+')').join('; '));}
  const pg=process.env.LIVE?' (live page)':' (trial page)';
+ if(process.env.KNOWN_OUT){const o={};routes.forEach(r=>{if(known[pk][r])o[r]=known[pk][r];});fs.writeFileSync(process.env.KNOWN_OUT,JSON.stringify(o));}
+ else if(process.env.WRITE_KNOWN){fs.writeFileSync(KF,JSON.stringify(known,null,0).replace(/\],"/g,'],\n"')+'\n');console.log('wrote',KF);}
+ if(nKnown)console.log(nKnown+' route(s) still have known hits (check_tour_screen_known.json)');
  if(fail){console.log('check_tour_screen'+pg+': '+fail+' route(s) show the camera through something');process.exit(1);}
  console.log('check_tour_screen'+pg+': ok ('+routes.length+' routes)');})();
