@@ -12042,6 +12042,17 @@ function buildCorridor(dense,segTags){
    var ceil=offsetRibbon(ci.map(function(i){return pts[i];}),0,ci.map(function(i){return halfW[i]*2+1.6;}),
     ci.map(function(i){return ceilYs[i];}),m.ceil,0.45);
    ceil.renderOrder=8;ceil.userData.ugCeil=true;grp.add(ceil);}); // the walk camera may hide the part it climbs through
+  // corners: the ceiling ribbon leaves a wedge open on the outside of a
+  // sharp bend, a black hole overhead while walking round it (tour shots
+  // 2026-12-17). A round patch at the ceiling height closes it.
+  idx.forEach(function(i,k){if(k===0||k===idx.length-1)return;
+   var a=pts[idx[k-1]],b=pts[i],c=pts[idx[k+1]];
+   var ux=b[0]-a[0],uz=b[1]-a[1],vx=c[0]-b[0],vz=c[1]-b[1],lu=Math.hypot(ux,uz),lv=Math.hypot(vx,vz);
+   var nearEnd=shaftA<1e9&&i>=shaftA-2&&i<=shaftB; // the turn into the exit stairs as well
+   if(!lu||!lv||(!nearEnd&&(ux*vx+uz*vz)/(lu*lv)>0.985))return;
+   var patch=new THREE.Mesh(new THREE.CircleGeometry(halfW[i]+1.5,20),m.ceil);
+   patch.rotation.x=Math.PI/2;patch.position.set(b[0],ceilYs[i]-0.01,b[1]);
+   patch.renderOrder=8;patch.userData.ugCeil=true;grp.add(patch);});
   // tactile paving line down one side of the passage
   var tacOffs=m.st.chikaho?[-5.1,5.1]:(m.st.pole?[-3.4,3.4]:null);
   (tacOffs||[null]).forEach(function(to){
@@ -12151,14 +12162,18 @@ function buildCorridor(dense,segTags){
  (function(){
   var n=origN;if(n<3||(UGR&&UGR.exitPlan))return;
   var m2=styleMats(tags[n-1]);
-  var tail=pts.slice(Math.max(0,n-3),n);
+  // one flat point before the rise: the stair opening cut in the ceiling
+  // starts a few metres before the stairs, and without this the gap showed
+  // the black sky-less void overhead on the walk up (tour shots 2026-12-17)
+  var tail=pts.slice(Math.max(0,n-4),n),t0=tail.length>3?1:0;
+  function tailY(i){return i<t0?ceilY:ceilY+(2.2-ceilY)*((i-t0)/(tail.length-1-t0));}
   var hw2=halfW[n-1];
   var cover=offsetRibbon(tail,0,hw2*2+2.4,
-   tail.map(function(q,i){return ceilY+(2.2-ceilY)*(i/(tail.length-1));}),m2.ceil,0.45);
+   tail.map(function(q,i){return tailY(i);}),m2.ceil,0.45);
   cover.renderOrder=8;cover.userData.ugShaft=true;grp.add(cover);
   [-1,1].forEach(function(sd){
    var w=wallRibbon(tail,sd*(hw2+0.3),DEPTH,
-    tail.map(function(q,i){return ceilY+(2.2-ceilY)*(i/(tail.length-1));}),m2.wall);
+    tail.map(function(q,i){return tailY(i);}),m2.wall);
    w.renderOrder=8;w.userData.ugShaft=true;grp.add(w);});
  })();
  (function(){ // lit end cap far past the exit: passage continues, no black hole
