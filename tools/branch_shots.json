@@ -1,8 +1,8 @@
 [
-{"name":"s-live-tok-060.png","url":"/ja/underground/?from=odori&to=tokurei&fxTime=13&tourT=0.60","waitMs":16000},
-{"name":"s-live-tok-066.png","url":"/ja/underground/?from=odori&to=tokurei&fxTime=13&tourT=0.66","waitMs":16000},
-{"name":"s-live-tok-071.png","url":"/ja/underground/?from=odori&to=tokurei&fxTime=13&tourT=0.71","waitMs":16000},
-{"name":"s-live-forza-062.png","url":"/ja/underground/?from=odori&to=forza&fxTime=13&tourT=0.62","waitMs":16000},
-{"name":"s-live-forza-068.png","url":"/ja/underground/?from=odori&to=forza&fxTime=13&tourT=0.68","waitMs":16000},
-{"name":"s-live-forza-075.png","url":"/ja/underground/?from=odori&to=forza&fxTime=13&tourT=0.75","waitMs":16000}
+{"name":"t-live-tok-060.png","url":"/ja/underground/?from=odori&to=tokurei&fxTime=13&tourT=0.60","waitMs":16000},
+{"name":"t-live-tok-066.png","url":"/ja/underground/?from=odori&to=tokurei&fxTime=13&tourT=0.66","waitMs":16000},
+{"name":"t-live-tok-071.png","url":"/ja/underground/?from=odori&to=tokurei&fxTime=13&tourT=0.71","waitMs":16000},
+{"name":"t-live-forza-062.png","url":"/ja/underground/?from=odori&to=forza&fxTime=13&tourT=0.62","waitMs":16000},
+{"name":"t-live-forza-068.png","url":"/ja/underground/?from=odori&to=forza&fxTime=13&tourT=0.68","waitMs":16000},
+{"name":"t-live-forza-075.png","url":"/ja/underground/?from=odori&to=forza&fxTime=13&tourT=0.75","waitMs":16000}
 ]

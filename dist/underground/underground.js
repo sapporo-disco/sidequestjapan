@@ -9968,10 +9968,8 @@ function ugLiveStair(tour){
  if(run<4||rise<4)return;
  var ceilY=DEPTH+4.6,W=2.8,N=Math.round(rise/0.25),t=run/N,r=rise/N,y0=a.y-0.3;
  function roofY(s){return Math.max(ceilY,y0+rise*s/run+3.0);}
- var oldWall=null,oldRoof=null;
- routeGroup.traverse(function(m){if(m.isMesh&&m.userData.ugShaft&&!m.userData.ugLive){
-  m.visible=false;
-  if(!oldRoof&&m.renderOrder===8&&!oldWall)oldRoof=m.material;else if(!oldWall)oldWall=m.material;}});
+ var oldWall=null,oldRoof=null; // plain colours: the passage textures are laid out for the passage ribbons
+ routeGroup.traverse(function(m){if(m.isMesh&&m.userData.ugShaft&&!m.userData.ugLive)m.visible=false;});
  var g=new THREE.Group();g.position.set(a.x,0,a.z);g.rotation.y=-Math.atan2(dz,dx);
  // steps: risers facing down the stairs, treads facing up
  var pos=[],col=[],cT=new THREE.Color(0xcfc9bc),cR=new THREE.Color(0xa9a396);
@@ -14429,7 +14427,7 @@ function animate(){
  ugBumpHide(scene,camera,!!(tour&&(tour.phase==='approach'||tour.phase==='follow'||tour.phase==='exit')),tour);
  if(UG_CAMFIX){var shOn=!!(tour&&(tour.phase==='approach'||tour.phase==='follow'||tour.phase==='exit'));
   ugSightHide(scene,camera,shOn,tour,shOn?tourPoint(tour.arc||0).pos.add(new THREE.Vector3(0,1,0)):null);}
- if(tour&&!UGR&&(tour.phase==='follow'||tour.phase==='exit'))ugStairHoles(scene,tour);
+ if(tour&&!UGR&&(tour.phase==='follow'||tour.phase==='exit'||tour.phase==='surface'))ugStairHoles(scene,tour);
  if(tour&&tour._lsg)tour._lsg.visible=tour.phase==='exit'||tour.phase==='surface'||(tour.phase==='follow'&&(tour.arc||0)>tour.underLen-30);
  ugRiseHide(scene,camera,!!(tour&&!UGR&&(tour.phase==='exit'||tour.phase==='surface')),tour&&tourPoint(tour.arc||0).pos);
  ugDotHide(scene,camera,!!(tour&&(tour.phase==='exit'||tour.phase==='surface')),tour&&tourPoint(tour.arc||0).pos);
