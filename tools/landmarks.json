@@ -143,6 +143,27 @@
    "photos_note": "v113 (2026-12-11 Claude): position and size were checked against PLATEAU/OSM; photo source was not recorded"
   },
   {
+   "id": "donkiSusukino",
+   "name": "ドン・キホーテすすきの店",
+   "parts": [
+    {
+     "osm": [
+      152,
+      463
+     ]
+    },
+    {
+     "osm": [
+      141,
+      457
+     ]
+    }
+   ],
+   "model": "hand",
+   "photos": [],
+   "photos_note": "2026-12-16 Claude: moved onto the 8F building on the east side of Ekimae-dori (アニキ 「駅前通りに面してるはずだ」); footprint and height from OSM. The old box stood 50 m east, mid-block. Muse's Susukino position table (data-muse/susukino_positions/) to confirm."
+  },
+  {
    "id": "kaniShogun",
    "name": "かに将軍 札幌本店",
    "parts": [

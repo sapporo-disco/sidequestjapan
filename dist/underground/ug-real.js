@@ -1775,6 +1775,27 @@ function stnLook(scene,night){
   if(e.day){var nt=night>0.5&&e.night?e.night:e.day;if(m.emissiveMap!==nt)m.emissiveMap=nt;
    m.emissive.setScalar(nt===e.night?0.75*night:e.glass?0:e.lift*(1-night)+0.05);}
   else m.emissive.copy(m.color).multiplyScalar(e.lift*(1-night)+0.05);}}
+// Glowing points (illumination LEDs, street-lamp glow, cars, snow) are
+// screen-facing squares sized in metres, so one that passes right by the
+// camera at street level fills the screen: at the top of exit 3 the Ekimae-dori
+// illumination LEDs turned the whole view white with coloured specks
+// (アニキ 2026-12-16 「これ何？」). Each point now has a size cap on screen and
+// fades out when it is a few metres from the eye; the illumination LEDs are
+// lit only at dusk and night, as the real ones (16:30-22:00).
+var PTS_T=0;
+function ptsFix(scene,night){
+ var now=performance.now();
+ if(now-PTS_T>2000){PTS_T=now;scene.traverse(function(o){
+  if(!o.isPoints||!o.material||o.material.userData.ptsFix)return;var m=o.material;m.userData.ptsFix=1;
+  m.userData.wi=m.blending===THREE.AdditiveBlending&&(m.vertexColors||m.color.getHex()===0x7a4dff);
+  m.userData.op=m.opacity;
+  // LED bulbs stay small dots (they are bulbs on branches, not balls of light)
+  var cap=m.userData.wi?'gl_PointSize*=smoothstep(3.0,16.0,-mvPosition.z);gl_PointSize=min(gl_PointSize,9.0);'
+   :'gl_PointSize*=smoothstep(1.5,9.0,-mvPosition.z);gl_PointSize=min(gl_PointSize,36.0);';
+  m.onBeforeCompile=function(sh){sh.vertexShader=sh.vertexShader.replace('#include <logdepthbuf_vertex>',cap+'\n#include <logdepthbuf_vertex>');};
+  m.needsUpdate=true;if(m.userData.wi)(R._wi=R._wi||[]).push(o);});}
+ if(R._wi)for(var i=0;i<R._wi.length;i++){var o=R._wi[i],k=Math.max(0,Math.min(1,(night-0.25)/0.35));
+  o.visible=k>0.01;o.material.opacity=o.material.userData.op*k;}}
 R.bldTick=function(e){
  if(!CITY_ON||!e)return;var U=cityUniforms(),cf=e.cf||0,h=e.hour;
  var day=Math.max(0,Math.sin((h-6)/12*Math.PI));
@@ -1785,7 +1806,7 @@ R.bldTick=function(e){
  U.uHemiG.value.copy(e.hemi.groundColor).multiplyScalar(e.hemi.intensity).lerp(new THREE.Color(0xd8e2ee).multiplyScalar(e.hemi.intensity*0.55),0.5); // snow bounces light up
  U.uFogCol.value.copy(e.fog.color);
  U.uNight.value=Math.max(0,1-day*1.6);
- if(e.scene)stnLook(e.scene,U.uNight.value);
+ if(e.scene)stnLook(e.scene,U.uNight.value);if(e.scene&&qp.get('ptsfix')!=='0')ptsFix(e.scene,U.uNight.value);
  U.uHaze.value=(0.55+0.2*day)*(1-cf);U.uHazeD.value=3000-400*day;
  // the rest of the scene hazes in the same distance
  e.fog.near=Math.min(e.fog.near,700+1500*cf);e.fog.far=Math.min(e.fog.far,4800+800*cf);
