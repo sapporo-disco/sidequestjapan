@@ -1,7 +1,22 @@
 [
 {
-"name": "stn3-s-noon-after.png",
-"url": "/ja/underground-real/?fxTime=12&pol=1.2&dist=520&tx=0&tz=-950&az=0.184",
+"name": "h3-0.5.png",
+"url": "/ja/underground-real/?from=sapporo&to=hokke&fxTime=13&xs=0.5",
+"waitMs": 16000
+},
+{
+"name": "h3-0.8.png",
+"url": "/ja/underground-real/?from=sapporo&to=hokke&fxTime=13&xs=0.8",
+"waitMs": 16000
+},
+{
+"name": "h3-0.95.png",
+"url": "/ja/underground-real/?from=sapporo&to=hokke&fxTime=13&xs=0.95",
+"waitMs": 16000
+},
+{
+"name": "h3-0.8-live.png",
+"url": "/ja/underground/?from=sapporo&to=hokke&fxTime=13&tourT=0.5",
 "waitMs": 16000
 }
 ]
