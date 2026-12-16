@@ -49,21 +49,21 @@ const sleep=ms=>new Promise(r=>setTimeout(r,ms));
     const pr=window.__UG_PROJ(pts.map(p=>[p.x,p.y,p.z]));const d=document.createElement('div');d.id='svO';
     d.style.cssText='position:fixed;left:0;top:0;width:100%;height:100%;pointer-events:none;z-index:99999';let k=0;
     pr.forEach((q,i)=>{if(!q[2]||q[0]<0||q[1]<0||q[0]>SZ||q[1]>SZ)return;k++;const e=document.createElement('div');
-     const sign=pts[i].kind==='sign';e.style.cssText=`position:absolute;left:${q[0]-11}px;top:${q[1]-11}px;width:22px;height:22px;border-radius:50%;border:3px solid ${sign?'#ff00d4':'#ff1a1a'};box-sizing:border-box`;d.appendChild(e);});
+     const sign=pts[i].kind==='sign',riv=pts[i].kind==='river';e.style.cssText=`position:absolute;left:${q[0]-11}px;top:${q[1]-11}px;width:22px;height:22px;border-radius:50%;border:3px solid ${sign?'#ff00d4':riv?'#1a8cff':'#ff1a1a'};box-sizing:border-box`;d.appendChild(e);});
     document.body.appendChild(d);return k;},near,SZ);
    await sleep(150);
    const buf=await tab.screenshot({type:'png'});
    const fp=path.join(OUT,name);let diff=null;
    if(fs.existsSync(fp)){diff=diffPng(fs.readFileSync(fp),buf);if(diff&&diff.pct>0.5)fs.writeFileSync(fp.replace('.png','_diff.png'),diff.png);else if(fs.existsSync(fp.replace('.png','_diff.png')))fs.unlinkSync(fp.replace('.png','_diff.png'));}
    fs.writeFileSync(fp,buf);
-   results.push({page:pg.key,label:pg.label,z,x,rn,cn,view:view.k,name,circles:n,diffPct:diff?+diff.pct.toFixed(1):null,items:near.slice(0,12).map(p=>`${p.kind==='sign'?'看板':'道路上'} ${p.maker} (${p.x},${p.z})`)});
+   results.push({page:pg.key,label:pg.label,z,x,rn,cn,view:view.k,name,circles:n,diffPct:diff?+diff.pct.toFixed(1):null,items:near.slice(0,12).map(p=>`${p.kind==='sign'?'看板':p.kind==='river'?'川（水面の外）':'道路上'} ${p.maker} (${p.x},${p.z})`)});
    console.log(name,'circles',n,'diff',diff?diff.pct.toFixed(1)+'%':'-',((Date.now()-T0)/1000|0)+'s');writeIndex();}
   await tab.close();}}
  finally{await browser.close();srv.close();}
 function writeIndex(){
  const now=new Date().toLocaleString('ja-JP',{timeZone:'Asia/Tokyo'});
  let md=`# 3D 区画写真（自動撮影）\n\n撮影 ${now} JST・commit ${(process.env.GITHUB_SHA||'').slice(0,7)}\n\n`+
-  `赤丸 = 道路の上にある物、ピンク丸 = 建物から4m以上離れた看板（tools/check_world.js の判定。全体で 道路上 ${drift.roadN} 件・看板 ${drift.signN} 件）。\n`+
+  `赤丸 = 道路の上にある物、ピンク丸 = 建物から4m以上離れた看板、青丸 = 実際の水面から8m以上外れた川（tools/check_world.js の判定。全体で 道路上 ${drift.roadN} 件・看板 ${drift.signN} 件・川 ${drift.riverN||0} 件）。\n`+
   `「差分」= 前回の撮影から変わった所を赤く塗った画像（0.5%以上変わった区画だけ）。真上の写真は上が北。\n\n`;
  for(const pg of PAGES){md+=`## ${pg.label} ${pg.url}\n\n`;
   for(const [z,rn] of ROWS)for(const [x,cn] of COLS){const t=results.find(r=>r.page===pg.key&&r.z===z&&r.x===x&&r.view==='top'),o=results.find(r=>r.page===pg.key&&r.z===z&&r.x===x&&r.view==='ob');if(!t)continue;

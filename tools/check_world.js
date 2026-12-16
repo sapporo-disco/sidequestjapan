@@ -38,7 +38,11 @@ const bg={};(city.buildings||[]).forEach((b,bi)=>{const p=b.p;if(!p||p.length<3)
  for(let gx=Math.floor(x0/CELL);gx<=Math.floor(x1/CELL);gx++)for(let gz=Math.floor(z0/CELL);gz<=Math.floor(z1/CELL);gz++)(bg[gx+','+gz]=bg[gx+','+gz]||[]).push({p,h:b.h||10});});
 // OSM water polygons (rivers, ponds) for the river check
 const WATER=(city.water||[]).map(p=>{let x0=1e9,x1=-1e9,z0=1e9,z1=-1e9;p.forEach(q=>{x0=Math.min(x0,q[0]);x1=Math.max(x1,q[0]);z0=Math.min(z0,q[1]);z1=Math.max(z1,q[1]);});return{p,x0,x1,z0,z1};});
-function waterDist(x,z){let best=1e9;for(const W of WATER){if(x<W.x0-60||x>W.x1+60||z<W.z0-60||z>W.z1+60)continue;const p=W.p;let inside=false;
+// OSM waterway centre lines (city2 rivers): where no water area is mapped, the line is the real course
+const WLINES=Object.values(city.rivers||{}).flatMap(r=>Array.isArray(r[0][0])?r:[r]);
+function lineDist(x,z){let b=1e9;for(const pl of WLINES)for(let i=0;i+1<pl.length;i++){const a=pl[i],q=pl[i+1],vx=q[0]-a[0],vz=q[1]-a[1],l2=vx*vx+vz*vz||1,t=Math.max(0,Math.min(1,((x-a[0])*vx+(z-a[1])*vz)/l2));b=Math.min(b,Math.hypot(x-a[0]-vx*t,z-a[1]-vz*t));}return b;}
+function waterDist(x,z){return Math.min(areaDist(x,z),Math.max(0,lineDist(x,z)-5));}
+function areaDist(x,z){let best=1e9;for(const W of WATER){if(x<W.x0-60||x>W.x1+60||z<W.z0-60||z>W.z1+60)continue;const p=W.p;let inside=false;
  for(let i=0,j=p.length-1;i<p.length;j=i++){const a=p[i],b=p[j];if(((a[1]>z)!==(b[1]>z))&&(x<(b[0]-a[0])*(z-a[1])/(b[1]-a[1])+a[0]))inside=!inside;
   const vx=b[0]-a[0],vz=b[1]-a[1],L2=vx*vx+vz*vz||1,t=Math.max(0,Math.min(1,((x-a[0])*vx+(z-a[1])*vz)/L2));best=Math.min(best,Math.hypot(x-a[0]-vx*t,z-a[1]-vz*t));}
  if(inside)return 0;}return best;}
@@ -52,7 +56,7 @@ function distToBuilding(x,z){let best=1e9;lastH=0;const cx=Math.floor(x/CELL),cz
 const HELPERS=/^(batchAdd|lmBox|lmBoxMesh|texBox|faceBox|lBox|box|bx|part|M|mat|Object\.<anonymous>|Array\.forEach|forEach|new)$/;
 function maker(st){if(!st)return '?';const names=[];String(st).split('\n').forEach(l=>{const m=l.match(/at (?:new )?([\w$.<>]+) \(.*underground\.js:\d+/);if(m&&!HELPERS.test(m[1]))names.push(m[1].replace(/^.*\./,''));});
  return names.slice(0,2).join('<')||'(top)';}
-function lineOf(st){const m=String(st||'').match(/underground\.js:(\d+)/g);return m?m.slice(0,2).map(s=>s.split(':')[1]).join('<'):'?';}
+function lineOf(st){const m=String(st||'').match(/underground\.js:(\d+)/g);return m?m.slice(0,args.includes('--deep')?5:2).map(s=>s.split(':')[1]).join('<'):'?';}
 const AT=args.indexOf('--at');if(AT>=0){const x=+args[AT+1],z=+args[AT+2];console.log('at',x,z,'inRoad',inRoad(x,z),'building dist',distToBuilding(x,z).toFixed(1),'h',lastH);process.exit(0);}
 (async()=>{
  const t0=Date.now();const r=await load('ja',{stacks:true});const {scene,THREE}=r;scene.updateMatrixWorld(true);
@@ -62,7 +66,9 @@ const AT=args.indexOf('--at');if(AT>=0){const x=+args[AT+1],z=+args[AT+2];consol
   let y0=1e9,y1=-1e9,x0=1e9,x1=-1e9,z0=1e9,z1=-1e9;
   for(const x of [bb.min.x,bb.max.x])for(const y of [bb.min.y,bb.max.y])for(const z of [bb.min.z,bb.max.z]){v.set(x,y,z).applyMatrix4(mw);
    y0=Math.min(y0,v.y);y1=Math.max(y1,v.y);x0=Math.min(x0,v.x);x1=Math.max(x1,v.x);z0=Math.min(z0,v.z);z1=Math.max(z1,v.z);}
-  if(y1<1.5&&y0>-0.5&&/at (?:new )?\w*[Rr]iver\w* \(/.test(String(st||''))&&g.attributes&&g.attributes.position){const rn=(String(st).match(/at (?:new )?(\w*[Rr]iver\w*) \(/)||[])[1];const mk0='river|'+rn+'<'+maker(st)+'|'+g.type.replace('BufferGeometry','').replace('Geometry','');
+  const mc=o.material&&o.material.color,blue=mc&&mc.b>0.25&&mc.b>mc.r*1.5&&mc.b>mc.g*1.1;
+  // only the water surface itself (blue) must lie on the real water; banks, roads and parks are offset on purpose
+  if(blue&&y1<1.5&&y0>-0.5&&/at (?:new )?\w*[Rr]iver\w* \(/.test(String(st||''))&&g.attributes&&g.attributes.position){const rn=(String(st).match(/at (?:new )?(\w*[Rr]iver\w*) \(/)||[])[1];const mk0='river|'+rn+'<'+maker(st)+'|'+g.type.replace('BufferGeometry','').replace('Geometry','');
    const P=g.attributes.position,C=[],w2=new THREE.Vector3();let off=0;
    // ribbon = pairs of edge vertices; test the centre line, also halfway between sections (a straight cut between two points can leave the water)
    for(let i=0;i+1<P.count;i+=2){v.fromBufferAttribute(P,i).applyMatrix4(mw);w2.fromBufferAttribute(P,i+1).applyMatrix4(mw);C.push([(v.x+w2.x)/2,(v.z+w2.z)/2]);}
@@ -72,11 +78,13 @@ const AT=args.indexOf('--at');if(AT>=0){const x=+args[AT+1],z=+args[AT+2];consol
   if(y1<0.6||y0<-1.5||y0>80)return;if(x1-x0>500||z1-z0>500)return;
   const mk=maker(st)+'|'+g.type.replace('BufferGeometry','').replace('Geometry','');const cx=(x0+x1)/2,cz=(z0+z1)/2;
   if(!/Tram/.test(mk))(snap[mk]=snap[mk]||[]).push(Math.round(cx*2)/2+','+Math.round(cz*2)/2+','+Math.round(y1*2)/2);
-  const sx=bb.max.x-bb.min.x,sy=bb.max.y-bb.min.y,sz=bb.max.z-bb.min.z,flat=sz<1e-4;const N=6;let inr=0;
+  // a low deck or rail over the real water is a bridge: it belongs on the road
+  const bridge=y1-y0<3&&y1<5&&waterDist(cx,cz)<4;
+  const sx=bb.max.x-bb.min.x,sy=bb.max.y-bb.min.y,sz=bb.max.z-bb.min.z,flat=sz<1e-4;const N=6;let inr=0;if(bridge)return;
   for(let i=0;i<N;i++)for(let j=0;j<N;j++){const fx=(i+.5)/N,fz=(j+.5)/N;
    v.set(bb.min.x+sx*fx,bb.min.y+(flat?sy*fz:0),bb.min.z+(flat?0:sz*fz)).applyMatrix4(mw);if(inRoad(v.x,v.z))inr++;}
   const isSign=/signPlane|texPlane/.test(mk);
-  if(inr/(N*N)>=0.5&&!/Tram/.test(mk)){(onRoad[mk]=onRoad[mk]||[]).push([+cx.toFixed(1),+cz.toFixed(1),lineOf(st)]);pts.push({x:+cx.toFixed(1),z:+cz.toFixed(1),y:+y1.toFixed(1),kind:'road',maker:mk});}
+  if(inr/(N*N)>=0.5&&!/Tram/.test(mk)){(onRoad[mk]=onRoad[mk]||[]).push([+cx.toFixed(1),+cz.toFixed(1),lineOf(st)]);pts.push({x:+cx.toFixed(1),z:+cz.toFixed(1),y:+y1.toFixed(1),kind:'road',maker:mk,line:lineOf(st)});}
   if(isSign)signs.push({mk,cx,cz,y0,y1,yc:(y0+y1)/2,st});
   else if(y1-y0>5&&(x1-x0)*(z1-z0)>40&&!/Tree|tree|Tram/.test(mk)){const inv=new THREE.Matrix4().copy(mw).invert();const s3=new THREE.Vector3();mw.decompose(new THREE.Vector3(),new THREE.Quaternion(),s3);
    const so={bb:bb.clone(),inv,sc:Math.min(Math.abs(s3.x),Math.abs(s3.z))||1,y0,y1};for(let gx=Math.floor(x0/CELL);gx<=Math.floor(x1/CELL);gx++)for(let gz=Math.floor(z0/CELL);gz<=Math.floor(z1/CELL);gz++)(solids[gx+','+gz]=solids[gx+','+gz]||[]).push(so);}}
