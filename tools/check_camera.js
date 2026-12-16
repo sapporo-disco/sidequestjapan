@@ -43,5 +43,20 @@ const {load}=require('./scene_headless');
    last=p;lastOrb=o;}}
  console.log('pinch: '+steps+' steps, inside a building '+inside+', jumps '+jumps);
  bad+=inside+jumps;
+ // 3 walking guide (owner 2026-12-17, Umeda comparison): during the
+ // underground walk the area name, the next turn with its distance and
+ // the mini map must all show, and the distance to the next turn only
+ // counts down (it may jump up only once a turn has passed).
+ for(const rt of ['sapporo:tokurei','odori:cross']){const [s0,d0]=rt.split(':');
+  const r2=await load('ja',{search:'?from='+s0+'&to='+d0,drive:true});const G=()=>r2.ctx.__G();
+  let follow=0,noArea=0,noTurn=0,noMap=0,up=0,prev=null,prevIcon='';
+  for(let f=0;f<3000;f++){r2.step(1/30);const t=G().tour;if(!t)break;if(t.phase!=='follow')continue;
+   const h=r2.ctx.__UG_HUD();follow++;if(!h.area)noArea++;if(!h.turn)noTurn++;if(!h.map)noMap++;
+   const m=/(\d+)/.exec(h.turn),d=m?+m[1]:null;
+   if(d!==null&&prev!==null&&h.icon===prevIcon&&d>prev+5){up++;if(up<=3)console.log('NEW  '+rt+': next-turn distance went up '+prev+' -> '+d);}
+   prev=d;prevIcon=h.icon;}
+  if(!follow){console.log('NEW  '+rt+': no walk');bad++;continue;}
+  console.log('guide '+rt+': '+follow+' frames, no area '+noArea+', no turn '+noTurn+', no map '+noMap+', count up '+up);
+  bad+=(noArea?1:0)+(noTurn?1:0)+(noMap?1:0)+up;}
  console.log(bad?'check_camera: NEW '+bad:'check_camera: ok');
  process.exit(bad?1:0);})().catch(e=>{console.error(e);process.exit(1);});
