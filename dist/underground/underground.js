@@ -9934,6 +9934,10 @@ function ugSightHide(scene,cam,on,gen,head){ // walk camera: hide what stands be
     for(var o=m;o;o=o.parent)if(o===pulse)return;S._all.push(m);});}
   S._all.forEach(function(m){if(!m.parent||!m.geometry||!m.geometry.attributes.position)return;
    var I=info(m);if(I.b.isEmpty()||!I.b.intersectsBox(near))return;
+   // a passage ceiling or stair cover goes only once the arrow climbs:
+   // hidden while the walk is still level, the top third of the screen
+   // went black (tour shots 2026-12-17)
+   if((m.userData.ugCeil||m.userData.ugShaft)&&head.y<DEPTH+1.5)return;
    var c={m:m,I:I,b:I.b,h:S._hid.indexOf(m)>=0,clr:0,s:0,t:null};
    if(I.long){if(!I.t){I.t=triOf(m);I.mid=I.t.map(function(T){return T.getMidpoint(new THREE.Vector3());});}
     var wb=new THREE.Box3();c.t=[];for(var q=0;q<I.t.length;q++)if(I.mid[q].distanceTo(head)<60){var T=I.t[q];c.t.push(T);wb.expandByPoint(T.a).expandByPoint(T.b).expandByPoint(T.c);}
@@ -13874,13 +13878,14 @@ function animate(){
     // distance where the sign and machines read without wall-filling.
     applyCam(st.target,smoothAz(st.az,tnF?2.0-0.55*Math.min(1,tnF.op):2.0),1.565,
      26+3*Math.sin(Math.PI*ff));
-    // eye camera on the route itself, 18 m behind the arrow, on long
+    // eye camera on the route itself, 8 m behind the arrow (18 m until
+    // 2026-12-17: closer reads as walking it yourself), on long
     // underground walks: the orbit camera pulled sideways through
     // walls, ceilings and hanging signs at bends (screen check
     // #9-11/#13/#15-20). Short walks (Susukino exit 5) and the JR
     // ground-floor start keep the orbit camera: 18 m behind would
     // clamp to the gate lane and fill the screen with the route band.
-    if(tour.underLen>120&&arc>30)camOverride=behindArrowCam(arc,tour.esc?8:18);
+    if(tour.underLen>120&&arc>30)camOverride=behindArrowCam(arc,8);
     // JR ground-floor start (south hall): eye camera on the centre line,
     // the 26 m orbit camera clipped pillars and the glass wall
     if(tour.gate&&tour.gate.style==='jr'&&!tour.esc&&arc<tour.exitArc)
