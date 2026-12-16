@@ -234,6 +234,12 @@
    "building": "ひまわりタワー",
    "part": "角の斜め画面",
    "reason": "斜め画面が形（Claude判定16:58）"
+  },
+  {
+   "key": "OVERHANG | anaHoliday | texPlane < ? < builtBlocks | 185,490",
+   "building": "元祖さっぽろラーメン横丁",
+   "part": "横丁入口の黄色い看板（南の壁）",
+   "reason": "看板はPLATEAU輪郭で描いたN-Grandeビル（block。箱ではない）の南の壁に付いている。check_attachは箱だけを支えに数えるので、隣のANAホリデイ・インを支えと見ている（Claude判定 2026-12-16）"
   }
  ]
 }

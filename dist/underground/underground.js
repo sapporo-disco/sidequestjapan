@@ -5214,7 +5214,9 @@ wallText(BLD({cx:90,cz:-842,w:96,d:92,h:42}),'S',32,16,20,3.6,'快活CLUB 札幌
   var gx=gt[0],gz=tanukiZ(gx);
   lmBox(1.8,11,1.8,gx-1.0,5.5,gz-5.5,0x8a7a68,0.97);
   lmBox(1.8,11,1.8,gx+1.0,5.5,gz+5.5,0x8a7a68,0.97);
-  [[6.5,0.8,0xbfe0f2],[5.4,0.65,0xe8f4fc],[5.95,0.45,0x7a5aa8]].forEach(function(ar){
+  // arch radius 5.5 = on its pillars (±5.5); it was 6.5, so the outer
+  // ring reached 2 m into the corner buildings (2026-12-16)
+  [[5.5,0.8,0xbfe0f2],[4.4,0.65,0xe8f4fc],[4.95,0.45,0x7a5aa8]].forEach(function(ar){
    var arch=new THREE.Mesh(new THREE.TorusGeometry(ar[0],ar[1],8,28,Math.PI),
     new THREE.MeshBasicMaterial({color:ar[2],transparent:true,opacity:0.97,depthWrite:false}));
    arch.position.set(gx,10.5,gz);arch.rotation.y=Math.PI/2+0.184;
@@ -5390,8 +5392,11 @@ wallText(BLD({cx:90,cz:-842,w:96,d:92,h:42}),'S',32,16,20,3.6,'快活CLUB 札幌
   // up over the arcade with nothing under it. It now stands on the roof
   // edge of the PLATEAU building under the label (-192.3,253.3,
   // 13.2 x 13.1 m, 12 m; tools/real_near.js), drawn here as its host.
-  texBox(13.2,12,13.1,-192.3,6,253.3,facadeTex(13,12,'#8a7f74','rgba(255,214,150,0.9)',4,3,0.5),0x5a5048);
-  var kn=gridP(-192.3,253.3,0,-6.9);
+  // Its north 2 m stays with the PLATEAU layer: the Tanukikoji gate
+  // arch at the 6-chome end reaches that far past the arcade.
+  var kc=gridP(-192.3,253.3,0,1.0);
+  texBox(13.2,12,11.1,kc[0],6,kc[1],facadeTex(13,12,'#8a7f74','rgba(255,214,150,0.9)',4,3,0.5),0x5a5048);
+  var kn=gridP(-192.3,253.3,0,-4.9);
   signPlane('シアターキノ',13,4.5,kn[0],13,kn[1],S,'#3a2c20','#ffe9c4');
   signPlane('アイヌ総合センター',30,6,-560,32,-496,S,'#2c3a2e','#ffffff');
   // Museum of Literature: low concrete block in the park, sunken garden
@@ -6125,7 +6130,10 @@ wallText(BLD({cx:90,cz:-842,w:96,d:92,h:42}),'S',32,16,20,3.6,'快活CLUB 札幌
   'FRESA INN','#2c3438','#ffffff',7);
  // ANA Holiday Inn Sapporo Susukino (Minami 5 Nishi 3, 9F):
  // pink-beige slab, uniform windows, green Holiday Inn sign.
- hotelBlock(190,475,43,34,34,'grid','#e0c8b8','#5aa13c',
+ // Footprint and height from PLATEAU (202.1,465.2, 27.8 x 39.2 m, roof
+ // 24.4 m = 9 storeys; tools/real_near.js). The old 43 x 34 box also
+ // covered the N-Grande building of Ramen Yokocho to the west.
+ hotelBlock(202,465,28,39,24.4,'grid','#e0c8b8','#5aa13c',
   'Holiday Inn','#1e6b34','#ffffff',7);
  // Super Hotel Sapporo Susukino (Minami 6 Nishi 2, 15F):
  // a narrow dark pencil tower, white balconies stacked in a
@@ -7415,6 +7423,7 @@ wallText(BLD({cx:90,cz:-842,w:96,d:92,h:42}),'S',32,16,20,3.6,'快活CLUB 札幌
    var a=POLY[i],b=POLY[(i+1)%POLY.length],dx=b[0]-a[0],dz=b[1]-a[1],len=Math.hypot(dx,dz);
    if(len<8)continue;
    var mx=(a[0]+b[0])/2,mz=(a[1]+b[1])/2,nx=dz/len,nz=-dx/len;
+   if(Math.hypot(mx+315,mz-347)<8)continue; // the koban at the north-east corner has its own walls
    // outward: away from the inside of the polygon, tested 1 m out
    if(inside(mx+nx,mz+nz)){nx=-nx;nz=-nz;}
    texPlane(facadeTex(len,H,'#d8cbb4','rgba(52,72,92,0.92)',Math.max(2,Math.round(len/3.6)),5,0.5),

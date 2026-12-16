@@ -11,7 +11,7 @@
  "road|texPlane<tokyu|Plane": 1,
  "road|signPlane<kinokuniya|Plane": 2,
  "road|signPlane<sumitomoSite|Plane": 2,
- "road|signPlane<hotelBlock|Plane": 4,
+ "road|signPlane<hotelBlock|Plane": 2,
  "road|ekimaeDori<landmarks|Box": 153,
  "road|signPlane<wallText|Plane": 8,
  "road|northPlaza<landmarks|Box": 6,
