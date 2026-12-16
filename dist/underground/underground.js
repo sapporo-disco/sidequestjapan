@@ -3421,6 +3421,11 @@ function loveFacade(id,f){
   // the 42 m alley itself is too narrow to draw, so the yellow sign
   // from the photos goes on the south end, over the alley mouth.
   if(id==='ramenYokocho'){
+   // the N-Grande building above the alley (PLATEAU, 36 m) had blank
+   // grey walls: windows on every wall of 5 m or more, like its neighbours
+   outlineEdges(f,5).forEach(function(e){
+    texPlane(facadeTex(e.len,e.h,'#8f8a80','rgba(255,214,150,0.9)',Math.max(2,Math.round(e.len/3.4)),Math.max(3,Math.round(e.h/3.4)),0.55),
+     e.len,e.h,e.mx+e.nx*0.18,e.h/2,e.mz+e.nz*0.18,e.ry);});
    var rTex=canvasTex(1024,320,function(g){
     g.fillStyle='#f2c400';g.fillRect(0,0,1024,320);
     g.strokeStyle='#c8102e';g.lineWidth=18;g.strokeRect(9,9,1006,302);
@@ -5381,7 +5386,13 @@ wallText(BLD({cx:90,cz:-842,w:96,d:92,h:42}),'S',32,16,20,3.6,'快活CLUB 札幌
   signPlane('TOHOシネマズ',30,6,25,52,398,S,'#1a1a22','#ffffff');
   signPlane('札幌シネマフロンティア',18,6,80,42,-1018,S,'#24303c','#ffffff');
   signPlane('道新ホール',24,6,55,30,-196,S,'#24303c','#ffffff');
-  signPlane('シアターキノ',24,6,-190,20,244,S,'#3a2c20','#ffe9c4');
+  // Theater Kino (Tanukikoji 6-chome, south side): the sign floated 20 m
+  // up over the arcade with nothing under it. It now stands on the roof
+  // edge of the PLATEAU building under the label (-192.3,253.3,
+  // 13.2 x 13.1 m, 12 m; tools/real_near.js), drawn here as its host.
+  texBox(13.2,12,13.1,-192.3,6,253.3,facadeTex(13,12,'#8a7f74','rgba(255,214,150,0.9)',4,3,0.5),0x5a5048);
+  var kn=gridP(-192.3,253.3,0,-6.9);
+  signPlane('シアターキノ',13,4.5,kn[0],13,kn[1],S,'#3a2c20','#ffe9c4');
   signPlane('アイヌ総合センター',30,6,-560,32,-496,S,'#2c3a2e','#ffffff');
   // Museum of Literature: low concrete block in the park, sunken garden
   lmBox(48,11,32,-70,5.5,1750,0xb9b2a4,0.97);
@@ -5479,19 +5490,9 @@ wallText(BLD({cx:90,cz:-842,w:96,d:92,h:42}),'S',32,16,20,3.6,'快活CLUB 札幌
    new THREE.MeshBasicMaterial({color:0xffd9a0,transparent:true,opacity:0.88,depthWrite:false}));
   ent.position.set(cx-39.6,3.4,cz+6);ent.rotation.y=-Math.PI/2;ent.renderOrder=9;scene.add(ent);
   signPlane(L3('札幌パークホテル','SAPPORO PARK HOTEL'),42,6,cx-40.2,11,cz+6,-Math.PI/2,'#24303c','#ffd76a');
-  // green dome on the north terrace, lawn to its east (aerial photo)
-  lmBox(46,8,36,cx+30,4,cz-56,0xa8644e,0.96);              // red-brown terrace
-  lmBox(20,0.8,52,cx+52,0.4,cz-40,0xb9d2c2,0.95);          // east lawn
-  var domeGlass=new THREE.Mesh(new THREE.CylinderGeometry(13.5,13.5,4,24),
-   new THREE.MeshLambertMaterial({color:0x7e97a4,transparent:true,opacity:0.9,depthWrite:false}));
-  domeGlass.position.set(cx+34,10,cz-58);domeGlass.renderOrder=8;scene.add(domeGlass);
-  var dome=new THREE.Mesh(new THREE.SphereGeometry(14.5,24,14,0,Math.PI*2,0,Math.PI/2),
-   new THREE.MeshLambertMaterial({color:0x5fae9d,transparent:true,opacity:0.98,depthWrite:false}));
-  dome.scale.y=0.62;dome.position.set(cx+34,12,cz-58);dome.renderOrder=8;scene.add(dome);
-  var domeSnow=new THREE.Mesh(new THREE.SphereGeometry(14.7,24,8,0,Math.PI*2,0,Math.PI/4),
-   new THREE.MeshLambertMaterial({color:0xeef3f8,transparent:true,opacity:0.9,depthWrite:false}));
-  domeSnow.scale.y=0.62;domeSnow.position.set(cx+34,12.2,cz-58);
-  domeSnow.renderOrder=8;scene.add(domeSnow);
+  // (2026-12-16) The north terrace, green dome and east lawn stood 45 m
+  // north of the hotel's real outline (OSM, fill_buildings), over open
+  // ground and the street. Taken out until their real place is known.
   // large parking lot to the south, rows of bays
   lmBox(98,0.5,54,cx-2,0.25,cz+106,0x4a545e,0.95);
   for(var bx=-44;bx<=44;bx+=8){
@@ -7394,38 +7395,47 @@ wallText(BLD({cx:90,cz:-842,w:96,d:92,h:42}),'S',32,16,20,3.6,'快活CLUB 札幌
  // solar panels on its roof, old Japanese maple (>100 years) at the
  // front garden on the Nishi 7-jo side. North of the tram stop.
  (function shiseikan(){
-  var cx=-371,cz=275; // centre of the Minami 3 Nishi 7 block (was on Minami-3-jo street)
-  // grass ground (snow-covered in winter) with running track oval
-  lmBox(108,0.7,44,cx,0.35,cz+2,0xe8eef4,0.95);
-  lmBox(100,0.85,38,cx,0.45,cz+2,0x9db8a4,0.85);
-  var track=new THREE.Mesh(new THREE.TorusGeometry(30,2.2,6,40),
-   new THREE.MeshBasicMaterial({color:0xb87a5a,transparent:true,opacity:0.9,depthWrite:false}));
-  track.rotation.x=Math.PI/2;track.scale.set(1.5,1,0.3);
-  track.position.set(cx,1.0,cz+2);track.renderOrder=5;scene.add(track);
-  // main school block: 5 storeys, classroom windows south, gym volume
-  var schTex=facadeTex(96,19,'#d8cbb4','rgba(52,72,92,0.92)',20,5,0.5);
-  texBox(96,19,30,cx,9.5,cz-38,schTex,0x6b5a48);
-  lmBox(98,1.2,32,cx,19.6,cz-38,0x5a6672,0.97);
-  lmBox(98,0.7,32,cx,20.5,cz-38,0xdfe7ef,0.9);
-  var gymTex=facadeTex(44,13,'#c4b49c','rgba(52,72,92,0.85)',8,2,0.35);
-  texBox(40,13,28,cx-32,6.5,cz+40,gymTex,0x6b5a48);
-  lmBox(42,1.0,30,cx-32,13.5,cz+40,0x5a6672,0.97);
-  // pool block with solar panels on the roof (official)
-  texBox(36,9,24,cx+34,4.5,cz+40,gymTex,0x6b5a48);
-  for(var px=0;px<4;px++)
-   lmBox(7.5,0.5,18,cx+22+px*8.5,9.6,cz+40,0x2a4a6e,0.95);
-  // entrance canopy + sign, front garden with the old maple
-  lmBox(26,1.2,7,cx,5.2,cz-19,0x2e3944,0.97);
+  // Rebuilt 2026-12-16 from the truth data (tools/real_near.js -351 387):
+  // the school was drawn on the Tanukikoji 7-chome block, over the arcade
+  // shops. The block south of Minami-3-jo street (Minami 3 Nishi 7) holds
+  // one PLATEAU building, 19.6 m, L-shaped along the north and east sides,
+  // with the open ground to the south-west: that is the school and its
+  // yard. Outline below = PLATEAU roof outline, unchanged.
+  var POLY=[[-316,343],[-315,351],[-313,351],[-310,362.5],[-308.5,363],[-301,387],[-297,387],[-297,394],[-295.5,394],[-294.5,399.5],[-297.5,400],[-293,413.5],[-301,414.5],[-301,416.5],[-315,419],[-321,386],[-318.5,386],[-319.5,380.5],[-337,384],[-336.5,390.5],[-340,391],[-341.5,384.5],[-368,389.5],[-367,396],[-371,396.5],[-372.5,390.5],[-400,395],[-400,394],[-401.5,394.5],[-403.5,382.5],[-406,382.5],[-407,375],[-403.5,375],[-406,359],[-396.5,358],[-396.5,356.5],[-358,349.5],[-358,350.5],[-348.5,348.5],[-348.5,347.5],[-334,346.5],[-334,345]];
+  var H=19.6;
+  var sh=new THREE.Shape();POLY.forEach(function(p,i){if(i)sh.lineTo(p[0],-p[1]);else sh.moveTo(p[0],-p[1]);});
+  var body=new THREE.Mesh(new THREE.ExtrudeGeometry(sh,{depth:H,bevelEnabled:false}),
+   [new THREE.MeshLambertMaterial({color:0xdfe7ef,transparent:true,opacity:0.98,depthWrite:true}),
+    new THREE.MeshLambertMaterial({color:0xcfc2ac,transparent:true,opacity:0.96,depthWrite:true})]);
+  body.rotation.x=-Math.PI/2;body.renderOrder=7;body.userData.lm='shiseikan';scene.add(body);
+  // classroom windows on every wall of 8 m or more (5 storeys)
+  function inside(x,z){var c=false;for(var i=0,j=POLY.length-1;i<POLY.length;j=i++){var p=POLY[i],q=POLY[j];
+   if((p[1]>z)!==(q[1]>z)&&x<(q[0]-p[0])*(z-p[1])/(q[1]-p[1])+p[0])c=!c;}return c;}
+  for(var i=0;i<POLY.length;i++){
+   var a=POLY[i],b=POLY[(i+1)%POLY.length],dx=b[0]-a[0],dz=b[1]-a[1],len=Math.hypot(dx,dz);
+   if(len<8)continue;
+   var mx=(a[0]+b[0])/2,mz=(a[1]+b[1])/2,nx=dz/len,nz=-dx/len;
+   // outward: away from the inside of the polygon, tested 1 m out
+   if(inside(mx+nx,mz+nz)){nx=-nx;nz=-nz;}
+   texPlane(facadeTex(len,H,'#d8cbb4','rgba(52,72,92,0.92)',Math.max(2,Math.round(len/3.6)),5,0.5),
+    len,H,mx+nx*0.18,H/2,mz+nz*0.18,Math.atan2(nx,nz));}
+  // name on the north wall, facing Minami-3-jo street
   signPlane(L3('資生館小学校','SHISEIKAN ELEMENTARY SCHOOL'),
-   46,6,cx,15.5,cz-2.6,Math.PI,'#3a4a3c','#ffffff');
-  winterTree(scene,cx+34,cz+12,17,7.7,false);
-  winterTree(scene,cx-46,cz-14,14,3.1,false);
-  winterTree(scene,cx+46,cz+18,13,5.3,true);
-  // fence around the ground (inside the block)
-  [[0,24,108,1],[0,-20,108,1]].forEach(function(f){
-   lmBox(f[2],2.2,0.5,cx+f[0],1.6,cz+f[1],0x8a949e,0.8);});
-  [-54,54].forEach(function(fx){
-   lmBox(0.5,2.2,44,cx+fx,1.6,cz+2,0x8a949e,0.8);});
+   30,5,-377.1,15.5,352.3,Math.PI+0.184,'#3a4a3c','#ffffff');
+  // school yard: the open ground south-west of the building, inside the
+  // block (corners checked clear of the building and the street)
+  var YX=-362,YZ=417;
+  lmBox(70,0.7,34,YX,0.35,YZ,0xe8eef4,0.95);
+  lmBox(64,0.85,28,YX,0.45,YZ,0x9db8a4,0.85);
+  var trk=new THREE.Group();trk.position.set(YX,1.0,YZ);trk.rotation.y=0.184;scene.add(trk);
+  var track=new THREE.Mesh(new THREE.TorusGeometry(12,1.4,6,40),
+   new THREE.MeshBasicMaterial({color:0xb87a5a,transparent:true,opacity:0.9,depthWrite:false}));
+  track.rotation.x=Math.PI/2;track.scale.set(2.1,1,0.3);track.renderOrder=5;trk.add(track);
+  // fence round the yard
+  [[0,17,70,0.5],[0,-17,70,0.5],[35,0,0.5,34],[-35,0,0.5,34]].forEach(function(f){
+   var q=gridP(YX,YZ,f[0],f[1]);lmBox(f[2],2.2,f[3],q[0],1.6,q[1],0x8a949e,0.8);});
+  [[-30,12,14,7.7,false],[30,-12,13,3.1,false],[30,12,13,5.3,true]].forEach(function(t){
+   var q=gridP(YX,YZ,t[0],t[1]);winterTree(scene,q[0],q[1],t[2],t[3],t[4]);});
  })();
  // --- Hokkaido Shinkin Bank head office (Minami 2 Nishi 3) ---
  // Official / architect (Kume Sekkei): twin buildings, bank block on

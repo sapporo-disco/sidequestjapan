@@ -65,7 +65,7 @@
    "x": -190,
    "z": 244,
    "r": 10,
-   "status": "open"
+   "status": "fixed"
   },
   {
    "name": "資生館小学校の校庭が狸小路の建物の上に描かれている (看板もそこに付く)",
@@ -74,7 +74,7 @@
    "x": -371,
    "z": 277,
    "r": 15,
-   "status": "open"
+   "status": "fixed"
   },
   {
    "name": "中島公園角のドームが実際の建物の上にない",
@@ -83,13 +83,13 @@
    "x": 353,
    "z": 1164,
    "r": 40,
-   "status": "open"
+   "status": "fixed"
   },
   {
    "name": "ラーメン横丁が窓も看板もない灰色の箱",
    "kind": "plain",
    "maker": "ramenYokocho",
-   "status": "open"
+   "status": "fixed"
   }
  ]
 }
