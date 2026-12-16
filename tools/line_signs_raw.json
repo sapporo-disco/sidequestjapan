@@ -1,0 +1,159 @@
+{
+  "lines": [
+    {
+      "name": "南北線",
+      "code": "N",
+      "color": "#35A16B",
+      "url": "https://www.city.sapporo.jp/documents/108991/4p_14p.pdf",
+      "note": "札幌市『広報に関する色のガイドライン改訂版』本文PDF（4-14ページ）地下鉄の路線図の項：南北線／みどり、C100・M30・Y80、R53/G161/B107、DIC 215。hexは公式RGB値の16進換算（公式PDFにhex表記そのものは確認できず）。札幌市交通局ページでは『南北線は緑色』https://www.city.sapporo.jp/st/s107/125753.html 。ガイドライン掲載ページ https://www.city.sapporo.jp/s014/108991.html"
+    },
+    {
+      "name": "東西線",
+      "code": "T",
+      "color": "#FF9900",
+      "url": "https://www.city.sapporo.jp/documents/108991/4p_14p.pdf",
+      "note": "同公式PDF：東西線／オレンジ、M70・Y100、R255/G153/B0、DIC 120。hexは公式RGB値の16進換算（公式PDFにhex表記そのものは確認できず）。交通局ページでは『東西線はオレンジ色』https://www.city.sapporo.jp/st/s107/125753.html"
+    },
+    {
+      "name": "東豊線",
+      "code": "H",
+      "color": "#0041FF",
+      "url": "https://www.city.sapporo.jp/documents/108991/4p_14p.pdf",
+      "note": "同公式PDF：東豊線／あお、R0/G65/B255、DIC 181。hexは公式RGB値の16進換算（公式PDFにhex表記そのものは確認できず）。CMYKはPDF本文抽出で『C90,M30』までしか確認できなかったため不明として書かない。交通局ページでは『東豊線は青色』https://www.city.sapporo.jp/st/s107/125753.html 。非公式資料にある『スカイブルー』は公式色名としては確認できていない。"
+    }
+  ],
+  "signs": [
+    {
+      "place": "さっぽろ駅",
+      "text": "↑ 地下鉄南北線さっぽろ駅 Namboku Line Sapporo Subway Station ／ ↑ 東豊線370m先 Toho Line 370m ／ エレベーター（ホームへ）",
+      "lineCodes": [],
+      "url": "https://upload.wikimedia.org/wikipedia/commons/7/77/Sapporo_Subway_Station%28Namboku-line_Gate%29.jpg",
+      "note": "写真で目視確認。黒地に白文字。南北線は白い四角の中に緑の電車アイコン、東豊線は白い四角の中に青の電車アイコン。この看板にN・Hの記号文字は見えない。奥の看板は『南北線さっぽろ駅 北改札口 南北線のりば』。"
+    },
+    {
+      "place": "さっぽろ駅",
+      "text": "地下鉄南北線 Subway Namboku Line ／ 地下鉄東豊線 Subway Tōhō Line",
+      "lineCodes": [],
+      "url": "https://resources.matcha-jp.com/resize/720x2000/2024/12/12-214925.webp",
+      "note": "写真で目視確認。JR札幌駅構内の吊り看板（下に5・6番線案内）。濃紺〜黒地に白文字、左端に緑（南北線）／青（東豊線）の電車アイコン。N・Hの記号文字は見えない。出典ページ https://matcha-jp.com/tw/23179"
+    },
+    {
+      "place": "さっぽろ駅",
+      "text": "← 東豊線 Tōhō Line ／ ← 南北線 Namboku Line",
+      "lineCodes": [],
+      "url": "https://stat.ameba.jp/user_images/20240130/21/sap999/c2/fd/j/o3000400015395588551.jpg?caw=800",
+      "note": "写真で目視確認。黒地の帯に、青地パネル＋白い電車アイコン＋白文字『東豊線』、緑地パネル＋白い電車アイコン＋白文字『南北線』、矢印は路線色。N・Hの記号文字は見えない。出典ページ https://ameblo.jp/sap999/page-3.html"
+    },
+    {
+      "place": "大通駅",
+      "text": "南北線 N07 ／ 東西線 T09 ／ 東豊線 H08",
+      "lineCodes": [
+        "N",
+        "T",
+        "H"
+      ],
+      "url": "https://toku-raku.com/wp-content/uploads/2021/03/190603-2-768x504.jpg",
+      "note": "写真で目視確認。黒地に白い角丸四角が3枚並び、枠色が緑（南北線）／オレンジ（東西線）／青（東豊線）。各枚に路線名（黒文字）と丸囲みの駅番号N07・T09・H08。駅番号から大通駅と特定できる。出典ページ https://gambarsaet5j.blogspot.com/2021/10/166298.html"
+    },
+    {
+      "place": "大通駅",
+      "text": "東豊線 Tōhō Line ↗ ／ 南北線 Nanboku Line ↗ ／ 東西線 Tōzai Line ↗",
+      "lineCodes": [],
+      "url": "https://stat.ameba.jp/user_images/20240130/21/sap999/79/2c/j/o3000400015395588462.jpg?caw=800",
+      "note": "写真で目視確認。黒地の吊り帯。路線色の四角に白い電車アイコン、路線名と矢印が路線色（東豊線＝青、南北線＝緑、東西線＝オレンジ）。英語表記は写真通りNanboku Line。N・T・Hの記号文字は見えない。3路線併記のため大通駅構内。出典ページ https://ameblo.jp/sap999/page-3.html"
+    },
+    {
+      "place": "大通駅",
+      "text": "↓ 東西線 Tozai Line ／ ↓ 東豊線 Toho Line ／ ↓ 南北線 真駒内方面 For Namboku Line-Makomanai",
+      "lineCodes": [],
+      "url": "https://stat.ameba.jp/user_images/20210704/07/sdm48hikari/62/56/j/o2048153614966995946.jpg?caw=800",
+      "note": "写真で目視確認。黒地に白文字、白い四角の中に路線色の電車アイコン（東西線は赤〜オレンジ系に見える）。N・T・Hの記号文字は見えない。出典ページ https://ameblo.jp/sdm48hikari/entry-12684390224.html 。別出典の2021年西改札口付近の吊り下げサイン記録では『東西線のりば』『↑東西線 ↑東豊線』等の文言が確認できる https://momiji-3539.hatenablog.com/entry/2021/03/29/215553"
+    },
+    {
+      "place": "すすきの駅",
+      "text": "すすきの駅 Susukino Station N08 ／ 改札口 Ticket Gates ／ 大通・さっぽろ・麻生方面 For Odori, Sapporo, & Asabu",
+      "lineCodes": [
+        "N"
+      ],
+      "url": "https://stat.ameba.jp/user_images/20260415/09/as1069/70/63/j/o1080081015771602624.jpg?caw=800",
+      "note": "写真で目視確認。黒地に白文字。左に緑の電車アイコン（白い四角内）、駅名の右に緑の丸囲みでN08。反対面側の看板も『中島公園・平岸・真駒内方面 改札口 すすきの駅 N08』。出典ページ https://ameblo.jp/as1069/entry-12963056157.html"
+    },
+    {
+      "place": "チ・カ・ホ",
+      "text": "↑ 札幌駅方面 For Sapporo Station ／ JR札幌駅 JR Sapporo Station",
+      "lineCodes": [],
+      "url": "https://pds.exblog.jp/pds/1/201104/30/85/a0141385_21583785.jpg",
+      "note": "チ・カ・ホ内部の写真で目視確認。黒地に白文字の吊り帯で、方面表記のみ。路線名・路線記号・路線色はこの看板には出ていない。出典ページ https://nikonsukie.exblog.jp/12500054/"
+    },
+    {
+      "place": "チ・カ・ホ",
+      "text": "大通・すすきの方面 ／ すすきの方面・地下街ポールタウン",
+      "lineCodes": [],
+      "url": "https://johnny88.jp/chi-ka-ho/",
+      "note": "出典本文で『「大通・すすきの方面」という表示に従って直進』『「すすきの方面」「地下街ポールタウン」という案内表示』と確認。吊り看板かどうか、色・記号は本文からは不明。"
+    },
+    {
+      "place": "チ・カ・ホ",
+      "text": "不明（チ・カ・ホ内部で路線名・路線記号・路線色を出す吊り看板）",
+      "lineCodes": [],
+      "url": "https://johnny88.jp/chi-ka-ho/",
+      "note": "今回確認できたチ・カ・ホ内部の案内は『札幌駅方面』『大通・すすきの方面』等の方面表記で、路線名（南北線等）・記号（N等）・路線色を出す吊り看板は写真・本文で確認できなかった。無いと断定はしない。"
+    },
+    {
+      "place": "ポールタウン",
+      "text": "地下鉄 すすきの駅 →",
+      "lineCodes": [],
+      "url": "https://stat.ameba.jp/user_images/20200229/17/saya-monmon/f5/d7/j/o1080081014720763717.jpg?caw=800",
+      "note": "ポールタウン内部（すすきの寄り）の写真で目視確認。黒地に白文字、矢印は黄色。左端は写真で切れており路線名・記号・路線色は確認できない。出典ページ https://ameblo.jp/saya-monmon/entry-12578681211.html"
+    },
+    {
+      "place": "ポールタウン",
+      "text": "↑ 地下街ポールタウン Chikagai Pole Town ／ POLE TOWN",
+      "lineCodes": [],
+      "url": "https://live.staticflickr.com/65535/54526918528_70ecf00d70_b.jpg",
+      "note": "写真で目視確認。入口手前の吊り看板は黒地に黄色文字・黄色矢印。その奥の入口上部は白地にオレンジ文字『POLE TOWN』。路線名・記号は出ていない。出典ページ https://rebecca1003.pixnet.net/blog/posts/10357723885"
+    },
+    {
+      "place": "ポールタウン",
+      "text": "← 出口2 Exit ／ 南4条西4丁目 ／ ↑ 地下街ポールタウン Chikagai Pole Town",
+      "lineCodes": [],
+      "url": "https://www.rizeclinic.com/assets/img/locations/sapporo/route01/img_route01.jpg",
+      "note": "すすきの駅側コンコースからポールタウン入口を見る写真で目視確認。黒地に黄色文字・黄色矢印。路線名・記号・路線色は出ていない。出典ページ https://www.rizeclinic.com/locations/sapporo/"
+    },
+    {
+      "place": "ポールタウン",
+      "text": "不明（ポールタウン内部で路線名・路線記号・路線色を出す吊り看板）",
+      "lineCodes": [],
+      "url": "https://ameblo.jp/saya-monmon/entry-12578681211.html",
+      "note": "今回確認できた内部案内は『地下鉄 すすきの駅→』と入口の『地下街ポールタウン』『POLE TOWN』で、路線名・記号・路線色を出す吊り看板は確認できなかった。無いと断定はしない。"
+    },
+    {
+      "place": "オーロラタウン",
+      "text": "AURORA TOWN",
+      "lineCodes": [],
+      "url": "https://cdn-mapple.net/g/v3/?u=https://www.mapple.net/cms/wp-content/uploads/2018/05/usns_sp_005-640x427.jpeg",
+      "note": "入口の写真で目視確認。白〜クリーム地にピンク文字『AURORA TOWN』。路線名・記号は出ていない。出典ページ https://www.mapple.net/article/46110/"
+    },
+    {
+      "place": "オーロラタウン",
+      "text": "ようこそ オーロラタウンへ",
+      "lineCodes": [],
+      "url": "https://pds.exblog.jp/pds/1/201406/21/74/f0352774_19471345.jpg",
+      "note": "オーロラタウン内部の写真で目視確認。天井側の看板に多色（黄・オレンジ・ピンク等）の文字で『ようこそ オーロラタウンへ』。路線名・記号は出ていない。出典ページ https://moiwa.exblog.jp/page/831/"
+    },
+    {
+      "place": "オーロラタウン",
+      "text": "地下街オーロラタウン Aurora Town ／ 出口8 Exit →",
+      "lineCodes": [],
+      "url": "https://cdn-ak.f.st-hatena.com/images/fotolife/t/takutakutekuteku/20181230/20181230155504.jpg",
+      "note": "写真で目視確認。大通駅側コンコースの吊り看板で、黒地に黄緑〜黄色文字。路線名・記号・路線色は出ていない。出典ページは画像検索結果に無く不明。"
+    },
+    {
+      "place": "オーロラタウン",
+      "text": "不明（オーロラタウン内部で路線名・路線記号・路線色を出す吊り看板）",
+      "lineCodes": [],
+      "url": "https://moiwa.exblog.jp/page/831/",
+      "note": "今回確認できた内部・入口案内は『AURORA TOWN』『ようこそ オーロラタウンへ』『地下街オーロラタウン 出口8』で、路線名・記号・路線色を出す吊り看板は確認できなかった。無いと断定はしない。"
+    }
+  ]
+}
