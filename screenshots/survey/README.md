@@ -1,6 +1,6 @@
 # 3D 区画写真（自動撮影）
 
-撮影 2026/12/16 17:31:39 JST・commit c8907f7
+撮影 2026/12/16 17:53:53 JST・commit fd27943
 
 丸の色 = tools/check_world.js が実際の地図データ（PLATEAU・OSM）とズレていると判定した物：赤 道路上、橙 建物が道路にはみ出し、紫 下に実際の建物がない、黄 通りに対して斜め、茶 実際の屋根より高すぎ、緑 公園・広場が道路をふさぐ、水色 広場・校庭が建物の上、ピンク 看板が建物から離れている、青 川が水面の外。
 全体で 道路上 2747 件・看板 159 件・川 0 件・はみ出し 4 件・建物なし 27 件・斜め 22 件・高すぎ 41 件・道路ふさぎ 34 件・建物の上の広場 38 件。
@@ -30,7 +30,7 @@
 
 ### 札幌駅北口・駅前通（x 0, z -1050）ズレ 28
 
-<img src="live_-1050_0_top.png" width="420"> <img src="live_-1050_0_map.png" width="420"> <img src="live_-1050_0_ob.png" width="420"> <img src="live_-1050_0_ob_diff.png" width="420">
+<img src="live_-1050_0_top.png" width="420"> <img src="live_-1050_0_map.png" width="420"> <img src="live_-1050_0_ob.png" width="420">
 
 - 実際の屋根より高すぎ himawari<landmarks|Box (32,-859)
 - 道路上 texPlane<himawari|Plane (17.7,-875.7)
@@ -83,7 +83,7 @@
 
 ### 札幌駅南口・西（x -300, z -750）ズレ 52
 
-<img src="live_-750_-300_top.png" width="420"> <img src="live_-750_-300_map.png" width="420"> <img src="live_-750_-300_ob.png" width="420"> <img src="live_-750_-300_top_diff.png" width="420"> <img src="live_-750_-300_ob_diff.png" width="420">
+<img src="live_-750_-300_top.png" width="420"> <img src="live_-750_-300_map.png" width="420"> <img src="live_-750_-300_ob.png" width="420">
 
 - 道路上 signPlane<kinokuniya|Plane (-270.3,-938)
 - 道路上 signPlane<sumitomoSite|Plane (-297,-826.4)
@@ -101,7 +101,7 @@
 
 ### 札幌駅南口・駅前通（x 0, z -750）ズレ 71
 
-<img src="live_-750_0_top.png" width="420"> <img src="live_-750_0_map.png" width="420"> <img src="live_-750_0_ob.png" width="420"> <img src="live_-750_0_top_diff.png" width="420"> <img src="live_-750_0_ob_diff.png" width="420">
+<img src="live_-750_0_top.png" width="420"> <img src="live_-750_0_map.png" width="420"> <img src="live_-750_0_ob.png" width="420">
 
 - 実際の屋根より高すぎ himawari<landmarks|Box (32,-859)
 - 道路上 texPlane<himawari|Plane (17.7,-875.7)
@@ -155,7 +155,7 @@
 
 ### 北2条〜北1条・西（x -300, z -450）ズレ 43
 
-<img src="live_-450_-300_top.png" width="420"> <img src="live_-450_-300_map.png" width="420"> <img src="live_-450_-300_ob.png" width="420"> <img src="live_-450_-300_top_diff.png" width="420"> <img src="live_-450_-300_ob_diff.png" width="420">
+<img src="live_-450_-300_top.png" width="420"> <img src="live_-450_-300_map.png" width="420"> <img src="live_-450_-300_ob.png" width="420">
 
 - 実際の屋根より高すぎ hotelBlock<landmarks|Box (-49,-699)
 - 実際の屋根より高すぎ hotelBlock<landmarks|Box (-350,-339)
@@ -173,7 +173,7 @@
 
 ### 北2条〜北1条・駅前通（x 0, z -450）ズレ 78
 
-<img src="live_-450_0_top.png" width="420"> <img src="live_-450_0_map.png" width="420"> <img src="live_-450_0_ob.png" width="420"> <img src="live_-450_0_top_diff.png" width="420"> <img src="live_-450_0_ob_diff.png" width="420">
+<img src="live_-450_0_top.png" width="420"> <img src="live_-450_0_map.png" width="420"> <img src="live_-450_0_ob.png" width="420">
 
 - 実際の屋根より高すぎ hotelBlock<landmarks|Box (68,-694)
 - 実際の屋根より高すぎ hotelBlock<landmarks|Box (-49,-699)
@@ -191,7 +191,7 @@
 
 ### 北2条〜北1条・東（x 300, z -450）ズレ 142
 
-<img src="live_-450_300_top.png" width="420"> <img src="live_-450_300_map.png" width="420"> <img src="live_-450_300_ob.png" width="420"> <img src="live_-450_300_ob_diff.png" width="420">
+<img src="live_-450_300_top.png" width="420"> <img src="live_-450_300_map.png" width="420"> <img src="live_-450_300_ob.png" width="420">
 
 - 実際の屋根より高すぎ hotelBlock<landmarks|Box (68,-694)
 - 建物が道路にはみ出し busTerminal<landmarks|Box (502,-272.4)
@@ -245,7 +245,7 @@
 
 ### 大通・駅前通（x 0, z -150）ズレ 76
 
-<img src="live_-150_0_top.png" width="420"> <img src="live_-150_0_map.png" width="420"> <img src="live_-150_0_ob.png" width="420"> <img src="live_-150_0_ob_diff.png" width="420">
+<img src="live_-150_0_top.png" width="420"> <img src="live_-150_0_map.png" width="420"> <img src="live_-150_0_ob.png" width="420">
 
 - 実際の屋根より高すぎ maruiImai<landmarks|Box (222.3,-80.9)
 - 道路上 texPlane<fourPla|Plane (8.7,15.1)
@@ -263,7 +263,7 @@
 
 ### 大通・東（x 300, z -150）ズレ 210
 
-<img src="live_-150_300_top.png" width="420"> <img src="live_-150_300_map.png" width="420"> <img src="live_-150_300_ob.png" width="420"> <img src="live_-150_300_top_diff.png" width="420"> <img src="live_-150_300_ob_diff.png" width="420">
+<img src="live_-150_300_top.png" width="420"> <img src="live_-150_300_map.png" width="420"> <img src="live_-150_300_ob.png" width="420">
 
 - 実際の屋根より高すぎ maruiImai<landmarks|Box (222.3,-80.9)
 - 実際の屋根より高すぎ hotelBlock<landmarks|Box (346,94)
@@ -334,7 +334,7 @@
 
 ### 狸小路・東（x 300, z 150）ズレ 82
 
-<img src="live_150_300_top.png" width="420"> <img src="live_150_300_map.png" width="420"> <img src="live_150_300_ob.png" width="420"> <img src="live_150_300_ob_diff.png" width="420">
+<img src="live_150_300_top.png" width="420"> <img src="live_150_300_map.png" width="420"> <img src="live_150_300_ob.png" width="420">
 
 - 下に実際の建物がない nikkaSign<landmarks|Box (131.7,394.8)
 - 広場・校庭が建物の上 cocono<landmarks|Plane (47.3,407.7)
@@ -370,7 +370,7 @@
 
 ### すすきの・西（x -300, z 450）ズレ 9
 
-<img src="live_450_-300_top.png" width="420"> <img src="live_450_-300_map.png" width="420"> <img src="live_450_-300_ob.png" width="420"> <img src="live_450_-300_ob_diff.png" width="420">
+<img src="live_450_-300_top.png" width="420"> <img src="live_450_-300_map.png" width="420"> <img src="live_450_-300_ob.png" width="420">
 
 - 実際の屋根より高すぎ tokyuRei<landmarks|Box (-96.3,439.4)
 - 実際の屋根より高すぎ tokyuRei<landmarks|Box (-41.1,441.4)
@@ -387,7 +387,7 @@
 
 ### すすきの・駅前通（x 0, z 450）ズレ 24
 
-<img src="live_450_0_top.png" width="420"> <img src="live_450_0_map.png" width="420"> <img src="live_450_0_ob.png" width="420"> <img src="live_450_0_top_diff.png" width="420"> <img src="live_450_0_ob_diff.png" width="420">
+<img src="live_450_0_top.png" width="420"> <img src="live_450_0_map.png" width="420"> <img src="live_450_0_ob.png" width="420">
 
 - 下に実際の建物がない nikkaSign<landmarks|Box (131.7,394.8)
 - 広場・校庭が建物の上 cocono<landmarks|Plane (47.3,407.7)
@@ -403,9 +403,9 @@
 - 下に実際の建物がない hotelBlock<landmarks|Box (-232,535)
 - …ほか
 
-### すすきの・東（x 300, z 450）ズレ 15
+### すすきの・東（x 300, z 450）ズレ 16
 
-<img src="live_450_300_top.png" width="420"> <img src="live_450_300_map.png" width="420"> <img src="live_450_300_ob.png" width="420"> <img src="live_450_300_top_diff.png" width="420"> <img src="live_450_300_ob_diff.png" width="420">
+<img src="live_450_300_top.png" width="420"> <img src="live_450_300_map.png" width="420"> <img src="live_450_300_ob.png" width="420">
 
 - 下に実際の建物がない nikkaSign<landmarks|Box (131.7,394.8)
 - 広場・校庭が建物の上 cocono<landmarks|Plane (47.3,407.7)
@@ -441,7 +441,7 @@
 
 ### すすきの南・西（x -300, z 750）ズレ 2
 
-<img src="live_750_-300_top.png" width="420"> <img src="live_750_-300_map.png" width="420"> <img src="live_750_-300_ob.png" width="420"> <img src="live_750_-300_top_diff.png" width="420"> <img src="live_750_-300_ob_diff.png" width="420">
+<img src="live_750_-300_top.png" width="420"> <img src="live_750_-300_map.png" width="420"> <img src="live_750_-300_ob.png" width="420">
 
 - 下に実際の建物がない hotelBlock<landmarks|Box (-232,535)
 - 実際の屋根より高すぎ hotelBlock<landmarks|Box (-73,718)
@@ -453,7 +453,7 @@
 
 ### すすきの南・駅前通（x 0, z 750）ズレ 7
 
-<img src="live_750_0_top.png" width="420"> <img src="live_750_0_map.png" width="420"> <img src="live_750_0_ob.png" width="420"> <img src="live_750_0_top_diff.png" width="420"> <img src="live_750_0_ob_diff.png" width="420">
+<img src="live_750_0_top.png" width="420"> <img src="live_750_0_map.png" width="420"> <img src="live_750_0_ob.png" width="420">
 
 - 道路上 texPlane<loveFacade|Plane (89,907.7)
 - 道路上 signPlane<hotelBlock|Plane (193.2,492.2)
@@ -470,7 +470,7 @@
 
 ### すすきの南・東（x 300, z 750）ズレ 8
 
-<img src="live_750_300_top.png" width="420"> <img src="live_750_300_map.png" width="420"> <img src="live_750_300_ob.png" width="420"> <img src="live_750_300_top_diff.png" width="420"> <img src="live_750_300_ob_diff.png" width="420">
+<img src="live_750_300_top.png" width="420"> <img src="live_750_300_map.png" width="420"> <img src="live_750_300_ob.png" width="420">
 
 - 道路上 texPlane<loveFacade|Plane (89,907.7)
 - 道路上 signPlane<hotelBlock|Plane (193.2,492.2)
@@ -508,9 +508,9 @@
 
 - 看板が建物から離れている signPlane<drugstoreSigns|Plane (-233,1132.8)
 
-### 中島公園北・駅前通（x 0, z 1050）ズレ 18
+### 中島公園北・駅前通（x 0, z 1050）ズレ 19
 
-<img src="live_1050_0_top.png" width="420"> <img src="live_1050_0_map.png" width="420"> <img src="live_1050_0_ob.png" width="420"> <img src="live_1050_0_top_diff.png" width="420"> <img src="live_1050_0_ob_diff.png" width="420">
+<img src="live_1050_0_top.png" width="420"> <img src="live_1050_0_map.png" width="420"> <img src="live_1050_0_ob.png" width="420">
 
 - 道路上 texPlane<loveFacade|Plane (89,907.7)
 - 通りに対して斜め hotelBlock<landmarks|Box (8,1072)
@@ -526,9 +526,9 @@
 - 通りに対して斜め hotelBlock<landmarks|Box (207,1041)
 - …ほか
 
-### 中島公園北・東（x 300, z 1050）ズレ 16
+### 中島公園北・東（x 300, z 1050）ズレ 17
 
-<img src="live_1050_300_top.png" width="420"> <img src="live_1050_300_map.png" width="420"> <img src="live_1050_300_ob.png" width="420"> <img src="live_1050_300_top_diff.png" width="420"> <img src="live_1050_300_ob_diff.png" width="420">
+<img src="live_1050_300_top.png" width="420"> <img src="live_1050_300_map.png" width="420"> <img src="live_1050_300_ob.png" width="420">
 
 - 道路上 texPlane<loveFacade|Plane (89,907.7)
 - 通りに対して斜め parkHotel<landmarks|Box (319,1230)
@@ -569,7 +569,7 @@
 
 ### 中島公園・駅前通（x 0, z 1350）ズレ 11
 
-<img src="live_1350_0_top.png" width="420"> <img src="live_1350_0_map.png" width="420"> <img src="live_1350_0_ob.png" width="420"> <img src="live_1350_0_ob_diff.png" width="420">
+<img src="live_1350_0_top.png" width="420"> <img src="live_1350_0_map.png" width="420"> <img src="live_1350_0_ob.png" width="420">
 
 - 通りに対して斜め hotelBlock<landmarks|Box (88,1127)
 - 実際の屋根より高すぎ hotelBlock<landmarks|Box (88,1127)
@@ -586,7 +586,7 @@
 
 ### 中島公園・東（x 300, z 1350）ズレ 26
 
-<img src="live_1350_300_top.png" width="420"> <img src="live_1350_300_map.png" width="420"> <img src="live_1350_300_ob.png" width="420"> <img src="live_1350_300_top_diff.png" width="420"> <img src="live_1350_300_ob_diff.png" width="420">
+<img src="live_1350_300_top.png" width="420"> <img src="live_1350_300_map.png" width="420"> <img src="live_1350_300_ob.png" width="420">
 
 - 通りに対して斜め parkHotel<landmarks|Box (319,1230)
 - 実際の屋根より高すぎ parkHotel<landmarks|Box (319,1230)
@@ -604,7 +604,7 @@
 
 ### 中島公園・創成川東（x 600, z 1350）ズレ 4
 
-<img src="live_1350_600_top.png" width="420"> <img src="live_1350_600_map.png" width="420"> <img src="live_1350_600_ob.png" width="420"> <img src="live_1350_600_ob_diff.png" width="420">
+<img src="live_1350_600_top.png" width="420"> <img src="live_1350_600_map.png" width="420"> <img src="live_1350_600_ob.png" width="420">
 
 - 下に実際の建物がない parkHotel<landmarks|Sphere (353,1164)
 - 通りに対して斜め intercontinental<landmarks|Box (428,1232)
