@@ -15,12 +15,17 @@
 //   nothing moved that is not declared in world_moves_ok.json),
 // check_world --selftest and check_underground --selftest (deliberately misplaced samples of every kind must all be caught),
 // world_regress (the drift cases found on the live map must be caught on the old live code).
+// --no-screen: skip check_tour_screen (both pages). For Muse's environment, where the
+// frame-by-frame screen check does not finish. GitHub Actions (deploy.yml) still runs the
+// full list before every publish, so a failing screen check still stops the site update.
 const cp=require('child_process'),path=require('path');
+const NOSCREEN=process.argv.includes('--no-screen');
 let bad=0;
 for(const t of ['check_ground','check_underground','check_overlap','check_attach','test_attach_helpers','check_tour_walls','check_tour_gates','check_tour_screen','check_tour_screen LIVE','check_ug_plan','check_exit_list','check_world','check_world --selftest','check_underground --selftest','world_regress']){
  const [name,arg]=t.split(' '),live=arg==='LIVE';
+ if(NOSCREEN&&name==='check_tour_screen'){console.log('== '+t+' (skipped: --no-screen)');continue;}
  console.log('== '+t);
  const r=cp.spawnSync('node',[path.join(__dirname,name+'.js')].concat(arg&&!live?[arg]:[]),{stdio:'inherit',env:live?Object.assign({},process.env,{LIVE:'1'}):process.env});
  if(r.status!==0){console.log('!! '+t+' failed ('+r.status+')');bad++;}}
-console.log(bad?bad+' check(s) failed: do not publish':'all checks clean');
+console.log(bad?bad+' check(s) failed: do not publish':NOSCREEN?'all checks clean except tour screen (skipped with --no-screen; GitHub Actions runs it before publish)':'all checks clean');
 process.exit(bad?1:0);
