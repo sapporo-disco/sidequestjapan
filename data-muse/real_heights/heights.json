@@ -1,5 +1,5 @@
 {
- "about": "check_world height 41件（2026-12-16 main、node tools/check_world.js --out で取得）の公式値。height_mが「不明」は公式・建築情報で高さを確認できなかった物。推測は書いていない。同じ建物の複数の箱は同じ公式値を繰り返す。",
+ "about": "check_world height 41件（2026-12-16 main、node tools/check_world.js --out で取得）の公式値。height_mが「不明」は公式・建築情報で高さを確認できなかった物。推測は書いていない。同じ建物の複数の箱は同じ公式値を繰り返す。 2026-12-16追加：不明31点の階数を外観写真・公式フロアガイドで確認（ストリートビュー直接取得不可のため写真で代替）。一致17点、訂正2点、数えられなかった11点、要確認1点。",
  "count": 41,
  "height_found": 10,
  "height_unknown": 31,
@@ -23,7 +23,10 @@
     "https://www.nikken-cm.com/project/sapporo_marui_mitsukoshi/"
    ],
    "source_type": "設計CM会社 実績ページ",
-   "note": "塔屋3階。2016年3月は耐震補強等プロジェクト竣工で建物竣工年ではないため竣工年・高さは不明。"
+   "note": "塔屋3階。2016年3月は耐震補強等プロジェクト竣工で建物竣工年ではないため竣工年・高さは不明。",
+   "floors_photo_check": "数えられなかった",
+   "floors_photo_note": "外観写真は縦フィンが全面を覆い窓列で数えられませんでした。既存出典（設計CM実績）の地上10階を維持します。",
+   "floors_photo_url": "https://s3.mifeature.jp/wp2/wp-content/uploads/2025/08/instore_pickup_cp_250813_001.jpg"
   },
   {
    "no": 2,
@@ -43,7 +46,10 @@
     "https://www.sakakura.co.jp/works/hospitality/1691/"
    ],
    "source_type": "設計者（坂倉建築研究所）作品ページ",
-   "note": "竣工1964年、延床28,400㎡。開業1964-07（公式 https://park1964.com/about ）。高さ公式値不明。"
+   "note": "竣工1964年、延床28,400㎡。開業1964-07（公式 https://park1964.com/about ）。高さ公式値不明。",
+   "floors_photo_check": "数えられなかった",
+   "floors_photo_note": "写真では低層部に樹木がかかり、塔部の窓列だけでは総階数を確定できませんでした。既存出典の11階と矛盾する材料はありません。",
+   "floors_photo_url": "https://i.travelapi.com/lodging/2000000/1880000/1872600/1872511/7c610d91_z.jpg"
   },
   {
    "no": 3,
@@ -63,7 +69,10 @@
     "https://hokkaido.himawari-lp.com/tower"
    ],
    "source_type": "公式店舗ページ／業界誌",
-   "note": "公式Since 2004.12.21。地上6階はDMMぱちタウン特集 https://p-town.dmm.com/specials/492 。OSM way 155595283 パチンコひまわり、levels/height無し。高さ・地下不明。"
+   "note": "公式Since 2004.12.21。地上6階はDMMぱちタウン特集 https://p-town.dmm.com/specials/492 。OSM way 155595283 パチンコひまわり、levels/height無し。高さ・地下不明。",
+   "floors_photo_check": "一致",
+   "floors_photo_note": "写真の電光表示に「当ビル6F」、ガラス面に5F・4F表示が写っており、地上6階と一致します。",
+   "floors_photo_url": "https://kurobaku080.com/wp-content/uploads/2019/05/IMG_20190531_222911.jpg"
   },
   {
    "no": 4,
@@ -83,7 +92,10 @@
     "https://www.tokyu-dept.co.jp/sapporo/renewal/index.html"
    ],
    "source_type": "公式店舗ページ／業界誌",
-   "note": "公式1973年開店、フロアガイド10F〜B3。地下3地上10は都市商業研究所 https://toshoken.com/news/12709 。高さ不明。"
+   "note": "公式1973年開店、フロアガイド10F〜B3。地下3地上10は都市商業研究所 https://toshoken.com/news/12709 。高さ不明。",
+   "floors_photo_check": "数えられなかった",
+   "floors_photo_note": "外観は縦フィンで窓列が数えられません。公式フロアガイド10F〜B3（既存出典）で地上10階を維持します。",
+   "floors_photo_url": "https://fashionsnap-assets.com/asset/format=auto,width=1280,height=670,gravity=auto,fit=pad/article/images/2017/08/tokyu_sapporo_20170801_001.jpg"
   },
   {
    "no": 5,
@@ -103,7 +115,10 @@
     "https://ja.wikipedia.org/wiki/%E6%9C%AD%E5%B9%8C_%E6%9D%B1%E6%80%A5REI%E3%83%9B%E3%83%86%E3%83%AB"
    ],
    "source_type": "百科（公式で階数未確認）",
-   "note": "開業1980-06-01・地下2地上12は百科のみで公式裏取りできず要再確認。2027-08-31営業終了は東急公式 https://www.tokyu.co.jp/company/information/detail/61341.html 。高さ不明。"
+   "note": "開業1980-06-01・地下2地上12は百科のみで公式裏取りできず要再確認。2027-08-31営業終了は東急公式 https://www.tokyu.co.jp/company/information/detail/61341.html 。高さ不明。",
+   "floors_photo_check": "一致",
+   "floors_photo_note": "公式施設案内のフロアガイドが12Fを最上階としており、写真の窓列とも矛盾しません。百科のみだった裏取りが公式で取れました。",
+   "floors_photo_url": "https://img.travel.rakuten.co.jp/share/HOTEL/501/501.jpg"
   },
   {
    "no": 6,
@@ -123,7 +138,10 @@
     "https://ja.wikipedia.org/wiki/%E6%9C%AD%E5%B9%8C_%E6%9D%B1%E6%80%A5REI%E3%83%9B%E3%83%86%E3%83%AB"
    ],
    "source_type": "百科（公式で階数未確認）",
-   "note": "開業1980-06-01・地下2地上12は百科のみで公式裏取りできず要再確認。2027-08-31営業終了は東急公式 https://www.tokyu.co.jp/company/information/detail/61341.html 。高さ不明。"
+   "note": "開業1980-06-01・地下2地上12は百科のみで公式裏取りできず要再確認。2027-08-31営業終了は東急公式 https://www.tokyu.co.jp/company/information/detail/61341.html 。高さ不明。",
+   "floors_photo_check": "一致",
+   "floors_photo_note": "同上（同じ建物の別箱）。",
+   "floors_photo_url": "https://img.travel.rakuten.co.jp/share/HOTEL/501/501.jpg"
   },
   {
    "no": 7,
@@ -143,7 +161,10 @@
     "https://www.mitsuifudosan.co.jp/corporate/news/2009/0520"
    ],
    "source_type": "公式（建築主・三井不動産）",
-   "note": "高さ不明：公式リリースに高さ記載なし。地上15階・地下1階・塔屋1階、ホテルは3〜15階。設計：北海道日建設計、施工：大成建設（同リリース記載）。"
+   "note": "高さ不明：公式リリースに高さ記載なし。地上15階・地下1階・塔屋1階、ホテルは3〜15階。設計：北海道日建設計、施工：大成建設（同リリース記載）。",
+   "floors_photo_check": "一致",
+   "floors_photo_note": "夜景写真の格子状窓列は低層2層＋上部13層前後で、公式リリースの地上15階と矛盾しません。",
+   "floors_photo_url": "https://aeoncompass.blob.core.windows.net/hotel/images/0124000878/00664454.jpg"
   },
   {
    "no": 8,
@@ -227,7 +248,10 @@
     "https://www.hotelgp-sapporo.com/"
    ],
    "source_type": "公式（ホテル） / 公式（ホテル）",
-   "note": "高さ不明：公式・建築情報で高さ記載を確認できず。階数は公式館内案内のフロア構成（B1〜14F、客室6〜14階）による。公式サイトが「2026年7月1日に35周年」と明記するため開業は1991年7月1日と算出（旅行サイトの1992年表記とは食い違うため公式を優先）。"
+   "note": "高さ不明：公式・建築情報で高さ記載を確認できず。階数は公式館内案内のフロア構成（B1〜14F、客室6〜14階）による。公式サイトが「2026年7月1日に35周年」と明記するため開業は1991年7月1日と算出（旅行サイトの1992年表記とは食い違うため公式を優先）。",
+   "floors_photo_check": "一致",
+   "floors_photo_note": "写真の窓列と公式館内案内（B1〜14F）が一致します。",
+   "floors_photo_url": "https://dom.jtb.co.jp/yado/photo2/XL/1/1529101/15291011300000032.jpg"
   },
   {
    "no": 12,
@@ -239,15 +263,19 @@
    "over_real_roof_m": 19.8,
    "name": "スーパーホテル札幌・すすきの",
    "address": null,
-   "floors_above": null,
+   "floors_above": 15,
    "floors_below": null,
    "height_m": "不明",
    "year": null,
    "sources": [
-    "https://www.superhotel.co.jp/s_hotels/susukino"
+    "https://www.superhotel.co.jp/s_hotels/susukino",
+    "https://www.rurubu.travel/hotel/japan/sapporo/super-hotel-sapporo-susukino?cid=1839115",
+    "https://au.trip.com/hotels/sapporo-hotel-detail-21830932/super-hotel-sapporo-susukino/"
    ],
    "source_type": "公式（ホテル）",
-   "note": "高さ・階数・開業年とも不明：公式サイトに建物規模の記載がなく、建築情報（施工・設計・データベース）でも確認できず。住所は南6条西2丁目8-1（公式）。"
+   "note": "高さ・階数・開業年とも不明：公式サイトに建物規模の記載がなく、建築情報（施工・設計・データベース）でも確認できず。住所は南6条西2丁目8-1（公式）。 階数は写真・掲載情報で15階に訂正（公式裏取り未了）。",
+   "floors_photo_check": "訂正案",
+   "floors_photo_note": "floors_above未入力への訂正案です。予約サイト複数が「ホテルの階数15」「15階建て」と掲載します。画像検索の写真は別店舗の物が混ざり、写真では数えられませんでした。公式裏取りは未了です。"
   },
   {
    "no": 13,
@@ -268,7 +296,10 @@
     "https://www.westjr.co.jp/press/article/items/230221_00_press_viainhotel.pdf"
    ],
    "source_type": "建築情報（設計・施工：鴻池組） / 公式（JR西日本）",
-   "note": "高さ不明（公式・設計者出典に記載なし）。参考：地域経済報道（リアルエコノミー https://hre-net.com/keizai/kanko/56615 ）は建物の高さ51.82mと報じているが、公式・建築情報ではないため採用せず。地下階数は出典に記載なし＝不明。建築主：京阪電鉄不動産。"
+   "note": "高さ不明（公式・設計者出典に記載なし）。参考：地域経済報道（リアルエコノミー https://hre-net.com/keizai/kanko/56615 ）は建物の高さ51.82mと報じているが、公式・建築情報ではないため採用せず。地下階数は出典に記載なし＝不明。建築主：京阪電鉄不動産。",
+   "floors_photo_check": "一致",
+   "floors_photo_note": "写真の窓列は低層2層＋上部12層で、設計・施工出典の14階と一致します。",
+   "floors_photo_url": "https://image.space.rakuten.co.jp/d/strg/ctrl/26/26f96628c55d7c1d3946c0997a003cfae0e4e820.82.9.26.3.jpg?1745300750&amp;q=80&amp;rw=280"
   },
   {
    "no": 14,
@@ -328,7 +359,10 @@
     "https://www.solarehotels.co.jp/solare-wp/wp-content/uploads/2021/04/16cdd094b4e31a7fcebd7d54612252eb.pdf"
    ],
    "source_type": "公式",
-   "note": "高さ不明（公式物件概要に高さ記載なし）。地下階数不明。2021年6月3日開業、地上9階建てと公式発表。設計：株式会社フィルド、施工：清水建設株式会社。"
+   "note": "高さ不明（公式物件概要に高さ記載なし）。地下階数不明。2021年6月3日開業、地上9階建てと公式発表。設計：株式会社フィルド、施工：清水建設株式会社。",
+   "floors_photo_check": "数えられなかった",
+   "floors_photo_note": "取得できた写真は入口まわりだけで全景がありません。公式発表の地上9階を維持します。",
+   "floors_photo_url": "https://imgcy.trivago.com/c_fill,d_dummy.jpeg,e_sharpen:60,f_auto,h_627,q_auto,w_1200/partner-images/5f/18/c57fa6a79c9f5806706f5fb06bda337a7fda2cea3f5dc76c5a413eecbbc3.jpeg"
   },
   {
    "no": 17,
@@ -368,7 +402,10 @@
     "https://prtimes.jp/main/html/rd/p/000000055.000136681.html"
    ],
    "source_type": "公式",
-   "note": "高さ不明（公式発表に高さ記載なし）。地下階数不明。住所は目安の南8条西3丁目ではなく南9条西4丁目4-10。構造：鉄骨造［地上12階］とリソル株式会社公式発表。開業年1993年は施設提供情報としてANA掲載（https://www.ana.co.jp/domtour/booking/csm/search/DSEP0080/init?coptCd=11350&faclCd=01&fromAirPlusHotel=1&screenCls=1&useDt=20241231）。"
+   "note": "高さ不明（公式発表に高さ記載なし）。地下階数不明。住所は目安の南8条西3丁目ではなく南9条西4丁目4-10。構造：鉄骨造［地上12階］とリソル株式会社公式発表。開業年1993年は施設提供情報としてANA掲載（https://www.ana.co.jp/domtour/booking/csm/search/DSEP0080/init?coptCd=11350&faclCd=01&fromAirPlusHotel=1&screenCls=1&useDt=20241231）。",
+   "floors_photo_check": "数えられなかった",
+   "floors_photo_note": "写真は上部が画角外で数え切れません。公式発表の地上12階を維持します。",
+   "floors_photo_url": "https://www.nta.co.jp/gallery/images/1703-709/0085709_l.jpg"
   },
   {
    "no": 19,
@@ -388,7 +425,10 @@
     "https://www.sapporo.travel/hotel/detail/hotel_214/"
    ],
    "source_type": "建築情報",
-   "note": "高さ不明（公式・建築情報で確認できる高さ記載なし。掲示板由来の70m/70.3mは出典要件を満たさないため不採用）。地下階数不明。17階建ては札幌観光情報（ようこそさっぽろ）掲載。開業年1997年は施設提供情報としてANA掲載。住所の1-30は日本旅行等掲載、公式サイト表記は南10条西1丁目まで。"
+   "note": "高さ不明（公式・建築情報で確認できる高さ記載なし。掲示板由来の70m/70.3mは出典要件を満たさないため不採用）。地下階数不明。17階建ては札幌観光情報（ようこそさっぽろ）掲載。開業年1997年は施設提供情報としてANA掲載。住所の1-30は日本旅行等掲載、公式サイト表記は南10条西1丁目まで。",
+   "floors_photo_check": "一致",
+   "floors_photo_note": "写真で最上階帯の下に窓列13段が数えられ、低層部と合わせて17階掲載と矛盾しません。",
+   "floors_photo_url": "https://cdn.tenshoku.mynavi.jp/job_img/large/447743/uncp_B8325059-BD91-930B-0C8BEF5E083361D2.jpg"
   },
   {
    "no": 20,
@@ -408,7 +448,10 @@
     "https://www.apahotel.com/news/detail/38230/"
    ],
    "source_type": "公式",
-   "note": "高さ不明（公式概要に高さ記載なし）。住所は目安の南2条西7丁目あたりではなく南1条西9丁目1-5。2025年12月18日開業、地上14階・地下なし（公式FAQ：https://www.apahotel.com/hotel/hokkaido-tohoku/hokkaido/sapporo-oodooriekimae-nishi/faq/category/cid-8/）。旧建物を解体した新築。"
+   "note": "高さ不明（公式概要に高さ記載なし）。住所は目安の南2条西7丁目あたりではなく南1条西9丁目1-5。2025年12月18日開業、地上14階・地下なし（公式FAQ：https://www.apahotel.com/hotel/hokkaido-tohoku/hokkaido/sapporo-oodooriekimae-nishi/faq/category/cid-8/）。旧建物を解体した新築。",
+   "floors_photo_check": "一致",
+   "floors_photo_note": "新築棟の写真でバルコニー段数が公式の地上14階と矛盾しません。なお画像検索1件目は旧アパホテルの写真で、取り違えに注意が必要です。",
+   "floors_photo_url": "https://img.travel.rakuten.co.jp/share/HOTEL/197393/197393.jpg"
   },
   {
    "no": 21,
@@ -428,7 +471,10 @@
     "https://www.b-norte.jp/rules/"
    ],
    "source_type": "公式",
-   "note": "正式名確認：「ホテルノルテ札幌」という公式名称は確認できず、該当はビジネスインノルテ 中島公園（南11条西1丁目1-1、目安の南10条西2丁目あたりとは異なる）。高さ不明、階数不明、竣工・開業年不明（公式・建築情報で確認できず）。札幌市の旅館業許可年月日1999-07-23との二次掲載があるが開業年とは断定しないため空欄。"
+   "note": "正式名確認：「ホテルノルテ札幌」という公式名称は確認できず、該当はビジネスインノルテ 中島公園（南11条西1丁目1-1、目安の南10条西2丁目あたりとは異なる）。高さ不明、階数不明、竣工・開業年不明（公式・建築情報で確認できず）。札幌市の旅館業許可年月日1999-07-23との二次掲載があるが開業年とは断定しないため空欄。",
+   "floors_photo_check": "数えられなかった",
+   "floors_photo_note": "写真は建物上部が画角外で総階数を数えられません。口コミに「建屋の6階までがホテルの客室」とありますが、建物全体の階数ではありません。未入力のままが妥当です。",
+   "floors_photo_url": "https://www.jalan.net/jalan/images/pict2L/Y6/Y335396/Y335396A71.jpg"
   },
   {
    "no": 22,
@@ -468,7 +514,10 @@
     "https://www.tokyu-land.co.jp/news/2022/000744.html"
    ],
    "source_type": "公式",
-   "note": "高さ不明（東急不動産・ソラーレ公式物件概要に高さ記載なし）。地下階数不明。住所は目安の南6条東1丁目あたりではなく南7条西1丁目1-9。2022年7月1日開業、地上13階、設計：株式会社フィルド／SUPPOSE DESIGN OFFICE、施工：東急建設株式会社。"
+   "note": "高さ不明（東急不動産・ソラーレ公式物件概要に高さ記載なし）。地下階数不明。住所は目安の南6条東1丁目あたりではなく南7条西1丁目1-9。2022年7月1日開業、地上13階、設計：株式会社フィルド／SUPPOSE DESIGN OFFICE、施工：東急建設株式会社。",
+   "floors_photo_check": "一致",
+   "floors_photo_note": "写真のバルコニー・窓列が公式の地上13階と矛盾しません。",
+   "floors_photo_url": "https://x.hankyu-travel.com/photo_db/image_search_kikan5.php?p_photo_mno=00000-ALLUP-282551.jpg"
   },
   {
    "no": 24,
@@ -488,7 +537,10 @@
     "https://www.nichido.net/hotel-classestay/concept.html"
    ],
    "source_type": "公式",
-   "note": "高さ不明（公式サイトに高さ・階数記載なし）。地下階数不明。住所は目安の南8条西3丁目あたりではなく南8条西2丁目5-90（公式サイトで確認）。地上10階は公式未記載で、予約サイト複数（るるぶ等）の階数10・客室2〜10階による。2019年6月21日グランドオープンとの掲載あり。"
+   "note": "高さ不明（公式サイトに高さ・階数記載なし）。地下階数不明。住所は目安の南8条西3丁目あたりではなく南8条西2丁目5-90（公式サイトで確認）。地上10階は公式未記載で、予約サイト複数（るるぶ等）の階数10・客室2〜10階による。2019年6月21日グランドオープンとの掲載あり。",
+   "floors_photo_check": "数えられなかった",
+   "floors_photo_note": "写真は入口と下層だけで上部が画角外です。予約サイト由来の10階は公式未確認のままです。",
+   "floors_photo_url": "https://lh3.googleusercontent.com/p/AF1QipOF0zGDCgZJZ630c5koHCy1TGaftqKi6BiJqWer=s1600-w800-k-no"
   },
   {
    "no": 25,
@@ -500,15 +552,19 @@
    "over_real_roof_m": 36,
    "name": "ホテルビスタ札幌［中島公園］",
    "address": "北海道札幌市中央区南9条西4-5",
-   "floors_above": null,
+   "floors_above": 13,
    "floors_below": null,
    "height_m": "不明",
    "year": 2006,
    "sources": [
-    "https://nakajimakohen.hotel-vista.jp/ja"
+    "https://nakajimakohen.hotel-vista.jp/ja",
+    "https://www.traveloka.com/ja-jp/hotel/japan/hotel-vista-sapporo-nakajimakohen-1000000414338"
    ],
    "source_type": "公式",
-   "note": "高さ不明。階数不明（公式サイト・公式パンフレットに階数記載なし）。住所は目安の南8条西3丁目ではなく公式で南9条西4-5。開業年2006年は運営会社のプレスリリース https://prtimes.jp/main/html/rd/p/000000002.000090381.html による。"
+   "note": "高さ不明。階数不明（公式サイト・公式パンフレットに階数記載なし）。住所は目安の南8条西3丁目ではなく公式で南9条西4-5。開業年2006年は運営会社のプレスリリース https://prtimes.jp/main/html/rd/p/000000002.000090381.html による。 階数は写真・掲載情報で13階に訂正（公式裏取り未了）。",
+   "floors_photo_check": "訂正案",
+   "floors_photo_note": "floors_above未入力への訂正案です。予約サイトが13階建てと掲載し、外観写真（公式サイト掲載）の窓列も13階と矛盾しません。公式裏取りは未了です。",
+   "floors_photo_url": "https://www.hotel-vista.jp/uploads/nakajimakohen/img/top/appearance.jpg"
   },
   {
    "no": 26,
@@ -528,7 +584,10 @@
     "https://www.invincible-inv.co.jp/portfolio/detail.html?cd=D75"
    ],
    "source_type": "建築情報",
-   "note": "高さ不明。地下階数不明（出典は「11階建」とのみ記載、地下の有無記載なし）。建築時期1981年5月。住所は目安の南7条西3丁目ではなく南7条西5丁目（公式 https://www.mystays.com/hotel-mystays-sapporo-susukino-hokkaido で南7条西5-1-7、投資法人所在地表記は南七条西五丁目1番6他1筆）。"
+   "note": "高さ不明。地下階数不明（出典は「11階建」とのみ記載、地下の有無記載なし）。建築時期1981年5月。住所は目安の南7条西3丁目ではなく南7条西5丁目（公式 https://www.mystays.com/hotel-mystays-sapporo-susukino-hokkaido で南7条西5-1-7、投資法人所在地表記は南七条西五丁目1番6他1筆）。",
+   "floors_photo_check": "一致",
+   "floors_photo_note": "写真の窓列が投資法人出典の11階建と矛盾しません。",
+   "floors_photo_url": "https://aeoncompass.blob.core.windows.net/hotel/images/0124002462/20201218153132-95507853.jpg"
   },
   {
    "no": 27,
@@ -548,7 +607,10 @@
     "https://www.invincible-inv.co.jp/portfolio/detail.html?cd=D77"
    ],
    "source_type": "建築情報",
-   "note": "高さ不明。現正式名は「アネックス」ではなく「別館」（公式 https://www.mystays.com/hotel-mystays-sapporo-nakajima-park-annex-hokkaido ）。住所は目安の南10条西2丁目ではなく南11条西1-4-3。建築時期1991年9月、地下1階付10階建。"
+   "note": "高さ不明。現正式名は「アネックス」ではなく「別館」（公式 https://www.mystays.com/hotel-mystays-sapporo-nakajima-park-annex-hokkaido ）。住所は目安の南10条西2丁目ではなく南11条西1-4-3。建築時期1991年9月、地下1階付10階建。",
+   "floors_photo_check": "数えられなかった",
+   "floors_photo_note": "画像検索では中島公園本館（7階建）の写真が別館として返り、別館全景は取得できませんでした。投資法人出典の地下1階付10階建を維持します。",
+   "floors_photo_url": "https://pix6.agoda.net/hotelImages/569/569059/569059_17051810570053061171.jpg?s=1800x"
   },
   {
    "no": 28,
@@ -568,7 +630,10 @@
     "https://www.koko-hotels.com/sapporo_susukino_2nd/"
    ],
    "source_type": "公式",
-   "note": "高さ不明。地下階数不明。住所は目安の南6条西4丁目ではなく南6条西5丁目12-1。2026年7月1日に既存ホテルからリブランド開業（公式）。建物は2019年建設・14階建（JLL https://www.jll.com/ja-jp/newsroom/jll-hh-former-2nd-by-hotel-androoms-sapporo-nagoya-transaction-pr 、地上14階建ては旧運営ソラーレ公式 https://www.solarehotels.co.jp/topics/pressrelease/detail/000721.html ）。竣工年として2019年を採用。"
+   "note": "高さ不明。地下階数不明。住所は目安の南6条西4丁目ではなく南6条西5丁目12-1。2026年7月1日に既存ホテルからリブランド開業（公式）。建物は2019年建設・14階建（JLL https://www.jll.com/ja-jp/newsroom/jll-hh-former-2nd-by-hotel-androoms-sapporo-nagoya-transaction-pr 、地上14階建ては旧運営ソラーレ公式 https://www.solarehotels.co.jp/topics/pressrelease/detail/000721.html ）。竣工年として2019年を採用。",
+   "floors_photo_check": "数えられなかった",
+   "floors_photo_note": "写真の正面は無窓面が大きく窓列で数えられません。既存出典の14階建を維持します。",
+   "floors_photo_url": "https://innippon.news/wp-content/uploads/2026/07/koko-hotel-sapporo-susukino-2nd-exterior.jpg"
   },
   {
    "no": 29,
@@ -588,7 +653,10 @@
     "https://prtimes.jp/main/html/rd/p/000001721.000002296.html"
    ],
    "source_type": "公式",
-   "note": "高さ不明。地下階数不明（大和ハウス工業ニュースリリースは鉄骨造・地上11階建てと記載）。住所は目安の南8条西3丁目ではなく南9条西5丁目1番1号。竣工2022年5月31日、オープン2022年6月23日。"
+   "note": "高さ不明。地下階数不明（大和ハウス工業ニュースリリースは鉄骨造・地上11階建てと記載）。住所は目安の南8条西3丁目ではなく南9条西5丁目1番1号。竣工2022年5月31日、オープン2022年6月23日。",
+   "floors_photo_check": "一致",
+   "floors_photo_note": "写真の窓列9段＋低層2層で、公式リリースの地上11階と一致します。",
+   "floors_photo_url": "https://www.nta.co.jp/gallery/images/1703-717/0146421_l.jpg"
   },
   {
    "no": 30,
@@ -628,7 +696,10 @@
     "https://www.nesthotel.co.jp/corporate/news/361/"
    ],
    "source_type": "公式",
-   "note": "高さ不明。地下階数不明（運営会社公式は地上13階と記載）。開業2021年4月15日。設計監修会社の作品ページ https://the-rangedesign.co.jp/works/works_hotel_26 でも竣工年2021年・13F。"
+   "note": "高さ不明。地下階数不明（運営会社公式は地上13階と記載）。開業2021年4月15日。設計監修会社の作品ページ https://the-rangedesign.co.jp/works/works_hotel_26 でも竣工年2021年・13F。",
+   "floors_photo_check": "一致",
+   "floors_photo_note": "写真の窓・バルコニー列が公式の地上13階と矛盾しません。",
+   "floors_photo_url": "https://images.trvl-media.com/lodging/65000000/64920000/64919700/64919658/d293dc5b.jpg?impolicy=ccrop&amp;w=1000&amp;h=666&amp;q=medium"
   },
   {
    "no": 32,
@@ -648,7 +719,10 @@
     "https://www.belluna.co.jp/news/newsrelease/2021/20210324.html"
    ],
    "source_type": "公式",
-   "note": "高さ不明。地下階数不明。ベルーナ公式リリースは所在地・開業予定2021年4月21日・最上階13階を記載。設計監理会社の作品ページ https://the-rangedesign.co.jp/works/works_hotel_25 で竣工年2021年・13F。公式サイト https://www.granbellhotel.jp/sapporo 。札幌駅前の別物件「札幌ホテル by グランベル」（地上26階・約100m）と混同しないこと。"
+   "note": "高さ不明。地下階数不明。ベルーナ公式リリースは所在地・開業予定2021年4月21日・最上階13階を記載。設計監理会社の作品ページ https://the-rangedesign.co.jp/works/works_hotel_25 で竣工年2021年・13F。公式サイト https://www.granbellhotel.jp/sapporo 。札幌駅前の別物件「札幌ホテル by グランベル」（地上26階・約100m）と混同しないこと。",
+   "floors_photo_check": "数えられなかった",
+   "floors_photo_note": "写真は入口と下層だけで上部が画角外です。公式リリースの最上階13階を維持します。",
+   "floors_photo_url": "https://cdn-domhotel.airtrip.jp/hotel/img2/392/08/39208H780/39208H780-72.jpg"
   },
   {
    "no": 33,
@@ -668,7 +742,10 @@
     "https://www.invincible-inv.co.jp/portfolio/detail.html?cd=D76"
    ],
    "source_type": "建築情報",
-   "note": "高さ不明。建築時期1991年2月、地下1階付7階建。住所は公式 https://www.mystays.com/hotel-mystays-sapporo-nakajima-park-hokkaido で南14条西1-1-20。"
+   "note": "高さ不明。建築時期1991年2月、地下1階付7階建。住所は公式 https://www.mystays.com/hotel-mystays-sapporo-nakajima-park-hokkaido で南14条西1-1-20。",
+   "floors_photo_check": "一致",
+   "floors_photo_note": "写真は1階＋上部6層で、投資法人出典の地下1階付7階建と一致します。",
+   "floors_photo_url": "https://aeoncompass.blob.core.windows.net/hotel/images/0124002459/20201021174318-69667033.jpg"
   },
   {
    "no": 34,
@@ -708,7 +785,10 @@
     "https://www.dai-ichi-building.co.jp/building/25"
    ],
    "source_type": "管理会社公式／国交省北海道開発局",
-   "note": "札幌ノースプラザは地上12地下1塔屋2・1981-08竣工・高さ不明。一方height点(x=-7,z=-1330)→43.070948,141.351914はOSMで札幌第一合同庁舎way133486115内（中心43.070907,141.351809）で、ヨドバシ（公式43.0683412,141.3478009、北6条西5丁目）ではない。札幌第1合同庁舎は地下2地上18塔屋1・工期1986-03〜1989-06（北海道開発局 https://www.hkd.mlit.go.jp/ky/ez/ei_sei/ud49g7000000krce.html ）、高さ74mは百科のみで公式未確認。y=30とは合わないため点の付け替え要確認。"
+   "note": "札幌ノースプラザは地上12地下1塔屋2・1981-08竣工・高さ不明。一方height点(x=-7,z=-1330)→43.070948,141.351914はOSMで札幌第一合同庁舎way133486115内（中心43.070907,141.351809）で、ヨドバシ（公式43.0683412,141.3478009、北6条西5丁目）ではない。札幌第1合同庁舎は地下2地上18塔屋1・工期1986-03〜1989-06（北海道開発局 https://www.hkd.mlit.go.jp/ky/ez/ei_sei/ud49g7000000krce.html ）、高さ74mは百科のみで公式未確認。y=30とは合わないため点の付け替え要確認。",
+   "floors_photo_check": "一致（ただし点の付け替え要確認）",
+   "floors_photo_note": "札幌ノースプラザ自体はOSM building:levels=12・管理会社出典とも地上12階で一致します。ただしheight点の実物は札幌第1合同庁舎（地下2・地上18・塔屋1、既存note）であり、点に付ける階数は18が正しいはずです。",
+   "floors_photo_url": "https://pic.cbiz.ne.jp/pic/99957/c-99957-3443-g.jpg"
   },
   {
    "no": 36,
@@ -728,7 +808,10 @@
     "https://www.city.sapporo.jp/ncms/shimin/bunkazai/pdf/HOUHEIKAN.pdf"
    ],
    "source_type": "札幌市公式文化財資料／公式サイト",
-   "note": "木造2階建地階付き。1880-11本館完成、1881全工事完了、1958中島公園へ移築（https://www.s-hoheikan.jp/history ）。高さ公式値不明。height点(46,1406/1415)→43.04637/43.046289,141.352566はOSM豊平館way352271889中心43.046241,141.352577付近と一致。"
+   "note": "木造2階建地階付き。1880-11本館完成、1881全工事完了、1958中島公園へ移築（https://www.s-hoheikan.jp/history ）。高さ公式値不明。height点(46,1406/1415)→43.04637/43.046289,141.352566はOSM豊平館way352271889中心43.046241,141.352577付近と一致。",
+   "floors_photo_check": "一致",
+   "floors_photo_note": "写真で木造2階建と確認できます。",
+   "floors_photo_url": "https://cp.jorudan.co.jp/delivery/cpimage/TRV11743/202181333_1628569990_758833.jpg"
   },
   {
    "no": 37,
@@ -748,7 +831,10 @@
     "https://www.city.sapporo.jp/ncms/shimin/bunkazai/pdf/HOUHEIKAN.pdf"
    ],
    "source_type": "札幌市公式文化財資料／公式サイト",
-   "note": "木造2階建地階付き。1880-11本館完成、1881全工事完了、1958中島公園へ移築（https://www.s-hoheikan.jp/history ）。高さ公式値不明。height点(46,1406/1415)→43.04637/43.046289,141.352566はOSM豊平館way352271889中心43.046241,141.352577付近と一致。"
+   "note": "木造2階建地階付き。1880-11本館完成、1881全工事完了、1958中島公園へ移築（https://www.s-hoheikan.jp/history ）。高さ公式値不明。height点(46,1406/1415)→43.04637/43.046289,141.352566はOSM豊平館way352271889中心43.046241,141.352577付近と一致。",
+   "floors_photo_check": "一致",
+   "floors_photo_note": "同上（同じ建物の別箱）。",
+   "floors_photo_url": "https://cp.jorudan.co.jp/delivery/cpimage/TRV11743/202181333_1628569990_758833.jpg"
   },
   {
    "no": 38,
@@ -768,7 +854,10 @@
     "https://www.nikken-cm.com/project/sapporo_marui_mitsukoshi/"
    ],
    "source_type": "設計CM会社 実績ページ／三越伊勢丹HD沿革",
-   "note": "塔屋2階。現一条館竣工1926年は https://www.imhds.co.jp/corporate/business/department/history/history-maruiimai.html （当時総4階一部5階、その後増築）。高さ不明。西館は地上3階塔屋1階（同CMページ）。 ※同じ座標の2つの箱のどちらが大通館/一条館かは未特定。"
+   "note": "塔屋2階。現一条館竣工1926年は https://www.imhds.co.jp/corporate/business/department/history/history-maruiimai.html （当時総4階一部5階、その後増築）。高さ不明。西館は地上3階塔屋1階（同CMページ）。 ※同じ座標の2つの箱のどちらが大通館/一条館かは未特定。",
+   "floors_photo_check": "数えられなかった",
+   "floors_photo_note": "写真の窓列は増築部と重なり正確に数え切れません。既存出典の地上10階を維持します。",
+   "floors_photo_url": "https://lh5.googleusercontent.com/p/AF1QipOXrTKx7sBLpAGL1B5KWU_dXftxxJrOY2xp0h8P=w408-h306-k-no"
   },
   {
    "no": 39,
@@ -788,7 +877,10 @@
     "https://ja.wikipedia.org/wiki/%E6%9C%AD%E5%B9%8C_%E6%9D%B1%E6%80%A5REI%E3%83%9B%E3%83%86%E3%83%AB"
    ],
    "source_type": "百科（公式で階数未確認）",
-   "note": "開業1980-06-01・地下2地上12は百科のみで公式裏取りできず要再確認。2027-08-31営業終了は東急公式 https://www.tokyu.co.jp/company/information/detail/61341.html 。高さ不明。"
+   "note": "開業1980-06-01・地下2地上12は百科のみで公式裏取りできず要再確認。2027-08-31営業終了は東急公式 https://www.tokyu.co.jp/company/information/detail/61341.html 。高さ不明。",
+   "floors_photo_check": "一致",
+   "floors_photo_note": "No.5と同上（同じ建物の別箱）。",
+   "floors_photo_url": "https://img.travel.rakuten.co.jp/share/HOTEL/501/501.jpg"
   },
   {
    "no": 40,
@@ -808,7 +900,10 @@
     "https://ja.wikipedia.org/wiki/%E6%9C%AD%E5%B9%8C_%E6%9D%B1%E6%80%A5REI%E3%83%9B%E3%83%86%E3%83%AB"
    ],
    "source_type": "百科（公式で階数未確認）",
-   "note": "開業1980-06-01・地下2地上12は百科のみで公式裏取りできず要再確認。2027-08-31営業終了は東急公式 https://www.tokyu.co.jp/company/information/detail/61341.html 。高さ不明。"
+   "note": "開業1980-06-01・地下2地上12は百科のみで公式裏取りできず要再確認。2027-08-31営業終了は東急公式 https://www.tokyu.co.jp/company/information/detail/61341.html 。高さ不明。",
+   "floors_photo_check": "一致",
+   "floors_photo_note": "No.5と同上（同じ建物の別箱）。",
+   "floors_photo_url": "https://img.travel.rakuten.co.jp/share/HOTEL/501/501.jpg"
   },
   {
    "no": 41,
