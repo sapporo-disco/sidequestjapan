@@ -31,10 +31,20 @@
    "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/19/192553/468010",
    "https://cyberjapandata.gsi.go.jp/xyz/seamlessphoto/18/234005/96276.jpg",
    "https://www.openstreetmap.org/api/0.6/map?bbox=141.3540,43.0460,141.3600,43.0500",
-   "https://www.tokyu-com.co.jp/notice/105844/"
+   "https://www.tokyu-com.co.jp/notice/105844/",
+   "https://service.gsi.go.jp/kiban/app/help/"
   ],
   "note": "OSMは2026-12-16取得時点でホテルノードのみで、ノードを含む建物way/relationは無かった（周辺wayをpoint-in-polygonで確認）。よって輪郭は空欄＝不明。公式配置図からの角座標化は未実施。高さ59.995m・地上14階は建築情報サイト（アクサ生命発表引用）、2025-10-01開業。地下階数は不明。 外形四隅はEsri World Imagery航空写真（竣工後の屋根）から読み取った近似。西側は斜め壁面で、地表面の壁面とは数m〜10m程度ずれる可能性あり。確定値ではない。",
-  "outline_approx": true
+  "outline_approx": true,
+  "recheck_20261217": {
+   "result": "四隅不明・近似維持",
+   "note": "OSM最新でもnodeのみで建物wayなし。公式配置図の座標・寸法未確認。GSI基盤地図情報は登録制で収録有無未確認。東西約97m×南北約66mは航空写真近似で確定値ではない。",
+   "sources": [
+    "https://www.openstreetmap.org/api/0.6/map?bbox=141.3540,43.0460,141.3600,43.0500",
+    "https://service.gsi.go.jp/kiban/app/help/",
+    "https://www.tokyu-com.co.jp/notice/105844/"
+   ]
+  }
  },
  {
   "id": "theater-kino-minami3-grand-building",
@@ -271,7 +281,12 @@
    "https://www.openstreetmap.org/way/165922218",
    "https://www.openstreetmap.org/node/794417287"
   ],
-  "note": "ドームは実在。公式沿革に開業当時グリル・マリモ（現ザ・テラスルーム）は庭園へ張り出すドーム屋根と明記。lat/lonはOSMホテル輪郭南東側の張り出し部（43.04684-43.04726,141.35596-141.35636）の概ね中心で、ドーム単体のOSM輪郭は無いためoutlineはホテル全体way。緑色かどうかは出典文では未確認＝不明。高さ・階数は不明（ドーム部）。"
+  "note": "ドームは実在。公式沿革に開業当時グリル・マリモ（現ザ・テラスルーム）は庭園へ張り出すドーム屋根と明記。lat/lonはOSMホテル輪郭南東側の張り出し部（43.04684-43.04726,141.35596-141.35636）の概ね中心で、ドーム単体のOSM輪郭は無いためoutlineはホテル全体way。緑色かどうかは出典文では未確認＝不明。高さ・階数は不明（ドーム部）。",
+  "recheck_20261217": {
+   "result": "直径・高さ不明",
+   "note": "文字出典を確認できず不明のまま。色も写真確認のみ。",
+   "sources": []
+  }
  },
  {
   "id": "shiseikan-elementary-school",
