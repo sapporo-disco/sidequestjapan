@@ -1592,12 +1592,26 @@ turnArrowEl.style.cssText='position:absolute;left:50%;top:42%;transform:translat
  'font-size:112px;line-height:1;font-weight:700;color:#e8c87a;opacity:0;display:none;'+
  'pointer-events:none;text-shadow:0 2px 0 #14202e,0 -2px 0 #14202e,2px 0 0 #14202e,-2px 0 0 #14202e,0 6px 22px rgba(0,0,0,.55)';
 document.getElementById('scene').appendChild(turnArrowEl);
-if(UGR&&UGR.turnArrowStyle)UGR.turnArrowStyle(turnArrowEl); // trial: thick red arrow
+// Owner 2026-12-16 picked B on the trial page (a filled thick arrow in
+// see-through red, under the ceiling at 56%); 2026-12-17 「黄色の矢印に
+// なってるな」 on the live page, so live uses it too.
+var ARW_ROT={right:0,down:90,left:180,up:-90};
+function redArrowStyle(el){
+ el.style.top='56%';el.style.fontSize='0';el.style.textShadow='none';el.style.color='transparent';
+ el.style.width='min(190px,44vw)';el.style.filter='drop-shadow(0 4px 10px rgba(0,0,0,.35))';}
+function redArrowSet(el,dir){
+ if(el._dir===dir)return;el._dir=dir;
+ if(!(dir in ARW_ROT)){el.innerHTML='';return;}
+ el.innerHTML='<svg viewBox="0 0 200 200" width="100%" style="display:block">'+
+  '<g transform="rotate('+ARW_ROT[dir]+' 100 100)">'+
+  '<polygon points="8,70 112,70 112,22 194,100 112,178 112,130 8,130" fill="#E24B4A" fill-opacity="0.55"/>'+
+  '</g></svg>';}
+if(UGR&&UGR.turnArrowStyle)UGR.turnArrowStyle(turnArrowEl);else redArrowStyle(turnArrowEl);
 var TURN_GLYPH={left:'\u2190',right:'\u2192',down:'\u2193',up:'\u2191'};
 function showTurnArrow(dir,op){
  if(op<=0.01){turnArrowEl.style.display='none';return;}
  if(UGR&&UGR.turnArrowSet)UGR.turnArrowSet(turnArrowEl,dir);
- else turnArrowEl.textContent=TURN_GLYPH[dir]||'';
+ else redArrowSet(turnArrowEl,dir);
  turnArrowEl.style.display='block';
  turnArrowEl.style.opacity=String(Math.min(1,op));}
 // Walking guide during the tour (owner 2026-12-17, after comparing
@@ -1675,7 +1689,7 @@ function hudDrawMap(pos,hx,hz){
  g.moveTo(R,R-9*hudDpr);g.lineTo(R+6*hudDpr,R+6*hudDpr);g.lineTo(R,R+2*hudDpr);g.lineTo(R-6*hudDpr,R+6*hudDpr);g.closePath();
  g.stroke();g.fill();g.restore();}
 function updateTourHud(){
- if(!tour||tour.skip||!tour.path||tour.phase==='arrival'||tour.phase==='overview'||tourFadeOp>0.5){hudHide();return;}
+ if(!tour||tour.skip||!tour.path||tour.phase==='arrival'||tour.phase==='overview'||tourFadeOp>0.5||(tour.phase==='surface'&&tour.exitArc-tour.underLen<1)){hudHide();return;}
  var arc=tour.arc||0,i,k=null;
  for(i=1;i<tour.lens.length;i++)if(tour.lens[i]>=arc)break;
  if(tour.areaKeys)k=tour.areaKeys[Math.min(i,tour.areaKeys.length-1)];
@@ -9625,15 +9639,22 @@ function startTour(dense,dest,meters,segTags){
  pre.forEach(function(q){path.push(q);});
  // last point before the climb to the street (the stair foot, or for a
  // hotel at JR Sapporo itself the South Exit door at ground level)
- var lastUnder,ugrX=(UGR&&UGR.exitPath&&!direct)?UGR.exitPath(dense,ugW,DEPTH):null;
+ // Hotels joined to the underground (DIRECT_DEST, "外に出ずに着く"): the
+ // walk ends in the passage at the hotel's node. It used to climb a
+ // stair that does not exist there, straight up through the ceiling,
+ // and walk the street (owner 2026-12-17: 「宙に浮いて地上に上がるな」).
+ var dDirect=!direct&&!!DIRECT_DEST[dest.id];
+ var lastUnder,ugrX=(UGR&&UGR.exitPath&&!direct&&!dDirect)?UGR.exitPath(dense,ugW,DEPTH):null;
  if(direct)lastUnder=pre.length-1;
+ else if(dDirect){dense.forEach(function(p){var w=ugW(p);path.push(new THREE.Vector3(w[0],DEPTH+0.3,w[1]));});
+  lastUnder=path.length-1;}
  else if(ugrX){ugrX.under.forEach(function(q){path.push(new THREE.Vector3(q[0],q[1],q[2]));});lastUnder=path.length-1;}
  else{
  dense.slice(0,-1).forEach(function(p){var w=ugW(p);path.push(new THREE.Vector3(w[0],DEPTH+0.3,w[1]));});
  path.push(new THREE.Vector3(stairBottom[0],DEPTH+0.3,stairBottom[1]));
  lastUnder=path.length-1;}
  if(ugrX)ugrX.top.forEach(function(q){path.push(new THREE.Vector3(q[0],q[1],q[2]));});
- else if(!direct)path.push(new THREE.Vector3(np[0],0.3,np[1]));
+ else if(!direct&&!dDirect)path.push(new THREE.Vector3(np[0],0.3,np[1]));
  // Stop in front of the entrance, never inside the hotel: the
  // arrow ends on the street side of the building, facade in view.
  // The street side is the nearest road, so the final approach
@@ -9645,7 +9666,7 @@ function startTour(dense,dest,meters,segTags){
   eDz=nrp.point[1]-dest.pos[1];eLn=Math.hypot(eDx,eDz)||1;
   eDist=Math.min(36,nrp.dist);}
  var entrance=dest.entrance||[dest.pos[0]+eDx/eLn*eDist,dest.pos[1]+eDz/eLn*eDist];
- if(direct){ // station hotel: the walk ends in the south hall, at the
+ if(direct||dDirect){ // station hotel: the walk ends in the south hall, at the
   // hotel side; no underground node / surface leg (v146 black void)
   entrance=[path[path.length-1].x,path[path.length-1].z];
  }else{
@@ -9664,7 +9685,7 @@ function startTour(dense,dest,meters,segTags){
   for(var cbj=1;cbj<=cbN;cbj++)camBase.push(path[cbi-1].clone().lerp(path[cbi],cbj/cbN));}
  var camPath=chaikin(camBase,2),cpl=pathLens(camPath);
  var endTarget=new THREE.Vector3((np[0]+dest.pos[0])/2,0,(np[1]+dest.pos[1])/2);
- var exitArc=direct?underLen:underLen+path[lastUnder].distanceTo(path[lastUnder+1]); // stair bottom -> street
+ var exitArc=(direct||dDirect)?underLen:underLen+path[lastUnder].distanceTo(path[lastUnder+1]); // stair bottom -> street
  if(ugrX){exitArc=underLen;for(var xk=1;xk<=ugrX.nClimb;xk++)exitArc+=path[lastUnder+xk].distanceTo(path[lastUnder+xk-1]);}
  // Final overview framing: fit departure -> underground -> exit -> hotel.
  var ovAz=AZ0,ovPol=0.94,minX=1e9,maxX=-1e9,minZ=1e9,maxZ=-1e9;
@@ -9728,7 +9749,7 @@ function startTour(dense,dest,meters,segTags){
     turns.push({arc:lens[ci],dir:tDir});}}
  if(escArc){turns.push({arc:Math.max(6,escArc[0]-15),dir:'left'}); // out of the West Gates, turn left south
   turns.push({arc:escArc[0],dir:'down'});}
- if(!direct)turns.push({arc:underLen,dir:'up'}); // exit stairs
+ if(!direct&&!dDirect)turns.push({arc:underLen,dir:'up'}); // exit stairs
  if(ugrStair&&!direct&&path.length>lastUnder+2){ // trial: which way to turn at the top of the exit stairs
   var tqi=lastUnder+(ugrX?ugrX.nClimb:1),tq=path[tqi],tn2=null;
   for(var tk=tqi+1;tk<path.length;tk++)if(Math.hypot(path[tk].x-tq.x,path[tk].z-tq.z)>15){tn2=path[tk];break;} // skip the short hop to the road centre line
@@ -9934,6 +9955,7 @@ function ugDotHide(scene,cam,on,head){
 // tour, on its own copy of the geometry (2026-12-16).
 function ugStairHoles(scene,tour){
  if(!tour||tour._holes)return;tour._holes=true;
+ if(tour.exitArc-tour.underLen<1)return; // walk ends underground: no stairs, no opening
  var P=tour.path,L=tour.lens,a0=tour.underLen-3,a1=tour.exitArc+3,seg=[];
  for(var i=1;i<P.length;i++){if(L[i]<a0||L[i-1]>a1)continue;seg.push([P[i-1],P[i]]);}
  if(!seg.length)return;
@@ -14140,6 +14162,11 @@ function animate(){
     var oblF=smooth01((xe-0.74)/0.26);
     camOverride={pos:eyeCam.pos.clone().lerp(oblCam.pos,oblF),
      look:eyeCam.look.clone().lerp(oblCam.look,oblF)};
+    // walk ends underground (hotel joined to the passage): no climb, so
+    // the camera stays in the passage and the view fades to the hotel
+    // instead of floating up through the ceiling (owner 2026-12-17)
+    if(tour.exitArc-tour.underLen<1){camOverride=behindArrowCam(tour.underLen,8);
+     tourFadeOp=smooth01((xf-0.55)/0.4);if(pulse)pulse.visible=false;corridorTarget=1;}
     if(UGR&&UGR.exitCam&&tour.ugrExit){var uxc=UGR.exitCam(tour,exitHeadArc,xe,tourPoint);
      if(uxc){camOverride=uxc.cam;corridorTarget=uxc.corr;if(pulse)pulse.visible=false;tour.fov=uxc.fov;}}
    }else if(tf<SURF_END){tour.phase='surface';
@@ -14152,6 +14179,7 @@ function animate(){
     tour.fov=52;if(pulse)pulse.visible=true;
     corridorTarget=0.15*(1-smooth01((surfArc-tour.exitArc)/20));
     camOverride=obliqueCam(surfArc,52,30);
+    if(tour.exitArc-tour.underLen<1)tourFadeOp=1-smooth01(wf/0.6);
     if(UGR&&UGR.surfCam&&tour.ugrExit){var usc=UGR.surfCam(tour,surfArc,tourPoint,camOverride);
      if(usc){camOverride=usc.cam;corridorTarget=usc.corr;tour.fov=usc.fov;if(pulse)pulse.visible=usc.cam.pos.y>8;}}
    }else if(tf<ARRIVE_END){tour.phase='arrival';
