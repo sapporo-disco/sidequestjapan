@@ -3731,10 +3731,13 @@ wallText(BLD({cx:90,cz:-842,w:96,d:92,h:42}),'S',32,16,20,3.6,'快活CLUB 札幌
    draw();var ctex=new THREE.CanvasTexture(cv);ctex.image=cv;LIVE_CLOCKS.push({draw:draw,tex:ctex});
    var m=new THREE.Mesh(new THREE.PlaneGeometry(17,10),
     new THREE.MeshBasicMaterial({map:ctex,
-     transparent:true,opacity:0.99,depthWrite:false,side:THREE.DoubleSide}));
+     transparent:true,opacity:0.99,depthWrite:false}));
    var cp=gridP(cx,cz,0,z-cz);m.position.set(cp[0],63,cp[1]);m.rotation.y=ry+0.184;m.renderOrder=10;scene.add(m);
-   lmBox(17.6,10.6,0.8,cx,63,z+(ry?-0.5:0.5),0x24282e,0.97);}
-  clockPanel(cz+8.6,Math.PI);clockPanel(cz-8.6,0); // ry offset applied in clockPanel
+   lmBox(17.6,10.6,0.8,cx,63,z+(ry?0.5:-0.5),0x24282e,0.97);}
+  // each face looks outward (south panel to the south, north panel to the north) and is
+  // drawn from the front only: before, both faced into the tower and showed their
+  // mirrored backs (アニキ 2026-12-16 「テレビ塔の時計が変」)
+  clockPanel(cz+8.6,0);clockPanel(cz-8.6,Math.PI);
   // observatory: teal octagonal deck at 90.38m with a glass band
   var obs=new THREE.Mesh(new THREE.CylinderGeometry(11.5,10,7.5,8),
    new THREE.MeshLambertMaterial({color:TEAL,transparent:true,opacity:0.98,depthWrite:false}));

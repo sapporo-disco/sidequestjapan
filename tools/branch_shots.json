@@ -1,42 +1,27 @@
 [
 {
-"name": "h4-day-0.8-before.png",
-"url": "/ja/underground-real/?from=sapporo&to=hokke&fxTime=13&xs=0.8&ptsfix=0",
-"waitMs": 16000
-},
-{
-"name": "h4-day-0.8-after.png",
-"url": "/ja/underground-real/?from=sapporo&to=hokke&fxTime=13&xs=0.8",
-"waitMs": 16000
-},
-{
-"name": "h4-day-0.95-before.png",
-"url": "/ja/underground-real/?from=sapporo&to=hokke&fxTime=13&xs=0.95&ptsfix=0",
-"waitMs": 16000
-},
-{
-"name": "h4-day-0.95-after.png",
-"url": "/ja/underground-real/?from=sapporo&to=hokke&fxTime=13&xs=0.95",
-"waitMs": 16000
-},
-{
-"name": "h4-day-1-before.png",
-"url": "/ja/underground-real/?from=sapporo&to=hokke&fxTime=13&xs=1&ptsfix=0",
-"waitMs": 16000
-},
-{
-"name": "h4-day-1-after.png",
-"url": "/ja/underground-real/?from=sapporo&to=hokke&fxTime=13&xs=1",
-"waitMs": 16000
-},
-{
-"name": "h4-night-0.95-before.png",
+"name": "h5-night-0.95-before.png",
 "url": "/ja/underground-real/?from=sapporo&to=hokke&fxTime=19&xs=0.95&ptsfix=0",
 "waitMs": 16000
 },
 {
-"name": "h4-night-0.95-after.png",
+"name": "h5-night-0.95-after.png",
 "url": "/ja/underground-real/?from=sapporo&to=hokke&fxTime=19&xs=0.95",
+"waitMs": 16000
+},
+{
+"name": "h5-night-1-after.png",
+"url": "/ja/underground-real/?from=sapporo&to=hokke&fxTime=19&xs=1",
+"waitMs": 16000
+},
+{
+"name": "tv-clock-s.png",
+"url": "/ja/underground/?fxTime=13&pol=1.35&dist=160&tx=360&tz=-230&az=0.184",
+"waitMs": 16000
+},
+{
+"name": "tv-clock-n.png",
+"url": "/ja/underground/?fxTime=13&pol=1.35&dist=160&tx=360&tz=-230&az=3.33",
 "waitMs": 16000
 }
 ]

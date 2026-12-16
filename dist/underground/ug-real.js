@@ -1789,8 +1789,10 @@ function ptsFix(scene,night){
   if(!o.isPoints||!o.material||o.material.userData.ptsFix)return;var m=o.material;m.userData.ptsFix=1;
   m.userData.wi=m.blending===THREE.AdditiveBlending&&(m.vertexColors||m.color.getHex()===0x7a4dff);
   m.userData.op=m.opacity;
-  m.onBeforeCompile=function(sh){sh.vertexShader=sh.vertexShader.replace('#include <logdepthbuf_vertex>',
-   'gl_PointSize*=smoothstep(1.5,9.0,-mvPosition.z);gl_PointSize=min(gl_PointSize,36.0);\n#include <logdepthbuf_vertex>');};
+  // LED bulbs stay small dots (they are bulbs on branches, not balls of light)
+  var cap=m.userData.wi?'gl_PointSize*=smoothstep(3.0,16.0,-mvPosition.z);gl_PointSize=min(gl_PointSize,9.0);'
+   :'gl_PointSize*=smoothstep(1.5,9.0,-mvPosition.z);gl_PointSize=min(gl_PointSize,36.0);';
+  m.onBeforeCompile=function(sh){sh.vertexShader=sh.vertexShader.replace('#include <logdepthbuf_vertex>',cap+'\n#include <logdepthbuf_vertex>');};
   m.needsUpdate=true;if(m.userData.wi)(R._wi=R._wi||[]).push(o);});}
  if(R._wi)for(var i=0;i<R._wi.length;i++){var o=R._wi[i],k=Math.max(0,Math.min(1,(night-0.25)/0.35));
   o.visible=k>0.01;o.material.opacity=o.material.userData.op*k;}}
