@@ -12458,6 +12458,7 @@ function updateLabels(){
 var HOME={x:100,z:-430,pol:1.00,dist:innerWidth<600?1180:1080};
 var target=new THREE.Vector3(HOME.x,0,HOME.z);
 var orbit={az:AZ0,pol:HOME.pol,dist:HOME.dist};
+var SURVEY=!!qp.get('survey');
 var targetDist=orbit.dist,vel={az:0,pol:0,x:0,z:0},pointers={},pinchDist=0,pinchMid=null,pinchAng=0;
 if(qp.get('az'))orbit.az=parseFloat(qp.get('az'));
 if(qp.get('pol'))orbit.pol=parseFloat(qp.get('pol'));
@@ -12465,6 +12466,7 @@ if(qp.get('dist')){orbit.dist=parseFloat(qp.get('dist'));targetDist=orbit.dist;}
 if(qp.get('tx'))target.x=parseFloat(qp.get('tx'));
 if(qp.get('tz'))target.z=parseFloat(qp.get('tz'));
 function clampOrbit(){
+ if(SURVEY){orbit.pol=Math.max(0.02,Math.min(1.3,orbit.pol));targetDist=Math.max(55,Math.min(4000,targetDist));return;} // ?survey=1: tools/survey_3d.js straight-down shots
  targetDist=Math.max(55,Math.min(2100,targetDist));
  // closer in, allow a lower, near eye-level angle; camera height stays
  // above ground (dist*cos(pol) >= ~8m at the closest range)
@@ -12609,6 +12611,12 @@ el.addEventListener('wheel',function(e){stopTourForControl();
  e.preventDefault();
  var wr=Math.exp(Math.max(-120,Math.min(120,e.deltaY))*0.0016);
  zoomAt(wr,e.clientX,e.clientY);clampOrbit();},{passive:false});
+// survey camera + projection for tools/survey_3d.js (block shots with red circles)
+window.__UG_CAM=function(o){if(o.tx!=null)target.x=o.tx;if(o.tz!=null)target.z=o.tz;target.y=0;
+ if(o.pol!=null)orbit.pol=o.pol;if(o.az!=null)orbit.az=o.az;if(o.dist!=null){orbit.dist=o.dist;targetDist=o.dist;}
+ vel.az=vel.pol=vel.x=vel.z=0;};
+window.__UG_PROJ=function(pts){camera.updateMatrixWorld();var v=new THREE.Vector3(),w=innerWidth,h=innerHeight;
+ return pts.map(function(p){v.set(p[0],p[1]||0,p[2]).project(camera);return [(v.x+1)/2*w,(1-v.y)/2*h,v.z>-1&&v.z<1];});};
 // state readout for headless control tests
 window.__UG_STATE=function(){return{
  tx:Math.round(target.x),ty:Math.round(target.y),tz:Math.round(target.z),
