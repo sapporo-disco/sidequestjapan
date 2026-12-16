@@ -1823,4 +1823,21 @@ R.bldTick=function(e){
  m.visible=!!(g&&g.visible)&&sunOn>0.01;
  m.material.opacity=0.55*sunOn*(1-cf)*Math.min(1,(g?g.material.opacity:0)/0.82);};
 
+
+// ------------------------------------------------------- turn arrow
+// Owner 2026-12-16 (picked B): a filled, thick arrow in see-through red in
+// place of the thin gold glyph, and kept under the ceiling: it sat at 42%
+// of the screen, over the hanging signs; at eye level the floor is below
+// the screen centre, so it now sits at 56%.
+R.turnArrowStyle=function(el){
+ el.style.top='56%';el.style.fontSize='0';el.style.textShadow='none';el.style.color='transparent';
+ el.style.width='min(190px,44vw)';el.style.filter='drop-shadow(0 4px 10px rgba(0,0,0,.35))';};
+var ARW_ROT={right:0,down:90,left:180,up:-90};
+R.turnArrowSet=function(el,dir){
+ if(el._dir===dir)return;el._dir=dir;
+ if(!(dir in ARW_ROT)){el.innerHTML='';return;}
+ el.innerHTML='<svg viewBox="0 0 200 200" width="100%" style="display:block">'+
+  '<g transform="rotate('+ARW_ROT[dir]+' 100 100)">'+
+  '<polygon points="8,70 112,70 112,22 194,100 112,178 112,130 8,130" fill="#E24B4A" fill-opacity="0.55"/>'+
+  '</g></svg>';};
 })();

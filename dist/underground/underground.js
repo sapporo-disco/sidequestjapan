@@ -1584,10 +1584,12 @@ turnArrowEl.style.cssText='position:absolute;left:50%;top:42%;transform:translat
  'font-size:112px;line-height:1;font-weight:700;color:#e8c87a;opacity:0;display:none;'+
  'pointer-events:none;text-shadow:0 2px 0 #14202e,0 -2px 0 #14202e,2px 0 0 #14202e,-2px 0 0 #14202e,0 6px 22px rgba(0,0,0,.55)';
 document.getElementById('scene').appendChild(turnArrowEl);
+if(UGR&&UGR.turnArrowStyle)UGR.turnArrowStyle(turnArrowEl); // trial: thick red arrow
 var TURN_GLYPH={left:'\u2190',right:'\u2192',down:'\u2193',up:'\u2191'};
 function showTurnArrow(dir,op){
  if(op<=0.01){turnArrowEl.style.display='none';return;}
- turnArrowEl.textContent=TURN_GLYPH[dir]||'';
+ if(UGR&&UGR.turnArrowSet)UGR.turnArrowSet(turnArrowEl,dir);
+ else turnArrowEl.textContent=TURN_GLYPH[dir]||'';
  turnArrowEl.style.display='block';
  turnArrowEl.style.opacity=String(Math.min(1,op));}
 var hemi=new THREE.HemisphereLight(0xbdd0ee,0x2c3448,1.05);scene.add(hemi);
