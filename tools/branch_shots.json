@@ -1,22 +1,42 @@
 [
 {
-"name": "x10-real-0.5.png",
-"url": "/ja/underground-real/?from=sapporo&to=solaria&fxTime=13&xs=0.5",
+"name": "s1-susu-night-near.png",
+"url": "/ja/underground/?fxTime=21&pol=1.2&dist=170&tx=160&tz=410&az=-2.2",
 "waitMs": 16000
 },
 {
-"name": "x10-real-0.9.png",
-"url": "/ja/underground-real/?from=sapporo&to=solaria&fxTime=13&xs=0.9",
+"name": "s2-susu-night-wide.png",
+"url": "/ja/underground/?fxTime=21&pol=1.05&dist=280&tx=170&tz=405&az=-2.5",
 "waitMs": 16000
 },
 {
-"name": "x10-live-0.8.png",
-"url": "/ja/underground/?from=sapporo&to=solaria&fxTime=13&tourT=0.8",
+"name": "s3-ekimae-night.png",
+"url": "/ja/underground/?fxTime=0&pol=0.95&dist=520&tx=100&tz=-600&az=3.33",
 "waitMs": 16000
 },
 {
-"name": "x10-live-top.png",
-"url": "/ja/underground/?from=sapporo&to=solaria&fxTime=13&pol=0.3&dist=420&tx=-200&tz=-760&az=0.184",
+"name": "t-tokurei-0.04.png",
+"url": "/ja/underground/?from=sapporo&to=tokurei&fxTime=13&tourT=0.04",
+"waitMs": 16000
+},
+{
+"name": "t-tokurei-0.25.png",
+"url": "/ja/underground/?from=sapporo&to=tokurei&fxTime=13&tourT=0.25",
+"waitMs": 16000
+},
+{
+"name": "t-tokurei-0.5.png",
+"url": "/ja/underground/?from=sapporo&to=tokurei&fxTime=13&tourT=0.5",
+"waitMs": 16000
+},
+{
+"name": "t-tokurei-0.75.png",
+"url": "/ja/underground/?from=sapporo&to=tokurei&fxTime=13&tourT=0.75",
+"waitMs": 16000
+},
+{
+"name": "t-tokurei-0.97.png",
+"url": "/ja/underground/?from=sapporo&to=tokurei&fxTime=13&tourT=0.97",
 "waitMs": 16000
 }
 ]
