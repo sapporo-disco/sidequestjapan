@@ -67,8 +67,8 @@ function writeIndex(){
   `「差分」= 前回の撮影から変わった所を赤く塗った画像（0.5%以上変わった区画だけ）。真上の写真は上が北。\n\n`;
  for(const pg of PAGES){md+=`## ${pg.label} ${pg.url}\n\n`;
   for(const [z,rn] of ROWS)for(const [x,cn] of COLS){const t=results.find(r=>r.page===pg.key&&r.z===z&&r.x===x&&r.view==='top'),o=results.find(r=>r.page===pg.key&&r.z===z&&r.x===x&&r.view==='ob');if(!t)continue;
-   md+=`### ${rn}・${cn}（x ${x}, z ${z}）赤丸 ${t.circles}\n\n<img src="${t.name}" width="420"> <img src="${o.name}" width="420">`;
-   [t,o].forEach(r=>{if(r.diffPct!=null&&r.diffPct>0.5)md+=` <img src="${r.name.replace('.png','_diff.png')}" width="420">`;});
+   md+=`### ${rn}・${cn}（x ${x}, z ${z}）赤丸 ${t.circles}\n\n<img src="${t.name}" width="420">${o?` <img src="${o.name}" width="420">`:""}`;
+   [t,o].forEach(r=>{if(r&&r.diffPct!=null&&r.diffPct>0.5)md+=` <img src="${r.name.replace('.png','_diff.png')}" width="420">`;});
    md+='\n\n';if(t.items.length)md+=t.items.map(s=>'- '+s).join('\n')+(t.circles>12?`\n- …ほか`:'')+'\n\n';}}
  fs.writeFileSync(path.join(OUT,'README.md'),md);fs.writeFileSync(path.join(OUT,'index.json'),JSON.stringify(results,null,0));
  }
