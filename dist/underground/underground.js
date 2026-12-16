@@ -9972,7 +9972,7 @@ function ugLiveStair(tour){
  routeGroup.traverse(function(m){if(m.isMesh&&m.userData.ugShaft&&!m.userData.ugLive)m.visible=false;});
  var g=new THREE.Group();g.position.set(a.x,0,a.z);g.rotation.y=-Math.atan2(dz,dx);
  // steps: risers facing down the stairs, treads facing up
- var pos=[],col=[],cT=new THREE.Color(0xcfc9bc),cR=new THREE.Color(0xa9a396);
+ var pos=[],col=[],cT=new THREE.Color(0xcfc9bc),cR=new THREE.Color(0x96918a);
  function quad(p0,p1,p2,p3,c){[p0,p1,p2,p0,p2,p3].forEach(function(q){pos.push(q[0],q[1],q[2]);col.push(c.r,c.g,c.b);});}
  for(var k2=0;k2<N;k2++){var s0=k2*t,s1=s0+t,ya=y0+k2*r,yb=ya+r;
   quad([s0,ya,-W],[s0,ya,W],[s0,yb,W],[s0,yb,-W],cR);
@@ -9985,7 +9985,7 @@ function ugLiveStair(tour){
  var sE=run+0.6,wsh=new THREE.Shape();
  wsh.moveTo(0,y0-0.05);wsh.lineTo(sE,y0-0.05);wsh.lineTo(sE,roofY(sE));
  var sK=(ceilY-3.0-y0)*run/rise;if(sK>0)wsh.lineTo(sK,ceilY);wsh.lineTo(0,ceilY);wsh.lineTo(0,y0-0.05);
- var wm=oldWall||cMat(new THREE.MeshBasicMaterial({color:0xdcd7cd,depthWrite:false}),0.95);
+ var wm=oldWall||cMat(new THREE.MeshBasicMaterial({color:0xe9e6df,depthWrite:false}),0.95);
  if(wm.side!==THREE.DoubleSide){wm=wm.clone();wm.side=THREE.DoubleSide;if(corridorMats.indexOf(wm)<0&&wm.userData.baseOpacity!==undefined)corridorMats.push(wm);}
  [-W,W].forEach(function(z){var w=new THREE.Mesh(new THREE.ShapeGeometry(wsh),wm);w.position.z=z;w.renderOrder=9;g.add(w);});
  // stair ceiling: flat over the foot (the cut in the passage ceiling
@@ -10001,6 +10001,12 @@ function ugLiveStair(tour){
  var rl=Math.hypot(run,rise),rlm=cMat(new THREE.MeshBasicMaterial({color:0x8e8c88,depthWrite:false}),0.95);
  [-W+0.12,W-0.12].forEach(function(z){var h=new THREE.Mesh(new THREE.BoxGeometry(rl,0.07,0.07),rlm);
   h.position.set(run/2,y0+rise/2+0.9,z);h.rotation.z=Math.atan2(rise,run);h.renderOrder=9;g.add(h);});
+ // daylight at the top: the street is hidden while the camera is below
+ // it, and the opening read as a black hole (branch shots 2026-12-17)
+ var yT=y0+rise-0.05,sky=new THREE.BufferGeometry();
+ sky.setAttribute('position',new THREE.Float32BufferAttribute([sE,yT,-W,sE,yT,W,sE,roofY(sE),W,sE,yT,-W,sE,roofY(sE),W,sE,roofY(sE),-W],3));
+ var skyM=new THREE.MeshBasicMaterial({color:0xeef2f5,transparent:true,opacity:0.95,depthTest:false,depthWrite:false});
+ var skyP=new THREE.Mesh(sky,skyM);skyP.renderOrder=9;g.add(skyP);tour._lsgSky=skyP;
  g.traverse(function(m){m.userData.ugShaft=true;m.userData.ugLive=true;});
  routeGroup.add(g);tour._lsg=g;}
 function ugStairHoles(scene,tour){
@@ -14428,6 +14434,8 @@ function animate(){
  if(UG_CAMFIX){var shOn=!!(tour&&(tour.phase==='approach'||tour.phase==='follow'||tour.phase==='exit'));
   ugSightHide(scene,camera,shOn,tour,shOn?tourPoint(tour.arc||0).pos.add(new THREE.Vector3(0,1,0)):null);}
  if(tour&&!UGR&&(tour.phase==='follow'||tour.phase==='exit'||tour.phase==='surface'))ugStairHoles(scene,tour);
+ if(tour&&tour._lsgSky){tour._lsgSky.visible=camera.position.y<0.15;
+  if(typeof skyUni!=='undefined'&&skyUni.low)tour._lsgSky.material.color.copy(skyUni.low.value);} // the sky at the horizon, day or night
  if(tour&&tour._lsg)tour._lsg.visible=tour.phase==='exit'||tour.phase==='surface'||(tour.phase==='follow'&&(tour.arc||0)>tour.underLen-30);
  ugRiseHide(scene,camera,!!(tour&&!UGR&&(tour.phase==='exit'||tour.phase==='surface')),tour&&tourPoint(tour.arc||0).pos);
  ugDotHide(scene,camera,!!(tour&&(tour.phase==='exit'||tour.phase==='surface')),tour&&tourPoint(tour.arc||0).pos);
