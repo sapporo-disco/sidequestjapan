@@ -860,7 +860,7 @@ var FACILITY_LABELS=[ // [x,y,z,text] shown only when zoomed in; real positions
  // sign only, no second building. Positions are the PLATEAU
  // building centres at the official addresses.
  [39,47,168,'快活CLUB 札幌狸小路店'],[298,54,120,'快活CLUB 札幌狸小路2号店'],
- [137,43,409,'快活CLUB すすきの店'],[119,33,-875,'快活CLUB 札幌駅南口店'],
+ [134,40,433,'快活CLUB すすきの店'],[119,33,-875,'快活CLUB 札幌駅南口店'],
  // Kokumin underground shops (2026-12-11): under Apia / Aurora Town,
  // no building above the shop for the registry tool to stand on, so
  // the label sits at the shop's own point (Google Maps, name and
@@ -1402,7 +1402,7 @@ HOTEL_PERM.forEach(function(p){LANDMARK_HOTEL[p[0]]={h:p[5],w:p[3],d:p[4],pod:p[
 // Hand-drawn ground landmarks that replace generic city/PLATEAU bodies:
 // [cx,cz,w,d] on the street grid, sized from dist/sky/city2.json
 // footprints (Chuo Bus terminal; Sapporo Factory north and south blocks).
-var HAND_GROUND=[[488,-282,88,74],[855,-693,198,98],[880,-578,196,112],[-70,1750,56,40],[170,1330,76,56]];
+var HAND_GROUND=[[136.9,409.1,22,34],[203.1,398.9,53,35],[154.4,403.8,20,27],[147,430.2,27,23],[488,-282,88,74],[855,-693,198,98],[880,-578,196,112],[-70,1750,56,40],[170,1330,76,56]];
 function inHandGround(x,z){
  var CS=0.9831,SN=0.1830;
  for(var i=0;i<HAND_GROUND.length;i++){var p=HAND_GROUND[i];
@@ -2155,7 +2155,7 @@ function buildingMaterial0(isRoof){
  return new THREE.ShaderMaterial({
   transparent:true,depthWrite:false,extensions:{derivatives:true},
   uniforms:{uOpacity:{value:buildOpacity},uRoof:{value:isRoof?1:0},uDetail:{value:1},uHotel:{value:new THREE.Vector4(0,0,0,0)},uZones:{value:[
-    [52,433,58,82],[156,414,33,34],[45,228,30,40],[190,468,34,38],
+    [52,433,58,82],[136.9,409.1,13,45],[45,228,30,40],[190,468,34,38],
     [94,27,40,40],[83,-44,42,46],[245,-74,42,48],[124,152,46,115],
     [-182,-974,85,62],[-50,-999,85,62],[55,-1013,48,62],[27,-1026,40,180],[358,-230,30,160],
     [-327,-546,40,38],[-419,-586,58,58],[-80,320,22,84],
@@ -3500,16 +3500,16 @@ function loveFacade(id,f){
    var sp=lmP(f,0,f.d/2+0.3);
    signPlane(chain[key][0],Math.max(12,Math.min(f.w*0.8,24)),3.2,sp[0],y,sp[1],
     f.rot,f.color||'#333a40',fg);return;}
-  var edges=outlineEdges(f,8).filter(function(e){return e.nz>0.3;});
+  var north=(id==='drugSatudoraSusukino'); // Green Bldg 2: sign faces Route 36
+  var edges=outlineEdges(f,8).filter(function(e){return north?e.nz<-0.3:e.nz>0.3;});
   if(!edges.length)edges=outlineEdges(f,8);
   if(!edges.length)return;
-  var e=edges.reduce(function(a,x){return x.mz>a.mz?x:a;},edges[0]);
+  var e=edges.reduce(function(a,x){return north?(x.mz<a.mz?x:a):(x.mz>a.mz?x:a);},edges[0]);
   signPlane(chain[key][0],Math.max(7,Math.min(e.len*0.4,9)),3.2,
    e.mx+e.nx*0.3,y,e.mz+e.nz*0.3,e.ry,f.color||'#333a40',fg);});})();
 // Kaikatsu CLUB signs on the host buildings' south faces
 // (label positions in FACILITY_LABELS; tenants, no second building).
 [[44,20,193,'快活CLUB 狸小路店'],[303,20,145,'快活CLUB 狸小路2号店'],
- [140,20,424,'快活CLUB すすきの店']
 ].forEach(function(a){signPlane(a[3],20,3.6,a[0],a[1],a[2],0.184,'#26221f','#ffffff');});
 wallText(BLD({cx:90,cz:-842,w:96,d:92,h:42}),'S',32,16,20,3.6,'快活CLUB 札幌駅南口店','#26221f','#ffffff');
 (function landmarks(){
@@ -3858,9 +3858,9 @@ wallText(BLD({cx:90,cz:-842,w:96,d:92,h:42}),'S',32,16,20,3.6,'快活CLUB 札幌
   // and the NIKKA board stack sits on that chamfered wall, facing
   // the crossing. Footprint 48m x 54m, height 29m, aligned to the
   // street grid; NW corner at about (128,392) in map coordinates.
-  var grp=new THREE.Group();grp.position.set(156,0,414);
+  var grp=new THREE.Group();grp.position.set(136.9,0,409.1);
   grp.rotation.y=0.184;scene.add(grp);
-  var BH=29,fp=[[-24,-19],[-16,-27],[24,-27],[24,27],[-24,27]];
+  var BH=34,fp=[[7.9,-14.4],[7.8,13.6],[-7.7,14.7],[-7.4,-9.1],[-2.8,-9.3],[-2.7,-14.9]]; // PLATEAU outline, NW notch
   // facade texture: bronze bays, pointed-arch windows, 8 floors
   var fcv=document.createElement('canvas');fcv.width=512;fcv.height=512;
   var fg=fcv.getContext('2d');
@@ -3916,8 +3916,8 @@ wallText(BLD({cx:90,cz:-842,w:96,d:92,h:42}),'S',32,16,20,3.6,'快活CLUB 札幌
     new THREE.MeshLambertMaterial({color:color,transparent:true,
      opacity:op===undefined?0.97:op,depthWrite:true}));
    m.position.set(x,y,z);m.renderOrder=7;grp.add(m);return m;}
-  gBox(34,2.2,40,3,BH+1.1,3,0x3a352e);                    // rooftop setback
-  gBox(34.6,0.5,40.6,3,BH+2.45,3,0xb9c8d6,0.85);           // snow on roof
+  gBox(12,2.2,20,0,BH+1.1,2,0x3a352e);                    // rooftop setback
+  gBox(12.6,0.5,20.6,0,BH+2.45,2,0xb9c8d6,0.85);           // snow on roof
   // ground floor: dark glass / shutter storefronts, north and west
   var gcv=document.createElement('canvas');gcv.width=512;gcv.height=64;
   var gg=gcv.getContext('2d');gg.fillStyle='#241f1a';gg.fillRect(0,0,512,64);
@@ -3933,8 +3933,8 @@ wallText(BLD({cx:90,cz:-842,w:96,d:92,h:42}),'S',32,16,20,3.6,'快活CLUB 札幌
     new THREE.MeshBasicMaterial({map:gTex,transparent:true,
      opacity:0.98,depthWrite:false}));
    m.position.set(x,2.1,z);m.rotation.y=ry;m.renderOrder=8;grp.add(m);}
-  storefront(38,4,-27.18,Math.PI);                         // north face
-  storefront(44,-24.18,4,-Math.PI/2);                      // west face
+  storefront(10.6,2.6,-14.85,Math.PI);                         // north face
+  storefront(23,-7.55,2.8,-Math.PI/2);                      // west face
   // vertical building sign on the west facade near the corner
   var vcv=document.createElement('canvas');vcv.width=128;vcv.height=640;
   var vg=vcv.getContext('2d');vg.fillStyle='#2c2822';vg.fillRect(0,0,128,640);
@@ -3947,9 +3947,9 @@ wallText(BLD({cx:90,cz:-842,w:96,d:92,h:42}),'S',32,16,20,3.6,'快活CLUB 札幌
    var vm=new THREE.Mesh(new THREE.PlaneGeometry(3.4,15),
     new THREE.MeshBasicMaterial({map:vTex,transparent:true,
      opacity:0.98,depthWrite:false}));
-   vm.position.set(-25.8,17,-13+dz);
+   vm.position.set(-8.6,17,-6+dz);
    vm.rotation.y=vi?0:Math.PI;vm.renderOrder=9;grp.add(vm);});
-  gBox(3.6,15.4,0.5,-25.8,17,-13,0x2c2822);
+  gBox(3.6,15.4,0.5,-8.6,17,-6,0x2c2822);
   var cv=document.createElement('canvas');cv.width=640;cv.height=1024;
   var g=cv.getContext('2d');
   // 5th-generation board (2026): pale ground, King of Blenders in a
@@ -4069,15 +4069,15 @@ wallText(BLD({cx:90,cz:-842,w:96,d:92,h:42}),'S',32,16,20,3.6,'快活CLUB 札幌
   // map scale, but stacked within the 29m building height:
   // king board + NIKKA band, ad panel, SUSUKINO BLD. band, shops.
   var boardG=new THREE.Group();
-  boardG.position.set(-20.35,0,-23.35);
+  boardG.position.set(-5.05,0,-12);
   boardG.rotation.y=-Math.PI*0.75;
-  var board=new THREE.Mesh(new THREE.PlaneGeometry(11,17.6),
+  var board=new THREE.Mesh(new THREE.PlaneGeometry(7.4,11.8),
    new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(cv),
     transparent:true,opacity:0.99,depthWrite:false}));
-  board.position.set(0,20.2,0.45);board.renderOrder=10;boardG.add(board);
-  var back=new THREE.Mesh(new THREE.BoxGeometry(11.7,18.3,0.8),
+  board.position.set(0,17.4,0.45);board.renderOrder=10;boardG.add(board);
+  var back=new THREE.Mesh(new THREE.BoxGeometry(7.9,12.3,0.8),
    new THREE.MeshLambertMaterial({color:0x3a352e,transparent:true,opacity:0.98,depthWrite:false}));
-  back.position.set(0,20.2,0);back.renderOrder=9;boardG.add(back);
+  back.position.set(0,17.4,0);back.renderOrder=9;boardG.add(back);
   // advertisement panel below the board (BLACK highball) and the
   // SUSUKINO BLD. band, as in the real building frontage
   var acv=document.createElement('canvas');acv.width=640;acv.height=384;
@@ -4104,20 +4104,27 @@ wallText(BLD({cx:90,cz:-842,w:96,d:92,h:42}),'S',32,16,20,3.6,'快活CLUB 札幌
   ag.fillStyle='#333';ag.font='700 30px sans-serif';
   ag.fillText('クセのない',36,120);ag.fillText('クリアな味わい',36,162);
   ag.strokeStyle='#3a3f46';ag.lineWidth=6;ag.strokeRect(3,3,634,378);
-  var ad=new THREE.Mesh(new THREE.PlaneGeometry(11,6.2),
+  var ad=new THREE.Mesh(new THREE.PlaneGeometry(7.4,4.4),
    new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(acv),
     transparent:true,opacity:0.99,depthWrite:false}));
-  ad.position.set(0,8.1,0.45);ad.renderOrder=10;boardG.add(ad);
+  ad.position.set(0,8.6,0.45);ad.renderOrder=10;boardG.add(ad);
   var bcv=document.createElement('canvas');bcv.width=640;bcv.height=80;
   var bg2=bcv.getContext('2d');
   bg2.fillStyle='#3a332a';bg2.fillRect(0,0,640,80);
   bg2.fillStyle='#d8c9a8';bg2.font='700 52px sans-serif';bg2.textAlign='center';
   bg2.fillText('SUSUKINO BLD.',320,58);
-  var band=new THREE.Mesh(new THREE.PlaneGeometry(11,1.5),
+  var band=new THREE.Mesh(new THREE.PlaneGeometry(7.4,1.3),
    new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(bcv),
     transparent:true,opacity:0.99,depthWrite:false}));
-  band.position.set(0,4.55,0.45);band.renderOrder=10;boardG.add(band);
+  band.position.set(0,5.2,0.45);band.renderOrder=10;boardG.add(band);
   grp.add(boardG);
+  // roof: red KIRIN box + building name board (attach helpers)
+  var bs=BLD({cx:136.9,cz:409.1,w:16,d:29,h:34});
+  roofBox(bs,0,-4,11,3.4,2.4,0xd81f26);
+  var kpN=bAt(bs,0,-5.35),kpS=bAt(bs,0,-2.65);
+  signPlane('KIRIN 一番搾り',11,3.4,kpN[0],35.4,kpN[1],bs.rot+Math.PI,'#d81f26','#ffffff');
+  signPlane('KIRIN 一番搾り',11,3.4,kpS[0],35.4,kpS[1],bs.rot,'#d81f26','#ffffff');
+  wallText(bs,'N',2.6,31.5,10,2.6,'すすきのビル','#2c2822','#e8e2d2');
  })();
  var wheel=new THREE.Group();wheel.position.set(-89,55.75,323);wheel.rotation.y=0.184; // nORIA: diameter 44.5m, top 78m, on Norbesa roof
  var rim=new THREE.Mesh(new THREE.TorusGeometry(22.25,0.85,8,56),
@@ -4644,6 +4651,102 @@ wallText(BLD({cx:90,cz:-842,w:96,d:92,h:42}),'S',32,16,20,3.6,'快活CLUB 札幌
      new THREE.MeshBasicMaterial({map:t,transparent:true,depthWrite:false,side:THREE.DoubleSide}));
     m.position.set(px+dx,10.4,pz+dz);m.rotation.y=ry;m.renderOrder=10;grp.add(m);}
    dial(-0.7,1.4,-0.5);dial(0.7,1.4,0.5);dial(-0.7,-1.4,Math.PI+0.5);dial(0.7,-1.4,Math.PI-0.5);})();
+ })();
+
+ // --- Green Buildings 1-3 (SE of the crossing): walls of lit signs ---
+ // Bodies are hand-drawn at the PLATEAU centre/size/height (Claude
+ // 22:25 facts) with sign-wall textures; HAND_GROUND drops the data
+ // duplicates underneath. Signs are MeshBasic (bright at night);
+ // light spills onto the pavement in front.
+ (function susukinoGreen(){
+  function signWall(W,H,base,rows,cols){ // rows of [text,bg,fg] over a wall
+   return canvasTex(W,H,function(g){
+    g.fillStyle=base;g.fillRect(0,0,W,H);
+    for(var y=14;y<H-20;y+=44)for(var x=12;x<W-30;x+=42){
+     g.fillStyle=((x*3+y)%5)?'rgba(28,36,46,0.85)':'rgba(255,226,178,0.95)';
+     g.fillRect(x,y,30,28);}
+    var top=H*0.06,rh=H*0.80/rows.length;
+    rows.forEach(function(r,ri){
+     var cw=(W*0.94)/r.length;
+     r.forEach(function(c,ci){
+      var x=W*0.03+ci*cw,y=top+ri*rh;
+      g.fillStyle=c[1];g.fillRect(x+3,y+3,cw-6,rh-6);
+      g.fillStyle=c[2];g.textAlign='center';g.textBaseline='middle';
+      g.font='800 '+Math.min(rh*0.44,cw/Math.max(3,c[0].length)*1.55)+'px sans-serif';
+      g.fillText(c[0],x+cw/2,y+rh/2,cw-10);});});
+    if(cols)cols.forEach(function(c){ // vertical column [xShare,wShare,text,bg,fg]
+     var x=c[0]*W,w=c[1]*W;g.fillStyle=c[3];g.fillRect(x,H*0.05,w,H*0.82);
+     g.fillStyle=c[4];g.textAlign='center';g.textBaseline='middle';
+     var ch=c[2].split(''),step=H*0.82/(ch.length+0.6);
+     g.font='800 '+Math.min(w*0.72,step*0.92)+'px sans-serif';
+     ch.forEach(function(t,ti){g.fillText(t,x+w/2,H*0.05+step*(ti+0.8));});});
+   });}
+  function winWall(base,accent){return canvasTex(512,512,function(g,W,H){
+   g.fillStyle=base;g.fillRect(0,0,W,H);
+   if(accent){g.fillStyle=accent;g.fillRect(0,0,W*0.42,H);} // beige tower part
+   g.strokeStyle='rgba(0,0,0,0.22)';
+   for(var y=0;y<H;y+=18){g.beginPath();g.moveTo(0,y);g.lineTo(W,y);g.stroke();}
+   for(var y2=22;y2<H-36;y2+=58)for(var x=14;x<W-40;x+=54){
+    g.fillStyle=((x*3+y2)%4)?'#2c3540':'#ffe2b2';g.fillRect(x,y2,40,38);}});}
+  function spill(b,lx,lz,w,d,color){
+   var p=bAt(b,lx,lz),geo=new THREE.PlaneGeometry(w,d);geo.rotateX(-Math.PI/2);
+   var m=new THREE.Mesh(geo,new THREE.MeshBasicMaterial({color:color||0xffd9a0,
+    transparent:true,opacity:0.18,blending:THREE.AdditiveBlending,depthWrite:false}));
+   m.position.set(p[0],0.25,p[1]);m.rotation.y=b.rot;m.renderOrder=6;scene.add(m);}
+  // No.3: north face to the crossing, Sapporo Beer star board on top,
+  // sign grid below, beige NE tower + green tile east face.
+  var b3=BLD({cx:203.1,cz:398.9,w:53.4,d:35.2,h:36.9,rot:0.1844});
+  faceBox(b3.w,b3.h,b3.d,b3.cx,b3.h/2,b3.cz,
+   winWall('#3f6b52','#c9b498'),winWall('#5a6258'),winWall('#4c554e'),
+   signWall(1400,960,'#46523f',[
+    [['★ 北海道は サッポロビール','#f7f5ee','#1c2a5e']],
+    [['カラオケまねきねこ','#ffffff','#c0392b'],['Seicomart','#d22630','#ffffff']],
+    [['プロミス','#f2c230','#1c2a5e'],['牛角','#ffffff','#222222'],['レイク','#1d7a3a','#ffffff']],
+    [['ジンギスカン','#14161a','#ffd76a'],['居酒屋','#e8762a','#ffffff'],['BAR','#1c2a5e','#7fd1ff']],
+    [['ラーメン','#c0272d','#ffffff'],['カラオケ','#7a2ea0','#ffffff'],['寿司','#f4f1e8','#222222']],
+    [['NIKKA BAR','#14161a','#e8c87a'],['mister Donut','#1c1c1e','#e8323e']]],
+    [[0.005,0.055,'カラオケ','#d22630','#ffffff']]),0x8a97a5);
+  roofBox(b3,20,-12,8,2.5,8,0xf2f2f2); // white box on the tower
+  spill(b3,-4,-21,44,6);
+  // No.2: Maruhan vertical column west of the north face, sign grid,
+  // Satudora / 7-Eleven at street level.
+  var b2=BLD({cx:154.4,cz:403.8,w:20,d:26.6,h:37,rot:0.1785});
+  faceBox(b2.w,b2.h,b2.d,b2.cx,b2.h/2,b2.cz,
+   winWall('#6a6f66'),winWall('#6a6f66'),winWall('#5d625a'),
+   signWall(640,1100,'#565e52',[
+    [['カラオケ','#ffffff','#e5162a']],
+    [['居酒屋','#ff7a1c','#ffffff']],
+    [['ラーメン','#c0272d','#ffffff']],
+    [['ネットカフェ','#1c4a9e','#ffffff']],
+    [['サツドラ','#ffffff','#1d7a3a']],
+    [['7-ELEVEN','#ffffff','#e8762a']]],
+    [[0.02,0.17,'マルハン','#ffffff','#d22630',0.05,0.42],
+     [0.02,0.17,'Fighters','#1c2a5e','#ffffff',0.44,0.68],
+     [0.02,0.17,'酒食P','#f2c230','#222222',0.70,0.87]]),0x8a97a5);
+  spill(b2,0,-16.5,20,5);
+  // No.1: west face to Ekimae-dori - big lit screen, Kaikatsu CLUB,
+  // MOULIN ROUGE, Ajikou on 1-2F. (West texture is the faceBox W face.)
+  var b1=BLD({cx:147,cz:430.2,w:27.2,d:23.3,h:36.9,rot:0.1913});
+  var screenTex=canvasTex(640,1024,function(g,W,H){
+   g.fillStyle='#4c554e';g.fillRect(0,0,W,H);
+   var gr=g.createLinearGradient(0,0,W,H*0.45);
+   gr.addColorStop(0,'#18c8e8');gr.addColorStop(0.55,'#2a6ae0');gr.addColorStop(1,'#e83a9a');
+   g.fillStyle=gr;g.fillRect(W*0.06,H*0.04,W*0.88,H*0.34);
+   g.fillStyle='rgba(255,255,255,0.85)';
+   g.beginPath();g.arc(W*0.72,H*0.16,52,0,6.29);g.fill();
+   g.fillStyle='rgba(255,255,255,0.35)';
+   for(var i=0;i<4;i++)g.fillRect(W*0.12,H*0.24+i*30,W*0.5,13);
+   [['快活CLUB すすきの店','#26221f','#ffffff',0.44],
+    ['MOULIN ROUGE','#a81f24','#ffffff',0.58],
+    ['NIKKA BAR','#14161a','#e8c87a',0.72],
+    ['あじこう','#f4f1e8','#222222',0.87]].forEach(function(r){
+    g.fillStyle=r[1];g.fillRect(W*0.05,H*r[3],W*0.9,H*0.105);
+    g.fillStyle=r[2];g.textAlign='center';g.textBaseline='middle';
+    g.font='800 '+Math.min(H*0.062,W*0.9/Math.max(4,r[0].length)*1.55)+'px sans-serif';
+    g.fillText(r[0],W/2,H*r[3]+H*0.052,W*0.86);});});
+  faceBox(b1.w,b1.h,b1.d,b1.cx,b1.h/2,b1.cz,
+   winWall('#5d625a'),screenTex,winWall('#4c554e'),winWall('#565e52'),0x8a97a5);
+  spill(b1,-16.5,0,5,23,0xbfe0ff);
  })();
  // --- large commercial facilities reachable from the underground ---
  // Direct connections confirmed on official pages: PARCO (Odori Sta.),
@@ -8405,35 +8508,36 @@ wallText(BLD({cx:90,cz:-842,w:96,d:92,h:42}),'S',32,16,20,3.6,'快活CLUB 札幌
  // Police Station) official list; positions from OSM. Red lamp + sign.
  (function koban(){
   var KOBAN=[
-   [162,393,'薄野交番','SUSUKINO KOBAN'],
+   [167.1,391.9,'薄野交番','SUSUKINO KOBAN',7.2,8.3],
    [346,-255,'大通交番','ODORI KOBAN'],
    [-173,-863,'札幌駅前交番','SAPPORO EKIMAE KOBAN'],
    [-307,343,'南三条交番','MINAMI-SANJO KOBAN']];
   KOBAN.forEach(function(k){
-   var x=k[0],z=k[1];
-   var tex=facadeTex(16,8,'#e8ecf0','rgba(40,58,84,0.95)',4,2,0.55);
+   var x=k[0],z=k[1],kw=k[4]||16,kd=k[5]||12;
+   var tex=facadeTex(kw,8,'#e8ecf0','rgba(40,58,84,0.95)',4,2,0.55);
    // Drawn with normal depth testing: with depthTest off the koban
    // showed through the TV tower (and every other building) from far
    // away. The data building under each koban is hidden by
    // handDropPlateau instead.
-   texBox(16,8.5,12,x,4.25,z,tex,0x2c3a4a);
-   lmBoxMesh(16.5,1.1,12.5,x,9.1,z,0x2c3a4a,0.97); // roof
-   lmBox(16.5,0.7,12.5,x,9.9,z,0xdfe7ef,0.9);           // snow
+   texBox(kw,8.5,kd,x,4.25,z,tex,0x2c3a4a);
+   lmBoxMesh(kw+0.5,1.1,kd+0.5,x,9.1,z,0x2c3a4a,0.97); // roof
+   lmBox(kw+0.5,0.7,kd+0.5,x,9.9,z,0xdfe7ef,0.9);           // snow
    // glass front + entrance light (south face)
-   var glass=new THREE.Mesh(new THREE.PlaneGeometry(12,5.5),
+   var glass=new THREE.Mesh(new THREE.PlaneGeometry(kw-4,5.5),
     new THREE.MeshBasicMaterial({color:0xffe2b0,transparent:true,opacity:0.85,depthWrite:false}));
-   var kS=gridP(x,z,0,6.15),kN=gridP(x,z,0,-6.15),kT=gridP(x,z,0,4);
+   var kS=gridP(x,z,0,kd/2+0.15),kN=gridP(x,z,0,-kd/2-0.15),kT=gridP(x,z,0,4);
    glass.position.set(kS[0],3.2,kS[1]);glass.rotation.y=0.184;glass.renderOrder=9;scene.add(glass);
    // sign band: 交番 / POLICE, both faces
-   signPlane(L3('交番','POLICE'),15,3.4,kS[0],7.6,kS[1],0.184,'#123a6e','#ffffff');
-   signPlane(L3('交番','POLICE'),15,3.4,kN[0],7.6,kN[1],Math.PI+0.184,'#123a6e','#ffffff');
-   signPlane(L3(k[2],k[3]),16,3.2,kT[0],11.6,kT[1],0.184,'#ffffff','#123a6e');
+   signPlane(L3('交番','POLICE'),kw-1,3.4,kS[0],7.6,kS[1],0.184,'#123a6e','#ffffff');
+   signPlane(L3('交番','POLICE'),kw-1,3.4,kN[0],7.6,kN[1],Math.PI+0.184,'#123a6e','#ffffff');
+   signPlane(L3(k[2],k[3]),kw,3.2,kT[0],11.6,kT[1],0.184,'#ffffff','#123a6e');
    // red lamp on a pole at the corner, with glow
-   lmBox(0.5,11,0.5,x+9.5,5.5,z+7,0x3a444e,0.95);
-   var lamp=new THREE.Mesh(new THREE.SphereGeometry(1.7,14,10),
+   var lampX=x+(kw<10?kw/2-1:kw/2+1.5),lampZ=z+(kw<10?kd/2-1:kd/2+1);
+   lmBox(0.5,11,0.5,lampX,5.5,lampZ,0x3a444e,0.95);
+   var lamp=new THREE.Mesh(new THREE.SphereGeometry(kw<10?1.0:1.7,14,10),
     new THREE.MeshBasicMaterial({color:0xff2a22,transparent:true,opacity:0.98,depthWrite:false}));
-   lamp.position.set(x+9.5,11.6,z+7);lamp.renderOrder=10;scene.add(lamp);
-   var glow=new THREE.Mesh(new THREE.SphereGeometry(3.6,14,10),
+   lamp.position.set(lampX,11.6,lampZ);lamp.renderOrder=10;scene.add(lamp);
+   var glow=new THREE.Mesh(new THREE.SphereGeometry(kw<10?1.8:3.6,14,10),
     new THREE.MeshBasicMaterial({color:0xff5040,transparent:true,opacity:0.28,
      blending:THREE.AdditiveBlending,depthWrite:false}));
    glow.position.copy(lamp.position);glow.renderOrder=10;scene.add(glow);});
