@@ -2331,6 +2331,7 @@ function buildingAt(x,z){var m=0;
  if(Math.abs(lz-ODORI_LZ)<ODORI_D/2)for(var ob=0;ob<12;ob++)if(Math.abs(lx-ODORI_BLK[ob][0])<ODORI_BLK[ob][1]/2){m=Math.max(m,2);break;}
  return m;}
 window.__UG_BAT=function(x,z){return [buildingAt(x,z),!!prGrid,!!colGrid];}; // for headless checks
+window.__UG_CAMX=function(){return{zoomAt:zoomAt,orbitCamPos:orbitCamPos,buildingH:buildingH,resolve:resolveCameraCollision,camera:camera,target:target,orbit:orbit,setDist:function(d){targetDist=d;orbit.dist=d;}};}; // tools/check_camera.js
 function buildingH(x,z){
  if(!colGrid)return 0;
  var gx=Math.floor((x-COL_X0)/COL_CELL),gz=Math.floor((z-COL_Z0)/COL_CELL),m=0;
@@ -2339,7 +2340,7 @@ function buildingH(x,z){
   if(ix>=0&&ix<COL_W&&iz>=0&&iz<COL_H){
    var v=colGrid[iz*COL_W+ix];if(v>m)m=v;}}
  return m;}
-var camColDist=null,camOverrideActive=false;
+var camColDist=null,camOverrideActive=false,camLift=0;
 function resolveCameraCollision(dt){
  if(camOverrideActive){camColDist=null;return;}
  // The tour's opening glide and the walk are choreographed: the walk
@@ -2369,6 +2370,17 @@ function resolveCameraCollision(dt){
  // Arrival framing looks at the facade from the street and the
  // overview rises over the roofs: pull-in would drag the camera
  // into the hotel, so those phases use the roof lift only.
+ // Free operation (no tour): never pull the camera along the sight line.
+ // That snapped the camera in and out every frame while pinching
+ // (2026-12-16 アニキ「近づいたら飛ぶ」). Only lift it smoothly over the
+ // roof under it.
+ if(!tour){camColDist=null;
+  var rhF=buildingH(camera.position.x,camera.position.z),
+      needF=rhF>0?Math.max(0,rhF+4-camera.position.y):0;
+  camLift+=(needF-camLift)*Math.min(1,dt*(needF>camLift?9:2.5));
+  if(camLift>0.01)camera.position.y+=camLift;
+  return;}
+ camLift=0;
  if(tour&&(tour.phase==='arrival'||tour.phase==='overview')){
   var rh0=buildingH(camera.position.x,camera.position.z);
   if(rh0>0&&camera.position.y<rh0+1.2)camera.position.y=rh0+6;
@@ -3008,7 +3020,9 @@ fetch('/sky/city2.json').then(function(r){return r.json();}).then(function(city)
  lampGeo.setAttribute('position',new THREE.Float32BufferAttribute(lampPos,3));
  var lamps=new THREE.Points(lampGeo,new THREE.PointsMaterial({color:0xffc98a,size:3.2,
   transparent:true,opacity:0.85,depthWrite:false,blending:THREE.AdditiveBlending}));
- lamps.renderOrder=4;scene.add(lamps);
+ // Not added (2026-12-16, アニキ「黄色の点々が宙に浮いてる」): square points
+ // floated over the roads and grew into big squares when zoomed in.
+ lamps.renderOrder=4;
  // moving car lights removed 2026-12-16 (アニキ 「いらないぞ」「本番も外して」: lighter, buildings first)
  var NC=0,carPos=new Float32Array(NC*3),carCol=new Float32Array(NC*3);
  for(var ci=0;ci<NC;ci++){
@@ -3033,7 +3047,7 @@ var snowGeo=new THREE.BufferGeometry();
 snowGeo.setAttribute('position',new THREE.BufferAttribute(snowPos,3));
 var snowMat=new THREE.PointsMaterial({color:0xffffff,size:2.2,
  transparent:true,opacity:0.75,depthWrite:false});
-scene.add(new THREE.Points(snowGeo,snowMat));
+var snowPts=new THREE.Points(snowGeo,snowMat);snowPts.userData.pointsOk='falling snow';scene.add(snowPts);
 
 // ---------- station landmarks (readable even in the overview) ----------
 var signTexCache={};
@@ -8133,7 +8147,7 @@ wallText(BLD({cx:90,cz:-842,w:96,d:92,h:42}),'S',32,16,20,3.6,'快活CLUB 札幌
   var pts=new THREE.Points(geo,new THREE.PointsMaterial({size:size||4.5,
    map:wiPoints.tex,sizeAttenuation:true,vertexColors:true,transparent:true,
    opacity:0.8,blending:THREE.AdditiveBlending,depthWrite:false}));
-  pts.renderOrder=11;pts.frustumCulled=false;
+  pts.renderOrder=11;pts.frustumCulled=false;pts.userData.pointsOk='illumination bulbs on their trees/frames';
   TREE_MESHES.push(pts); // illumination tree glow: hide in cutaway (v154)
   (parent||scene).add(pts);return pts;}
  function wiRnd(seed){var v=Math.sin(seed*127.1)*43758.5453;return v-Math.floor(v);}
@@ -8222,7 +8236,7 @@ wallText(BLD({cx:90,cz:-842,w:96,d:92,h:42}),'S',32,16,20,3.6,'快活CLUB 札幌
    var leds=new THREE.Points(geo,new THREE.PointsMaterial({color:0x7a4dff,size:1.15,
     sizeAttenuation:true,transparent:true,opacity:0.85,
     blending:THREE.AdditiveBlending,depthWrite:false}));
-   leds.renderOrder=8;g.add(leds);
+   leds.renderOrder=8;leds.userData.pointsOk='LEDs wrapped on the ginkgo branches';g.add(leds);
    var glowMat=new THREE.MeshBasicMaterial({color:0xffb84a,transparent:true,opacity:0.30,
     blending:THREE.AdditiveBlending,depthWrite:false});
    for(var lx=-2;lx<=78;lx+=20){[-13,13].forEach(function(lz){
@@ -12812,15 +12826,37 @@ function zoomAt(factor,sx,sy){
  var oldDist=targetDist;
  var newDist=Math.max(55,Math.min(2100,oldDist*factor));
  if(newDist===oldDist)return;
- var s=metresPerPixel(),sa=Math.sin(orbit.az),ca=Math.cos(orbit.az);
- var ox=(sx-innerWidth/2)*s, oy=(sy-innerHeight/2)*s/Math.max(0.35,Math.sin(orbit.pol));
- var gx=target.x+ox*ca+oy*sa, gz=target.z-ox*sa+oy*ca; // ground point under fingers
- var k=newDist/oldDist;
+ // Ground point under the fingers: a real ray to the ground. The old
+ // flat-screen estimate put fingers near the top of a low view hundreds
+ // of metres away, and the map flew there in one pinch (2026-12-16).
+ var g=zoomGroundPoint(sx,sy),gx=g[0],gz=g[1];
+ var k=newDist/oldDist,ot={x:target.x,z:target.z},od=orbit.dist;
  target.x=gx-(gx-target.x)*k;
  target.z=gz-(gz-target.z)*k;
  targetDist=newDist;
  orbit.dist=newDist; // 1:1 with the fingers, no smoothing lag
- clampOrbit();}
+ clampOrbit();
+ // Zooming in stops at the roofs instead of putting the camera inside
+ // a building (it then jumped up out of it).
+ if(factor<1&&!SURVEY){var cp=orbitCamPos();
+  var rh=buildingH(cp[0],cp[2]);
+  if(rh>0&&cp[1]<rh+4){target.x=ot.x;target.z=ot.z;targetDist=oldDist;orbit.dist=od;clampOrbit();}}}
+function orbitCamPos(){var sp=Math.sin(orbit.pol);
+ return [target.x+orbit.dist*sp*Math.sin(orbit.az),target.y+orbit.dist*Math.cos(orbit.pol),
+  target.z+orbit.dist*sp*Math.cos(orbit.az)];}
+var zoomRay=null;
+function zoomGroundPoint(sx,sy){
+ var cp=orbitCamPos();
+ camera.position.set(cp[0],cp[1],cp[2]);camera.lookAt(target.x,target.y,target.z);
+ camera.updateMatrixWorld();
+ if(!zoomRay)zoomRay=new THREE.Raycaster();
+ zoomRay.setFromCamera(new THREE.Vector2(sx/innerWidth*2-1,-(sy/innerHeight)*2+1),camera);
+ var o=zoomRay.ray.origin,d=zoomRay.ray.direction,cap=1.5*orbit.dist;
+ var t=d.y<-0.02?-o.y/d.y:1e9,gx=o.x+d.x*t,gz=o.z+d.z*t;
+ var vx=gx-target.x,vz=gz-target.z,len=Math.hypot(vx,vz);
+ if(!(len<=cap)){var f=cap/Math.max(len,1e-6);if(!isFinite(len)){vx=d.x;vz=d.z;f=cap/Math.max(Math.hypot(vx,vz),1e-6);}
+  gx=target.x+vx*f;gz=target.z+vz*f;}
+ return [gx,gz];}
 var el=renderer.domElement;
 // The canvas itself must refuse browser gestures: with the default
 // touch-action the phone browser steals pinch/drag for page zoom
@@ -14125,12 +14161,13 @@ var fxWinMat,fxSnow;
   pos[i*3+1]=6+fxR()*70;}
  var g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(pos,3));
  fxWinMat=new THREE.PointsMaterial({color:0xffd98a,size:3.2,transparent:true,opacity:0});
- fxGroups.night.add(new THREE.Points(g,fxWinMat));
+ // Not added (2026-12-16): random points, not on any wall, floated over
+ // roads and roofs. Building facades carry their own lit windows.
  var SN=900,sp=new Float32Array(SN*3);
  for(var j=0;j<SN;j++){sp[j*3]=-400+fxR()*1000;sp[j*3+1]=fxR()*220;sp[j*3+2]=-1100+fxR()*1700;}
  var sg=new THREE.BufferGeometry();sg.setAttribute('position',new THREE.BufferAttribute(sp,3));
  fxSnow=new THREE.Points(sg,new THREE.PointsMaterial({color:0xffffff,size:2.4,transparent:true,opacity:0.85}));
- fxGroups.night.add(fxSnow);})();
+ fxSnow.userData.pointsOk='falling snow';fxGroups.night.add(fxSnow);})();
 // 3 window rows + colour signs (place names only, no shop names/logos).
 // Attached to registry buildings with BLD/bFace so they sit on the wall,
 // turned like the building (check_attach: no floating/turned pieces).
@@ -14174,7 +14211,7 @@ false&&(function(){
   else{pos[j*3]=-350+fxR()*800;pos[j*3+2]=-180+(fxR()<0.5?-1:1)*34;}pos[j*3+1]=1;}
  var g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(pos,3));
  fxPeople=new THREE.Points(g,new THREE.PointsMaterial({color:0x33404f,size:2.6}));
- fxGroups.life.add(fxPeople);})();
+ fxPeople.userData.pointsOk='people on the pavement (y=1)';fxGroups.life.add(fxPeople);})();
 // 5 cut-away ground slab + underground/subway bands on the south face
 (function(){
  var slab=new THREE.Mesh(new THREE.BoxGeometry(760,26,1620),
