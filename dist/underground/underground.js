@@ -802,6 +802,11 @@ EXITS.forEach(function(ex){var r=ugRemap(ex[0],ex[1]);ex[0]=r[0];ex[1]=r[1];});
 EXITS=EXITS.filter(function(ex){return !/^SP/.test(ex[2]);}).concat([
  [233,-764.5,'SP13','p13'],[313,-729.5,'SP24','toho'],[370,-719.5,'SP21','toho'],
  [370,-639.5,'SP22','toho22'],[370,-789.5,'SP23','toho'],
+ // Namboku concourse exits drawn from the official station map (STN_EXITS:
+ // 6/8/10 west wall, 9 east wall). They were drawn but not in this list, so
+ // a hotel naming exit 10 (Solaria) surfaced elsewhere (2026-12-16).
+ // Point = foot of the stairs just outside the wall (half width 15 m).
+ [84,-819.7,'SP6','sapporoSta'],[84,-796,'SP8','sapporoSta'],[116,-745,'SP9','sapporoSta'],[84,-741.6,'SP10','sapporoSta'],
  // Bus Center-mae exits by address block: north side = Odori-higashi,
  // south side = Minami 1 Higashi (local x = 100 + metres east of Ekimae-dori)
  [570,-133.5,'BC1','bcW'],[620,-153.5,'BC2','bcW'],[690,-133.5,'BC3','bcW'],[800,-133.5,'BC4','bcSta'],
@@ -1587,10 +1592,12 @@ turnArrowEl.style.cssText='position:absolute;left:50%;top:42%;transform:translat
  'font-size:112px;line-height:1;font-weight:700;color:#e8c87a;opacity:0;display:none;'+
  'pointer-events:none;text-shadow:0 2px 0 #14202e,0 -2px 0 #14202e,2px 0 0 #14202e,-2px 0 0 #14202e,0 6px 22px rgba(0,0,0,.55)';
 document.getElementById('scene').appendChild(turnArrowEl);
+if(UGR&&UGR.turnArrowStyle)UGR.turnArrowStyle(turnArrowEl); // trial: thick red arrow
 var TURN_GLYPH={left:'\u2190',right:'\u2192',down:'\u2193',up:'\u2191'};
 function showTurnArrow(dir,op){
  if(op<=0.01){turnArrowEl.style.display='none';return;}
- turnArrowEl.textContent=TURN_GLYPH[dir]||'';
+ if(UGR&&UGR.turnArrowSet)UGR.turnArrowSet(turnArrowEl,dir);
+ else turnArrowEl.textContent=TURN_GLYPH[dir]||'';
  turnArrowEl.style.display='block';
  turnArrowEl.style.opacity=String(Math.min(1,op));}
 var hemi=new THREE.HemisphereLight(0xbdd0ee,0x2c3448,1.05);scene.add(hemi);
@@ -1747,13 +1754,33 @@ function osmPolygon(pts,color,op,y,order){
  var m=new THREE.Mesh(new THREE.ShapeGeometry(sh),
   new THREE.MeshLambertMaterial({color:color,transparent:true,opacity:op,depthWrite:false}));
  m.rotation.x=-Math.PI/2;m.position.y=y;m.renderOrder=order||3;scene.add(m);SURFACE_HIDE.push(m);return m;}
+// Odori Park blocks, taken from the map: each block runs between the
+// city2 roads that cross the park (local x of the crossing, minus half
+// the road width), and the park lies between the north and south side
+// roads (local z -36 to +31). The old formula (W1 at 299, every 129m,
+// 108m long, centred on z 0) sat about 36m east, so every lawn ran
+// across a cross street. W8 and W9 have no cross road in the map data,
+// so that span is split in half. [local x centre, length]
+var ODORI_BLK=[[335.2,112.1],[202.4,115.4],[77.5,103],[-61.9,106.6],[-185.3,115.4],
+ [-316.2,115.1],[-443.8,115.4],[-577.7,121],[-698.7,121],[-829.4,109],[-969.5,95.4],[-1089.5,113.3]];
+var ODORI_LZ=-2.4,ODORI_D=67;
+// what else stands inside the park blocks (world x, z, half sizes along
+// the grid): the TV Tower on the east part of W1 and the Odori koban.
+// Park trees, lamps, hedges and the winter market keep off them.
+var ODORI_KEEP=[[358,-230,25,23],[346,-255,10,8]].map(function(o){
+ var oz=o[1]+164.5;return [o[0]*Math.cos(0.184)-oz*Math.sin(0.184),
+  o[0]*Math.sin(0.184)+oz*Math.cos(0.184)-ODORI_LZ,o[2],o[3]];});
+function odoriFree(lx,lz,pad){pad=pad||0;
+ for(var i=0;i<ODORI_KEEP.length;i++){var k=ODORI_KEEP[i];
+  if(Math.abs(lx-k[0])<k[2]+pad&&Math.abs(lz-k[1])<k[3]+pad)return false;}
+ return true;}
 // Odori Park: W1-W12, about 1.5km, 68m wide, 12 blocks (official).
 // W1 TV Tower, W3 fountain (24.2m pond), W12 rose garden + canal.
 // Local x: W1 centre 299, blocks every 129m westward; group tilted
 // -10.54deg like the street grid.
 (function(){
  osmPolygon([[-1260,32],[-1247,99],[-1142,77],[-991,50],[125,-159],[153,-169],[178,-171],[183,-178],[219,-184],[220,-180],[256,-187],[285,-188],[336,-196],[347,-201],[384,-208],[388,-214],[378,-267],[330,-258],[329,-260],[275,-250],[245,-242],[221,-237],[217,-229],[177,-222],[176,-229],[-866,-41],[-1260,32]],0x9db8a4,0.55,0.45,3); // OSM way 64733385 outline
- var g=new THREE.Group();g.position.set(0,0,-164.5);g.rotation.y=0.184; // park centre line z=-164.6-0.186x (road data)
+ var g=new THREE.Group();g.position.set(ODORI_LZ*Math.sin(0.184),0,-164.5+ODORI_LZ*Math.cos(0.184));g.rotation.y=0.184; // park centre line z=-164.6-0.186x (road data)
  var lawnMat=new THREE.MeshLambertMaterial({color:0xa9c2ae,transparent:true,opacity:0.88,depthWrite:false});
  var snowMat=new THREE.MeshBasicMaterial({color:0xeef3f8,transparent:true,opacity:0.9,depthWrite:false});
  var pathMat=new THREE.MeshBasicMaterial({color:0xd8c9a8,transparent:true,opacity:0.9,depthWrite:false});
@@ -1765,23 +1792,25 @@ function osmPolygon(pts,color,op,y,order){
   batchAdd('box',mat,order||3,gm,x,y,z,w,h,d);}
  var roseMat=new THREE.MeshLambertMaterial({color:0xc8d8c8,transparent:true,opacity:0.95,depthWrite:false});
  for(var b=0;b<12;b++){
-  var cx=299-b*129;
-  box(108,1.6,68,cx,0.8,0,lawnMat);                    // lawn block
-  box(108,0.5,68,cx,1.85,0,snowMat);                   // snow cover
-  box(108,0.7,9,cx,2.0,0,pathMat,4);                   // central path E-W
-  box(9,0.7,68,cx,2.0,0,pathMat,4);                    // cross path N-S
-  box(108,0.6,4,cx,1.95,-30,pathMat,4);                // edge paths
-  box(108,0.6,4,cx,1.95,30,pathMat,4);
+  var cx=ODORI_BLK[b][0],bl=ODORI_BLK[b][1];
+  box(bl,1.6,ODORI_D,cx,0.8,0,lawnMat);                // lawn block
+  box(bl,0.5,ODORI_D,cx,1.85,0,snowMat);               // snow cover
+  box(bl,0.7,9,cx,2.0,0,pathMat,4);                    // central path E-W
+  box(9,0.7,ODORI_D,cx,2.0,0,pathMat,4);               // cross path N-S
+  box(bl,0.6,4,cx,1.95,-30,pathMat,4);                 // edge paths
+  box(bl,0.6,4,cx,1.95,30,pathMat,4);
   // tree rows along both edges + inner rows
-  for(var tx=-48;tx<=48;tx+=16){[-26,26].forEach(function(tz){
-   winterTree(g,cx+tx,tz,15+((tx+48)/16%3)*2.5,cx+tx+tz,((tx/16+b)%4===0));});}
+  var thw=bl/2-7;   // 7 trees per edge row, kept 7m inside the block ends so crowns stay off the cross streets
+  for(var ti=0;ti<7;ti++){var tx=-thw+ti*thw/3;[-26,26].forEach(function(tz){
+   if(odoriFree(cx+tx,tz,4))winterTree(g,cx+tx,tz,15+(ti%3)*2.5,cx+tx+tz,((ti-3+b)%4===0));});}
   for(var tx2=-40;tx2<=40;tx2+=20){[-13,13].forEach(function(tz){
-   winterTree(g,cx+tx2,tz,12+((tx2+40)/20%2)*3,cx-tx2+tz,((tx2/20+b)%5===0));});}
+   if(odoriFree(cx+tx2,tz,4))winterTree(g,cx+tx2,tz,12+((tx2+40)/20%2)*3,cx-tx2+tz,((tx2/20+b)%5===0));});}
   // lamps + benches along central path
   for(var lx=-40;lx<=40;lx+=20){
-   box(0.6,9,0.6,cx+lx,4.5,-7,trunkMat,5);
-   batchAdd('sph86',lampMat,6,gm,cx+lx,9.6,-7,1.4,1.4,1.4);
-   box(6,1,2,cx+lx+10,2.6,7,trunkMat,5);}              // bench
+   if(odoriFree(cx+lx,-7,1)){
+    box(0.6,9,0.6,cx+lx,4.5,-7,trunkMat,5);
+    batchAdd('sph86',lampMat,6,gm,cx+lx,9.6,-7,1.4,1.4,1.4);}
+   if(odoriFree(cx+lx+10,7,2))box(6,1,2,cx+lx+10,2.6,7,trunkMat,5);}              // bench
   if(b===11){ // W12 rose garden + canal (82m x 2.1m, official)
    // sunken garden: canal on the east-west axis (82m x 2.1m official),
    // rose beds on both sides, frozen in winter
@@ -1805,7 +1834,7 @@ function osmPolygon(pts,color,op,y,order){
  var bronzeMat=new THREE.MeshLambertMaterial({color:0x4a5a50,transparent:true,opacity:0.97,depthWrite:false});
  var iceMat=new THREE.MeshBasicMaterial({color:0xcfe0ee,transparent:true,opacity:0.95,depthWrite:false});
  var hedgeMat=new THREE.MeshLambertMaterial({color:0x3d5c46,transparent:true,opacity:0.95,depthWrite:false});
- function cxOf(chome){return 299-(chome-1)*129;}
+ function cxOf(chome){return ODORI_BLK[chome-1][0];}
  function cyl(r,h,x,y,z,mat){batchAdd('trunk',mat,6,gm,x,y,z,r,h,r);}
  function statue(x,z,h,mat){
   box(4.5,2.2,4.5,x,3.1,z,stoneMat,6);
@@ -1822,12 +1851,14 @@ function osmPolygon(pts,color,op,y,order){
  // border flower beds + low hedges along both edges, every block
  for(var b2=0;b2<12;b2++){var bx=cxOf(b2+1);
   [-1,1].forEach(function(sd){
-   box(100,0.9,3.2,bx,2.35,sd*21.5,hedgeMat,5);
-   for(var fx2=-46;fx2<=46;fx2+=7.5)
+   // hedge in 10m pieces, left out where the tower or koban stands
+   for(var hp=-45;hp<=45;hp+=10)if(odoriFree(bx+hp,sd*21.5,6))
+    box(10,0.9,3.2,bx+hp,2.35,sd*21.5,hedgeMat,5);
+   for(var fx2=-46;fx2<=46;fx2+=7.5)if(odoriFree(bx+fx2,sd*21.5,2))
     batchAdd('ico',hedgeMat,5,gm,bx+fx2,3.0,sd*21.5,2.3,1.0,1.7);});
   // snow drifts piled along the paths, cleared centre
   for(var dx=-42;dx<=42;dx+=21)[-1,1].forEach(function(sd){
-   batchAdd('ico',snowMat,5,gm,bx+dx+((b2*7)%5),2.5,sd*8.5,7.5,1.5,2.6);});}
+   if(odoriFree(bx+dx,sd*8.5,4))batchAdd('ico',snowMat,5,gm,bx+dx+((b2*7)%5),2.5,sd*8.5,7.5,1.5,2.6);});}
  // W2: wall fountain (33m long, 1.8m high) + border beds
  box(33,1.8,1.6,cxOf(2),3.0,-12,stoneMat,6);
  box(33,0.5,3.4,cxOf(2),2.25,-9.5,iceMat,5);
@@ -1868,8 +1899,9 @@ function osmPolygon(pts,color,op,y,order){
  // Olympic symbol on the west lawn
  frozenFountain(cxOf(11)+14,7.5,true);
  [[-30,-22],[-30,22],[44,-22],[44,22]].forEach(function(off){
-  cyl(3.0,1.1,cxOf(11)+off[0]+14,2.5,off[1],stoneMat);
-  cyl(2.3,0.3,cxOf(11)+off[0]+14,3.1,off[1],iceMat);});
+  var fx=cxOf(11)+Math.max(-ODORI_BLK[10][1]/2+4,Math.min(ODORI_BLK[10][1]/2-4,off[0]+14)); // kept inside the block
+  cyl(3.0,1.1,fx,2.5,off[1],stoneMat);
+  cyl(2.3,0.3,fx,3.1,off[1],iceMat);});
  var maiX=cxOf(11)-34;
  cyl(0.55,23,maiX,13.5,-13,new THREE.MeshLambertMaterial({color:0x7a4a30,transparent:true,opacity:0.97,depthWrite:false}));
  for(var ml=0;ml<5;ml++){
@@ -2263,7 +2295,7 @@ function buildingAt(x,z){var m=0;
   if(cx>=0&&cx<COL_W&&cz>=0&&cz<COL_H)m=Math.max(m,colGrid[cz*COL_W+cx]);}
  // Odori Park: the raised lawn blocks (2 m with snow), as drawn below
  var oc=Math.cos(0.184),os=Math.sin(0.184),ox=x,oz=z+164.5,lx=ox*oc-oz*os,lz=ox*os+oz*oc;
- if(Math.abs(lz)<34)for(var ob=0;ob<12;ob++)if(Math.abs(lx-(299-ob*129))<54){m=Math.max(m,2);break;}
+ if(Math.abs(lz-ODORI_LZ)<ODORI_D/2)for(var ob=0;ob<12;ob++)if(Math.abs(lx-ODORI_BLK[ob][0])<ODORI_BLK[ob][1]/2){m=Math.max(m,2);break;}
  return m;}
 window.__UG_BAT=function(x,z){return [buildingAt(x,z),!!prGrid,!!colGrid];}; // for headless checks
 function buildingH(x,z){
@@ -5285,10 +5317,16 @@ wallText(BLD({cx:90,cz:-842,w:96,d:92,h:42}),'S',32,16,20,3.6,'快活CLUB 札幌
  // Park. Narrow water (about 8m) between stone banks, promenade,
  // willows and small bridges.
  (function kamokamoRiver(){
-  var pts=[[562,573],[563,569],[510,605],[473,686],[392,719],[356,782],
-   [301,864],[199,950],[162,1070],[167,1161],[184,1230],[149,1294],
-   [80,1312],[25,1368],[-20,1462],[-43,1553],[-19,1639],[10,1712],
-   [76,1763],[145,1811],[193,1884],[196,1962]];
+  // centre line taken from the OSM water areas of the Kamokamo River
+  // (city2 water, middle of each cross-section) down to Nakajima Park,
+  // then the OSM waterway line. The old hand line cut the corners and
+  // ran up to 28m off the real water.
+  var pts=[[562,573],[563,579],[556,589],[472,607],[467,611],[483,696],[474,703],[358,725],[350,740],
+   [365,823],[344,858],[338,861],[263,873],[200,934],[187,953],[176,974],[172,992],[176,1024],
+   [174,1049],[146,1105],[142,1128],[172,1168],[180,1193],[184,1230],[158,1284],[149,1294],[143,1298],
+   [135,1300],[110,1301],[67,1317],[57,1321],[48,1330],[36,1345],[25,1368],[8,1418],[-33,1483],
+   [-34,1489],[-43,1553],[-40,1574],[-19,1639],[10,1713],[50,1735],[67,1748],[76,1763],[87,1788],
+   [98,1795],[117,1797],[145,1811],[167,1829],[176,1841],[193,1884],[195,1898],[194,1943],[197,1962]];
   function strip(width,y,color,op,order){
    var m=ribbon(pts,width,y,new THREE.MeshBasicMaterial({color:color,
     transparent:true,opacity:op,depthWrite:false,side:THREE.DoubleSide}));
@@ -5297,8 +5335,17 @@ wallText(BLD({cx:90,cz:-842,w:96,d:92,h:42}),'S',32,16,20,3.6,'快活CLUB 札幌
   strip(13,0.58,0xb9c6d4,0.95,5);       // snowy promenade edges
   strip(8,0.82,0x1e4258,0.98,6);        // water, about 8m wide
   strip(3.5,0.98,0x356a86,0.9,6);       // lighter centre flow
-  // bridges where avenues / park paths cross (deck + pale rails)
-  [[473,686],[356,782],[199,950],[184,1230],[25,1368],[-43,1553],[145,1811]]
+  // bridges: every drivable road that crosses the line (city2 roads,
+  // crossing point, road angle, deck width = road width up to 18m)
+  [[553,590,1.762,18],[544,592,1.755,8],[473,643,0.179,7],[436,710,-1.388,16],
+   [352,735,0.162,11],[330,862,1.752,16],[210,924,-1.387,16],[175,1018,0.184,11],
+   [152,1142,0.178,18]].forEach(function(bp){
+    var ca=Math.cos(bp[2]),sa=Math.sin(bp[2]);
+    batchAdd('box',bMat(0x6a747e,0.97,true),7,null,bp[0],2.0,bp[1],24,1.3,bp[3],0,bp[2],0);
+    [-1,1].forEach(function(sd){var off=sd*(bp[3]/2-0.4);
+     batchAdd('box',bMat(0xd6dee6,0.95,true),7,null,bp[0]+sa*off,3.2,bp[1]+ca*off,24,0.9,0.7,0,bp[2],0);});});
+  // park path bridges in Nakajima Park (on the OSM line)
+  [[184,1230],[25,1368],[-43,1553],[145,1811]]
    .forEach(function(bp){
     lmBox(24,1.3,8,bp[0],2.0,bp[1],0x6a747e,0.97);
     [-3.6,3.6].forEach(function(off){
@@ -5306,16 +5353,13 @@ wallText(BLD({cx:90,cz:-842,w:96,d:92,h:42}),'S',32,16,20,3.6,'快活CLUB 札幌
       0xd6dee6,0.95);});});
   // willows / winter trees and lamps along the banks, sparse so the
   // water stays readable and phones stay light
-  for(var i=1;i<pts.length-1;i+=2){
-   var p=pts[i],q=pts[i+1],o=pts[i-1];
-   var dx=q[0]-o[0],dz=q[1]-o[1],ln=Math.hypot(dx,dz)||1;
-   var nx=-dz/ln,nz=dx/ln,sd=(i%4===1)?1:-1;
-   winterTree(scene,p[0]+nx*sd*10,p[1]+nz*sd*10,10+(i%3),p[0]+p[1],false);
-   if(i%4===1){
-    batchAdd('box',bMat(0x3a444e,0.97,true),6,null,
-     p[0]-nx*sd*8.5,3.4,p[1]-nz*sd*8.5,0.4,6.8,0.4);
-    batchAdd('sph86',bMat(0xffe2b0,0.95,false,true),8,null,
-     p[0]-nx*sd*8.5,7.2,p[1]-nz*sd*8.5,1.8,1.8,1.8);}}
+  // trees and lamps every ~90m along the line, on the bank side that is
+  // clear of city2 roads (worked out once from the map; a tree is left
+  // out where both banks are road)
+  [[463.6,601.6,11],[475.8,689.1,12],[350.7,718.2,10],[356.6,817.6,11],[257.1,864.9,12],[164,1048.3,11],[182,1168.7,12],[149.8,1278.2,10],[73.7,1324.5,11],[-1.1,1413.8,12],[-33,1552.9,10],[1.2,1717.8,11],[92.9,1780,12],[158.8,1834.7,10],[203.8,1940.8,11]].forEach(function(t){winterTree(scene,t[0],t[1],t[2],t[0]+t[1],false);});
+  [[479.2,611.6],[351.8,719.2],[268,879.9],[182.5,1049.6],[164.9,1288.9],[15.7,1421.6],[17.4,1708.9],[174,1824.2]].forEach(function(l){
+   batchAdd('box',bMat(0x3a444e,0.97,true),6,null,l[0],3.4,l[1],0.4,6.8,0.4);
+   batchAdd('sph86',bMat(0xffe2b0,0.95,false,true),8,null,l[0],7.2,l[1],1.8,1.8,1.8);});
  })();
  // --- Tourist facilities added 2026-12-11 (official addresses checked).
  // Most sit inside buildings already drawn, so only a sign / label is
@@ -8037,11 +8081,12 @@ wallText(BLD({cx:90,cz:-842,w:96,d:92,h:42}),'S',32,16,20,3.6,'快活CLUB 札幌
   // Odori Park W3-W5, in the park's own tilted frame (centre z -176,
   // blocks every 129m: W3 x 41, W4 x -88, W5 x -217)
   if(WI.odori){
-   var g=new THREE.Group();g.position.set(0,0,-164.5);g.rotation.y=0.184;
+   var g=new THREE.Group();g.position.set(ODORI_LZ*Math.sin(0.184),0,-164.5+ODORI_LZ*Math.cos(0.184));g.rotation.y=0.184;
+   var B3=ODORI_BLK[2][0],B4=ODORI_BLK[3][0],B5=ODORI_BLK[4][0]; // block centres from the map
    scene.add(g);
    var L=[];
    // tree rows of W3-W5 lit white/blue
-   [41,-88,-217].forEach(function(cx,bi){
+   [B3,B4,B5].forEach(function(cx,bi){
     for(var tx=-48;tx<=48;tx+=16){[-26,26].forEach(function(tz){
      wiTree(L,cx+tx,tz,15,WHITE,cx+tx+tz,70);});}
     for(var tx2=-40;tx2<=40;tx2+=20){[-13,13].forEach(function(tz){
@@ -8051,18 +8096,18 @@ wallText(BLD({cx:90,cz:-842,w:96,d:92,h:42}),'S',32,16,20,3.6,'快活CLUB 札幌
     var ang=k/28*Math.PI*2;
     for(var t=0;t<=1.001;t+=0.055){
      var r=3+27*t,y=2.5+30*Math.sin(Math.PI*Math.pow(t,0.85));
-     L.push([41+Math.cos(ang)*r,y,Math.sin(ang)*r*0.82,
+     L.push([B3+Math.cos(ang)*r,y,Math.sin(ang)*r*0.82,
       [0xffffff,0x9fdcff,0x54c8ff,0xffc8e8][k%4]]);}}
    for(var ring=0;ring<72;ring++){var ra=ring/72*Math.PI*2;
-    L.push([41+Math.cos(ra)*31,2.2,Math.sin(ra)*25.5,0x9fdcff]);}
+    L.push([B3+Math.cos(ra)*31,2.2,Math.sin(ra)*25.5,0x9fdcff]);}
    // W4 "Snow Fantasia": tunnel of light arches along the central path
-   for(var ax=-132;ax<=-44;ax+=8){
+   for(var ax=B4-44;ax<=B4+44;ax+=8){
     for(var s=0;s<=1.001;s+=0.06){
      var th=Math.PI*s;
      L.push([ax,1.5+Math.sin(th)*11.5,Math.cos(th)*11,
       (Math.round(ax/8)%3===0)?0xc89aff:0xffffff]);}}
    // snowflake stars over the tunnel
-   [-116,-88,-60].forEach(function(sx){
+   [B4-28,B4,B4+28].forEach(function(sx){
     for(var arm=0;arm<6;arm++){var aa=arm*Math.PI/3;
      for(var d=1;d<=4;d++)
       L.push([sx+Math.cos(aa)*d*1.6,16.5+Math.sin(aa)*d*1.6,0,0xdceeff]);}
@@ -8071,17 +8116,17 @@ wallText(BLD({cx:90,cz:-842,w:96,d:92,h:42}),'S',32,16,20,3.6,'快活CLUB 札幌
    for(var i=0;i<420;i++){
     var u=wiRnd(i*3.1),v=wiRnd(i*7.7),phi=u*Math.PI*2;
     var pol=Math.acos(1-v*0.92),rr=17;
-    L.push([-217+rr*Math.sin(pol)*Math.cos(phi),1.5+rr*Math.cos(pol),
+    L.push([B5+rr*Math.sin(pol)*Math.cos(phi),1.5+rr*Math.cos(pol),
      rr*Math.sin(pol)*Math.sin(phi)*0.85,
      [0xffffff,0xa8d4ff,0xffd76a,0xc89aff][i%4]]);}
    for(var b=0;b<26;b++){
     var ba=b/26*Math.PI*2;
-    wiTree(L,-217+Math.cos(ba)*24,Math.sin(ba)*19,4.5,COLOR,b*9.1,26);}
+    wiTree(L,B5+Math.cos(ba)*24,Math.sin(ba)*19,4.5,COLOR,b*9.1,26);}
    wiPoints(L,g,3.2);
    var dome=new THREE.Mesh(new THREE.SphereGeometry(17,24,12,0,Math.PI*2,0,Math.PI/2),
     new THREE.MeshBasicMaterial({color:0xa8d4ff,transparent:true,opacity:0.10,
      blending:THREE.AdditiveBlending,depthWrite:false,side:THREE.DoubleSide}));
-   dome.position.set(-217,1.5,0);dome.scale.z=0.85;dome.renderOrder=10;g.add(dome);
+   dome.position.set(B5,1.5,0);dome.scale.z=0.85;dome.renderOrder=10;g.add(dome);
    signPlane(L3('ホワイトイルミネーション 大通会場','WHITE ILLUMINATION ODORI'),
     62,7,41-0,40,-176-8,Math.PI+0.184,'#14233f','#dceeff');
   }
@@ -8165,9 +8210,11 @@ wallText(BLD({cx:90,cz:-842,w:96,d:92,h:42}),'S',32,16,20,3.6,'快活CLUB 札幌
  // W1 gold "Wish Birds" wings and the W2 gift object are drawn with
  // the market, smaller, so the blocks read as both venues at once.
  if(WI.odori)(function munichMarket(){
-  var g=new THREE.Group();g.position.set(0,0,-164.5);g.rotation.y=0.184;
+  var g=new THREE.Group();g.position.set(ODORI_LZ*Math.sin(0.184),0,-164.5+ODORI_LZ*Math.cos(0.184));g.rotation.y=0.184;
   scene.add(g);
-  var W1=299,W2=170,L=[];
+  // W1: the open west part of the block (the TV Tower stands on the
+  // east part), so the Lichterbogen sits at its middle; W2 block centre
+  var W1=ODORI_BLK[0][0]-ODORI_BLK[0][1]/2+30+29.4,W2=ODORI_BLK[1][0],L=[];
   function crown(x,y,z,rx,ry,rz,n,seed,colors){
    for(var i=0;i<n;i++){
     var a=wiRnd(seed+i*3)*6.283,f=wiRnd(seed+i*3+1),e=wiRnd(seed+i*3+2);
@@ -8201,14 +8248,8 @@ wallText(BLD({cx:90,cz:-842,w:96,d:92,h:42}),'S',32,16,20,3.6,'快活CLUB 札幌
     blending:THREE.AdditiveBlending,depthWrite:false}));
    l.renderOrder=12;g.add(l);}
   var GOLD=[0xffc95e,0xffe3ae],WARM=[0xffe3ae,0xffc95e,0xffffff];
-  // W1 Wish Birds: pair of gold wings + garland gate at the east end
-  [-1,1].forEach(function(sd){
-   for(var w=0;w<4;w++)
-    arch(W1+18+sd*(5+w*3.2),2.2,sd*2,14-w*2,10.5-w*1.5,0.34,0xffc95e,sd*0.5);
-   crown(W1+18+sd*8,7.5,sd*2,6.5,4.2,3.6,110,sd*7+1,GOLD);});
-  arch(W1+48,2.2,0,19,12.5,0.4,0xffc95e,Math.PI/2);
-  crown(W1+48,11.5,0,2.2,2.2,9.5,90,31,GOLD);
-  star(W1+18,15.8,0,3.0,0xffc95e);
+  // W1 Wish Birds (gold wings + garland gate at the east end) left out:
+  // the east end of the W1 block is the TV Tower's ground
   // wooden huts (Hutte): brown walls, steep roof with snow, warm
   // serving window and a red awning, facing the central path
   var hutWall=new THREE.MeshLambertMaterial({color:0x7a5233,
@@ -8251,19 +8292,19 @@ wallText(BLD({cx:90,cz:-842,w:96,d:92,h:42}),'S',32,16,20,3.6,'快活CLUB 札幌
   var gift=new THREE.Mesh(new THREE.BoxGeometry(11,8.5,11),
    new THREE.MeshBasicMaterial({color:0xdfe9f5,transparent:true,
     opacity:0.34,blending:THREE.AdditiveBlending,depthWrite:false}));
-  gift.position.set(W2-56,6.4,0);gift.renderOrder=10;g.add(gift);
+  gift.position.set(W2-50,6.4,0);gift.renderOrder=10;g.add(gift);
   [[11.4,8.9,1.3],[1.3,8.9,11.4]].forEach(function(s){
    var rib=new THREE.Mesh(new THREE.BoxGeometry(s[0],s[1],s[2]),
     new THREE.MeshBasicMaterial({color:0xe63a5e,transparent:true,
      opacity:0.72,depthWrite:false}));
-   rib.position.set(W2-56,6.4,0);rib.renderOrder=11;g.add(rib);});
+   rib.position.set(W2-50,6.4,0);rib.renderOrder=11;g.add(rib);});
   [-1,1].forEach(function(sd){
    var bow=new THREE.Mesh(new THREE.TorusGeometry(2.7,0.7,6,18),
     new THREE.MeshBasicMaterial({color:0xe63a5e,transparent:true,
      opacity:0.95,depthWrite:false}));
-   bow.position.set(W2-56+sd*2.9,12.4,0);bow.rotation.y=sd*0.7;
+   bow.position.set(W2-50+sd*2.9,12.4,0);bow.rotation.y=sd*0.7;
    bow.renderOrder=11;g.add(bow);});
-  crown(W2-56,7,0,7.5,4.5,7.5,150,77,[0xffffff,0xff9ad5]);
+  crown(W2-50,7,0,7.5,4.5,7.5,150,77,[0xffffff,0xff9ad5]);
   // W1 Lichterbogen: symbol tree + four wooden arches + hutte rows
   var tree=new THREE.Mesh(new THREE.ConeGeometry(6.5,19,12),
    new THREE.MeshLambertMaterial({color:0x2e5238,transparent:true,
@@ -8276,14 +8317,14 @@ wallText(BLD({cx:90,cz:-842,w:96,d:92,h:42}),'S',32,16,20,3.6,'快活CLUB 札幌
    arch(W1-30+Math.cos(aa)*13,2.2,Math.sin(aa)*13,
     11,9.5,0.55,0xa8763e,aa+Math.PI/2);}
   for(var hx2=-52;hx2<=8;hx2+=11){
-   if(Math.abs(hx2+30)>12){hut(W1+hx2,-19,0);hut(W1+hx2,19,Math.PI);}}
+   if(Math.abs(hx2+30)>12&&odoriFree(W1+hx2,-19,4)&&odoriFree(W1+hx2,19,4)){hut(W1+hx2,-19,0);hut(W1+hx2,19,Math.PI);}}
   // string lights over both market blocks + lit tree rows
   [W1,W2].forEach(function(cx){
-   for(var sx=-52;sx<=52;sx+=3){
+   for(var sx=-52;sx<=52;sx+=3){if(!odoriFree(cx+sx,0,2))continue;
     L.push([cx+sx,8.6-Math.abs(Math.sin(sx*0.24))*1.1,-13,0xffe3ae]);
     L.push([cx+sx,8.6-Math.abs(Math.cos(sx*0.24))*1.1,13,0xffe3ae]);}
    for(var tx=-48;tx<=48;tx+=16){[-26,26].forEach(function(tz){
-    wiTree(L,cx+tx,tz,15,WARM,cx+tx+tz,60);});}});
+    if(odoriFree(cx+tx,tz,4))wiTree(L,cx+tx,tz,15,WARM,cx+tx+tz,60);});}});
   wiPoints(L,g,2.8);
  })();
 
@@ -12555,6 +12596,7 @@ function updateLabels(){
 var HOME={x:100,z:-430,pol:1.00,dist:innerWidth<600?1180:1080};
 var target=new THREE.Vector3(HOME.x,0,HOME.z);
 var orbit={az:AZ0,pol:HOME.pol,dist:HOME.dist};
+var SURVEY=!!qp.get('survey');
 var targetDist=orbit.dist,vel={az:0,pol:0,x:0,z:0},pointers={},pinchDist=0,pinchMid=null,pinchAng=0;
 if(qp.get('az'))orbit.az=parseFloat(qp.get('az'));
 if(qp.get('pol'))orbit.pol=parseFloat(qp.get('pol'));
@@ -12562,6 +12604,7 @@ if(qp.get('dist')){orbit.dist=parseFloat(qp.get('dist'));targetDist=orbit.dist;}
 if(qp.get('tx'))target.x=parseFloat(qp.get('tx'));
 if(qp.get('tz'))target.z=parseFloat(qp.get('tz'));
 function clampOrbit(){
+ if(SURVEY){orbit.pol=Math.max(0.02,Math.min(1.3,orbit.pol));targetDist=Math.max(55,Math.min(4000,targetDist));return;} // ?survey=1: tools/survey_3d.js straight-down shots
  targetDist=Math.max(55,Math.min(2100,targetDist));
  // closer in, allow a lower, near eye-level angle; camera height stays
  // above ground (dist*cos(pol) >= ~8m at the closest range)
@@ -12706,6 +12749,12 @@ el.addEventListener('wheel',function(e){stopTourForControl();
  e.preventDefault();
  var wr=Math.exp(Math.max(-120,Math.min(120,e.deltaY))*0.0016);
  zoomAt(wr,e.clientX,e.clientY);clampOrbit();},{passive:false});
+// survey camera + projection for tools/survey_3d.js (block shots with red circles)
+window.__UG_CAM=function(o){if(o.tx!=null)target.x=o.tx;if(o.tz!=null)target.z=o.tz;target.y=0;
+ if(o.pol!=null)orbit.pol=o.pol;if(o.az!=null)orbit.az=o.az;if(o.dist!=null){orbit.dist=o.dist;targetDist=o.dist;}
+ vel.az=vel.pol=vel.x=vel.z=0;};
+window.__UG_PROJ=function(pts){camera.updateMatrixWorld();var v=new THREE.Vector3(),w=innerWidth,h=innerHeight;
+ return pts.map(function(p){v.set(p[0],p[1]||0,p[2]).project(camera);return [(v.x+1)/2*w,(1-v.y)/2*h,v.z>-1&&v.z<1];});};
 // state readout for headless control tests
 window.__UG_STATE=function(){return{
  tx:Math.round(target.x),ty:Math.round(target.y),tz:Math.round(target.z),

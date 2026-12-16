@@ -118,11 +118,8 @@
       { y: 0.02, h: 0.11, x: 0.52, w: 0.44, bg: '#d22630', fg: '#ffffff', text: 'すすきの無料案内所' }] },
     N: { wall: '#948e86', win: 'grid', floors: 7 }, S: { wall: '#948e86', win: 'grid', floors: 7 },
     W: { wall: '#948e86', win: 'grid', floors: 7 } } });
-  // 5 東本願寺札幌別院 (higashi-honganji-north-day/gate) 白壁+暗い屋根の色だけ
-  building({ cx: -332.3, cz: 968.8, w: 83.4, d: 46.3, h: 13.6, rot: 0.3948, faces: {
-    N: { wall: '#e3ded2', win: 'grid', floors: 2 },
-    S: { wall: '#d8d2c4', win: 'grid', floors: 2 }, E: { wall: '#d8d2c4', win: 'grid', floors: 2 },
-    W: { wall: '#d8d2c4', win: 'grid', floors: 2 } } });
+  // 5 東本願寺札幌別院: 外した (Claude 2026-12-16)。この位置 (-332,969) に PLATEAU/OSM の建物が無く、
+  //   83x46m の長方形がまわりの別の建物と重なっていた。実データの建物が見つかるまで空欄。
   // 6 ジャスマックプラザホテル (jasmac-north-day/night/entrance) 白・横窓・青文字
   building({ cx: 286.1, cz: 809.9, w: 42.9, d: 104.4, h: 40.7, rot: 0.1916, faces: {
     N: { wall: '#eef0f2', win: 'band', winC: '#7a8894', floors: 11, signs: [
@@ -164,12 +161,14 @@
     S: { wall: '#d5d9dc', win: 'deck', floors: 7 }, W: { wall: '#d5d9dc', win: 'deck', floors: 7 } } });
   // 11 ライラックビル 9F (b-ライラックビル-角-昼) 白パネル+小窓+黒ガラス下層+黄1F
   building({ cx: 16.9, cz: 512.7, w: 8.8, d: 15.2, h: 35.3, rot: 0.1793, faces: {
-    N: { wall: '#e6e8ea', win: 'grid', winC: '#4a545e', floors: 9, signs: [
+    // 看板の面: Museは北・東に置いたが、北と東は隣の建物に接していて見えない。道路に面するのは
+    //   西と南 (city2.json の道路と照合, Claude 2026-12-16)。角の写真なので西=正面、南=横に移した。
+    W: { wall: '#e6e8ea', win: 'grid', winC: '#4a545e', floors: 9, signs: [
       { y: 0.20, h: 0.10, bg: '#14161a', fg: '#ffffff', text: 'ライラックビル' },
       { y: 0.01, h: 0.09, bg: '#f2c230', fg: '#222222', text: 'ライラックビル' }] },
-    E: { wall: '#d8dce0', win: 'grid', winC: '#4a545e', floors: 9, signs: [
+    S: { wall: '#d8dce0', win: 'grid', winC: '#4a545e', floors: 9, signs: [
       { y: 0.01, h: 0.09, bg: '#f2c230', fg: '#222222', text: 'ライラックビル' }] },
-    S: { wall: '#ccd0d4', win: 'grid', floors: 9 }, W: { wall: '#ccd0d4', win: 'grid', floors: 9 } } });
+    N: { wall: '#ccd0d4', win: 'grid', floors: 9 }, E: { wall: '#ccd0d4', win: 'grid', floors: 9 } } });
   // 12 サンヨービル (b-サンヨービル-正面-夜) 正面下層のみ確認、上層は無地
   building({ cx: 61.1, cz: 547.6, w: 14.2, d: 22.6, h: 32, rot: 0.1826, faces: {
     N: { wall: '#8a7a72', win: 'grid', floors: 7, signs: [

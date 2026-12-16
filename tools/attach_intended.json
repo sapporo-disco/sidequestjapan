@@ -26,16 +26,28 @@
    "reason": "彫刻は建物ではない（Claude判定23:56）"
   },
   {
-   "key": "OVERHANG | (名前なし) | hut < munichMarket < landmarks | 120,-205",
+   "key": "OVERHANG | (名前なし) | hut < munichMarket < landmarks | 150,-210",
    "building": "ミュンヒェン小屋",
    "part": "庇",
-   "reason": "庇は小屋より張り出す（Claude判定23:56）"
+   "reason": "庇は小屋より張り出す（Claude判定23:56）／大通公園を地図の位置へ移したので位置を更新（Claude 2026-12-16）"
   },
   {
-   "key": "OVERHANG | (名前なし) | hut < munichMarket < landmarks | 240,-225",
+   "key": "OVERHANG | (名前なし) | hut < munichMarket < landmarks | 280,-235",
    "building": "ミュンヒェン小屋",
    "part": "庇",
-   "reason": "庇は小屋より張り出す（Claude判定23:56）"
+   "reason": "庇は小屋より張り出す（Claude判定23:56）／大通公園を地図の位置へ移したので位置を更新（Claude 2026-12-16）"
+  },
+  {
+   "key": "OVERHANG | 大通交番 | hut < munichMarket < landmarks | 320,-245",
+   "building": "ミュンヒェン小屋",
+   "part": "庇",
+   "reason": "庇は小屋より張り出す（Claude判定23:56）／大通公園を地図の位置へ移したので位置を更新（Claude 2026-12-16）"
+  },
+  {
+   "key": "OVERHANG | tvtower | hut < munichMarket < landmarks | 325,-210",
+   "building": "ミュンヒェン小屋",
+   "part": "庇",
+   "reason": "庇は小屋より張り出す（Claude判定23:56）／大通公園を地図の位置へ移したので位置を更新（Claude 2026-12-16）"
   },
   {
    "key": "OVERHANG | (名前なし) | lmBox < daibiruSite < landmarks | -15,95",
@@ -146,16 +158,16 @@
    "reason": "アーケード屋根を隣のホテルで測っている（Claude判定16:58）"
   },
   {
-   "key": "OVERHANG | (名前なし) | box < ? < ? | -340,-100",
+   "key": "OVERHANG | (名前なし) | box < ? < ? | -310,-110",
    "building": "大通公園西6丁目",
    "part": "客席段",
-   "reason": "わざと／検査の測り違い（Claude判定16:58）"
+   "reason": "わざと／検査の測り違い（Claude判定16:58）／大通公園を地図の位置へ移したので位置を更新（Claude 2026-12-16）"
   },
   {
-   "key": "OVERHANG | (名前なし) | box < ? < ? | -390,-90",
+   "key": "OVERHANG | (名前なし) | box < ? < ? | -360,-100",
    "building": "大通公園西6丁目",
    "part": "舞台の背壁",
-   "reason": "舞台より少し長い形（Claude判定16:58）"
+   "reason": "舞台より少し長い形（Claude判定16:58）／大通公園を地図の位置へ移したので位置を更新（Claude 2026-12-16）"
   },
   {
    "key": "OVERHANG | AOAO SAPPORO | ? < signPlane < ? | 175,170",
