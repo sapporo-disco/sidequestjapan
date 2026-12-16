@@ -1,27 +1,27 @@
 [
 {
-"name": "h5-night-0.95-before.png",
-"url": "/ja/underground-real/?from=sapporo&to=hokke&fxTime=19&xs=0.95&ptsfix=0",
+"name": "tv-clock2-s.png",
+"url": "/ja/underground/?fxTime=13&pol=1.1&dist=230&tx=358&tz=-230&az=0.184",
 "waitMs": 16000
 },
 {
-"name": "h5-night-0.95-after.png",
-"url": "/ja/underground-real/?from=sapporo&to=hokke&fxTime=19&xs=0.95",
+"name": "tv-clock2-n.png",
+"url": "/ja/underground/?fxTime=13&pol=1.1&dist=230&tx=358&tz=-230&az=3.33",
 "waitMs": 16000
 },
 {
-"name": "h5-night-1-after.png",
-"url": "/ja/underground-real/?from=sapporo&to=hokke&fxTime=19&xs=1",
+"name": "donki-a.png",
+"url": "/ja/underground/?fxTime=13&pol=0.95&dist=230&tx=151&tz=463&az=0.184",
 "waitMs": 16000
 },
 {
-"name": "tv-clock-s.png",
-"url": "/ja/underground/?fxTime=13&pol=1.35&dist=160&tx=360&tz=-230&az=0.184",
+"name": "donki-b.png",
+"url": "/ja/underground/?fxTime=13&pol=0.95&dist=230&tx=151&tz=463&az=-1.39",
 "waitMs": 16000
 },
 {
-"name": "tv-clock-n.png",
-"url": "/ja/underground/?fxTime=13&pol=1.35&dist=160&tx=360&tz=-230&az=3.33",
+"name": "donki-top.png",
+"url": "/ja/underground/?fxTime=13&pol=0.25&dist=330&tx=170&tz=430&az=0.184",
 "waitMs": 16000
 }
 ]

@@ -830,7 +830,7 @@ var FACILITY_LABELS=[ // [x,y,z,text] shown only when zoomed in; real positions
  [94,44,27,'PARCO'],[83,50,-44,'三越'],[245,52,-74,'丸井今井'],
  [122,120,144,'moyuk SAPPORO'],[-40,22,213,'狸小路商店街'],
  [132,26,-394,'時計台'],[46,46,-991,'ステラプレイス'],[-215,58,-961,'大丸'],[25,88,425,'COCONO SUSUKINO'],
- [34,46,236,'MEGAドン・キホーテ狸小路本店'],[190,46,470,'ドン・キホーテすすきの店'],
+ [34,46,236,'MEGAドン・キホーテ狸小路本店'],[151,40,463,'ドン・キホーテすすきの店'],
  [-327,42,-546,'赤れんが庁舎'],[-419,62,-586,'北海道庁'],[41,14,-172,'大通公園 噴水'],[423,16,-176,'創成川公園'],[-1071,16,-380,'大通公園西12丁目 バラ園'],
  [162,10,393,'薄野交番'],[346,10,-255,'大通交番'],[-173,10,-863,'札幌駅前交番'],[-307,10,343,'南三条交番'],
  [46,24,1411,'豊平館'],[606,16,165,'二条市場'],[24,34,1628,'Kitara'],[36,22,1520,'札幌市天文台'],[196,16,1433,'菖蒲池'],
@@ -2941,7 +2941,8 @@ fetch('/sky/city2.json').then(function(r){return r.json();}).then(function(city)
  var lamps=new THREE.Points(lampGeo,new THREE.PointsMaterial({color:0xffc98a,size:3.2,
   transparent:true,opacity:0.85,depthWrite:false,blending:THREE.AdditiveBlending}));
  lamps.renderOrder=4;scene.add(lamps);
- var NC=170,carPos=new Float32Array(NC*3),carCol=new Float32Array(NC*3);
+ // moving car lights removed 2026-12-16 (アニキ 「いらないぞ」「本番も外して」: lighter, buildings first)
+ var NC=0,carPos=new Float32Array(NC*3),carCol=new Float32Array(NC*3);
  for(var ci=0;ci<NC;ci++){
   var seg=carSegs[(Math.random()*carSegs.length)|0];
   carData.push({seg:seg,t:Math.random(),sp:(14+Math.random()*16)/seg.len,
@@ -2951,9 +2952,9 @@ fetch('/sky/city2.json').then(function(r){return r.json();}).then(function(city)
  var carGeo=new THREE.BufferGeometry();
  carGeo.setAttribute('position',new THREE.BufferAttribute(carPos,3));
  carGeo.setAttribute('color',new THREE.BufferAttribute(carCol,3));
- carPts=new THREE.Points(carGeo,new THREE.PointsMaterial({size:3.6,vertexColors:true,
+ if(NC)carPts=new THREE.Points(carGeo,new THREE.PointsMaterial({size:3.6,vertexColors:true,
   transparent:true,opacity:0.9,depthWrite:false,blending:THREE.AdditiveBlending}));
- carPts.renderOrder=4;scene.add(carPts);
+ if(carPts){carPts.renderOrder=4;scene.add(carPts);}
 }).catch(function(){});
 
 // snow particles
@@ -3085,6 +3086,9 @@ var LM_BUILT={"zepp":{"name":"Zepp Sapporo","model":"hand","cx":100.7,"cz":1066.
 "h":18,"src":"OSM fill"}]},
 "megaDonki":{"name":"MEGAドン・キホーテ狸小路本店","model":"hand","cx":44.9,"cz":228,"w":35.5,"d":49.4,"rot":0.1835,"h":53.3,"parts":[{"poly":[[58.5,204],[63.5,249.5],[32,255.5],[23,207],[52.5,201.5]],
 "h":53.3,"src":"PLATEAU"}]},
+"donkiSusukino":{"name":"ドン・キホーテすすきの店","model":"hand","cx":150.9,"cz":462.6,"w":26.5,"d":22.5,"rot":0.1696,"h":32,"parts":[{"poly":[[137.3,461.3],[146.6,459.5],[145.2,452.2],[161.8,449.3],[165.8,471.1],[147.3,474.6],[147.2,473.5],[139.6,474.9]],
+"h":25.6,"src":"OSM city2"},{"poly":[[145.2,452.2],[146.6,459.5],[137.3,461.3],[136.1,453.7]],
+"h":32,"src":"OSM city2"}]},
 "kaniShogun":{"name":"かに将軍 札幌本店","model":"hand","cx":251.3,"cz":307.3,"w":25.1,"d":22.8,"rot":0.1866,"h":27,"parts":[{"poly":[[251.2,295.7],[251.8,298.5],[262.1,296.5],[265.8,316.1],[241.2,320.8],[240.1,315.5],[252.2,313.3],[248.9,296.1]],
 "h":27,"src":"OSM city2"}]},
 "norbesa":{"name":"ノルベサ","model":"hand","cx":-80,"cz":320.5,"w":75.9,"d":46.4,"rot":0.1799,"h":82.3,"parts":[{"poly":[[-48,293.5],[-46,302.5],[-45,303],[-60.5,305.5],[-57,325],[-41,323],[-42,324],[-40.5,335],[-49.5,338.5],[-57.5,338.5],[-57.5,340],[-113,350],[-121.5,304.5],[-66,295.5],[-55.5,292.5]],
@@ -4969,11 +4973,18 @@ wallText(BLD({cx:90,cz:-842,w:96,d:92,h:42}),'S',32,16,20,3.6,'快活CLUB 札幌
    g.fillRect(10+c2*50,split+36+r2*((384-split-44)/dRows),40,(384-split-44)/dRows-12);}
   g.fillStyle='rgba(0,0,0,0.3)';g.fillRect(0,374,512,10);
   var tex=new THREE.CanvasTexture(cv);tex.anisotropy=4;return tex;}
- function donkiBuilding(w,h,d,x,z,donkiRatio,sign){
+ function donkiBuilding(w,h,d,x,z,donkiRatio,sign,west){
   texBox(w,h,d,x,h/2,z,donkiTex(donkiRatio),0x4c5864);
   lmBox(w+2,1.4,d+2,x,h+0.7,z,0xc4d0dc,0.88);         // snow roof
   var sy=h*donkiRatio+3;
-  var dN=gridP(x,z,0,-d/2-1.6),dE=gridP(x,z,w/2+0.5,8),dW=gridP(x,z,-w/2-0.5,0);
+  var dN=gridP(x,z,0,-d/2-1.6),dE=gridP(x,z,w/2+0.5,8),dW=gridP(x,z,-w/2-1.6,0);
+  if(west){ // front on the west face (Ekimae-dori): big signs + entrance there
+   signPlane(sign,Math.min(d*0.8,58),8,dW[0],sy,dW[1],-Math.PI/2+0.184,'#f5c400','#1c1c1e');
+   signPlane(L3('驚安の殿堂','DON QUIJOTE'),Math.min(d*0.55,40),6.5,dW[0],sy-8,dW[1],-Math.PI/2+0.184,'#c8102e','#ffffff');
+   signPlane(sign,Math.min(w*0.4,12),8,dN[0],sy,dN[1],Math.PI+0.184,'#f5c400','#1c1c1e');
+   var eW=gridP(x,z,-w/2-0.4,0),entW=new THREE.Mesh(new THREE.PlaneGeometry(d*0.56,5.6),
+    new THREE.MeshBasicMaterial({color:0xffe9b0,transparent:true,opacity:0.9,depthWrite:false}));
+   entW.position.set(eW[0],2.9,eW[1]);entW.rotation.y=-Math.PI/2+0.184;entW.renderOrder=9;scene.add(entW);return;}
   signPlane(sign,Math.min(w*0.8,58),8,dN[0],sy,dN[1],Math.PI+0.184,'#f5c400','#1c1c1e');
   signPlane(L3('驚安の殿堂','DON QUIJOTE'),Math.min(w*0.55,40),6.5,dN[0],sy-8,dN[1],Math.PI+0.184,'#c8102e','#ffffff');
   signPlane(sign,Math.min(d*0.4,12),8,dE[0],sy,dE[1],Math.PI/2+0.184,'#f5c400','#1c1c1e');
@@ -5096,8 +5107,11 @@ wallText(BLD({cx:90,cz:-842,w:96,d:92,h:42}),'S',32,16,20,3.6,'快活CLUB 札幌
    var sp=P(10,lz);lmBox(0.8,7,0.8,sp[0],h+3.2,sp[1],0x3a3f45,0.97);});
  })();
  // Susukino store: B1+1F only, under the 8F Mimatsu Building,
- // facing Ekimae-dori (west)
- donkiBuilding(48,34,40,190,468,0.24,L3('ドン・キホーテ','DON QUIJOTE'));
+ // facing Ekimae-dori (west). Footprint from the registry (OSM, on the
+ // avenue's east frontage); it was a 48x40 box at 190,468, 50 m east,
+ // mid-block (アニキ 2026-12-16 「駅前通りに面してるはずだ」).
+ (function(){var f=LM('donkiSusukino');
+  donkiBuilding(f.w,f.h,f.d,f.cx,f.cz,0.12,L3('ドン・キホーテ','DON QUIJOTE'),true);})();
  // Tanukikoji arcade: rounded translucent roof over the shopping
  // street, as in the photos (barrel vault, warm light inside).
  // Centreline measured on the map data (dist/sky/city2.json): the
@@ -7515,7 +7529,8 @@ wallText(BLD({cx:90,cz:-842,w:96,d:92,h:42}),'S',32,16,20,3.6,'快活CLUB 札幌
   function aveX(z){var t=(380.5-z)/0.983;return 110.5-0.183*t;}
   for(var i=0;i<14;i++){
    var zE=448+i*12,zW=478+i*11;
-   if(i<6||i>8)board(aveX(zE)+21,12+(i%4)*3.5,zE,2.0,10,-Math.PI/2+0.184,neon[i%neon.length]);
+   // (none on the Don Quijote front, z 440-480: it carries its own signs)
+   if((i<6||i>8)&&!(zE>440&&zE<480))board(aveX(zE)+21,12+(i%4)*3.5,zE,2.0,10,-Math.PI/2+0.184,neon[i%neon.length]);
    board(aveX(zW)-21,11+((i+2)%4)*3.5,zW,2.0,9,Math.PI/2+0.184,neon[(i+3)%neon.length]);}
   // taxi stand row east of the crossing
   for(var tx=0;tx<5;tx++)lmBox(7,2,3,150+tx*11,1.25,404,0x2e3944,0.95);
@@ -13739,7 +13754,7 @@ var FX_TXT={
  ko:{set:'표시 설정',light:'빛과 그림자',night:'밤 창문·눈',sign:'창문과 간판',life:'차와 사람',cut:'잘라낸 땅',
   words:['스스키노','역 앞','오도리','지하상가','다누키코지','TV타워'],band:'지하상가(APIA~Pole Town)  난보쿠선  도호선·도자이선'}};
 var fxTxt=FX_TXT[LANG]||FX_TXT.zh;
-var fxState={light:true,night:true,sign:true,life:true,cut:true};
+var fxState={light:true,night:true,sign:true,life:false,cut:true};
 var fxRoot=new THREE.Group();scene.add(fxRoot); // one surface-hide entry; children keep toggle state indoors
 var fxGroups={};
 ['light','night','sign','life'].forEach(function(k){fxGroups[k]=new THREE.Group();fxRoot.add(fxGroups[k]);});
@@ -13799,9 +13814,9 @@ var fxWinMat,fxSnow;
   var b;try{b=BLD(spots[i][0]);}catch(e){return;}
   fxWall(b,spots[i][1],0,Math.max(12,b.h-6),Math.min(30,(spots[i][1]==='S'||spots[i][1]==='N'?b.w:b.d)-4),9.4,
    new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(cv)}));});})();
-// 4 cars (70, station avenue + Odori) + people dots
+// 4 cars + people dots: removed 2026-12-16 (アニキ 「いらないぞ」「本番も外して」).
 var fxCars,fxPeople,fxCarData=[];
-(function(){
+false&&(function(){
  fxCars=new THREE.InstancedMesh(new THREE.BoxGeometry(4.4,1.7,2),
   new THREE.MeshLambertMaterial({color:0xd8dde2}),70);
  for(var i=0;i<70;i++)fxCarData.push({axis:i<44?'z':'x',lane:(fxR()<0.5?-1:1)*(6+fxR()*8),
@@ -13890,7 +13905,7 @@ if(!qp.get('embed')){
  fxPanel.style.cssText='display:none;position:fixed;right:10px;top:220px;z-index:12;color:#efe9df;'+
   'background:rgba(10,17,29,.88);border:1px solid rgba(239,233,223,.3);border-radius:14px;'+
   'padding:10px 14px;font-size:13px;line-height:2;backdrop-filter:blur(5px)';
- ['light','night','sign','life','cut'].forEach(function(k){
+ ['light','night','sign','cut'].forEach(function(k){
   var lab=document.createElement('label');lab.style.cssText='display:block;cursor:pointer;white-space:nowrap';
   var cb=document.createElement('input');cb.type='checkbox';cb.checked=fxState[k];cb.id='fx-'+k;
   cb.addEventListener('change',function(){fxState[k]=cb.checked;fxApplyToggles();});
