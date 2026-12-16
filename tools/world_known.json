@@ -86,7 +86,6 @@
  "over|busTerminal<landmarks|Box": 1,
  "over|koban<landmarks|Box": 1,
  "over|tokyuRei<landmarks|Box": 1,
- "bldg|nikkaSign<landmarks|Box": 1,
  "bldg|intercontinental<landmarks|Box": 3,
  "bldg|hotelBlock<landmarks|Box": 3,
  "bldg|kita3Plaza<landmarks|Sphere": 5,

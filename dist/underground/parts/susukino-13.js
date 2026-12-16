@@ -83,34 +83,8 @@
       b.roofSign.text, b.roofSign.bg, b.roofSign.fg, b.roofSign.face);
   }
 
-  // 1 第一グリーンビル 9F (green1-northwest-day) 北・西面のみ確認
-  building({ cx: 147, cz: 430.2, w: 27.2, d: 23.3, h: 36.9, rot: 0.1913, faces: {
-    N: { wall: '#c9c4b8', win: 'band', floors: 9, signs: [
-      { y: 0.90, h: 0.08, bg: '#e8ecec', fg: '#1d7a3a', text: 'No.1 Gビル' },
-      { y: 0.08, h: 0.10, bg: '#f4f1e8', fg: '#222222', text: 'あじこう' }] },
-    W: { wall: '#b7a894', win: 'band', floors: 9, signs: [
-      { y: 0.45, h: 0.34, x: 0.55, w: 0.38, bg: '#e8762a', fg: '#ffffff', text: '快活CLUB' },
-      { y: 0.08, h: 0.10, bg: '#f4f1e8', fg: '#222222', text: 'あじこう' }] },
-    S: { wall: '#b9b4a8', win: 'band', floors: 9 }, E: { wall: '#b9b4a8', win: 'band', floors: 9 } } });
-  // 2 第二グリーンビル (green2-north-day) 1F北面セブン-イレブンのみ確認、上層は無地
-  building({ cx: 154.4, cz: 403.8, w: 20, d: 26.6, h: 37, rot: 0.1785, faces: {
-    N: { wall: '#c4b49c', win: 'grid', floors: 7, signs: [
-      { y: 0.10, h: 0.07, bg: '#ffffff', fg: '#1d7a3a', text: '7-ELEVEN' }] },
-    S: { wall: '#bcb2a2', win: 'grid', floors: 7 }, E: { wall: '#bcb2a2', win: 'grid', floors: 7 },
-    W: { wall: '#bcb2a2', win: 'grid', floors: 7 } } });
-  // 3 第三グリーンビル 9F (green3-northeast-day/night) 北面は看板の壁
-  building({ cx: 203.1, cz: 398.9, w: 53.4, d: 35.2, h: 36.9, rot: 0.1844, faces: {
-    N: { wall: '#8a7a68', win: 'band', floors: 9, signs: [
-      { y: 0.86, h: 0.13, bg: '#f7f5ee', fg: '#1c2a5e', text: '★ 北海道はサッポロビール' },
-      { y: 0.72, h: 0.12, bg: '#ffffff', fg: '#c0392b', text: 'カラオケまねきねこ' },
-      { y: 0.58, h: 0.12, x: 0.04, w: 0.52, bg: '#d22630', fg: '#ffffff', text: '北海道はSeicomart' },
-      { y: 0.58, h: 0.12, x: 0.58, w: 0.38, bg: '#f2c230', fg: '#1c2a5e', text: 'プロミス' },
-      { y: 0.44, h: 0.11, bg: '#ffffff', fg: '#222222', text: '牛角' },
-      { y: 0.30, h: 0.11, bg: '#1d7a3a', fg: '#ffffff', text: 'レイク' },
-      { y: 0.02, h: 0.12, bg: '#1c1c1e', fg: '#e8323e', text: 'mister Donut' }] },
-    E: { wall: '#4a4d52', win: 'grid', winC: '#5a6e5a', floors: 9, signs: [
-      { y: 0.02, h: 0.12, bg: '#1c1c1e', fg: '#e8323e', text: 'mister Donut' }] },
-    S: { wall: '#7a6e60', win: 'band', floors: 9 }, W: { wall: '#7a6e60', win: 'band', floors: 9 } } });
+  // 1-3 第1・第2・第3グリーンビル: underground.js 本体 (susukinoGreen) へ移した
+  //   (2026-12-16 Claude指示22:24項目1)。重ね描き防止のためここでは描かない。
   // 4 PRINCE5.4ビル (nichigeki-east-day/night) 東面1Fのみ確認、上層は無地
   building({ cx: 121.3, cz: 539.2, w: 11.5, d: 31.6, h: 34.4, rot: 0.1813, faces: {
     E: { wall: '#9a948c', win: 'grid', floors: 7, signs: [
