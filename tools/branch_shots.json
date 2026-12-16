@@ -1,67 +1,22 @@
 [
 {
-"name": "sol-0.02.png",
-"url": "/ja/underground-real/?from=sapporo&to=solaria&fxTime=13&tourT=0.02",
+"name": "x10-real-0.5.png",
+"url": "/ja/underground-real/?from=sapporo&to=solaria&fxTime=13&xs=0.5",
 "waitMs": 16000
 },
 {
-"name": "sol-0.04.png",
-"url": "/ja/underground-real/?from=sapporo&to=solaria&fxTime=13&tourT=0.04",
+"name": "x10-real-0.9.png",
+"url": "/ja/underground-real/?from=sapporo&to=solaria&fxTime=13&xs=0.9",
 "waitMs": 16000
 },
 {
-"name": "sol-0.06.png",
-"url": "/ja/underground-real/?from=sapporo&to=solaria&fxTime=13&tourT=0.06",
+"name": "x10-live-0.8.png",
+"url": "/ja/underground/?from=sapporo&to=solaria&fxTime=13&tourT=0.8",
 "waitMs": 16000
 },
 {
-"name": "sol-0.1.png",
-"url": "/ja/underground-real/?from=sapporo&to=solaria&fxTime=13&tourT=0.1",
-"waitMs": 16000
-},
-{
-"name": "sol-0.15.png",
-"url": "/ja/underground-real/?from=sapporo&to=solaria&fxTime=13&tourT=0.15",
-"waitMs": 16000
-},
-{
-"name": "sol-0.25.png",
-"url": "/ja/underground-real/?from=sapporo&to=solaria&fxTime=13&tourT=0.25",
-"waitMs": 16000
-},
-{
-"name": "sol-0.4.png",
-"url": "/ja/underground-real/?from=sapporo&to=solaria&fxTime=13&tourT=0.4",
-"waitMs": 16000
-},
-{
-"name": "sol-0.6.png",
-"url": "/ja/underground-real/?from=sapporo&to=solaria&fxTime=13&tourT=0.6",
-"waitMs": 16000
-},
-{
-"name": "sol-0.8.png",
-"url": "/ja/underground-real/?from=sapporo&to=solaria&fxTime=13&tourT=0.8",
-"waitMs": 16000
-},
-{
-"name": "sol-0.95.png",
-"url": "/ja/underground-real/?from=sapporo&to=solaria&fxTime=13&tourT=0.95",
-"waitMs": 16000
-},
-{
-"name": "sol-live-0.02.png",
-"url": "/ja/underground/?from=sapporo&to=solaria&fxTime=13&tourT=0.02",
-"waitMs": 16000
-},
-{
-"name": "sol-live-0.04.png",
-"url": "/ja/underground/?from=sapporo&to=solaria&fxTime=13&tourT=0.04",
-"waitMs": 16000
-},
-{
-"name": "sol-live-0.06.png",
-"url": "/ja/underground/?from=sapporo&to=solaria&fxTime=13&tourT=0.06",
+"name": "x10-live-top.png",
+"url": "/ja/underground/?from=sapporo&to=solaria&fxTime=13&pol=0.3&dist=420&tx=-200&tz=-760&az=0.184",
 "waitMs": 16000
 }
 ]

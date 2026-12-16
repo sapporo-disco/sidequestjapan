@@ -799,6 +799,11 @@ EXITS.forEach(function(ex){var r=ugRemap(ex[0],ex[1]);ex[0]=r[0];ex[1]=r[1];});
 EXITS=EXITS.filter(function(ex){return !/^SP/.test(ex[2]);}).concat([
  [233,-764.5,'SP13','p13'],[313,-729.5,'SP24','toho'],[370,-719.5,'SP21','toho'],
  [370,-639.5,'SP22','toho22'],[370,-789.5,'SP23','toho'],
+ // Namboku concourse exits drawn from the official station map (STN_EXITS:
+ // 6/8/10 west wall, 9 east wall). They were drawn but not in this list, so
+ // a hotel naming exit 10 (Solaria) surfaced elsewhere (2026-12-16).
+ // Point = foot of the stairs just outside the wall (half width 15 m).
+ [84,-819.7,'SP6','sapporoSta'],[84,-796,'SP8','sapporoSta'],[116,-745,'SP9','sapporoSta'],[84,-741.6,'SP10','sapporoSta'],
  // Bus Center-mae exits by address block: north side = Odori-higashi,
  // south side = Minami 1 Higashi (local x = 100 + metres east of Ekimae-dori)
  [570,-133.5,'BC1','bcW'],[620,-153.5,'BC2','bcW'],[690,-133.5,'BC3','bcW'],[800,-133.5,'BC4','bcSta'],
