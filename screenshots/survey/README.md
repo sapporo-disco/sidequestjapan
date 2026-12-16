@@ -1,6 +1,6 @@
 # 3D 区画写真（自動撮影）
 
-撮影 2026/12/17 2:54:51 JST・commit 7ad63e1
+撮影 2026/12/17 3:20:15 JST・commit 38de010
 
 丸の色 = tools/check_world.js が実際の地図データ（PLATEAU・OSM）とズレていると判定した物：赤 道路上、橙 建物が道路にはみ出し、紫 下に実際の建物がない、黄 通りに対して斜め、茶 実際の屋根より高すぎ、緑 公園・広場が道路をふさぐ、水色 広場・校庭が建物の上、ピンク 看板が建物から離れている、青 川が水面の外。
 全体で 道路上 2742 件・看板 155 件・川 0 件・はみ出し 4 件・建物なし 24 件・斜め 22 件・高すぎ 13 件・道路ふさぎ 29 件・建物の上の広場 34 件。
@@ -155,7 +155,7 @@
 
 ### 北2条〜北1条・西（x -300, z -450）ズレ 40
 
-<img src="live_-450_-300_top.png" width="420"> <img src="live_-450_-300_map.png" width="420"> <img src="live_-450_-300_ob.png" width="420"> <img src="live_-450_-300_top_diff.png" width="420">
+<img src="live_-450_-300_top.png" width="420"> <img src="live_-450_-300_map.png" width="420"> <img src="live_-450_-300_ob.png" width="420">
 
 - 道路上 ekimaeDori<landmarks|Box (-84,-640)
 - 道路上 signPlane<wallText|Plane (-88.1,-639.2)
@@ -505,4 +505,136 @@
 <img src="live_1050_-300_top.png" width="420"> <img src="live_1050_-300_map.png" width="420"> <img src="live_1050_-300_ob.png" width="420">
 
 - 看板が建物から離れている signPlane<drugstoreSigns|Plane (-233,1132.8)
+
+### 中島公園北・駅前通（x 0, z 1050）ズレ 16
+
+<img src="live_1050_0_top.png" width="420"> <img src="live_1050_0_map.png" width="420"> <img src="live_1050_0_ob.png" width="420">
+
+- 道路上 texPlane<loveFacade|Plane (89,907.7)
+- 通りに対して斜め hotelBlock<landmarks|Box (8,1072)
+- 通りに対して斜め hotelBlock<landmarks|Box (32,1020)
+- 通りに対して斜め hotelBlock<landmarks|Box (88,1127)
+- 通りに対して斜め hotelBlock<landmarks|Box (144,990)
+- 道路上 signPlane<hotelBlock|Plane (147.5,1008.7)
+- 通りに対して斜め hotelBlock<landmarks|Box (65,1177)
+- 実際の屋根より高すぎ hotelBlock<landmarks|Box (65,1177)
+- 下に実際の建物がない hotelBlock<landmarks|Box (-7,1255)
+- 通りに対して斜め hotelBlock<landmarks|Box (207,1041)
+- 通りに対して斜め hotelBlock<landmarks|Box (23,1175)
+- 道路上 winterTree<nakajimaDetail|Cylinder (92,1254)
+- …ほか
+
+### 中島公園北・東（x 300, z 1050）ズレ 12
+
+<img src="live_1050_300_top.png" width="420"> <img src="live_1050_300_map.png" width="420"> <img src="live_1050_300_ob.png" width="420">
+
+- 道路上 texPlane<loveFacade|Plane (89,907.7)
+- 通りに対して斜め parkHotel<landmarks|Box (319,1230)
+- 通りに対して斜め parkHotel<landmarks|Box (317,1276)
+- 通りに対して斜め intercontinental<landmarks|Box (428,1232)
+- 下に実際の建物がない intercontinental<landmarks|Box (428,1232)
+- 通りに対して斜め hotelBlock<landmarks|Box (539,1020)
+- 通りに対して斜め hotelBlock<landmarks|Box (407,1047)
+- 通りに対して斜め hotelBlock<landmarks|Box (88,1127)
+- 通りに対して斜め hotelBlock<landmarks|Box (144,990)
+- 道路上 signPlane<hotelBlock|Plane (147.5,1008.7)
+- 通りに対して斜め hotelBlock<landmarks|Box (65,1177)
+- 実際の屋根より高すぎ hotelBlock<landmarks|Box (65,1177)
+
+### 中島公園北・創成川東（x 600, z 1050）ズレ 2
+
+<img src="live_1050_600_top.png" width="420"> <img src="live_1050_600_map.png" width="420"> <img src="live_1050_600_ob.png" width="420">
+
+- 通りに対して斜め intercontinental<landmarks|Box (428,1232)
+- 下に実際の建物がない intercontinental<landmarks|Box (428,1232)
+- 通りに対して斜め hotelBlock<landmarks|Box (539,1020)
+- 通りに対して斜め hotelBlock<landmarks|Box (407,1047)
+- 通りに対して斜め hotelBlock<landmarks|Box (456,1050)
+- 看板が建物から離れている signPlane<intercontinental|Plane (428,1209.4)
+- 看板が建物から離れている signPlane<intercontinental|Plane (428,1204.4)
+- 看板が建物から離れている signPlane<landmarks|Plane (412,1202)
+
+### 中島公園・西（x -300, z 1350）ズレ 0
+
+<img src="live_1350_-300_top.png" width="420"> <img src="live_1350_-300_map.png" width="420"> <img src="live_1350_-300_ob.png" width="420">
+
+- 看板が建物から離れている signPlane<drugstoreSigns|Plane (-233,1132.8)
+
+### 中島公園・駅前通（x 0, z 1350）ズレ 10
+
+<img src="live_1350_0_top.png" width="420"> <img src="live_1350_0_map.png" width="420"> <img src="live_1350_0_ob.png" width="420">
+
+- 通りに対して斜め hotelBlock<landmarks|Box (88,1127)
+- 通りに対して斜め hotelBlock<landmarks|Box (65,1177)
+- 実際の屋根より高すぎ hotelBlock<landmarks|Box (65,1177)
+- 下に実際の建物がない hotelBlock<landmarks|Box (-7,1255)
+- 通りに対して斜め hotelBlock<landmarks|Box (23,1175)
+- 実際の屋根より高すぎ nakajimaPark<landmarks|Box (46,1406.6)
+- 実際の屋根より高すぎ nakajimaPark<landmarks|Box (46,1415.4)
+- 道路上 winterTree<nakajimaDetail|Cylinder (92,1254)
+- 広場・校庭が建物の上 nakajimaPark<landmarks|Box (46,1411)
+- 看板が建物から離れている signPlane<drugstoreSigns|Plane (-233,1132.8)
+- 看板が建物から離れている signPlane<touristFacilities|Plane (170,1318)
+- 看板が建物から離れている signPlane<parkHotel|Plane (233,1228)
+
+### 中島公園・東（x 300, z 1350）ズレ 12
+
+<img src="live_1350_300_top.png" width="420"> <img src="live_1350_300_map.png" width="420"> <img src="live_1350_300_ob.png" width="420">
+
+- 通りに対して斜め parkHotel<landmarks|Box (319,1230)
+- 通りに対して斜め parkHotel<landmarks|Box (317,1276)
+- 通りに対して斜め intercontinental<landmarks|Box (428,1232)
+- 下に実際の建物がない intercontinental<landmarks|Box (428,1232)
+- 通りに対して斜め hotelBlock<landmarks|Box (88,1127)
+- 実際の屋根より高すぎ hotelBlock<landmarks|Box (470,1392)
+- 通りに対して斜め hotelBlock<landmarks|Box (65,1177)
+- 実際の屋根より高すぎ hotelBlock<landmarks|Box (65,1177)
+- 実際の屋根より高すぎ nakajimaPark<landmarks|Box (46,1406.6)
+- 実際の屋根より高すぎ nakajimaPark<landmarks|Box (46,1415.4)
+- 道路上 winterTree<nakajimaDetail|Cylinder (92,1254)
+- 広場・校庭が建物の上 nakajimaPark<landmarks|Box (46,1411)
+
+### 中島公園・創成川東（x 600, z 1350）ズレ 4
+
+<img src="live_1350_600_top.png" width="420"> <img src="live_1350_600_map.png" width="420"> <img src="live_1350_600_ob.png" width="420">
+
+- 通りに対して斜め intercontinental<landmarks|Box (428,1232)
+- 下に実際の建物がない intercontinental<landmarks|Box (428,1232)
+- 実際の屋根より高すぎ hotelBlock<landmarks|Box (470,1392)
+- 看板が建物から離れている signPlane<intercontinental|Plane (428,1209.4)
+- 看板が建物から離れている signPlane<intercontinental|Plane (428,1204.4)
+- 看板が建物から離れている signPlane<landmarks|Plane (412,1202)
+
+### 中島公園南・西（x -300, z 1650）ズレ 0
+
+<img src="live_1650_-300_top.png" width="420"> <img src="live_1650_-300_map.png" width="420"> <img src="live_1650_-300_ob.png" width="420">
+
+### 中島公園南・駅前通（x 0, z 1650）ズレ 2
+
+<img src="live_1650_0_top.png" width="420"> <img src="live_1650_0_map.png" width="420"> <img src="live_1650_0_ob.png" width="420">
+
+- 実際の屋根より高すぎ nakajimaPark<landmarks|Box (46,1406.6)
+- 実際の屋根より高すぎ nakajimaPark<landmarks|Box (46,1415.4)
+- 下に実際の建物がない nakajimaPark<landmarks|Box (24,1628)
+- 広場・校庭が建物の上 nakajimaPark<landmarks|Box (46,1411)
+- 看板が建物から離れている signPlane<nakajimaPark|Plane (17.5,1593.1)
+- 看板が建物から離れている signPlane<nakajimaDetail|Plane (73.6,1444.4)
+
+### 中島公園南・東（x 300, z 1650）ズレ 0
+
+<img src="live_1650_300_top.png" width="420"> <img src="live_1650_300_map.png" width="420"> <img src="live_1650_300_ob.png" width="420">
+
+- 実際の屋根より高すぎ hotelBlock<landmarks|Box (470,1392)
+- 通りに対して斜め hotelBlock<landmarks|Box (405,1826)
+- 実際の屋根より高すぎ nakajimaPark<landmarks|Box (46,1406.6)
+- 実際の屋根より高すぎ nakajimaPark<landmarks|Box (46,1415.4)
+- 広場・校庭が建物の上 nakajimaPark<landmarks|Box (46,1411)
+- 看板が建物から離れている signPlane<nakajimaDetail|Plane (73.6,1444.4)
+
+### 中島公園南・創成川東（x 600, z 1650）ズレ 0
+
+<img src="live_1650_600_top.png" width="420"> <img src="live_1650_600_map.png" width="420"> <img src="live_1650_600_ob.png" width="420">
+
+- 実際の屋根より高すぎ hotelBlock<landmarks|Box (470,1392)
+- 通りに対して斜め hotelBlock<landmarks|Box (405,1826)
 
