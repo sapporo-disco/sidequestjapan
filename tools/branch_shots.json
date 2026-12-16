@@ -1,37 +1,27 @@
 [
 {
-"name": "e-tokurei-0.30.png",
-"url": "/ja/underground/?from=sapporo&to=tokurei&fxTime=13&tourT=0.30",
-"waitMs": 16000
-},
-{
-"name": "e-tokurei-0.44.png",
-"url": "/ja/underground/?from=sapporo&to=tokurei&fxTime=13&tourT=0.44",
-"waitMs": 16000
-},
-{
-"name": "e-tokurei-0.47.png",
+"name": "f-tokurei-0.47.png",
 "url": "/ja/underground/?from=sapporo&to=tokurei&fxTime=13&tourT=0.47",
 "waitMs": 16000
 },
 {
-"name": "e-tokurei-0.49.png",
+"name": "f-tokurei-0.49.png",
 "url": "/ja/underground/?from=sapporo&to=tokurei&fxTime=13&tourT=0.49",
 "waitMs": 16000
 },
 {
-"name": "e-tokurei-0.50.png",
+"name": "f-tokurei-0.50.png",
 "url": "/ja/underground/?from=sapporo&to=tokurei&fxTime=13&tourT=0.50",
 "waitMs": 16000
 },
 {
-"name": "e-resol-0.3.png",
-"url": "/ja/underground/?from=odori&to=resol&fxTime=13&tourT=0.3",
+"name": "f-tokurei-0.52.png",
+"url": "/ja/underground/?from=sapporo&to=tokurei&fxTime=13&tourT=0.52",
 "waitMs": 16000
 },
 {
-"name": "e-cross-zh-0.35.png",
-"url": "/underground/?from=odori&to=cross&fxTime=13&tourT=0.35",
+"name": "f-resol-0.38.png",
+"url": "/ja/underground/?from=odori&to=resol&fxTime=13&tourT=0.38",
 "waitMs": 16000
 }
 ]

@@ -9937,7 +9937,7 @@ function ugSightHide(scene,cam,on,gen,head){ // walk camera: hide what stands be
    // a passage ceiling or stair cover goes only once the arrow climbs:
    // hidden while the walk is still level, the top third of the screen
    // went black (tour shots 2026-12-17)
-   if((m.userData.ugCeil||m.userData.ugShaft)&&head.y<DEPTH+1.5)return;
+   if((m.userData.ugCeil||m.userData.ugShaft)&&tour&&tour.phase==='follow'&&head.y<DEPTH+1.5)return;
    var c={m:m,I:I,b:I.b,h:S._hid.indexOf(m)>=0,clr:0,s:0,t:null};
    if(I.long){if(!I.t){I.t=triOf(m);I.mid=I.t.map(function(T){return T.getMidpoint(new THREE.Vector3());});}
     var wb=new THREE.Box3();c.t=[];for(var q=0;q<I.t.length;q++)if(I.mid[q].distanceTo(head)<60){var T=I.t[q];c.t.push(T);wb.expandByPoint(T.a).expandByPoint(T.b).expandByPoint(T.c);}
@@ -12033,6 +12033,11 @@ function buildCorridor(dense,segTags){
    if(i===shaftB&&cPieces[cPieces.length-1].length&&cPieces[cPieces.length-1][cPieces[cPieces.length-1].length-1]===shaftA)cPieces.push([]);
    cPieces[cPieces.length-1].push(i);});
   cPieces=cPieces.filter(function(c){return c.length>1;});
+  // the stretch under the stair cover gets a flat ceiling of its own: left
+  // out, the walk up to the stairs showed a black hole overhead (tour shots
+  // 2026-12-17). It is a separate piece, so when the arrow climbs through
+  // it only this piece is hidden, not the whole passage ceiling.
+  if(shaftA<1e9){var tailC=idx.filter(function(i){return i>=shaftA&&i<=shaftB;});if(tailC.length>1)cPieces.push(tailC);}
   cPieces.forEach(function(ci){
    var ceil=offsetRibbon(ci.map(function(i){return pts[i];}),0,ci.map(function(i){return halfW[i]*2+1.6;}),
     ci.map(function(i){return ceilYs[i];}),m.ceil,0.45);
