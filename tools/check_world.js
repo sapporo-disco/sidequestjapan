@@ -34,21 +34,23 @@ city.roads.forEach(r=>{if(SKIP_ROAD.test(r.c||''))return;const hw=Math.max(4,Mat
 function inRoad(x,z){for(const i of rg[gk(x,z)]||[]){const [a,b,hw]=segs[i];const vx=b[0]-a[0],vz=b[1]-a[1],L2=vx*vx+vz*vz||1;
  const t=Math.max(0,Math.min(1,((x-a[0])*vx+(z-a[1])*vz)/L2));if(Math.hypot(x-a[0]-vx*t,z-a[1]-vz*t)<hw-0.8)return true;}return false;}
 const bg={};(city.buildings||[]).forEach((b,bi)=>{const p=b.p;if(!p||p.length<3)return;let x0=1e9,x1=-1e9,z0=1e9,z1=-1e9;p.forEach(q=>{x0=Math.min(x0,q[0]);x1=Math.max(x1,q[0]);z0=Math.min(z0,q[1]);z1=Math.max(z1,q[1]);});
- for(let gx=Math.floor(x0/CELL);gx<=Math.floor(x1/CELL);gx++)for(let gz=Math.floor(z0/CELL);gz<=Math.floor(z1/CELL);gz++)(bg[gx+','+gz]=bg[gx+','+gz]||[]).push(p);});
-function distToBuilding(x,z){let best=1e9;const cx=Math.floor(x/CELL),cz=Math.floor(z/CELL);
- for(let dx=-1;dx<=1;dx++)for(let dz=-1;dz<=1;dz++)for(const p of bg[(cx+dx)+','+(cz+dz)]||[]){let inside=false;
+ for(let gx=Math.floor(x0/CELL);gx<=Math.floor(x1/CELL);gx++)for(let gz=Math.floor(z0/CELL);gz<=Math.floor(z1/CELL);gz++)(bg[gx+','+gz]=bg[gx+','+gz]||[]).push({p,h:b.h||10});});
+let lastH=0;
+function distToBuilding(x,z){let best=1e9;lastH=0;const cx=Math.floor(x/CELL),cz=Math.floor(z/CELL);
+ for(let dx=-1;dx<=1;dx++)for(let dz=-1;dz<=1;dz++)for(const B of bg[(cx+dx)+','+(cz+dz)]||[]){const p=B.p;let inside=false,bd=1e9;
   for(let i=0,j=p.length-1;i<p.length;j=i++){const a=p[i],b=p[j];
    if(((a[1]>z)!==(b[1]>z))&&(x<(b[0]-a[0])*(z-a[1])/(b[1]-a[1])+a[0]))inside=!inside;
-   const vx=b[0]-a[0],vz=b[1]-a[1],L2=vx*vx+vz*vz||1,t=Math.max(0,Math.min(1,((x-a[0])*vx+(z-a[1])*vz)/L2));best=Math.min(best,Math.hypot(x-a[0]-vx*t,z-a[1]-vz*t));}
-  if(inside)return 0;}return best;}
+   const vx=b[0]-a[0],vz=b[1]-a[1],L2=vx*vx+vz*vz||1,t=Math.max(0,Math.min(1,((x-a[0])*vx+(z-a[1])*vz)/L2));bd=Math.min(bd,Math.hypot(x-a[0]-vx*t,z-a[1]-vz*t));}
+  if(inside){lastH=B.h;return 0;}if(bd<best){best=bd;lastH=B.h;}}return best;}
 const HELPERS=/^(batchAdd|lmBox|lmBoxMesh|texBox|faceBox|lBox|box|bx|part|M|mat|Object\.<anonymous>|Array\.forEach|forEach|new)$/;
 function maker(st){if(!st)return '?';const names=[];String(st).split('\n').forEach(l=>{const m=l.match(/at (?:new )?([\w$.<>]+) \(.*underground\.js:\d+/);if(m&&!HELPERS.test(m[1]))names.push(m[1].replace(/^.*\./,''));});
  return names.slice(0,2).join('<')||'(top)';}
 function lineOf(st){const m=String(st||'').match(/underground\.js:(\d+)/g);return m?m.slice(0,2).map(s=>s.split(':')[1]).join('<'):'?';}
+const AT=args.indexOf('--at');if(AT>=0){const x=+args[AT+1],z=+args[AT+2];console.log('at',x,z,'inRoad',inRoad(x,z),'building dist',distToBuilding(x,z).toFixed(1),'h',lastH);process.exit(0);}
 (async()=>{
  const t0=Date.now();const r=await load('ja',{stacks:true});const {scene,THREE}=r;scene.updateMatrixWorld(true);
  const v=new THREE.Vector3(),m4=new THREE.Matrix4();
- const onRoad={},signOff={},pts=[],snap={};
+ const onRoad={},signOff={},pts=[],snap={},signs=[],solids={};
  function visit(o,mw,st){const g=o.geometry;if(!g)return;if(!g.boundingBox)g.computeBoundingBox();const bb=g.boundingBox;
   let y0=1e9,y1=-1e9,x0=1e9,x1=-1e9,z0=1e9,z1=-1e9;
   for(const x of [bb.min.x,bb.max.x])for(const y of [bb.min.y,bb.max.y])for(const z of [bb.min.z,bb.max.z]){v.set(x,y,z).applyMatrix4(mw);
@@ -61,10 +63,19 @@ function lineOf(st){const m=String(st||'').match(/underground\.js:(\d+)/g);retur
    v.set(bb.min.x+sx*fx,bb.min.y+(flat?sy*fz:0),bb.min.z+(flat?0:sz*fz)).applyMatrix4(mw);if(inRoad(v.x,v.z))inr++;}
   const isSign=/signPlane|texPlane/.test(mk);
   if(inr/(N*N)>=0.5&&!/Tram/.test(mk)){(onRoad[mk]=onRoad[mk]||[]).push([+cx.toFixed(1),+cz.toFixed(1),lineOf(st)]);pts.push({x:+cx.toFixed(1),z:+cz.toFixed(1),y:+y1.toFixed(1),kind:'road',maker:mk});}
-  if(isSign){const d=distToBuilding(cx,cz);if(d>4){(signOff[mk]=signOff[mk]||[]).push([+cx.toFixed(1),+cz.toFixed(1),+d.toFixed(1),lineOf(st)]);pts.push({x:+cx.toFixed(1),z:+cz.toFixed(1),y:+y1.toFixed(1),kind:'sign',maker:mk,d:+d.toFixed(1)});}}}
+  if(isSign)signs.push({mk,cx,cz,y0,y1,yc:(y0+y1)/2,st});
+  else if(y1-y0>5&&(x1-x0)*(z1-z0)>40&&!/Tree|tree|Tram/.test(mk)){const inv=new THREE.Matrix4().copy(mw).invert();const s3=new THREE.Vector3();mw.decompose(new THREE.Vector3(),new THREE.Quaternion(),s3);
+   const so={bb:bb.clone(),inv,sc:Math.min(Math.abs(s3.x),Math.abs(s3.z))||1,y0,y1};for(let gx=Math.floor(x0/CELL);gx<=Math.floor(x1/CELL);gx++)for(let gz=Math.floor(z0/CELL);gz<=Math.floor(z1/CELL);gz++)(solids[gx+','+gz]=solids[gx+','+gz]||[]).push(so);}}
  (function walk(o){if(!o.visible)return;o.children.forEach(walk);if(!o.isMesh)return;const mt=[].concat(o.material)[0];if(mt&&mt.type==='ShaderMaterial')return;
   if(o.isInstancedMesh){for(let i=0;i<o.count;i++){o.getMatrixAt(i,m4);m4.premultiply(o.matrixWorld);visit(o,m4,o.userData.stList&&o.userData.stList[i]);}}
   else visit(o,o.matrixWorld,o.userData.st);})(scene);
+ // signs: must touch a drawn building (box) at the sign's own height
+ const lv=new THREE.Vector3();
+ for(const g of signs){let best=1e9;const gx=Math.floor(g.cx/CELL),gz=Math.floor(g.cz/CELL);
+  for(let dx=-1;dx<=1;dx++)for(let dz=-1;dz<=1;dz++)for(const so of solids[(gx+dx)+','+(gz+dz)]||[]){if(g.yc<so.y0-1||g.yc>so.y1+1.5)continue;
+   lv.set(g.cx,g.yc,g.cz).applyMatrix4(so.inv);const b=so.bb;const ddx=Math.max(b.min.x-lv.x,0,lv.x-b.max.x),ddz=Math.max(b.min.z-lv.z,0,lv.z-b.max.z);
+   best=Math.min(best,Math.hypot(ddx,ddz)*so.sc);}
+  if(best>3){const d=best>1e8?99:best;(signOff[g.mk]=signOff[g.mk]||[]).push([+g.cx.toFixed(1),+g.cz.toFixed(1),+d.toFixed(1),lineOf(g.st)]);pts.push({x:+g.cx.toFixed(1),z:+g.cz.toFixed(1),y:+g.y1.toFixed(1),kind:'sign',maker:g.mk,d:+d.toFixed(1)});}}
  const cur={};for(const [k,l] of Object.entries(onRoad))cur['road|'+k]=l.length;for(const [k,l] of Object.entries(signOff))cur['sign|'+k]=l.length;
  const hash={};for(const [k,l] of Object.entries(snap)){l.sort();hash[k]=l.length+':'+crypto.createHash('sha1').update(l.join(';')).digest('hex').slice(0,12);}
  const total=Object.values(cur).reduce((a,b)=>a+b,0);

@@ -50,7 +50,7 @@ const SKIP=/drawRoute|routeChevrons|pulse|placeArrow|makeArrow|walker|People|per
 const skipMesh=m=>SKIP.test((m.userData.st||'').split('\n').filter(x=>/underground\.js|ug-real/.test(x)).slice(0,2).join('\n'));
 async function checkRoute(file,rt){
  const[s,d]=rt.split(':');
- const r=await load('ja',{file:process.env.LIVE?undefined:file,search:'?from='+s+'&to='+d,drive:true,stacks:true});
+ const r=await load('ja',{file:process.env.LIVE?undefined:file,search:'?from='+s+'&to='+d+(process.env.EXTRA_SEARCH||''),drive:true,stacks:true});
  const w=r.ctx,G=()=>w.__G(),cam=G().camera,THREE=r.THREE;
  if(!G().tour)return{skip:'no tour'};
  let T=null,grid=null,M=null,nMesh=-1;const S=4;
@@ -83,14 +83,14 @@ async function checkRoute(file,rt){
    for(let dx=-1;dx<=1;dx++)for(let dz=-1;dz<=1;dz++){const l=grid.get((Math.floor(x/S)+dx)+','+(Math.floor(z/S)+dz));if(!l)continue;
     for(const id of l){if(seen.has(id))continue;seen.add(id);const tt=T[id];if(hitM.has(tt[3]))continue;
      const thru=tri(tt[0],tt[1],tt[2],A,dv,len),nd=thru||!nearCheck?9:ptTri(A,tt);
-     if(!thru&&nd>=0.4)continue;const m=M[tt[3]];if(effOp(m)<0.25)continue;hitM.add(tt[3]);
+     if(!thru&&!(nd<0.4))continue;/* NaN (zero-area triangle) is no hit */const m=M[tt[3]];if(effOp(m)<0.25)continue;hitM.add(tt[3]);
      const body=!thru||/^camera moving/.test(label); // the camera itself, not the line to the arrow
      const k=origin(m)+(body?' [camera]':'');if(!hits.has(k))hits.set(k,{n:0,ex:'',body});const h=hits.get(k);h.n++;
-     if(!h.ex)h.ex=label+(thru?' through':' near '+nd.toFixed(2)+' m');}}}}
+     if(!h.ex){h.ex=label+(thru?' through':' near '+nd.toFixed(2)+' m');h.A=A.map(v=>+v.toFixed(1));h.B=B.map(v=>+v.toFixed(1));}}}}}
  for(let f=0;f<2400;f++){r.step(1/30);const t=G().tour;if(!t)break;
   if(t.phase==='arrival'||t.phase==='overview'||t.phase==='surface')break;
   if(t.phase==='approach'&&cam.position.y>3)continue; // still flying in from above
-  let c=0;r.scene.traverse(o=>{if(o.isMesh)c++;});if(c!==nMesh){nMesh=c;build();}
+  let c=0;r.scene.traverse(o=>{if(o.isMesh){c+=1+(o.geometry?o.geometry.id*1e-7:0);}});if(c!==nMesh){nMesh=c;build();} // geometry swaps (doorways cut in walls) count too
   const pa=t.path,Ls=t.lens,arc=t.arc||0;let hp=pa[pa.length-1];
   for(let i=1;i<pa.length;i++)if(arc<=Ls[i]){const sg=Ls[i]-Ls[i-1],q=sg?(arc-Ls[i-1])/sg:0;hp=pa[i-1].clone().lerp(pa[i],q);break;}
   const A=[cam.position.x,cam.position.y,cam.position.z],B=[hp.x,hp.y+1.0,hp.z];
@@ -115,7 +115,7 @@ async function checkRoute(file,rt){
  // Only shrink that list (regenerate: WRITE_KNOWN=1, or KNOWN_OUT=file
  // per chunk and merge). A NEW hit on any route fails.
  const KF=path.join(__dirname,'check_tour_screen_known.json'),pk=process.env.LIVE?'live':'trial';
- const known=fs.existsSync(KF)?JSON.parse(fs.readFileSync(KF,'utf8')):{};known.live=known.live||{};known.trial=known.trial||{};
+ const known=fs.existsSync(KF)&&!process.env.NOKNOWN?JSON.parse(fs.readFileSync(KF,'utf8')):{};known.live=known.live||{};known.trial=known.trial||{};
  // Key on the innermost frame's bare name only: line numbers move with every
  // edit (and are negative on the trial page), and Node versions name outer
  // frames differently (R.drawExit vs @, Object.offsetRibbon vs offsetRibbon).
@@ -127,6 +127,7 @@ async function checkRoute(file,rt){
   const was=list.length;const kn=new Set((known[pk][rt]||[]).map(norm));list=list.filter(([k])=>!kn.has(norm(k)));
   if(was>list.length)nKnown++;
   if(list.length)fail++;
+  if(process.env.HITJSON)fs.appendFileSync(process.env.HITJSON,JSON.stringify({rt,hits:list.map(([k,h])=>({k,n:h.n,ex:h.ex,A:h.A,B:h.B,body:h.body}))})+'\n');
   console.log(list.length?'NG':'ok',rt,list.map(([k,h])=>k+' ('+h.n+' frames, first '+h.ex+')').join('; '));}
  const pg=process.env.LIVE?' (live page)':' (trial page)';
  if(process.env.KNOWN_OUT){const o={};routes.forEach(r=>{if(known[pk][r])o[r]=known[pk][r];});fs.writeFileSync(process.env.KNOWN_OUT,JSON.stringify(o));}

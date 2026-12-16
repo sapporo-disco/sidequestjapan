@@ -8,6 +8,9 @@
 var CFG=window.UG_CFG||{}, S=Object.assign({},CFG.strings||{},CFG), qp=new URLSearchParams(location.search);
 // realism trial hooks: only the test page /ja/underground-real/ sets UG_REAL (ug-real.js); live never does
 var UGR=window.UG_REAL||null;
+// follow camera stays inside the corridor at bends (ugSafeBack): trial page on
+// (?camfix=0 off), live page only with ?camfix=1 until it is switched on there
+var UG_CAMFIX=UGR?!/[?&]camfix=0/.test(location.search):/[?&]camfix=1/.test(location.search);
 // ---------- languages: ja / zh-Hant / en ----------
 // The map was built as Japanese vs Traditional Chinese. English is the
 // third branch: L3(ja,zh) picks ja, zh, or English. English comes from
@@ -9473,6 +9476,40 @@ function ugStairHoles(scene,tour){
 // stands across it (gate-hall walls, the Pole Town glass, 2026-12-16).
 // Cut a doorway, 3.6 m wide and 2.6 m high, where the walk crosses any
 // part below the street, on that part's own copy of the geometry.
+// How far behind the arrow the follow camera may trail at a bend
+// (2026-12-16, live: about 370 routes showed a wall or pillar between
+// the camera and the arrow at corners). The camera rides the smoothed
+// route behind the arrow; at a bend the straight line from it to the
+// arrow cuts the corner through the wall. For every metre of the walk,
+// take the longest trail up to 20 m whose line keeps every point of
+// the route between them within ugSafeBack.M metres, and whose camera
+// point itself stays that close to the route. Built once per tour from
+// 0.5 m samples. ?camfix=0 turns it off.
+function ugSampleLine(path,lens,total,step){var out=[],i=1;
+ for(var a=0;a<=total+1e-6;a+=step){while(i<path.length-1&&a>lens[i])i++;
+  var seg=lens[i]-lens[i-1],f=seg?Math.max(0,Math.min(1,(a-lens[i-1])/seg)):0;
+  out.push([path[i-1].x+(path[i].x-path[i-1].x)*f,path[i-1].z+(path[i].z-path[i-1].z)*f]);}
+ return out;}
+function ugSafeBackTable(t){
+ var P=ugSampleLine(t.path,t.lens,t.total,0.5),C=ugSampleLine(t.camPath,t.camLens,t.camTotal,0.5);
+ var M=ugSafeBack.M,n=Math.floor(t.total),tab=new Float32Array(n+1);
+ function at(A,a){var k=Math.max(0,Math.min(A.length-1,Math.round(a*2)));return A[k];}
+ for(var a=0;a<=n;a++){var head=at(P,a),best=Math.min(2,a);
+  for(var b=3;b<=20&&b<=a;b++){var c=at(C,a-b),dm=1e9,kc=Math.round((a-b)*2),kn=kc;
+   // the smoothed camera line runs a few metres behind the route's own
+   // arc length: find where on the route the camera point really is
+   for(var kk=Math.max(0,kc-60);kk<=Math.min(P.length-1,kc+24);kk++){var dd=Math.hypot(P[kk][0]-c[0],P[kk][1]-c[1]);if(dd<dm){dm=dd;kn=kk;}}
+   if(dm>M)break;
+   var dx=head[0]-c[0],dz=head[1]-c[1],L=Math.hypot(dx,dz)||1,ok=true,ka=Math.round(a*2);
+   for(var k=kn+1;k<ka;k++){var q=P[Math.min(P.length-1,k)];if(Math.abs((q[0]-c[0])*dz-(q[1]-c[1])*dx)/L>M){ok=false;break;}}
+   if(!ok)break;best=b;}
+  tab[a]=best;}
+ return tab;}
+function ugSafeBack(arc){var t=tour;if(!t.safeTab)t.safeTab=ugSafeBackTable(t);
+ var tab=t.safeTab,a0=Math.max(0,Math.floor(arc)),m=99;
+ for(var k=0;k<=8;k++){var v=tab[Math.min(tab.length-1,a0+k)];if(v+k*0.6<m)m=v+k*0.6;}
+ return Math.min(m,tab[Math.min(tab.length-1,a0)]);}
+ugSafeBack.M=1.2;
 function ugWalkHoles(scene,tour){
  if(!tour||tour._doors)return;tour._doors=true;
  var P=tour.path,L=tour.lens,seg=[];
@@ -9494,11 +9531,21 @@ function ugWalkHoles(scene,tour){
   seg.forEach(function(sg){var d=sg[1].clone().sub(sg[0]),len=d.length();if(len<1e-3)return;d.divideScalar(len);
    [1.0,1.8].forEach(function(h){ray.origin.copy(sg[0]).setY(sg[0].y+h);ray.direction.copy(d).setY((sg[1].y-sg[0].y)/len).normalize();
     for(var k=0;k+2<pts.length;k+=3)if(ray.intersectTriangle(pts[k],pts[k+1],pts[k+2],false,hit)&&hit.distanceTo(ray.origin)<=len+0.01){
-     hits.push({p:hit.clone(),y:sg[0].y});break;}});});
-  if(!hits.length)return;
+     if(!hits.some(function(q){return q.p.distanceTo(hit)<1;}))hits.push({p:hit.clone(),y:sg[0].y});if(!UG_CAMFIX)break;}});}); // every crossing (a hairpin crosses a ribbon twice)
+  // corridor wall standing in the walkway itself (where the route turns
+  // back in a dead end, one leg's wall crosses the other leg): carve a
+  // 3 m lane along the walk through it, so neither the walker nor the
+  // camera behind passes through it (trial first, UG_CAMFIX)
+  var lane=UG_CAMFIX&&m.userData.ugWall;
+  if(!hits.length&&!lane)return;
+  function laneD(c){var best=1e9,by=0;for(var j=0;j<seg.length;j++){var a=seg[j][0],b=seg[j][1],dx=b.x-a.x,dz=b.z-a.z,l2=dx*dx+dz*dz||1;
+   var u=Math.max(0,Math.min(1,((c.x-a.x)*dx+(c.z-a.z)*dz)/l2)),d=Math.hypot(c.x-a.x-dx*u,c.z-a.z-dz*u);if(d<best){best=d;by=a.y+(b.y-a.y)*u;}}
+   return[best,by];}
   ugCutMesh(m,g,function(c){for(var j=0;j<hits.length;j++){var q=hits[j];
    if(Math.hypot(c.x-q.p.x,c.z-q.p.z)<1.8&&c.y<q.y+2.6)return 2;
-   if(Math.hypot(c.x-q.p.x,c.z-q.p.z)<6&&c.y<q.y+5)return 1;}return 0;});});}
+   if(Math.hypot(c.x-q.p.x,c.z-q.p.z)<6&&c.y<q.y+5)return 1;}
+   if(lane){var ld=laneD(c);if(c.y<ld[1]+2.8){if(ld[0]<1.5)return 2;if(ld[0]<4)return 1;}}
+   return 0;});});}
 // Rebuild m's geometry without the triangles where where(centroid) is 2;
 // split big triangles where it is 1 so the cut has a clean edge.
 function ugCutMesh(m,g,where){
@@ -9520,6 +9567,63 @@ function ugCutMesh(m,g,where){
  var ng=new THREE.BufferGeometry();ng.setAttribute('position',new THREE.Float32BufferAttribute(out,3));
  if(uv)ng.setAttribute('uv',new THREE.Float32BufferAttribute(ouv,2));ng.computeVertexNormals();
  m.geometry=ng;return true;}
+// Hide small parts that stand between the follow camera and the arrow
+// (2026-12-16: columns of the gate halls, escalator handrails and newel
+// caps in the JR concourse, cut-out people, gate rows), the way games
+// fade what is between the camera and the player. Candidates: meshes
+// near the route up to 14 m across, or thin flat walls up to 100 m (gate
+// hall walls; also when the camera brushes them); corridor wall ribbons stay and are kept clear by the
+// camera trail (ugSafeBack). A part comes back once the line has been
+// clear of it for half a second.
+function ugSightHide(scene,cam,on,gen,head){ // walk camera: hide what stands between it and the arrow, or what it brushes
+ var S=ugSightHide;
+ if(!on||gen!==S._gen){(S._hid||[]).forEach(function(m){m.visible=true;});S._hid=[];S._c=null;S._at=null;S._all=null;S._gen=gen;if(!on)return;}
+ S._n=(S._n||0)+1;
+ function triOf(m){var pos=m.geometry.attributes.position,ix=m.geometry.index,nv=ix?ix.count:pos.count,out=[];
+  for(var q=0;q+2<nv;q+=3){var T=new THREE.Triangle();
+   T.a.fromBufferAttribute(pos,ix?ix.getX(q):q).applyMatrix4(m.matrixWorld);
+   T.b.fromBufferAttribute(pos,ix?ix.getX(q+1):q+1).applyMatrix4(m.matrixWorld);
+   T.c.fromBufferAttribute(pos,ix?ix.getX(q+2):q+2).applyMatrix4(m.matrixWorld);out.push(T);}
+  return out;}
+ // per-mesh facts, kept until the mesh moves or its geometry changes (a cut wall gets a new one)
+ function info(m){var e=m.matrixWorld.elements,I=m.userData._sh;
+  if(I&&I.g===m.geometry.id&&I.e0===e[0]&&I.e2===e[2]&&I.x===e[12]&&I.y===e[13]&&I.z===e[14])return I;
+  if(!m.geometry.boundingBox)m.geometry.computeBoundingBox();
+  var b=m.geometry.boundingBox.clone().applyMatrix4(m.matrixWorld),pos=m.geometry.attributes.position,ix=m.geometry.index;
+  I={g:m.geometry.id,e0:e[0],e2:e[2],x:e[12],y:e[13],z:e[14],b:b,nv:ix?ix.count:pos.count,t:null,mid:null};
+  var big=Math.max(b.max.x-b.min.x,b.max.z-b.min.z),sy=b.max.y-b.min.y,gs=new THREE.Vector3();m.geometry.boundingBox.getSize(gs);
+  var gd=[gs.x,gs.y,gs.z].sort(function(a,c){return a-c;});
+  I.flat=gd[0]<0.3&&I.nv<=6000&&(big<=100&&(sy>=1.5&&sy<=7||gd[1]<0.5)); // standing walls; long bars (handrails) at any slope
+  I.ceil=gd[0]<0.3&&I.nv<=6000&&big<=200&&sy<1.5; // flat and level: a ceiling if it is over the arrow
+  I.long=!!(m.userData.ugWall||m.userData.ugCeil)&&!I.flat&&I.nv<=60000; // passage walls and ceilings: only the part near the walk
+  I.shaft=!!m.userData.ugShaft&&I.nv<=6000;I.small=big<=14;
+  m.userData._sh=I;return I;}
+ if(!S._c||S._n%45===0||!S._at||S._at.distanceTo(head)>20){ // rebuild every 45 frames or 20 m (the walk is fast)
+  S._c=[];S._at=head.clone();scene.updateMatrixWorld(true);
+  var near=new THREE.Box3().setFromCenterAndSize(head,new THREE.Vector3(100,60,100)),cc=new THREE.Vector3();
+  if(!S._all||S._n-S._allN>300){S._all=[];S._allN=S._n; // the meshes to look at, listed now and then (the scene can grow)
+   scene.traverse(function(m){if(!m.isMesh||m.isInstancedMesh||!m.geometry||!m.geometry.attributes.position)return;
+    for(var o=m;o;o=o.parent)if(o===pulse)return;S._all.push(m);});}
+  S._all.forEach(function(m){if(!m.parent||!m.geometry||!m.geometry.attributes.position)return;
+   var I=info(m);if(I.b.isEmpty()||!I.b.intersectsBox(near))return;
+   var c={m:m,I:I,b:I.b,h:S._hid.indexOf(m)>=0,clr:0,s:0,t:null};
+   if(I.long){if(!I.t){I.t=triOf(m);I.mid=I.t.map(function(T){return T.getMidpoint(new THREE.Vector3());});}
+    var wb=new THREE.Box3();c.t=[];for(var q=0;q<I.t.length;q++)if(I.mid[q].distanceTo(head)<60){var T=I.t[q];c.t.push(T);wb.expandByPoint(T.a).expandByPoint(T.b).expandByPoint(T.c);}
+    if(!c.t.length)return;c.b=wb;c.s=2;}
+   else if(I.flat||I.shaft||I.ceil&&I.b.min.y>head.y-0.5){if(!I.t)I.t=triOf(m);c.t=I.t;c.s=2;} // ceilings over the arrow: the exit climbs through them
+   else if(I.small)c.s=1; // small things: their box
+   S._c.push(c);});}
+ var A=cam.position,dir=head.clone().sub(A),len=dir.length();if(len<0.3)return;dir.multiplyScalar(1/len);
+ var ray=new THREE.Ray(A.clone(),dir),hp=new THREE.Vector3();
+ for(var i=0;i<S._c.length;i++){var c=S._c[i],hit=false,bd=c.b.distanceToPoint(A);
+  if(c.s===2&&bd<len+0.5){if(ray.intersectsBox(c.b))for(var j=0;j<c.t.length&&!hit;j++){var T=c.t[j];
+    if(ray.intersectTriangle(T.a,T.b,T.c,false,hp)&&hp.distanceTo(A)<=len)hit=true;}}
+  else if(c.s===1&&bd<len)hit=!!ray.intersectBox(c.b,hp)&&hp.distanceTo(A)<=len;
+  if(!hit&&bd<0.45&&c.I.nv<=20000){ // the camera brushing anything (the near plane would cut it open)
+   var tt=c.t||c.I.t||(c.I.t=triOf(c.m));
+   for(var j2=0;j2<tt.length&&!hit;j2++)if(tt[j2].closestPointToPoint(A,hp).distanceTo(A)<0.45)hit=true;}
+  if(hit){c.clr=0;if(c.m.visible){c.m.visible=false;c.h=true;S._hid.push(c.m);}}
+  else if(c.h&&++c.clr>15){c.m.visible=true;c.h=false;var k=S._hid.indexOf(c.m);if(k>=0)S._hid.splice(k,1);}}}
 function ugBumpHide(scene,cam,on,gen){
  var S=ugBumpHide;
  if(!on||gen!==S._gen){(S._hid||[]).forEach(function(m){m.visible=true;});S._hid=[];S._c=null;S._gen=gen;if(!on)return;}
@@ -11600,7 +11704,7 @@ function buildCorridor(dense,segTags){
   cPieces.forEach(function(ci){
    var ceil=offsetRibbon(ci.map(function(i){return pts[i];}),0,ci.map(function(i){return halfW[i]*2+1.6;}),
     ci.map(function(i){return ceilYs[i];}),m.ceil,0.45);
-   ceil.renderOrder=8;grp.add(ceil);});
+   ceil.renderOrder=8;ceil.userData.ugCeil=true;grp.add(ceil);}); // the walk camera may hide the part it climbs through
   // tactile paving line down one side of the passage
   var tacOffs=m.st.chikaho?[-5.1,5.1]:(m.st.pole?[-3.4,3.4]:null);
   (tacOffs||[null]).forEach(function(to){
@@ -11612,7 +11716,7 @@ function buildCorridor(dense,segTags){
    function flush(){
     if(chunk.length>1){
      var wall=UGR&&UGR.wallMesh?UGR.wallMesh(chunkS,DEPTH,m.wall):wallRibbon(chunk,chunkOff,DEPTH,chunkCeil,m.wall);
-     wall.renderOrder=8;grp.add(wall);}
+     wall.renderOrder=8;wall.userData.ugWall=true;grp.add(wall);}
     chunk=[];chunkOff=[];chunkCeil=[];chunkS=[];}
    // wall samples (1 m steps where the trial page opens the wall partway)
    var ws=UGR&&UGR.wallSamples?UGR.wallSamples(idx,pts,halfW,ceilYs,side,0.3):idx.map(function(ix,wi){
@@ -13264,7 +13368,13 @@ function animate(){
   // an orbit camera pulled back from the arrow head did.
   function behindArrowCam(arc,backDist,lookUp){
    if(UGR&&UGR.eyeCam){var uec=UGR.eyeCam(tour,arc,backDist||16,lookUp,tourPoint);if(uec)return uec;}
-   var back=camPoint(Math.max(0,arc-(backDist||16)));
+   var bd=backDist||16;
+   if(UG_CAMFIX&&arc>bd){ // shorter at bends so the view to the arrow stays in the corridor
+    var sb=ugSafeBack(arc);
+    if(tour._bsA===undefined||sb<tour._bsA)tour._bsA=sb;
+    else tour._bsA=Math.min(sb,tour._bsA+0.6*Math.max(0,arc-(tour._bsArc||arc)));
+    tour._bsArc=arc;bd=Math.min(bd,Math.max(2,tour._bsA));}
+   var back=camPoint(Math.max(0,arc-bd));
    var pos=back.pos.clone();pos.y=back.pos.y+1.4; // eye level
    var head=tourPoint(arc);
    var ahead=tourPoint(Math.min(tour.total,arc+9));
@@ -13560,8 +13670,14 @@ function animate(){
  // moves with the arrow from the first step instead of standing
  // still at the start until the arrow is 24 m ahead.
  if(tour&&tour.camPath&&(tour.phase==='follow'||tour.phase==='approach')){
-  var pullF=tour.phase==='approach'?0.97*(tour.approachF||0):0.97;
-  var b0=tour.startBack||12,backArc=tour.arc-(b0+(14-b0)*smooth01((tour.arc-(tour.arc0||0))/90));
+  // (0.97 left 3% of the orbit offset in, several metres off the route;
+  // with UG_CAMFIX the walk camera sits on the route itself)
+  var pullF=tour.phase==='approach'?0.97*(tour.approachF||0):(UG_CAMFIX?1:0.97);
+  var b0=tour.startBack||12,backW=b0+(14-b0)*smooth01((tour.arc-(tour.arc0||0))/90);
+  if(UG_CAMFIX&&tour.arc>=backW){var bs=Math.min(backW,ugSafeBack(tour.arc));
+   if(tour.backS===undefined||bs<tour.backS)tour.backS=bs;
+   else tour.backS+=(bs-tour.backS)*Math.min(1,dt*1.2);backW=Math.min(backW,tour.backS);}
+  var backArc=tour.arc-backW;
   var backPt;
   if(backArc>=0)backPt=camPoint(backArc).pos;
   else{var c0=tour.path[0],c1=tour.path[1]; // straight back out of the gate lane
@@ -13672,6 +13788,8 @@ function animate(){
  if(UGR&&UGR.uiFocus)UGR.uiFocus(tour);
  if(tour&&(tour.phase==='approach'||tour.phase==='follow'))ugWalkHoles(scene,tour);
  ugBumpHide(scene,camera,!!(tour&&(tour.phase==='approach'||tour.phase==='follow'||tour.phase==='exit')),tour);
+ if(UG_CAMFIX){var shOn=!!(tour&&(tour.phase==='approach'||tour.phase==='follow'||tour.phase==='exit'));
+  ugSightHide(scene,camera,shOn,tour,shOn?tourPoint(tour.arc||0).pos.add(new THREE.Vector3(0,1,0)):null);}
  if(tour&&!UGR&&(tour.phase==='follow'||tour.phase==='exit'))ugStairHoles(scene,tour);
  ugRiseHide(scene,camera,!!(tour&&!UGR&&(tour.phase==='exit'||tour.phase==='surface')),tour&&tourPoint(tour.arc||0).pos);
  ugDotHide(scene,camera,!!(tour&&(tour.phase==='exit'||tour.phase==='surface')),tour&&tourPoint(tour.arc||0).pos);
