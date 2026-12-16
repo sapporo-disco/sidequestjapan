@@ -1,6 +1,22 @@
 [
-{"name":"g-047.png","url":"/ja/underground/?from=sapporo&to=tokurei&fxTime=13&tourT=0.47","waitMs":16000},
-{"name":"g-050.png","url":"/ja/underground/?from=sapporo&to=tokurei&fxTime=13&tourT=0.50","waitMs":16000},
-{"name":"g-052.png","url":"/ja/underground/?from=sapporo&to=tokurei&fxTime=13&tourT=0.52","waitMs":16000},
-{"name":"g-odori.png","url":"/ja/underground/?from=odori&to=cross&fxTime=13&tourT=0.4","waitMs":16000}
+{
+"name": "g-odori.png",
+"url": "/ja/underground/?from=odori&to=cross&fxTime=13&tourT=0.4",
+"waitMs": 16000
+},
+{
+"name": "g-052.png",
+"url": "/ja/underground/?from=sapporo&to=tokurei&fxTime=13&tourT=0.52",
+"waitMs": 16000
+},
+{
+"name": "g-050.png",
+"url": "/ja/underground/?from=sapporo&to=tokurei&fxTime=13&tourT=0.50",
+"waitMs": 16000
+},
+{
+"name": "g-047.png",
+"url": "/ja/underground/?from=sapporo&to=tokurei&fxTime=13&tourT=0.47",
+"waitMs": 16000
+}
 ]
