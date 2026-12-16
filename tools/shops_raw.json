@@ -1,0 +1,2592 @@
+[
+  {
+    "area": "アピア",
+    "name": "おみやげ工房 なとり屋",
+    "category": "食品[お土産]",
+    "side": "北側",
+    "order": 1,
+    "nearExit": "不明",
+    "url": "https://apiadome.com/floor_map_1",
+    "note": "公式ショップ一覧のNo.順（49は欠番）。アピアWEST。アピアWEST ジョイフルウォーク北側の外側列。公式フロアマップ（JRタワー公式PDF https://www.jr-tower.jp/assets/pdf/jrtower-floor-map-20260901.pdf ）に出口番号の記載なし"
+  },
+  {
+    "area": "アピア",
+    "name": "ステラおばさんのクッキー",
+    "category": "食品[菓子]",
+    "side": "北側",
+    "order": 2,
+    "nearExit": "不明",
+    "url": "https://apiadome.com/floor_map_1",
+    "note": "公式ショップ一覧のNo.順（49は欠番）。アピアWEST。アピアWEST ジョイフルウォーク北側の外側列。公式フロアマップ（JRタワー公式PDF https://www.jr-tower.jp/assets/pdf/jrtower-floor-map-20260901.pdf ）に出口番号の記載なし"
+  },
+  {
+    "area": "アピア",
+    "name": "ビアードパパ",
+    "category": "食品[菓子]",
+    "side": "北側",
+    "order": 3,
+    "nearExit": "不明",
+    "url": "https://apiadome.com/floor_map_1",
+    "note": "公式ショップ一覧のNo.順（49は欠番）。アピアWEST。アピアWEST ジョイフルウォーク北側の外側列。公式フロアマップ（JRタワー公式PDF https://www.jr-tower.jp/assets/pdf/jrtower-floor-map-20260901.pdf ）に出口番号の記載なし"
+  },
+  {
+    "area": "アピア",
+    "name": "とうまん冨士屋",
+    "category": "食品[菓子]",
+    "side": "北側",
+    "order": 4,
+    "nearExit": "不明",
+    "url": "https://apiadome.com/floor_map_1",
+    "note": "公式ショップ一覧のNo.順（49は欠番）。アピアWEST。アピアWEST ジョイフルウォーク北側の外側列。公式フロアマップ（JRタワー公式PDF https://www.jr-tower.jp/assets/pdf/jrtower-floor-map-20260901.pdf ）に出口番号の記載なし"
+  },
+  {
+    "area": "アピア",
+    "name": "ゴンチャ",
+    "category": "ダイニング＆カフェ[アジアンティー・タピオカ]",
+    "side": "北側",
+    "order": 5,
+    "nearExit": "不明",
+    "url": "https://apiadome.com/floor_map_1",
+    "note": "公式ショップ一覧のNo.順（49は欠番）。アピアWEST。アピアWEST ジョイフルウォーク北側の外側列。公式フロアマップ（JRタワー公式PDF https://www.jr-tower.jp/assets/pdf/jrtower-floor-map-20260901.pdf ）に出口番号の記載なし"
+  },
+  {
+    "area": "アピア",
+    "name": "ラーメンの寳龍",
+    "category": "ダイニング＆カフェ[ラーメン]",
+    "side": "北側",
+    "order": 6,
+    "nearExit": "不明",
+    "url": "https://apiadome.com/floor_map_1",
+    "note": "公式ショップ一覧のNo.順（49は欠番）。アピアWEST。アピアWEST ジョイフルウォーク北側の外側列。公式フロアマップ（JRタワー公式PDF https://www.jr-tower.jp/assets/pdf/jrtower-floor-map-20260901.pdf ）に出口番号の記載なし"
+  },
+  {
+    "area": "アピア",
+    "name": "みそラーメンのよし乃",
+    "category": "ダイニング＆カフェ[ラーメン]",
+    "side": "北側",
+    "order": 7,
+    "nearExit": "不明",
+    "url": "https://apiadome.com/floor_map_1",
+    "note": "公式ショップ一覧のNo.順（49は欠番）。アピアWEST。アピアWEST ジョイフルウォーク北側の外側列。公式フロアマップ（JRタワー公式PDF https://www.jr-tower.jp/assets/pdf/jrtower-floor-map-20260901.pdf ）に出口番号の記載なし"
+  },
+  {
+    "area": "アピア",
+    "name": "なんぼや",
+    "category": "サービス[ブランド買取]",
+    "side": "北側",
+    "order": 8,
+    "nearExit": "不明",
+    "url": "https://apiadome.com/floor_map_1",
+    "note": "公式ショップ一覧のNo.順（49は欠番）。アピアWEST。アピアWEST ジョイフルウォーク北側の外側列。公式フロアマップ（JRタワー公式PDF https://www.jr-tower.jp/assets/pdf/jrtower-floor-map-20260901.pdf ）に出口番号の記載なし"
+  },
+  {
+    "area": "アピア",
+    "name": "くるくる寿し",
+    "category": "ダイニング＆カフェ[回転寿司]",
+    "side": "西側",
+    "order": 9,
+    "nearExit": "不明",
+    "url": "https://apiadome.com/floor_map_1",
+    "note": "公式ショップ一覧のNo.順（49は欠番）。アピアWEST。アピアWEST 西端の南北通路の西側。公式フロアマップ（JRタワー公式PDF https://www.jr-tower.jp/assets/pdf/jrtower-floor-map-20260901.pdf ）に出口番号の記載なし"
+  },
+  {
+    "area": "アピア",
+    "name": "自家製麺 杵屋",
+    "category": "ダイニング＆カフェ[うどん]",
+    "side": "西側",
+    "order": 10,
+    "nearExit": "不明",
+    "url": "https://apiadome.com/floor_map_1",
+    "note": "公式ショップ一覧のNo.順（49は欠番）。アピアWEST。アピアWEST 西端の南北通路の西側。公式フロアマップ（JRタワー公式PDF https://www.jr-tower.jp/assets/pdf/jrtower-floor-map-20260901.pdf ）に出口番号の記載なし"
+  },
+  {
+    "area": "アピア",
+    "name": "路地裏カリィ侍.",
+    "category": "ダイニング＆カフェ[スープカレー]",
+    "side": "不明",
+    "order": 11,
+    "nearExit": "不明",
+    "url": "https://apiadome.com/floor_map_1",
+    "note": "公式ショップ一覧のNo.順（49は欠番）。アピアWEST。内側ブロックのため、公式図の区画だけでは面する通路の側を断定できない。公式フロアマップ（JRタワー公式PDF https://www.jr-tower.jp/assets/pdf/jrtower-floor-map-20260901.pdf ）に出口番号の記載なし"
+  },
+  {
+    "area": "アピア",
+    "name": "ろばた・焼鳥＆串カツ たま",
+    "category": "ダイニング＆カフェ[居酒屋]",
+    "side": "不明",
+    "order": 12,
+    "nearExit": "不明",
+    "url": "https://apiadome.com/floor_map_1",
+    "note": "公式ショップ一覧のNo.順（49は欠番）。アピアWEST。内側ブロックのため、公式図の区画だけでは面する通路の側を断定できない。公式フロアマップ（JRタワー公式PDF https://www.jr-tower.jp/assets/pdf/jrtower-floor-map-20260901.pdf ）に出口番号の記載なし"
+  },
+  {
+    "area": "アピア",
+    "name": "そば うどん 霧の下",
+    "category": "ダイニング＆カフェ[そば・うどん]",
+    "side": "不明",
+    "order": 13,
+    "nearExit": "不明",
+    "url": "https://apiadome.com/floor_map_1",
+    "note": "公式ショップ一覧のNo.順（49は欠番）。アピアWEST。内側ブロックのため、公式図の区画だけでは面する通路の側を断定できない。公式フロアマップ（JRタワー公式PDF https://www.jr-tower.jp/assets/pdf/jrtower-floor-map-20260901.pdf ）に出口番号の記載なし"
+  },
+  {
+    "area": "アピア",
+    "name": "洋麺屋 五右衛門",
+    "category": "ダイニング＆カフェ[パスタ]",
+    "side": "不明",
+    "order": 14,
+    "nearExit": "不明",
+    "url": "https://apiadome.com/floor_map_1",
+    "note": "公式ショップ一覧のNo.順（49は欠番）。アピアWEST。内側ブロックのため、公式図の区画だけでは面する通路の側を断定できない。公式フロアマップ（JRタワー公式PDF https://www.jr-tower.jp/assets/pdf/jrtower-floor-map-20260901.pdf ）に出口番号の記載なし"
+  },
+  {
+    "area": "アピア",
+    "name": "カフェクロワッサン",
+    "category": "ダイニング＆カフェ[カフェ・ベーカリー]",
+    "side": "不明",
+    "order": 15,
+    "nearExit": "不明",
+    "url": "https://apiadome.com/floor_map_1",
+    "note": "公式ショップ一覧のNo.順（49は欠番）。アピアWEST。内側ブロックのため、公式図の区画だけでは面する通路の側を断定できない。公式フロアマップ（JRタワー公式PDF https://www.jr-tower.jp/assets/pdf/jrtower-floor-map-20260901.pdf ）に出口番号の記載なし"
+  },
+  {
+    "area": "アピア",
+    "name": "おにぎりのありんこ",
+    "category": "ダイニング＆カフェ[おにぎり]",
+    "side": "不明",
+    "order": 16,
+    "nearExit": "不明",
+    "url": "https://apiadome.com/floor_map_1",
+    "note": "公式ショップ一覧のNo.順（49は欠番）。アピアWEST。内側ブロックのため、公式図の区画だけでは面する通路の側を断定できない。公式フロアマップ（JRタワー公式PDF https://www.jr-tower.jp/assets/pdf/jrtower-floor-map-20260901.pdf ）に出口番号の記載なし"
+  },
+  {
+    "area": "アピア",
+    "name": "ミスターミニット",
+    "category": "サービス[靴修理・合鍵]",
+    "side": "不明",
+    "order": 17,
+    "nearExit": "不明",
+    "url": "https://apiadome.com/floor_map_1",
+    "note": "公式ショップ一覧のNo.順（49は欠番）。アピアWEST。内側ブロックのため、公式図の区画だけでは面する通路の側を断定できない。公式フロアマップ（JRタワー公式PDF https://www.jr-tower.jp/assets/pdf/jrtower-floor-map-20260901.pdf ）に出口番号の記載なし"
+  },
+  {
+    "area": "アピア",
+    "name": "ローソン",
+    "category": "生活＆インテリア[コンビニ]",
+    "side": "不明",
+    "order": 18,
+    "nearExit": "不明",
+    "url": "https://apiadome.com/floor_map_1",
+    "note": "公式ショップ一覧のNo.順（49は欠番）。アピアWEST。内側ブロックのため、公式図の区画だけでは面する通路の側を断定できない。公式フロアマップ（JRタワー公式PDF https://www.jr-tower.jp/assets/pdf/jrtower-floor-map-20260901.pdf ）に出口番号の記載なし"
+  },
+  {
+    "area": "アピア",
+    "name": "スターバックス コーヒー",
+    "category": "ダイニング＆カフェ[ドリンク]",
+    "side": "不明",
+    "order": 19,
+    "nearExit": "不明",
+    "url": "https://apiadome.com/floor_map_1",
+    "note": "公式ショップ一覧のNo.順（49は欠番）。アピアWEST。内側ブロックのため、公式図の区画だけでは面する通路の側を断定できない。公式フロアマップ（JRタワー公式PDF https://www.jr-tower.jp/assets/pdf/jrtower-floor-map-20260901.pdf ）に出口番号の記載なし"
+  },
+  {
+    "area": "アピア",
+    "name": "リンツ ショコラ ブティック",
+    "category": "食品[菓子]",
+    "side": "不明",
+    "order": 20,
+    "nearExit": "不明",
+    "url": "https://apiadome.com/floor_map_1",
+    "note": "公式ショップ一覧のNo.順（49は欠番）。アピアWEST。内側ブロックのため、公式図の区画だけでは面する通路の側を断定できない。公式フロアマップ（JRタワー公式PDF https://www.jr-tower.jp/assets/pdf/jrtower-floor-map-20260901.pdf ）に出口番号の記載なし"
+  },
+  {
+    "area": "アピア",
+    "name": "ケンタッキーフライドチキン",
+    "category": "ダイニング＆カフェ[ファストフード]",
+    "side": "不明",
+    "order": 21,
+    "nearExit": "不明",
+    "url": "https://apiadome.com/floor_map_1",
+    "note": "公式ショップ一覧のNo.順（49は欠番）。アピアWEST。内側ブロックのため、公式図の区画だけでは面する通路の側を断定できない。公式フロアマップ（JRタワー公式PDF https://www.jr-tower.jp/assets/pdf/jrtower-floor-map-20260901.pdf ）に出口番号の記載なし"
+  },
+  {
+    "area": "アピア",
+    "name": "魚活鮮とあぶり焼 海へ",
+    "category": "ダイニング＆カフェ[居酒屋]",
+    "side": "不明",
+    "order": 22,
+    "nearExit": "不明",
+    "url": "https://apiadome.com/floor_map_1",
+    "note": "公式ショップ一覧のNo.順（49は欠番）。アピアWEST。内側ブロックのため、公式図の区画だけでは面する通路の側を断定できない。公式フロアマップ（JRタワー公式PDF https://www.jr-tower.jp/assets/pdf/jrtower-floor-map-20260901.pdf ）に出口番号の記載なし"
+  },
+  {
+    "area": "アピア",
+    "name": "シティドラッグ",
+    "category": "ヘルス＆ビューティ[ドラッグストア]",
+    "side": "不明",
+    "order": 23,
+    "nearExit": "不明",
+    "url": "https://apiadome.com/floor_map_1",
+    "note": "公式ショップ一覧のNo.順（49は欠番）。アピアWEST。内側ブロックのため、公式図の区画だけでは面する通路の側を断定できない。公式フロアマップ（JRタワー公式PDF https://www.jr-tower.jp/assets/pdf/jrtower-floor-map-20260901.pdf ）に出口番号の記載なし"
+  },
+  {
+    "area": "アピア",
+    "name": "なか卯",
+    "category": "ダイニング＆カフェ[丼物・うどん]",
+    "side": "不明",
+    "order": 24,
+    "nearExit": "不明",
+    "url": "https://apiadome.com/floor_map_1",
+    "note": "公式ショップ一覧のNo.順（49は欠番）。アピアWEST。内側ブロックのため、公式図の区画だけでは面する通路の側を断定できない。公式フロアマップ（JRタワー公式PDF https://www.jr-tower.jp/assets/pdf/jrtower-floor-map-20260901.pdf ）に出口番号の記載なし"
+  },
+  {
+    "area": "アピア",
+    "name": "居酒屋 山の猿",
+    "category": "ダイニング＆カフェ[居酒屋]",
+    "side": "不明",
+    "order": 25,
+    "nearExit": "不明",
+    "url": "https://apiadome.com/floor_map_1",
+    "note": "公式ショップ一覧のNo.順（49は欠番）。アピアWEST。内側ブロックのため、公式図の区画だけでは面する通路の側を断定できない。公式フロアマップ（JRタワー公式PDF https://www.jr-tower.jp/assets/pdf/jrtower-floor-map-20260901.pdf ）に出口番号の記載なし"
+  },
+  {
+    "area": "アピア",
+    "name": "ナナズグリーンティー",
+    "category": "ダイニング＆カフェ[カフェ]",
+    "side": "不明",
+    "order": 26,
+    "nearExit": "不明",
+    "url": "https://apiadome.com/floor_map_1",
+    "note": "公式ショップ一覧のNo.順（49は欠番）。アピアWEST。内側ブロックのため、公式図の区画だけでは面する通路の側を断定できない。公式フロアマップ（JRタワー公式PDF https://www.jr-tower.jp/assets/pdf/jrtower-floor-map-20260901.pdf ）に出口番号の記載なし"
+  },
+  {
+    "area": "アピア",
+    "name": "中国麺飯店 万豚記",
+    "category": "ダイニング＆カフェ[中華]",
+    "side": "不明",
+    "order": 27,
+    "nearExit": "不明",
+    "url": "https://apiadome.com/floor_map_1",
+    "note": "公式ショップ一覧のNo.順（49は欠番）。アピアWEST。内側ブロックのため、公式図の区画だけでは面する通路の側を断定できない。公式フロアマップ（JRタワー公式PDF https://www.jr-tower.jp/assets/pdf/jrtower-floor-map-20260901.pdf ）に出口番号の記載なし"
+  },
+  {
+    "area": "アピア",
+    "name": "ヱビスバー",
+    "category": "ダイニング＆カフェ[ダイニングバー]",
+    "side": "不明",
+    "order": 28,
+    "nearExit": "不明",
+    "url": "https://apiadome.com/floor_map_1",
+    "note": "公式ショップ一覧のNo.順（49は欠番）。アピアWEST。内側ブロックのため、公式図の区画だけでは面する通路の側を断定できない。公式フロアマップ（JRタワー公式PDF https://www.jr-tower.jp/assets/pdf/jrtower-floor-map-20260901.pdf ）に出口番号の記載なし"
+  },
+  {
+    "area": "アピア",
+    "name": "卵と私",
+    "category": "ダイニング＆カフェ[オムライス]",
+    "side": "不明",
+    "order": 29,
+    "nearExit": "不明",
+    "url": "https://apiadome.com/floor_map_1",
+    "note": "公式ショップ一覧のNo.順（49は欠番）。アピアWEST。内側ブロックのため、公式図の区画だけでは面する通路の側を断定できない。公式フロアマップ（JRタワー公式PDF https://www.jr-tower.jp/assets/pdf/jrtower-floor-map-20260901.pdf ）に出口番号の記載なし"
+  },
+  {
+    "area": "アピア",
+    "name": "開運館E＆E",
+    "category": "カルチャー＆エンターテインメント[占い]",
+    "side": "西側",
+    "order": 30,
+    "nearExit": "不明",
+    "url": "https://apiadome.com/floor_map_1",
+    "note": "公式ショップ一覧のNo.順（49は欠番）。アピアWEST。アピアWEST 西端の南北通路の西側。公式フロアマップ（JRタワー公式PDF https://www.jr-tower.jp/assets/pdf/jrtower-floor-map-20260901.pdf ）に出口番号の記載なし"
+  },
+  {
+    "area": "アピア",
+    "name": "カレーのちから",
+    "category": "ダイニング＆カフェ[カレー]",
+    "side": "南側",
+    "order": 31,
+    "nearExit": "不明",
+    "url": "https://apiadome.com/floor_map_1",
+    "note": "公式ショップ一覧のNo.順（49は欠番）。アピアWEST。アピアWEST フードウォーク南側の外側列。公式フロアマップ（JRタワー公式PDF https://www.jr-tower.jp/assets/pdf/jrtower-floor-map-20260901.pdf ）に出口番号の記載なし"
+  },
+  {
+    "area": "アピア",
+    "name": "ほけんの窓口",
+    "category": "サービス[保険サービス]",
+    "side": "南側",
+    "order": 32,
+    "nearExit": "不明",
+    "url": "https://apiadome.com/floor_map_1",
+    "note": "公式ショップ一覧のNo.順（49は欠番）。アピアWEST。アピアWEST フードウォーク南側の外側列。公式フロアマップ（JRタワー公式PDF https://www.jr-tower.jp/assets/pdf/jrtower-floor-map-20260901.pdf ）に出口番号の記載なし"
+  },
+  {
+    "area": "アピア",
+    "name": "モバイル端末修理専門店スマートクリア",
+    "category": "サービス[モバイル端末修理]",
+    "side": "南側",
+    "order": 33,
+    "nearExit": "不明",
+    "url": "https://apiadome.com/floor_map_1",
+    "note": "公式ショップ一覧のNo.順（49は欠番）。アピアWEST。アピアWEST フードウォーク南側の外側列。公式フロアマップ（JRタワー公式PDF https://www.jr-tower.jp/assets/pdf/jrtower-floor-map-20260901.pdf ）に出口番号の記載なし"
+  },
+  {
+    "area": "アピア",
+    "name": "白洋舎",
+    "category": "サービス[クリーニング]",
+    "side": "南側",
+    "order": 34,
+    "nearExit": "不明",
+    "url": "https://apiadome.com/floor_map_1",
+    "note": "公式ショップ一覧のNo.順（49は欠番）。アピアWEST。アピアWEST フードウォーク南側の外側列。公式フロアマップ（JRタワー公式PDF https://www.jr-tower.jp/assets/pdf/jrtower-floor-map-20260901.pdf ）に出口番号の記載なし"
+  },
+  {
+    "area": "アピア",
+    "name": "らーめん青竜",
+    "category": "ダイニング＆カフェ[ラーメン]",
+    "side": "南側",
+    "order": 35,
+    "nearExit": "不明",
+    "url": "https://apiadome.com/floor_map_1",
+    "note": "公式ショップ一覧のNo.順（49は欠番）。アピアWEST。アピアWEST フードウォーク南側の外側列。公式フロアマップ（JRタワー公式PDF https://www.jr-tower.jp/assets/pdf/jrtower-floor-map-20260901.pdf ）に出口番号の記載なし"
+  },
+  {
+    "area": "アピア",
+    "name": "𠮷野家",
+    "category": "ダイニング＆カフェ[牛丼]",
+    "side": "南側",
+    "order": 36,
+    "nearExit": "不明",
+    "url": "https://apiadome.com/floor_map_1",
+    "note": "公式ショップ一覧のNo.順（49は欠番）。アピアWEST。アピアWEST フードウォーク南側の外側列。公式フロアマップ（JRタワー公式PDF https://www.jr-tower.jp/assets/pdf/jrtower-floor-map-20260901.pdf ）に出口番号の記載なし"
+  },
+  {
+    "area": "アピア",
+    "name": "そば処 つゆ",
+    "category": "ダイニング＆カフェ[そば]",
+    "side": "南側",
+    "order": 37,
+    "nearExit": "不明",
+    "url": "https://apiadome.com/floor_map_1",
+    "note": "公式ショップ一覧のNo.順（49は欠番）。アピアWEST。アピアWEST フードウォーク南側の外側列。公式フロアマップ（JRタワー公式PDF https://www.jr-tower.jp/assets/pdf/jrtower-floor-map-20260901.pdf ）に出口番号の記載なし"
+  },
+  {
+    "area": "アピア",
+    "name": "欧風菓子コートドール",
+    "category": "食品[菓子]",
+    "side": "南側",
+    "order": 38,
+    "nearExit": "不明",
+    "url": "https://apiadome.com/floor_map_1",
+    "note": "公式ショップ一覧のNo.順（49は欠番）。アピアWEST。アピアWEST フードウォーク南側の外側列。公式フロアマップ（JRタワー公式PDF https://www.jr-tower.jp/assets/pdf/jrtower-floor-map-20260901.pdf ）に出口番号の記載なし"
+  },
+  {
+    "area": "アピア",
+    "name": "わかさいも",
+    "category": "食品[菓子]",
+    "side": "南側",
+    "order": 39,
+    "nearExit": "不明",
+    "url": "https://apiadome.com/floor_map_1",
+    "note": "公式ショップ一覧のNo.順（49は欠番）。アピアWEST。アピアWEST フードウォーク南側の外側列。公式フロアマップ（JRタワー公式PDF https://www.jr-tower.jp/assets/pdf/jrtower-floor-map-20260901.pdf ）に出口番号の記載なし"
+  },
+  {
+    "area": "アピア",
+    "name": "アピアインフォメーション",
+    "category": "サービス[館内案内・宝くじ]",
+    "side": "西側",
+    "order": 40,
+    "nearExit": "不明",
+    "url": "https://apiadome.com/floor_map_1",
+    "note": "公式ショップ一覧のNo.順（49は欠番）。アピアCENTER。ウエストアベニュー西側。公式フロアマップ（JRタワー公式PDF https://www.jr-tower.jp/assets/pdf/jrtower-floor-map-20260901.pdf ）に出口番号の記載なし"
+  },
+  {
+    "area": "アピア",
+    "name": "防災センター",
+    "category": "サービス[車椅子貸し出し]",
+    "side": "西側",
+    "order": 41,
+    "nearExit": "不明",
+    "url": "https://apiadome.com/floor_map_1",
+    "note": "公式ショップ一覧のNo.順（49は欠番）。アピアCENTER。ウエストアベニュー西側。公式フロアマップ（JRタワー公式PDF https://www.jr-tower.jp/assets/pdf/jrtower-floor-map-20260901.pdf ）に出口番号の記載なし"
+  },
+  {
+    "area": "アピア",
+    "name": "ニコアンド",
+    "category": "ファッション[レディス・雑貨]",
+    "side": "北側",
+    "order": 42,
+    "nearExit": "不明",
+    "url": "https://apiadome.com/floor_map_1",
+    "note": "公式ショップ一覧のNo.順（49は欠番）。アピアCENTER。アピアCENTER カルチャーウォーク北側の外側列。公式フロアマップ（JRタワー公式PDF https://www.jr-tower.jp/assets/pdf/jrtower-floor-map-20260901.pdf ）に出口番号の記載なし"
+  },
+  {
+    "area": "アピア",
+    "name": "ローリーズファーム",
+    "category": "ファッション[レディス]",
+    "side": "北側",
+    "order": 43,
+    "nearExit": "不明",
+    "url": "https://apiadome.com/floor_map_1",
+    "note": "公式ショップ一覧のNo.順（49は欠番）。アピアCENTER。アピアCENTER カルチャーウォーク北側の外側列。公式フロアマップ（JRタワー公式PDF https://www.jr-tower.jp/assets/pdf/jrtower-floor-map-20260901.pdf ）に出口番号の記載なし"
+  },
+  {
+    "area": "アピア",
+    "name": "ドコモショップ",
+    "category": "サービス[携帯電話]",
+    "side": "北側",
+    "order": 44,
+    "nearExit": "不明",
+    "url": "https://apiadome.com/floor_map_1",
+    "note": "公式ショップ一覧のNo.順（49は欠番）。アピアCENTER。アピアCENTER カルチャーウォーク北側の外側列。公式フロアマップ（JRタワー公式PDF https://www.jr-tower.jp/assets/pdf/jrtower-floor-map-20260901.pdf ）に出口番号の記載なし"
+  },
+  {
+    "area": "アピア",
+    "name": "ジョイポート",
+    "category": "カルチャー＆エンターテインメント[キャラクター雑貨]",
+    "side": "北側",
+    "order": 45,
+    "nearExit": "不明",
+    "url": "https://apiadome.com/floor_map_1",
+    "note": "公式ショップ一覧のNo.順（49は欠番）。アピアCENTER。アピアCENTER カルチャーウォーク北側の外側列。公式フロアマップ（JRタワー公式PDF https://www.jr-tower.jp/assets/pdf/jrtower-floor-map-20260901.pdf ）に出口番号の記載なし"
+  },
+  {
+    "area": "アピア",
+    "name": "マザーガーデン",
+    "category": "カルチャー＆エンターテインメント[キャラクター雑貨]",
+    "side": "北側",
+    "order": 46,
+    "nearExit": "不明",
+    "url": "https://apiadome.com/floor_map_1",
+    "note": "公式ショップ一覧のNo.順（49は欠番）。アピアCENTER。アピアCENTER カルチャーウォーク北側の外側列。公式フロアマップ（JRタワー公式PDF https://www.jr-tower.jp/assets/pdf/jrtower-floor-map-20260901.pdf ）に出口番号の記載なし"
+  },
+  {
+    "area": "アピア",
+    "name": "ハートダンス",
+    "category": "ファッション[アクセサリー・ファッション雑貨]",
+    "side": "北側",
+    "order": 47,
+    "nearExit": "不明",
+    "url": "https://apiadome.com/floor_map_1",
+    "note": "公式ショップ一覧のNo.順（49は欠番）。アピアCENTER。アピアCENTER カルチャーウォーク北側の外側列。公式フロアマップ（JRタワー公式PDF https://www.jr-tower.jp/assets/pdf/jrtower-floor-map-20260901.pdf ）に出口番号の記載なし"
+  },
+  {
+    "area": "アピア",
+    "name": "ヴィ・ド・フランス",
+    "category": "ダイニング＆カフェ[ベーカリー・カフェ]",
+    "side": "北側",
+    "order": 48,
+    "nearExit": "不明",
+    "url": "https://apiadome.com/floor_map_1",
+    "note": "公式ショップ一覧のNo.順（49は欠番）。アピアCENTER。アピアCENTER カルチャーウォーク北側の外側列。公式フロアマップ（JRタワー公式PDF https://www.jr-tower.jp/assets/pdf/jrtower-floor-map-20260901.pdf ）に出口番号の記載なし"
+  },
+  {
+    "area": "アピア",
+    "name": "時計・貴金属 とくなが",
+    "category": "ファッション[ウォッチ]",
+    "side": "不明",
+    "order": 50,
+    "nearExit": "不明",
+    "url": "https://apiadome.com/floor_map_1",
+    "note": "公式ショップ一覧のNo.順（49は欠番）。アピアCENTER。内側ブロックのため、公式図の区画だけでは面する通路の側を断定できない。公式フロアマップ（JRタワー公式PDF https://www.jr-tower.jp/assets/pdf/jrtower-floor-map-20260901.pdf ）に出口番号の記載なし"
+  },
+  {
+    "area": "アピア",
+    "name": "エンパイアー",
+    "category": "サービス[クリーニング]",
+    "side": "不明",
+    "order": 51,
+    "nearExit": "不明",
+    "url": "https://apiadome.com/floor_map_1",
+    "note": "公式ショップ一覧のNo.順（49は欠番）。アピアCENTER。内側ブロックのため、公式図の区画だけでは面する通路の側を断定できない。公式フロアマップ（JRタワー公式PDF https://www.jr-tower.jp/assets/pdf/jrtower-floor-map-20260901.pdf ）に出口番号の記載なし"
+  },
+  {
+    "area": "アピア",
+    "name": "ごまそば・天ぷら・酒処 遊鶴",
+    "category": "ダイニング＆カフェ[そば]",
+    "side": "不明",
+    "order": 52,
+    "nearExit": "不明",
+    "url": "https://apiadome.com/floor_map_1",
+    "note": "公式ショップ一覧のNo.順（49は欠番）。アピアCENTER。内側ブロックのため、公式図の区画だけでは面する通路の側を断定できない。公式フロアマップ（JRタワー公式PDF https://www.jr-tower.jp/assets/pdf/jrtower-floor-map-20260901.pdf ）に出口番号の記載なし"
+  },
+  {
+    "area": "アピア",
+    "name": "マクドナルド",
+    "category": "ダイニング＆カフェ[ファストフード]",
+    "side": "不明",
+    "order": 53,
+    "nearExit": "不明",
+    "url": "https://apiadome.com/floor_map_1",
+    "note": "公式ショップ一覧のNo.順（49は欠番）。アピアCENTER。内側ブロックのため、公式図の区画だけでは面する通路の側を断定できない。公式フロアマップ（JRタワー公式PDF https://www.jr-tower.jp/assets/pdf/jrtower-floor-map-20260901.pdf ）に出口番号の記載なし"
+  },
+  {
+    "area": "アピア",
+    "name": "サリュ",
+    "category": "生活＆インテリア[生活雑貨]",
+    "side": "不明",
+    "order": 54,
+    "nearExit": "不明",
+    "url": "https://apiadome.com/floor_map_1",
+    "note": "公式ショップ一覧のNo.順（49は欠番）。アピアCENTER。内側ブロックのため、公式図の区画だけでは面する通路の側を断定できない。公式フロアマップ（JRタワー公式PDF https://www.jr-tower.jp/assets/pdf/jrtower-floor-map-20260901.pdf ）に出口番号の記載なし"
+  },
+  {
+    "area": "アピア",
+    "name": "オンデーズ",
+    "category": "ヘルス＆ビューティ[メガネ]",
+    "side": "不明",
+    "order": 55,
+    "nearExit": "不明",
+    "url": "https://apiadome.com/floor_map_1",
+    "note": "公式ショップ一覧のNo.順（49は欠番）。アピアCENTER。内側ブロックのため、公式図の区画だけでは面する通路の側を断定できない。公式フロアマップ（JRタワー公式PDF https://www.jr-tower.jp/assets/pdf/jrtower-floor-map-20260901.pdf ）に出口番号の記載なし"
+  },
+  {
+    "area": "アピア",
+    "name": "キャッシュサービスコーナー",
+    "category": "サービス[ATM]",
+    "side": "不明",
+    "order": 56,
+    "nearExit": "不明",
+    "url": "https://apiadome.com/floor_map_1",
+    "note": "公式ショップ一覧のNo.順（49は欠番）。アピアCENTER。内側ブロックのため、公式図の区画だけでは面する通路の側を断定できない。公式フロアマップ（JRタワー公式PDF https://www.jr-tower.jp/assets/pdf/jrtower-floor-map-20260901.pdf ）に出口番号の記載なし"
+  },
+  {
+    "area": "アピア",
+    "name": "3コインズ",
+    "category": "生活＆インテリア[生活雑貨]",
+    "side": "不明",
+    "order": 57,
+    "nearExit": "不明",
+    "url": "https://apiadome.com/floor_map_1",
+    "note": "公式ショップ一覧のNo.順（49は欠番）。アピアCENTER。内側ブロックのため、公式図の区画だけでは面する通路の側を断定できない。公式フロアマップ（JRタワー公式PDF https://www.jr-tower.jp/assets/pdf/jrtower-floor-map-20260901.pdf ）に出口番号の記載なし"
+  },
+  {
+    "area": "アピア",
+    "name": "コクミン",
+    "category": "ヘルス＆ビューティ[ドラッグストア]",
+    "side": "不明",
+    "order": 58,
+    "nearExit": "不明",
+    "url": "https://apiadome.com/floor_map_1",
+    "note": "公式ショップ一覧のNo.順（49は欠番）。アピアCENTER。内側ブロックのため、公式図の区画だけでは面する通路の側を断定できない。公式フロアマップ（JRタワー公式PDF https://www.jr-tower.jp/assets/pdf/jrtower-floor-map-20260901.pdf ）に出口番号の記載なし"
+  },
+  {
+    "area": "アピア",
+    "name": "上島珈琲店",
+    "category": "ダイニング＆カフェ[カフェ]",
+    "side": "不明",
+    "order": 59,
+    "nearExit": "不明",
+    "url": "https://apiadome.com/floor_map_1",
+    "note": "公式ショップ一覧のNo.順（49は欠番）。アピアCENTER。内側ブロックのため、公式図の区画だけでは面する通路の側を断定できない。公式フロアマップ（JRタワー公式PDF https://www.jr-tower.jp/assets/pdf/jrtower-floor-map-20260901.pdf ）に出口番号の記載なし"
+  },
+  {
+    "area": "アピア",
+    "name": "プールスタジオ アリヴィエ",
+    "category": "ファッション[レディス]",
+    "side": "不明",
+    "order": 60,
+    "nearExit": "不明",
+    "url": "https://apiadome.com/floor_map_1",
+    "note": "公式ショップ一覧のNo.順（49は欠番）。アピアCENTER。内側ブロックのため、公式図の区画だけでは面する通路の側を断定できない。公式フロアマップ（JRタワー公式PDF https://www.jr-tower.jp/assets/pdf/jrtower-floor-map-20260901.pdf ）に出口番号の記載なし"
+  },
+  {
+    "area": "アピア",
+    "name": "ストラ",
+    "category": "ファッション[レディス]",
+    "side": "不明",
+    "order": 61,
+    "nearExit": "不明",
+    "url": "https://apiadome.com/floor_map_1",
+    "note": "公式ショップ一覧のNo.順（49は欠番）。アピアCENTER。内側ブロックのため、公式図の区画だけでは面する通路の側を断定できない。公式フロアマップ（JRタワー公式PDF https://www.jr-tower.jp/assets/pdf/jrtower-floor-map-20260901.pdf ）に出口番号の記載なし"
+  },
+  {
+    "area": "アピア",
+    "name": "ラコレ",
+    "category": "ファッション[レディス・雑貨]",
+    "side": "不明",
+    "order": 62,
+    "nearExit": "不明",
+    "url": "https://apiadome.com/floor_map_1",
+    "note": "公式ショップ一覧のNo.順（49は欠番）。アピアCENTER。内側ブロックのため、公式図の区画だけでは面する通路の側を断定できない。公式フロアマップ（JRタワー公式PDF https://www.jr-tower.jp/assets/pdf/jrtower-floor-map-20260901.pdf ）に出口番号の記載なし"
+  },
+  {
+    "area": "アピア",
+    "name": "オリエンタルトラフィック",
+    "category": "ファッション[シューズ]",
+    "side": "不明",
+    "order": 63,
+    "nearExit": "不明",
+    "url": "https://apiadome.com/floor_map_1",
+    "note": "公式ショップ一覧のNo.順（49は欠番）。アピアCENTER。内側ブロックのため、公式図の区画だけでは面する通路の側を断定できない。公式フロアマップ（JRタワー公式PDF https://www.jr-tower.jp/assets/pdf/jrtower-floor-map-20260901.pdf ）に出口番号の記載なし"
+  },
+  {
+    "area": "アピア",
+    "name": "ソフトバンク",
+    "category": "サービス[携帯電話]",
+    "side": "不明",
+    "order": 64,
+    "nearExit": "不明",
+    "url": "https://apiadome.com/floor_map_1",
+    "note": "公式ショップ一覧のNo.順（49は欠番）。アピアCENTER。内側ブロックのため、公式図の区画だけでは面する通路の側を断定できない。公式フロアマップ（JRタワー公式PDF https://www.jr-tower.jp/assets/pdf/jrtower-floor-map-20260901.pdf ）に出口番号の記載なし"
+  },
+  {
+    "area": "アピア",
+    "name": "カルディコーヒーファーム",
+    "category": "食品[コーヒー豆・輸入食品]",
+    "side": "不明",
+    "order": 65,
+    "nearExit": "不明",
+    "url": "https://apiadome.com/floor_map_1",
+    "note": "公式ショップ一覧のNo.順（49は欠番）。アピアCENTER。内側ブロックのため、公式図の区画だけでは面する通路の側を断定できない。公式フロアマップ（JRタワー公式PDF https://www.jr-tower.jp/assets/pdf/jrtower-floor-map-20260901.pdf ）に出口番号の記載なし"
+  },
+  {
+    "area": "アピア",
+    "name": "三本珈琲店",
+    "category": "ダイニング＆カフェ[カフェ]",
+    "side": "不明",
+    "order": 66,
+    "nearExit": "不明",
+    "url": "https://apiadome.com/floor_map_1",
+    "note": "公式ショップ一覧のNo.順（49は欠番）。アピアCENTER。内側ブロックのため、公式図の区画だけでは面する通路の側を断定できない。公式フロアマップ（JRタワー公式PDF https://www.jr-tower.jp/assets/pdf/jrtower-floor-map-20260901.pdf ）に出口番号の記載なし"
+  },
+  {
+    "area": "アピア",
+    "name": "マリークワント",
+    "category": "ヘルス＆ビューティ[コスメティックス・レディス]",
+    "side": "不明",
+    "order": 67,
+    "nearExit": "不明",
+    "url": "https://apiadome.com/floor_map_1",
+    "note": "公式ショップ一覧のNo.順（49は欠番）。アピアCENTER。内側ブロックのため、公式図の区画だけでは面する通路の側を断定できない。公式フロアマップ（JRタワー公式PDF https://www.jr-tower.jp/assets/pdf/jrtower-floor-map-20260901.pdf ）に出口番号の記載なし"
+  },
+  {
+    "area": "アピア",
+    "name": "ルーニィ",
+    "category": "ファッション[レディス]",
+    "side": "不明",
+    "order": 68,
+    "nearExit": "不明",
+    "url": "https://apiadome.com/floor_map_1",
+    "note": "公式ショップ一覧のNo.順（49は欠番）。アピアCENTER。内側ブロックのため、公式図の区画だけでは面する通路の側を断定できない。公式フロアマップ（JRタワー公式PDF https://www.jr-tower.jp/assets/pdf/jrtower-floor-map-20260901.pdf ）に出口番号の記載なし"
+  },
+  {
+    "area": "アピア",
+    "name": "ナチュラルビューティーベーシック",
+    "category": "ファッション[レディス]",
+    "side": "不明",
+    "order": 69,
+    "nearExit": "不明",
+    "url": "https://apiadome.com/floor_map_1",
+    "note": "公式ショップ一覧のNo.順（49は欠番）。アピアCENTER。内側ブロックのため、公式図の区画だけでは面する通路の側を断定できない。公式フロアマップ（JRタワー公式PDF https://www.jr-tower.jp/assets/pdf/jrtower-floor-map-20260901.pdf ）に出口番号の記載なし"
+  },
+  {
+    "area": "アピア",
+    "name": "ナチュラルキッチン アンド",
+    "category": "生活＆インテリア[生活雑貨]",
+    "side": "不明",
+    "order": 70,
+    "nearExit": "不明",
+    "url": "https://apiadome.com/floor_map_1",
+    "note": "公式ショップ一覧のNo.順（49は欠番）。アピアCENTER。内側ブロックのため、公式図の区画だけでは面する通路の側を断定できない。公式フロアマップ（JRタワー公式PDF https://www.jr-tower.jp/assets/pdf/jrtower-floor-map-20260901.pdf ）に出口番号の記載なし"
+  },
+  {
+    "area": "アピア",
+    "name": "クイーンズウェイ",
+    "category": "ヘルス＆ビューティ[リラクセーション]",
+    "side": "不明",
+    "order": 71,
+    "nearExit": "不明",
+    "url": "https://apiadome.com/floor_map_1",
+    "note": "公式ショップ一覧のNo.順（49は欠番）。アピアCENTER。内側ブロックのため、公式図の区画だけでは面する通路の側を断定できない。公式フロアマップ（JRタワー公式PDF https://www.jr-tower.jp/assets/pdf/jrtower-floor-map-20260901.pdf ）に出口番号の記載なし"
+  },
+  {
+    "area": "アピア",
+    "name": "アース ミュージック ＆ エコロジー スーパー プレミアム ストア",
+    "category": "ファッション[レディス]",
+    "side": "不明",
+    "order": 72,
+    "nearExit": "不明",
+    "url": "https://apiadome.com/floor_map_1",
+    "note": "公式ショップ一覧のNo.順（49は欠番）。アピアCENTER。内側ブロックのため、公式図の区画だけでは面する通路の側を断定できない。公式フロアマップ（JRタワー公式PDF https://www.jr-tower.jp/assets/pdf/jrtower-floor-map-20260901.pdf ）に出口番号の記載なし"
+  },
+  {
+    "area": "アピア",
+    "name": "スーツセレクト",
+    "category": "ファッション[レディス・メンズ]",
+    "side": "不明",
+    "order": 73,
+    "nearExit": "不明",
+    "url": "https://apiadome.com/floor_map_1",
+    "note": "公式ショップ一覧のNo.順（49は欠番）。アピアCENTER。内側ブロックのため、公式図の区画だけでは面する通路の側を断定できない。公式フロアマップ（JRタワー公式PDF https://www.jr-tower.jp/assets/pdf/jrtower-floor-map-20260901.pdf ）に出口番号の記載なし"
+  },
+  {
+    "area": "アピア",
+    "name": "キデイランド POP UP SHOP",
+    "category": "カルチャー＆エンターテインメント[キャラクター雑貨]",
+    "side": "不明",
+    "order": 74,
+    "nearExit": "不明",
+    "url": "https://apiadome.com/floor_map_1",
+    "note": "公式ショップ一覧のNo.順（49は欠番）。アピアCENTER。内側ブロックのため、公式図の区画だけでは面する通路の側を断定できない。公式フロアマップ（JRタワー公式PDF https://www.jr-tower.jp/assets/pdf/jrtower-floor-map-20260901.pdf ）に出口番号の記載なし"
+  },
+  {
+    "area": "アピア",
+    "name": "銀座マギー",
+    "category": "ファッション[レディス]",
+    "side": "不明",
+    "order": 75,
+    "nearExit": "不明",
+    "url": "https://apiadome.com/floor_map_1",
+    "note": "公式ショップ一覧のNo.順（49は欠番）。アピアCENTER。内側ブロックのため、公式図の区画だけでは面する通路の側を断定できない。公式フロアマップ（JRタワー公式PDF https://www.jr-tower.jp/assets/pdf/jrtower-floor-map-20260901.pdf ）に出口番号の記載なし"
+  },
+  {
+    "area": "アピア",
+    "name": "レコルト",
+    "category": "ファッション[シューズ]",
+    "side": "不明",
+    "order": 76,
+    "nearExit": "不明",
+    "url": "https://apiadome.com/floor_map_1",
+    "note": "公式ショップ一覧のNo.順（49は欠番）。アピアCENTER。内側ブロックのため、公式図の区画だけでは面する通路の側を断定できない。公式フロアマップ（JRタワー公式PDF https://www.jr-tower.jp/assets/pdf/jrtower-floor-map-20260901.pdf ）に出口番号の記載なし"
+  },
+  {
+    "area": "アピア",
+    "name": "サンアイリゾート ノーザリー",
+    "category": "ファッション[ランジェリー・水着]",
+    "side": "不明",
+    "order": 77,
+    "nearExit": "不明",
+    "url": "https://apiadome.com/floor_map_1",
+    "note": "公式ショップ一覧のNo.順（49は欠番）。アピアCENTER。内側ブロックのため、公式図の区画だけでは面する通路の側を断定できない。公式フロアマップ（JRタワー公式PDF https://www.jr-tower.jp/assets/pdf/jrtower-floor-map-20260901.pdf ）に出口番号の記載なし"
+  },
+  {
+    "area": "アピア",
+    "name": "とみおかクリーニング LIFE LAB.",
+    "category": "生活＆インテリア[生活雑貨]",
+    "side": "不明",
+    "order": 78,
+    "nearExit": "不明",
+    "url": "https://apiadome.com/floor_map_1",
+    "note": "公式ショップ一覧のNo.順（49は欠番）。アピアCENTER。内側ブロックのため、公式図の区画だけでは面する通路の側を断定できない。公式フロアマップ（JRタワー公式PDF https://www.jr-tower.jp/assets/pdf/jrtower-floor-map-20260901.pdf ）に出口番号の記載なし"
+  },
+  {
+    "area": "アピア",
+    "name": "DHC",
+    "category": "ヘルス＆ビューティ[健康食品・サプリメント・コスメティック]",
+    "side": "不明",
+    "order": 79,
+    "nearExit": "不明",
+    "url": "https://apiadome.com/floor_map_1",
+    "note": "公式ショップ一覧のNo.順（49は欠番）。アピアCENTER。内側ブロックのため、公式図の区画だけでは面する通路の側を断定できない。公式フロアマップ（JRタワー公式PDF https://www.jr-tower.jp/assets/pdf/jrtower-floor-map-20260901.pdf ）に出口番号の記載なし"
+  },
+  {
+    "area": "アピア",
+    "name": "アテニア",
+    "category": "ヘルス＆ビューティ[コスメティック]",
+    "side": "不明",
+    "order": 80,
+    "nearExit": "不明",
+    "url": "https://apiadome.com/floor_map_1",
+    "note": "公式ショップ一覧のNo.順（49は欠番）。アピアCENTER。内側ブロックのため、公式図の区画だけでは面する通路の側を断定できない。公式フロアマップ（JRタワー公式PDF https://www.jr-tower.jp/assets/pdf/jrtower-floor-map-20260901.pdf ）に出口番号の記載なし"
+  },
+  {
+    "area": "アピア",
+    "name": "富士メガネ",
+    "category": "ヘルス＆ビューティ[メガネ・コンタクト]",
+    "side": "不明",
+    "order": 81,
+    "nearExit": "不明",
+    "url": "https://apiadome.com/floor_map_1",
+    "note": "公式ショップ一覧のNo.順（49は欠番）。アピアCENTER。内側ブロックのため、公式図の区画だけでは面する通路の側を断定できない。公式フロアマップ（JRタワー公式PDF https://www.jr-tower.jp/assets/pdf/jrtower-floor-map-20260901.pdf ）に出口番号の記載なし"
+  },
+  {
+    "area": "アピア",
+    "name": "エメ",
+    "category": "ファッション[ドレス・フォーマル]",
+    "side": "不明",
+    "order": 82,
+    "nearExit": "不明",
+    "url": "https://apiadome.com/floor_map_1",
+    "note": "公式ショップ一覧のNo.順（49は欠番）。アピアCENTER。内側ブロックのため、公式図の区画だけでは面する通路の側を断定できない。公式フロアマップ（JRタワー公式PDF https://www.jr-tower.jp/assets/pdf/jrtower-floor-map-20260901.pdf ）に出口番号の記載なし"
+  },
+  {
+    "area": "アピア",
+    "name": "エルーラ",
+    "category": "ファッション[レディス]",
+    "side": "不明",
+    "order": 83,
+    "nearExit": "不明",
+    "url": "https://apiadome.com/floor_map_1",
+    "note": "公式ショップ一覧のNo.順（49は欠番）。アピアCENTER。内側ブロックのため、公式図の区画だけでは面する通路の側を断定できない。公式フロアマップ（JRタワー公式PDF https://www.jr-tower.jp/assets/pdf/jrtower-floor-map-20260901.pdf ）に出口番号の記載なし"
+  },
+  {
+    "area": "アピア",
+    "name": "レトロガール",
+    "category": "ファッション[レディス]",
+    "side": "不明",
+    "order": 84,
+    "nearExit": "不明",
+    "url": "https://apiadome.com/floor_map_1",
+    "note": "公式ショップ一覧のNo.順（49は欠番）。アピアCENTER。内側ブロックのため、公式図の区画だけでは面する通路の側を断定できない。公式フロアマップ（JRタワー公式PDF https://www.jr-tower.jp/assets/pdf/jrtower-floor-map-20260901.pdf ）に出口番号の記載なし"
+  },
+  {
+    "area": "アピア",
+    "name": "フリーズマート",
+    "category": "ファッション[レディス]",
+    "side": "不明",
+    "order": 85,
+    "nearExit": "不明",
+    "url": "https://apiadome.com/floor_map_1",
+    "note": "公式ショップ一覧のNo.順（49は欠番）。アピアCENTER。内側ブロックのため、公式図の区画だけでは面する通路の側を断定できない。公式フロアマップ（JRタワー公式PDF https://www.jr-tower.jp/assets/pdf/jrtower-floor-map-20260901.pdf ）に出口番号の記載なし"
+  },
+  {
+    "area": "アピア",
+    "name": "アパートバイ",
+    "category": "ファッション[レディス]",
+    "side": "不明",
+    "order": 86,
+    "nearExit": "不明",
+    "url": "https://apiadome.com/floor_map_1",
+    "note": "公式ショップ一覧のNo.順（49は欠番）。アピアCENTER。内側ブロックのため、公式図の区画だけでは面する通路の側を断定できない。公式フロアマップ（JRタワー公式PDF https://www.jr-tower.jp/assets/pdf/jrtower-floor-map-20260901.pdf ）に出口番号の記載なし"
+  },
+  {
+    "area": "アピア",
+    "name": "オペーク ドット クリップ",
+    "category": "ファッション[レディス]",
+    "side": "不明",
+    "order": 87,
+    "nearExit": "不明",
+    "url": "https://apiadome.com/floor_map_1",
+    "note": "公式ショップ一覧のNo.順（49は欠番）。アピアCENTER。内側ブロックのため、公式図の区画だけでは面する通路の側を断定できない。公式フロアマップ（JRタワー公式PDF https://www.jr-tower.jp/assets/pdf/jrtower-floor-map-20260901.pdf ）に出口番号の記載なし"
+  },
+  {
+    "area": "アピア",
+    "name": "ラ・モードプラス",
+    "category": "ファッション[レディス]",
+    "side": "不明",
+    "order": 88,
+    "nearExit": "不明",
+    "url": "https://apiadome.com/floor_map_1",
+    "note": "公式ショップ一覧のNo.順（49は欠番）。アピアCENTER。内側ブロックのため、公式図の区画だけでは面する通路の側を断定できない。公式フロアマップ（JRタワー公式PDF https://www.jr-tower.jp/assets/pdf/jrtower-floor-map-20260901.pdf ）に出口番号の記載なし"
+  },
+  {
+    "area": "アピア",
+    "name": "ビーハウス星の国",
+    "category": "ヘルス＆ビューティ[コスメティック]",
+    "side": "不明",
+    "order": 89,
+    "nearExit": "不明",
+    "url": "https://apiadome.com/floor_map_1",
+    "note": "公式ショップ一覧のNo.順（49は欠番）。アピアCENTER。内側ブロックのため、公式図の区画だけでは面する通路の側を断定できない。公式フロアマップ（JRタワー公式PDF https://www.jr-tower.jp/assets/pdf/jrtower-floor-map-20260901.pdf ）に出口番号の記載なし"
+  },
+  {
+    "area": "アピア",
+    "name": "アクシーズファム",
+    "category": "ファッション[レディス・キッズ]",
+    "side": "不明",
+    "order": 90,
+    "nearExit": "不明",
+    "url": "https://apiadome.com/floor_map_1",
+    "note": "公式ショップ一覧のNo.順（49は欠番）。アピアCENTER。内側ブロックのため、公式図の区画だけでは面する通路の側を断定できない。公式フロアマップ（JRタワー公式PDF https://www.jr-tower.jp/assets/pdf/jrtower-floor-map-20260901.pdf ）に出口番号の記載なし"
+  },
+  {
+    "area": "アピア",
+    "name": "マルシェドブルーエプリュス",
+    "category": "生活＆インテリア[生活雑貨]",
+    "side": "不明",
+    "order": 91,
+    "nearExit": "不明",
+    "url": "https://apiadome.com/floor_map_1",
+    "note": "公式ショップ一覧のNo.順（49は欠番）。アピアCENTER。内側ブロックのため、公式図の区画だけでは面する通路の側を断定できない。公式フロアマップ（JRタワー公式PDF https://www.jr-tower.jp/assets/pdf/jrtower-floor-map-20260901.pdf ）に出口番号の記載なし"
+  },
+  {
+    "area": "アピア",
+    "name": "イーボル",
+    "category": "ファッション[シューズ]",
+    "side": "不明",
+    "order": 92,
+    "nearExit": "不明",
+    "url": "https://apiadome.com/floor_map_1",
+    "note": "公式ショップ一覧のNo.順（49は欠番）。アピアCENTER。内側ブロックのため、公式図の区画だけでは面する通路の側を断定できない。公式フロアマップ（JRタワー公式PDF https://www.jr-tower.jp/assets/pdf/jrtower-floor-map-20260901.pdf ）に出口番号の記載なし"
+  },
+  {
+    "area": "アピア",
+    "name": "トリンプ",
+    "category": "ファッション[ランジェリー]",
+    "side": "不明",
+    "order": 93,
+    "nearExit": "不明",
+    "url": "https://apiadome.com/floor_map_1",
+    "note": "公式ショップ一覧のNo.順（49は欠番）。アピアCENTER。内側ブロックのため、公式図の区画だけでは面する通路の側を断定できない。公式フロアマップ（JRタワー公式PDF https://www.jr-tower.jp/assets/pdf/jrtower-floor-map-20260901.pdf ）に出口番号の記載なし"
+  },
+  {
+    "area": "アピア",
+    "name": "ゾフ",
+    "category": "ヘルス＆ビューティ[メガネ]",
+    "side": "不明",
+    "order": 94,
+    "nearExit": "不明",
+    "url": "https://apiadome.com/floor_map_1",
+    "note": "公式ショップ一覧のNo.順（49は欠番）。アピアCENTER。内側ブロックのため、公式図の区画だけでは面する通路の側を断定できない。公式フロアマップ（JRタワー公式PDF https://www.jr-tower.jp/assets/pdf/jrtower-floor-map-20260901.pdf ）に出口番号の記載なし"
+  },
+  {
+    "area": "アピア",
+    "name": "リブ",
+    "category": "ファッション[レディス・メンズ・ファッション雑貨・シューズ・雑貨]",
+    "side": "不明",
+    "order": 95,
+    "nearExit": "不明",
+    "url": "https://apiadome.com/floor_map_1",
+    "note": "公式ショップ一覧のNo.順（49は欠番）。アピアCENTER。内側ブロックのため、公式図の区画だけでは面する通路の側を断定できない。公式フロアマップ（JRタワー公式PDF https://www.jr-tower.jp/assets/pdf/jrtower-floor-map-20260901.pdf ）に出口番号の記載なし"
+  },
+  {
+    "area": "アピア",
+    "name": "Sanrio",
+    "category": "カルチャー＆エンターテインメント[キャラクター雑貨]",
+    "side": "不明",
+    "order": 96,
+    "nearExit": "不明",
+    "url": "https://apiadome.com/floor_map_1",
+    "note": "公式ショップ一覧のNo.順（49は欠番）。アピアCENTER。内側ブロックのため、公式図の区画だけでは面する通路の側を断定できない。公式フロアマップ（JRタワー公式PDF https://www.jr-tower.jp/assets/pdf/jrtower-floor-map-20260901.pdf ）に出口番号の記載なし"
+  },
+  {
+    "area": "アピア",
+    "name": "久世福商店",
+    "category": "食品[総合食品]",
+    "side": "不明",
+    "order": 97,
+    "nearExit": "不明",
+    "url": "https://apiadome.com/floor_map_1",
+    "note": "公式ショップ一覧のNo.順（49は欠番）。アピアCENTER。内側ブロックのため、公式図の区画だけでは面する通路の側を断定できない。公式フロアマップ（JRタワー公式PDF https://www.jr-tower.jp/assets/pdf/jrtower-floor-map-20260901.pdf ）に出口番号の記載なし"
+  },
+  {
+    "area": "アピア",
+    "name": "a.v.v",
+    "category": "ファッション[レディス]",
+    "side": "不明",
+    "order": 98,
+    "nearExit": "不明",
+    "url": "https://apiadome.com/floor_map_1",
+    "note": "公式ショップ一覧のNo.順（49は欠番）。アピアCENTER。内側ブロックのため、公式図の区画だけでは面する通路の側を断定できない。公式フロアマップ（JRタワー公式PDF https://www.jr-tower.jp/assets/pdf/jrtower-floor-map-20260901.pdf ）に出口番号の記載なし"
+  },
+  {
+    "area": "アピア",
+    "name": "ビス",
+    "category": "ファッション[レディス]",
+    "side": "不明",
+    "order": 99,
+    "nearExit": "不明",
+    "url": "https://apiadome.com/floor_map_1",
+    "note": "公式ショップ一覧のNo.順（49は欠番）。アピアCENTER。内側ブロックのため、公式図の区画だけでは面する通路の側を断定できない。公式フロアマップ（JRタワー公式PDF https://www.jr-tower.jp/assets/pdf/jrtower-floor-map-20260901.pdf ）に出口番号の記載なし"
+  },
+  {
+    "area": "アピア",
+    "name": "靴下屋",
+    "category": "ファッション[靴下]",
+    "side": "南側",
+    "order": 100,
+    "nearExit": "不明",
+    "url": "https://apiadome.com/floor_map_1",
+    "note": "公式ショップ一覧のNo.順（49は欠番）。アピアCENTER。アピアCENTER マーケットウォーク南側の外側列。公式フロアマップ（JRタワー公式PDF https://www.jr-tower.jp/assets/pdf/jrtower-floor-map-20260901.pdf ）に出口番号の記載なし"
+  },
+  {
+    "area": "アピア",
+    "name": "ラリン",
+    "category": "ヘルス＆ビューティ[コスメティック]",
+    "side": "南側",
+    "order": 101,
+    "nearExit": "不明",
+    "url": "https://apiadome.com/floor_map_1",
+    "note": "公式ショップ一覧のNo.順（49は欠番）。アピアCENTER。アピアCENTER マーケットウォーク南側の外側列。公式フロアマップ（JRタワー公式PDF https://www.jr-tower.jp/assets/pdf/jrtower-floor-map-20260901.pdf ）に出口番号の記載なし"
+  },
+  {
+    "area": "アピア",
+    "name": "タビオ メン",
+    "category": "ファッション[靴下]",
+    "side": "南側",
+    "order": 102,
+    "nearExit": "不明",
+    "url": "https://apiadome.com/floor_map_1",
+    "note": "公式ショップ一覧のNo.順（49は欠番）。アピアCENTER。アピアCENTER マーケットウォーク南側の外側列。公式フロアマップ（JRタワー公式PDF https://www.jr-tower.jp/assets/pdf/jrtower-floor-map-20260901.pdf ）に出口番号の記載なし"
+  },
+  {
+    "area": "アピア",
+    "name": "果汁工房果琳",
+    "category": "ダイニング＆カフェ[ジュースバー]",
+    "side": "南側",
+    "order": 103,
+    "nearExit": "不明",
+    "url": "https://apiadome.com/floor_map_1",
+    "note": "公式ショップ一覧のNo.順（49は欠番）。アピアCENTER。アピアCENTER マーケットウォーク南側の外側列。公式フロアマップ（JRタワー公式PDF https://www.jr-tower.jp/assets/pdf/jrtower-floor-map-20260901.pdf ）に出口番号の記載なし"
+  },
+  {
+    "area": "アピア",
+    "name": "メラーンジュ",
+    "category": "ファッション[レディス]",
+    "side": "南側",
+    "order": 104,
+    "nearExit": "不明",
+    "url": "https://apiadome.com/floor_map_1",
+    "note": "公式ショップ一覧のNo.順（49は欠番）。アピアCENTER。アピアCENTER マーケットウォーク南側の外側列。公式フロアマップ（JRタワー公式PDF https://www.jr-tower.jp/assets/pdf/jrtower-floor-map-20260901.pdf ）に出口番号の記載なし"
+  },
+  {
+    "area": "アピア",
+    "name": "ファンケル",
+    "category": "ヘルス＆ビューティ[健康食品・サプリメント・コスメティック]",
+    "side": "南側",
+    "order": 105,
+    "nearExit": "不明",
+    "url": "https://apiadome.com/floor_map_1",
+    "note": "公式ショップ一覧のNo.順（49は欠番）。アピアCENTER。アピアCENTER マーケットウォーク南側の外側列。公式フロアマップ（JRタワー公式PDF https://www.jr-tower.jp/assets/pdf/jrtower-floor-map-20260901.pdf ）に出口番号の記載なし"
+  },
+  {
+    "area": "アピア",
+    "name": "時計・ZIPPO まつむら",
+    "category": "ファッション[ウォッチ・ZIPPO]",
+    "side": "南側",
+    "order": 106,
+    "nearExit": "不明",
+    "url": "https://apiadome.com/floor_map_1",
+    "note": "公式ショップ一覧のNo.順（49は欠番）。アピアCENTER。アピアCENTER マーケットウォーク南側の外側列。公式フロアマップ（JRタワー公式PDF https://www.jr-tower.jp/assets/pdf/jrtower-floor-map-20260901.pdf ）に出口番号の記載なし"
+  },
+  {
+    "area": "アピア",
+    "name": "メーカーズシャツ鎌倉",
+    "category": "ファッション[レディス・メンズ]",
+    "side": "南側",
+    "order": 107,
+    "nearExit": "不明",
+    "url": "https://apiadome.com/floor_map_1",
+    "note": "公式ショップ一覧のNo.順（49は欠番）。アピアCENTER。アピアCENTER マーケットウォーク南側の外側列。公式フロアマップ（JRタワー公式PDF https://www.jr-tower.jp/assets/pdf/jrtower-floor-map-20260901.pdf ）に出口番号の記載なし"
+  },
+  {
+    "area": "アピア",
+    "name": "バッグのムラタ",
+    "category": "ファッション[バッグ]",
+    "side": "南側",
+    "order": 108,
+    "nearExit": "不明",
+    "url": "https://apiadome.com/floor_map_1",
+    "note": "公式ショップ一覧のNo.順（49は欠番）。アピアCENTER。アピアCENTER マーケットウォーク南側の外側列。公式フロアマップ（JRタワー公式PDF https://www.jr-tower.jp/assets/pdf/jrtower-floor-map-20260901.pdf ）に出口番号の記載なし"
+  },
+  {
+    "area": "アピア",
+    "name": "アクセサリーズ ブラッサム",
+    "category": "ファッション[アクセサリー]",
+    "side": "南側",
+    "order": 109,
+    "nearExit": "不明",
+    "url": "https://apiadome.com/floor_map_1",
+    "note": "公式ショップ一覧のNo.順（49は欠番）。アピアCENTER。アピアCENTER マーケットウォーク南側の外側列。公式フロアマップ（JRタワー公式PDF https://www.jr-tower.jp/assets/pdf/jrtower-floor-map-20260901.pdf ）に出口番号の記載なし"
+  },
+  {
+    "area": "アピア",
+    "name": "Pasco夢パン工房",
+    "category": "ダイニング＆カフェ[パン・カフェ]",
+    "side": "南側",
+    "order": 110,
+    "nearExit": "不明",
+    "url": "https://apiadome.com/floor_map_1",
+    "note": "公式ショップ一覧のNo.順（49は欠番）。アピアCENTER。アピアCENTER マーケットウォーク南側の外側列。公式フロアマップ（JRタワー公式PDF https://www.jr-tower.jp/assets/pdf/jrtower-floor-map-20260901.pdf ）に出口番号の記載なし"
+  },
+  {
+    "area": "ポールタウン",
+    "name": "ジュアン",
+    "category": "飲食・喫茶",
+    "side": "西側",
+    "order": 1,
+    "nearExit": "不明",
+    "url": "https://www.sapporo-chikagai.jp/assets/img/floor/chikamap_j.pdf",
+    "note": "公式フロアマップPDF（2026年11月末更新）の番号順。1-43が西側を北から南へ、44-75が東側を北から南へ（38は欠番）。公式図に出口番号の記載なし"
+  },
+  {
+    "area": "ポールタウン",
+    "name": "POPUP SHOP",
+    "category": "不明",
+    "side": "西側",
+    "order": 2,
+    "nearExit": "不明",
+    "url": "https://www.sapporo-chikagai.jp/assets/img/floor/chikamap_j.pdf",
+    "note": "公式フロアマップPDF（2026年11月末更新）の番号順。1-43が西側を北から南へ、44-75が東側を北から南へ（38は欠番）。公式図に出口番号の記載なし。図中のみで店舗一覧に業種記載なし"
+  },
+  {
+    "area": "ポールタウン",
+    "name": "Laline",
+    "category": "化粧品・くすり",
+    "side": "西側",
+    "order": 3,
+    "nearExit": "不明",
+    "url": "https://www.sapporo-chikagai.jp/assets/img/floor/chikamap_j.pdf",
+    "note": "公式フロアマップPDF（2026年11月末更新）の番号順。1-43が西側を北から南へ、44-75が東側を北から南へ（38は欠番）。公式図に出口番号の記載なし"
+  },
+  {
+    "area": "ポールタウン",
+    "name": "natural couture",
+    "category": "衣料品",
+    "side": "西側",
+    "order": 4,
+    "nearExit": "不明",
+    "url": "https://www.sapporo-chikagai.jp/assets/img/floor/chikamap_j.pdf",
+    "note": "公式フロアマップPDF（2026年11月末更新）の番号順。1-43が西側を北から南へ、44-75が東側を北から南へ（38は欠番）。公式図に出口番号の記載なし"
+  },
+  {
+    "area": "ポールタウン",
+    "name": "an-zu",
+    "category": "服飾雑貨",
+    "side": "西側",
+    "order": 5,
+    "nearExit": "不明",
+    "url": "https://www.sapporo-chikagai.jp/assets/img/floor/chikamap_j.pdf",
+    "note": "公式フロアマップPDF（2026年11月末更新）の番号順。1-43が西側を北から南へ、44-75が東側を北から南へ（38は欠番）。公式図に出口番号の記載なし"
+  },
+  {
+    "area": "ポールタウン",
+    "name": "L'OCCITANE",
+    "category": "化粧品・くすり",
+    "side": "西側",
+    "order": 6,
+    "nearExit": "不明",
+    "url": "https://www.sapporo-chikagai.jp/assets/img/floor/chikamap_j.pdf",
+    "note": "公式フロアマップPDF（2026年11月末更新）の番号順。1-43が西側を北から南へ、44-75が東側を北から南へ（38は欠番）。公式図に出口番号の記載なし"
+  },
+  {
+    "area": "ポールタウン",
+    "name": "one after another NICE CLAUP",
+    "category": "衣料品",
+    "side": "西側",
+    "order": 7,
+    "nearExit": "不明",
+    "url": "https://www.sapporo-chikagai.jp/assets/img/floor/chikamap_j.pdf",
+    "note": "公式フロアマップPDF（2026年11月末更新）の番号順。1-43が西側を北から南へ、44-75が東側を北から南へ（38は欠番）。公式図に出口番号の記載なし"
+  },
+  {
+    "area": "ポールタウン",
+    "name": "&Candy.r",
+    "category": "衣料品",
+    "side": "西側",
+    "order": 8,
+    "nearExit": "不明",
+    "url": "https://www.sapporo-chikagai.jp/assets/img/floor/chikamap_j.pdf",
+    "note": "公式フロアマップPDF（2026年11月末更新）の番号順。1-43が西側を北から南へ、44-75が東側を北から南へ（38は欠番）。公式図に出口番号の記載なし"
+  },
+  {
+    "area": "ポールタウン",
+    "name": "FUJIMEGANE KIDS COLLECTION",
+    "category": "服飾雑貨",
+    "side": "西側",
+    "order": 9,
+    "nearExit": "不明",
+    "url": "https://www.sapporo-chikagai.jp/assets/img/floor/chikamap_j.pdf",
+    "note": "公式フロアマップPDF（2026年11月末更新）の番号順。1-43が西側を北から南へ、44-75が東側を北から南へ（38は欠番）。公式図に出口番号の記載なし"
+  },
+  {
+    "area": "ポールタウン",
+    "name": "可否茶館",
+    "category": "飲食・喫茶",
+    "side": "西側",
+    "order": 10,
+    "nearExit": "不明",
+    "url": "https://www.sapporo-chikagai.jp/assets/img/floor/chikamap_j.pdf",
+    "note": "公式フロアマップPDF（2026年11月末更新）の番号順。1-43が西側を北から南へ、44-75が東側を北から南へ（38は欠番）。公式図に出口番号の記載なし"
+  },
+  {
+    "area": "ポールタウン",
+    "name": "CHARLES & KEITH",
+    "category": "服飾雑貨",
+    "side": "西側",
+    "order": 11,
+    "nearExit": "不明",
+    "url": "https://www.sapporo-chikagai.jp/assets/img/floor/chikamap_j.pdf",
+    "note": "公式フロアマップPDF（2026年11月末更新）の番号順。1-43が西側を北から南へ、44-75が東側を北から南へ（38は欠番）。公式図に出口番号の記載なし"
+  },
+  {
+    "area": "ポールタウン",
+    "name": "生活の木",
+    "category": "雑貨",
+    "side": "西側",
+    "order": 12,
+    "nearExit": "不明",
+    "url": "https://www.sapporo-chikagai.jp/assets/img/floor/chikamap_j.pdf",
+    "note": "公式フロアマップPDF（2026年11月末更新）の番号順。1-43が西側を北から南へ、44-75が東側を北から南へ（38は欠番）。公式図に出口番号の記載なし"
+  },
+  {
+    "area": "ポールタウン",
+    "name": "POPUP SHOP",
+    "category": "不明",
+    "side": "西側",
+    "order": 13,
+    "nearExit": "不明",
+    "url": "https://www.sapporo-chikagai.jp/assets/img/floor/chikamap_j.pdf",
+    "note": "公式フロアマップPDF（2026年11月末更新）の番号順。1-43が西側を北から南へ、44-75が東側を北から南へ（38は欠番）。公式図に出口番号の記載なし。図中のみで店舗一覧に業種記載なし"
+  },
+  {
+    "area": "ポールタウン",
+    "name": "Marché de Bleuet plus",
+    "category": "雑貨",
+    "side": "西側",
+    "order": 14,
+    "nearExit": "不明",
+    "url": "https://www.sapporo-chikagai.jp/assets/img/floor/chikamap_j.pdf",
+    "note": "公式フロアマップPDF（2026年11月末更新）の番号順。1-43が西側を北から南へ、44-75が東側を北から南へ（38は欠番）。公式図に出口番号の記載なし"
+  },
+  {
+    "area": "ポールタウン",
+    "name": "BRADELIS New York",
+    "category": "衣料品",
+    "side": "西側",
+    "order": 15,
+    "nearExit": "不明",
+    "url": "https://www.sapporo-chikagai.jp/assets/img/floor/chikamap_j.pdf",
+    "note": "公式フロアマップPDF（2026年11月末更新）の番号順。1-43が西側を北から南へ、44-75が東側を北から南へ（38は欠番）。公式図に出口番号の記載なし"
+  },
+  {
+    "area": "ポールタウン",
+    "name": "Atsugi",
+    "category": "服飾雑貨",
+    "side": "西側",
+    "order": 16,
+    "nearExit": "不明",
+    "url": "https://www.sapporo-chikagai.jp/assets/img/floor/chikamap_j.pdf",
+    "note": "公式フロアマップPDF（2026年11月末更新）の番号順。1-43が西側を北から南へ、44-75が東側を北から南へ（38は欠番）。公式図に出口番号の記載なし"
+  },
+  {
+    "area": "ポールタウン",
+    "name": "Maison de FLEUR",
+    "category": "服飾雑貨",
+    "side": "西側",
+    "order": 17,
+    "nearExit": "不明",
+    "url": "https://www.sapporo-chikagai.jp/assets/img/floor/chikamap_j.pdf",
+    "note": "公式フロアマップPDF（2026年11月末更新）の番号順。1-43が西側を北から南へ、44-75が東側を北から南へ（38は欠番）。公式図に出口番号の記載なし"
+  },
+  {
+    "area": "ポールタウン",
+    "name": "Dr.Martens SAPPORO",
+    "category": "服飾雑貨",
+    "side": "西側",
+    "order": 18,
+    "nearExit": "不明",
+    "url": "https://www.sapporo-chikagai.jp/assets/img/floor/chikamap_j.pdf",
+    "note": "公式フロアマップPDF（2026年11月末更新）の番号順。1-43が西側を北から南へ、44-75が東側を北から南へ（38は欠番）。公式図に出口番号の記載なし"
+  },
+  {
+    "area": "ポールタウン",
+    "name": "cassetto Plus",
+    "category": "雑貨",
+    "side": "西側",
+    "order": 19,
+    "nearExit": "不明",
+    "url": "https://www.sapporo-chikagai.jp/assets/img/floor/chikamap_j.pdf",
+    "note": "公式フロアマップPDF（2026年11月末更新）の番号順。1-43が西側を北から南へ、44-75が東側を北から南へ（38は欠番）。公式図に出口番号の記載なし"
+  },
+  {
+    "area": "ポールタウン",
+    "name": "COSMETICS SHIMOZUMA",
+    "category": "化粧品・くすり",
+    "side": "西側",
+    "order": 20,
+    "nearExit": "不明",
+    "url": "https://www.sapporo-chikagai.jp/assets/img/floor/chikamap_j.pdf",
+    "note": "公式フロアマップPDF（2026年11月末更新）の番号順。1-43が西側を北から南へ、44-75が東側を北から南へ（38は欠番）。公式図に出口番号の記載なし"
+  },
+  {
+    "area": "ポールタウン",
+    "name": "ロシェ",
+    "category": "服飾雑貨",
+    "side": "西側",
+    "order": 21,
+    "nearExit": "不明",
+    "url": "https://www.sapporo-chikagai.jp/assets/img/floor/chikamap_j.pdf",
+    "note": "公式フロアマップPDF（2026年11月末更新）の番号順。1-43が西側を北から南へ、44-75が東側を北から南へ（38は欠番）。公式図に出口番号の記載なし"
+  },
+  {
+    "area": "ポールタウン",
+    "name": "SAPPOROギフトショップようこそ",
+    "category": "雑貨",
+    "side": "西側",
+    "order": 22,
+    "nearExit": "不明",
+    "url": "https://www.sapporo-chikagai.jp/assets/img/floor/chikamap_j.pdf",
+    "note": "公式フロアマップPDF（2026年11月末更新）の番号順。1-43が西側を北から南へ、44-75が東側を北から南へ（38は欠番）。公式図に出口番号の記載なし"
+  },
+  {
+    "area": "ポールタウン",
+    "name": "クィールサックスバー",
+    "category": "服飾雑貨",
+    "side": "西側",
+    "order": 23,
+    "nearExit": "不明",
+    "url": "https://www.sapporo-chikagai.jp/assets/img/floor/chikamap_j.pdf",
+    "note": "公式フロアマップPDF（2026年11月末更新）の番号順。1-43が西側を北から南へ、44-75が東側を北から南へ（38は欠番）。公式図に出口番号の記載なし"
+  },
+  {
+    "area": "ポールタウン",
+    "name": "サーティワンアイスクリーム",
+    "category": "食品",
+    "side": "西側",
+    "order": 24,
+    "nearExit": "不明",
+    "url": "https://www.sapporo-chikagai.jp/assets/img/floor/chikamap_j.pdf",
+    "note": "公式フロアマップPDF（2026年11月末更新）の番号順。1-43が西側を北から南へ、44-75が東側を北から南へ（38は欠番）。公式図に出口番号の記載なし"
+  },
+  {
+    "area": "ポールタウン",
+    "name": "HTBコーナー",
+    "category": "サービス・PR",
+    "side": "西側",
+    "order": 25,
+    "nearExit": "不明",
+    "url": "https://www.sapporo-chikagai.jp/assets/img/floor/chikamap_j.pdf",
+    "note": "公式フロアマップPDF（2026年11月末更新）の番号順。1-43が西側を北から南へ、44-75が東側を北から南へ（38は欠番）。公式図に出口番号の記載なし"
+  },
+  {
+    "area": "ポールタウン",
+    "name": "DREAM DOLCE",
+    "category": "食品",
+    "side": "西側",
+    "order": 26,
+    "nearExit": "不明",
+    "url": "https://www.sapporo-chikagai.jp/assets/img/floor/chikamap_j.pdf",
+    "note": "公式フロアマップPDF（2026年11月末更新）の番号順。1-43が西側を北から南へ、44-75が東側を北から南へ（38は欠番）。公式図に出口番号の記載なし"
+  },
+  {
+    "area": "ポールタウン",
+    "name": "クリスピー・クリーム・ドーナツ",
+    "category": "飲食・喫茶",
+    "side": "西側",
+    "order": 27,
+    "nearExit": "不明",
+    "url": "https://www.sapporo-chikagai.jp/assets/img/floor/chikamap_j.pdf",
+    "note": "公式フロアマップPDF（2026年11月末更新）の番号順。1-43が西側を北から南へ、44-75が東側を北から南へ（38は欠番）。公式図に出口番号の記載なし"
+  },
+  {
+    "area": "ポールタウン",
+    "name": "北海道銀行ATM",
+    "category": "サービス・PR",
+    "side": "西側",
+    "order": 28,
+    "nearExit": "不明",
+    "url": "https://www.sapporo-chikagai.jp/assets/img/floor/chikamap_j.pdf",
+    "note": "公式フロアマップPDF（2026年11月末更新）の番号順。1-43が西側を北から南へ、44-75が東側を北から南へ（38は欠番）。公式図に出口番号の記載なし"
+  },
+  {
+    "area": "ポールタウン",
+    "name": "HABA",
+    "category": "化粧品・くすり",
+    "side": "西側",
+    "order": 29,
+    "nearExit": "不明",
+    "url": "https://www.sapporo-chikagai.jp/assets/img/floor/chikamap_j.pdf",
+    "note": "公式フロアマップPDF（2026年11月末更新）の番号順。1-43が西側を北から南へ、44-75が東側を北から南へ（38は欠番）。公式図に出口番号の記載なし"
+  },
+  {
+    "area": "ポールタウン",
+    "name": "WACOAL minette",
+    "category": "衣料品",
+    "side": "西側",
+    "order": 30,
+    "nearExit": "不明",
+    "url": "https://www.sapporo-chikagai.jp/assets/img/floor/chikamap_j.pdf",
+    "note": "公式フロアマップPDF（2026年11月末更新）の番号順。1-43が西側を北から南へ、44-75が東側を北から南へ（38は欠番）。公式図に出口番号の記載なし"
+  },
+  {
+    "area": "ポールタウン",
+    "name": "TOKYO SHIRTS",
+    "category": "衣料品",
+    "side": "西側",
+    "order": 31,
+    "nearExit": "不明",
+    "url": "https://www.sapporo-chikagai.jp/assets/img/floor/chikamap_j.pdf",
+    "note": "公式フロアマップPDF（2026年11月末更新）の番号順。1-43が西側を北から南へ、44-75が東側を北から南へ（38は欠番）。公式図に出口番号の記載なし"
+  },
+  {
+    "area": "ポールタウン",
+    "name": "FONTAINE COUTURE",
+    "category": "服飾雑貨",
+    "side": "西側",
+    "order": 32,
+    "nearExit": "不明",
+    "url": "https://www.sapporo-chikagai.jp/assets/img/floor/chikamap_j.pdf",
+    "note": "公式フロアマップPDF（2026年11月末更新）の番号順。1-43が西側を北から南へ、44-75が東側を北から南へ（38は欠番）。公式図に出口番号の記載なし"
+  },
+  {
+    "area": "ポールタウン",
+    "name": "リサイクル着物 和ものや傳",
+    "category": "衣料品",
+    "side": "西側",
+    "order": 33,
+    "nearExit": "不明",
+    "url": "https://www.sapporo-chikagai.jp/assets/img/floor/chikamap_j.pdf",
+    "note": "公式フロアマップPDF（2026年11月末更新）の番号順。1-43が西側を北から南へ、44-75が東側を北から南へ（38は欠番）。公式図に出口番号の記載なし"
+  },
+  {
+    "area": "ポールタウン",
+    "name": "Raffine",
+    "category": "サービス・PR",
+    "side": "西側",
+    "order": 34,
+    "nearExit": "不明",
+    "url": "https://www.sapporo-chikagai.jp/assets/img/floor/chikamap_j.pdf",
+    "note": "公式フロアマップPDF（2026年11月末更新）の番号順。1-43が西側を北から南へ、44-75が東側を北から南へ（38は欠番）。公式図に出口番号の記載なし"
+  },
+  {
+    "area": "ポールタウン",
+    "name": "Bánh mì Saigon Fresh",
+    "category": "飲食・喫茶",
+    "side": "西側",
+    "order": 35,
+    "nearExit": "不明",
+    "url": "https://www.sapporo-chikagai.jp/assets/img/floor/chikamap_j.pdf",
+    "note": "公式フロアマップPDF（2026年11月末更新）の番号順。1-43が西側を北から南へ、44-75が東側を北から南へ（38は欠番）。公式図に出口番号の記載なし"
+  },
+  {
+    "area": "ポールタウン",
+    "name": "とんかつ和幸",
+    "category": "飲食・喫茶",
+    "side": "西側",
+    "order": 36,
+    "nearExit": "不明",
+    "url": "https://www.sapporo-chikagai.jp/assets/img/floor/chikamap_j.pdf",
+    "note": "公式フロアマップPDF（2026年11月末更新）の番号順。1-43が西側を北から南へ、44-75が東側を北から南へ（38は欠番）。公式図に出口番号の記載なし"
+  },
+  {
+    "area": "ポールタウン",
+    "name": "セブン銀行ATM",
+    "category": "サービス・PR",
+    "side": "西側",
+    "order": 37,
+    "nearExit": "不明",
+    "url": "https://www.sapporo-chikagai.jp/assets/img/floor/chikamap_j.pdf",
+    "note": "公式フロアマップPDF（2026年11月末更新）の番号順。1-43が西側を北から南へ、44-75が東側を北から南へ（38は欠番）。公式図に出口番号の記載なし"
+  },
+  {
+    "area": "ポールタウン",
+    "name": "牛たん焼き仙台辺見",
+    "category": "飲食・喫茶",
+    "side": "西側",
+    "order": 39,
+    "nearExit": "不明",
+    "url": "https://www.sapporo-chikagai.jp/assets/img/floor/chikamap_j.pdf",
+    "note": "公式フロアマップPDF（2026年11月末更新）の番号順。1-43が西側を北から南へ、44-75が東側を北から南へ（38は欠番）。公式図に出口番号の記載なし"
+  },
+  {
+    "area": "ポールタウン",
+    "name": "アシックスウォーキング",
+    "category": "服飾雑貨",
+    "side": "西側",
+    "order": 40,
+    "nearExit": "不明",
+    "url": "https://www.sapporo-chikagai.jp/assets/img/floor/chikamap_j.pdf",
+    "note": "公式フロアマップPDF（2026年11月末更新）の番号順。1-43が西側を北から南へ、44-75が東側を北から南へ（38は欠番）。公式図に出口番号の記載なし"
+  },
+  {
+    "area": "ポールタウン",
+    "name": "ローソン",
+    "category": "サービス・PR",
+    "side": "西側",
+    "order": 41,
+    "nearExit": "不明",
+    "url": "https://www.sapporo-chikagai.jp/assets/img/floor/chikamap_j.pdf",
+    "note": "公式フロアマップPDF（2026年11月末更新）の番号順。1-43が西側を北から南へ、44-75が東側を北から南へ（38は欠番）。公式図に出口番号の記載なし"
+  },
+  {
+    "area": "ポールタウン",
+    "name": "Mark工房 by UNIFORUM",
+    "category": "衣料品",
+    "side": "西側",
+    "order": 42,
+    "nearExit": "不明",
+    "url": "https://www.sapporo-chikagai.jp/assets/img/floor/chikamap_j.pdf",
+    "note": "公式フロアマップPDF（2026年11月末更新）の番号順。1-43が西側を北から南へ、44-75が東側を北から南へ（38は欠番）。公式図に出口番号の記載なし"
+  },
+  {
+    "area": "ポールタウン",
+    "name": "atelier haruka",
+    "category": "サービス・PR",
+    "side": "西側",
+    "order": 43,
+    "nearExit": "不明",
+    "url": "https://www.sapporo-chikagai.jp/assets/img/floor/chikamap_j.pdf",
+    "note": "公式フロアマップPDF（2026年11月末更新）の番号順。1-43が西側を北から南へ、44-75が東側を北から南へ（38は欠番）。公式図に出口番号の記載なし"
+  },
+  {
+    "area": "ポールタウン",
+    "name": "靴下屋なかの",
+    "category": "服飾雑貨",
+    "side": "東側",
+    "order": 44,
+    "nearExit": "不明",
+    "url": "https://www.sapporo-chikagai.jp/assets/img/floor/chikamap_j.pdf",
+    "note": "公式フロアマップPDF（2026年11月末更新）の番号順。1-43が西側を北から南へ、44-75が東側を北から南へ（38は欠番）。公式図に出口番号の記載なし"
+  },
+  {
+    "area": "ポールタウン",
+    "name": "GALA",
+    "category": "服飾雑貨",
+    "side": "東側",
+    "order": 45,
+    "nearExit": "不明",
+    "url": "https://www.sapporo-chikagai.jp/assets/img/floor/chikamap_j.pdf",
+    "note": "公式フロアマップPDF（2026年11月末更新）の番号順。1-43が西側を北から南へ、44-75が東側を北から南へ（38は欠番）。公式図に出口番号の記載なし"
+  },
+  {
+    "area": "ポールタウン",
+    "name": "きものやまと",
+    "category": "衣料品",
+    "side": "東側",
+    "order": 46,
+    "nearExit": "不明",
+    "url": "https://www.sapporo-chikagai.jp/assets/img/floor/chikamap_j.pdf",
+    "note": "公式フロアマップPDF（2026年11月末更新）の番号順。1-43が西側を北から南へ、44-75が東側を北から南へ（38は欠番）。公式図に出口番号の記載なし"
+  },
+  {
+    "area": "ポールタウン",
+    "name": "宝くじ売場",
+    "category": "サービス・PR",
+    "side": "東側",
+    "order": 47,
+    "nearExit": "不明",
+    "url": "https://www.sapporo-chikagai.jp/assets/img/floor/chikamap_j.pdf",
+    "note": "公式フロアマップPDF（2026年11月末更新）の番号順。1-43が西側を北から南へ、44-75が東側を北から南へ（38は欠番）。公式図に出口番号の記載なし"
+  },
+  {
+    "area": "ポールタウン",
+    "name": "ROPÉ PICNIC",
+    "category": "衣料品",
+    "side": "東側",
+    "order": 48,
+    "nearExit": "不明",
+    "url": "https://www.sapporo-chikagai.jp/assets/img/floor/chikamap_j.pdf",
+    "note": "公式フロアマップPDF（2026年11月末更新）の番号順。1-43が西側を北から南へ、44-75が東側を北から南へ（38は欠番）。公式図に出口番号の記載なし"
+  },
+  {
+    "area": "ポールタウン",
+    "name": "シューズショップIWAI/ハッシュパピー",
+    "category": "服飾雑貨",
+    "side": "東側",
+    "order": 49,
+    "nearExit": "不明",
+    "url": "https://www.sapporo-chikagai.jp/assets/img/floor/chikamap_j.pdf",
+    "note": "公式フロアマップPDF（2026年11月末更新）の番号順。1-43が西側を北から南へ、44-75が東側を北から南へ（38は欠番）。公式図に出口番号の記載なし"
+  },
+  {
+    "area": "ポールタウン",
+    "name": "SM2 ehkä söpö",
+    "category": "衣料品",
+    "side": "東側",
+    "order": 50,
+    "nearExit": "不明",
+    "url": "https://www.sapporo-chikagai.jp/assets/img/floor/chikamap_j.pdf",
+    "note": "公式フロアマップPDF（2026年11月末更新）の番号順。1-43が西側を北から南へ、44-75が東側を北から南へ（38は欠番）。公式図に出口番号の記載なし"
+  },
+  {
+    "area": "ポールタウン",
+    "name": "SATELLITE",
+    "category": "雑貨",
+    "side": "東側",
+    "order": 51,
+    "nearExit": "不明",
+    "url": "https://www.sapporo-chikagai.jp/assets/img/floor/chikamap_j.pdf",
+    "note": "公式フロアマップPDF（2026年11月末更新）の番号順。1-43が西側を北から南へ、44-75が東側を北から南へ（38は欠番）。公式図に出口番号の記載なし"
+  },
+  {
+    "area": "ポールタウン",
+    "name": "果汁工房果琳",
+    "category": "飲食・喫茶",
+    "side": "東側",
+    "order": 52,
+    "nearExit": "不明",
+    "url": "https://www.sapporo-chikagai.jp/assets/img/floor/chikamap_j.pdf",
+    "note": "公式フロアマップPDF（2026年11月末更新）の番号順。1-43が西側を北から南へ、44-75が東側を北から南へ（38は欠番）。公式図に出口番号の記載なし"
+  },
+  {
+    "area": "ポールタウン",
+    "name": "ペンギンベーカリーCoco",
+    "category": "食品",
+    "side": "東側",
+    "order": 53,
+    "nearExit": "不明",
+    "url": "https://www.sapporo-chikagai.jp/assets/img/floor/chikamap_j.pdf",
+    "note": "公式フロアマップPDF（2026年11月末更新）の番号順。1-43が西側を北から南へ、44-75が東側を北から南へ（38は欠番）。公式図に出口番号の記載なし"
+  },
+  {
+    "area": "ポールタウン",
+    "name": "COMME CA ISM",
+    "category": "衣料品",
+    "side": "東側",
+    "order": 54,
+    "nearExit": "不明",
+    "url": "https://www.sapporo-chikagai.jp/assets/img/floor/chikamap_j.pdf",
+    "note": "公式フロアマップPDF（2026年11月末更新）の番号順。1-43が西側を北から南へ、44-75が東側を北から南へ（38は欠番）。公式図に出口番号の記載なし"
+  },
+  {
+    "area": "ポールタウン",
+    "name": "VIBRAND Sparkl",
+    "category": "衣料品",
+    "side": "東側",
+    "order": 55,
+    "nearExit": "不明",
+    "url": "https://www.sapporo-chikagai.jp/assets/img/floor/chikamap_j.pdf",
+    "note": "公式フロアマップPDF（2026年11月末更新）の番号順。1-43が西側を北から南へ、44-75が東側を北から南へ（38は欠番）。公式図に出口番号の記載なし"
+  },
+  {
+    "area": "ポールタウン",
+    "name": "Heart dance",
+    "category": "服飾雑貨",
+    "side": "東側",
+    "order": 56,
+    "nearExit": "不明",
+    "url": "https://www.sapporo-chikagai.jp/assets/img/floor/chikamap_j.pdf",
+    "note": "公式フロアマップPDF（2026年11月末更新）の番号順。1-43が西側を北から南へ、44-75が東側を北から南へ（38は欠番）。公式図に出口番号の記載なし"
+  },
+  {
+    "area": "ポールタウン",
+    "name": "3COINS",
+    "category": "雑貨",
+    "side": "東側",
+    "order": 57,
+    "nearExit": "不明",
+    "url": "https://www.sapporo-chikagai.jp/assets/img/floor/chikamap_j.pdf",
+    "note": "公式フロアマップPDF（2026年11月末更新）の番号順。1-43が西側を北から南へ、44-75が東側を北から南へ（38は欠番）。公式図に出口番号の記載なし"
+  },
+  {
+    "area": "ポールタウン",
+    "name": "urnis/C",
+    "category": "衣料品",
+    "side": "東側",
+    "order": 58,
+    "nearExit": "不明",
+    "url": "https://www.sapporo-chikagai.jp/assets/img/floor/chikamap_j.pdf",
+    "note": "公式フロアマップPDF（2026年11月末更新）の番号順。1-43が西側を北から南へ、44-75が東側を北から南へ（38は欠番）。公式図に出口番号の記載なし"
+  },
+  {
+    "area": "ポールタウン",
+    "name": "WWS",
+    "category": "衣料品",
+    "side": "東側",
+    "order": 59,
+    "nearExit": "不明",
+    "url": "https://www.sapporo-chikagai.jp/assets/img/floor/chikamap_j.pdf",
+    "note": "公式フロアマップPDF（2026年11月末更新）の番号順。1-43が西側を北から南へ、44-75が東側を北から南へ（38は欠番）。公式図に出口番号の記載なし"
+  },
+  {
+    "area": "ポールタウン",
+    "name": "KINOTOYA BAKE",
+    "category": "食品",
+    "side": "東側",
+    "order": 60,
+    "nearExit": "不明",
+    "url": "https://www.sapporo-chikagai.jp/assets/img/floor/chikamap_j.pdf",
+    "note": "公式フロアマップPDF（2026年11月末更新）の番号順。1-43が西側を北から南へ、44-75が東側を北から南へ（38は欠番）。公式図に出口番号の記載なし"
+  },
+  {
+    "area": "ポールタウン",
+    "name": "NATURAL KITCHEN and select",
+    "category": "雑貨",
+    "side": "東側",
+    "order": 61,
+    "nearExit": "不明",
+    "url": "https://www.sapporo-chikagai.jp/assets/img/floor/chikamap_j.pdf",
+    "note": "公式フロアマップPDF（2026年11月末更新）の番号順。1-43が西側を北から南へ、44-75が東側を北から南へ（38は欠番）。公式図に出口番号の記載なし"
+  },
+  {
+    "area": "ポールタウン",
+    "name": "富澤商店",
+    "category": "食品",
+    "side": "東側",
+    "order": 62,
+    "nearExit": "不明",
+    "url": "https://www.sapporo-chikagai.jp/assets/img/floor/chikamap_j.pdf",
+    "note": "公式フロアマップPDF（2026年11月末更新）の番号順。1-43が西側を北から南へ、44-75が東側を北から南へ（38は欠番）。公式図に出口番号の記載なし"
+  },
+  {
+    "area": "ポールタウン",
+    "name": "Lumiere",
+    "category": "雑貨",
+    "side": "東側",
+    "order": 63,
+    "nearExit": "不明",
+    "url": "https://www.sapporo-chikagai.jp/assets/img/floor/chikamap_j.pdf",
+    "note": "公式フロアマップPDF（2026年11月末更新）の番号順。1-43が西側を北から南へ、44-75が東側を北から南へ（38は欠番）。公式図に出口番号の記載なし"
+  },
+  {
+    "area": "ポールタウン",
+    "name": "LUDIC PARK PALEMO STORE",
+    "category": "衣料品",
+    "side": "東側",
+    "order": 64,
+    "nearExit": "不明",
+    "url": "https://www.sapporo-chikagai.jp/assets/img/floor/chikamap_j.pdf",
+    "note": "公式フロアマップPDF（2026年11月末更新）の番号順。1-43が西側を北から南へ、44-75が東側を北から南へ（38は欠番）。公式図に出口番号の記載なし"
+  },
+  {
+    "area": "ポールタウン",
+    "name": "MISTER MINIT",
+    "category": "サービス・PR",
+    "side": "東側",
+    "order": 65,
+    "nearExit": "不明",
+    "url": "https://www.sapporo-chikagai.jp/assets/img/floor/chikamap_j.pdf",
+    "note": "公式フロアマップPDF（2026年11月末更新）の番号順。1-43が西側を北から南へ、44-75が東側を北から南へ（38は欠番）。公式図に出口番号の記載なし"
+  },
+  {
+    "area": "ポールタウン",
+    "name": "PRONTO",
+    "category": "飲食・喫茶",
+    "side": "東側",
+    "order": 66,
+    "nearExit": "不明",
+    "url": "https://www.sapporo-chikagai.jp/assets/img/floor/chikamap_j.pdf",
+    "note": "公式フロアマップPDF（2026年11月末更新）の番号順。1-43が西側を北から南へ、44-75が東側を北から南へ（38は欠番）。公式図に出口番号の記載なし"
+  },
+  {
+    "area": "ポールタウン",
+    "name": "JUPITER",
+    "category": "食品",
+    "side": "東側",
+    "order": 67,
+    "nearExit": "不明",
+    "url": "https://www.sapporo-chikagai.jp/assets/img/floor/chikamap_j.pdf",
+    "note": "公式フロアマップPDF（2026年11月末更新）の番号順。1-43が西側を北から南へ、44-75が東側を北から南へ（38は欠番）。公式図に出口番号の記載なし"
+  },
+  {
+    "area": "ポールタウン",
+    "name": "STONE MARKET",
+    "category": "雑貨",
+    "side": "東側",
+    "order": 68,
+    "nearExit": "不明",
+    "url": "https://www.sapporo-chikagai.jp/assets/img/floor/chikamap_j.pdf",
+    "note": "公式フロアマップPDF（2026年11月末更新）の番号順。1-43が西側を北から南へ、44-75が東側を北から南へ（38は欠番）。公式図に出口番号の記載なし"
+  },
+  {
+    "area": "ポールタウン",
+    "name": "楽天モバイル",
+    "category": "サービス・PR",
+    "side": "東側",
+    "order": 69,
+    "nearExit": "不明",
+    "url": "https://www.sapporo-chikagai.jp/assets/img/floor/chikamap_j.pdf",
+    "note": "公式フロアマップPDF（2026年11月末更新）の番号順。1-43が西側を北から南へ、44-75が東側を北から南へ（38は欠番）。公式図に出口番号の記載なし"
+  },
+  {
+    "area": "ポールタウン",
+    "name": "ルーハシモト",
+    "category": "飲食・喫茶",
+    "side": "東側",
+    "order": 70,
+    "nearExit": "不明",
+    "url": "https://www.sapporo-chikagai.jp/assets/img/floor/chikamap_j.pdf",
+    "note": "公式フロアマップPDF（2026年11月末更新）の番号順。1-43が西側を北から南へ、44-75が東側を北から南へ（38は欠番）。公式図に出口番号の記載なし"
+  },
+  {
+    "area": "ポールタウン",
+    "name": "カフェ・バザール",
+    "category": "飲食・喫茶",
+    "side": "東側",
+    "order": 71,
+    "nearExit": "不明",
+    "url": "https://www.sapporo-chikagai.jp/assets/img/floor/chikamap_j.pdf",
+    "note": "公式フロアマップPDF（2026年11月末更新）の番号順。1-43が西側を北から南へ、44-75が東側を北から南へ（38は欠番）。公式図に出口番号の記載なし"
+  },
+  {
+    "area": "ポールタウン",
+    "name": "てもみん",
+    "category": "サービス・PR",
+    "side": "東側",
+    "order": 72,
+    "nearExit": "不明",
+    "url": "https://www.sapporo-chikagai.jp/assets/img/floor/chikamap_j.pdf",
+    "note": "公式フロアマップPDF（2026年11月末更新）の番号順。1-43が西側を北から南へ、44-75が東側を北から南へ（38は欠番）。公式図に出口番号の記載なし"
+  },
+  {
+    "area": "ポールタウン",
+    "name": "すき家",
+    "category": "飲食・喫茶",
+    "side": "東側",
+    "order": 73,
+    "nearExit": "不明",
+    "url": "https://www.sapporo-chikagai.jp/assets/img/floor/chikamap_j.pdf",
+    "note": "公式フロアマップPDF（2026年11月末更新）の番号順。1-43が西側を北から南へ、44-75が東側を北から南へ（38は欠番）。公式図に出口番号の記載なし"
+  },
+  {
+    "area": "ポールタウン",
+    "name": "ヴァンクールMAKI",
+    "category": "服飾雑貨",
+    "side": "東側",
+    "order": 74,
+    "nearExit": "不明",
+    "url": "https://www.sapporo-chikagai.jp/assets/img/floor/chikamap_j.pdf",
+    "note": "公式フロアマップPDF（2026年11月末更新）の番号順。1-43が西側を北から南へ、44-75が東側を北から南へ（38は欠番）。公式図に出口番号の記載なし"
+  },
+  {
+    "area": "ポールタウン",
+    "name": "CAFE工房 MISUZU",
+    "category": "飲食・喫茶",
+    "side": "東側",
+    "order": 75,
+    "nearExit": "不明",
+    "url": "https://www.sapporo-chikagai.jp/assets/img/floor/chikamap_j.pdf",
+    "note": "公式フロアマップPDF（2026年11月末更新）の番号順。1-43が西側を北から南へ、44-75が東側を北から南へ（38は欠番）。公式図に出口番号の記載なし"
+  },
+  {
+    "area": "オーロラタウン",
+    "name": "flatand due",
+    "category": "衣料品",
+    "side": "北側",
+    "order": 1,
+    "nearExit": "不明",
+    "url": "https://www.sapporo-chikagai.jp/assets/img/floor/chikamap_j.pdf",
+    "note": "公式フロアマップPDF（2026年11月末更新）の番号順。1-28が北側を西から東へ、29-63が南側を西から東へ。公式図に出口番号の記載なし"
+  },
+  {
+    "area": "オーロラタウン",
+    "name": "Té chichi/Lugnoncure",
+    "category": "衣料品",
+    "side": "北側",
+    "order": 2,
+    "nearExit": "不明",
+    "url": "https://www.sapporo-chikagai.jp/assets/img/floor/chikamap_j.pdf",
+    "note": "公式フロアマップPDF（2026年11月末更新）の番号順。1-28が北側を西から東へ、29-63が南側を西から東へ。公式図に出口番号の記載なし"
+  },
+  {
+    "area": "オーロラタウン",
+    "name": "Jalan Sriwijaya/G.H.BASS/Paraboot 札幌店",
+    "category": "服飾雑貨",
+    "side": "北側",
+    "order": 3,
+    "nearExit": "不明",
+    "url": "https://www.sapporo-chikagai.jp/assets/img/floor/chikamap_j.pdf",
+    "note": "公式フロアマップPDF（2026年11月末更新）の番号順。1-28が北側を西から東へ、29-63が南側を西から東へ。公式図に出口番号の記載なし"
+  },
+  {
+    "area": "オーロラタウン",
+    "name": "GRAPEFRUIT MOON",
+    "category": "衣料品",
+    "side": "北側",
+    "order": 4,
+    "nearExit": "不明",
+    "url": "https://www.sapporo-chikagai.jp/assets/img/floor/chikamap_j.pdf",
+    "note": "公式フロアマップPDF（2026年11月末更新）の番号順。1-28が北側を西から東へ、29-63が南側を西から東へ。公式図に出口番号の記載なし"
+  },
+  {
+    "area": "オーロラタウン",
+    "name": "OSMOSIS",
+    "category": "衣料品",
+    "side": "北側",
+    "order": 5,
+    "nearExit": "不明",
+    "url": "https://www.sapporo-chikagai.jp/assets/img/floor/chikamap_j.pdf",
+    "note": "公式フロアマップPDF（2026年11月末更新）の番号順。1-28が北側を西から東へ、29-63が南側を西から東へ。公式図に出口番号の記載なし"
+  },
+  {
+    "area": "オーロラタウン",
+    "name": "gigot",
+    "category": "衣料品",
+    "side": "北側",
+    "order": 6,
+    "nearExit": "不明",
+    "url": "https://www.sapporo-chikagai.jp/assets/img/floor/chikamap_j.pdf",
+    "note": "公式フロアマップPDF（2026年11月末更新）の番号順。1-28が北側を西から東へ、29-63が南側を西から東へ。公式図に出口番号の記載なし"
+  },
+  {
+    "area": "オーロラタウン",
+    "name": "Quark",
+    "category": "服飾雑貨",
+    "side": "北側",
+    "order": 7,
+    "nearExit": "不明",
+    "url": "https://www.sapporo-chikagai.jp/assets/img/floor/chikamap_j.pdf",
+    "note": "公式フロアマップPDF（2026年11月末更新）の番号順。1-28が北側を西から東へ、29-63が南側を西から東へ。公式図に出口番号の記載なし"
+  },
+  {
+    "area": "オーロラタウン",
+    "name": "Alphabet's alphabet",
+    "category": "衣料品",
+    "side": "北側",
+    "order": 8,
+    "nearExit": "不明",
+    "url": "https://www.sapporo-chikagai.jp/assets/img/floor/chikamap_j.pdf",
+    "note": "公式フロアマップPDF（2026年11月末更新）の番号順。1-28が北側を西から東へ、29-63が南側を西から東へ。公式図に出口番号の記載なし"
+  },
+  {
+    "area": "オーロラタウン",
+    "name": "キャトル・セゾン",
+    "category": "雑貨",
+    "side": "北側",
+    "order": 9,
+    "nearExit": "不明",
+    "url": "https://www.sapporo-chikagai.jp/assets/img/floor/chikamap_j.pdf",
+    "note": "公式フロアマップPDF（2026年11月末更新）の番号順。1-28が北側を西から東へ、29-63が南側を西から東へ。公式図に出口番号の記載なし"
+  },
+  {
+    "area": "オーロラタウン",
+    "name": "OFUON/MK MICHEL KLEIN",
+    "category": "衣料品",
+    "side": "北側",
+    "order": 10,
+    "nearExit": "不明",
+    "url": "https://www.sapporo-chikagai.jp/assets/img/floor/chikamap_j.pdf",
+    "note": "公式フロアマップPDF（2026年11月末更新）の番号順。1-28が北側を西から東へ、29-63が南側を西から東へ。公式図に出口番号の記載なし"
+  },
+  {
+    "area": "オーロラタウン",
+    "name": "ローソン",
+    "category": "サービス・PR",
+    "side": "北側",
+    "order": 11,
+    "nearExit": "不明",
+    "url": "https://www.sapporo-chikagai.jp/assets/img/floor/chikamap_j.pdf",
+    "note": "公式フロアマップPDF（2026年11月末更新）の番号順。1-28が北側を西から東へ、29-63が南側を西から東へ。公式図に出口番号の記載なし"
+  },
+  {
+    "area": "オーロラタウン",
+    "name": "コクミンドラッグ",
+    "category": "化粧品・くすり",
+    "side": "北側",
+    "order": 12,
+    "nearExit": "不明",
+    "url": "https://www.sapporo-chikagai.jp/assets/img/floor/chikamap_j.pdf",
+    "note": "公式フロアマップPDF（2026年11月末更新）の番号順。1-28が北側を西から東へ、29-63が南側を西から東へ。公式図に出口番号の記載なし"
+  },
+  {
+    "area": "オーロラタウン",
+    "name": "tutuanna",
+    "category": "服飾雑貨",
+    "side": "北側",
+    "order": 13,
+    "nearExit": "不明",
+    "url": "https://www.sapporo-chikagai.jp/assets/img/floor/chikamap_j.pdf",
+    "note": "公式フロアマップPDF（2026年11月末更新）の番号順。1-28が北側を西から東へ、29-63が南側を西から東へ。公式図に出口番号の記載なし"
+  },
+  {
+    "area": "オーロラタウン",
+    "name": "auショップ",
+    "category": "サービス・PR",
+    "side": "北側",
+    "order": 14,
+    "nearExit": "不明",
+    "url": "https://www.sapporo-chikagai.jp/assets/img/floor/chikamap_j.pdf",
+    "note": "公式フロアマップPDF（2026年11月末更新）の番号順。1-28が北側を西から東へ、29-63が南側を西から東へ。公式図に出口番号の記載なし"
+  },
+  {
+    "area": "オーロラタウン",
+    "name": "咖喱＆カレーパン 天馬",
+    "category": "飲食・喫茶",
+    "side": "北側",
+    "order": 15,
+    "nearExit": "不明",
+    "url": "https://www.sapporo-chikagai.jp/assets/img/floor/chikamap_j.pdf",
+    "note": "公式フロアマップPDF（2026年11月末更新）の番号順。1-28が北側を西から東へ、29-63が南側を西から東へ。公式図に出口番号の記載なし"
+  },
+  {
+    "area": "オーロラタウン",
+    "name": "LUPICIA",
+    "category": "食品",
+    "side": "北側",
+    "order": 16,
+    "nearExit": "不明",
+    "url": "https://www.sapporo-chikagai.jp/assets/img/floor/chikamap_j.pdf",
+    "note": "公式フロアマップPDF（2026年11月末更新）の番号順。1-28が北側を西から東へ、29-63が南側を西から東へ。公式図に出口番号の記載なし"
+  },
+  {
+    "area": "オーロラタウン",
+    "name": "UCC CAFE PLAZA",
+    "category": "飲食・喫茶",
+    "side": "北側",
+    "order": 17,
+    "nearExit": "不明",
+    "url": "https://www.sapporo-chikagai.jp/assets/img/floor/chikamap_j.pdf",
+    "note": "公式フロアマップPDF（2026年11月末更新）の番号順。1-28が北側を西から東へ、29-63が南側を西から東へ。公式図に出口番号の記載なし"
+  },
+  {
+    "area": "オーロラタウン",
+    "name": "ヴィ・ド・フランス",
+    "category": "食品",
+    "side": "北側",
+    "order": 18,
+    "nearExit": "不明",
+    "url": "https://www.sapporo-chikagai.jp/assets/img/floor/chikamap_j.pdf",
+    "note": "公式フロアマップPDF（2026年11月末更新）の番号順。1-28が北側を西から東へ、29-63が南側を西から東へ。公式図に出口番号の記載なし"
+  },
+  {
+    "area": "オーロラタウン",
+    "name": "おにぎりのありんこ",
+    "category": "食品",
+    "side": "北側",
+    "order": 19,
+    "nearExit": "不明",
+    "url": "https://www.sapporo-chikagai.jp/assets/img/floor/chikamap_j.pdf",
+    "note": "公式フロアマップPDF（2026年11月末更新）の番号順。1-28が北側を西から東へ、29-63が南側を西から東へ。公式図に出口番号の記載なし"
+  },
+  {
+    "area": "オーロラタウン",
+    "name": "そばとお酒 八雲",
+    "category": "飲食・喫茶",
+    "side": "北側",
+    "order": 20,
+    "nearExit": "不明",
+    "url": "https://www.sapporo-chikagai.jp/assets/img/floor/chikamap_j.pdf",
+    "note": "公式フロアマップPDF（2026年11月末更新）の番号順。1-28が北側を西から東へ、29-63が南側を西から東へ。公式図に出口番号の記載なし"
+  },
+  {
+    "area": "オーロラタウン",
+    "name": "3COINS OOOPS!",
+    "category": "雑貨",
+    "side": "北側",
+    "order": 21,
+    "nearExit": "不明",
+    "url": "https://www.sapporo-chikagai.jp/assets/img/floor/chikamap_j.pdf",
+    "note": "公式フロアマップPDF（2026年11月末更新）の番号順。1-28が北側を西から東へ、29-63が南側を西から東へ。公式図に出口番号の記載なし"
+  },
+  {
+    "area": "オーロラタウン",
+    "name": "菓子ろんど",
+    "category": "食品",
+    "side": "北側",
+    "order": 22,
+    "nearExit": "不明",
+    "url": "https://www.sapporo-chikagai.jp/assets/img/floor/chikamap_j.pdf",
+    "note": "公式フロアマップPDF（2026年11月末更新）の番号順。1-28が北側を西から東へ、29-63が南側を西から東へ。公式図に出口番号の記載なし"
+  },
+  {
+    "area": "オーロラタウン",
+    "name": "農家の息子",
+    "category": "食品",
+    "side": "北側",
+    "order": 23,
+    "nearExit": "不明",
+    "url": "https://www.sapporo-chikagai.jp/assets/img/floor/chikamap_j.pdf",
+    "note": "公式フロアマップPDF（2026年11月末更新）の番号順。1-28が北側を西から東へ、29-63が南側を西から東へ。公式図に出口番号の記載なし"
+  },
+  {
+    "area": "オーロラタウン",
+    "name": "札幌わしたショップ",
+    "category": "食品",
+    "side": "北側",
+    "order": 24,
+    "nearExit": "不明",
+    "url": "https://www.sapporo-chikagai.jp/assets/img/floor/chikamap_j.pdf",
+    "note": "公式フロアマップPDF（2026年11月末更新）の番号順。1-28が北側を西から東へ、29-63が南側を西から東へ。公式図に出口番号の記載なし"
+  },
+  {
+    "area": "オーロラタウン",
+    "name": "宝くじ売場",
+    "category": "サービス・PR",
+    "side": "北側",
+    "order": 25,
+    "nearExit": "不明",
+    "url": "https://www.sapporo-chikagai.jp/assets/img/floor/chikamap_j.pdf",
+    "note": "公式フロアマップPDF（2026年11月末更新）の番号順。1-28が北側を西から東へ、29-63が南側を西から東へ。公式図に出口番号の記載なし"
+  },
+  {
+    "area": "オーロラタウン",
+    "name": "マクドナルド",
+    "category": "飲食・喫茶",
+    "side": "北側",
+    "order": 26,
+    "nearExit": "不明",
+    "url": "https://www.sapporo-chikagai.jp/assets/img/floor/chikamap_j.pdf",
+    "note": "公式フロアマップPDF（2026年11月末更新）の番号順。1-28が北側を西から東へ、29-63が南側を西から東へ。公式図に出口番号の記載なし"
+  },
+  {
+    "area": "オーロラタウン",
+    "name": "洋麺屋 五右衛門",
+    "category": "飲食・喫茶",
+    "side": "北側",
+    "order": 27,
+    "nearExit": "不明",
+    "url": "https://www.sapporo-chikagai.jp/assets/img/floor/chikamap_j.pdf",
+    "note": "公式フロアマップPDF（2026年11月末更新）の番号順。1-28が北側を西から東へ、29-63が南側を西から東へ。公式図に出口番号の記載なし"
+  },
+  {
+    "area": "オーロラタウン",
+    "name": "コクミン 札幌オーロラ店",
+    "category": "化粧品・くすり",
+    "side": "北側",
+    "order": 28,
+    "nearExit": "不明",
+    "url": "https://www.sapporo-chikagai.jp/assets/img/floor/chikamap_j.pdf",
+    "note": "公式フロアマップPDF（2026年11月末更新）の番号順。1-28が北側を西から東へ、29-63が南側を西から東へ。公式図に出口番号の記載なし"
+  },
+  {
+    "area": "オーロラタウン",
+    "name": "NEMIKA",
+    "category": "衣料品",
+    "side": "南側",
+    "order": 29,
+    "nearExit": "不明",
+    "url": "https://www.sapporo-chikagai.jp/assets/img/floor/chikamap_j.pdf",
+    "note": "公式フロアマップPDF（2026年11月末更新）の番号順。1-28が北側を西から東へ、29-63が南側を西から東へ。公式図に出口番号の記載なし"
+  },
+  {
+    "area": "オーロラタウン",
+    "name": "NATURAL BEAUTY BASIC",
+    "category": "衣料品",
+    "side": "南側",
+    "order": 30,
+    "nearExit": "不明",
+    "url": "https://www.sapporo-chikagai.jp/assets/img/floor/chikamap_j.pdf",
+    "note": "公式フロアマップPDF（2026年11月末更新）の番号順。1-28が北側を西から東へ、29-63が南側を西から東へ。公式図に出口番号の記載なし"
+  },
+  {
+    "area": "オーロラタウン",
+    "name": "私の部屋",
+    "category": "雑貨",
+    "side": "南側",
+    "order": 31,
+    "nearExit": "不明",
+    "url": "https://www.sapporo-chikagai.jp/assets/img/floor/chikamap_j.pdf",
+    "note": "公式フロアマップPDF（2026年11月末更新）の番号順。1-28が北側を西から東へ、29-63が南側を西から東へ。公式図に出口番号の記載なし"
+  },
+  {
+    "area": "オーロラタウン",
+    "name": "as know as de base",
+    "category": "衣料品",
+    "side": "南側",
+    "order": 32,
+    "nearExit": "不明",
+    "url": "https://www.sapporo-chikagai.jp/assets/img/floor/chikamap_j.pdf",
+    "note": "公式フロアマップPDF（2026年11月末更新）の番号順。1-28が北側を西から東へ、29-63が南側を西から東へ。公式図に出口番号の記載なし"
+  },
+  {
+    "area": "オーロラタウン",
+    "name": "POLA THE BEAUTY",
+    "category": "化粧品・くすり",
+    "side": "南側",
+    "order": 33,
+    "nearExit": "不明",
+    "url": "https://www.sapporo-chikagai.jp/assets/img/floor/chikamap_j.pdf",
+    "note": "公式フロアマップPDF（2026年11月末更新）の番号順。1-28が北側を西から東へ、29-63が南側を西から東へ。公式図に出口番号の記載なし"
+  },
+  {
+    "area": "オーロラタウン",
+    "name": "ORIHICA",
+    "category": "衣料品",
+    "side": "南側",
+    "order": 34,
+    "nearExit": "不明",
+    "url": "https://www.sapporo-chikagai.jp/assets/img/floor/chikamap_j.pdf",
+    "note": "公式フロアマップPDF（2026年11月末更新）の番号順。1-28が北側を西から東へ、29-63が南側を西から東へ。公式図に出口番号の記載なし"
+  },
+  {
+    "area": "オーロラタウン",
+    "name": "REGAL SHOES",
+    "category": "服飾雑貨",
+    "side": "南側",
+    "order": 35,
+    "nearExit": "不明",
+    "url": "https://www.sapporo-chikagai.jp/assets/img/floor/chikamap_j.pdf",
+    "note": "公式フロアマップPDF（2026年11月末更新）の番号順。1-28が北側を西から東へ、29-63が南側を西から東へ。公式図に出口番号の記載なし"
+  },
+  {
+    "area": "オーロラタウン",
+    "name": "AMPHI/une nana cool",
+    "category": "衣料品",
+    "side": "南側",
+    "order": 36,
+    "nearExit": "不明",
+    "url": "https://www.sapporo-chikagai.jp/assets/img/floor/chikamap_j.pdf",
+    "note": "公式フロアマップPDF（2026年11月末更新）の番号順。1-28が北側を西から東へ、29-63が南側を西から東へ。公式図に出口番号の記載なし"
+  },
+  {
+    "area": "オーロラタウン",
+    "name": "ILC",
+    "category": "衣料品",
+    "side": "南側",
+    "order": 37,
+    "nearExit": "不明",
+    "url": "https://www.sapporo-chikagai.jp/assets/img/floor/chikamap_j.pdf",
+    "note": "公式フロアマップPDF（2026年11月末更新）の番号順。1-28が北側を西から東へ、29-63が南側を西から東へ。公式図に出口番号の記載なし"
+  },
+  {
+    "area": "オーロラタウン",
+    "name": "Kent Ave",
+    "category": "衣料品",
+    "side": "南側",
+    "order": 38,
+    "nearExit": "不明",
+    "url": "https://www.sapporo-chikagai.jp/assets/img/floor/chikamap_j.pdf",
+    "note": "公式フロアマップPDF（2026年11月末更新）の番号順。1-28が北側を西から東へ、29-63が南側を西から東へ。公式図に出口番号の記載なし"
+  },
+  {
+    "area": "オーロラタウン",
+    "name": "パウダーパレット",
+    "category": "化粧品・くすり",
+    "side": "南側",
+    "order": 39,
+    "nearExit": "不明",
+    "url": "https://www.sapporo-chikagai.jp/assets/img/floor/chikamap_j.pdf",
+    "note": "公式フロアマップPDF（2026年11月末更新）の番号順。1-28が北側を西から東へ、29-63が南側を西から東へ。公式図に出口番号の記載なし"
+  },
+  {
+    "area": "オーロラタウン",
+    "name": "富士メガネ",
+    "category": "服飾雑貨",
+    "side": "南側",
+    "order": 40,
+    "nearExit": "不明",
+    "url": "https://www.sapporo-chikagai.jp/assets/img/floor/chikamap_j.pdf",
+    "note": "公式フロアマップPDF（2026年11月末更新）の番号順。1-28が北側を西から東へ、29-63が南側を西から東へ。公式図に出口番号の記載なし"
+  },
+  {
+    "area": "オーロラタウン",
+    "name": "b.c.ミネットbyワコール",
+    "category": "衣料品",
+    "side": "南側",
+    "order": 41,
+    "nearExit": "不明",
+    "url": "https://www.sapporo-chikagai.jp/assets/img/floor/chikamap_j.pdf",
+    "note": "公式フロアマップPDF（2026年11月末更新）の番号順。1-28が北側を西から東へ、29-63が南側を西から東へ。公式図に出口番号の記載なし"
+  },
+  {
+    "area": "オーロラタウン",
+    "name": "tumugu工房",
+    "category": "服飾雑貨",
+    "side": "南側",
+    "order": 42,
+    "nearExit": "不明",
+    "url": "https://www.sapporo-chikagai.jp/assets/img/floor/chikamap_j.pdf",
+    "note": "公式フロアマップPDF（2026年11月末更新）の番号順。1-28が北側を西から東へ、29-63が南側を西から東へ。公式図に出口番号の記載なし"
+  },
+  {
+    "area": "オーロラタウン",
+    "name": "ヘルシー ネイルサロン",
+    "category": "サービス・PR",
+    "side": "南側",
+    "order": 43,
+    "nearExit": "不明",
+    "url": "https://www.sapporo-chikagai.jp/assets/img/floor/chikamap_j.pdf",
+    "note": "公式フロアマップPDF（2026年11月末更新）の番号順。1-28が北側を西から東へ、29-63が南側を西から東へ。公式図に出口番号の記載なし"
+  },
+  {
+    "area": "オーロラタウン",
+    "name": "Nature",
+    "category": "衣料品",
+    "side": "南側",
+    "order": 44,
+    "nearExit": "不明",
+    "url": "https://www.sapporo-chikagai.jp/assets/img/floor/chikamap_j.pdf",
+    "note": "公式フロアマップPDF（2026年11月末更新）の番号順。1-28が北側を西から東へ、29-63が南側を西から東へ。公式図に出口番号の記載なし"
+  },
+  {
+    "area": "オーロラタウン",
+    "name": "CAFÉ de CRIÉ",
+    "category": "飲食・喫茶",
+    "side": "南側",
+    "order": 45,
+    "nearExit": "不明",
+    "url": "https://www.sapporo-chikagai.jp/assets/img/floor/chikamap_j.pdf",
+    "note": "公式フロアマップPDF（2026年11月末更新）の番号順。1-28が北側を西から東へ、29-63が南側を西から東へ。公式図に出口番号の記載なし"
+  },
+  {
+    "area": "オーロラタウン",
+    "name": "TULLY'S COFFEE & TEA",
+    "category": "飲食・喫茶",
+    "side": "南側",
+    "order": 46,
+    "nearExit": "不明",
+    "url": "https://www.sapporo-chikagai.jp/assets/img/floor/chikamap_j.pdf",
+    "note": "公式フロアマップPDF（2026年11月末更新）の番号順。1-28が北側を西から東へ、29-63が南側を西から東へ。公式図に出口番号の記載なし"
+  },
+  {
+    "area": "オーロラタウン",
+    "name": "とんかつ新宿さぼてんデリカ",
+    "category": "食品",
+    "side": "南側",
+    "order": 47,
+    "nearExit": "不明",
+    "url": "https://www.sapporo-chikagai.jp/assets/img/floor/chikamap_j.pdf",
+    "note": "公式フロアマップPDF（2026年11月末更新）の番号順。1-28が北側を西から東へ、29-63が南側を西から東へ。公式図に出口番号の記載なし"
+  },
+  {
+    "area": "オーロラタウン",
+    "name": "粥餐庁",
+    "category": "飲食・喫茶",
+    "side": "南側",
+    "order": 48,
+    "nearExit": "不明",
+    "url": "https://www.sapporo-chikagai.jp/assets/img/floor/chikamap_j.pdf",
+    "note": "公式フロアマップPDF（2026年11月末更新）の番号順。1-28が北側を西から東へ、29-63が南側を西から東へ。公式図に出口番号の記載なし"
+  },
+  {
+    "area": "オーロラタウン",
+    "name": "札幌革職人館",
+    "category": "服飾雑貨",
+    "side": "南側",
+    "order": 49,
+    "nearExit": "不明",
+    "url": "https://www.sapporo-chikagai.jp/assets/img/floor/chikamap_j.pdf",
+    "note": "公式フロアマップPDF（2026年11月末更新）の番号順。1-28が北側を西から東へ、29-63が南側を西から東へ。公式図に出口番号の記載なし"
+  },
+  {
+    "area": "オーロラタウン",
+    "name": "STONE MARKET",
+    "category": "雑貨",
+    "side": "南側",
+    "order": 50,
+    "nearExit": "不明",
+    "url": "https://www.sapporo-chikagai.jp/assets/img/floor/chikamap_j.pdf",
+    "note": "公式フロアマップPDF（2026年11月末更新）の番号順。1-28が北側を西から東へ、29-63が南側を西から東へ。公式図に出口番号の記載なし"
+  },
+  {
+    "area": "オーロラタウン",
+    "name": "きたキッチン",
+    "category": "食品",
+    "side": "南側",
+    "order": 51,
+    "nearExit": "不明",
+    "url": "https://www.sapporo-chikagai.jp/assets/img/floor/chikamap_j.pdf",
+    "note": "公式フロアマップPDF（2026年11月末更新）の番号順。1-28が北側を西から東へ、29-63が南側を西から東へ。公式図に出口番号の記載なし"
+  },
+  {
+    "area": "オーロラタウン",
+    "name": "コミュニケーションスペース（札幌商工会議所）",
+    "category": "サービス・PR",
+    "side": "南側",
+    "order": 52,
+    "nearExit": "不明",
+    "url": "https://www.sapporo-chikagai.jp/assets/img/floor/chikamap_j.pdf",
+    "note": "公式フロアマップPDF（2026年11月末更新）の番号順。1-28が北側を西から東へ、29-63が南側を西から東へ。公式図に出口番号の記載なし"
+  },
+  {
+    "area": "オーロラタウン",
+    "name": "MUJIcom",
+    "category": "雑貨",
+    "side": "南側",
+    "order": 53,
+    "nearExit": "不明",
+    "url": "https://www.sapporo-chikagai.jp/assets/img/floor/chikamap_j.pdf",
+    "note": "公式フロアマップPDF（2026年11月末更新）の番号順。1-28が北側を西から東へ、29-63が南側を西から東へ。公式図に出口番号の記載なし"
+  },
+  {
+    "area": "オーロラタウン",
+    "name": "SHOO・LA・RUE",
+    "category": "衣料品",
+    "side": "南側",
+    "order": 54,
+    "nearExit": "不明",
+    "url": "https://www.sapporo-chikagai.jp/assets/img/floor/chikamap_j.pdf",
+    "note": "公式フロアマップPDF（2026年11月末更新）の番号順。1-28が北側を西から東へ、29-63が南側を西から東へ。公式図に出口番号の記載なし"
+  },
+  {
+    "area": "オーロラタウン",
+    "name": "ほけんの窓口",
+    "category": "サービス・PR",
+    "side": "南側",
+    "order": 55,
+    "nearExit": "不明",
+    "url": "https://www.sapporo-chikagai.jp/assets/img/floor/chikamap_j.pdf",
+    "note": "公式フロアマップPDF（2026年11月末更新）の番号順。1-28が北側を西から東へ、29-63が南側を西から東へ。公式図に出口番号の記載なし"
+  },
+  {
+    "area": "オーロラタウン",
+    "name": "QBハウス",
+    "category": "サービス・PR",
+    "side": "南側",
+    "order": 56,
+    "nearExit": "不明",
+    "url": "https://www.sapporo-chikagai.jp/assets/img/floor/chikamap_j.pdf",
+    "note": "公式フロアマップPDF（2026年11月末更新）の番号順。1-28が北側を西から東へ、29-63が南側を西から東へ。公式図に出口番号の記載なし"
+  },
+  {
+    "area": "オーロラタウン",
+    "name": "POPUP SHOP",
+    "category": "不明",
+    "side": "南側",
+    "order": 57,
+    "nearExit": "不明",
+    "url": "https://www.sapporo-chikagai.jp/assets/img/floor/chikamap_j.pdf",
+    "note": "公式フロアマップPDF（2026年11月末更新）の番号順。1-28が北側を西から東へ、29-63が南側を西から東へ。公式図に出口番号の記載なし。57は図中のみで店舗一覧に業種記載なし"
+  },
+  {
+    "area": "オーロラタウン",
+    "name": "北海道銀行ATM",
+    "category": "サービス・PR",
+    "side": "南側",
+    "order": 58,
+    "nearExit": "不明",
+    "url": "https://www.sapporo-chikagai.jp/assets/img/floor/chikamap_j.pdf",
+    "note": "公式フロアマップPDF（2026年11月末更新）の番号順。1-28が北側を西から東へ、29-63が南側を西から東へ。公式図に出口番号の記載なし"
+  },
+  {
+    "area": "オーロラタウン",
+    "name": "三菱UFJ銀行ATMコーナー/ワールドカレンシーショップ札幌店",
+    "category": "サービス・PR",
+    "side": "南側",
+    "order": 59,
+    "nearExit": "不明",
+    "url": "https://www.sapporo-chikagai.jp/assets/img/floor/chikamap_j.pdf",
+    "note": "公式フロアマップPDF（2026年11月末更新）の番号順。1-28が北側を西から東へ、29-63が南側を西から東へ。公式図に出口番号の記載なし"
+  },
+  {
+    "area": "オーロラタウン",
+    "name": "Dr.stretch",
+    "category": "サービス・PR",
+    "side": "南側",
+    "order": 60,
+    "nearExit": "不明",
+    "url": "https://www.sapporo-chikagai.jp/assets/img/floor/chikamap_j.pdf",
+    "note": "公式フロアマップPDF（2026年11月末更新）の番号順。1-28が北側を西から東へ、29-63が南側を西から東へ。公式図に出口番号の記載なし"
+  },
+  {
+    "area": "オーロラタウン",
+    "name": "Raffine",
+    "category": "サービス・PR",
+    "side": "南側",
+    "order": 61,
+    "nearExit": "不明",
+    "url": "https://www.sapporo-chikagai.jp/assets/img/floor/chikamap_j.pdf",
+    "note": "公式フロアマップPDF（2026年11月末更新）の番号順。1-28が北側を西から東へ、29-63が南側を西から東へ。公式図に出口番号の記載なし"
+  },
+  {
+    "area": "オーロラタウン",
+    "name": "吉野家×はなまるうどん",
+    "category": "飲食・喫茶",
+    "side": "南側",
+    "order": 62,
+    "nearExit": "不明",
+    "url": "https://www.sapporo-chikagai.jp/assets/img/floor/chikamap_j.pdf",
+    "note": "公式フロアマップPDF（2026年11月末更新）の番号順。1-28が北側を西から東へ、29-63が南側を西から東へ。公式図に出口番号の記載なし"
+  },
+  {
+    "area": "オーロラタウン",
+    "name": "JUPITER",
+    "category": "食品",
+    "side": "南側",
+    "order": 63,
+    "nearExit": "不明",
+    "url": "https://www.sapporo-chikagai.jp/assets/img/floor/chikamap_j.pdf",
+    "note": "公式フロアマップPDF（2026年11月末更新）の番号順。1-28が北側を西から東へ、29-63が南側を西から東へ。公式図に出口番号の記載なし"
+  },
+  {
+    "area": "チ・カ・ホ",
+    "name": "ヒューリックスクエア札幌",
+    "category": "飲食・商業施設（直結ビル）",
+    "side": "東側",
+    "order": 1,
+    "nearExit": "不明",
+    "url": "http://sapporo-chikamichi.jp/files/download/75/map2025_10gaiku.pdf",
+    "note": "公式『駅前十街区MAP／チ・カ・ホ＆直結ビルMAP』（2025年12月1日現在）の直結ビルを北から南へ。チ・カ・ホ公式図は個別店舗の通路沿い並びを示さず、グルメガイド掲載店もビル内の階が混在するため、通路面の個別店とは断定せず直結ビル単位で記録。出口番号は同図のチ・カ・ホ出入口番号"
+  },
+  {
+    "area": "チ・カ・ホ",
+    "name": "D-LIFEPLACE札幌",
+    "category": "飲食・商業施設（直結ビル）",
+    "side": "西側",
+    "order": 2,
+    "nearExit": "不明",
+    "url": "http://sapporo-chikamichi.jp/files/download/75/map2025_10gaiku.pdf",
+    "note": "公式『駅前十街区MAP／チ・カ・ホ＆直結ビルMAP』（2025年12月1日現在）の直結ビルを北から南へ。チ・カ・ホ公式図は個別店舗の通路沿い並びを示さず、グルメガイド掲載店もビル内の階が混在するため、通路面の個別店とは断定せず直結ビル単位で記録。出口番号は同図のチ・カ・ホ出入口番号"
+  },
+  {
+    "area": "チ・カ・ホ",
+    "name": "大同生命札幌ビル（miredo）",
+    "category": "飲食・商業施設（直結ビル）",
+    "side": "東側",
+    "order": 3,
+    "nearExit": "1",
+    "url": "http://sapporo-chikamichi.jp/files/download/75/map2025_10gaiku.pdf",
+    "note": "公式『駅前十街区MAP／チ・カ・ホ＆直結ビルMAP』（2025年12月1日現在）の直結ビルを北から南へ。チ・カ・ホ公式図は個別店舗の通路沿い並びを示さず、グルメガイド掲載店もビル内の階が混在するため、通路面の個別店とは断定せず直結ビル単位で記録。出口番号は同図のチ・カ・ホ出入口番号"
+  },
+  {
+    "area": "チ・カ・ホ",
+    "name": "日本生命札幌ビル（NOASIS3.4）",
+    "category": "飲食・商業施設（直結ビル）",
+    "side": "西側",
+    "order": 4,
+    "nearExit": "2",
+    "url": "http://sapporo-chikamichi.jp/files/download/75/map2025_10gaiku.pdf",
+    "note": "公式『駅前十街区MAP／チ・カ・ホ＆直結ビルMAP』（2025年12月1日現在）の直結ビルを北から南へ。チ・カ・ホ公式図は個別店舗の通路沿い並びを示さず、グルメガイド掲載店もビル内の階が混在するため、通路面の個別店とは断定せず直結ビル単位で記録。出口番号は同図のチ・カ・ホ出入口番号"
+  },
+  {
+    "area": "チ・カ・ホ",
+    "name": "札幌フコク生命越山ビル（sitatte sapporo）",
+    "category": "飲食・商業施設（直結ビル）",
+    "side": "東側",
+    "order": 5,
+    "nearExit": "3",
+    "url": "http://sapporo-chikamichi.jp/files/download/75/map2025_10gaiku.pdf",
+    "note": "公式『駅前十街区MAP／チ・カ・ホ＆直結ビルMAP』（2025年12月1日現在）の直結ビルを北から南へ。チ・カ・ホ公式図は個別店舗の通路沿い並びを示さず、グルメガイド掲載店もビル内の階が混在するため、通路面の個別店とは断定せず直結ビル単位で記録。出口番号は同図のチ・カ・ホ出入口番号"
+  },
+  {
+    "area": "チ・カ・ホ",
+    "name": "札幌三井JPビルディング（赤れんがテラス）",
+    "category": "飲食・商業施設（直結ビル）",
+    "side": "西側",
+    "order": 6,
+    "nearExit": "4",
+    "url": "http://sapporo-chikamichi.jp/files/download/75/map2025_10gaiku.pdf",
+    "note": "公式『駅前十街区MAP／チ・カ・ホ＆直結ビルMAP』（2025年12月1日現在）の直結ビルを北から南へ。チ・カ・ホ公式図は個別店舗の通路沿い並びを示さず、グルメガイド掲載店もビル内の階が混在するため、通路面の個別店とは断定せず直結ビル単位で記録。出口番号は同図のチ・カ・ホ出入口番号"
+  },
+  {
+    "area": "チ・カ・ホ",
+    "name": "敷島ビル",
+    "category": "飲食・商業施設（直結ビル）",
+    "side": "東側",
+    "order": 7,
+    "nearExit": "5/7",
+    "url": "http://sapporo-chikamichi.jp/files/download/75/map2025_10gaiku.pdf",
+    "note": "公式『駅前十街区MAP／チ・カ・ホ＆直結ビルMAP』（2025年12月1日現在）の直結ビルを北から南へ。チ・カ・ホ公式図は個別店舗の通路沿い並びを示さず、グルメガイド掲載店もビル内の階が混在するため、通路面の個別店とは断定せず直結ビル単位で記録。出口番号は同図のチ・カ・ホ出入口番号"
+  },
+  {
+    "area": "チ・カ・ホ",
+    "name": "札幌グランドホテル",
+    "category": "ホテル・飲食（直結ビル）",
+    "side": "西側",
+    "order": 8,
+    "nearExit": "8",
+    "url": "http://sapporo-chikamichi.jp/files/download/75/map2025_10gaiku.pdf",
+    "note": "公式『駅前十街区MAP／チ・カ・ホ＆直結ビルMAP』（2025年12月1日現在）の直結ビルを北から南へ。チ・カ・ホ公式図は個別店舗の通路沿い並びを示さず、グルメガイド掲載店もビル内の階が混在するため、通路面の個別店とは断定せず直結ビル単位で記録。出口番号は同図のチ・カ・ホ出入口番号"
+  },
+  {
+    "area": "チ・カ・ホ",
+    "name": "札幌ノースプラザ",
+    "category": "飲食・商業施設（直結ビル）",
+    "side": "西側",
+    "order": 9,
+    "nearExit": "10",
+    "url": "http://sapporo-chikamichi.jp/files/download/75/map2025_10gaiku.pdf",
+    "note": "公式『駅前十街区MAP／チ・カ・ホ＆直結ビルMAP』（2025年12月1日現在）の直結ビルを北から南へ。チ・カ・ホ公式図は個別店舗の通路沿い並びを示さず、グルメガイド掲載店もビル内の階が混在するため、通路面の個別店とは断定せず直結ビル単位で記録。出口番号は同図のチ・カ・ホ出入口番号"
+  },
+  {
+    "area": "チ・カ・ホ",
+    "name": "井門札幌ビル",
+    "category": "商業施設（直結ビル）",
+    "side": "東側",
+    "order": 10,
+    "nearExit": "11",
+    "url": "http://sapporo-chikamichi.jp/files/download/75/map2025_10gaiku.pdf",
+    "note": "公式『駅前十街区MAP／チ・カ・ホ＆直結ビルMAP』（2025年12月1日現在）の直結ビルを北から南へ。チ・カ・ホ公式図は個別店舗の通路沿い並びを示さず、グルメガイド掲載店もビル内の階が混在するため、通路面の個別店とは断定せず直結ビル単位で記録。出口番号は同図のチ・カ・ホ出入口番号"
+  },
+  {
+    "area": "チ・カ・ホ",
+    "name": "J&Sりそなビル",
+    "category": "商業施設（直結ビル）",
+    "side": "西側",
+    "order": 11,
+    "nearExit": "12",
+    "url": "http://sapporo-chikamichi.jp/files/download/75/map2025_10gaiku.pdf",
+    "note": "公式『駅前十街区MAP／チ・カ・ホ＆直結ビルMAP』（2025年12月1日現在）の直結ビルを北から南へ。チ・カ・ホ公式図は個別店舗の通路沿い並びを示さず、グルメガイド掲載店もビル内の階が混在するため、通路面の個別店とは断定せず直結ビル単位で記録。出口番号は同図のチ・カ・ホ出入口番号"
+  },
+  {
+    "area": "チ・カ・ホ",
+    "name": "北洋大通センター（大通BISSE）",
+    "category": "飲食・商業施設（直結ビル）",
+    "side": "東側",
+    "order": 12,
+    "nearExit": "13",
+    "url": "http://sapporo-chikamichi.jp/files/download/75/map2025_10gaiku.pdf",
+    "note": "公式『駅前十街区MAP／チ・カ・ホ＆直結ビルMAP』（2025年12月1日現在）の直結ビルを北から南へ。チ・カ・ホ公式図は個別店舗の通路沿い並びを示さず、グルメガイド掲載店もビル内の階が混在するため、通路面の個別店とは断定せず直結ビル単位で記録。出口番号は同図のチ・カ・ホ出入口番号"
+  },
+  {
+    "area": "チ・カ・ホ",
+    "name": "札幌大通西4ビル",
+    "category": "飲食・商業施設（直結ビル）",
+    "side": "西側",
+    "order": 13,
+    "nearExit": "14",
+    "url": "http://sapporo-chikamichi.jp/files/download/75/map2025_10gaiku.pdf",
+    "note": "公式『駅前十街区MAP／チ・カ・ホ＆直結ビルMAP』（2025年12月1日現在）の直結ビルを北から南へ。チ・カ・ホ公式図は個別店舗の通路沿い並びを示さず、グルメガイド掲載店もビル内の階が混在するため、通路面の個別店とは断定せず直結ビル単位で記録。出口番号は同図のチ・カ・ホ出入口番号"
+  }
+]

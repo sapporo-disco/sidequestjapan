@@ -9650,8 +9650,12 @@ function startTour(dense,dest,meters,segTags){
   lastUnder=path.length-1;}
  else if(ugrX){ugrX.under.forEach(function(q){path.push(new THREE.Vector3(q[0],q[1],q[2]));});lastUnder=path.length-1;}
  else{
+ // the last stretch is shorter than the stair run: the stairs start at
+ // its corner instead of a few metres back (the walk used to double back
+ // to the foot, and the camera brushed the steps; live check 2026-12-17)
+ var shortRun=!ugrStair&&dense.length>=2&&apLn<stairRun&&apLn>=7;
  dense.slice(0,-1).forEach(function(p){var w=ugW(p);path.push(new THREE.Vector3(w[0],DEPTH+0.3,w[1]));});
- path.push(new THREE.Vector3(stairBottom[0],DEPTH+0.3,stairBottom[1]));
+ if(!shortRun)path.push(new THREE.Vector3(stairBottom[0],DEPTH+0.3,stairBottom[1]));
  lastUnder=path.length-1;}
  if(ugrX)ugrX.top.forEach(function(q){path.push(new THREE.Vector3(q[0],q[1],q[2]));});
  else if(!direct&&!dDirect)path.push(new THREE.Vector3(np[0],0.3,np[1]));
@@ -9953,11 +9957,71 @@ function ugDotHide(scene,cam,on,head){
 // hang over the stairs (passage ceilings, gate-hall ceilings, light
 // panels). Cut an opening in every such part above the stairs, once per
 // tour, on its own copy of the geometry (2026-12-16).
+// Live page: the exit stairs the walk climbs. The arrow and camera rise
+// from the stair foot to the street along a straight 12 m run; it used to
+// be a bare ramp under a sloped lid (owner 2026-12-17: 「天井を突き破る」
+// 「階段を知らんのか？」). Draw the steps under that run, walls each side
+// and a stair ceiling that follows the steps up and out to the street, so
+// the climb is a stairway and nothing over the camera is open.
+// Step colours are the side-exit stairs' (stepMat in the station exits).
+function ugLiveStair(tour){
+ if(!routeGroup||tour._lsg)return;
+ var P=tour.path,i=-1;for(var k=0;k<P.length;k++)if(Math.abs(tour.lens[k]-tour.underLen)<0.01){i=k;break;}
+ if(i<0||i+1>=P.length)return;
+ var a=P[i],b=P[i+1],dx=b.x-a.x,dz=b.z-a.z,run=Math.hypot(dx,dz),rise=(b.y-a.y);
+ if(run<4||rise<4)return;
+ var ceilY=DEPTH+4.6,W=2.8,N=Math.round(rise/0.25),t=run/N,r=rise/N,y0=a.y-0.3;
+ function roofY(s){return Math.max(ceilY,y0+rise*s/run+3.0);}
+ var oldWall=null,oldRoof=null; // plain colours: the passage textures are laid out for the passage ribbons
+ routeGroup.traverse(function(m){if(m.isMesh&&m.userData.ugShaft&&!m.userData.ugLive)m.visible=false;});
+ var g=new THREE.Group();g.position.set(a.x,0,a.z);g.rotation.y=-Math.atan2(dz,dx);
+ // steps: risers facing down the stairs, treads facing up
+ var pos=[],col=[],cT=new THREE.Color(0xcfc9bc),cR=new THREE.Color(0x96918a);
+ function quad(p0,p1,p2,p3,c){[p0,p1,p2,p0,p2,p3].forEach(function(q){pos.push(q[0],q[1],q[2]);col.push(c.r,c.g,c.b);});}
+ for(var k2=0;k2<N;k2++){var s0=k2*t,s1=s0+t,ya=y0+k2*r,yb=ya+r;
+  quad([s0,ya,-W],[s0,ya,W],[s0,yb,W],[s0,yb,-W],cR);
+  quad([s0,yb,-W],[s0,yb,W],[s1,yb,W],[s1,yb,-W],cT);}
+ var sg=new THREE.BufferGeometry();sg.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));
+ sg.setAttribute('color',new THREE.Float32BufferAttribute(col,3));
+ var steps=new THREE.Mesh(sg,cMat(new THREE.MeshBasicMaterial({vertexColors:true,depthWrite:false}),0.98));
+ steps.renderOrder=9;g.add(steps);
+ // walls each side, from the floor up to the stair ceiling
+ var sE=run+0.6,wsh=new THREE.Shape();
+ // walls start 2.5 m up the run: a walk that turns into the stairs from
+ // the side passes the foot without going through them (live check)
+ var sW=2.5,sK=(ceilY-3.0-y0)*run/rise;
+ wsh.moveTo(sW,y0-0.05);wsh.lineTo(sE,y0-0.05);wsh.lineTo(sE,roofY(sE));
+ if(sK>sW)wsh.lineTo(sK,ceilY);wsh.lineTo(sW,roofY(sW));wsh.lineTo(sW,y0-0.05);
+ var wm=oldWall||cMat(new THREE.MeshBasicMaterial({color:0xe9e6df,depthWrite:false}),0.95);
+ if(wm.side!==THREE.DoubleSide){wm=wm.clone();wm.side=THREE.DoubleSide;if(corridorMats.indexOf(wm)<0&&wm.userData.baseOpacity!==undefined)corridorMats.push(wm);}
+ [-W,W].forEach(function(z){var w=new THREE.Mesh(new THREE.ShapeGeometry(wsh),wm);w.position.z=z;w.renderOrder=9;g.add(w);});
+ // stair ceiling: flat over the foot (the cut in the passage ceiling
+ // reaches a few metres back), then rising with the steps
+ var rs=[-3.5,Math.max(0,sK),sE],rp=[],RW=W+0.6;
+ rs.forEach(function(s){rp.push(s,roofY(s),-RW,s,roofY(s),RW);});
+ var rg=new THREE.BufferGeometry();rg.setAttribute('position',new THREE.Float32BufferAttribute(rp,3));
+ rg.setIndex([0,1,3,0,3,2,2,3,5,2,5,4]);
+ var rm=oldRoof||cMat(new THREE.MeshBasicMaterial({color:0xcfcac0,depthWrite:false}),0.95);
+ if(rm.side!==THREE.DoubleSide){rm=rm.clone();rm.side=THREE.DoubleSide;if(rm.userData.baseOpacity!==undefined)corridorMats.push(rm);}
+ var roof=new THREE.Mesh(rg,rm);roof.renderOrder=9;g.add(roof);
+ // handrails
+ var rl=Math.hypot(run,rise),rlm=cMat(new THREE.MeshBasicMaterial({color:0x8e8c88,depthWrite:false}),0.95);
+ [-W+0.12,W-0.12].forEach(function(z){var h=new THREE.Mesh(new THREE.BoxGeometry(rl,0.07,0.07),rlm);
+  h.position.set(run/2,y0+rise/2+0.9,z);h.rotation.z=Math.atan2(rise,run);h.renderOrder=9;g.add(h);});
+ // daylight at the top: the street is hidden while the camera is below
+ // it, and the opening read as a black hole (branch shots 2026-12-17)
+ var yT=y0+rise-0.05,sky=new THREE.BufferGeometry();
+ sky.setAttribute('position',new THREE.Float32BufferAttribute([sE,yT,-W,sE,yT,W,sE,roofY(sE),W,sE,yT,-W,sE,roofY(sE),W,sE,roofY(sE),-W],3));
+ var skyM=new THREE.MeshBasicMaterial({color:0xeef2f5,transparent:true,opacity:0.95,depthTest:false,depthWrite:false});
+ var skyP=new THREE.Mesh(sky,skyM);skyP.renderOrder=9;g.add(skyP);tour._lsgSky=skyP;
+ g.traverse(function(m){m.userData.ugShaft=true;m.userData.ugLive=true;});
+ routeGroup.add(g);tour._lsg=g;}
 function ugStairHoles(scene,tour){
  if(!tour||tour._holes)return;tour._holes=true;
  if(tour.exitArc-tour.underLen<1)return; // walk ends underground: no stairs, no opening
- var P=tour.path,L=tour.lens,a0=tour.underLen-3,a1=tour.exitArc+3,seg=[];
- for(var i=1;i<P.length;i++){if(L[i]<a0||L[i-1]>a1)continue;seg.push([P[i-1],P[i]]);}
+ ugLiveStair(tour);
+ var P=tour.path,L=tour.lens,a0=tour.underLen-0.5,a1=tour.exitArc+3,seg=[];
+ for(var i=1;i<P.length;i++){if(L[i]<a0||L[i-1]>a1||L[i-1]<tour.underLen-0.01)continue;seg.push([P[i-1],P[i]]);} // the climb only
  if(!seg.length)return;
  function under(x,z){ // lateral distance to the stairs and the walk height there
   var best=1e9,by=0;seg.forEach(function(sg){var a=sg[0],b=sg[1],dx=b.x-a.x,dz=b.z-a.z,l2=dx*dx+dz*dz||1;
@@ -9981,7 +10045,7 @@ function ugStairHoles(scene,tour){
     var e=[[a,b,c],[b,c,a],[c,a,b]].sort(function(p,q){return q[0].w.distanceTo(q[1].w)-p[0].w.distanceTo(p[1].w);})[0];
     var mid={l:e[0].l.clone().lerp(e[1].l,0.5),w:e[0].w.clone().lerp(e[1].w,0.5),u:e[0].u&&e[1].u?e[0].u.clone().lerp(e[1].u,0.5):null};
     emit(e[0],mid,e[2],null,null,null,depth+1);emit(mid,e[1],e[2],null,null,null,depth+1);return;}
-   if(near[0]<2.4&&cy>near[1]+0.5&&cy<near[1]+5){cut=true;return;}
+   if(near[0]<2.4&&cy<near[1]+5){cut=true;return;} // over the stairs, and the passage ceiling inside them
    [a,b,c].forEach(function(p){out.push(p.l.x,p.l.y,p.l.z);if(uv)ouv.push(p.u?p.u.x:0,p.u?p.u.y:0);});}
   for(var k=0;k+2<pos.count;k+=3){var q=[];
    for(var j=0;j<3;j++){var l=new THREE.Vector3().fromBufferAttribute(pos,k+j);
@@ -14167,6 +14231,10 @@ function animate(){
     // instead of floating up through the ceiling (owner 2026-12-17)
     if(tour.exitArc-tour.underLen<1){camOverride=behindArrowCam(tour.underLen,8);
      tourFadeOp=smooth01((xf-0.55)/0.4);if(pulse)pulse.visible=false;corridorTarget=1;}
+    // live: climb the stairs behind the arrow, under the stair ceiling;
+    // the camera leaves the shaft only after the arrow is on the street
+    // (owner 2026-12-17: 「天井を突き破る」)
+    if(!UGR&&tour.exitArc-tour.underLen>=1){camOverride=behindArrowCam(exitHeadArc,8);corridorTarget=1;}
     if(UGR&&UGR.exitCam&&tour.ugrExit){var uxc=UGR.exitCam(tour,exitHeadArc,xe,tourPoint);
      if(uxc){camOverride=uxc.cam;corridorTarget=uxc.corr;if(pulse)pulse.visible=false;tour.fov=uxc.fov;}}
    }else if(tf<SURF_END){tour.phase='surface';
@@ -14180,6 +14248,11 @@ function animate(){
     corridorTarget=0.15*(1-smooth01((surfArc-tour.exitArc)/20));
     camOverride=obliqueCam(surfArc,52,30);
     if(tour.exitArc-tour.underLen<1)tourFadeOp=1-smooth01(wf/0.6);
+    else if(!UGR){ // follow the arrow up and out of the stairway, then rise
+     var su=surfArc-tour.exitArc,sbd=Math.max(1.5,8-su),sw=behindArrowCam(surfArc,sbd);
+     var sF=smooth01((su-6.5)/Math.max(1,Math.min(14,tour.total-tour.exitArc-6.5)));
+     camOverride={pos:sw.pos.clone().lerp(camOverride.pos,sF),look:sw.look.clone().lerp(camOverride.look,sF)};
+     corridorTarget=(1-sF)+sF*corridorTarget;}
     if(UGR&&UGR.surfCam&&tour.ugrExit){var usc=UGR.surfCam(tour,surfArc,tourPoint,camOverride);
      if(usc){camOverride=usc.cam;corridorTarget=usc.corr;tour.fov=usc.fov;if(pulse)pulse.visible=usc.cam.pos.y>8;}}
    }else if(tf<ARRIVE_END){tour.phase='arrival';
@@ -14367,7 +14440,10 @@ function animate(){
  ugBumpHide(scene,camera,!!(tour&&(tour.phase==='approach'||tour.phase==='follow'||tour.phase==='exit')),tour);
  if(UG_CAMFIX){var shOn=!!(tour&&(tour.phase==='approach'||tour.phase==='follow'||tour.phase==='exit'));
   ugSightHide(scene,camera,shOn,tour,shOn?tourPoint(tour.arc||0).pos.add(new THREE.Vector3(0,1,0)):null);}
- if(tour&&!UGR&&(tour.phase==='follow'||tour.phase==='exit'))ugStairHoles(scene,tour);
+ if(tour&&!UGR&&(tour.phase==='follow'||tour.phase==='exit'||tour.phase==='surface'))ugStairHoles(scene,tour);
+ if(tour&&tour._lsgSky){tour._lsgSky.visible=camera.position.y<0.15;
+  if(typeof skyUni!=='undefined'&&skyUni.low)tour._lsgSky.material.color.copy(skyUni.low.value);} // the sky at the horizon, day or night
+ if(tour&&tour._lsg)tour._lsg.visible=tour.phase==='exit'||tour.phase==='surface'||(tour.phase==='follow'&&(tour.arc||0)>tour.underLen-30);
  ugRiseHide(scene,camera,!!(tour&&!UGR&&(tour.phase==='exit'||tour.phase==='surface')),tour&&tourPoint(tour.arc||0).pos);
  ugDotHide(scene,camera,!!(tour&&(tour.phase==='exit'||tour.phase==='surface')),tour&&tourPoint(tour.arc||0).pos);
  if(routeLine)routeLine.material.depthTest=indoorTour;
