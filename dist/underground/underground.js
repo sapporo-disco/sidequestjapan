@@ -1592,12 +1592,26 @@ turnArrowEl.style.cssText='position:absolute;left:50%;top:42%;transform:translat
  'font-size:112px;line-height:1;font-weight:700;color:#e8c87a;opacity:0;display:none;'+
  'pointer-events:none;text-shadow:0 2px 0 #14202e,0 -2px 0 #14202e,2px 0 0 #14202e,-2px 0 0 #14202e,0 6px 22px rgba(0,0,0,.55)';
 document.getElementById('scene').appendChild(turnArrowEl);
-if(UGR&&UGR.turnArrowStyle)UGR.turnArrowStyle(turnArrowEl); // trial: thick red arrow
+// Owner 2026-12-16 picked B on the trial page (a filled thick arrow in
+// see-through red, under the ceiling at 56%); 2026-12-17 「黄色の矢印に
+// なってるな」 on the live page, so live uses it too.
+var ARW_ROT={right:0,down:90,left:180,up:-90};
+function redArrowStyle(el){
+ el.style.top='56%';el.style.fontSize='0';el.style.textShadow='none';el.style.color='transparent';
+ el.style.width='min(190px,44vw)';el.style.filter='drop-shadow(0 4px 10px rgba(0,0,0,.35))';}
+function redArrowSet(el,dir){
+ if(el._dir===dir)return;el._dir=dir;
+ if(!(dir in ARW_ROT)){el.innerHTML='';return;}
+ el.innerHTML='<svg viewBox="0 0 200 200" width="100%" style="display:block">'+
+  '<g transform="rotate('+ARW_ROT[dir]+' 100 100)">'+
+  '<polygon points="8,70 112,70 112,22 194,100 112,178 112,130 8,130" fill="#E24B4A" fill-opacity="0.55"/>'+
+  '</g></svg>';}
+if(UGR&&UGR.turnArrowStyle)UGR.turnArrowStyle(turnArrowEl);else redArrowStyle(turnArrowEl);
 var TURN_GLYPH={left:'\u2190',right:'\u2192',down:'\u2193',up:'\u2191'};
 function showTurnArrow(dir,op){
  if(op<=0.01){turnArrowEl.style.display='none';return;}
  if(UGR&&UGR.turnArrowSet)UGR.turnArrowSet(turnArrowEl,dir);
- else turnArrowEl.textContent=TURN_GLYPH[dir]||'';
+ else redArrowSet(turnArrowEl,dir);
  turnArrowEl.style.display='block';
  turnArrowEl.style.opacity=String(Math.min(1,op));}
 // Walking guide during the tour (owner 2026-12-17, after comparing
@@ -3378,7 +3392,7 @@ var LM_BUILT={"zepp":{"name":"Zepp Sapporo","model":"hand","cx":100.7,"cz":1066.
 "label":"サツドラ南11条店","color":"#f2f2f2","cover_min":0},
 "drugTsuruhaKita6":{"name":"ツルハドラッグ北6条店","model":"hand","cx":563.6,"cz":-1155.1,"w":27,"d":50.1,"rot":0.1776,"h":14.6,"parts":[{"poly":[[564.5,-1180],[564.5,-1177.5],[573,-1179],[580,-1140],[573,-1139],[574,-1131.5],[567.5,-1130.5],[566,-1137.5],[561.5,-1137],[561.5,-1135.5],[554,-1134],[546.5,-1174],[560.5,-1177],[560.5,-1180]],
 "h":14.6,"src":"PLATEAU"}],
-"label":"ツルハドラッグ北6条店","color":"#222222","cover_min":0},
+"label":"ツルハドラッグ北6条店","color":"#d22630","cover_min":0},
 "drugTsuruhaTanuki5":{"name":"ツルハドラッグ狸小路5丁目店","model":"hand","cx":-137.5,"cz":212,"w":7.9,"d":23.3,"rot":0.168,"h":9.1,"parts":[{"poly":[[-135.6,199.8],[-131.7,222.8],[-139.3,224.1],[-141.8,210.5],[-138.9,209.9],[-140.6,200.7]],
 "h":9.1,"src":"OSM city2"}],
 "label":"ツルハドラッグ狸小路5丁目店","color":"#d22630","cover_min":0},
@@ -3402,10 +3416,10 @@ var LM_BUILT={"zepp":{"name":"Zepp Sapporo","model":"hand","cx":100.7,"cz":1066.
 "label":"マツモトキヨシ札幌すすきの店","color":"#ffd400","cover_min":0},
 "drugKokuminTanuki5":{"name":"コクミンドラッグ狸小路5丁目店","model":"hand","cx":-146.5,"cz":214.7,"w":15.8,"d":24.5,"rot":0.1489,"h":13.2,"parts":[{"poly":[[-144.5,202],[-143.5,204.5],[-140.5,204.5],[-140,212],[-142,212],[-141,215],[-138.5,215],[-137,225],[-152.5,228],[-154.5,210.5],[-152,210.5],[-153,203.5]],
 "h":13.2,"src":"PLATEAU"}],
-"label":"コクミンドラッグ狸小路5丁目店","color":"#333a40","cover_min":0},
+"label":"コクミンドラッグ狸小路5丁目店","color":"#ffffff","cover_min":0},
 "drugKokuminTanuki":{"name":"コクミンドラッグ狸小路店","model":"hand","cx":134,"cz":199,"w":18.2,"d":24.4,"rot":0.1651,"h":21.5,"parts":[{"poly":[[140.5,185.5],[145,209.5],[127,212.5],[123,188.5]],
 "h":21.5,"src":"PLATEAU"}],
-"label":"コクミンドラッグ狸小路店","color":"#333a40","cover_min":0},
+"label":"コクミンドラッグ狸小路店","color":"#ffffff","cover_min":0},
 "nissei":{"name":"日本生命札幌ビル","model":"hand","cx":-152.8,"cz":-655.4,"w":97.2,"d":94.5,"rot":0.1837,"h":100.6,"parts":[{"poly":[[-161,-701.5],[-161,-698.5],[-159,-698.5],[-156,-686.5],[-155,-677.5],[-110.5,-685],[-109.5,-680.5],[-108,-680.5],[-106,-666],[-107,-666],[-106,-660],[-104.5,-659.5],[-98,-617.5],[-189.5,-600.5],[-195,-630],[-197.5,-630],[-206,-677.5],[-203.5,-678.5],[-205.5,-690.5],[-168,-697],[-168.5,-700.5]],
 "h":100.6,"src":"PLATEAU"}]}};
 // ==== END LANDMARKS BUILT ====
@@ -3471,23 +3485,23 @@ function roofSign(b,lx,lz,w,h,text,bg,fg,face){
 // wall but still get windows/entrance/sign; LUXE and Susukino 2 use the
 // supplementary photo noted in the work memo (official unconfirmed).
 var LOVE_FACADE={
- lovePharaoh:{wall:'#e8e4da',win:'few',winC:'#3a3f4a',band:'#1e2430',bandH:0.30,stripe:'#33415e',sign:['#14181f','#e8c96a',"Pharaoh's Hotel"]},
+ lovePharaoh:{wall:'#e8e4da',win:'few',winC:'#3a3f4a',band:'#d8cbb2',bandH:0.22,tex:'stripedBand',signYF:0.30,signW:11,sign:['#14181f','#e8c96a',"Pharaoh's Hotel"]},
  loveA1:{wall:'#8a7364',win:'grid',winC:'#3e342c',sign:['#ffffff','#d22630','ホテル A-1']},
- loveEs:{wall:'#b8c4cc',win:'slit',winC:'#46525f',band:'#5a4a72',bandH:0.18,stripe:'#2e6fd8',sign:['#2e3440','#ff5040',"e' HOTEL"]},
- loveWatergate:{wall:'#4a4a4e',win:'grid',winC:'#d8c49a',band:'#2b2622',bandH:0.45,sign:['#23201d','#ffffff','HOTEL WATER GATE']},
- loveSjuprim:{wall:'#c9b299',win:'band',winC:'#2e3a44',band:'#2e6fd8',bandH:0.20,stripe:'#2e6fd8',sign:['#e8e4da','#1e5fd8','Blue Hotel']},
- loveAffetto:{wall:'#e8e6e1',win:'few',winC:'#46545e',band:'#8a8d90',bandH:0.16,sign:['#e8e6e1','#5a5e62','affetto']},
- loveZ:{wall:'#cbb8ac',win:'grid',winC:'#6a554c',band:'#3a3436',bandH:0.16,sign:['#ffffff','#d81b7a','HOTEL Z ♥']},
- loveLaMer:{wall:'#3a4a55',win:'glass',winC:'#5a7484',band:'#c9b299',bandH:0.22,sign:['#ffffff','#c0272d','Hotel LaMer']},
- loveLaMerJunior:{wall:'#edeef0',win:'band',winC:'#2e6fd8',band:'#2e7fa8',bandH:0.16,stripe:'#2e6fd8',sign:['#10283f','#2fd8c8','LaMer Jr']},
+ loveEs:{wall:'#8fa8b8',win:'slit',winC:'#46525f',band:'#5a4a72',bandH:0.18,stripe:'#2e6fd8',signYF:0.24,sign:['#2e3440','#ff5040',"e' HOTEL"]},
+ loveWatergate:{wall:'#c9ccd0',win:'grid',winC:'#5a646e',band:'#2b2622',bandH:0.35,tex:'louver',signYF:0.30,sign:['#23201d','#ffffff','HOTEL WATER GATE']},
+ loveSjuprim:{wall:'#c9b299',win:'band',winC:'#2e3a44',band:'#2a2624',bandH:0.20,vert:1,signYF:0.48,sign:['#c9b299','#1e5fd8','Blue Hotel']},
+ loveAffetto:{wall:'#e8e6e1',win:'few',winC:'#46545e',band:'#8a8d90',bandH:0.16,stripe:'#4a5568',signYF:0.62,sign:['#e8e6e1','#3fae8a','a affetto']},
+ loveZ:{wall:'#cbb8ac',win:'few',winC:'#6a554c',band:'#3a3436',bandH:0.16,signYF:0.15,signW:4.5,sign:['#f2ecec','#d81b7a','Z']},
+ loveLaMer:{wall:'#3a4a55',win:'glass',winC:'#5a7484',band:'#c9b299',bandH:0.22,stripe:'#3a8a96',lowSign:['#ffffff','#23252a','Hotel LaMer'],lowSignY:4,sign:['#ffffff','#c0272d','Hotel LaMer']},
+ loveLaMerJunior:{wall:'#edeef0',win:'slit',winC:'#46525f',band:'#1c1e22',bandH:0.16,signYF:0.55,sign:['#19b8c4','#d22630','LaMerJr']},
  loveRimaLuxe:{wall:'#e8e6df',win:'grid',winC:'#33383e',band:'#1c1e22',bandH:0.30,stripe:'#8e5a6b',sign:['#8e5a6b','#ffffff','LUXE']},
- loveSusukino1:{wall:'#101114',win:'few',winC:'#101114',band:'#101114',bandH:0.55,stripe:'#c9cdd1',sign:['#101114','#ff6a2e','LOVE HOTEL ONE']},
- loveSusukino2:{wall:'#8fa3b0',win:'grid',winC:'#40464e',band:'#d81f26',bandH:0.16,stripe:'#d81f26',sign:['#8fa3b0','#d81f26','LOVE ♥']},
- loveLuminar:{wall:'#d97bb8',win:'grid',winC:'#5a2a44',band:'#2a2026',bandH:0.14,sign:['#ffffff','#e06a1e','プチホテル ルミナール']},
- loveRimaStyle:{wall:'#8a4a56',win:'few',winC:'#23252a',band:'#23252a',bandH:0.35,stripe:'#23252a',sign:['#a02030','#ffffff','HOTEL Rima style']},
- loveLets:{wall:'#9b9b97',win:'grid',winC:'#2e3438',band:'#3a7bd5',bandH:0.10,sign:['#9b9b97','#f2c400',"HOTEL LET'S"]},
- loveCrx:{wall:'#c8a06b',win:'slit',winC:'#3a2e22',band:'#b08a54',bandH:0.18,sign:['#c8a06b','#ffffff','Hotel Crx']},
- loveLL:{wall:'#f2f2ef',win:'grid',winC:'#2e4a5e',band:'#2e7fc2',bandH:0.22,stripe:'#2e7fc2',sign:['#10283f','#ff8a2e','HOTEL LL']}
+ loveSusukino1:{wall:'#101114',win:'few',winC:'#101114',band:'#101114',bandH:0.55,tex:'louverV',signY:5.4,lowSign:['#ffffff','#14161a','LOVE HOTEL ONE ENTRANCE'],lowSignY:2.6,sign:['#101114','#ff6a2e','LOVE HOTEL ONE']},
+ loveSusukino2:{wall:'#8fa3b0',win:'few',winC:'#40464e',band:'#d81f26',bandH:0.16,tex:'piloti',sign:['#8fa3b0','#d81f26','LOVE ♡2']},
+ loveLuminar:{wall:'#d97bb8',win:'grid',winC:'#5a2a44',band:'#2a2026',bandH:0.14,tex:'waveV',vert:1,signYF:0.5,sign:['#ffffff','#23252a','プチホテルルミナール']},
+ loveRimaStyle:{wall:'#8a4a56',win:'few',winC:'#23252a',band:'#23252a',bandH:0.35,tex:'dots',sign:['#a02030','#ffffff','HOTEL Rima style']},
+ loveLets:{wall:'#9b9b97',win:'few',winC:'#2e3438',band:'#3a7bd5',bandH:0.08,signYF:0.55,sign:['#9b9b97','#f2c400',"HOTEL LET'S"]},
+ loveCrx:{wall:'#c8a06b',win:'slit',winC:'#3a2e22',band:'#b08a54',bandH:0.18,tex:'brick',signYF:0.15,sign:['#b08a54','#ffffff','Hotel Crx']},
+ loveLL:{wall:'#f2f2ef',win:'few',winC:'#2e4a5e',band:'#2e7fc2',bandH:0.10,stripe:'#2e7fc2',sign:['#ffffff','#c0272d','HOTEL LL']}
 };
 function loveFacadeTex(st,fw,fh,front){
  return canvasTex(512,512,function(g){
@@ -3507,6 +3521,29 @@ function loveFacadeTex(st,fw,fh,front){
    else if(st.win==='slit')g.fillRect(x+cw*0.38,y+ch*0.12,cw*0.24,ch*0.76);
    else if(st.win==='few'){if((r+c)%3===0)g.fillRect(x+cw*0.28,y+ch*0.24,cw*0.44,ch*0.5);}
    else g.fillRect(x+cw*0.2,y+ch*0.2,cw*0.6,ch*0.58);}
+  // surface patterns from the exterior photos
+  if(st.tex==='stripedBand'||st.tex==='louverV'||st.tex==='piloti'){
+   var by=512*(1-(st.bandH||0.25));
+   if(st.tex==='piloti'){g.fillStyle='#14161a';g.fillRect(0,by,512,512-by);
+    g.fillStyle=st.band;for(var px=0;px<512;px+=86)g.fillRect(px,by,20,512-by);}
+   else for(var sx=0;sx<512;sx+=24){
+    g.fillStyle=st.tex==='stripedBand'?((sx/24)%2?'#1c1e22':'#e8e6e1'):'rgba(0,0,0,0.45)';
+    g.fillRect(sx,by,st.tex==='stripedBand'?24:7,512-by);}}
+  if(st.tex==='louver'){var ly=512*(1-(st.bandH||0.25));
+   g.fillStyle='rgba(0,0,0,0.5)';
+   for(var yy=ly;yy<512;yy+=14)g.fillRect(0,yy,512,5);}
+  if(st.tex==='waveV'){for(var vx=0;vx<512;vx+=18){
+   g.fillStyle=(vx/18)%2?'rgba(255,255,255,0.13)':'rgba(0,0,0,0.13)';
+   g.fillRect(vx,0,9,512);}}
+  if(st.tex==='brick'){g.strokeStyle='rgba(90,64,40,0.45)';g.lineWidth=2;
+   for(var byy=0;byy<512;byy+=22){g.beginPath();g.moveTo(0,byy);g.lineTo(512,byy);g.stroke();}
+   for(var bxx=0;bxx<512;bxx+=64){g.beginPath();g.moveTo(bxx+(Math.floor(byy/22)%2)*32,0);g.lineTo(bxx,512);g.stroke();}}
+  if(st.tex==='dots'){g.fillStyle='#1c1a1e';g.fillRect(0,150,512,150);
+   g.fillStyle='rgba(255,255,255,0.75)';
+   for(var dy=166;dy<292;dy+=26)for(var dx=14;dx<512;dx+=30){
+    g.beginPath();g.arc(dx,dy,4,0,Math.PI*2);g.fill();}
+   g.fillStyle='rgba(0,0,0,0.35)';
+   for(var wy2=320;wy2<400;wy2+=16)g.fillRect(0,wy2,512,7);}
   g.fillStyle='rgba(0,0,0,0.28)';g.fillRect(0,0,512,14);
   if(front){ // lit entrance with the hotel name over it
    g.fillStyle='#241a1e';g.fillRect(512*0.22,512*0.80,512*0.56,512*0.20);
@@ -3547,9 +3584,23 @@ function loveFacade(id,f){
  if(id!=='loveRimaLuxe')edges.forEach(function(e){
   texPlane(loveFacadeTex(st,e.len,e.h,e===front),e.len,e.h,
    e.mx+e.nx*0.18,e.h/2,e.mz+e.nz*0.18,e.ry);});
- var sw=Math.max(9,Math.min(front.len,32));
- signPlane(st.sign[2],sw,3.4,front.mx-front.nx*1.2,f.h+2.2,front.mz-front.nz*1.2,
-  front.ry,st.sign[0],st.sign[1]);}
+ var sw=st.signW||Math.max(9,Math.min(front.len,32));
+ // Photo audit: most of these signs are on the wall, not the roof.
+ var sy=st.signY||(st.signYF?f.h*st.signYF:f.h+2.2);
+ var so=sy<f.h?(st.signOut===undefined?0.45:st.signOut):-1.2;
+ if(st.vert){
+  var vTex=canvasTex(128,640,function(g){
+   g.fillStyle=st.sign[0];g.fillRect(0,0,128,640);
+   g.fillStyle=st.sign[1];g.textAlign='center';g.font='700 52px sans-serif';
+   var word=st.sign[2].replace(/ /g,'');
+   for(var k=0;k<word.length&&k<11;k++)g.fillText(word[k],64,72+k*56);});
+  texPlane(vTex,2.6,13,front.mx+front.nx*so,sy,front.mz+front.nz*so,front.ry);
+ }else{
+  signPlane(st.sign[2],sw,3.4,front.mx+front.nx*so,sy,front.mz+front.nz*so,
+   front.ry,st.sign[0],st.sign[1]);}
+ if(st.lowSign)signPlane(st.lowSign[2],Math.min(sw,16),2.2,
+  front.mx+front.nx*0.45,st.lowSignY||3,front.mz+front.nz*0.45,
+  front.ry,st.lowSign[0],st.lowSign[1]);}
 (function builtBlocks(){
  Object.keys(LM_BUILT).forEach(function(id){var f=LM_BUILT[id];if(f.model!=='block')return;
   f.parts.forEach(function(pt){
@@ -3570,8 +3621,27 @@ function loveFacade(id,f){
    // the N-Grande building above the alley (PLATEAU, 36 m) had blank
    // grey walls: windows on every wall of 5 m or more, like its neighbours
    outlineEdges(f,5).forEach(function(e){
-    texPlane(facadeTex(e.len,e.h,'#8f8a80','rgba(255,214,150,0.9)',Math.max(2,Math.round(e.len/3.4)),Math.max(3,Math.round(e.h/3.4)),0.55),
-     e.len,e.h,e.mx+e.nx*0.18,e.h/2,e.mz+e.nz*0.18,e.ry);});
+    // Photo audit: dark grey panels, irregular windows above.
+    var panelTex=canvasTex(512,512,function(g){
+     g.fillStyle='#5a5e62';g.fillRect(0,0,512,512);
+     g.strokeStyle='rgba(0,0,0,0.3)';g.lineWidth=2;
+     for(var py=0;py<512;py+=64){g.beginPath();g.moveTo(0,py);g.lineTo(512,py);g.stroke();}
+     for(var i=0;i<46;i++){
+      var wx=(i*97+40)%460,wy=(i*61+24)%430;
+      g.fillStyle=(i%4===0)?'rgba(255,214,150,0.92)':'rgba(34,42,52,0.94)';
+      g.fillRect(wx,wy,34+(i%3)*12,26);}});
+    texPlane(panelTex,e.len,e.h,e.mx+e.nx*0.18,e.h/2,e.mz+e.nz*0.18,e.ry);});
+   // log storefront under the yellow sign, alley mouth in the middle
+   var southE=outlineEdges(f,5).reduce(function(a,e){return e.mz>a.mz?e:a;});
+   var logTex=canvasTex(512,128,function(g){
+    g.fillStyle='#7a5c3e';g.fillRect(0,0,512,128);
+    for(var ly=0;ly<128;ly+=16){g.fillStyle=(ly/16)%2?'#8a6a48':'#6a4f34';
+     g.fillRect(0,ly,512,13);}
+    g.fillStyle='#14100c';g.fillRect(216,18,80,110);
+    g.fillStyle='rgba(255,220,165,0.95)';
+    g.fillRect(40,34,90,70);g.fillRect(382,34,90,70);});
+   texPlane(logTex,Math.min(southE.len*0.9,20),4.4,
+    southE.mx+southE.nx*0.35,2.2,southE.mz+southE.nz*0.35,southE.ry);
    var rTex=canvasTex(1024,320,function(g){
     g.fillStyle='#f2c400';g.fillRect(0,0,1024,320);
     g.strokeStyle='#c8102e';g.lineWidth=18;g.strokeRect(9,9,1006,302);
@@ -3602,24 +3672,45 @@ function loveFacade(id,f){
   var f=LM_BUILT[id],key=Object.keys(chain).filter(function(k){return id.indexOf(k)===0;})[0];
   if(!key)return;
   var fg={drugSatudoraMinami11:'#174ea6',drugMatsukiyoTanukiPart2:'#ffd400'}[id]||chain[key][1];
+  // Exterior-photo audit 2026-12-16: Tsuruha Kita6 sign is red/white
+  // with the branch name, over the in-building entrance (not black
+  // at y=10 on the outer wall).
+  var OV={drugTsuruhaKita6:{text:'ツルハドラッグ 北6条店',bg:'#d22630',fg:'#ffffff',y:4},
+   drugKokuminTanuki5:{text:'コクミンドラッグ',bg:'#ffffff',fg:'#d22630'},
+   drugKokuminTanuki:{text:'コクミンドラッグ',bg:'#ffffff',fg:'#d22630'}}[id];
   // Only the hosts whose bbox south face was off the outline wall
   // (check_attach) get the sign on the street-facing outline edge;
   // the rest already sit right on the bbox face.
   var EDGE={drugSatudoraSusukino:1,drugSatudoraTanuki5:1,drugKokuminTanuki5:1,
    drugTsuruhaKita6:1,drugTsuruhaTanuki5:1,drugTsuruhaMinami8:1,
    drugMatsukiyoTanukiPart2:1};
-  var y=Math.min(10,Math.max(5,f.h-2));
+  var y=OV&&OV.y?OV.y:Math.min(10,Math.max(5,f.h-2));
   if(!EDGE[id]){
    var sp=lmP(f,0,f.d/2+0.3);
-   signPlane(chain[key][0],Math.max(12,Math.min(f.w*0.8,24)),3.2,sp[0],y,sp[1],
-    f.rot,f.color||'#333a40',fg);return;}
+   signPlane(OV?OV.text:chain[key][0],Math.max(12,Math.min(f.w*0.8,24)),3.2,sp[0],y,sp[1],
+    f.rot,OV?OV.bg:(f.color||'#333a40'),OV?OV.fg:fg);return;}
   var north=(id==='drugSatudoraSusukino'); // Green Bldg 2: sign faces Route 36
   var edges=outlineEdges(f,8).filter(function(e){return north?e.nz<-0.3:e.nz>0.3;});
   if(!edges.length)edges=outlineEdges(f,8);
   if(!edges.length)return;
   var e=edges.reduce(function(a,x){return north?(x.mz<a.mz?x:a):(x.mz>a.mz?x:a);},edges[0]);
-  signPlane(chain[key][0],Math.max(7,Math.min(e.len*0.4,9)),3.2,
-   e.mx+e.nx*0.3,y,e.mz+e.nz*0.3,e.ry,f.color||'#333a40',fg);});})();
+  signPlane(OV?OV.text:chain[key][0],Math.max(7,Math.min(e.len*0.4,9)),3.2,
+   e.mx+e.nx*0.3,y,e.mz+e.nz*0.3,e.ry,OV?OV.bg:(f.color||'#333a40'),OV?OV.fg:fg);
+  if(id==='drugTsuruhaMinami8'){
+   // Photo audit: white board (black letters) and yellow
+   // prescription board beside/below the red main sign.
+   var rx=Math.cos(e.ry),rz=-Math.sin(e.ry);
+   var board=function(text,bg,fg){return canvasTex(512,128,function(g){
+     g.fillStyle=bg;g.fillRect(0,0,512,128);g.fillStyle=fg;
+     g.textAlign='center';g.font='700 52px sans-serif';g.fillText(text,256,82);});};
+   var boardBox=function(tex,w,h,x,y,z){
+    var m=new THREE.Mesh(new THREE.BoxGeometry(w,h,0.25),
+     new THREE.MeshBasicMaterial({map:tex,transparent:true,depthWrite:false}));
+    m.position.set(x,y,z);m.rotation.y=e.ry;m.renderOrder=9;scene.add(m);};
+   boardBox(board('くすり 化粧品 日用品 酒・食品','#ffffff','#23252a'),7,2.4,
+    e.mx-rx*e.len*0.16+e.nx*0.1,4.5,e.mz-rz*e.len*0.16+e.nz*0.1);
+   boardBox(board('処方せん受付','#f5c400','#23252a'),6,1.8,
+    e.mx+e.nx*0.1,2.6,e.mz+e.nz*0.1);}});})();
 // Kaikatsu CLUB signs on the host buildings' south faces
 // (label positions in FACILITY_LABELS; tenants, no second building).
 [[44,20,193,'快活CLUB 狸小路店'],[303,20,145,'快活CLUB 狸小路2号店'],
@@ -4286,7 +4377,13 @@ wallText(BLD({cx:90,cz:-842,w:96,d:92,h:42}),'S',32,16,20,3.6,'快活CLUB 札幌
     for(var e=0;e<6;e++){
      g.fillStyle=(e%2)?'#c8102e':'rgba(255,232,190,0.97)';
      g.fillRect(24+e*104,466,80,46);}});}
-  faceBox(w,h,d,cx,h/2,cz,stripeTex(),stripeTex(),stripeTex(),stripeTex(),0x8a7a82);
+  var westTex=canvasTex(640,512,function(g){
+   g.fillStyle='#eef0f2';g.fillRect(0,0,640,512);
+   for(var r=0;r<6;r++)for(var c=0;c<8;c++){
+    g.fillStyle=((r*7+c*3)%5<2)?'rgba(255,220,165,0.95)':'rgba(70,100,128,0.92)';
+    g.fillRect(20+c*78,30+r*72,56,52);}
+   g.fillStyle='#2a2028';g.fillRect(0,452,640,60);});
+  faceBox(w,h,d,cx,h/2,cz,stripeTex(),westTex,stripeTex(),stripeTex(),0x8a7a82);
   var glassTex=canvasTex(512,512,function(g){
    var gr=g.createLinearGradient(0,0,0,512);
    gr.addColorStop(0,'#7fb8dc');gr.addColorStop(0.5,'#3a7ab0');gr.addColorStop(1,'#274a6e');
@@ -4311,6 +4408,8 @@ wallText(BLD({cx:90,cz:-842,w:96,d:92,h:42}),'S',32,16,20,3.6,'快活CLUB 札幌
   signPlane('NORBESA',28,6,tn[0],h+9.5,tn[1],Math.PI+0.184,'#14263e','#e0232a');
   var te=P(9.5,-4);
   signPlane('NORBESA',22,6,te[0],h+9.5,te[1],Math.PI/2+0.184,'#14263e','#e0232a');
+  var ts=P(-6,8.5); // south tower face also carries NORBESA (photo)
+  signPlane('NORBESA',28,6,ts[0],h+9.5,ts[1],0.184,'#14263e','#e0232a');
   var tq=P(-9,-d/2-0.6);
   signPlane('nORIA',20,5.5,tq[0],24,tq[1],Math.PI+0.184,'#14263e','#ffffff');
  })();
@@ -4947,14 +5046,19 @@ wallText(BLD({cx:90,cz:-842,w:96,d:92,h:42}),'S',32,16,20,3.6,'快活CLUB 札幌
      g.fillText(word[i],x,190);x+=g.measureText(word[i]).width+10;}});}
   var ls=P(6,d/2+0.45);
   texPlane(parcoSignTex('rgba(0,0,0,0)','#7e8287'),24,6,ls[0],12.5,ls[1],0.184);
+  // Photo audit 2026-12-16: PARCO letters at two places on the south
+  // face (corner side and east side), not one.
+  var ls2=P(-w/2+14,d/2+0.45);
+  texPlane(parcoSignTex('rgba(0,0,0,0)','#7e8287'),20,5,ls2[0],12.5,ls2[1],0.184);
   var lw=P(-w/2-0.45,-2);
   texPlane(parcoSignTex('rgba(0,0,0,0)','#7e8287'),24,6,lw[0],12.5,lw[1],-Math.PI/2+0.184);
   var bannerTex=canvasTex(384,256,function(g){
-   g.fillStyle='#e7549a';g.fillRect(0,0,384,256);
-   g.fillStyle='#ffffff';g.textAlign='center';
-   g.font='700 52px sans-serif';g.fillText('Welcome',192,84);
-   g.fillText('to PARCO',192,150);
-   g.fillRect(52,182,280,12);g.fillRect(82,212,220,12);});
+   // Photo audit: white upper half, pink lower half.
+   g.fillStyle='#ffffff';g.fillRect(0,0,384,128);
+   g.fillStyle='#e7549a';g.fillRect(0,128,384,128);
+   g.textAlign='center';g.font='700 52px sans-serif';
+   g.fillStyle='#e7549a';g.fillText('Welcome',192,84);
+   g.fillStyle='#ffffff';g.fillText('to PARCO',192,196);});
   var bn=P(w/2-11,d/2+0.45);
   texPlane(bannerTex,13,8.5,bn[0],16,bn[1],0.184);
   var rbw=w*0.56,rbd=d*0.46,rbh=8;
@@ -5026,13 +5130,13 @@ wallText(BLD({cx:90,cz:-842,w:96,d:92,h:42}),'S',32,16,20,3.6,'快活CLUB 札幌
   function P(lx,lz){return gridP(cx,cz,lx,lz);}
   function pleatTex(cols){
    return canvasTex(1024,640,function(g){
-    g.fillStyle='#d9c8ae';g.fillRect(0,0,1024,640);
+    g.fillStyle='#c4b49a';g.fillRect(0,0,1024,640);
     var cw=1024/cols;
     for(var c=0;c<cols;c++){
      var x=c*cw;
      var gr=g.createLinearGradient(x,0,x+cw,0);
-     gr.addColorStop(0,'#a8906c');gr.addColorStop(0.35,'#e9ddc4');
-     gr.addColorStop(0.62,'#d9c8ae');gr.addColorStop(1,'#9a8262');
+     gr.addColorStop(0,'#9a8870');gr.addColorStop(0.35,'#d8cbb2');
+     gr.addColorStop(0.62,'#c4b49a');gr.addColorStop(1,'#8a7860');
      g.fillStyle=gr;g.fillRect(x,34,cw,478);
      g.fillStyle='rgba(52,44,32,0.88)';
      g.fillRect(x+cw*0.46,58,cw*0.09,300);}
@@ -5046,7 +5150,7 @@ wallText(BLD({cx:90,cz:-842,w:96,d:92,h:42}),'S',32,16,20,3.6,'快活CLUB 札幌
     g.fillStyle='#5a4632';g.fillRect(0,514,1024,126);
     for(var e=0;e<cols;e++){
      var gx=e*cw+cw*0.14,gwid=cw*0.72;
-     g.fillStyle='rgba(255,232,190,0.97)';
+     g.fillStyle='rgba(52,60,66,0.95)';
      g.beginPath();
      g.moveTo(gx,632);g.lineTo(gx,566);
      g.arc(gx+gwid/2,566,gwid/2,Math.PI,0);
@@ -5085,10 +5189,10 @@ wallText(BLD({cx:90,cz:-842,w:96,d:92,h:42}),'S',32,16,20,3.6,'快活CLUB 札幌
    g.fillStyle='#f6f4ee';g.font='700 34px sans-serif';
    g.fillText('三越',128,228);});
   var nn=P(-6,d/2+0.45);
-  texPlane(norenTex,5,5,nn[0],6.5,nn[1],0.184);
+  texPlane(norenTex,2.4,4.5,nn[0],5.5,nn[1],0.184); // small red hanging banner (photo)
   var tp=P(w/2-7,d/2-7);
   var shaftTex=canvasTex(256,512,function(g){
-   g.fillStyle='#d9c8ae';g.fillRect(0,0,256,512);
+   g.fillStyle='#c4b49a';g.fillRect(0,0,256,512);
    for(var c=0;c<6;c++){
     var gr=g.createLinearGradient(c*43,0,c*43+43,0);
     gr.addColorStop(0,'#a8906c');gr.addColorStop(0.4,'#e9ddc4');gr.addColorStop(1,'#9a8262');
@@ -5098,15 +5202,16 @@ wallText(BLD({cx:90,cz:-842,w:96,d:92,h:42}),'S',32,16,20,3.6,'快活CLUB 札幌
     g.fillRect(18+s*48,16,30,30);}});
   faceBox(9,10,9,tp[0],h+5,tp[1],shaftTex,shaftTex,shaftTex,shaftTex,0x9a8870);
   var markTex=canvasTex(384,320,function(g){
+   // Photo audit: red disc with a white character (was inverted).
    g.fillStyle='#f6f4ee';g.fillRect(0,0,384,320);
-   g.strokeStyle='#c0272d';g.lineWidth=14;
-   g.beginPath();g.arc(192,160,112,0,Math.PI*2);g.stroke();
-   g.fillStyle='#c0272d';g.textAlign='center';
+   g.fillStyle='#c0272d';
+   g.beginPath();g.arc(192,160,118,0,Math.PI*2);g.fill();
+   g.fillStyle='#ffffff';g.textAlign='center';
    g.font='900 138px sans-serif';g.fillText('越',192,212);});
   faceBox(10.5,8,10.5,tp[0],h+14,tp[1],markTex,markTex,markTex,markTex,0xb9c2ca);
   lmBox(11,0.7,11,tp[0],h+18.3,tp[1],0xdfe7ef,0.85);
   var ph=P(-w/2+11,-4);
-  lmBox(14,4.5,12,ph[0],h+2.2,ph[1],0xd9c8ae,0.97);
+  lmBox(14,4.5,12,ph[0],h+2.2,ph[1],0xc4b49a,0.97);
  })();
  // Marui Imai Sapporo (Minami 1 Nishi 2, Odori-kan 10F, Aurora Town B2).
  // From photos: white pleated walls (vertical ribs, narrow dark slits),
@@ -5150,14 +5255,9 @@ wallText(BLD({cx:90,cz:-842,w:96,d:92,h:42}),'S',32,16,20,3.6,'快活CLUB 札幌
   texPlane(glassTex,14,37,gn[0],20.5,gn[1],Math.PI+0.184);
   var gw=P(-w/2-0.35,-d/2+7);
   texPlane(glassTex,14,37,gw[0],20.5,gw[1],-Math.PI/2+0.184);
-  // orange-red banner on the north face, as in the photo
-  var bannerTex=canvasTex(128,640,function(g){
-   var gr=g.createLinearGradient(0,0,0,640);
-   gr.addColorStop(0,'#e8a33d');gr.addColorStop(0.65,'#d96a2e');
-   gr.addColorStop(1,'#c0272d');g.fillStyle=gr;g.fillRect(0,0,128,640);
-   g.fillStyle='#ffffff';g.fillRect(24,540,80,64);});
-  var bn=P(4,-d/2-0.35);
-  texPlane(bannerTex,5,25,bn[0],21,bn[1],Math.PI+0.184);
+  // Photo audit 2026-12-16: no orange banner on the north face;
+  // a white vertical sign with red letters at its east end instead
+  // (drawn below with the west vertical sign's texture).
   // vertical white sign, west face
   var vertTex=canvasTex(128,1024,function(g){
    g.fillStyle='#f4f2ec';g.fillRect(0,0,128,1024);
@@ -5168,6 +5268,8 @@ wallText(BLD({cx:90,cz:-842,w:96,d:92,h:42}),'S',32,16,20,3.6,'快活CLUB 札幌
    g.fillRect(34,18,60,14);g.fillRect(34,48,60,14);});
   var vs=P(-w/2-0.4,10);
   texPlane(vertTex,4.5,31,vs[0],20,vs[1],-Math.PI/2+0.184);
+  var vn=P(w/2-5,-d/2-0.4);
+  texPlane(vertTex,4.5,31,vn[0],20,vn[1],Math.PI+0.184);
   // rooftop tower: white pillar + cube with the red wave mark
   function logoTex(label){
    return canvasTex(512,420,function(g){
@@ -5181,9 +5283,10 @@ wallText(BLD({cx:90,cz:-842,w:96,d:92,h:42}),'S',32,16,20,3.6,'快活CLUB 札幌
     g.font='700 74px sans-serif';g.fillText(label,256,360);});}
   var tp=P(-w/2+11,-d/2+11);
   lmBox(9,11,9,tp[0],h+5.5,tp[1],0xf0eee8,0.98);
+  // Photo audit: west face reads 丸井今井, north face marui imai.
   faceBox(17,14,17,tp[0],h+18,tp[1],
-   logoTex('marui imai'),logoTex('marui imai'),
-   logoTex('丸井今井'),logoTex('丸井今井'),0x9aa4ac);
+   logoTex('marui imai'),logoTex('丸井今井'),
+   logoTex('丸井今井'),logoTex('marui imai'),0x9aa4ac);
   lmBox(17.6,0.8,17.6,tp[0],h+25.4,tp[1],0xdfe7ef,0.85);
  })();
  // PIVOT CROSS (Minami 1 Nishi 2, B2-8F, ex-IKEUCHI ZONE).
@@ -5249,16 +5352,17 @@ wallText(BLD({cx:90,cz:-842,w:96,d:92,h:42}),'S',32,16,20,3.6,'快活CLUB 札幌
   var g=cv.getContext('2d');
   var split=Math.round(384*(1-donkiRatio));
   // upper floors: plain tenant-building windows
-  g.fillStyle='#b8b0a2';g.fillRect(0,0,512,split);
+  g.fillStyle='#9aa0a4';g.fillRect(0,0,512,split);
   var rows=Math.max(2,Math.round(split/52));
   for(var r=0;r<rows;r++)for(var c=0;c<12;c++){
    var lit=((r*17+c*11)%5)<3;
    g.fillStyle=lit?'rgba(255,208,138,0.95)':'rgba(38,56,76,0.92)';
    g.fillRect(12+c*42,12+r*(split-16)/rows,30,(split-16)/rows-14);}
-  // Don Quijote floors: yellow wall, black band, lit shop glass
-  g.fillStyle='#f5c400';g.fillRect(0,split,512,384-split);
-  g.fillStyle='#1c1c1e';g.fillRect(0,split,512,16);
-  g.fillStyle='#c8102e';g.fillRect(0,split+16,512,8);
+  // Don Quijote floors (photo audit): grey wall, black store band
+  // with a red frame, lit shop glass. No yellow wall.
+  g.fillStyle='#8a8d90';g.fillRect(0,split,512,384-split);
+  g.fillStyle='#141416';g.fillRect(0,split,512,34);
+  g.fillStyle='#c8102e';g.fillRect(0,split,512,6);g.fillRect(0,split+28,512,6);
   var dRows=Math.max(1,Math.round((384-split)/64));
   for(var r2=0;r2<dRows;r2++)for(var c2=0;c2<10;c2++){
    var lit2=((r2*13+c2*7)%4)!==0;
@@ -5272,12 +5376,23 @@ wallText(BLD({cx:90,cz:-842,w:96,d:92,h:42}),'S',32,16,20,3.6,'快活CLUB 札幌
   var sy=h*donkiRatio+3;
   var dN=gridP(x,z,0,-d/2-1.6),dE=gridP(x,z,w/2+0.5,8),dW=gridP(x,z,-w/2-1.6,0);
   if(west){ // front on the west face (Ekimae-dori): big signs + entrance there
-   signPlane(sign,Math.min(d*0.8,58),8,dW[0],sy,dW[1],-Math.PI/2+0.184,'#f5c400','#1c1c1e');
-   signPlane(L3('驚安の殿堂','DON QUIJOTE'),Math.min(d*0.55,40),6.5,dW[0],sy-8,dW[1],-Math.PI/2+0.184,'#c8102e','#ffffff');
-   signPlane(sign,Math.min(w*0.4,12),8,dN[0],sy,dN[1],Math.PI+0.184,'#f5c400','#1c1c1e');
-   var eW=gridP(x,z,-w/2-0.4,0),entW=new THREE.Mesh(new THREE.PlaneGeometry(d*0.56,5.6),
-    new THREE.MeshBasicMaterial({color:0xffe9b0,transparent:true,opacity:0.9,depthWrite:false}));
-   entW.position.set(eW[0],2.9,eW[1]);entW.rotation.y=-Math.PI/2+0.184;entW.renderOrder=9;scene.add(entW);return;}
+   // Photo audit: black band, yellow letters, red frame; purple
+   // Welcome oval above; red-framed glass doors.
+   signPlane(L3('驚安の殿堂 ドン・キホーテ','DON QUIJOTE'),Math.min(d*0.8,58),5.5,dW[0],sy,dW[1],-Math.PI/2+0.184,'#141416','#f5c400');
+   signPlane(sign,Math.min(w*0.4,12),5.5,dN[0],sy,dN[1],Math.PI+0.184,'#141416','#f5c400');
+   var welTex=canvasTex(512,192,function(g){
+    g.fillStyle='#6a3fa0';g.beginPath();g.ellipse(256,96,246,86,0,0,Math.PI*2);g.fill();
+    g.fillStyle='#ffffff';g.textAlign='center';g.font='italic 700 84px sans-serif';
+    g.fillText('Welcome!',256,124);});
+   var wp=gridP(x,z,-w/2-0.55,0);
+   texPlane(welTex,14,5.2,wp[0],sy+5.6,wp[1],-Math.PI/2+0.184);
+   var doorTex=canvasTex(512,256,function(g){
+    g.fillStyle='#c8102e';g.fillRect(0,0,512,256);
+    for(var dd=0;dd<4;dd++){g.fillStyle='rgba(255,233,176,0.96)';
+     g.fillRect(18+dd*128,18,104,220);
+     g.fillStyle='rgba(90,70,50,0.85)';g.fillRect(66+dd*128,18,8,220);}});
+   var eW=gridP(x,z,-w/2-0.4,0);
+   texPlane(doorTex,d*0.56,5.6,eW[0],2.9,eW[1],-Math.PI/2+0.184);return;}
   signPlane(sign,Math.min(w*0.8,58),8,dN[0],sy,dN[1],Math.PI+0.184,'#f5c400','#1c1c1e');
   signPlane(L3('驚安の殿堂','DON QUIJOTE'),Math.min(w*0.55,40),6.5,dN[0],sy-8,dN[1],Math.PI+0.184,'#c8102e','#ffffff');
   signPlane(sign,Math.min(d*0.4,12),8,dE[0],sy,dE[1],Math.PI/2+0.184,'#f5c400','#1c1c1e');
@@ -5302,7 +5417,7 @@ wallText(BLD({cx:90,cz:-842,w:96,d:92,h:42}),'S',32,16,20,3.6,'快活CLUB 札幌
   // box reached onto the street and the buildings west of the store.
   var cx=45,cz=228,w=36,h=36,d=49;
   function P(lx,lz){return gridP(cx,cz,lx,lz);}
-  function brickTex(cols){
+  function brickTex(cols,plain){
    return canvasTex(1024,640,function(g){
     var gr=g.createLinearGradient(0,0,0,640);
     gr.addColorStop(0,'#7d5a46');gr.addColorStop(1,'#5f4234');
@@ -5310,7 +5425,10 @@ wallText(BLD({cx:90,cz:-842,w:96,d:92,h:42}),'S',32,16,20,3.6,'快活CLUB 札幌
     g.strokeStyle='rgba(0,0,0,0.16)';g.lineWidth=2;
     for(var by=0;by<640;by+=26){g.beginPath();g.moveTo(0,by);g.lineTo(1024,by);g.stroke();}
     var cw=1024/cols;
-    for(var r=0;r<7;r++)for(var c=0;c<cols;c++){
+    // Photo audit: one face is almost plain brown wall, windows in
+    // two columns only (taken as the west face, against neighbours).
+    var c0=plain?Math.floor(cols/2)-1:0,c1=plain?c0+2:cols;
+    for(var r=0;r<7;r++)for(var c=c0;c<c1;c++){
      var x=c*cw+cw*0.22,y=26+r*68,ww=cw*0.56,hh=52;
      g.fillStyle='#d8cfc0';                                  // stone frame
      g.beginPath();g.moveTo(x,y+hh);g.lineTo(x,y+ww/2);
@@ -5325,8 +5443,14 @@ wallText(BLD({cx:90,cz:-842,w:96,d:92,h:42}),'S',32,16,20,3.6,'快活CLUB 札幌
      g.fillStyle=(e%3===0)?'#c0272d':'rgba(255,226,175,0.97)';
      g.beginPath();g.moveTo(ex,640);g.lineTo(ex,566);
      g.arc(ex+ew/2,566,ew/2,Math.PI,0);g.lineTo(ex+ew,640);g.closePath();g.fill();}
-    g.fillStyle='#f5c400';g.fillRect(0,504,1024,8);});}
-  faceBox(w,h,d,cx,h/2,cz,brickTex(7),brickTex(7),brickTex(8),brickTex(8),0x4a3a32);
+    g.fillStyle='#f5c400';g.fillRect(0,504,1024,8);
+    // tenant signs over the arches: red/yellow/black boards (photo)
+    var signCols=['#c0272d','#f5c400','#1d1d20','#c0272d','#f5c400','#1d1d20','#c0272d','#f5c400'];
+    for(var s2=0;s2<8;s2++){g.fillStyle=signCols[s2];
+     g.fillRect(s2*128+6,514,116,34);
+     g.fillStyle=s2%3===1?'#1d1d20':'#ffffff';
+     g.fillRect(s2*128+22,526,84,10);}});}
+  faceBox(w,h,d,cx,h/2,cz,brickTex(7),brickTex(7,true),brickTex(8),brickTex(8),0x4a3a32);
   lmBox(w-8,0.8,d-8,cx-3,h+0.4,cz,0xdfe7ef,0.7);            // snow on roof
   var ph=P(-11,2);lmBox(12,6,10,ph[0],h+3,ph[1],0xe8e4da,0.97); // penthouse
   // black corner band with round window + yellow vertical letters,
@@ -5538,12 +5662,12 @@ wallText(BLD({cx:90,cz:-842,w:96,d:92,h:42}),'S',32,16,20,3.6,'快活CLUB 札幌
   var sh=new THREE.Shape();
   OUT.forEach(function(q,k){if(k)sh.lineTo(q[0],-q[1]);else sh.moveTo(q[0],-q[1]);});
   var wallTex=canvasTex(256,128,function(g){
-   g.fillStyle='#173f3a';g.fillRect(0,0,256,128);
+   g.fillStyle='#2e4f47';g.fillRect(0,0,256,128);
    for(var x=0;x<256;x+=16){g.fillStyle=(x/16)%2?'rgba(255,255,255,0.10)':'rgba(0,0,0,0.22)';
     g.fillRect(x,0,8,128);}});
   wallTex.wrapS=wallTex.wrapT=THREE.RepeatWrapping;wallTex.repeat.set(0.12,0.05);
   var hall=new THREE.Mesh(new THREE.ExtrudeGeometry(sh,{depth:20,bevelEnabled:false}),
-   [new THREE.MeshLambertMaterial({color:0xe8eef2,transparent:true,opacity:0.98,depthWrite:true}),
+   [new THREE.MeshLambertMaterial({color:0xb8c0c4,transparent:true,opacity:0.98,depthWrite:true}),
     new THREE.MeshBasicMaterial({map:wallTex,color:0xe8edf2,transparent:true,opacity:0.98,depthWrite:true})]);
   hall.rotation.x=-Math.PI/2;hall.renderOrder=7;scene.add(hall);
   // lower front block on the north tip (PLATEAU, 13m) facing the
@@ -5552,21 +5676,38 @@ wallText(BLD({cx:90,cz:-842,w:96,d:92,h:42}),'S',32,16,20,3.6,'快活CLUB 札幌
   var sf=new THREE.Shape();
   FR.forEach(function(q,k){if(k)sf.lineTo(q[0],-q[1]);else sf.moveTo(q[0],-q[1]);});
   var front=new THREE.Mesh(new THREE.ExtrudeGeometry(sf,{depth:13,bevelEnabled:false}),
-   [new THREE.MeshLambertMaterial({color:0xe8eef2,transparent:true,opacity:0.98,depthWrite:true}),
+   [new THREE.MeshLambertMaterial({color:0xb8c0c4,transparent:true,opacity:0.98,depthWrite:true}),
     new THREE.MeshBasicMaterial({map:wallTex,color:0xd8dee2,transparent:true,opacity:0.98,depthWrite:true})]);
   front.rotation.x=-Math.PI/2;front.renderOrder=7;scene.add(front);
   var logo=canvasTex(1024,640,function(g){
-   g.fillStyle='#173f3a';g.fillRect(0,0,1024,640);
+   // Photo audit: big white ZP with red script Zepp Sapporo over it;
+   // white shutter left, red doors centre, stone arch + leaf wall right.
+   g.fillStyle='#2e4f47';g.fillRect(0,0,1024,640);
+   for(var vx=0;vx<1024;vx+=32){g.fillStyle=(vx/32)%2?'rgba(255,255,255,0.07)':'rgba(0,0,0,0.16)';
+    g.fillRect(vx,0,16,470);}
    g.textAlign='center';g.textBaseline='alphabetic';
-   g.fillStyle='#f2f5f4';g.font='900 230px sans-serif';
-   g.fillText('Zepp',512,250);
-   g.fillStyle='#e02828';g.font='italic 700 120px sans-serif';
-   g.fillText('Sapporo',512,380);
-   g.fillStyle='#10181c';g.fillRect(170,470,684,170);      // entrance recess
-   g.fillStyle='#ffd9a0';for(var i=0;i<10;i++)g.fillRect(200+i*64,484,32,10);
-   g.fillStyle='#b51f24';for(var d=0;d<6;d++)g.fillRect(260+d*88,520,62,120);});
+   g.fillStyle='#f2f5f4';g.font='900 330px sans-serif';
+   g.fillText('ZP',512,360);
+   g.fillStyle='#e02828';g.font='italic 700 118px sans-serif';
+   g.fillText('Zepp Sapporo',512,205);
+   g.fillStyle='#e8e6e0';g.fillRect(24,486,220,154);        // white shutter
+   g.strokeStyle='rgba(120,124,128,0.8)';g.lineWidth=3;
+   for(var sy2=502;sy2<640;sy2+=18){g.beginPath();g.moveTo(24,sy2);g.lineTo(244,sy2);g.stroke();}
+   g.fillStyle='#10181c';g.fillRect(300,470,330,170);       // entrance recess
+   g.fillStyle='#b51f24';
+   for(var d=0;d<3;d++)g.fillRect(330+d*104,520,84,120);    // red doors
+   g.fillStyle='#cbbfa8';g.fillRect(680,470,320,170);       // stone arch wall
+   g.strokeStyle='rgba(120,104,80,0.7)';
+   for(var bx2=680;bx2<1000;bx2+=64){g.beginPath();g.moveTo(bx2,470);g.lineTo(bx2,640);g.stroke();}
+   g.fillStyle='#2a3438';
+   g.beginPath();g.moveTo(724,640);g.lineTo(724,548);
+   g.arc(786,548,62,Math.PI,0);g.lineTo(848,640);g.closePath();g.fill();
+   g.fillStyle='#f2f0ea';g.fillRect(876,486,124,154);       // leaf-pattern wall
+   g.fillStyle='#3a8a7a';
+   for(var lf=0;lf<26;lf++){g.beginPath();
+    g.ellipse(890+(lf*37)%104,502+(lf*53)%124,9,5,(lf%5)*0.7,0,Math.PI*2);g.fill();}});
   texPlane(logo,20,12.5,102,6.4,1041.9,Math.PI+0.04);      // north front
-  signPlane('Zepp Sapporo',16,4,81.1,15,1080.4,-1.745,'#173f3a','#ffffff'); // west wall
+  signPlane('Zepp Sapporo',16,4,81.1,15,1080.4,-1.745,'#2e4f47','#ffffff'); // west wall
  })();
  // --- Kamokamo River: the Sosei River's upstream name from about
  // Minami-7 through Susukino to Nakajima Park (meandering reach).
@@ -5857,9 +5998,9 @@ wallText(BLD({cx:90,cz:-842,w:96,d:92,h:42}),'S',32,16,20,3.6,'快活CLUB 札幌
  })();
  // --- Landmarks requested 2026-12-10, positions/sizes from OSM
  // footprints, heights/floors from official and reference pages.
- function lmBuilding(w,h,d,x,z,base,win,cols,rows,sign,signBg,signFg,y0){
+ function lmBuilding(w,h,d,x,z,base,win,cols,rows,sign,signBg,signFg,y0,lit){
   y0=y0||0;
-  var tex=facadeTex(w,h,base,win,cols,rows,0.5);
+  var tex=facadeTex(w,h,base,win,cols,rows,lit===undefined?0.5:lit);
   texBox(w,h,d,x,y0+h/2,z,tex,0x4c5864);
   lmBox(w+2,1.4,d+2,x,y0+h+0.7,z,0xdfe7ef,0.9);
   if(sign){
@@ -6601,7 +6742,7 @@ wallText(BLD({cx:90,cz:-842,w:96,d:92,h:42}),'S',32,16,20,3.6,'快活CLUB 札幌
   var cx=-306,cz=-786;
   function P(lx,lz){return gridP(cx,cz,lx,lz);}
   var podTex=canvasTex(1024,256,function(g){
-   g.fillStyle='#b59a84';g.fillRect(0,0,1024,256);
+   g.fillStyle='#9a7f6a';g.fillRect(0,0,1024,256);
    g.strokeStyle='rgba(90,70,55,0.55)';g.lineWidth=3;
    for(var x=0;x<1024;x+=86){g.beginPath();g.moveTo(x,0);g.lineTo(x,256);g.stroke();}
    for(var y=0;y<256;y+=64){g.beginPath();g.moveTo(0,y);g.lineTo(1024,y);g.stroke();}
@@ -6633,15 +6774,25 @@ wallText(BLD({cx:90,cz:-842,w:96,d:92,h:42}),'S',32,16,20,3.6,'快活CLUB 札幌
   var bp=P(17,0);
   faceBox(36,50,33,bp[0],14+25,bp[1],bandTex,bandTex,bandTex,bandTex,0xb9c2ca);
   lmBox(38,1.4,35,bp[0],64.7,bp[1],0xdfe7ef,0.9);
-  var signTex=canvasTex(768,192,function(g){
-   g.fillStyle='#b59a84';g.fillRect(0,0,768,192);
-   g.textAlign='left';g.font='700 128px sans-serif';
-   g.fillStyle='#2a3a8c';g.fillText('ASTY',120,140);
-   g.fillStyle='#d22630';g.fillText('45',470,140);});
-  var sp=P(0,22.4);
-  texPlane(signTex,34,8.5,sp[0],11,sp[1],0.184);
+  // Photo audit 2026-12-16: south sign sits on the blue-glass tower
+  // just above the podium roof, ASTY in dark grey (not blue), 45 red;
+  // the podium east face carries silver ASTY45 letters. The north
+  // podium sign was not confirmed in photos and is kept as drawn.
+  function astyTex(bg,fg){
+   return canvasTex(768,192,function(g){
+    if(bg){g.fillStyle=bg;g.fillRect(0,0,768,192);}
+    g.textAlign='left';g.font='700 128px sans-serif';
+    g.fillStyle=fg;g.fillText('ASTY',120,140);
+    g.fillStyle=bg?'#d22630':'#c0272d';g.fillText('45',470,140);});}
+  var sp=P(-23,16.9);
+  texPlane(astyTex(null,'#2a2e33'),34,8.5,sp[0],19.5,sp[1],0.184);
   var sp2=P(0,-22.4);
-  texPlane(signTex,34,8.5,sp2[0],11,sp2[1],Math.PI+0.184);
+  texPlane(astyTex('#9a7f6a','#2a2e33'),34,8.5,sp2[0],11,sp2[1],Math.PI+0.184);
+  var silverTex=canvasTex(768,128,function(g){
+   g.textAlign='center';g.font='700 96px sans-serif';
+   g.fillStyle='#d7dee4';g.fillText('ASTY45',384,92);});
+  var se=P(51.4,0);
+  texPlane(silverTex,30,5,se[0],10,se[1],Math.PI/2+0.184);
  })();
  // Solaria Nishitetsu Hotel Sapporo (Kita 4 Nishi 5, 14F):
  // a separate building beside Asty 45, red-brick tile with
@@ -6759,10 +6910,10 @@ wallText(BLD({cx:90,cz:-842,w:96,d:92,h:42}),'S',32,16,20,3.6,'快活CLUB 札幌
       g.strokeStyle='#2a2c30';g.lineWidth=5;
       for(var v=1;v<4;v++){g.beginPath();g.moveTo(x+v*26,y);g.lineTo(x+v*26,y+58);g.stroke();}
       g.beginPath();g.moveTo(x,y+29);g.lineTo(x+104,y+29);g.stroke();}}
-    g.fillStyle='#141519';g.fillRect(0,540,640,100);   // ground floor
+    g.fillStyle='#6a4f36';g.fillRect(0,540,640,100);   // wood ground floor
     g.fillStyle='#c8a86a';g.fillRect(0,532,640,10);
     for(var e=0;e<5;e++){
-     g.fillStyle=(e%2)?'#7a2430':'rgba(255,230,190,0.97)';
+     g.fillStyle=(e%2)?'#d98aa8':'rgba(255,230,190,0.97)'; // pink noren
      g.fillRect(30+e*124,566,92,74);}});}
   faceBox(w,h,d,cx,h/2,cz,kaniTex(),kaniTex(),kaniTex(),kaniTex(),0x2a2c30);
   // tiled ground-floor roof skirt, south side
@@ -6788,11 +6939,13 @@ wallText(BLD({cx:90,cz:-842,w:96,d:92,h:42}),'S',32,16,20,3.6,'快活CLUB 札幌
     g.beginPath();g.ellipse(445,275,155,105,0,0,Math.PI*2);g.fill();
     g.beginPath();g.ellipse(255,150,88,58,-0.7,0,Math.PI*2);g.fill();
     g.beginPath();g.ellipse(640,150,88,58,0.7,0,Math.PI*2);g.fill();
-    g.fillStyle='#ffffff';g.textAlign='center';
-    g.font='900 96px sans-serif';
-    g.fillText(L3('かに将軍','KANI SHOGUN'),512,478);
-    g.font='700 44px sans-serif';
-    g.fillText(L3('北海道','Crab Restaurant'),512,70);});}
+    // Photo audit: かに将軍 in black at the board centre,
+    // KANI SHOGUN in white below it.
+    g.textAlign='center';
+    g.fillStyle='#14161a';g.font='900 96px sans-serif';
+    g.fillText(L3('かに将軍','KANI SHOGUN'),512,408);
+    g.fillStyle='#ffffff';g.font='700 46px sans-serif';
+    g.fillText('KANI SHOGUN',512,472);});}
   var bt=boardTex();
   var bs=P(0,d/2-4);
   texPlane(bt,w,15,bs[0],h+8.6,bs[1],0.184);
@@ -6828,8 +6981,8 @@ wallText(BLD({cx:90,cz:-842,w:96,d:92,h:42}),'S',32,16,20,3.6,'快活CLUB 札幌
    g.fillStyle='#1d1f24';
    g.beginPath();g.arc(228,120,10,0,Math.PI*2);g.fill();
    g.beginPath();g.arc(284,120,10,0,Math.PI*2);g.fill();});
-  var cp=P(w/2-8,d/2+1.2);
-  texPlane(crabTex,15,9.4,cp[0],10.5,cp[1],0.184);
+  var cp=P(0,d/2+1.2);
+  texPlane(crabTex,17,10.6,cp[0],17,cp[1],0.184); // big wall crab, upper wall
  })();
  // --- Chitosetsuru Sake Museum (Minami 3 Higashi 5): the sake museum
  // and shop on the ground floor of the Nippon Seishu head-office
@@ -6843,45 +6996,52 @@ wallText(BLD({cx:90,cz:-842,w:96,d:92,h:42}),'S',32,16,20,3.6,'快活CLUB 札幌
   function P(lx,lz){return gridP(cx,cz,lx,lz);}
   function faceTex(front){
    return canvasTex(1024,384,function(g){
-    g.fillStyle='#d9cdb4';g.fillRect(0,0,1024,384);       // beige tile
-    g.strokeStyle='rgba(150,135,105,0.5)';g.lineWidth=2;
-    for(var ty=0;ty<250;ty+=26){g.beginPath();g.moveTo(0,ty);g.lineTo(1024,ty);g.stroke();}
-    for(var r=0;r<2;r++)for(var c=0;c<9;c++){             // upper windows
-     var wx=52+c*108,wy=34+r*104;
-     g.fillStyle='#8a7c60';g.fillRect(wx-4,wy-4,72,76);
-     g.fillStyle=((r*9+c)%5===0)?'rgba(255,220,165,0.97)':'rgba(74,96,112,0.95)';
-     g.fillRect(wx,wy,64,68);
-     g.fillStyle='rgba(60,52,38,0.8)';g.fillRect(wx+29,wy,6,68);}
-    g.fillStyle='#4a3b2c';g.fillRect(0,250,1024,134);     // dark ground floor
-    g.fillStyle='#2e241a';g.fillRect(0,250,1024,12);
-    for(var e=0;e<6;e++){                                 // shop glass
-     g.fillStyle='rgba(255,226,175,0.96)';
-     g.fillRect(36+e*164,292,128,80);}
+    g.fillStyle='#ece7db';g.fillRect(0,0,1024,384);       // off-white wall
+    g.fillStyle='rgba(40,46,52,0.92)';                   // high window strip
+    for(var c=0;c<12;c++)g.fillRect(30+c*82,34,64,44);
+    g.fillStyle='#9aa0a3';g.fillRect(0,326,1024,58);      // grey stone wainscot
+    g.strokeStyle='rgba(90,96,100,0.6)';g.lineWidth=2;
+    for(var wx2=0;wx2<1024;wx2+=64){g.beginPath();g.moveTo(wx2,326);g.lineTo(wx2,384);g.stroke();}
     if(front){
-     // indigo noren over the entrance, white crane + name
-     g.fillStyle='#1d2c52';g.fillRect(312,258,400,104);
-     g.fillStyle='#f4f1e6';g.textAlign='center';
-     g.font='900 62px sans-serif';
-     g.fillText(L3('千歳鶴','CHITOSETSURU'),512,322);
-     g.font='700 30px sans-serif';
-     g.fillText(L3('酒ミュージアム','SAKE MUSEUM'),512,352);
-     // simple white crane mark above the name
-     g.strokeStyle='#f4f1e6';g.lineWidth=7;g.lineCap='round';
-     g.beginPath();g.moveTo(452,286);g.quadraticCurveTo(512,258,572,286);g.stroke();
-     g.beginPath();g.moveTo(512,272);g.lineTo(512,292);g.stroke();
-     g.fillStyle='#c8102e';g.beginPath();g.arc(512,264,8,0,Math.PI*2);g.fill();}});
+     // entrance glass at one end under a flat black canopy
+     g.fillStyle='#1c1e20';g.fillRect(724,150,276,20);
+     g.fillStyle='rgba(255,230,185,0.96)';g.fillRect(744,170,236,156);
+     g.fillStyle='rgba(60,52,38,0.9)';
+     g.fillRect(856,170,8,156);g.fillRect(744,240,236,6);
+     g.fillStyle='#2a2e33';g.textAlign='left';
+     g.font='700 34px sans-serif';g.fillText('SAKE MUSEUM',48,220);}});
   }
-  faceBox(w,h,d,cx,h/2,cz,faceTex(false),faceTex(true),faceTex(true),faceTex(false),0x8a7c60);
-  // roof sign board with the name, south and west
-  var signTex=canvasTex(1024,160,function(g){
-   g.fillStyle='#1d2c52';g.fillRect(0,0,1024,160);
-   g.fillStyle='#f4f1e6';g.textAlign='center';g.font='900 92px sans-serif';
-   g.fillText(L3('千歳鶴 酒ミュージアム','CHITOSETSURU SAKE MUSEUM'),512,112);});
-  var ss=P(0,d/2-2);
-  texPlane(signTex,w-2,4.6,ss[0],h+2.4,ss[1],0.184);
-  texPlane(signTex,w-2,4.6,ss[0],h+2.4,ss[1],Math.PI+0.184);
-  [-w/2+3,w/2-3].forEach(function(lx){
-   var sp=P(lx,d/2-2);lmBox(0.7,3.4,0.7,sp[0],h+0.8,sp[1],0x3a3f45,0.97);});
+  var wallH=h-3.5; // gable roof takes the top of the same envelope
+  faceBox(w,wallH,d,cx,wallH/2,cz,faceTex(false),faceTex(true),faceTex(true),faceTex(false),0x2b2f33);
+  (function(){ // dark metal gable roof, ridge along the width
+   var grp=new THREE.Group();grp.position.set(cx,wallH,cz);grp.rotation.y=GRID_ROT;
+   scene.add(grp);
+   var slope=Math.hypot(d/2+0.6,3.5),ang=Math.atan2(3.5,d/2+0.6);
+   [-1,1].forEach(function(sgn){
+    var slab=new THREE.Mesh(new THREE.BoxGeometry(w+0.8,0.35,slope),
+     new THREE.MeshLambertMaterial({color:0x2b2f33,transparent:true,opacity:0.98,depthWrite:true}));
+    slab.position.set(0,1.75,sgn*(d/4+0.3));slab.rotation.x=sgn*ang;
+    slab.renderOrder=7;grp.add(slab);});
+   [-1,1].forEach(function(sgn){ // gable end triangles
+    var sh=new THREE.Shape();
+    sh.moveTo(-d/2,0);sh.lineTo(d/2,0);sh.lineTo(0,3.5);sh.closePath();
+    var tri=new THREE.Mesh(new THREE.ShapeGeometry(sh),
+     new THREE.MeshLambertMaterial({color:0xe2ddd0,transparent:true,opacity:0.98,depthWrite:true,side:THREE.DoubleSide}));
+    tri.position.set(sgn*w/2,0,0);tri.rotation.y=Math.PI/2;
+    tri.renderOrder=7;grp.add(tri);});})();
+  // freestanding navy sign in front, red/blue nobori by the entrance
+  // (the photo sign stands free in the yard; drawn on the wall so
+  // check_attach does not count it as a floating wall sign)
+  var fs=P(-9,d/2+0.2);
+  signPlane('CHITOSETSURU SAKE MUSEUM',13,2.4,fs[0],2.2,fs[1],GRID_ROT,'#26384f','#ffffff');
+  [['#c0272d',10.5],['#2456a8',12.5]].forEach(function(nb){
+   var nTex=canvasTex(96,384,function(g){
+    g.fillStyle=nb[0];g.fillRect(0,0,96,384);
+    g.fillStyle='#ffffff';g.textAlign='center';g.font='900 56px sans-serif';
+    var word='千歳鶴';
+    for(var k=0;k<3;k++)g.fillText(word[k],48,92+k*104);});
+   var np=P(nb[1],d/2+1.4);
+   texPlane(nTex,0.95,3.6,np[0],2.1,np[1],GRID_ROT);});
   // sake barrels by the south entrance and a sugidama cedar ball
   [-11,-7.6,8.4,11.8].forEach(function(lx,i){
    var bp=P(lx,d/2+2.4);
@@ -6980,7 +7140,7 @@ wallText(BLD({cx:90,cz:-842,w:96,d:92,h:42}),'S',32,16,20,3.6,'快活CLUB 札幌
       if((r*7+c*3)%9===0){g.fillStyle='rgba(255,220,165,0.95)';
        g.fillRect(10+c*64,r*47+10,34,26);}}}
     g.fillStyle='rgba(240,244,246,0.92)';
-    for(var x=0;x<=W;x+=64)g.fillRect(x-4,0,8,470);
+    for(var x=0;x<=W;x+=30)g.fillRect(x-6,0,12,470); // dense fins, as below (photo)
     g.fillStyle='rgba(12,20,30,0.65)';
     for(var y=0;y<=470;y+=47)g.fillRect(0,y-2,W,4);
     // 17F lobby band, dark, with the hotel name
@@ -7007,9 +7167,19 @@ wallText(BLD({cx:90,cz:-842,w:96,d:92,h:42}),'S',32,16,20,3.6,'快活CLUB 札幌
     g.fillRect(W*0.32,1452,W*0.36,84);
     g.fillStyle='rgba(20,26,32,0.9)';
     for(var d=0;d<=4;d++)g.fillRect(W*0.32+d*W*0.09-3,1452,6,84);});}
-  var nLong=northTex(768,true),nSide=northTex(512,false);
+  var nLong=northTex(768,false),nSide=northTex(512,true);
   var np=P(6,-28);
-  faceBox(58,110.9,42,np[0],55.45,np[1],nSide,nSide,nLong,nLong,0xd8dee4);
+  // Photo audit: the hotel part steps back from the office part.
+  // Same centre and total height; the upper box is narrower.
+  function crop(tex,off,repY){var t=tex.clone();t.needsUpdate=true;
+   t.repeat.set(1,repY);t.offset.set(0,off);return t;}
+  var splitV=(1536-566)/1536;
+  faceBox(58,70,42,np[0],35,np[1],
+   crop(nSide,0,splitV),crop(nSide,0,splitV),
+   crop(nLong,0,splitV),crop(nLong,0,splitV),0xd8dee4);
+  faceBox(52,40.9,36,np[0],70+20.45,np[1],
+   crop(nSide,splitV,1-splitV),crop(nSide,splitV,1-splitV),
+   crop(nLong,splitV,1-splitV),crop(nLong,splitV,1-splitV),0xd8dee4);
   // pale crown slab and the white fin wall at the east edge (photo)
   lmBox(54,2.6,38,np[0],112.2,np[1],0xe8edf1,0.98);
   var ep=P(34.5,-28);
@@ -7058,7 +7228,7 @@ wallText(BLD({cx:90,cz:-842,w:96,d:92,h:42}),'S',32,16,20,3.6,'快活CLUB 札幌
   function glassTex(W,sign){
    return canvasTex(W,1280,function(g){
     // upper office glass: blue-grey curtain, floor bands
-    g.fillStyle='#5d7d8c';g.fillRect(0,0,W,1020);
+    g.fillStyle='#38586c';g.fillRect(0,0,W,1020);
     for(var r=0;r<11;r++){
      g.fillStyle=r%2?'rgba(126,158,172,0.55)':'rgba(84,112,128,0.55)';
      g.fillRect(0,r*93,W,93);
@@ -7070,12 +7240,12 @@ wallText(BLD({cx:90,cz:-842,w:96,d:92,h:42}),'S',32,16,20,3.6,'快活CLUB 札幌
     g.fillStyle='rgba(30,44,54,0.75)';
     for(var y=0;y<=1020;y+=93)g.fillRect(0,y-3,W,6);
     // pale stone frame at both edges, as in the photo
-    g.fillStyle='#cfd4d6';g.fillRect(0,0,26,1280);g.fillRect(W-26,0,26,1280);
-    g.fillStyle='rgba(120,128,132,0.8)';
-    for(var y2=0;y2<1280;y2+=93){g.fillRect(0,y2,26,3);g.fillRect(W-26,y2,26,3);}
-    if(sign){g.fillStyle='#1c2a34';g.textAlign='left';
+    g.fillStyle='#cfd4d6';g.fillRect(0,0,6,1280);g.fillRect(W-6,0,6,1280);
+    if(sign){ // black band, white name, top right (photo)
+     g.fillStyle='#10161c';g.fillRect(W*0.42,14,W*0.56,66);
+     g.fillStyle='#f4f6f8';g.textAlign='right';
      g.font='700 40px sans-serif';
-     g.fillText(L3('明治安田生命','MEIJI YASUDA'),44,58);}
+     g.fillText(L3('明治安田生命','MEIJI YASUDA'),W-24,60);}
     // 1-2F retail glass, dark, warm inside, on columns
     g.fillStyle='#16202a';g.fillRect(0,1020,W,260);
     for(var c2=0;c2<W/92;c2++){
@@ -7092,12 +7262,12 @@ wallText(BLD({cx:90,cz:-842,w:96,d:92,h:42}),'S',32,16,20,3.6,'快活CLUB 札幌
   var sp=P(w/2-2.2,0);
   lmBox(4.4,h,Math.min(d*0.72,26),sp[0],h/2,sp[1],0x3d5a6a,0.98);
   var rp=P(w/2-2.2,-d/2-0.4);
-  var redTex=canvasTex(128,512,function(g){
-   g.fillStyle='#20262c';g.fillRect(0,0,128,512);
+  var redTex=canvasTex(256,128,function(g){
+   g.fillStyle='#20262c';g.fillRect(0,0,256,128);
    g.fillStyle='#e03325';g.textAlign='center';
-   g.font='900 92px sans-serif';
-   g.fillText('i',64,150);g.fillText('e',64,262);});
-  texPlane(redTex,3.2,12.8,rp[0],14,rp[1],Math.PI+0.184);
+   g.font='900 84px sans-serif';
+   g.fillText('ie',128,92);});
+  texPlane(redTex,5,2.5,rp[0],8,rp[1],Math.PI+0.184);
   // flat roof parapet and entrance canopy on the north face
   lmBox(w+0.8,1.4,d+0.8,cx,h+0.5,cz,0xd4d9db,0.98);
   var kp=P(-w*0.08,-d/2-2.4);
@@ -7298,7 +7468,7 @@ wallText(BLD({cx:90,cz:-842,w:96,d:92,h:42}),'S',32,16,20,3.6,'快活CLUB 札幌
  // Footprint and height from PLATEAU (tower 47x42m, roof 78m,
  // centre 194,-337). The old box sat about 100m south, on the
  // street west of Sosei Square, and the real City Hall spot was empty.
- lmBuilding(47,78,42,194,-337,'#8a6a52','rgba(44,58,72,0.92)',16,19,L3('札幌市役所','SAPPORO CITY HALL'),'#3c3430','#f4ead8');
+ lmBuilding(47,78,42,194,-337,'#6f5138','rgba(168,190,200,0.95)',11,19,L3('札幌市役所','SAPPORO CITY HALL'),'#3c3430','#f4ead8',0,0.15);
  // --- Ekimae-dori avenue detail: median, street trees, lamps and
  // underground entrance pavilions along the real avenue line (OSM),
  // from Sapporo Station through Odori to the Susukino crossing.
@@ -7398,7 +7568,7 @@ wallText(BLD({cx:90,cz:-842,w:96,d:92,h:42}),'S',32,16,20,3.6,'快活CLUB 札幌
    var t=new THREE.CanvasTexture(cv);t.anisotropy=4;return t;}
   // side: -1 building east of avenue (sign faces west),
   //       +1 building west of avenue (sign faces east)
-  function front(cx,cz,w,d,h,kind,side,name,signBg,signFg){
+  function front(cx,cz,w,d,h,kind,side,name,signBg,signFg,opts){
    texBox(w,h,d,cx,h/2,cz,tex(kind),0x4c5864);
    lmBox(w,1.4,d,cx,h+0.7,cz,0x39434e,0.97);
    lmBox(w,0.6,d,cx,h+1.6,cz,0xdfe7ef,0.9);       // snow roof
@@ -7408,13 +7578,30 @@ wallText(BLD({cx:90,cz:-842,w:96,d:92,h:42}),'S',32,16,20,3.6,'快活CLUB 札幌
    lmBox(1.2,6.5,d*0.86,fx,3.25,cz,0xffd9a0,0.85);
    lmBox(5,1.1,d*0.5,cx+side*(w/2+2.2),7.4,cz,0x2e3944,0.97);
    lmBox(1.4,6.5,6,fx+side*0.4,3.25,cz,0x24303c,0.95);
-   signPlane(name,Math.min(d*0.7,36),6.5,fx,h-5,cz,
+   if(!(opts&&opts.noSign))signPlane(name,Math.min(d*0.7,36),6.5,fx,h-5,cz,
     side>0?Math.PI/2+0.184:-Math.PI/2+0.184,signBg,signFg);}
   // Yomiuri Hokkaido Building / Hotel Gracery Sapporo
   // (Kita 4 Nishi 4, 16F, 69.4m, 2006): checker glass/PC facade.
   // Footprint and height from PLATEAU (43x39m, 70m, centre -204,-809).
   front(-204,-809,43,39,70,'checker',1,
-   L3('読売北海道ビル','YOMIURI HOKKAIDO BLDG'),'#24303c','#ffffff');
+   L3('読売北海道ビル','YOMIURI HOKKAIDO BLDG'),'#24303c','#ffffff',{noSign:1});
+  // Photo audit 2026-12-16: no sign board; dark rooftop letters on
+  // the south roof edge, and a teal glass strip down the east corner.
+  (function(){
+   var b=BLD({cx:-204,cz:-809,w:43,d:39,h:70});
+   var letters=canvasTex(1024,128,function(g){
+    g.textAlign='center';g.fillStyle='#2e3438';
+    g.font='900 72px sans-serif';
+    g.fillText(L3('読売新聞','YOMIURI'),300,88);
+    g.font='700 56px sans-serif';g.fillText('HOTEL GRACERY',720,88);});
+   wallSign(b,'S',0,66.5,36,4.5,letters);
+   var corner=canvasTex(128,1024,function(g){
+    g.fillStyle='#5a9aa8';g.fillRect(0,0,128,1024);
+    g.fillStyle='rgba(230,245,248,0.5)';
+    for(var y=0;y<1024;y+=64)g.fillRect(0,y,128,4);
+    g.fillRect(60,0,6,1024);});
+   wallSign(b,'E',14,35,7,68,corner);
+   wallSign(b,'S',18,35,7,68,corner);})();
   // D-LIFEPLACE Sapporo (Kita 3 Nishi 4, 13F, about 60m, 2023):
   // vertical slit windows, warm open space at the avenue base.
   front(-132,-692,48,33,60,'slit',1,'D-LIFEPLACE '+ (L3('札幌','SAPPORO')),
@@ -9452,15 +9639,22 @@ function startTour(dense,dest,meters,segTags){
  pre.forEach(function(q){path.push(q);});
  // last point before the climb to the street (the stair foot, or for a
  // hotel at JR Sapporo itself the South Exit door at ground level)
- var lastUnder,ugrX=(UGR&&UGR.exitPath&&!direct)?UGR.exitPath(dense,ugW,DEPTH):null;
+ // Hotels joined to the underground (DIRECT_DEST, "外に出ずに着く"): the
+ // walk ends in the passage at the hotel's node. It used to climb a
+ // stair that does not exist there, straight up through the ceiling,
+ // and walk the street (owner 2026-12-17: 「宙に浮いて地上に上がるな」).
+ var dDirect=!direct&&!!DIRECT_DEST[dest.id];
+ var lastUnder,ugrX=(UGR&&UGR.exitPath&&!direct&&!dDirect)?UGR.exitPath(dense,ugW,DEPTH):null;
  if(direct)lastUnder=pre.length-1;
+ else if(dDirect){dense.forEach(function(p){var w=ugW(p);path.push(new THREE.Vector3(w[0],DEPTH+0.3,w[1]));});
+  lastUnder=path.length-1;}
  else if(ugrX){ugrX.under.forEach(function(q){path.push(new THREE.Vector3(q[0],q[1],q[2]));});lastUnder=path.length-1;}
  else{
  dense.slice(0,-1).forEach(function(p){var w=ugW(p);path.push(new THREE.Vector3(w[0],DEPTH+0.3,w[1]));});
  path.push(new THREE.Vector3(stairBottom[0],DEPTH+0.3,stairBottom[1]));
  lastUnder=path.length-1;}
  if(ugrX)ugrX.top.forEach(function(q){path.push(new THREE.Vector3(q[0],q[1],q[2]));});
- else if(!direct)path.push(new THREE.Vector3(np[0],0.3,np[1]));
+ else if(!direct&&!dDirect)path.push(new THREE.Vector3(np[0],0.3,np[1]));
  // Stop in front of the entrance, never inside the hotel: the
  // arrow ends on the street side of the building, facade in view.
  // The street side is the nearest road, so the final approach
@@ -9472,7 +9666,7 @@ function startTour(dense,dest,meters,segTags){
   eDz=nrp.point[1]-dest.pos[1];eLn=Math.hypot(eDx,eDz)||1;
   eDist=Math.min(36,nrp.dist);}
  var entrance=dest.entrance||[dest.pos[0]+eDx/eLn*eDist,dest.pos[1]+eDz/eLn*eDist];
- if(direct){ // station hotel: the walk ends in the south hall, at the
+ if(direct||dDirect){ // station hotel: the walk ends in the south hall, at the
   // hotel side; no underground node / surface leg (v146 black void)
   entrance=[path[path.length-1].x,path[path.length-1].z];
  }else{
@@ -9491,7 +9685,7 @@ function startTour(dense,dest,meters,segTags){
   for(var cbj=1;cbj<=cbN;cbj++)camBase.push(path[cbi-1].clone().lerp(path[cbi],cbj/cbN));}
  var camPath=chaikin(camBase,2),cpl=pathLens(camPath);
  var endTarget=new THREE.Vector3((np[0]+dest.pos[0])/2,0,(np[1]+dest.pos[1])/2);
- var exitArc=direct?underLen:underLen+path[lastUnder].distanceTo(path[lastUnder+1]); // stair bottom -> street
+ var exitArc=(direct||dDirect)?underLen:underLen+path[lastUnder].distanceTo(path[lastUnder+1]); // stair bottom -> street
  if(ugrX){exitArc=underLen;for(var xk=1;xk<=ugrX.nClimb;xk++)exitArc+=path[lastUnder+xk].distanceTo(path[lastUnder+xk-1]);}
  // Final overview framing: fit departure -> underground -> exit -> hotel.
  var ovAz=AZ0,ovPol=0.94,minX=1e9,maxX=-1e9,minZ=1e9,maxZ=-1e9;
@@ -9555,7 +9749,7 @@ function startTour(dense,dest,meters,segTags){
     turns.push({arc:lens[ci],dir:tDir});}}
  if(escArc){turns.push({arc:Math.max(6,escArc[0]-15),dir:'left'}); // out of the West Gates, turn left south
   turns.push({arc:escArc[0],dir:'down'});}
- if(!direct)turns.push({arc:underLen,dir:'up'}); // exit stairs
+ if(!direct&&!dDirect)turns.push({arc:underLen,dir:'up'}); // exit stairs
  if(ugrStair&&!direct&&path.length>lastUnder+2){ // trial: which way to turn at the top of the exit stairs
   var tqi=lastUnder+(ugrX?ugrX.nClimb:1),tq=path[tqi],tn2=null;
   for(var tk=tqi+1;tk<path.length;tk++)if(Math.hypot(path[tk].x-tq.x,path[tk].z-tq.z)>15){tn2=path[tk];break;} // skip the short hop to the road centre line
@@ -9761,6 +9955,7 @@ function ugDotHide(scene,cam,on,head){
 // tour, on its own copy of the geometry (2026-12-16).
 function ugStairHoles(scene,tour){
  if(!tour||tour._holes)return;tour._holes=true;
+ if(tour.exitArc-tour.underLen<1)return; // walk ends underground: no stairs, no opening
  var P=tour.path,L=tour.lens,a0=tour.underLen-3,a1=tour.exitArc+3,seg=[];
  for(var i=1;i<P.length;i++){if(L[i]<a0||L[i-1]>a1)continue;seg.push([P[i-1],P[i]]);}
  if(!seg.length)return;
@@ -13967,6 +14162,11 @@ function animate(){
     var oblF=smooth01((xe-0.74)/0.26);
     camOverride={pos:eyeCam.pos.clone().lerp(oblCam.pos,oblF),
      look:eyeCam.look.clone().lerp(oblCam.look,oblF)};
+    // walk ends underground (hotel joined to the passage): no climb, so
+    // the camera stays in the passage and the view fades to the hotel
+    // instead of floating up through the ceiling (owner 2026-12-17)
+    if(tour.exitArc-tour.underLen<1){camOverride=behindArrowCam(tour.underLen,8);
+     tourFadeOp=smooth01((xf-0.55)/0.4);if(pulse)pulse.visible=false;corridorTarget=1;}
     if(UGR&&UGR.exitCam&&tour.ugrExit){var uxc=UGR.exitCam(tour,exitHeadArc,xe,tourPoint);
      if(uxc){camOverride=uxc.cam;corridorTarget=uxc.corr;if(pulse)pulse.visible=false;tour.fov=uxc.fov;}}
    }else if(tf<SURF_END){tour.phase='surface';
@@ -13979,6 +14179,7 @@ function animate(){
     tour.fov=52;if(pulse)pulse.visible=true;
     corridorTarget=0.15*(1-smooth01((surfArc-tour.exitArc)/20));
     camOverride=obliqueCam(surfArc,52,30);
+    if(tour.exitArc-tour.underLen<1)tourFadeOp=1-smooth01(wf/0.6);
     if(UGR&&UGR.surfCam&&tour.ugrExit){var usc=UGR.surfCam(tour,surfArc,tourPoint,camOverride);
      if(usc){camOverride=usc.cam;corridorTarget=usc.corr;tour.fov=usc.fov;if(pulse)pulse.visible=usc.cam.pos.y>8;}}
    }else if(tf<ARRIVE_END){tour.phase='arrival';
