@@ -1600,6 +1600,101 @@ function showTurnArrow(dir,op){
  else turnArrowEl.textContent=TURN_GLYPH[dir]||'';
  turnArrowEl.style.display='block';
  turnArrowEl.style.opacity=String(Math.min(1,op));}
+// Walking guide during the tour (owner 2026-12-17, after comparing
+// with an Umeda underground walk): the area name top-left, the next
+// turn with its distance ("◯m先 左に曲がる") bottom-left, and a
+// heading-up mini map on the right. DOM overlays like the turn arrow,
+// so the passage geometry can never cover them.
+var HUD_PANEL='position:absolute;pointer-events:none;display:none;z-index:5;'+
+ 'background:rgba(16,26,40,.84);color:#fff;border-radius:12px;'+
+ 'box-shadow:0 2px 10px rgba(0,0,0,.35);font-weight:700;';
+var hudArea=document.createElement('div');
+hudArea.style.cssText=HUD_PANEL+'left:10px;top:104px;padding:6px 12px;font-size:15px;'+
+ 'border-left:5px solid #19b8a6;max-width:62%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis';
+var hudTurn=document.createElement('div');
+hudTurn.style.cssText=HUD_PANEL+'left:10px;bottom:276px;padding:8px 14px 8px 10px;font-size:17px;'+
+ 'display:none;align-items:center;gap:8px;max-width:70%';
+var hudTurnIcon=document.createElement('span');
+hudTurnIcon.style.cssText='font-size:28px;line-height:1;color:#ff6a5c';
+var hudTurnText=document.createElement('span');
+hudTurn.appendChild(hudTurnIcon);hudTurn.appendChild(hudTurnText);
+var HUD_MAP=108,hudMap=document.createElement('canvas');
+hudMap.style.cssText=HUD_PANEL+'right:10px;top:228px;width:'+HUD_MAP+'px;height:'+HUD_MAP+'px;border-radius:50%;'+
+ 'border:2px solid rgba(255,255,255,.75)';
+var hudDpr=Math.min(2,window.devicePixelRatio||1);
+hudMap.width=hudMap.height=Math.round(HUD_MAP*hudDpr);
+[hudArea,hudTurn,hudMap].forEach(function(e){document.getElementById('scene').appendChild(e);});
+var HUD_TX={
+ ja:{left:'左に曲がる',right:'右に曲がる',down:'エスカレーターで下へ',up:'階段で地上へ',back:'引き返す',
+  turn:function(d,a){return d+'m先　'+a;},straight:function(d){return 'まっすぐ　'+d+'m';},goal:function(d){return '目的地まで '+d+'m';},
+  area:{sapporoConc:'さっぽろ駅',busConc:'バスセンター前駅',tohoConc:'さっぽろ駅（東豊線）',gallery500:'500m美術館',nishi2:'西2丁目地下歩道'}},
+ en:{left:'turn left',right:'turn right',down:'escalator down',up:'stairs up to the street',back:'turn back',
+  turn:function(d,a){return 'In '+d+' m, '+a;},straight:function(d){return 'Straight on for '+d+' m';},goal:function(d){return d+' m to go';},area:{}},
+ zh:{left:'左轉',right:'右轉',down:'搭手扶梯往下',up:'走樓梯上地面',back:'往回走',
+  turn:function(d,a){return d+' 公尺後'+a;},straight:function(d){return '直走 '+d+' 公尺';},goal:function(d){return '距離目的地 '+d+' 公尺';},
+  area:{sapporoConc:'札幌站（地鐵）',busConc:'巴士中心前站',tohoConc:'札幌站（東豐線）',gallery500:'500m美術館',nishi2:'西2丁目地下步道'}},
+ 'zh-cn':{left:'左转',right:'右转',down:'乘扶梯向下',up:'走楼梯上地面',back:'往回走',
+  turn:function(d,a){return d+' 米后'+a;},straight:function(d){return '直走 '+d+' 米';},goal:function(d){return '距离目的地 '+d+' 米';},
+  area:{sapporoConc:'札幌站（地铁）',busConc:'巴士中心前站',tohoConc:'札幌站（东丰线）',gallery500:'500m美术馆',nishi2:'西2丁目地下步道'}},
+ ko:{left:'좌회전',right:'우회전',down:'에스컬레이터로 아래로',up:'계단으로 지상으로',back:'되돌아가기',
+  turn:function(d,a){return d+'m 앞 '+a;},straight:function(d){return d+'m 직진';},goal:function(d){return '목적지까지 '+d+'m';},area:{}}}[LANG]||null;
+if(!HUD_TX)HUD_TX={left:'左轉',right:'右轉',down:'搭手扶梯往下',up:'走樓梯上地面',back:'往回走',
+ turn:function(d,a){return d+' 公尺後'+a;},straight:function(d){return '直走 '+d+' 公尺';},goal:function(d){return '距離目的地 '+d+' 公尺';},
+ area:{sapporoConc:'札幌站（地鐵）',busConc:'巴士中心前站',tohoConc:'札幌站（東豐線）',gallery500:'500m美術館',nishi2:'西2丁目地下步道'}};
+var HUD_ICON={left:'↰',right:'↱',down:'↓',up:'↑',back:'↶'};
+function hudAreaName(k){return k==='stJR'?(S.stJR||'JR'):(S[k]||HUD_TX.area[k]||'');}
+function hudRound(d){return d<10?Math.max(1,Math.round(d)):Math.round(d/5)*5;}
+function hudHide(){hudArea.style.display=hudTurn.style.display=hudMap.style.display='none';}
+// area key of every tour path point (set in startTour from the route's segment tags)
+function tourAreaKeys(path,lastUnder,dense,tags){
+ var wd=dense.map(function(p){return ugW(p);});
+ return path.map(function(q,i){
+  if(i>lastUnder&&q.y>-2)return null; // street level
+  if(q.y>-2)return 'stJR';            // JR station ground floor
+  var best=null,bd=1e18;
+  for(var j=0;j<wd.length;j++){var d=Math.hypot(wd[j][0]-q.x,wd[j][1]-q.z);if(d<bd){bd=d;best=tags[j];}}
+  return best||'chikaho';});}
+var hudNet=null;
+function hudDrawMap(pos,hx,hz){
+ var g=hudMap.getContext('2d'),W=hudMap.width,R=W/2,s=R/130;
+ if(!hudNet){hudNet=[];EDGES.forEach(function(e){if(N[e[0]]&&N[e[1]])hudNet.push([ugW(N[e[0]]),ugW(N[e[1]])]);});}
+ function P(x,z){var dx=x-pos.x,dz=z-pos.z;return [R+(dx*-hz+dz*hx)*s,R-(dx*hx+dz*hz)*s];}
+ g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,W,W);
+ g.save();g.beginPath();g.arc(R,R,R,0,6.2832);g.clip();
+ g.fillStyle='rgba(16,26,40,.9)';g.fillRect(0,0,W,W);
+ g.lineCap=g.lineJoin='round';
+ g.strokeStyle='rgba(170,190,215,.55)';g.lineWidth=7*hudDpr;g.beginPath();
+ hudNet.forEach(function(e){var a=P(e[0][0],e[0][1]),b=P(e[1][0],e[1][1]);g.moveTo(a[0],a[1]);g.lineTo(b[0],b[1]);});
+ g.stroke();
+ g.strokeStyle='#ff5a4c';g.lineWidth=4*hudDpr;g.beginPath();
+ tour.path.forEach(function(q,i){var p=P(q.x,q.z);if(i)g.lineTo(p[0],p[1]);else g.moveTo(p[0],p[1]);});
+ g.stroke();
+ var ex=tour.path[tour.path.length-1],ep=P(ex.x,ex.z);
+ g.fillStyle='#e8c87a';g.beginPath();g.arc(ep[0],ep[1],5*hudDpr,0,6.2832);g.fill();
+ g.fillStyle='#fff';g.strokeStyle='#14202e';g.lineWidth=2*hudDpr;g.beginPath();
+ g.moveTo(R,R-9*hudDpr);g.lineTo(R+6*hudDpr,R+6*hudDpr);g.lineTo(R,R+2*hudDpr);g.lineTo(R-6*hudDpr,R+6*hudDpr);g.closePath();
+ g.stroke();g.fill();g.restore();}
+function updateTourHud(){
+ if(!tour||tour.skip||!tour.path||tour.phase==='arrival'||tour.phase==='overview'||tourFadeOp>0.5){hudHide();return;}
+ var arc=tour.arc||0,i,k=null;
+ for(i=1;i<tour.lens.length;i++)if(tour.lens[i]>=arc)break;
+ if(tour.areaKeys)k=tour.areaKeys[Math.min(i,tour.areaKeys.length-1)];
+ var nm=k?hudAreaName(k):'';
+ if(nm){hudArea.textContent=nm;hudArea.style.borderLeftColor='#'+(('00000'+(SEG_COLOR[k]||0x19b8a6).toString(16)).slice(-6));
+  hudArea.style.display='block';}else hudArea.style.display='none';
+ var nt=null;
+ for(i=0;i<(tour.turns||[]).length;i++)if(tour.turns[i].arc>arc-2){nt=tour.turns[i];break;}
+ var txt,icon;
+ if(nt){var dd=nt.arc-arc,act=HUD_TX[nt.dir]||'';icon=HUD_ICON[nt.dir]||'↑';
+  txt=dd<4?act:(dd>250?HUD_TX.straight(hudRound(dd)):HUD_TX.turn(hudRound(dd),act));
+  if(dd>250)icon='\u2191';}
+ else{icon='⚑';txt=HUD_TX.goal(hudRound(Math.max(0,tour.total-arc)));}
+ hudTurnIcon.textContent=icon;hudTurnText.textContent=txt;hudTurn.style.display='flex';
+ var a=tourPoint(Math.max(0,arc-12)).pos,b=tourPoint(Math.min(tour.total,arc+12)).pos;
+ var hx=b.x-a.x,hz=b.z-a.z,hl=Math.hypot(hx,hz);
+ if(hl>0.5){tour.hudH=[hx/hl,hz/hl];}
+ var h=tour.hudH||[0,-1];
+ hudDrawMap(tourPoint(arc).pos,h[0],h[1]);hudMap.style.display='block';}
 var hemi=new THREE.HemisphereLight(0xbdd0ee,0x2c3448,1.05);scene.add(hemi);
 var sun=new THREE.DirectionalLight(0xffc9a0,0.55);sun.position.set(-800,900,600);scene.add(sun);
 var skyUni={top:{value:new THREE.Color(0x101a33)},mid:{value:new THREE.Color(0x27355c)},low:{value:new THREE.Color(0x4c4258)}};
@@ -2331,6 +2426,7 @@ function buildingAt(x,z){var m=0;
  if(Math.abs(lz-ODORI_LZ)<ODORI_D/2)for(var ob=0;ob<12;ob++)if(Math.abs(lx-ODORI_BLK[ob][0])<ODORI_BLK[ob][1]/2){m=Math.max(m,2);break;}
  return m;}
 window.__UG_BAT=function(x,z){return [buildingAt(x,z),!!prGrid,!!colGrid];}; // for headless checks
+window.__UG_HUD=function(){return{area:hudArea.style.display==='none'?'':hudArea.textContent,turn:hudTurn.style.display==='none'?'':hudTurnText.textContent,icon:hudTurnIcon.textContent,map:hudMap.style.display!=='none'};};
 window.__UG_CAMX=function(){return{zoomAt:zoomAt,orbitCamPos:orbitCamPos,buildingH:buildingH,resolve:resolveCameraCollision,camera:camera,target:target,orbit:orbit,setDist:function(d){targetDist=d;orbit.dist=d;}};}; // tools/check_camera.js
 function buildingH(x,z){
  if(!colGrid)return 0;
@@ -2340,7 +2436,7 @@ function buildingH(x,z){
   if(ix>=0&&ix<COL_W&&iz>=0&&iz<COL_H){
    var v=colGrid[iz*COL_W+ix];if(v>m)m=v;}}
  return m;}
-var camColDist=null,camOverrideActive=false,camLift=0;
+var camColDist=null,camOverrideActive=false,camLift=0,userCam=false;
 function resolveCameraCollision(dt){
  if(camOverrideActive){camColDist=null;return;}
  // The tour's opening glide and the walk are choreographed: the walk
@@ -2374,7 +2470,10 @@ function resolveCameraCollision(dt){
  // That snapped the camera in and out every frame while pinching
  // (2026-12-16 アニキ「近づいたら飛ぶ」). Only lift it smoothly over the
  // roof under it.
- if(!tour){camColDist=null;
+ if(tour)userCam=false;
+ // Only once the visitor moves the map themselves (pan/pinch/wheel):
+ // the framing left by a finished tour keeps the pull-in.
+ if(!tour&&userCam){camColDist=null;
   var rhF=buildingH(camera.position.x,camera.position.z),
       needF=rhF>0?Math.max(0,rhF+4-camera.position.y):0;
   camLift+=(needF-camLift)*Math.min(1,dt*(needF>camLift?9:2.5));
@@ -9320,7 +9419,8 @@ function buildGateScene(sc){
    if(lcdHot)lcdHot.color.setRGB(0.06+0.2*tch,0.16+0.75*tch,0.11+0.3*tch);
    mats.forEach(function(m){m.opacity=m.userData.base*op;m.depthWrite=op>0.98&&m.userData.base>0.5;});}};
 }
-function startTour(dense,dest,meters){
+function startTour(dense,dest,meters,segTags){
+ var dense0=dense;
  // 3D path: underground -> up the exit shaft -> along streets to hotel
  var npS=exitPointOf(dest),np=ugW(npS),path=[];
  // Exit stairs have a run: the arrow (and the camera behind it) climbs
@@ -9535,6 +9635,7 @@ function startTour(dense,dest,meters){
   midTarget:endTarget,endPol:1.35,endDist:135};
  targetDist=orbit.dist;vel.az=vel.pol=0;
  if(UGR&&UGR.tourInit)UGR.tourInit(tour,ugW,DEPTH);
+ if(segTags)tour.areaKeys=tourAreaKeys(path,lastUnder,dense0,segTags);
  if(qp.get('tourT')){tour.t=tour.dur*Math.max(0,Math.min(1,parseFloat(qp.get('tourT'))));tour.freeze=true;}
  setReveal(0,0);}
 function pointOn(path,lens,total,arc){
@@ -12541,7 +12642,7 @@ function drawRoute(startKey,dest){
  pulse=makeArrow();
  pulse.renderOrder=11;routeGroup.add(pulse);
  routeActive=true;
- r.dense=dense;
+ r.dense=dense;r.segTags=segTags;
  return r;
 }
 
@@ -12811,7 +12912,7 @@ function clampOrbit(){
 // finger 1:1 instead of lagging behind it.
 function metresPerPixel(){
  return 2*orbit.dist*Math.tan(camera.fov*Math.PI/360)/Math.max(1,innerHeight);}
-function panBy(dx,dy){var s=metresPerPixel(),sa=Math.sin(orbit.az),ca=Math.cos(orbit.az);
+function panBy(dx,dy){userCam=true;var s=metresPerPixel(),sa=Math.sin(orbit.az),ca=Math.cos(orbit.az);
  // screen-right on the ground is (ca,-sa); screen-down is toward the camera
  var fx=sa,fz=ca; // horizontal direction from target to camera
  target.x-=dx*s*ca;target.z+=dx*s*sa;
@@ -12822,7 +12923,7 @@ function panBy(dx,dy){var s=metresPerPixel(),sa=Math.sin(orbit.az),ca=Math.cos(o
 // Zoom around a screen point: the ground under the fingers stays
 // under the fingers, and pinching back out returns to the exact
 // same framing (no one-way drift toward the hotel).
-function zoomAt(factor,sx,sy){
+function zoomAt(factor,sx,sy){userCam=true;
  var oldDist=targetDist;
  var newDist=Math.max(55,Math.min(2100,oldDist*factor));
  if(newDist===oldDist)return;
@@ -13283,7 +13384,7 @@ function showRoute(){
  el2.textContent=(CFG.destNames||{})[curDest.id]||curDest.id;
  el2.style.opacity=animateTour?'0':'1';
  labelLayer.appendChild(el2);destLabel.el=el2;labels.push(destLabel);
- if(animateTour){destLabel.hidden=true;startTour(r.dense,curDest,r.meters);}
+ if(animateTour){destLabel.hidden=true;startTour(r.dense,curDest,r.meters,r.segTags);}
  else setReveal(1);
 }
 // buildings are fully automatic (no manual show/ghost/hide mode)
@@ -13549,6 +13650,7 @@ function animate(){
  startMarker.visible=!(tour&&(tour.phase==='approach'||tour.phase==='follow'||tour.phase==='exit'));
  startRing.scale.set(pulseS,1,pulseS);
  startRing.material.opacity=0.65+Math.sin(t*3.2)*0.25;
+ updateTourHud();
  var camOverride=null;
  tourFadeOp=0;
  if(tour){
