@@ -1592,14 +1592,123 @@ turnArrowEl.style.cssText='position:absolute;left:50%;top:42%;transform:translat
  'font-size:112px;line-height:1;font-weight:700;color:#e8c87a;opacity:0;display:none;'+
  'pointer-events:none;text-shadow:0 2px 0 #14202e,0 -2px 0 #14202e,2px 0 0 #14202e,-2px 0 0 #14202e,0 6px 22px rgba(0,0,0,.55)';
 document.getElementById('scene').appendChild(turnArrowEl);
-if(UGR&&UGR.turnArrowStyle)UGR.turnArrowStyle(turnArrowEl); // trial: thick red arrow
+// Owner 2026-12-16 picked B on the trial page (a filled thick arrow in
+// see-through red, under the ceiling at 56%); 2026-12-17 「黄色の矢印に
+// なってるな」 on the live page, so live uses it too.
+var ARW_ROT={right:0,down:90,left:180,up:-90};
+function redArrowStyle(el){
+ el.style.top='56%';el.style.fontSize='0';el.style.textShadow='none';el.style.color='transparent';
+ el.style.width='min(190px,44vw)';el.style.filter='drop-shadow(0 4px 10px rgba(0,0,0,.35))';}
+function redArrowSet(el,dir){
+ if(el._dir===dir)return;el._dir=dir;
+ if(!(dir in ARW_ROT)){el.innerHTML='';return;}
+ el.innerHTML='<svg viewBox="0 0 200 200" width="100%" style="display:block">'+
+  '<g transform="rotate('+ARW_ROT[dir]+' 100 100)">'+
+  '<polygon points="8,70 112,70 112,22 194,100 112,178 112,130 8,130" fill="#E24B4A" fill-opacity="0.55"/>'+
+  '</g></svg>';}
+if(UGR&&UGR.turnArrowStyle)UGR.turnArrowStyle(turnArrowEl);else redArrowStyle(turnArrowEl);
 var TURN_GLYPH={left:'\u2190',right:'\u2192',down:'\u2193',up:'\u2191'};
 function showTurnArrow(dir,op){
  if(op<=0.01){turnArrowEl.style.display='none';return;}
  if(UGR&&UGR.turnArrowSet)UGR.turnArrowSet(turnArrowEl,dir);
- else turnArrowEl.textContent=TURN_GLYPH[dir]||'';
+ else redArrowSet(turnArrowEl,dir);
  turnArrowEl.style.display='block';
  turnArrowEl.style.opacity=String(Math.min(1,op));}
+// Walking guide during the tour (owner 2026-12-17, after comparing
+// with an Umeda underground walk): the area name top-left, the next
+// turn with its distance ("◯m先 左に曲がる") bottom-left, and a
+// heading-up mini map on the right. DOM overlays like the turn arrow,
+// so the passage geometry can never cover them.
+var HUD_PANEL='position:absolute;pointer-events:none;display:none;z-index:5;'+
+ 'background:rgba(16,26,40,.84);color:#fff;border-radius:12px;'+
+ 'box-shadow:0 2px 10px rgba(0,0,0,.35);font-weight:700;';
+var hudArea=document.createElement('div');
+hudArea.style.cssText=HUD_PANEL+'left:10px;top:104px;padding:6px 12px;font-size:15px;'+
+ 'border-left:5px solid #19b8a6;max-width:62%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis';
+var hudTurn=document.createElement('div');
+hudTurn.style.cssText=HUD_PANEL+'left:10px;bottom:276px;padding:8px 14px 8px 10px;font-size:17px;'+
+ 'display:none;align-items:center;gap:8px;max-width:70%';
+var hudTurnIcon=document.createElement('span');
+hudTurnIcon.style.cssText='font-size:28px;line-height:1;color:#ff6a5c';
+var hudTurnText=document.createElement('span');
+hudTurn.appendChild(hudTurnIcon);hudTurn.appendChild(hudTurnText);
+var HUD_MAP=108,hudMap=document.createElement('canvas');
+hudMap.style.cssText=HUD_PANEL+'right:10px;top:228px;width:'+HUD_MAP+'px;height:'+HUD_MAP+'px;border-radius:50%;'+
+ 'border:2px solid rgba(255,255,255,.75)';
+var hudDpr=Math.min(2,window.devicePixelRatio||1);
+hudMap.width=hudMap.height=Math.round(HUD_MAP*hudDpr);
+[hudArea,hudTurn,hudMap].forEach(function(e){document.getElementById('scene').appendChild(e);});
+var HUD_TX={
+ ja:{left:'左に曲がる',right:'右に曲がる',down:'エスカレーターで下へ',up:'階段で地上へ',back:'引き返す',
+  turn:function(d,a){return d+'m先　'+a;},straight:function(d){return 'まっすぐ　'+d+'m';},goal:function(d){return '目的地まで '+d+'m';},
+  area:{sapporoConc:'さっぽろ駅',busConc:'バスセンター前駅',tohoConc:'さっぽろ駅（東豊線）',gallery500:'500m美術館',nishi2:'西2丁目地下歩道'}},
+ en:{left:'turn left',right:'turn right',down:'escalator down',up:'stairs up to the street',back:'turn back',
+  turn:function(d,a){return 'In '+d+' m, '+a;},straight:function(d){return 'Straight on for '+d+' m';},goal:function(d){return d+' m to go';},area:{}},
+ zh:{left:'左轉',right:'右轉',down:'搭手扶梯往下',up:'走樓梯上地面',back:'往回走',
+  turn:function(d,a){return d+' 公尺後'+a;},straight:function(d){return '直走 '+d+' 公尺';},goal:function(d){return '距離目的地 '+d+' 公尺';},
+  area:{sapporoConc:'札幌站（地鐵）',busConc:'巴士中心前站',tohoConc:'札幌站（東豐線）',gallery500:'500m美術館',nishi2:'西2丁目地下步道'}},
+ 'zh-cn':{left:'左转',right:'右转',down:'乘扶梯向下',up:'走楼梯上地面',back:'往回走',
+  turn:function(d,a){return d+' 米后'+a;},straight:function(d){return '直走 '+d+' 米';},goal:function(d){return '距离目的地 '+d+' 米';},
+  area:{sapporoConc:'札幌站（地铁）',busConc:'巴士中心前站',tohoConc:'札幌站（东丰线）',gallery500:'500m美术馆',nishi2:'西2丁目地下步道'}},
+ ko:{left:'좌회전',right:'우회전',down:'에스컬레이터로 아래로',up:'계단으로 지상으로',back:'되돌아가기',
+  turn:function(d,a){return d+'m 앞 '+a;},straight:function(d){return d+'m 직진';},goal:function(d){return '목적지까지 '+d+'m';},area:{}}}[LANG]||null;
+if(!HUD_TX)HUD_TX={left:'左轉',right:'右轉',down:'搭手扶梯往下',up:'走樓梯上地面',back:'往回走',
+ turn:function(d,a){return d+' 公尺後'+a;},straight:function(d){return '直走 '+d+' 公尺';},goal:function(d){return '距離目的地 '+d+' 公尺';},
+ area:{sapporoConc:'札幌站（地鐵）',busConc:'巴士中心前站',tohoConc:'札幌站（東豐線）',gallery500:'500m美術館',nishi2:'西2丁目地下步道'}};
+var HUD_ICON={left:'↰',right:'↱',down:'↓',up:'↑',back:'↶'};
+function hudAreaName(k){return k==='stJR'?(S.stJR||'JR'):(S[k]||HUD_TX.area[k]||'');}
+function hudRound(d){return d<10?Math.max(1,Math.round(d)):Math.round(d/5)*5;}
+function hudHide(){hudArea.style.display=hudTurn.style.display=hudMap.style.display='none';}
+// area key of every tour path point (set in startTour from the route's segment tags)
+function tourAreaKeys(path,lastUnder,dense,tags){
+ var wd=dense.map(function(p){return ugW(p);});
+ return path.map(function(q,i){
+  if(i>lastUnder&&q.y>-2)return null; // street level
+  if(q.y>-2)return 'stJR';            // JR station ground floor
+  var best=null,bd=1e18;
+  for(var j=0;j<wd.length;j++){var d=Math.hypot(wd[j][0]-q.x,wd[j][1]-q.z);if(d<bd){bd=d;best=tags[j];}}
+  return best||'chikaho';});}
+var hudNet=null;
+function hudDrawMap(pos,hx,hz){
+ var g=hudMap.getContext('2d'),W=hudMap.width,R=W/2,s=R/130;
+ if(!hudNet){hudNet=[];EDGES.forEach(function(e){if(N[e[0]]&&N[e[1]])hudNet.push([ugW(N[e[0]]),ugW(N[e[1]])]);});}
+ function P(x,z){var dx=x-pos.x,dz=z-pos.z;return [R+(dx*-hz+dz*hx)*s,R-(dx*hx+dz*hz)*s];}
+ g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,W,W);
+ g.save();g.beginPath();g.arc(R,R,R,0,6.2832);g.clip();
+ g.fillStyle='rgba(16,26,40,.9)';g.fillRect(0,0,W,W);
+ g.lineCap=g.lineJoin='round';
+ g.strokeStyle='rgba(170,190,215,.55)';g.lineWidth=7*hudDpr;g.beginPath();
+ hudNet.forEach(function(e){var a=P(e[0][0],e[0][1]),b=P(e[1][0],e[1][1]);g.moveTo(a[0],a[1]);g.lineTo(b[0],b[1]);});
+ g.stroke();
+ g.strokeStyle='#ff5a4c';g.lineWidth=4*hudDpr;g.beginPath();
+ tour.path.forEach(function(q,i){var p=P(q.x,q.z);if(i)g.lineTo(p[0],p[1]);else g.moveTo(p[0],p[1]);});
+ g.stroke();
+ var ex=tour.path[tour.path.length-1],ep=P(ex.x,ex.z);
+ g.fillStyle='#e8c87a';g.beginPath();g.arc(ep[0],ep[1],5*hudDpr,0,6.2832);g.fill();
+ g.fillStyle='#fff';g.strokeStyle='#14202e';g.lineWidth=2*hudDpr;g.beginPath();
+ g.moveTo(R,R-9*hudDpr);g.lineTo(R+6*hudDpr,R+6*hudDpr);g.lineTo(R,R+2*hudDpr);g.lineTo(R-6*hudDpr,R+6*hudDpr);g.closePath();
+ g.stroke();g.fill();g.restore();}
+function updateTourHud(){
+ if(!tour||tour.skip||!tour.path||tour.phase==='arrival'||tour.phase==='overview'||tourFadeOp>0.5||(tour.phase==='surface'&&tour.exitArc-tour.underLen<1)){hudHide();return;}
+ var arc=tour.arc||0,i,k=null;
+ for(i=1;i<tour.lens.length;i++)if(tour.lens[i]>=arc)break;
+ if(tour.areaKeys)k=tour.areaKeys[Math.min(i,tour.areaKeys.length-1)];
+ var nm=k?hudAreaName(k):'';
+ if(nm){hudArea.textContent=nm;hudArea.style.borderLeftColor='#'+(('00000'+(SEG_COLOR[k]||0x19b8a6).toString(16)).slice(-6));
+  hudArea.style.display='block';}else hudArea.style.display='none';
+ var nt=null;
+ for(i=0;i<(tour.turns||[]).length;i++)if(tour.turns[i].arc>arc-2){nt=tour.turns[i];break;}
+ var txt,icon;
+ if(nt){var dd=nt.arc-arc,act=HUD_TX[nt.dir]||'';icon=HUD_ICON[nt.dir]||'↑';
+  txt=dd<4?act:(dd>250?HUD_TX.straight(hudRound(dd)):HUD_TX.turn(hudRound(dd),act));
+  if(dd>250)icon='\u2191';}
+ else{icon='⚑';txt=HUD_TX.goal(hudRound(Math.max(0,tour.total-arc)));}
+ hudTurnIcon.textContent=icon;hudTurnText.textContent=txt;hudTurn.style.display='flex';
+ var a=tourPoint(Math.max(0,arc-12)).pos,b=tourPoint(Math.min(tour.total,arc+12)).pos;
+ var hx=b.x-a.x,hz=b.z-a.z,hl=Math.hypot(hx,hz);
+ if(hl>0.5){tour.hudH=[hx/hl,hz/hl];}
+ var h=tour.hudH||[0,-1];
+ hudDrawMap(tourPoint(arc).pos,h[0],h[1]);hudMap.style.display='block';}
 var hemi=new THREE.HemisphereLight(0xbdd0ee,0x2c3448,1.05);scene.add(hemi);
 var sun=new THREE.DirectionalLight(0xffc9a0,0.55);sun.position.set(-800,900,600);scene.add(sun);
 var skyUni={top:{value:new THREE.Color(0x101a33)},mid:{value:new THREE.Color(0x27355c)},low:{value:new THREE.Color(0x4c4258)}};
@@ -2331,6 +2440,8 @@ function buildingAt(x,z){var m=0;
  if(Math.abs(lz-ODORI_LZ)<ODORI_D/2)for(var ob=0;ob<12;ob++)if(Math.abs(lx-ODORI_BLK[ob][0])<ODORI_BLK[ob][1]/2){m=Math.max(m,2);break;}
  return m;}
 window.__UG_BAT=function(x,z){return [buildingAt(x,z),!!prGrid,!!colGrid];}; // for headless checks
+window.__UG_HUD=function(){return{area:hudArea.style.display==='none'?'':hudArea.textContent,turn:hudTurn.style.display==='none'?'':hudTurnText.textContent,icon:hudTurnIcon.textContent,map:hudMap.style.display!=='none'};};
+window.__UG_CAMX=function(){return{zoomAt:zoomAt,orbitCamPos:orbitCamPos,buildingH:buildingH,resolve:resolveCameraCollision,camera:camera,target:target,orbit:orbit,setDist:function(d){targetDist=d;orbit.dist=d;}};}; // tools/check_camera.js
 function buildingH(x,z){
  if(!colGrid)return 0;
  var gx=Math.floor((x-COL_X0)/COL_CELL),gz=Math.floor((z-COL_Z0)/COL_CELL),m=0;
@@ -2339,7 +2450,7 @@ function buildingH(x,z){
   if(ix>=0&&ix<COL_W&&iz>=0&&iz<COL_H){
    var v=colGrid[iz*COL_W+ix];if(v>m)m=v;}}
  return m;}
-var camColDist=null,camOverrideActive=false;
+var camColDist=null,camOverrideActive=false,camLift=0,userCam=false;
 function resolveCameraCollision(dt){
  if(camOverrideActive){camColDist=null;return;}
  // The tour's opening glide and the walk are choreographed: the walk
@@ -2369,6 +2480,20 @@ function resolveCameraCollision(dt){
  // Arrival framing looks at the facade from the street and the
  // overview rises over the roofs: pull-in would drag the camera
  // into the hotel, so those phases use the roof lift only.
+ // Free operation (no tour): never pull the camera along the sight line.
+ // That snapped the camera in and out every frame while pinching
+ // (2026-12-16 アニキ「近づいたら飛ぶ」). Only lift it smoothly over the
+ // roof under it.
+ if(tour)userCam=false;
+ // Only once the visitor moves the map themselves (pan/pinch/wheel):
+ // the framing left by a finished tour keeps the pull-in.
+ if(!tour&&userCam){camColDist=null;
+  var rhF=buildingH(camera.position.x,camera.position.z),
+      needF=rhF>0?Math.max(0,rhF+4-camera.position.y):0;
+  camLift+=(needF-camLift)*Math.min(1,dt*(needF>camLift?9:2.5));
+  if(camLift>0.01)camera.position.y+=camLift;
+  return;}
+ camLift=0;
  if(tour&&(tour.phase==='arrival'||tour.phase==='overview')){
   var rh0=buildingH(camera.position.x,camera.position.z);
   if(rh0>0&&camera.position.y<rh0+1.2)camera.position.y=rh0+6;
@@ -3008,7 +3133,9 @@ fetch('/sky/city2.json').then(function(r){return r.json();}).then(function(city)
  lampGeo.setAttribute('position',new THREE.Float32BufferAttribute(lampPos,3));
  var lamps=new THREE.Points(lampGeo,new THREE.PointsMaterial({color:0xffc98a,size:3.2,
   transparent:true,opacity:0.85,depthWrite:false,blending:THREE.AdditiveBlending}));
- lamps.renderOrder=4;scene.add(lamps);
+ // Not added (2026-12-16, アニキ「黄色の点々が宙に浮いてる」): square points
+ // floated over the roads and grew into big squares when zoomed in.
+ lamps.renderOrder=4;
  // moving car lights removed 2026-12-16 (アニキ 「いらないぞ」「本番も外して」: lighter, buildings first)
  var NC=0,carPos=new Float32Array(NC*3),carCol=new Float32Array(NC*3);
  for(var ci=0;ci<NC;ci++){
@@ -3033,7 +3160,7 @@ var snowGeo=new THREE.BufferGeometry();
 snowGeo.setAttribute('position',new THREE.BufferAttribute(snowPos,3));
 var snowMat=new THREE.PointsMaterial({color:0xffffff,size:2.2,
  transparent:true,opacity:0.75,depthWrite:false});
-scene.add(new THREE.Points(snowGeo,snowMat));
+var snowPts=new THREE.Points(snowGeo,snowMat);snowPts.userData.pointsOk='falling snow';scene.add(snowPts);
 
 // ---------- station landmarks (readable even in the overview) ----------
 var signTexCache={};
@@ -4760,11 +4887,13 @@ wallText(BLD({cx:90,cz:-842,w:96,d:92,h:42}),'S',32,16,20,3.6,'快活CLUB 札幌
       g.font='800 '+Math.min(rh*0.44,cw/Math.max(3,c[0].length)*1.55)+'px sans-serif';
       g.fillText(c[0],x+cw/2,y+rh/2,cw-10);});});
     if(cols)cols.forEach(function(c){ // vertical column [xShare,wShare,text,bg,fg]
-     var x=c[0]*W,w=c[1]*W;g.fillStyle=c[3];g.fillRect(x,H*0.05,w,H*0.82);
+     // optional c[5],c[6]: top/bottom share, so columns can stack
+     var x=c[0]*W,w=c[1]*W,y0=(c[5]!=null?c[5]:0.05)*H,ch0=((c[6]!=null?c[6]:0.87)*H)-y0;
+     g.fillStyle=c[3];g.fillRect(x,y0,w,ch0);
      g.fillStyle=c[4];g.textAlign='center';g.textBaseline='middle';
-     var ch=c[2].split(''),step=H*0.82/(ch.length+0.6);
+     var ch=c[2].split(''),step=ch0/(ch.length+0.6);
      g.font='800 '+Math.min(w*0.72,step*0.92)+'px sans-serif';
-     ch.forEach(function(t,ti){g.fillText(t,x+w/2,H*0.05+step*(ti+0.8));});});
+     ch.forEach(function(t,ti){g.fillText(t,x+w/2,y0+step*(ti+0.8));});});
    });}
   function winWall(base,accent){return canvasTex(512,512,function(g,W,H){
    g.fillStyle=base;g.fillRect(0,0,W,H);
@@ -8304,7 +8433,7 @@ wallText(BLD({cx:90,cz:-842,w:96,d:92,h:42}),'S',32,16,20,3.6,'快活CLUB 札幌
   var pts=new THREE.Points(geo,new THREE.PointsMaterial({size:size||4.5,
    map:wiPoints.tex,sizeAttenuation:true,vertexColors:true,transparent:true,
    opacity:0.8,blending:THREE.AdditiveBlending,depthWrite:false}));
-  pts.renderOrder=11;pts.frustumCulled=false;
+  pts.renderOrder=11;pts.frustumCulled=false;pts.userData.pointsOk='illumination bulbs on their trees/frames';
   TREE_MESHES.push(pts); // illumination tree glow: hide in cutaway (v154)
   (parent||scene).add(pts);return pts;}
  function wiRnd(seed){var v=Math.sin(seed*127.1)*43758.5453;return v-Math.floor(v);}
@@ -8393,7 +8522,7 @@ wallText(BLD({cx:90,cz:-842,w:96,d:92,h:42}),'S',32,16,20,3.6,'快活CLUB 札幌
    var leds=new THREE.Points(geo,new THREE.PointsMaterial({color:0x7a4dff,size:1.15,
     sizeAttenuation:true,transparent:true,opacity:0.85,
     blending:THREE.AdditiveBlending,depthWrite:false}));
-   leds.renderOrder=8;g.add(leds);
+   leds.renderOrder=8;leds.userData.pointsOk='LEDs wrapped on the ginkgo branches';g.add(leds);
    var glowMat=new THREE.MeshBasicMaterial({color:0xffb84a,transparent:true,opacity:0.30,
     blending:THREE.AdditiveBlending,depthWrite:false});
    for(var lx=-2;lx<=78;lx+=20){[-13,13].forEach(function(lz){
@@ -9477,7 +9606,8 @@ function buildGateScene(sc){
    if(lcdHot)lcdHot.color.setRGB(0.06+0.2*tch,0.16+0.75*tch,0.11+0.3*tch);
    mats.forEach(function(m){m.opacity=m.userData.base*op;m.depthWrite=op>0.98&&m.userData.base>0.5;});}};
 }
-function startTour(dense,dest,meters){
+function startTour(dense,dest,meters,segTags){
+ var dense0=dense;
  // 3D path: underground -> up the exit shaft -> along streets to hotel
  var npS=exitPointOf(dest),np=ugW(npS),path=[];
  // Exit stairs have a run: the arrow (and the camera behind it) climbs
@@ -9509,15 +9639,22 @@ function startTour(dense,dest,meters){
  pre.forEach(function(q){path.push(q);});
  // last point before the climb to the street (the stair foot, or for a
  // hotel at JR Sapporo itself the South Exit door at ground level)
- var lastUnder,ugrX=(UGR&&UGR.exitPath&&!direct)?UGR.exitPath(dense,ugW,DEPTH):null;
+ // Hotels joined to the underground (DIRECT_DEST, "外に出ずに着く"): the
+ // walk ends in the passage at the hotel's node. It used to climb a
+ // stair that does not exist there, straight up through the ceiling,
+ // and walk the street (owner 2026-12-17: 「宙に浮いて地上に上がるな」).
+ var dDirect=!direct&&!!DIRECT_DEST[dest.id];
+ var lastUnder,ugrX=(UGR&&UGR.exitPath&&!direct&&!dDirect)?UGR.exitPath(dense,ugW,DEPTH):null;
  if(direct)lastUnder=pre.length-1;
+ else if(dDirect){dense.forEach(function(p){var w=ugW(p);path.push(new THREE.Vector3(w[0],DEPTH+0.3,w[1]));});
+  lastUnder=path.length-1;}
  else if(ugrX){ugrX.under.forEach(function(q){path.push(new THREE.Vector3(q[0],q[1],q[2]));});lastUnder=path.length-1;}
  else{
  dense.slice(0,-1).forEach(function(p){var w=ugW(p);path.push(new THREE.Vector3(w[0],DEPTH+0.3,w[1]));});
  path.push(new THREE.Vector3(stairBottom[0],DEPTH+0.3,stairBottom[1]));
  lastUnder=path.length-1;}
  if(ugrX)ugrX.top.forEach(function(q){path.push(new THREE.Vector3(q[0],q[1],q[2]));});
- else if(!direct)path.push(new THREE.Vector3(np[0],0.3,np[1]));
+ else if(!direct&&!dDirect)path.push(new THREE.Vector3(np[0],0.3,np[1]));
  // Stop in front of the entrance, never inside the hotel: the
  // arrow ends on the street side of the building, facade in view.
  // The street side is the nearest road, so the final approach
@@ -9529,7 +9666,7 @@ function startTour(dense,dest,meters){
   eDz=nrp.point[1]-dest.pos[1];eLn=Math.hypot(eDx,eDz)||1;
   eDist=Math.min(36,nrp.dist);}
  var entrance=dest.entrance||[dest.pos[0]+eDx/eLn*eDist,dest.pos[1]+eDz/eLn*eDist];
- if(direct){ // station hotel: the walk ends in the south hall, at the
+ if(direct||dDirect){ // station hotel: the walk ends in the south hall, at the
   // hotel side; no underground node / surface leg (v146 black void)
   entrance=[path[path.length-1].x,path[path.length-1].z];
  }else{
@@ -9548,7 +9685,7 @@ function startTour(dense,dest,meters){
   for(var cbj=1;cbj<=cbN;cbj++)camBase.push(path[cbi-1].clone().lerp(path[cbi],cbj/cbN));}
  var camPath=chaikin(camBase,2),cpl=pathLens(camPath);
  var endTarget=new THREE.Vector3((np[0]+dest.pos[0])/2,0,(np[1]+dest.pos[1])/2);
- var exitArc=direct?underLen:underLen+path[lastUnder].distanceTo(path[lastUnder+1]); // stair bottom -> street
+ var exitArc=(direct||dDirect)?underLen:underLen+path[lastUnder].distanceTo(path[lastUnder+1]); // stair bottom -> street
  if(ugrX){exitArc=underLen;for(var xk=1;xk<=ugrX.nClimb;xk++)exitArc+=path[lastUnder+xk].distanceTo(path[lastUnder+xk-1]);}
  // Final overview framing: fit departure -> underground -> exit -> hotel.
  var ovAz=AZ0,ovPol=0.94,minX=1e9,maxX=-1e9,minZ=1e9,maxZ=-1e9;
@@ -9612,7 +9749,7 @@ function startTour(dense,dest,meters){
     turns.push({arc:lens[ci],dir:tDir});}}
  if(escArc){turns.push({arc:Math.max(6,escArc[0]-15),dir:'left'}); // out of the West Gates, turn left south
   turns.push({arc:escArc[0],dir:'down'});}
- if(!direct)turns.push({arc:underLen,dir:'up'}); // exit stairs
+ if(!direct&&!dDirect)turns.push({arc:underLen,dir:'up'}); // exit stairs
  if(ugrStair&&!direct&&path.length>lastUnder+2){ // trial: which way to turn at the top of the exit stairs
   var tqi=lastUnder+(ugrX?ugrX.nClimb:1),tq=path[tqi],tn2=null;
   for(var tk=tqi+1;tk<path.length;tk++)if(Math.hypot(path[tk].x-tq.x,path[tk].z-tq.z)>15){tn2=path[tk];break;} // skip the short hop to the road centre line
@@ -9692,6 +9829,7 @@ function startTour(dense,dest,meters){
   midTarget:endTarget,endPol:1.35,endDist:135};
  targetDist=orbit.dist;vel.az=vel.pol=0;
  if(UGR&&UGR.tourInit)UGR.tourInit(tour,ugW,DEPTH);
+ if(segTags)tour.areaKeys=tourAreaKeys(path,lastUnder,dense0,segTags);
  if(qp.get('tourT')){tour.t=tour.dur*Math.max(0,Math.min(1,parseFloat(qp.get('tourT'))));tour.freeze=true;}
  setReveal(0,0);}
 function pointOn(path,lens,total,arc){
@@ -9805,53 +9943,9 @@ function ugDotHide(scene,cam,on,head){
  var p=cam.position;
  ugDotHide._dots.forEach(function(e){var q=e.q,near=Math.hypot(q.x-p.x,q.z-p.z)<18||(head&&Math.hypot(q.x-head.x,q.z-head.z)<25);
   if(near&&e.m.visible){e.m.visible=false;e.h=true;}else if(!near&&e.h){e.m.visible=true;e.h=false;}});}
-// Live page exit: the camera waits at eye level below the stairs, then
-// rises out to the oblique street view and went up through the passage
-// ceiling, the stair-shaft cover, light bars and hanging signs
-// (2026-12-16, Odori -> Richmond, アニキ). Hide each overhead part of the
-// passage just before the camera's own move would pass through it, and
-// keep it hidden until the climb is over.
-// Live page: the walk up the exit stairs went through flat ceilings that
-// hang over the stairs (passage ceilings, gate-hall ceilings, light
-// panels). Cut an opening in every such part above the stairs, once per
-// tour, on its own copy of the geometry (2026-12-16).
-function ugStairHoles(scene,tour){
- if(!tour||tour._holes)return;tour._holes=true;
- var P=tour.path,L=tour.lens,a0=tour.underLen-3,a1=tour.exitArc+3,seg=[];
- for(var i=1;i<P.length;i++){if(L[i]<a0||L[i-1]>a1)continue;seg.push([P[i-1],P[i]]);}
- if(!seg.length)return;
- function under(x,z){ // lateral distance to the stairs and the walk height there
-  var best=1e9,by=0;seg.forEach(function(sg){var a=sg[0],b=sg[1],dx=b.x-a.x,dz=b.z-a.z,l2=dx*dx+dz*dz||1;
-   var t=Math.max(0,Math.min(1,((x-a.x)*dx+(z-a.z)*dz)/l2)),d=Math.hypot(a.x+dx*t-x,a.z+dz*t-z);
-   if(d<best){best=d;by=a.y+(b.y-a.y)*t;}});return[best,by];}
- var box=new THREE.Box3(),sb=new THREE.Box3();seg.forEach(function(sg){sb.expandByPoint(sg[0]);sb.expandByPoint(sg[1]);});
- sb.expandByScalar(4);sb.max.y=3.2;
- scene.updateMatrixWorld(true);var todo=[];
- scene.traverse(function(m){if(!m.isMesh||m.isInstancedMesh||!m.geometry||!m.geometry.attributes.position||m.userData.ugShaft)return;
-  if(!m.geometry.boundingBox)m.geometry.computeBoundingBox();
-  box.copy(m.geometry.boundingBox).applyMatrix4(m.matrixWorld);
-  if(box.isEmpty()||box.min.y<DEPTH+1.5||box.max.y>3||!box.intersectsBox(sb))return;todo.push(m);});
- todo.forEach(function(m){
-  var g=m.geometry.index?m.geometry.toNonIndexed():m.geometry,pos=g.attributes.position,uv=g.attributes.uv;
-  var mw=m.matrixWorld,v=[new THREE.Vector3(),new THREE.Vector3(),new THREE.Vector3()],out=[],ouv=[],cut=false;
-  function emit(a,b,c,ua,ub,uc,depth){ // world points a,b,c; local copies kept beside
-   var cx=(a.w.x+b.w.x+c.w.x)/3,cy=(a.w.y+b.w.y+c.w.y)/3,cz=(a.w.z+b.w.z+c.w.z)/3;
-   var big=Math.max(a.w.distanceTo(b.w),b.w.distanceTo(c.w),c.w.distanceTo(a.w));
-   var near=under(cx,cz);
-   if(big>1.6&&depth<9&&near[0]<big+3){ // split the longest edge
-    var e=[[a,b,c],[b,c,a],[c,a,b]].sort(function(p,q){return q[0].w.distanceTo(q[1].w)-p[0].w.distanceTo(p[1].w);})[0];
-    var mid={l:e[0].l.clone().lerp(e[1].l,0.5),w:e[0].w.clone().lerp(e[1].w,0.5),u:e[0].u&&e[1].u?e[0].u.clone().lerp(e[1].u,0.5):null};
-    emit(e[0],mid,e[2],null,null,null,depth+1);emit(mid,e[1],e[2],null,null,null,depth+1);return;}
-   if(near[0]<2.4&&cy>near[1]+0.5&&cy<near[1]+5){cut=true;return;}
-   [a,b,c].forEach(function(p){out.push(p.l.x,p.l.y,p.l.z);if(uv)ouv.push(p.u?p.u.x:0,p.u?p.u.y:0);});}
-  for(var k=0;k+2<pos.count;k+=3){var q=[];
-   for(var j=0;j<3;j++){var l=new THREE.Vector3().fromBufferAttribute(pos,k+j);
-    q.push({l:l,w:l.clone().applyMatrix4(mw),u:uv?new THREE.Vector2().fromBufferAttribute(uv,k+j):null});}
-   emit(q[0],q[1],q[2],null,null,null,0);}
-  if(!cut)return;
-  var ng=new THREE.BufferGeometry();ng.setAttribute('position',new THREE.Float32BufferAttribute(out,3));
-  if(uv)ng.setAttribute('uv',new THREE.Float32BufferAttribute(ouv,2));ng.computeVertexNormals();
-  m.geometry=ng;});}
+// Live page exit: the camera climbs the exit stairs behind the arrow
+// (stairCam) and rises to the street view only once it is out, so no
+// opening is cut in any ceiling (owner 2026-12-17: 天井の穴はなくす).
 // Both pages: the walking camera brushed pillars, gate machines, gate
 // panels and door frames (inside the 0.35 m near plane, so they were cut
 // open on screen; 2026-12-16 check of all routes). A small part the
@@ -9990,6 +10084,10 @@ function ugSightHide(scene,cam,on,gen,head){ // walk camera: hide what stands be
     for(var o=m;o;o=o.parent)if(o===pulse)return;S._all.push(m);});}
   S._all.forEach(function(m){if(!m.parent||!m.geometry||!m.geometry.attributes.position)return;
    var I=info(m);if(I.b.isEmpty()||!I.b.intersectsBox(near))return;
+   // a passage ceiling or stair cover goes only once the arrow climbs:
+   // hidden while the walk is still level, the top third of the screen
+   // went black (tour shots 2026-12-17)
+   if((m.userData.ugCeil||m.userData.ugShaft)&&tour&&tour.phase==='follow'&&head.y<DEPTH+1.5)return;
    var c={m:m,I:I,b:I.b,h:S._hid.indexOf(m)>=0,clr:0,s:0,t:null};
    if(I.long){if(!I.t){I.t=triOf(m);I.mid=I.t.map(function(T){return T.getMidpoint(new THREE.Vector3());});}
     var wb=new THREE.Box3();c.t=[];for(var q=0;q<I.t.length;q++)if(I.mid[q].distanceTo(head)<60){var T=I.t[q];c.t.push(T);wb.expandByPoint(T.a).expandByPoint(T.b).expandByPoint(T.c);}
@@ -12069,6 +12167,30 @@ function buildCorridor(dense,segTags){
   side:THREE.DoubleSide}),0.7);
  var personMat=cMat(new THREE.MeshBasicMaterial({map:PERSON_TEX,transparent:true,
   depthWrite:false,side:THREE.DoubleSide}),0.5);
+ // Exit-stair ceiling profile (owner 2026-12-17): over the last stretch
+ // the ceiling rises with the stairs instead of staying flat at ceilY,
+ // so the arrow and the camera climb under it and never through it.
+ // Flat until 22 m before the exit, then up to 2.2 m at the top; the
+ // eye (tread + 1.4 m) stays below it the whole climb.
+ var endDist=[];for(var ei2=origN-1,acc2=0;ei2>=0;ei2--){
+  if(ei2<origN-1)acc2+=Math.hypot(pts[ei2+1][0]-pts[ei2][0],pts[ei2+1][1]-pts[ei2][1]);
+  endDist[ei2]=acc2;}
+ function riseYd(d){return ceilY+(2.2-ceilY)*Math.max(0,Math.min(1,(22-d)/22));}
+ function riseY(i){return riseYd(endDist[i]===undefined?99:endDist[i]);}
+ // corridor points truncated 4 m before the exit, with the cut point
+ // interpolated: the rising ceiling / shaft cover must not extend over
+ // the street at the top of the stairs, where the eye-level camera
+ // walks out under its edge (check_camera ceiling, 2026-12-17)
+ function truncEnd(idxs){
+  var out={pts:[],hw:[],d:[]};
+  for(var q=0;q<idxs.length;q++){var i=idxs[q],d=endDist[i];
+   if(d>=4){out.pts.push(pts[i]);out.hw.push(halfW[i]);out.d.push(d);continue;}
+   if(q>0){var pi=idxs[q-1],pd=endDist[pi],f=pd>d?(pd-4)/(pd-d):0;
+    out.pts.push([pts[pi][0]+(pts[i][0]-pts[pi][0])*f,
+                  pts[pi][1]+(pts[i][1]-pts[pi][1])*f]);
+    out.hw.push(halfW[pi]+(halfW[i]-halfW[pi])*f);out.d.push(4);}
+   break;}
+  return out;}
  runs.forEach(function(run){
   var m=styleMats(run.tag),idx=run.idx;
   if(idx.length<2)return;
@@ -12085,10 +12207,34 @@ function buildCorridor(dense,segTags){
    if(i===shaftB&&cPieces[cPieces.length-1].length&&cPieces[cPieces.length-1][cPieces[cPieces.length-1].length-1]===shaftA)cPieces.push([]);
    cPieces[cPieces.length-1].push(i);});
   cPieces=cPieces.filter(function(c){return c.length>1;});
+  // the stretch under the stair cover gets a ceiling of its own, rising
+  // with the stairs (riseY): a flat one here is what the arrow and the
+  // camera climbed through (owner 2026-12-17). Left out entirely, the
+  // walk up to the stairs showed a black hole overhead (tour shots).
+  if(shaftA<1e9){var tailC=idx.filter(function(i){return i>=shaftA&&i<=shaftB;});
+   if(tailC.length>1){tailC.tail=true;cPieces.push(tailC);}}
   cPieces.forEach(function(ci){
-   var ceil=offsetRibbon(ci.map(function(i){return pts[i];}),0,ci.map(function(i){return halfW[i]*2+1.6;}),
+   var ceil;
+   if(ci.tail){var tc=truncEnd(ci);
+    ceil=offsetRibbon(tc.pts,0,tc.hw.map(function(w){return w*2+1.6;}),
+     tc.d.map(function(d){return riseYd(d);}),m.ceil,0.45);}
+   else ceil=offsetRibbon(ci.map(function(i){return pts[i];}),0,ci.map(function(i){return halfW[i]*2+1.6;}),
     ci.map(function(i){return ceilYs[i];}),m.ceil,0.45);
-   ceil.renderOrder=8;ceil.userData.ugCeil=true;grp.add(ceil);}); // the walk camera may hide the part it climbs through
+   ceil.renderOrder=8;ceil.userData.ugCeil=true;grp.add(ceil);});
+  // corners: the ceiling ribbon leaves a wedge open on the outside of a
+  // sharp bend, a black hole overhead while walking round it (tour shots
+  // 2026-12-17). A round patch at the ceiling height closes it.
+  idx.forEach(function(i,k){if(k===0||k===idx.length-1)return;
+   var a=pts[idx[k-1]],b=pts[i],c=pts[idx[k+1]];
+   var ux=b[0]-a[0],uz=b[1]-a[1],vx=c[0]-b[0],vz=c[1]-b[1],lu=Math.hypot(ux,uz),lv=Math.hypot(vx,vz);
+   var nearEnd=shaftA<1e9&&i>=shaftA-2&&i<=shaftB;
+   // no flat patch over the exit stairs: the climbing camera would go
+   // through it; the rising tail ceiling closes the wedge there
+   if(nearEnd)return;
+   if(!lu||!lv||(ux*vx+uz*vz)/(lu*lv)>0.985)return;
+   var patch=new THREE.Mesh(new THREE.CircleGeometry(halfW[i]+1.5,20),m.ceil);
+   patch.rotation.x=Math.PI/2;patch.position.set(b[0],ceilYs[i]-0.01,b[1]);
+   patch.renderOrder=8;patch.userData.ugCeil=true;grp.add(patch);});
   // tactile paving line down one side of the passage
   var tacOffs=m.st.chikaho?[-5.1,5.1]:(m.st.pole?[-3.4,3.4]:null);
   (tacOffs||[null]).forEach(function(to){
@@ -12116,6 +12262,7 @@ function buildCorridor(dense,segTags){
    flush();});
   // twin ceiling light strips, following the width
   (m.st.chikaho?[]:[-0.42,0.42]).forEach(function(f){cPieces.forEach(function(ci){
+   if(ci.tail)return; // no flat light strips over the exit stairs
    var strip=offsetRibbon(ci.map(function(i){return pts[i];}),ci.map(function(i){return halfW[i]*f;}),0.9,
     ci.map(function(i){return ceilYs[i]-0.07;}),lightMat);
    strip.renderOrder=9;grp.add(strip);});});
@@ -12198,15 +12345,42 @@ function buildCorridor(dense,segTags){
  (function(){
   var n=origN;if(n<3||(UGR&&UGR.exitPlan))return;
   var m2=styleMats(tags[n-1]);
-  var tail=pts.slice(Math.max(0,n-3),n);
+  // one flat point before the rise: the stair opening cut in the ceiling
+  // starts a few metres before the stairs, and without this the gap showed
+  // the black sky-less void overhead on the walk up (tour shots 2026-12-17)
+  var tailIdx=[];for(var ti=Math.max(0,n-4);ti<n;ti++)tailIdx.push(ti);
+  var tc2=truncEnd(tailIdx),tail=tc2.pts;
   var hw2=halfW[n-1];
   var cover=offsetRibbon(tail,0,hw2*2+2.4,
-   tail.map(function(q,i){return ceilY+(2.2-ceilY)*(i/(tail.length-1));}),m2.ceil,0.45);
+   tc2.d.map(function(d){return riseYd(d);}),m2.ceil,0.45);
   cover.renderOrder=8;cover.userData.ugShaft=true;grp.add(cover);
   [-1,1].forEach(function(sd){
    var w=wallRibbon(tail,sd*(hw2+0.3),DEPTH,
-    tail.map(function(q,i){return ceilY+(2.2-ceilY)*(i/(tail.length-1));}),m2.wall);
+    tc2.d.map(function(d){return riseYd(d);}),m2.wall);
    w.renderOrder=8;w.userData.ugShaft=true;grp.add(w);});
+  // the exit stairs themselves: treads the arrow and camera climb,
+  // foot 12 m before the exit (run = 1.5x depth, as startTour's path),
+  // top at street level. Without drawn steps the climb read as floating
+  // up through the ceiling (owner 2026-12-17).
+  var ex=pts[n-1],pv=pts[n-2],dx=ex[0]-pv[0],dz=ex[1]-pv[1],dl=Math.hypot(dx,dz)||1;
+  dx/=dl;dz/=dl;
+  var run=-DEPTH*1.5,foot=[ex[0]-dx*run,ex[1]-dz*run];
+  var sw=Math.min(4.6,hw2*2-1),ang=Math.atan2(dx,dz);
+  var treadM=cMat(new THREE.MeshBasicMaterial({color:0xcfc9bc,depthWrite:false}),0.95);
+  var railM=cMat(new THREE.MeshBasicMaterial({color:0x8e8c88,depthWrite:false}),0.95);
+  var NS=40;
+  for(var k=0;k<NS;k++){
+   var f=(k+0.5)/NS,top=DEPTH+(k+1)/NS*(-DEPTH);
+   var st=new THREE.Mesh(new THREE.BoxGeometry(sw,0.2,run/NS+0.06),treadM);
+   st.position.set(foot[0]+dx*run*f,top-0.1,foot[1]+dz*run*f);
+   st.rotation.y=ang;st.renderOrder=9;st.userData.ugStair=true;grp.add(st);}
+  [-1,1].forEach(function(sd){
+   var rail=new THREE.Mesh(new THREE.BoxGeometry(0.08,0.08,Math.hypot(run,-DEPTH)+0.4),railM);
+   rail.position.set(foot[0]+dx*run/2-dz*sd*(sw/2-0.15),DEPTH/2+0.95,
+    foot[1]+dz*run/2+dx*sd*(sw/2-0.15));
+   rail.rotation.order='YXZ';rail.rotation.y=ang;
+   rail.rotation.x=-Math.atan2(-DEPTH,run);
+   rail.renderOrder=9;rail.userData.ugStair=true;grp.add(rail);});
  })();
  (function(){ // lit end cap far past the exit: passage continues, no black hole
   var a=pts[pts.length-2],b=pts[pts.length-1];
@@ -12698,7 +12872,7 @@ function drawRoute(startKey,dest){
  pulse=makeArrow();
  pulse.renderOrder=11;routeGroup.add(pulse);
  routeActive=true;
- r.dense=dense;
+ r.dense=dense;r.segTags=segTags;
  return r;
 }
 
@@ -12968,7 +13142,7 @@ function clampOrbit(){
 // finger 1:1 instead of lagging behind it.
 function metresPerPixel(){
  return 2*orbit.dist*Math.tan(camera.fov*Math.PI/360)/Math.max(1,innerHeight);}
-function panBy(dx,dy){var s=metresPerPixel(),sa=Math.sin(orbit.az),ca=Math.cos(orbit.az);
+function panBy(dx,dy){userCam=true;var s=metresPerPixel(),sa=Math.sin(orbit.az),ca=Math.cos(orbit.az);
  // screen-right on the ground is (ca,-sa); screen-down is toward the camera
  var fx=sa,fz=ca; // horizontal direction from target to camera
  target.x-=dx*s*ca;target.z+=dx*s*sa;
@@ -12979,19 +13153,41 @@ function panBy(dx,dy){var s=metresPerPixel(),sa=Math.sin(orbit.az),ca=Math.cos(o
 // Zoom around a screen point: the ground under the fingers stays
 // under the fingers, and pinching back out returns to the exact
 // same framing (no one-way drift toward the hotel).
-function zoomAt(factor,sx,sy){
+function zoomAt(factor,sx,sy){userCam=true;
  var oldDist=targetDist;
  var newDist=Math.max(55,Math.min(2100,oldDist*factor));
  if(newDist===oldDist)return;
- var s=metresPerPixel(),sa=Math.sin(orbit.az),ca=Math.cos(orbit.az);
- var ox=(sx-innerWidth/2)*s, oy=(sy-innerHeight/2)*s/Math.max(0.35,Math.sin(orbit.pol));
- var gx=target.x+ox*ca+oy*sa, gz=target.z-ox*sa+oy*ca; // ground point under fingers
- var k=newDist/oldDist;
+ // Ground point under the fingers: a real ray to the ground. The old
+ // flat-screen estimate put fingers near the top of a low view hundreds
+ // of metres away, and the map flew there in one pinch (2026-12-16).
+ var g=zoomGroundPoint(sx,sy),gx=g[0],gz=g[1];
+ var k=newDist/oldDist,ot={x:target.x,z:target.z},od=orbit.dist;
  target.x=gx-(gx-target.x)*k;
  target.z=gz-(gz-target.z)*k;
  targetDist=newDist;
  orbit.dist=newDist; // 1:1 with the fingers, no smoothing lag
- clampOrbit();}
+ clampOrbit();
+ // Zooming in stops at the roofs instead of putting the camera inside
+ // a building (it then jumped up out of it).
+ if(factor<1&&!SURVEY){var cp=orbitCamPos();
+  var rh=buildingH(cp[0],cp[2]);
+  if(rh>0&&cp[1]<rh+4){target.x=ot.x;target.z=ot.z;targetDist=oldDist;orbit.dist=od;clampOrbit();}}}
+function orbitCamPos(){var sp=Math.sin(orbit.pol);
+ return [target.x+orbit.dist*sp*Math.sin(orbit.az),target.y+orbit.dist*Math.cos(orbit.pol),
+  target.z+orbit.dist*sp*Math.cos(orbit.az)];}
+var zoomRay=null;
+function zoomGroundPoint(sx,sy){
+ var cp=orbitCamPos();
+ camera.position.set(cp[0],cp[1],cp[2]);camera.lookAt(target.x,target.y,target.z);
+ camera.updateMatrixWorld();
+ if(!zoomRay)zoomRay=new THREE.Raycaster();
+ zoomRay.setFromCamera(new THREE.Vector2(sx/innerWidth*2-1,-(sy/innerHeight)*2+1),camera);
+ var o=zoomRay.ray.origin,d=zoomRay.ray.direction,cap=1.5*orbit.dist;
+ var t=d.y<-0.02?-o.y/d.y:1e9,gx=o.x+d.x*t,gz=o.z+d.z*t;
+ var vx=gx-target.x,vz=gz-target.z,len=Math.hypot(vx,vz);
+ if(!(len<=cap)){var f=cap/Math.max(len,1e-6);if(!isFinite(len)){vx=d.x;vz=d.z;f=cap/Math.max(Math.hypot(vx,vz),1e-6);}
+  gx=target.x+vx*f;gz=target.z+vz*f;}
+ return [gx,gz];}
 var el=renderer.domElement;
 // The canvas itself must refuse browser gestures: with the default
 // touch-action the phone browser steals pinch/drag for page zoom
@@ -13116,6 +13312,7 @@ window.__UG_STATE=function(){return{
 // judder at the escalator mouth and foot)
 window.__UG_TOUR=function(){if(!tour)return null;return{
  phase:tour.phase,arc:tour.arc,esc:tour.esc,underLen:tour.underLen,
+ exitArc:tour.exitArc,gateArcs:tour.gateArcs,gateS:tour.gateS,
  total:tour.total,dur:tour.dur,t:tour.t,ph:tour.ph,turns:tour.turns,
  warpRatio:tour.warpRatio,warp:tour.warp,arc0:tour.arc0,fov:camera.fov,
  cam:[camera.position.x,camera.position.y,camera.position.z],
@@ -13418,7 +13615,7 @@ function showRoute(){
  el2.textContent=(CFG.destNames||{})[curDest.id]||curDest.id;
  el2.style.opacity=animateTour?'0':'1';
  labelLayer.appendChild(el2);destLabel.el=el2;labels.push(destLabel);
- if(animateTour){destLabel.hidden=true;startTour(r.dense,curDest,r.meters);}
+ if(animateTour){destLabel.hidden=true;startTour(r.dense,curDest,r.meters,r.segTags);}
  else setReveal(1);
 }
 // buildings are fully automatic (no manual show/ghost/hide mode)
@@ -13609,6 +13806,8 @@ if(resetBtn)resetBtn.addEventListener('click',function(){
  function areaOf(id){for(var i=0;i<AREAS.length;i++)if(AREAS[i].id===id)return AREAS[i];}
  function posOf(a){return ugW(a.p||N[a.n]);}
  function flyTo(a){var p=posOf(a);
+  // picking a place closes the menu, so the map (and the pin) is visible
+  setOpen(false);
   if(tour)finishTour();setPanelOpen(false);vel.az=vel.pol=vel.x=vel.z=0;
   focusAnim={t:0,dur:1.1,fromTarget:target.clone(),fromAz:orbit.az,fromPol:orbit.pol,fromDist:orbit.dist,
    endTarget:new THREE.Vector3(p[0],0,p[1]),endAz:orbit.az,endPol:0.95,endDist:innerWidth<600?440:400};}
@@ -13624,13 +13823,13 @@ if(resetBtn)resetBtn.addEventListener('click',function(){
    el.style.pointerEvents='auto';el.style.cursor='pointer';
    el.addEventListener('click',function(){flyTo(a);});
    html+='<div class="fa"><button data-area="'+a.id+'">'+(L3(a.ja,a.zh))+' ›</button>';
-   rows.forEach(function(r){html+='<div class="fi">'+r[1]+(r[2]?'<span>'+r[2]+'</span>':'')+'</div>';});
+   rows.forEach(function(r){html+='<div class="fi" data-area="'+a.id+'" style="cursor:pointer">'+r[1]+(r[2]?'<span>'+r[2]+'</span>':'')+'</div>';});
    html+='</div>';});
   if(K.foot)html+='<div class="ffoot">'+K.foot+'</div>';
   box.querySelector('.flist').innerHTML=html;
   box.querySelector('.fsrc').innerHTML=T('出典（公式）：','資料來源（官方）：')+K.src.map(function(s){
    return '<a href="'+s[1]+'" target="_blank" rel="noopener">'+s[0]+'</a>';}).join('・');
-  Array.prototype.forEach.call(box.querySelectorAll('.fa button'),function(b){
+  Array.prototype.forEach.call(box.querySelectorAll('.fa button,.fi'),function(b){
    b.addEventListener('click',function(){flyTo(areaOf(b.dataset.area));});});}
  Array.prototype.forEach.call(seg.querySelectorAll('button'),function(b){
   b.addEventListener('click',function(){show(b.dataset.kind);});});
@@ -13684,6 +13883,7 @@ function animate(){
  startMarker.visible=!(tour&&(tour.phase==='approach'||tour.phase==='follow'||tour.phase==='exit'));
  startRing.scale.set(pulseS,1,pulseS);
  startRing.material.opacity=0.65+Math.sin(t*3.2)*0.25;
+ updateTourHud();
  var camOverride=null;
  tourFadeOp=0;
  if(tour){
@@ -13778,6 +13978,27 @@ function animate(){
    pos.y=Math.max(0,head.pos.y)+(height||38);
    var look=head.pos.clone();look.y=Math.max(0,head.pos.y)+2;
    return{pos:pos,look:look};}
+  // Exit stairs (owner 2026-12-17, v199 still broke through the ceiling):
+  // the camera climbs the stairs behind the arrow at eye level, closing
+  // from 16 m to 7 m behind it, and only rises to the oblique street
+  // view once the camera itself is out on the street (7 m past the top
+  // of the stairs). The old blend to the oblique view started while the
+  // camera was still under the passage, so it rose through the ceiling
+  // and the stair-shaft cover. No opening is cut in any ceiling.
+  function stairCam(arc){
+   var climb=Math.max(1,tour.exitArc-tour.underLen);
+   var back=arc<=tour.underLen?16:Math.max(7,16-9*Math.min(1,(arc-tour.underLen)/climb));
+   var eye=behindArrowCam(arc,back,arc<=tour.exitArc?0.55:1.1); // look at the treads, not up into the dark
+   if(arc<=tour.exitArc+7)return eye;
+   var f=smooth01((arc-tour.exitArc-7)/40),obl=obliqueCam(arc,52,30);
+   // rise first, then pull back: a straight blend dragged the camera
+   // back over the stair-shaft cover while still below its top edge
+   var fxz=smooth01((f-0.3)/0.7),fy=smooth01(f/0.55);
+   return{pos:new THREE.Vector3(
+     eye.pos.x+(obl.pos.x-eye.pos.x)*fxz,
+     eye.pos.y+(obl.pos.y-eye.pos.y)*fy,
+     eye.pos.z+(obl.pos.z-eye.pos.z)*fxz),
+    look:eye.look.clone().lerp(obl.look,f)};}
   function arrivalCamPos(){
    // Oblique view from in front of the entrance, on the street side:
    // grounded facade reads whole, camera never inside a neighbour.
@@ -13804,7 +14025,7 @@ function animate(){
    var skipArc=tour.skip.fromArc+(tour.total-tour.skip.fromArc)*sf;
    placeArrow(skipArc);
    corridorTarget=skipArc<tour.underLen?1:0;
-   var walkCam=skipArc<tour.exitArc?behindArrowCam(skipArc):obliqueCam(skipArc,60,38);
+   var walkCam=stairCam(skipArc);
    // blend in from wherever the camera actually was: no jump
    var blendIn=smooth01(sfRaw/0.18);
    walkCam.pos=tour.skip.fromCam.clone().lerp(walkCam.pos,blendIn);
@@ -13907,13 +14128,14 @@ function animate(){
     // distance where the sign and machines read without wall-filling.
     applyCam(st.target,smoothAz(st.az,tnF?2.0-0.55*Math.min(1,tnF.op):2.0),1.565,
      26+3*Math.sin(Math.PI*ff));
-    // eye camera on the route itself, 18 m behind the arrow, on long
+    // eye camera on the route itself, 8 m behind the arrow (18 m until
+    // 2026-12-17: closer reads as walking it yourself), on long
     // underground walks: the orbit camera pulled sideways through
     // walls, ceilings and hanging signs at bends (screen check
     // #9-11/#13/#15-20). Short walks (Susukino exit 5) and the JR
     // ground-floor start keep the orbit camera: 18 m behind would
     // clamp to the gate lane and fill the screen with the route band.
-    if(tour.underLen>120&&arc>30)camOverride=behindArrowCam(arc,tour.esc?8:18);
+    if(tour.underLen>120&&arc>30)camOverride=behindArrowCam(arc,8);
     // JR ground-floor start (south hall): eye camera on the centre line,
     // the 26 m orbit camera clipped pillars and the glass wall
     if(tour.gate&&tour.gate.style==='jr'&&!tour.esc&&arc<tour.exitArc)
@@ -13965,16 +14187,18 @@ function animate(){
     placeArrow(exitHeadArc);updateTurnArrow(exitHeadArc);
     if(bigExitLabel)bigExitLabel.fade=Math.max(
      bigExitLabel.fade,smooth01(xf/0.25));
-    corridorTarget=1-0.85*smooth01((xe-0.78)/0.22);
+    corridorTarget=1; // passage stays solid until the camera is out
     if(pulse)pulse.visible=xe>0.85;
     tour.fov=58-6*xe;
-    // climb the stairs at eye level, easing up to the oblique
-    // above-ground view as the arrow reaches the street
-    var eyeCam=behindArrowCam(exitHeadArc,(tour.gate&&tour.gate.style==='jr')?9:16);
-    var oblCam=obliqueCam(exitHeadArc,52,30);
-    var oblF=smooth01((xe-0.74)/0.26);
-    camOverride={pos:eyeCam.pos.clone().lerp(oblCam.pos,oblF),
-     look:eyeCam.look.clone().lerp(oblCam.look,oblF)};
+    // climb the stairs at eye level behind the arrow; the rise to the
+    // oblique street view happens in stairCam, after the camera itself
+    // is out on the street (never up through the ceiling)
+    camOverride=stairCam(exitHeadArc);
+    // walk ends underground (hotel joined to the passage): no climb, so
+    // the camera stays in the passage and the view fades to the hotel
+    // instead of floating up through the ceiling (owner 2026-12-17)
+    if(tour.exitArc-tour.underLen<1){camOverride=behindArrowCam(tour.underLen,8);
+     tourFadeOp=smooth01((xf-0.55)/0.4);if(pulse)pulse.visible=false;corridorTarget=1;}
     if(UGR&&UGR.exitCam&&tour.ugrExit){var uxc=UGR.exitCam(tour,exitHeadArc,xe,tourPoint);
      if(uxc){camOverride=uxc.cam;corridorTarget=uxc.corr;if(pulse)pulse.visible=false;tour.fov=uxc.fov;}}
    }else if(tf<SURF_END){tour.phase='surface';
@@ -13985,8 +14209,11 @@ function animate(){
     // exit sign stays up on the street: look back and it is still there
     if(bigExitLabel)bigExitLabel.fade=0.95;
     tour.fov=52;if(pulse)pulse.visible=true;
-    corridorTarget=0.15*(1-smooth01((surfArc-tour.exitArc)/20));
-    camOverride=obliqueCam(surfArc,52,30);
+    // fade the passage only once the camera itself is out on the street
+    corridorTarget=Math.max(0.15*(1-smooth01((surfArc-tour.exitArc)/20)),
+     1-0.85*smooth01((surfArc-tour.exitArc-7)/35));
+    camOverride=stairCam(surfArc);
+    if(tour.exitArc-tour.underLen<1)tourFadeOp=1-smooth01(wf/0.6);
     if(UGR&&UGR.surfCam&&tour.ugrExit){var usc=UGR.surfCam(tour,surfArc,tourPoint,camOverride);
      if(usc){camOverride=usc.cam;corridorTarget=usc.corr;tour.fov=usc.fov;if(pulse)pulse.visible=usc.cam.pos.y>8;}}
    }else if(tf<ARRIVE_END){tour.phase='arrival';
@@ -14092,7 +14319,8 @@ function animate(){
  resolveCameraCollision(dt);
  camera.lookAt(target);
  // buildings: fully automatic - fades when zooming in or when a route is shown
- var indoorTour=!!(tour&&(tour.phase==='approach'||tour.phase==='follow'||tour.phase==='exit'));
+ var indoorTour=!!(tour&&(tour.phase==='approach'||tour.phase==='follow'||
+  (tour.phase==='exit'&&camera.position.y<-0.5))); // out of the stairs: street shows
  if(indoorTour&&tour.ugrOut)indoorTour=false; // trial: the street shows through the top of the exit stairs
  {
   var f=(orbit.dist-750)/(1900-750);f=Math.max(0,Math.min(1,f));
@@ -14174,8 +14402,8 @@ function animate(){
  ugBumpHide(scene,camera,!!(tour&&(tour.phase==='approach'||tour.phase==='follow'||tour.phase==='exit')),tour);
  if(UG_CAMFIX){var shOn=!!(tour&&(tour.phase==='approach'||tour.phase==='follow'||tour.phase==='exit'));
   ugSightHide(scene,camera,shOn,tour,shOn?tourPoint(tour.arc||0).pos.add(new THREE.Vector3(0,1,0)):null);}
- if(tour&&!UGR&&(tour.phase==='follow'||tour.phase==='exit'))ugStairHoles(scene,tour);
- ugRiseHide(scene,camera,!!(tour&&!UGR&&(tour.phase==='exit'||tour.phase==='surface')),tour&&tourPoint(tour.arc||0).pos);
+ // no ugRiseHide: the camera no longer rises through overhead parts
+ // (stairCam), and hiding them left a black void over the exit stairs
  ugDotHide(scene,camera,!!(tour&&(tour.phase==='exit'||tour.phase==='surface')),tour&&tourPoint(tour.arc||0).pos);
  if(routeLine)routeLine.material.depthTest=indoorTour;
  if(routeHalo)routeHalo.material.depthTest=indoorTour;
@@ -14296,12 +14524,13 @@ var fxWinMat,fxSnow;
   pos[i*3+1]=6+fxR()*70;}
  var g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(pos,3));
  fxWinMat=new THREE.PointsMaterial({color:0xffd98a,size:3.2,transparent:true,opacity:0});
- fxGroups.night.add(new THREE.Points(g,fxWinMat));
+ // Not added (2026-12-16): random points, not on any wall, floated over
+ // roads and roofs. Building facades carry their own lit windows.
  var SN=900,sp=new Float32Array(SN*3);
  for(var j=0;j<SN;j++){sp[j*3]=-400+fxR()*1000;sp[j*3+1]=fxR()*220;sp[j*3+2]=-1100+fxR()*1700;}
  var sg=new THREE.BufferGeometry();sg.setAttribute('position',new THREE.BufferAttribute(sp,3));
  fxSnow=new THREE.Points(sg,new THREE.PointsMaterial({color:0xffffff,size:2.4,transparent:true,opacity:0.85}));
- fxGroups.night.add(fxSnow);})();
+ fxSnow.userData.pointsOk='falling snow';fxGroups.night.add(fxSnow);})();
 // 3 window rows + colour signs (place names only, no shop names/logos).
 // Attached to registry buildings with BLD/bFace so they sit on the wall,
 // turned like the building (check_attach: no floating/turned pieces).
@@ -14345,7 +14574,7 @@ false&&(function(){
   else{pos[j*3]=-350+fxR()*800;pos[j*3+2]=-180+(fxR()<0.5?-1:1)*34;}pos[j*3+1]=1;}
  var g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(pos,3));
  fxPeople=new THREE.Points(g,new THREE.PointsMaterial({color:0x33404f,size:2.6}));
- fxGroups.life.add(fxPeople);})();
+ fxPeople.userData.pointsOk='people on the pavement (y=1)';fxGroups.life.add(fxPeople);})();
 // 5 cut-away ground slab + underground/subway bands on the south face
 (function(){
  var slab=new THREE.Mesh(new THREE.BoxGeometry(760,26,1620),
