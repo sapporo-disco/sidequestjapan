@@ -3,11 +3,12 @@ name: Screenshots (3D for Claude)
 # 公開フロー(deploy.yml)とは別。撮影が失敗しても公開は止まらない。
 # main への push のたびに 3D ページを撮影し、screenshots/latest/ に上書き保存する。
 # Claude はこの写真を開けば 3D の見た目を確認できる。
+# 2026-12-17 アニキ「回数を減らして」：3Dページ本体が変わった時だけ撮る。
 on:
   push:
     branches: [main]
-    paths-ignore:
-      - 'screenshots/**'
+    paths:
+      - 'dist/underground/underground.js'
   workflow_dispatch:
 
 permissions:
@@ -15,7 +16,7 @@ permissions:
 
 concurrency:
   group: screenshots
-  cancel-in-progress: false
+  cancel-in-progress: true
 
 jobs:
   shoot:

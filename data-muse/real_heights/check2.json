@@ -1,0 +1,320 @@
+{
+ "about": "Claude指示22:01 高さと位置の確認。出典URL必須、推測は不明。2026-12-16 Muse実施。 2026-12-17再確認分をrecheck_20261217に追記。",
+ "items": [
+  {
+   "item": 1,
+   "name": "グランドメルキュール札幌大通公園（旧ロイトン札幌）",
+   "address": "北海道札幌市中央区北1条西11丁目1番地1",
+   "lat": 43.06086,
+   "lon": 141.3401,
+   "height_m": 87,
+   "floors": "地上21階・地下2階",
+   "conclusion": "43.0613,141.3409付近の88m級の塔は当ホテルではない。ブランズタワーアイム札幌大通公園（北1条西10丁目1番28、地上26階・地下1階、建築高83.30m・軒高81.80m、43.061335,141.340933）。当ホテルはその西側。",
+   "note": "87mは建築情報系二次資料。公式で高さ未確認。座標はAccor公式GPS。",
+   "sources": [
+    "https://grand-mercure-sapporo-odoripark.jp/access/",
+    "https://media.grand-mercure-sapporo-odoripark.jp/2025/10/sapporo-odori-park_facility-guide.pdf",
+    "https://skyskysky.net/building-japan/01hokkaido/01/039.html"
+   ]
+  },
+  {
+   "item": 2,
+   "name": "札幌エクセルホテル東急",
+   "address": "北海道札幌市中央区南8条西5丁目420",
+   "lat": 43.04944,
+   "lon": 141.35222,
+   "height_m": "不明",
+   "floors": "地上20階・地下1階",
+   "conclusion": "不明。82.5mは建築情報系二次資料のみで公式・一次資料で確認できず。同資料に計測高さ74.1mも併記され、PLATEAU 65.2mとも一致しない。82.5mを確定値とする根拠は弱い。",
+   "note": "塔屋含むか不明。",
+   "sources": [
+    "https://skyskysky.net/building-japan/01hokkaido/01/041.html",
+    "https://www.tokyuhotels.co.jp/sapporo-e/index.html",
+    "https://www.mlit.go.jp/plateaudocument02/tocC/tocC_03/tocC_03_02/tocC_03_02_03/",
+    "http://ja.wikipedia.org/wiki/札幌エクセルホテル東急"
+   ],
+   "recheck_20261217": {
+    "result": "不明のまま",
+    "note": "公式・一次資料で高さ確認できず。82.5mは二次資料のみで計測74.1m・PLATEAU65.2mと割れるため確定値にしない。",
+    "sources": [
+     "http://ja.wikipedia.org/wiki/札幌エクセルホテル東急"
+    ]
+   }
+  },
+  {
+   "item": "3a",
+   "name": "ホテルマイステイズプレミア札幌パーク",
+   "address": "北海道札幌市中央区南9条西2丁目2-10",
+   "lat": 43.049569,
+   "lon": 141.356878,
+   "height_m": 96.0,
+   "floors": 26,
+   "conclusion": "96m級はこれ。所在地は南10条西1ではなく南9条西2。",
+   "note": "資料で割れる：26階・96mと25階・90m表記あり。",
+   "sources": [
+    "https://iconia.co.jp/hotel-mystays-premier-sapporo-park-hokkaido",
+    "https://www.skydb.net/building/469853006/hotel-mystays-premier-sapporo-park/"
+   ]
+  },
+  {
+   "item": "3b",
+   "name": "コートヤード・バイ・マリオット札幌",
+   "address": "北海道札幌市中央区南10条西1丁目1-57",
+   "lat": 43.04862,
+   "lon": 141.357208,
+   "height_m": 51.2,
+   "floors": 13,
+   "conclusion": "102m級の塔ではない。地上13階、建物高さ45.65m・最高高さ51.20m。",
+   "note": "積水ハウス公式で所在地・13階確認。",
+   "sources": [
+    "https://www.sekisuihouse.co.jp/company/topics/topics_2023/20230913/",
+    "https://www.marriott.com/en-us/hotels/ctscy-courtyard-sapporo/overview/"
+   ]
+  },
+  {
+   "item": "3c",
+   "name": "プライムアーバン札幌リバーフロント（賃貸タワーマンション）",
+   "address": "北海道札幌市中央区南9条西1丁目1-1",
+   "lat": 43.0499,
+   "lon": 141.3586,
+   "height_m": 102.14,
+   "floors": 30,
+   "conclusion": "提示座標付近の102m級の塔はコートヤードではなくこのマンション。地上30階、最高部102.14m（建築物の高さ96.04m）。",
+   "note": "所在地は南10条西1ではなく南9条西1。",
+   "sources": [
+    "https://www.eonet.ne.jp/~building-pc/sapporo/sapporo-102nakazima.htm"
+   ]
+  },
+  {
+   "item": 4,
+   "name": "スーパーホテル札幌・すすきの",
+   "address": "北海道札幌市中央区南6条西2丁目8-1",
+   "lat": 43.053951,
+   "lon": 141.35593,
+   "height_m": "不明",
+   "floors": 15,
+   "conclusion": "15階建て。高さ公表値なし不明。",
+   "note": "15階は所有者系資料と宿泊系資料で一致。",
+   "sources": [
+    "https://www.superhotel.co.jp/s_hotels/susukino/",
+    "https://www.heeton.com/project/super-hotel-sapporo/"
+   ],
+   "recheck_20261217": {
+    "result": "15階確定・高さ不明",
+    "note": "所有者Heeton公式が15 storeyedと明記。高さ公表値なし。",
+    "sources": [
+     "https://www.heeton.com/project/super-hotel-sapporo/"
+    ]
+   }
+  },
+  {
+   "item": "5a",
+   "name": "ホテルノルテ札幌（ビジネスインノルテ中島公園）",
+   "address": "北海道札幌市中央区南11条西1丁目1-1",
+   "lat": 43.0463281,
+   "lon": 141.3577308,
+   "height_m": "不明",
+   "floors": "地上6階（二次情報、公式未確認）",
+   "conclusion": "住所・座標確認、高さ不明。",
+   "note": "北10条西4のビジネスインノルテII（8階）と混同しない。",
+   "sources": [
+    "https://www.b-norte.jp/",
+    "https://mapfan.com/spots/SC3A4,J,840",
+    "https://travel.rakuten.com/usa/en-us/hotel_info_item/cnt_japan/sub_hokkaido/cty_sapporo_city/10123456861045"
+   ],
+   "recheck_20261217": {
+    "result": "不明のまま",
+    "note": "総階数の公式明記なし。6階客室・地下駐車場の案内のみ。高さ不明。",
+    "sources": [
+     "https://travel.rakuten.com/usa/en-us/hotel_info_item/cnt_japan/sub_hokkaido/cty_sapporo_city/10123456861045"
+    ]
+   }
+  },
+  {
+   "item": "5b",
+   "name": "ホテルビスタ札幌［中島公園］",
+   "address": "北海道札幌市中央区南9条西4丁目5",
+   "lat": 43.048482,
+   "lon": 141.352854,
+   "height_m": "不明",
+   "floors": "地上13階",
+   "conclusion": "13階建て、高さ不明。",
+   "note": "階数は予約サイト情報。",
+   "sources": [
+    "https://nakajimakohen.hotel-vista.jp/ja",
+    "https://www.jalan.net/yad358842/",
+    "https://www.klook.com/nl/hotels/detail/485628-hotel-vista-sapporo-nakajimakohen/"
+   ],
+   "recheck_20261217": {
+    "result": "13階は二次資料・高さ不明",
+    "note": "公式明記なし、予約サイト13階のみ。",
+    "sources": [
+     "https://www.klook.com/nl/hotels/detail/485628-hotel-vista-sapporo-nakajimakohen/"
+    ]
+   }
+  },
+  {
+   "item": "6a",
+   "name": "丸井今井札幌本店 大通館",
+   "address": "北海道札幌市中央区南1条西2丁目11",
+   "lat": 43.060129,
+   "lon": 141.354926,
+   "height_m": "不明",
+   "floors": "地下2階〜地上10階",
+   "conclusion": "B2〜10F、高さ不明。",
+   "note": "",
+   "sources": [
+    "https://www.maruiimai.mistore.jp/sapporo/service.html",
+    "https://uu-hokkaido.jp/corporate/maruiimai-sapporo.shtml"
+   ],
+   "recheck_20261217": {
+    "result": "大通館10F/B2売場・高さ不明",
+    "note": "B3は地下鉄連絡階との二次資料。",
+    "sources": [
+     "https://uu-hokkaido.jp/corporate/maruiimai-sapporo.shtml"
+    ]
+   }
+  },
+  {
+   "item": "6b",
+   "name": "丸井今井札幌本店 一条館",
+   "address": "北海道札幌市中央区南1条西2丁目11",
+   "lat": 43.059656,
+   "lon": 141.355064,
+   "height_m": "不明",
+   "floors": "地下1階〜地上9階",
+   "conclusion": "B1〜9F、高さ不明。",
+   "note": "",
+   "sources": [
+    "https://www.maruiimai.mistore.jp/sapporo/service.html",
+    "https://uu-hokkaido.jp/corporate/maruiimai-sapporo.shtml"
+   ],
+   "recheck_20261217": {
+    "result": "一条館9F/B1・高さ不明",
+    "note": "heights.jsonの地上10階を9階に訂正。",
+    "sources": [
+     "https://uu-hokkaido.jp/corporate/maruiimai-sapporo.shtml"
+    ]
+   }
+  },
+  {
+   "item": "6c",
+   "name": "東急百貨店さっぽろ店",
+   "address": "北海道札幌市中央区北4条西2丁目1",
+   "lat": 43.06639,
+   "lon": 141.35278,
+   "height_m": "不明",
+   "floors": "地下3階〜地上10階（資料により地上11階）",
+   "conclusion": "売場B1〜10F、高さ不明。",
+   "note": "11階は塔屋等の可能性、不明。",
+   "sources": [
+    "http://ja.wikipedia.org/wiki/東急百貨店さっぽろ店",
+    "https://jirei.tlt.co.jp/pdf/040401_05.pdf",
+    "https://fromstreetproject.jp/team/Q8AO9tV4"
+   ],
+   "recheck_20261217": {
+    "result": "地上10・地下3（B2/B3駐車場）・高さ不明",
+    "note": "売場はB1〜10F。",
+    "sources": [
+     "https://fromstreetproject.jp/team/Q8AO9tV4"
+    ]
+   }
+  },
+  {
+   "item": "6d",
+   "name": "札幌東急REIホテル",
+   "address": "北海道札幌市中央区南4条西5丁目1",
+   "lat": 43.055,
+   "lon": 141.35111,
+   "height_m": "不明",
+   "floors": "地下2階〜地上12階",
+   "conclusion": "12階建て、高さ不明。",
+   "note": "",
+   "sources": [
+    "https://www.tokyuhotels.co.jp/sapporo-r/access/index.html",
+    "http://ja.wikipedia.org/wiki/札幌_東急REIホテル"
+   ],
+   "recheck_20261217": {
+    "result": "地下2〜地上12・高さ不明",
+    "note": "高さの公式・建築情報なし。",
+    "sources": [
+     "http://ja.wikipedia.org/wiki/札幌_東急REIホテル"
+    ]
+   }
+  },
+  {
+   "item": "6e",
+   "name": "札幌ノースプラザ",
+   "address": "北海道札幌市中央区北1条西4丁目2-2",
+   "lat": 43.062333,
+   "lon": 141.351344,
+   "height_m": "不明",
+   "floors": "地上12階、地下1階、塔屋2階（資料により地下2階）",
+   "conclusion": "地上12階、高さ不明。札幌駅北口ではなく北1条西4丁目。要確認：北口の建物を指すなら別建物の可能性。",
+   "note": "地下階数が資料で割れる。",
+   "sources": [
+    "https://www.dai-ichi-building.co.jp/building/25/pdf",
+    "https://www.dai-ichi-building.co.jp/building/25",
+    "https://www.hkd.mlit.go.jp/ky/ez/ei_chou/ud49g7000000ot9k-att/splaat00000155vd.pdf"
+   ],
+   "recheck_20261217": {
+    "result": "ノースプラザ地上12・高さ不明／点の実物は第1合同庁舎18階",
+    "note": "北海道開発局公式が第1合同庁舎地上18・地下2と明記。高さ74mは百科のみ。",
+    "sources": [
+     "https://www.hkd.mlit.go.jp/ky/ez/ei_chou/ud49g7000000ot9k-att/splaat00000155vd.pdf"
+    ]
+   }
+  },
+  {
+   "item": 7,
+   "name": "インターコンチネンタル札幌",
+   "address": "北海道札幌市中央区南10条西1丁目1番48号",
+   "lat": 43.0479208,
+   "lon": 141.3571021,
+   "height_m": 59.995,
+   "floors": 14,
+   "corners_latlon": "不明",
+   "conclusion": "不明。四隅の緯度経度が分かる公式配置図・新しい輪郭データは確認できなかった。",
+   "note": "国土地理院基盤地図情報に建築物の外周線はあるが登録制で当該建物の有無未確認。",
+   "sources": [
+    "https://www.n-elekyo.or.jp/about/elevatorjournal/pdf/Journal57_03.pdf",
+    "https://service.gsi.go.jp/kiban/app/",
+    "https://www.openstreetmap.org/api/0.6/map?bbox=141.3540,43.0460,141.3600,43.0500",
+    "https://service.gsi.go.jp/kiban/app/help/",
+    "https://www.tokyu-com.co.jp/notice/105844/"
+   ],
+   "recheck_20261217": {
+    "result": "四隅不明（近似維持）",
+    "note": "OSM最新（2026-12-17取得）でもホテルnodeのみで建物wayなし。公式配置図の寸法・座標は未確認。国土地理院基盤地図情報は建築物外周線を含むが利用者登録制で当該建物の収録有無を確認できず。航空写真近似を確定値にしない。",
+    "sources": [
+     "https://www.openstreetmap.org/api/0.6/map?bbox=141.3540,43.0460,141.3600,43.0500",
+     "https://service.gsi.go.jp/kiban/app/help/",
+     "https://www.tokyu-com.co.jp/notice/105844/"
+    ]
+   }
+  },
+  {
+   "item": 8,
+   "name": "札幌パークホテルのドーム",
+   "address": "北海道札幌市中央区南10条西3丁目1番1号",
+   "lat": 43.04778,
+   "lon": 141.35611,
+   "height_m": "不明",
+   "floors": "平屋レストラン（ドーム屋根の下）",
+   "dome_diameter_m": "不明",
+   "dome_height_m": "不明",
+   "dome_color": "緑（写真確認のみ、文字出典未確認）",
+   "conclusion": "不明。直径・高さの出典なし。",
+   "note": "緯度経度はホテル全体。",
+   "sources": [
+    "https://sapporowalk.sakura.ne.jp/hokkenken/2022/20220612/",
+    "https://park1964.com/about/"
+   ],
+   "recheck_20261217": {
+    "result": "不明のまま",
+    "note": "直径・高さの文字出典なし。色は写真確認のみで文字出典未確認。",
+    "sources": []
+   }
+  }
+ ]
+}

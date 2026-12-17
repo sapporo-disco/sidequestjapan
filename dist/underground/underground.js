@@ -763,6 +763,14 @@ var SEG_NAME={ // segment label key by edge
 // The map gives order and side only, no metres: drawPoleShops spreads them evenly.
 var POLE_SHOPS={W:["ジュアン", "POPUP SHOP", "Laline", "natural couture", "an-zu", "L'OCCITANE", "one after another NICE CLAUP", "&Candy.r", "FUJIMEGANE KIDS COLLECTION", "可否茶館", "CHARLES & KEITH", "生活の木", "POPUP SHOP", "Marché de Bleuet plus", "BRADELIS New York", "Atsugi", "Maison de FLEUR", "Dr.Martens SAPPORO", "cassetto Plus", "COSMETICS SHIMOZUMA", "ロシェ", "SAPPOROギフトショップようこそ", "クィールサックスバー", "サーティワンアイスクリーム", "HTBコーナー", "DREAM DOLCE", "クリスピー・クリーム・ドーナツ", "北海道銀行ATM", "HABA", "WACOAL minette", "TOKYO SHIRTS", "FONTAINE COUTURE", "リサイクル着物 和ものや傳", "Raffine", "Bánh mì Saigon Fresh", "とんかつ和幸", "セブン銀行ATM", "牛たん焼き仙台辺見", "アシックスウォーキング", "ローソン", "Mark工房 by UNIFORUM", "atelier haruka"],
 E:["靴下屋なかの", "GALA", "きものやまと", "宝くじ売場", "ROPÉ PICNIC", "シューズショップIWAI/ハッシュパピー", "SM2 ehkä söpö", "SATELLITE", "果汁工房果琳", "ペンギンベーカリーCoco", "COMME CA ISM", "VIBRAND Sparkl", "Heart dance", "3COINS", "urnis/C", "WWS", "KINOTOYA BAKE", "NATURAL KITCHEN and select", "富澤商店", "Lumiere", "LUDIC PARK PALEMO STORE", "MISTER MINIT", "PRONTO", "JUPITER", "STONE MARKET", "楽天モバイル", "ルーハシモト", "カフェ・バザール", "てもみん", "すき家", "ヴァンクールMAKI", "CAFE工房 MISUZU"]};
+// Aurora Town shops, west to east, and Apia shops by walk (Joyful, Food,
+// Culture, Fashion, Market; north-side shops on the east wall of the drawn
+// north-south passage, south-side on the west, avenue shops on their own
+// side), in the order of the official floor maps (sapporo-chikagai.jp
+// chikamap_j.pdf and apiadome.com/floor_map_1; tools/shops_place.json).
+// The maps give order and side only, no metres: spread evenly, gaps at junctions.
+var AURORA_SHOPS={"N": ["flatand due", "Té chichi/Lugnoncure", "Jalan Sriwijaya/G.H.BASS/Paraboot 札幌店", "GRAPEFRUIT MOON", "OSMOSIS", "gigot", "Quark", "Alphabet's alphabet", "キャトル・セゾン", "OFUON/MK MICHEL KLEIN", "ローソン", "コクミンドラッグ", "tutuanna", "auショップ", "咖喱＆カレーパン 天馬", "LUPICIA", "UCC CAFE PLAZA", "ヴィ・ド・フランス", "おにぎりのありんこ", "そばとお酒 八雲", "3COINS OOOPS!", "菓子ろんど", "農家の息子", "札幌わしたショップ", "宝くじ売場", "マクドナルド", "洋麺屋 五右衛門", "コクミン 札幌オーロラ店"], "S": ["NEMIKA", "NATURAL BEAUTY BASIC", "私の部屋", "as know as de base", "POLA THE BEAUTY", "ORIHICA", "REGAL SHOES", "AMPHI/une nana cool", "ILC", "Kent Ave", "パウダーパレット", "富士メガネ", "b.c.ミネットbyワコール", "tumugu工房", "ヘルシー ネイルサロン", "Nature", "CAFÉ de CRIÉ", "TULLY'S COFFEE & TEA", "とんかつ新宿さぼてんデリカ", "粥餐庁", "札幌革職人館", "STONE MARKET", "きたキッチン", "コミュニケーションスペース（札幌商工会議所）", "MUJIcom", "SHOO・LA・RUE", "ほけんの窓口", "QBハウス", "POPUP SHOP", "北海道銀行ATM", "三菱UFJ銀行ATMコーナー/ワールドカレンシーショップ札幌店", "Dr.stretch", "Raffine", "吉野家×はなまるうどん", "JUPITER"]};
+var APIA_SHOPS={"W": ["くるくる寿し", "自家製麺 杵屋", "開運館E＆E", "路地裏カリィ侍.", "ろばた・焼鳥＆串カツ たま", "そば うどん 霧の下", "洋麺屋 五右衛門", "カフェクロワッサン", "おにぎりのありんこ", "ミスターミニット", "ローソン", "カレーのちから", "ほけんの窓口", "モバイル端末修理専門店スマートクリア", "白洋舎", "らーめん青竜", "𠮷野家", "そば処 つゆ", "欧風菓子コートドール", "わかさいも", "スターバックス コーヒー", "防災センター", "アピアインフォメーション", "コクミン", "3コインズ", "オンデーズ", "サリュ", "ごまそば・天ぷら・酒処 遊鶴", "時計・貴金属 とくなが", "ソフトバンク", "イーボル", "エンパイアー", "マクドナルド", "オペーク ドット クリップ", "アパートバイ", "フリーズマート", "レトロガール", "エルーラ", "エメ", "富士メガネ", "アテニア", "DHC", "とみおかクリーニング LIFE LAB.", "サンアイリゾート ノーザリー", "レコルト", "銀座マギー", "アース ミュージック ＆ エコロジー スーパー プレミアム ストア", "Pasco夢パン工房", "アクセサリーズ ブラッサム", "バッグのムラタ", "メーカーズシャツ鎌倉", "時計・ZIPPO まつむら", "ファンケル", "メラーンジュ", "果汁工房果琳", "タビオ メン", "ラリン", "靴下屋"], "E": ["ヱビスバー", "なんぼや", "みそラーメンのよし乃", "ラーメンの寳龍", "ゴンチャ", "とうまん冨士屋", "ビアードパパ", "ステラおばさんのクッキー", "おみやげ工房 なとり屋", "卵と私", "中国麺飯店 万豚記", "ナナズグリーンティー", "居酒屋 山の猿", "なか卯", "シティドラッグ", "魚活鮮とあぶり焼 海へ", "ケンタッキーフライドチキン", "リンツ ショコラ ブティック", "上島珈琲店", "ニコアンド", "ローリーズファーム", "ドコモショップ", "ジョイポート", "マザーガーデン", "ハートダンス", "ヴィ・ド・フランス", "キャッシュサービスコーナー", "カルディコーヒーファーム", "トリンプ", "プールスタジオ アリヴィエ", "ストラ", "ラコレ", "オリエンタルトラフィック", "三本珈琲店", "マリークワント", "ルーニィ", "ナチュラルビューティーベーシック", "ナチュラルキッチン アンド", "クイーンズウェイ", "スーツセレクト", "キデイランド POP UP SHOP", "ラ・モードプラス", "ビーハウス星の国", "アクシーズファム", "マルシェドブルーエプリュス", "ゾフ", "リブ", "Sanrio", "久世福商店", "a.v.v", "ビス"]};
 var SEG_COLOR={apia:0x9a6ad8,sapporoConc:0x7fb2d9,chikaho:0x19b8a6,odoriSta:0x5b8fd6,aurora:0xf09a2e,gallery500:0xd65a7a,busConc:0xe8862e,tohoConc:0x2a8fc8,pole:0x35b56a,nishi2:0xe65aa0};
 // Official hours only. Shop hours are NOT passage hours: where the
 // passage closing time was not confirmed on an official page, say so.
@@ -2071,7 +2079,7 @@ function odoriFree(lx,lz,pad){pad=pad||0;
  // the river.
  [-1,1].forEach(function(sd){
   strip(4.5,0.35,0xcdd9e6,0.98,4,sd*26.2);   // sidewalks (packed snow)
-  strip(9.0,0.5,0x2c343e,0.99,4,sd*19.4);    // roadways (wet ploughed asphalt)
+  strip(9.0,0.5,0x5e6f87,0.99,4,sd*19.4);    // roadways (wet ploughed asphalt, v207 tone)
   strip(0.5,0.62,0xe8eef4,0.9,5,sd*15.2);    // kerb lines at park edge
   strip(0.4,0.62,0xd8e2ec,0.75,5,sd*23.6);   // outer edge lines
  });
@@ -2197,7 +2205,7 @@ function ribbon(pts,width,y,mat){
  g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));g.setIndex(idx);
  g.computeVertexNormals();return new THREE.Mesh(g,mat);
 }
-var ugStaticMats=[],markingMats=[],subwayMats=[];
+var ugStaticMats=[],markingMats=[],subwayMats=[],roadMats=[]; // roadMats: unlit road/snow bands, dimmed at night in fxApplyLight
 // The underground range (coloured passage bands, station boxes, shafts,
 // exit spurs) lies DEPTH under the translucent ground. Seen from above it
 // read as paint on the roads and park and as grey slabs floating over
@@ -2894,8 +2902,9 @@ fetch('/sky/city2.json').then(function(r){return r.json();}).then(function(city)
  })();
  // Winter Sapporo roads (Claude 14:00 item 3). Street View cannot be
  // fetched here, so colours were checked on winter street photos of
- // central Sapporo instead: ploughed carriageways are wet dark blue-grey
- // (not pure black), paler slush gathers toward the kerbs, sidewalks are
+ // central Sapporo instead: ploughed carriageways are mid blue-grey
+ // with wet sheen (not black: at street height the v204 tone read as
+ // near-black, Claude 20:14 item 2; winter photos show a mid tone), paler slush gathers toward the kerbs, sidewalks are
  // near-white packed snow, and cleared snow is piled in banks along the
  // carriageway / sidewalk boundary (Sapporo City snow-removal pages:
  // sidewalk snow is stacked at that boundary, carriageway snow is pushed
@@ -2946,13 +2955,13 @@ fetch('/sky/city2.json').then(function(r){return r.json();}).then(function(city)
    pedestrian:[0.72,0.78,0.86]},
    {trunk:3,primary:3,secondary:3,tertiary:3,residential:3,unclassified:3,pedestrian:2}),
   new THREE.MeshBasicMaterial({vertexColors:true,transparent:true,opacity:0.98,depthWrite:false,side:THREE.DoubleSide})); // roadGeo winding faces down on southbound polylines: without DoubleSide the asphalt vanished and buildings looked like they stood on the pale snow band (user photo 2026-12-10)
- shoulder.renderOrder=3;scene.add(shoulder);
+ shoulder.renderOrder=3;scene.add(shoulder);roadMats.push(shoulder.material);
  var asphalt=new THREE.Mesh(roadGeo(ASPHALT_SCALE,0.45,{
-   trunk:[0.115,0.135,0.165],primary:[0.130,0.150,0.180],secondary:[0.150,0.170,0.200],
-   tertiary:[0.170,0.190,0.220],residential:[0.210,0.230,0.260],unclassified:[0.210,0.230,0.260],
-   pedestrian:[0.300,0.340,0.400]},null,true), // packed-snow street, darker than the sidewalk
+   trunk:[0.280,0.330,0.400],primary:[0.300,0.350,0.420],secondary:[0.320,0.370,0.440],
+   tertiary:[0.340,0.390,0.460],residential:[0.360,0.400,0.460],unclassified:[0.360,0.400,0.460],
+   pedestrian:[0.400,0.440,0.500]},null,true), // packed-snow street, darker than the sidewalk
   new THREE.MeshBasicMaterial({vertexColors:true,transparent:true,opacity:0.99,depthWrite:false,side:THREE.DoubleSide}));
- asphalt.renderOrder=4;scene.add(asphalt);
+ asphalt.renderOrder=4;scene.add(asphalt);roadMats.push(asphalt.material);
  // --- road markings: edge lines, dashed centre / lane lines, zebras ---
  (function markings(){
   var solid=[],dash=[],lane=[],zebra=[],slush=[];
@@ -3036,7 +3045,7 @@ fetch('/sky/city2.json').then(function(r){return r.json();}).then(function(city)
    g.setIndex(arr.idx);
    var m=new THREE.Mesh(g,new THREE.MeshBasicMaterial({color:color||0xe8edf2,
     transparent:true,opacity:opacity,depthWrite:false,side:THREE.DoubleSide}));
-   m.material.userData.baseOpacity=opacity;markingMats.push(m.material);
+   m.material.userData.baseOpacity=opacity;m.material.userData.baseColor=m.material.color.clone();markingMats.push(m.material);
    m.renderOrder=5;scene.add(m);}
   addMark(slush,0.20,0xaebfd2); // slush under the paint
   addMark(solid,0.60);addMark(dash,0.63);addMark(lane,0.36);addMark(zebra,0.72); // paint dimmed by snow
@@ -8005,7 +8014,7 @@ wallText(BLD({cx:90,cz:-842,w:96,d:92,h:42}),'S',32,16,20,3.6,'快活CLUB 札幌
    return lmBox(w,h,d,p[0],y,p[1],color,op);}
   box(360,0.5,70,0,0.25,-168,0xe8eef4,0.95);              // snowy plaza
   box(300,0.62,16,0,0.32,-150,0x8fae94,0.9);              // green strip
-  box(360,0.55,14,0,0.28,-196,0x39424e,0.95);             // Kita 8-jo road
+  box(360,0.55,14,0,0.28,-196,0x65768d,0.95);             // Kita 8-jo road (v207 tone)
   // Aerial photo shape: semicircular bus loop west of centre, a
   // red-brown strip down the middle, taxi circle to the east.
   function flatRing(lx,lz,rIn,rOut,color,op,thetaStart,thetaLen){
@@ -8016,11 +8025,11 @@ wallText(BLD({cx:90,cz:-842,w:96,d:92,h:42}),'S',32,16,20,3.6,'快活CLUB 札幌
      opacity:op,depthWrite:false,side:THREE.DoubleSide}));
    ring.rotation.x=-Math.PI/2;ring.rotation.z=0.184;
    ring.position.set(rp[0],0.62,rp[1]);ring.renderOrder=4;scene.add(ring);}
-  flatRing(-55,-168,34,52,0x4a525c,0.95,0,Math.PI);       // bus loop road
+  flatRing(-55,-168,34,52,0x6c7d94,0.95,0,Math.PI);       // bus loop road (v207 tone)
   flatRing(-55,-168,52,55,0xf2f2f2,0.9,0,Math.PI);        // loop kerb
   flatRing(-55,-168,0.1,34,0xdfe7ef,0.95,0,Math.PI);      // loop island
   box(16,0.66,64,12,0.36,-168,0x9a5a48,0.95);             // red-brown strip
-  flatRing(92,-168,20,32,0x4a525c,0.95,0,Math.PI*2);      // taxi circle road
+  flatRing(92,-168,20,32,0x6c7d94,0.95,0,Math.PI*2);      // taxi circle road
   flatRing(92,-168,0.1,20,0xdfe7ef,0.95,0,Math.PI*2);     // taxi island
   for(var ba=0;ba<6;ba++){                                // buses on the loop
    var ang=Math.PI*(0.12+ba*0.15);
@@ -10673,6 +10682,78 @@ function drawPoleShops(grp,rp,rw){
  mesh(G.g,G.gu,cMat(new THREE.MeshBasicMaterial({map:T.glass,depthWrite:false,side:THREE.DoubleSide}),0.96));
  mesh(G.s,G.su,cMat(new THREE.MeshBasicMaterial({map:T.sign,depthWrite:false,side:THREE.DoubleSide}),0.97));
  mesh(G.f,null,cMat(new THREE.MeshBasicMaterial({color:0x4f4a44,depthWrite:false,side:THREE.DoubleSide}),0.97));}
+
+// Aurora Town / Apia shop fronts, same look as drawPoleShops: lit front +
+// dark band with the real name in white. axis 'x': shops run west-east
+// (Aurora, lists N/S); axis 'z': north-south (Apia, lists W/E).
+var _shopTexCache={};
+function shopFrontTex(key,lists){
+ if(_shopTexCache[key])return _shopTexCache[key];
+ var names=[],offs={};
+ lists.forEach(function(l){offs[l[0]]=names.length;names=names.concat(l[2]);});
+ var RH=48,rows=Math.ceil(names.length/2),H=64;while(H<rows*RH)H*=2;
+ var cells=[];
+ var sign=canvasTex(1024,H,function(g){
+  g.fillStyle='#24221f';g.fillRect(0,0,1024,H);
+  g.textAlign='center';g.textBaseline='middle';
+  names.forEach(function(nm,i){var cx=(i%2)*512,cy=Math.floor(i/2)*RH;
+   g.fillStyle='rgba(255,255,255,0.12)';g.fillRect(cx,cy+RH-3,512,3);
+   var fs=30;g.font='700 '+fs+'px sans-serif';
+   while(g.measureText(nm).width>470&&fs>12){fs-=2;g.font='700 '+fs+'px sans-serif';}
+   g.fillStyle='#f6f1e6';g.fillText(nm,cx+256,cy+RH/2+1);
+   cells.push([cx/1024,1-(cy+RH)/H,(cx+512)/1024,1-cy/H]);});});
+ var T={sign:sign,glass:poleShopTex().glass,cells:cells,offs:offs};
+ _shopTexCache[key]=T;return T;}
+function drawShopFronts(grp,key,axis,lists,a0,a1,cuts,wallAt){
+ var T=shopFrontTex(key,lists),GAP=6;
+ var iv=[],a=a0;cuts.forEach(function(c){iv.push([a,c-GAP]);a=c+GAP;});iv.push([a,a1]);
+ var L=iv.reduce(function(t,v){return t+v[1]-v[0];},0);
+ function atLen(t){for(var i=0;i<iv.length;i++){var d=iv[i][1]-iv[i][0];if(t<=d)return iv[i][0]+t;t-=d;}return a1;}
+ var G={g:[],gu:[],s:[],su:[],f:[]};
+ function q(arr,uv,fixed,y0,y1,pa,pb,u){
+  var A=axis==='x'?[pa,fixed]:[fixed,pa],B=axis==='x'?[pb,fixed]:[fixed,pb];
+  arr.push(A[0],y0,A[1],B[0],y0,B[1],B[0],y1,B[1],A[0],y0,A[1],B[0],y1,B[1],A[0],y1,A[1]);
+  if(uv)uv.push(u[0],u[1],u[2],u[1],u[2],u[3],u[0],u[1],u[2],u[3],u[0],u[3]);}
+ lists.forEach(function(sd){
+  var list=sd[2],n=list.length,span=L/n;
+  for(var k=0;k<n;k++){
+   var pa=atLen(k*span),pb=atLen((k+1)*span);
+   if(pb-pa<span*0.55){ // straddles a junction gap: keep the larger piece
+    var mid=(pa+pb)/2;
+    if(cuts.some(function(c){return Math.abs(mid-c)<GAP+span/2;})){
+     var c0=cuts.reduce(function(m,c){return Math.abs(c-mid)<Math.abs(m-mid)?c:m;},cuts[0]);
+     if(mid<c0)pb=c0-GAP;else pa=c0+GAP;}
+    if(pb-pa<1.2)continue;}
+   var pc=(pa+pb)/2,wc=wallAt(pc);if(!wc)continue;
+   var fixed=wc.c+sd[1]*(wc.hw+0.22),p0=pa+0.25,p1=pb-0.25,c=T.cells[T.offs[sd[0]]+k];
+   // text reads from the passage: flip u on the wall whose reading
+   // direction runs against the axis (south wall / west wall)
+   var flip=(axis==='x'&&sd[1]>0)||(axis==='z'&&sd[1]<0);
+   q(G.g,G.gu,fixed,DEPTH+0.15,DEPTH+2.55,p0,p1,[0,0,(p1-p0)/7,1]);
+   q(G.s,G.su,fixed-sd[1]*0.02,DEPTH+2.62,DEPTH+3.22,p0,p1,
+    flip?[c[2],c[1],c[0],c[3]]:[c[0],c[1],c[2],c[3]]);
+   q(G.f,null,fixed-sd[1]*0.03,DEPTH+0.15,DEPTH+3.3,pa-0.25,pa+0.25);}});
+ function mesh(pos,uv,mat){if(!pos.length)return;var geo=new THREE.BufferGeometry();
+  geo.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));
+  if(uv)geo.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2));
+  var m=new THREE.Mesh(geo,mat);m.renderOrder=9;m.frustumCulled=false;m.userData.poleShops=true;grp.add(m);}
+ mesh(G.g,G.gu,cMat(new THREE.MeshBasicMaterial({map:T.glass,depthWrite:false,side:THREE.DoubleSide}),0.96));
+ mesh(G.s,G.su,cMat(new THREE.MeshBasicMaterial({map:T.sign,depthWrite:false,side:THREE.DoubleSide}),0.97));
+ mesh(G.f,null,cMat(new THREE.MeshBasicMaterial({color:0x4f4a44,depthWrite:false,side:THREE.DoubleSide}),0.97));}
+function drawAuroraShops(grp,rp,rw){
+ function wallAt(x){for(var i=0;i+1<rp.length;i++){var A=rp[i],B=rp[i+1];
+   if((x-A[0])*(x-B[0])>0||A[0]===B[0])continue;
+   var t=(x-A[0])/(B[0]-A[0]);return{c:A[1]+(B[1]-A[1])*t,hw:rw[i]+(rw[i+1]-rw[i])*t};}
+  return null;}
+ drawShopFronts(grp,'aurora','x',[['N',-1,AURORA_SHOPS.N],['S',1,AURORA_SHOPS.S]],
+  N.odori[0]+18,N.aurora1[0]-24,[N.aurora3[0],N.aurora2[0]],wallAt);}
+function drawApiaShops(grp){
+ // Apia B1 runs from the JR station (north) to the subway concourse
+ // (south); the drawn passage is that north-south line, half width 7.
+ drawShopFronts(grp,'apia','z',[['W',-1,APIA_SHOPS.W],['E',1,APIA_SHOPS.E]],
+  N.jr[1]+7,N.sapporoSta[1]-7,
+  [N.jr[1]+52,N.jr[1]+92,N.jr[1]+132],
+  function(z){return{c:100,hw:7};});}
 function offsetRibbon(pts,offset,width,y,mat,uvK){
  var pos=[],idx=[],uv=[];
  for(var i=0;i<pts.length;i++){
@@ -12695,6 +12776,10 @@ function buildCorridor(dense,segTags){
    var tac=offsetRibbon(rp,to===null?rw.map(function(w){return -w+2.3;}):to,0.6,DEPTH+0.32,tactileMat,2.2);
    tac.renderOrder=9;grp.add(tac);});
   if(run.tag==='pole')drawPoleShops(grp,rp,rw); // shop fronts with their real names
+  if(run.tag==='aurora')drawAuroraShops(grp,rp,rw);
+  if((run.tag==='apia'||run.tag==='sapporoConc')&&!grp.userData.apiaShops&&
+     pts.some(function(p){return Math.hypot(p[0]-N.apia[0],p[1]-N.apia[1])<3;})){
+   grp.userData.apiaShops=true;drawApiaShops(grp);}
   [-1,1].forEach(function(side){
    // wall in chunks, leaving an opening where a ticket gate stands
    var chunk=[],chunkOff=[],chunkCeil=[],chunkS=[];
@@ -15044,6 +15129,12 @@ function fxApplyLight(){
   sun.intensity=0.55;sun.color.setHex(0xffc9a0);sun.position.set(-800,900,600);
   ['top','mid','low'].forEach(function(k){skyUni[k].value.copy(fxSkyNight[k]);});
  }
+ // unlit road layers follow the hour too, or the brighter v207 asphalt
+ // glows at night while the lit buildings go dark (street-height shots)
+ var roadDim=fxState.light?0.42+0.58*day:0.75;
+ roadMats.forEach(function(m){m.color.setScalar(roadDim);});
+ markingMats.forEach(function(m){if(m.userData.baseColor)
+  m.color.copy(m.userData.baseColor).multiplyScalar(0.55+0.45*(fxState.light?day:0.5));});
  fxWinMat.opacity=fxState.night?0.95*Math.max(0,1-day*1.6):0;
  WI_MATS.forEach(function(m){m.opacity=0.85*Math.max(0,1-day*1.8);}); // illumination only toward evening/night
  if(fxClockEl)fxClockEl.textContent=fxClockText(h);
