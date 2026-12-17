@@ -14836,6 +14836,9 @@ function animate(){
  // buildings: fully automatic - fades when zooming in or when a route is shown
  var indoorTour=!!(tour&&(tour.phase==='approach'||tour.phase==='follow'||tour.phase==='exit'));
  if(indoorTour&&tour.ugrOut)indoorTour=false; // trial: the street shows through the top of the exit stairs
+ // live: the street shows again a few metres before the top of the exit
+ // stairs, so the opening is the street (it was a white or black screen)
+ if(indoorTour&&tour.phase==='exit'&&tour._lsgSky&&tour._lsgSky.userData.c&&camera.position.distanceTo(tour._lsgSky.userData.c)<4.5)indoorTour=false;
  {
   var f=(orbit.dist-750)/(1900-750);f=Math.max(0,Math.min(1,f));
   buildTarget=0.88+f*0.08;               // solid city at every zoom (0.52 read as overlapping ghosts)

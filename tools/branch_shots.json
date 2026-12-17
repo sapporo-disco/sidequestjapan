@@ -15,33 +15,33 @@
 "waitMs": 17000
 },
 {
-"name": "k-stair-67.png",
-"url": "/ja/underground/?from=sapporo&to=apa&fxTime=13&tourT=0.67",
+"name": "k-stair-66n.png",
+"url": "/ja/underground/?from=sapporo&to=apa&fxTime=21&tourT=0.66",
 "waitMs": 17000
 },
 {
-"name": "k-apia-30.png",
-"url": "/ja/underground/?from=sapporo&to=gracery&fxTime=13&tourT=0.3",
+"name": "k-apia-33.png",
+"url": "/ja/underground/?from=sapporo&to=gracery&fxTime=13&tourT=0.33",
 "waitMs": 17000
 },
 {
-"name": "k-apia-45.png",
-"url": "/ja/underground/?from=sapporo&to=gracery&fxTime=13&tourT=0.45",
+"name": "k-apia-37.png",
+"url": "/ja/underground/?from=sapporo&to=gracery&fxTime=13&tourT=0.37",
 "waitMs": 17000
 },
 {
-"name": "k-aur-38.png",
-"url": "/ja/underground/?from=sapporo&to=tvtower&fxTime=13&tourT=0.38",
+"name": "k-apia-41.png",
+"url": "/ja/underground/?from=sapporo&to=gracery&fxTime=13&tourT=0.41",
 "waitMs": 17000
 },
 {
-"name": "k-aur-44.png",
-"url": "/ja/underground/?from=sapporo&to=tvtower&fxTime=13&tourT=0.44",
+"name": "k-aur-46.png",
+"url": "/ja/underground/?from=sapporo&to=tvtower&fxTime=13&tourT=0.46",
 "waitMs": 17000
 },
 {
-"name": "k-aur-38n.png",
-"url": "/ja/underground/?from=sapporo&to=tvtower&fxTime=21&tourT=0.38",
+"name": "k-aur-48.png",
+"url": "/ja/underground/?from=sapporo&to=tvtower&fxTime=21&tourT=0.48",
 "waitMs": 17000
 }
 ]
