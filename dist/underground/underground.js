@@ -9979,7 +9979,8 @@ function ugLiveStair(tour){
  var pos=[],col=[],cT=new THREE.Color(0xcfc9bc),cR=new THREE.Color(0x96918a),cN=new THREE.Color(0x5f5b55);
  function quad(p0,p1,p2,p3,c){[p0,p1,p2,p0,p2,p3].forEach(function(q){pos.push(q[0],q[1],q[2]);col.push(c.r,c.g,c.b);});}
  for(var k2=0;k2<N;k2++){var s0=k2*t,s1=s0+t,ya=y0+k2*r,yb=ya+r;
-  quad([s0,ya,-W],[s0,ya,W],[s0,yb,W],[s0,yb,-W],cR);
+  quad([s0,ya,-W],[s0,ya,W],[s0,yb-0.05,W],[s0,yb-0.05,-W],cR);
+  quad([s0-0.004,yb-0.05,-W],[s0-0.004,yb-0.05,W],[s0-0.004,yb,W],[s0-0.004,yb,-W],cN); // dark lip on each riser: the steps read from below too
   quad([s0,yb,-W],[s0,yb,W],[s1,yb,W],[s1,yb,-W],cT);
   quad([s0,yb+0.005,-W],[s0,yb+0.005,W],[s0+0.08,yb+0.005,W],[s0+0.08,yb+0.005,-W],cN);} // step edge line, so the steps read from above
  var sg=new THREE.BufferGeometry();sg.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));
