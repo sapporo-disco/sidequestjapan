@@ -9976,11 +9976,12 @@ function ugLiveStair(tour){
  routeGroup.traverse(function(m){if(m.isMesh&&m.userData.ugShaft&&!m.userData.ugLive)m.visible=false;});
  var g=new THREE.Group();g.position.set(a.x,0,a.z);g.rotation.y=-Math.atan2(dz,dx);
  // steps: risers facing down the stairs, treads facing up
- var pos=[],col=[],cT=new THREE.Color(0xcfc9bc),cR=new THREE.Color(0x96918a);
+ var pos=[],col=[],cT=new THREE.Color(0xcfc9bc),cR=new THREE.Color(0x96918a),cN=new THREE.Color(0x5f5b55);
  function quad(p0,p1,p2,p3,c){[p0,p1,p2,p0,p2,p3].forEach(function(q){pos.push(q[0],q[1],q[2]);col.push(c.r,c.g,c.b);});}
  for(var k2=0;k2<N;k2++){var s0=k2*t,s1=s0+t,ya=y0+k2*r,yb=ya+r;
   quad([s0,ya,-W],[s0,ya,W],[s0,yb,W],[s0,yb,-W],cR);
-  quad([s0,yb,-W],[s0,yb,W],[s1,yb,W],[s1,yb,-W],cT);}
+  quad([s0,yb,-W],[s0,yb,W],[s1,yb,W],[s1,yb,-W],cT);
+  quad([s0,yb+0.005,-W],[s0,yb+0.005,W],[s0+0.08,yb+0.005,W],[s0+0.08,yb+0.005,-W],cN);} // step edge line, so the steps read from above
  var sg=new THREE.BufferGeometry();sg.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));
  sg.setAttribute('color',new THREE.Float32BufferAttribute(col,3));
  var steps=new THREE.Mesh(sg,cMat(new THREE.MeshBasicMaterial({vertexColors:true,depthWrite:false}),0.98));
@@ -14015,7 +14016,9 @@ function animate(){
    var look=head.pos.clone();
    look.x+=(ahead.pos.x-head.pos.x)*0.6;
    look.z+=(ahead.pos.z-head.pos.z)*0.6;
-   look.y=head.pos.y+(lookUp===undefined?1.1:lookUp);
+   // going down (the JR escalator): look down it, not level at the wall
+   // across the well (critique 2026-12-17)
+   look.y=Math.min(head.pos.y,0.4*head.pos.y+0.6*ahead.pos.y)+(lookUp===undefined?1.1:lookUp);
    return{pos:pos,look:look};}
   // Above ground the camera leaves walking eye level and watches
   // from斜め上 (obliquely above, behind the arrow along the road):

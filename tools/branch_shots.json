@@ -1,32 +1,32 @@
 [
 {
-"name": "d-st-058.png",
+"name": "e-st-058.png",
 "url": "/ja/underground/?from=sapporo&to=apa&fxTime=13&tourT=0.580",
 "waitMs": 16000
 },
 {
-"name": "d-st-061.png",
+"name": "e-st-061.png",
 "url": "/ja/underground/?from=sapporo&to=apa&fxTime=13&tourT=0.610",
 "waitMs": 16000
 },
 {
-"name": "d-st-064.png",
-"url": "/ja/underground/?from=sapporo&to=apa&fxTime=13&tourT=0.640",
+"name": "e-tok-060.png",
+"url": "/ja/underground/?from=odori&to=tokurei&fxTime=13&tourT=0.600",
 "waitMs": 16000
 },
 {
-"name": "d-start-000.png",
-"url": "/ja/underground/?from=sapporo&to=apa&fxTime=13&tourT=0.000",
+"name": "e-start-025.png",
+"url": "/ja/underground/?from=sapporo&to=apa&fxTime=13&tourT=0.025",
 "waitMs": 16000
 },
 {
-"name": "d-start-001.png",
-"url": "/ja/underground/?from=sapporo&to=apa&fxTime=13&tourT=0.012",
+"name": "e-start-030.png",
+"url": "/ja/underground/?from=sapporo&to=apa&fxTime=13&tourT=0.030",
 "waitMs": 16000
 },
 {
-"name": "d-start-006.png",
-"url": "/ja/underground/?from=sapporo&to=apa&fxTime=13&tourT=0.060",
+"name": "e-start-040.png",
+"url": "/ja/underground/?from=sapporo&to=apa&fxTime=13&tourT=0.040",
 "waitMs": 16000
 }
 ]
