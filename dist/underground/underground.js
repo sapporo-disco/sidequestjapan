@@ -14838,7 +14838,7 @@ function animate(){
  if(indoorTour&&tour.ugrOut)indoorTour=false; // trial: the street shows through the top of the exit stairs
  // live: the street shows again a few metres before the top of the exit
  // stairs, so the opening is the street (it was a white or black screen)
- if(indoorTour&&tour.phase==='exit'&&tour._lsgSky&&tour._lsgSky.userData.c&&camera.position.distanceTo(tour._lsgSky.userData.c)<4.5)indoorTour=false;
+ if(indoorTour&&tour.phase==='exit'&&tour._lsgSky&&tour._lsgSky.userData.open&&camera.position.distanceTo(tour._lsgSky.userData.c)<4.5)indoorTour=false;
  {
   var f=(orbit.dist-750)/(1900-750);f=Math.max(0,Math.min(1,f));
   buildTarget=0.88+f*0.08;               // solid city at every zoom (0.52 read as overlapping ghosts)
@@ -14915,7 +14915,7 @@ function animate(){
  // within a few metres of the top of the exit stairs the street shows
  // again (seen from below the flat street layers are culled anyway), so
  // the opening is the real street, not a white or black screen
- var nearTop=!!(tour&&tour._lsgSky&&tour._lsgSky.userData.c&&camera.position.distanceTo(tour._lsgSky.userData.c)<4.5);
+ var nearTop=!!(tour&&tour._lsgSky&&tour._lsgSky.userData.open&&camera.position.distanceTo(tour._lsgSky.userData.c)<4.5);
  ugLowHide(scene,!!(tour&&!nearTop&&(UGR?tour.ugrCamLow:(camera.position.y<0.2||tourPoint(tour.arc||0).pos.y<-0.05))&&(tour.phase==='exit'||tour.phase==='surface')),surfaceHidden);
  if(UGR&&UGR.inBldHide)UGR.inBldHide(scene,tour,camera,!!(tour&&tour.ugrExit&&(tour.phase==='exit'||tour.phase==='surface')));
  if(UGR&&UGR.uiFocus)UGR.uiFocus(tour);
@@ -14927,9 +14927,12 @@ function animate(){
  if(tour&&tour._lsgSky){var lsk=tour._lsgSky;
   // fade the daylight out as the camera nears the top step, where the
   // street itself shows (branch shot j-surf-day: it filled the screen)
-  if(!lsk.userData.c){lsk.geometry.computeBoundingSphere();lsk.updateMatrixWorld(true);lsk.userData.c=lsk.localToWorld(lsk.geometry.boundingSphere.center.clone());}
+  if(!lsk.userData.c){lsk.geometry.computeBoundingSphere();lsk.updateMatrixWorld(true);lsk.userData.c=lsk.localToWorld(lsk.geometry.boundingSphere.center.clone());
+   // an exit that comes up inside a building keeps the street hidden (and
+   // its daylight) to the top: the street walls would cut the view there
+   lsk.userData.open=!(typeof buildingH==='function'&&buildingH(lsk.userData.c.x,lsk.userData.c.z)>0);}
   var lskD=camera.position.distanceTo(lsk.userData.c);
-  lsk.material.opacity=0.95*Math.max(0,Math.min(1,(lskD-4.5)/2.5));
+  lsk.material.opacity=lsk.userData.open?0.95*Math.max(0,Math.min(1,(lskD-4.5)/2.5)):0.95;
   lsk.visible=camera.position.y<0.15&&lsk.material.opacity>0.01;
   if(typeof skyUni!=='undefined'&&skyUni.low)tour._lsgSky.material.color.copy(skyUni.low.value);} // the sky at the horizon, day or night
  if(tour&&tour._lsg)tour._lsg.visible=tour.phase==='exit'||tour.phase==='surface'||(tour.phase==='follow'&&(tour.arc||0)>tour.underLen-30);
