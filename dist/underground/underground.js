@@ -1789,7 +1789,7 @@ function batchLines(mat,order,pts,pm){
  for(var i=0;i<pts.length;i+=3){
   _bv.set(pts[i],pts[i+1],pts[i+2]);if(pm)_bv.applyMatrix4(pm);
   bt.pos.push(_bv.x,_bv.y,_bv.z);}}
-var TREE_MESHES=[],TREE_MATS=[]; // tree batches, hidden in cutaway (v154)
+var TREE_MESHES=[],TREE_MATS=[],WI_MATS=[]; // tree batches, hidden in cutaway (v154); WI_MATS = illumination point materials, faded by day
 function flushBatches(){
  Object.keys(BATCHES).forEach(function(k){
   var bt=BATCHES[k],geo=unitGeo(bt.kind);
@@ -1821,7 +1821,7 @@ var _branchMat=new THREE.LineBasicMaterial({color:0x4a3d31,transparent:true,opac
 var _spruceMats=[0x33523e,0x3d5c46,0x2c4636].map(function(c){
  return new THREE.MeshLambertMaterial({color:c,transparent:true,opacity:0.96,depthWrite:false});});
 var _snowCapMat=new THREE.MeshLambertMaterial({color:0xeaf1f8,transparent:true,opacity:0.92,depthWrite:false});
-var _twigMat=new THREE.MeshLambertMaterial({color:0xdfe9f4,transparent:true,opacity:0.5,depthWrite:false}); // snow dusted on bare branches
+var _twigMat=new THREE.MeshLambertMaterial({color:0x5a4a3c,transparent:true,opacity:0.55,depthWrite:false}); // bare twig clusters, dark like the branches (winter photos); white here read as snow lumps
 function winterTree(parent,x,z,h,seed,spruce){
  var pm=parentMatrix(parent);
  var rnd=function(n){var v=Math.sin(seed*127.1+n*311.7)*43758.5453;return v-Math.floor(v);};
@@ -1856,7 +1856,7 @@ function winterTree(parent,x,z,h,seed,spruce){
   for(var c=0;c<3;c++)
    batchAdd('ico',_twigMat,5,pm,
     x+(rnd(c+20)-0.5)*h*0.34,h*(0.72+rnd(c+24)*0.22),z+(rnd(c+28)-0.5)*h*0.34,
-    h*0.05,h*0.035,h*0.05);
+    h*0.034,h*0.026,h*0.034);
  }
 }
 
@@ -1905,7 +1905,7 @@ function odoriFree(lx,lz,pad){pad=pad||0;
  var gm=parentMatrix(g);
  function box(w,h,d,x,y,z,mat,order){
   batchAdd('box',mat,order||3,gm,x,y,z,w,h,d);}
- var roseMat=new THREE.MeshLambertMaterial({color:0xc8d8c8,transparent:true,opacity:0.95,depthWrite:false});
+ var roseMat=new THREE.MeshLambertMaterial({color:0xa89878,transparent:true,opacity:0.95,depthWrite:false}); // winter: roses under straw matting (park association winter protection)
  for(var b=0;b<12;b++){
   var cx=ODORI_BLK[b][0],bl=ODORI_BLK[b][1];
   box(bl,1.6,ODORI_D,cx,0.8,0,lawnMat);                // lawn block
@@ -2311,12 +2311,23 @@ function buildingMaterial0(isRoof){
    ' float dif=max(dot(n,sunDir),0.0);',
    ' vec3 hemi=mix(vec3(0.30,0.33,0.42),vec3(0.62,0.68,0.82),n.y*0.5+0.5);',
    ' vec3 col;',
-   ' if(uRoof>0.5){',
-   '  float rpatch=hash(floor(vW.xz/7.0));',
-   '  vec3 roof=mix(base*0.55,vec3(0.16,0.18,0.22),0.45);',
-   '  vec3 snow=mix(vec3(0.82,0.87,0.94),vec3(0.92,0.94,0.98),rpatch);',
-   '  col=mix(roof,snow,0.62);',
-   '  if(rpatch>0.93)col*=0.55;',
+   ' if(uRoof>0.5){', // roofs from aerial photos (Claude 14:00 item 4)
+   '  float rpatch=hash(floor(vW.xz/11.0));',
+   '  float rb=hash(vec2(base.r*13.7+base.g*7.1,base.b*17.3+base.r*3.9));',
+   '  float warm=clamp((base.r-base.b)*3.0+0.35,0.0,1.0);',
+   '  vec3 membrane=mix(vec3(0.22,0.24,0.27),vec3(0.38,0.32,0.26),warm);',
+   '  vec3 concrete=mix(vec3(0.42,0.46,0.50),vec3(0.55,0.50,0.44),warm);',
+   '  vec3 greenish=vec3(0.36,0.44,0.40);',
+   '  vec3 roof=rb<0.45?membrane:(rb<0.82?concrete:greenish);',
+   '  roof=mix(roof,base*0.62,0.28);',
+   '  float snowAmt=0.38+0.34*hash(vec2(rb*91.7,base.g*57.3));',
+   '  float spatch=smoothstep(1.0-snowAmt-0.45,1.0-snowAmt+0.45,rpatch);',
+   '  vec3 snow=mix(vec3(0.80,0.86,0.93),vec3(0.92,0.94,0.98),rpatch);',
+   '  col=mix(roof,snow,spatch*0.68);',
+   '  float plant=hash(floor(vec2(vW.x/6.0,vW.z/4.5)));',
+   '  if(plant>0.93)col*=0.66;', // rooftop plant / dark units
+   '  float gravel=hash(floor(vW.xz/2.3));',
+   '  col*=0.97+0.05*gravel;',
    '  col*=hemi+vec3(1.0,0.82,0.62)*dif*0.55;',
    ' }else{',
    '  col=base*(hemi+vec3(1.0,0.80,0.58)*dif*0.75);',
@@ -3292,14 +3303,21 @@ function faceBox(w,h,d,x,y,z,texE,texW,texS,texN,roofColor){
  m.position.set(x,y,z);m.rotation.y=0.184;m.renderOrder=7;scene.add(m);return m;}
 // Snowy roof plane with patches and parapet shadow, for hand landmarks
 // whose plain roof slab looked like a white board from above.
-function roofSnow(w,d,x,y,z){
+function roofSnow(w,d,x,y,z,tone,seed){
+ // tone/seed from aerial photos: membrane colour differs per building,
+ // snow in patches, plant boxes in rows, parapet shadow at the edge.
+ seed=seed||0;
  var tex=canvasTex(512,384,function(g){
-  g.fillStyle='#9faab4';g.fillRect(0,0,512,384);
-  for(var i=0;i<90;i++){
-   var px=(i*137)%512,py=(i*89)%384,pr=12+((i*53)%42);
-   g.fillStyle=i%3?'rgba(226,233,240,0.42)':'rgba(188,198,208,0.40)';
+  g.fillStyle=tone||'#8b95a0';g.fillRect(0,0,512,384);
+  for(var i=0;i<70;i++){
+   var px=(i*137+seed*61)%512,py=(i*89+seed*37)%384,pr=10+((i*53)%38);
+   g.fillStyle=i%3?'rgba(230,237,244,0.50)':'rgba(196,206,216,0.42)';
    g.beginPath();g.ellipse(px,py,pr,pr*0.55,(i%7)*0.4,0,Math.PI*2);g.fill();}
-  g.strokeStyle='rgba(70,80,90,0.55)';g.lineWidth=10;g.strokeRect(5,5,502,374);
+  for(var b=0;b<9;b++){ // rooftop plant units
+   var bx=36+((b*173+seed*97)%420),by=30+((b*113+seed*53)%300);
+   g.fillStyle='rgba(52,58,64,0.88)';g.fillRect(bx,by,44+(b%3)*18,26+(b%2)*14);
+   g.fillStyle='rgba(232,238,244,0.75)';g.fillRect(bx,by,44+(b%3)*18,7);}
+  g.strokeStyle='rgba(58,64,70,0.65)';g.lineWidth=12;g.strokeRect(6,6,500,372);
   g.strokeStyle='rgba(90,100,110,0.35)';g.lineWidth=2;
   for(var l=0;l<6;l++){g.beginPath();g.moveTo(0,l*64);g.lineTo(512,l*64);g.stroke();}});
  var m=new THREE.Mesh(new THREE.PlaneGeometry(w,d),
@@ -3878,10 +3896,10 @@ wallText(BLD({cx:90,cz:-842,w:96,d:92,h:42}),'S',32,16,20,3.6,'快活CLUB 札幌
     var gr=g.createLinearGradient(0,0,0,h);gr.addColorStop(0,'#cfe0e6');gr.addColorStop(1,'#7f9fb0');
     g.fillStyle=gr;g.fillRect(4,8,w-8,h-14);g.fillStyle='#e8e0d0';g.fillRect(w/2-1,8,2,h-14);});
    // body with the south-east corner cut for the round tower (r 14)
-   block(-120,-44,-1415,-1342,10,37,wall,wall,wall,0xd9d2c4);
-   block(-44,-30,-1415,-1356,10,37,wall,wall,wall,0xd9d2c4);
-   block(-120,-44,-1415,-1342,47,4,top,top,top,0xe8e2d6);
-   block(-44,-30,-1415,-1356,47,4,top,top,top,0xe8e2d6);
+   block(-120,-44,-1415,-1342,10,37,wall,wall,wall,0x6b5f52); // Daimaru roof: dark warm membrane (aerial)
+   block(-44,-30,-1415,-1356,10,37,wall,wall,wall,0x6b5f52);
+   block(-120,-44,-1415,-1342,47,4,top,top,top,0x7d6f5e);
+   block(-44,-30,-1415,-1356,47,4,top,top,top,0x7d6f5e);
    block(-121,-44,-1416,-1341,0,10,arch,arch,arch,0xd9d2c4);
    block(-44,-29,-1416,-1356,0,10,arch,arch,arch,0xd9d2c4);
    // round glass corner tower
@@ -3914,6 +3932,10 @@ wallText(BLD({cx:90,cz:-842,w:96,d:92,h:42}),'S',32,16,20,3.6,'快活CLUB 札幌
    face(canvasTex(64,512,function(g){g.fillStyle='#2b3138';g.fillRect(0,0,64,512);
     g.fillStyle='#f0e7c8';g.fillRect(8,10,22,480);g.fillStyle='#3a5a9a';g.fillRect(34,10,22,480);}),5.5,30,-63,-1341.6,27,0);
    face(txt(L3('大丸札幌店','DAIMARU SAPPORO'),'#2b6f5c','#ece6da'),24,3,-95,-1341.6,49,0);
+   // rooftop plant rows (aerial: dark units in rows on the membrane)
+   [[-112,-92,-1402,-1392],[-84,-66,-1402,-1392],[-112,-94,-1382,-1372],
+    [-86,-64,-1382,-1372],[-108,-88,-1362,-1352]].forEach(function(q){
+    block(q[0],q[1],q[2],q[3],51,2.6,deck,deck,deck,0xb8c0c8);});
   })();
   // Station building and Stellar Place podium, south faces from the
   // owner's photos, in bands from the street up: lit shop glass; big tan
@@ -3937,11 +3959,19 @@ wallText(BLD({cx:90,cz:-842,w:96,d:92,h:42}),'S',32,16,20,3.6,'快活CLUB 札幌
    g.fillStyle='#d8e0dc';g.fillRect(0,0,3,h);g.fillRect(0,0,w,3);g.fillStyle='#5f7f78';g.fillRect(0,h-6,w,6);});
   function front(a0,a1,sf,bands){bands.forEach(function(b){       // thin facade layers
    block(a0,a1,sf-0.2,sf+(b[3]||0.6),b[0],b[1]-b[0],plain,b[2],plain,0xe4e0d6);});}
-  block(-30,140,-1420,-1376,0,47,plain,plain,plain,0xdfe5ea);
-  block(-26,136,-1416,-1380,47,4,green,green,green,0x8a949e);          // top glass band (set back)
+  block(-30,140,-1420,-1376,0,47,plain,plain,plain,0x707880); // station roof: mid grey (aerial)
+  block(-26,136,-1416,-1380,47,4,green,green,green,0x6d7d78);          // top glass band (set back), muted green-grey roof
   front(-30,140,-1376,[[0,10,shop],[10,26,panel],[26,31,winRow],[31,43,slits],[43,47,green,0.2]]);
-  block(140,235,-1420,-1342,0,40,plain,plain,plain,0xdfe5ea);
+  block(140,235,-1420,-1342,0,40,plain,plain,plain,0xa8adb2); // Stellar podium roof: pale grey (aerial)
   front(140,235,-1342,[[0,10,shop],[10,22,panel],[22,27,winRow],[27,37,slits],[37,40,green,0.2]]);
+  // rooftop plaza on the exposed south strip of the podium
+  // (aerial: pink-red paving with a green edge; Stellar Place 9F
+  //  "sora no hiroba Stella 9" rooftop plaza)
+  block(148,232,-1373,-1346,40,0.5,{color:0xc08574},{color:0xc08574},{color:0xc08574},0xc98d7c);
+  block(148,232,-1373,-1369,40.5,0.4,{color:0x5d7a58},{color:0x5d7a58},{color:0x5d7a58},0x6d8a64);
+  [[156,-1362],[186,-1362],[214,-1362]].forEach(function(q){
+   block(q[0],q[0]+12,q[1]-4,q[1]+4,40.5,2.2,deck,deck,deck,0xb8c0c8);}); // plant on the plaza roof
+  block(205,233,-1418,-1376,40,0.5,{color:0xc08574},{color:0xc08574},{color:0xc08574},0xc98d7c); // east strip of the plaza
   // blue glass panel with the star clock (west part of the station)
   var blueGrid=bay(48,48,3,3,function(g,w,h){g.fillStyle='#1c3f7a';g.fillRect(0,0,w,h);
    g.fillStyle='#4a6ea6';g.fillRect(0,0,2,h);g.fillRect(0,0,w,2);});
@@ -3967,13 +3997,28 @@ wallText(BLD({cx:90,cz:-842,w:96,d:92,h:42}),'S',32,16,20,3.6,'快活CLUB 札幌
    g.fillStyle='#55697c';g.fillRect(8,10,16,20);g.fillStyle='rgba(255,216,150,0.5)';g.fillRect(8,10,16,20);});
   var strip=bay(48,48,3,3.6,function(g,w,h){g.fillStyle='#1f3a66';g.fillRect(0,0,w,h);
    g.fillStyle='#3e5f92';g.fillRect(0,0,w,3);g.fillRect(0,0,2,h);});
-  block(142,202,-1420,-1376,40,64,tw,tw,tw,0xdfe5ea);
-  block(150,200,-1420,-1385,104,58,tw,tw,tw,0xdfe5ea);
+  block(142,202,-1420,-1376,40,64,tw,tw,tw,0x8a8d90); // JR Tower lower tier roof
+  block(150,200,-1420,-1385,104,58,tw,tw,tw,0x7d8288); // JR Tower shaft roof
   [[167,185,-1376.8,-1375.6,40,64],[167,183,-1385.8,-1384.6,104,58],[142.6+0,143.8,-1406,-1392,40,64],
    [149.4,150.6,-1410,-1396,104,58],[199.4,200.6,-1410,-1396,104,58],[201.4,202.6,-1406,-1392,40,64]].forEach(function(q){
    block(q[0],q[1],q[2],q[3],q[4],q[5],strip,strip,strip,0x1f3a66);});
-  block(150,200,-1420,-1385,162,10,towerTop,towerTop,towerTop,0x39434e);
-  var crown=W(175,-1402.5);lmBox(50,2.4,35,crown[0],173.2,crown[1],0xf2e6c8,0.97);
+  block(150,200,-1420,-1385,162,10,towerTop,towerTop,towerTop,0x4a5058);
+  var crown=W(175,-1402.5);lmBox(50,2.4,35,crown[0],173.2,crown[1],0xd8d2c4,0.97);
+  // helipad on the JR Tower roof (official floor list: rooftop heliport)
+  (function(){var hp=W(175,-1402.5);
+   var tex=canvasTex(256,256,function(g){
+    g.fillStyle='#3c4248';g.fillRect(0,0,256,256);
+    g.strokeStyle='#e8e4da';g.lineWidth=10;
+    g.beginPath();g.arc(128,128,104,0,Math.PI*2);g.stroke();
+    g.fillStyle='#e8e4da';g.textAlign='center';g.textBaseline='middle';
+    g.font='900 120px sans-serif';g.fillText('H',128,134);});
+   var m=new THREE.Mesh(new THREE.PlaneGeometry(24,24),
+    new THREE.MeshBasicMaterial({map:tex,transparent:true,opacity:0.98,depthWrite:true}));
+   m.rotation.x=-Math.PI/2;m.rotation.z=0.184;
+   m.position.set(hp[0],174.55,hp[1]);m.renderOrder=8;scene.add(m);})();
+  // plant on the exposed lower-tier roof strip (south of the shaft)
+  [[146,-1381],[164,-1381],[186,-1381]].forEach(function(q){
+   block(q[0],q[0]+10,q[1]-3,q[1]+3,104,3,deck,deck,deck,0xb8c0c8);});
   // names on the south faces (lit panels, readable from the plaza)
   var ja=CFG.lang==='ja';
   function nameTex(t,bg,fg){return canvasTex(512,128,function(g,w,h){g.fillStyle=bg;g.fillRect(0,0,w,h);
@@ -5286,7 +5331,7 @@ wallText(BLD({cx:90,cz:-842,w:96,d:92,h:42}),'S',32,16,20,3.6,'快活CLUB 札幌
     g.fillStyle='#232d38';g.fillRect(0,y+104,512,56);
     g.fillStyle='rgba(255,255,255,0.14)';g.fillRect(0,y+104,512,5);}});
   faceBox(w,h,d,cx,h/2,cz,tileTex(),tileTex(),tileTex(),tileTex(),0x8f979e);
-  roofSnow(w-1,d-1,cx,h+0.15,cz);
+  roofSnow(w-1,d-1,cx,h+0.15,cz,'#7e8894',3); // PARCO roof: blue-grey membrane (aerial)
   var gs=P(-w/2+15,d/2+0.35);
   texPlane(glassTex,26,17,gs[0],h-9.5,gs[1],0.184);
   var gw=P(-w/2-0.35,d/2-7);
@@ -5342,6 +5387,8 @@ wallText(BLD({cx:90,cz:-842,w:96,d:92,h:42}),'S',32,16,20,3.6,'快活CLUB 札幌
   lmBox(0.6,5,0.6,bp[0],h+1,bp[1],0x3a3f45,0.97);
   var ph=P(w/2-9,-d/2+8);
   lmBox(13,4,11,ph[0],h+2,ph[1],0xe4e1d8,0.97);
+  roofBox(BLD('parco'),12,-12,14,2.6,8,0x6a727c);
+  roofBox(BLD('parco'),-6,-14,10,2.2,7,0x7a828c);
  })();
  // North Pacific Bank head office (Odori Nishi 3). From photos:
  // a tall slab of horizontal bands with dark vertical joints,
@@ -5360,7 +5407,7 @@ wallText(BLD({cx:90,cz:-842,w:96,d:92,h:42}),'S',32,16,20,3.6,'快活CLUB 札幌
    g.fillStyle='#39434e';g.textAlign='left';
    g.font='700 34px sans-serif';g.fillText('北洋銀行',36,34);});
   faceBox(66,14,62,cx,7,cz,podTex,podTex,podTex,podTex,0xb9c2ca);
-  lmBox(68,1.2,64,cx,14.6,cz,0xdfe7ef,0.85);
+  lmBox(68,1.2,64,cx,14.6,cz,0x9aa0a4,0.92); // Hokuyo podium roof: grey (aerial)
   var towerTex=canvasTex(768,1024,function(g){
    g.fillStyle='#cfd4d2';g.fillRect(0,0,768,1024);
    for(var r=0;r<18;r++){
@@ -5370,7 +5417,8 @@ wallText(BLD({cx:90,cz:-842,w:96,d:92,h:42}),'S',32,16,20,3.6,'快活CLUB 札幌
    g.fillStyle='#2e3438';
    for(var f=0;f<=4;f++)g.fillRect(f*188-4,0,9,1024);});
   faceBox(56,82,52,cx,14+41,cz,towerTex,towerTex,towerTex,towerTex,0x9aa4ac);
-  lmBox(58,1.4,54,cx,96.7,cz,0xdfe7ef,0.9);
+  lmBox(58,1.4,54,cx,96.7,cz,0x7d848a,0.95); // Hokuyo tower roof: dark grey (aerial)
+  lmBox(20,3,14,cx-10,98.9,cz-8,0x6a727c,0.95); // rooftop plant
  })();
  // Sapporo Mitsukoshi (Minami 1 Nishi 3, B2-10F + rooftop plaza).
  // Position/size from the landmark registry (OSM footprint). From
@@ -5425,7 +5473,7 @@ wallText(BLD({cx:90,cz:-842,w:96,d:92,h:42}),'S',32,16,20,3.6,'快活CLUB 札幌
    g.fillStyle='rgba(24,34,44,0.9)';
    for(var m=0;m<=4;m++)g.fillRect(m*64-2,0,4,640);});
   faceBox(w,h,d,cx,h/2,cz,pleatTex(22),pleatTex(16),pleatTex(22),pleatTex(22),0x9a8870);
-  roofSnow(w-1,d-1,cx,h+0.15,cz);
+  roofSnow(w-1,d-1,cx,h+0.15,cz,'#8a7a66',5); // Mitsukoshi roof: warm beige-brown (aerial)
   var gs=P(w/2-7,d/2+0.35);
   texPlane(glassTex,10,h-6,gs[0],h/2+1,gs[1],0.184);
   var bannerTex=canvasTex(128,900,function(g){
@@ -5469,6 +5517,8 @@ wallText(BLD({cx:90,cz:-842,w:96,d:92,h:42}),'S',32,16,20,3.6,'快活CLUB 札幌
   lmBox(11,0.7,11,tp[0],h+18.3,tp[1],0xdfe7ef,0.85);
   var ph=P(-w/2+11,-4);
   lmBox(14,4.5,12,ph[0],h+2.2,ph[1],0xc4b49a,0.97);
+  roofBox(BLD('mitsukoshi'),-8,-13,16,2.6,8,0x7a6c58);
+  roofBox(BLD('mitsukoshi'),14,-12,11,2.2,7,0x8a7c66);
  })();
  // Marui Imai Sapporo (Minami 1 Nishi 2, Odori-kan 10F, Aurora Town B2).
  // From photos: white pleated walls (vertical ribs, narrow dark slits),
@@ -5504,7 +5554,7 @@ wallText(BLD({cx:90,cz:-842,w:96,d:92,h:42}),'S',32,16,20,3.6,'快活CLUB 札幌
     g.fillRect(c*64+4,r*64+4,56,56);}
    g.fillStyle='rgba(255,240,210,0.98)';g.fillRect(20,560,216,70);});
   faceBox(w,h,d,cx,h/2,cz,pleatTex(13),pleatTex(10),pleatTex(13),pleatTex(14),0x5c665e);
-  roofSnow(w-1,d-1,cx,h+0.15,cz);
+  roofSnow(w-1,d-1,cx,h+0.15,cz,'#a39a8c',7); // Marui Imai roof: pale warm grey (aerial)
   var ph=P(14,8);lmBox(22,6,16,ph[0],h+3,ph[1],0xe4e1d8,0.97); // penthouse
   var lat=P(2,-4);lmBox(26,5,14,lat[0],h+2.5,lat[1],0x8a6f4d,0.97); // lattice box
   // glass corner, north-west (Odori / Nishi 2 side)
@@ -5570,7 +5620,7 @@ wallText(BLD({cx:90,cz:-842,w:96,d:92,h:42}),'S',32,16,20,3.6,'快活CLUB 札幌
      g.fillStyle='rgba(255,232,190,0.97)';g.fillRect(e*128+14,532,100,92);
      g.fillStyle='rgba(60,50,40,0.85)';g.fillRect(e*128+60,532,8,92);}});}
   faceBox(w,h,d,cx,h/2,cz,faceTex(),faceTex(),faceTex(),faceTex(),0x9aa4ac);
-  roofSnow(w-1,d-1,cx,h+0.15,cz);
+  roofSnow(w-1,d-1,cx,h+0.15,cz,'#767e88',11); // PIVOT CROSS roof: dark grey (aerial)
   var sn=P(0,-d/2+2);
   signPlane('PIVOT CROSS',Math.min(w,26),4.6,sn[0],h+3,sn[1],Math.PI+0.184,'#bcc0c4','#3a4046');
   [-w/2+3,w/2-3].forEach(function(lx){
@@ -6259,7 +6309,7 @@ wallText(BLD({cx:90,cz:-842,w:96,d:92,h:42}),'S',32,16,20,3.6,'快活CLUB 札幌
   y0=y0||0;
   var tex=facadeTex(w,h,base,win,cols,rows,lit===undefined?0.5:lit);
   texBox(w,h,d,x,y0+h/2,z,tex,0x4c5864);
-  lmBox(w+2,1.4,d+2,x,y0+h+0.7,z,0xdfe7ef,0.9);
+  lmBox(w+2,1.4,d+2,x,y0+h+0.7,z,0xa7b0b8,0.94); // roof slab: grey, not a white board (aerial)
   if(sign){
    signPlane(sign,Math.min(w*0.4,9),7.5,x-0.183*(d/2+0.5),y0+h-5,z-0.983*(d/2+0.5),Math.PI+0.184,signBg,signFg);
    signPlane(sign,Math.min(d*0.35,9),7.5,x+0.983*(w/2+0.5),y0+h-5,z-0.183*(w/2+0.5),Math.PI/2+0.184,signBg,signFg);}}
@@ -7438,7 +7488,7 @@ wallText(BLD({cx:90,cz:-842,w:96,d:92,h:42}),'S',32,16,20,3.6,'快活CLUB 札幌
    crop(nSide,splitV,1-splitV),crop(nSide,splitV,1-splitV),
    crop(nLong,splitV,1-splitV),crop(nLong,splitV,1-splitV),0xd8dee4);
   // pale crown slab and the white fin wall at the east edge (photo)
-  lmBox(54,2.6,38,np[0],112.2,np[1],0xe8edf1,0.98);
+  lmBox(54,2.6,38,np[0],112.2,np[1],0xb4bcc2,0.98); // Link Tower crown: pale grey (aerial)
   var ep=P(34.5,-28);
   lmBox(1.6,104,40,ep[0],52,ep[1],0xe2e8ec,0.98);
   // entrance canopy on the south face of the North tower
@@ -7469,7 +7519,7 @@ wallText(BLD({cx:90,cz:-842,w:96,d:92,h:42}),'S',32,16,20,3.6,'快活CLUB 札幌
   var sLong=southTex(1024,true),sSide=southTex(640,false);
   var sp=P(6,23);
   faceBox(44,30,30,sp[0],15,sp[1],sSide,sSide,sLong,sLong,0xdde3e8);
-  lmBox(45,1.6,31,sp[0],30.8,sp[1],0xeef1f3,0.98);
+  lmBox(45,1.6,31,sp[0],30.8,sp[1],0xaab2b8,0.98); // Link Tower south roof: grey (aerial)
  })();
  // --- Meiji Yasuda Life Sapporo Odori Building (Odori Nishi 3):
  // 14F, 59.95 m, completed 2015 (official building page +
@@ -7526,7 +7576,7 @@ wallText(BLD({cx:90,cz:-842,w:96,d:92,h:42}),'S',32,16,20,3.6,'快活CLUB 札幌
    g.fillText('ie',128,92);});
   texPlane(redTex,5,2.5,rp[0],8,rp[1],Math.PI+0.184);
   // flat roof parapet and entrance canopy on the north face
-  lmBox(w+0.8,1.4,d+0.8,cx,h+0.5,cz,0xd4d9db,0.98);
+  lmBox(w+0.8,1.4,d+0.8,cx,h+0.5,cz,0x8f979e,0.98); // Meiji Yasuda roof: grey (aerial)
   var kp=P(-w*0.08,-d/2-2.4);
   lmBox(w*0.72,0.8,4.8,kp[0],7.6,kp[1],0x2a343c,0.98);
  })();
@@ -7734,15 +7784,15 @@ wallText(BLD({cx:90,cz:-842,w:96,d:92,h:42}),'S',32,16,20,3.6,'快活CLUB 札幌
   // same shapes as before, drawn through the instanced batches
   function bx(w,h,d,x,y,z,color,op,rx,ry,rz){
    batchAdd('box',bMat(color,op,true),7,null,x,y,z,w,h,d,rx||0,ry===undefined?0.184:ry,rz||0);}
-  var crownM=bMat(0x4c554e,0.92,false),crownSnowM=bMat(0xeef3f8,0.94,false), // bare winter crown, snow on top
+  var crownM=bMat(0x4a4238,0.92,false),crownSnowM=bMat(0xe8eef4,0.85,false), // bare winter crown (dark twigs), thin snow on top only
       shrubM=bMat(0x4d5f4c,0.97,false),shrubCapM=bMat(0xe8eef4,0.92,false),
       lampM=bMat(0xffd9a0,0.95,false,true);
   TREE_MATS.push(crownM,crownSnowM,shrubM,shrubCapM); // avenue trees: hide in cutaway
   function tree(x,z,s){
    bx(0.5*s,2.6*s,0.5*s,x,1.3*s,z,0x4a3a2c,0.95);
    // winter: smaller bare crown with snow lying over the top
-   batchAdd('sph108',crownM,7,null,x,4.2*s,z,1.18*s,1.3*s,1.18*s);
-   batchAdd('sph106',crownSnowM,7,null,x,5.0*s,z,1.05*s,1.05*s*0.4,1.05*s);}
+   batchAdd('sph108',crownM,7,null,x,4.2*s,z,1.05*s,1.25*s,1.05*s);
+   batchAdd('sph106',crownSnowM,7,null,x,5.25*s,z,0.72*s,0.72*s*0.22,0.72*s);}
   for(var i=1;i<pts.length;i++){
    var a=pts[i-1],b=pts[i],len=Math.hypot(b[0]-a[0],b[1]-a[1]);
    var ang=Math.atan2(b[0]-a[0],b[1]-a[1]);
@@ -7763,8 +7813,8 @@ wallText(BLD({cx:90,cz:-842,w:96,d:92,h:42}),'S',32,16,20,3.6,'快活CLUB 札幌
     var off=((md*7)%5)-2;
     batchAdd('sph97',shrubM,7,null,mx+nx0*off*0.55,1.05,mz+nz0*off*0.55,
      1.35,1.35*0.62,1.35*1.5,0,ang,0);
-    if(md%39<13)batchAdd('sph86',shrubCapM,7,null,mx+nx0*off*0.55,1.55,mz+nz0*off*0.55,
-     0.95,0.95*0.35,0.95*1.4,0,ang,0);}
+    if(md%39<13)batchAdd('sph86',shrubCapM,7,null,mx+nx0*off*0.55,1.5,mz+nz0*off*0.55,
+     0.8,0.8*0.25,0.8*1.25,0,ang,0);}
    for(var td=30;td<len-24;td+=36){       // harunire in the median
     var tf=td/len,tx=a[0]+(b[0]-a[0])*tf,tz=a[1]+(b[1]-a[1])*tf;
     bx(0.8,7.5,0.8,tx,4.4,tz,0x3d2e20,0.97);
@@ -8267,7 +8317,7 @@ wallText(BLD({cx:90,cz:-842,w:96,d:92,h:42}),'S',32,16,20,3.6,'快活CLUB 札幌
   texBox(64,124,58,cx-28,62,cz,towerTex,0x39434e);
   for(var i=0;i<9;i++)lmBox(1.4,124,1.4,cx-58+i*7.5,62,cz+29.6,0xd8e2ea,0.95);
   lmBox(63,3,57,cx-28,125.5,cz,0x39434e,0.97);
-  lmBox(63,0.8,57,cx-28,127.4,cz,0xdfe7ef,0.9);
+  lmBox(63,0.8,57,cx-28,127.4,cz,0x9aa4ac,0.92); // Sosei Square tower roof (aerial: pale, helipad side)
   var ssT=gridP(cx-28,cz,0,29.5);signPlane('HTB',30,10,ssT[0],112,ssT[1],0.184,'#ffffff','#e8384f');
   signPlane(L3('さっぽろ創世スクエア','SAPPORO SOSEI SQUARE'),
    40,7,ssT[0],18,ssT[1],0.184,'#24303c','#ffffff');
@@ -8276,7 +8326,7 @@ wallText(BLD({cx:90,cz:-842,w:96,d:92,h:42}),'S',32,16,20,3.6,'快活CLUB 札幌
   texBox(40,66,54,cx+25,33,cz+2,plazaTex,0x4a5a66);
   for(var j=0;j<8;j++)lmBox(1.6,66,1.6,cx+7+j*7.8,33,cz+29.6,0xe8eef4,0.95);
   lmBox(36,2.6,44,cx+25,67.3,cz+2,0x4a5a66,0.97);
-  lmBox(36,0.8,44,cx+25,69,cz+2,0xdfe7ef,0.9);
+  lmBox(36,0.8,44,cx+25,69,cz+2,0x8a949c,0.92); // Sosei Square low roof: grey (aerial)
   var ssH=gridP(cx+25,cz+2,0,27.5);signPlane('hitaru',34,9,ssH[0],54,ssH[1],0.184,'#1c2c3c','#ffffff');
   signPlane(L3('札幌市図書・情報館 / SCARTS','LIBRARY / SCARTS'),
    38,6.5,ssH[0],12,ssH[1],0.184,'#ffffff','#24303c');
@@ -8292,7 +8342,7 @@ wallText(BLD({cx:90,cz:-842,w:96,d:92,h:42}),'S',32,16,20,3.6,'快活CLUB 札幌
   for(var k=0;k<7;k++){var tx=cx-66+k*22;
    lmBox(0.5,5,0.5,tx,2.5,cz+44,0x5a4a3c,0.95);
    var crown=new THREE.Mesh(new THREE.SphereGeometry(2.6,10,8),
-    new THREE.MeshLambertMaterial({color:0xe8eef4}));
+    new THREE.MeshLambertMaterial({color:0x5a4f42})); // bare winter crown, not a snow ball
    crown.position.set(tx,6.4,cz+44);scene.add(crown);}
  })();
  // --- Susukino detail: neon sign rows along the crossing streets,
@@ -8692,6 +8742,7 @@ wallText(BLD({cx:90,cz:-842,w:96,d:92,h:42}),'S',32,16,20,3.6,'快活CLUB 札幌
    map:wiPoints.tex,sizeAttenuation:true,vertexColors:true,transparent:true,
    opacity:0.8,blending:THREE.AdditiveBlending,depthWrite:false}));
   pts.renderOrder=11;pts.frustumCulled=false;pts.userData.pointsOk='illumination bulbs on their trees/frames';
+  WI_MATS.push(pts.material); // daytime: bare trees, no white glow lumps
   TREE_MESHES.push(pts); // illumination tree glow: hide in cutaway (v154)
   (parent||scene).add(pts);return pts;}
  function wiRnd(seed){var v=Math.sin(seed*127.1)*43758.5453;return v-Math.floor(v);}
@@ -14994,6 +15045,7 @@ function fxApplyLight(){
   ['top','mid','low'].forEach(function(k){skyUni[k].value.copy(fxSkyNight[k]);});
  }
  fxWinMat.opacity=fxState.night?0.95*Math.max(0,1-day*1.6):0;
+ WI_MATS.forEach(function(m){m.opacity=0.85*Math.max(0,1-day*1.8);}); // illumination only toward evening/night
  if(fxClockEl)fxClockEl.textContent=fxClockText(h);
 }
 var fxDummy=new THREE.Object3D();
