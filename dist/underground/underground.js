@@ -9650,8 +9650,12 @@ function startTour(dense,dest,meters,segTags){
   lastUnder=path.length-1;}
  else if(ugrX){ugrX.under.forEach(function(q){path.push(new THREE.Vector3(q[0],q[1],q[2]));});lastUnder=path.length-1;}
  else{
+ // the last stretch is shorter than the stair run: the stairs start at
+ // its corner instead of a few metres back (the walk used to double back
+ // to the foot, and the camera brushed the steps; live check 2026-12-17)
+ var shortRun=!ugrStair&&dense.length>=2&&apLn<stairRun&&apLn>=7;
  dense.slice(0,-1).forEach(function(p){var w=ugW(p);path.push(new THREE.Vector3(w[0],DEPTH+0.3,w[1]));});
- path.push(new THREE.Vector3(stairBottom[0],DEPTH+0.3,stairBottom[1]));
+ if(!shortRun)path.push(new THREE.Vector3(stairBottom[0],DEPTH+0.3,stairBottom[1]));
  lastUnder=path.length-1;}
  if(ugrX)ugrX.top.forEach(function(q){path.push(new THREE.Vector3(q[0],q[1],q[2]));});
  else if(!direct&&!dDirect)path.push(new THREE.Vector3(np[0],0.3,np[1]));
@@ -9983,8 +9987,11 @@ function ugLiveStair(tour){
  steps.renderOrder=9;g.add(steps);
  // walls each side, from the floor up to the stair ceiling
  var sE=run+0.6,wsh=new THREE.Shape();
- wsh.moveTo(0,y0-0.05);wsh.lineTo(sE,y0-0.05);wsh.lineTo(sE,roofY(sE));
- var sK=(ceilY-3.0-y0)*run/rise;if(sK>0)wsh.lineTo(sK,ceilY);wsh.lineTo(0,ceilY);wsh.lineTo(0,y0-0.05);
+ // walls start 2.5 m up the run: a walk that turns into the stairs from
+ // the side passes the foot without going through them (live check)
+ var sW=2.5,sK=(ceilY-3.0-y0)*run/rise;
+ wsh.moveTo(sW,y0-0.05);wsh.lineTo(sE,y0-0.05);wsh.lineTo(sE,roofY(sE));
+ if(sK>sW)wsh.lineTo(sK,ceilY);wsh.lineTo(sW,roofY(sW));wsh.lineTo(sW,y0-0.05);
  var wm=oldWall||cMat(new THREE.MeshBasicMaterial({color:0xe9e6df,depthWrite:false}),0.95);
  if(wm.side!==THREE.DoubleSide){wm=wm.clone();wm.side=THREE.DoubleSide;if(corridorMats.indexOf(wm)<0&&wm.userData.baseOpacity!==undefined)corridorMats.push(wm);}
  [-W,W].forEach(function(z){var w=new THREE.Mesh(new THREE.ShapeGeometry(wsh),wm);w.position.z=z;w.renderOrder=9;g.add(w);});
