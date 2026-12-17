@@ -2,11 +2,9 @@ name: Survey 3D blocks (Claude + Muse)
 
 # 区画ごとの3D写真を撮って screenshots/survey/ に置く（README.md が一覧）。
 # 公開(deploy.yml)とは別。失敗しても公開は止まらない。
+# 2026-12-17 アニキ「回数を減らして」：GitHub Actions の使用上限に達したため、
+# push では動かさず、必要な時に手動（Actions 画面の Run workflow）で回す。
 on:
-  push:
-    branches: [main, 'claude/**']
-    paths-ignore:
-      - 'screenshots/**'
   workflow_dispatch:
 
 permissions:
