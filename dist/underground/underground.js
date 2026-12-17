@@ -1820,8 +1820,8 @@ var _trunkMat=new THREE.MeshLambertMaterial({color:0x5d4c3c,transparent:true,opa
 var _branchMat=new THREE.LineBasicMaterial({color:0x4a3d31,transparent:true,opacity:0.9,depthWrite:false});
 var _spruceMats=[0x33523e,0x3d5c46,0x2c4636].map(function(c){
  return new THREE.MeshLambertMaterial({color:c,transparent:true,opacity:0.96,depthWrite:false});});
-var _snowCapMat=new THREE.MeshLambertMaterial({color:0xc4d2de,transparent:true,opacity:0.75,depthWrite:false});
-var _twigMat=new THREE.MeshLambertMaterial({color:0x6d7f72,transparent:true,opacity:0.12,depthWrite:false});
+var _snowCapMat=new THREE.MeshLambertMaterial({color:0xeaf1f8,transparent:true,opacity:0.92,depthWrite:false});
+var _twigMat=new THREE.MeshLambertMaterial({color:0xdfe9f4,transparent:true,opacity:0.5,depthWrite:false}); // snow dusted on bare branches
 function winterTree(parent,x,z,h,seed,spruce){
  var pm=parentMatrix(parent);
  var rnd=function(n){var v=Math.sin(seed*127.1+n*311.7)*43758.5453;return v-Math.floor(v);};
@@ -1833,7 +1833,8 @@ function winterTree(parent,x,z,h,seed,spruce){
    var t=i/(tiers-1), r=(1-t*0.72)*h*0.30*(0.9+rnd(i)*0.25);
    batchAdd('cone9',_spruceMats[i%3],5,pm,
     x+(rnd(i+3)-0.5)*1.6,trunkH+h*0.16+i*h*0.19,z+(rnd(i+5)-0.5)*1.6,
-    r,h*0.34,r*(0.82+rnd(i+9)*0.3),0,rnd(i+7)*3.14,0);}
+    r,h*0.34,r*(0.82+rnd(i+9)*0.3),0,rnd(i+7)*3.14,0);
+}
   batchAdd('cone8',_snowCapMat,6,pm,x,h*0.98,z,h*0.07,h*0.12,h*0.07);
  }else{
   var pts=[];
@@ -2069,8 +2070,8 @@ function odoriFree(lx,lz,pad){pad=pad||0;
  // them the tall bank-side buildings looked as if they stood on
  // the river.
  [-1,1].forEach(function(sd){
-  strip(4.5,0.35,0xb9c6d4,0.98,4,sd*26.2);   // sidewalks (packed snow)
-  strip(9.0,0.5,0x141a22,0.99,4,sd*19.4);    // roadways (asphalt)
+  strip(4.5,0.35,0xcdd9e6,0.98,4,sd*26.2);   // sidewalks (packed snow)
+  strip(9.0,0.5,0x2c343e,0.99,4,sd*19.4);    // roadways (wet ploughed asphalt)
   strip(0.5,0.62,0xe8eef4,0.9,5,sd*15.2);    // kerb lines at park edge
   strip(0.4,0.62,0xd8e2ec,0.75,5,sd*23.6);   // outer edge lines
  });
@@ -2880,8 +2881,18 @@ fetch('/sky/city2.json').then(function(r){return r.json();}).then(function(city)
   })();
   roadGraph={nodes:nodes,adj:adj,segs:segs};
  })();
- // Roads must read at a glance: near-black asphalt, bright snow sidewalks,
- // white edge / centre / lane markings and zebra crossings on the avenues.
+ // Winter Sapporo roads (Claude 14:00 item 3). Street View cannot be
+ // fetched here, so colours were checked on winter street photos of
+ // central Sapporo instead: ploughed carriageways are wet dark blue-grey
+ // (not pure black), paler slush gathers toward the kerbs, sidewalks are
+ // near-white packed snow, and cleared snow is piled in banks along the
+ // carriageway / sidewalk boundary (Sapporo City snow-removal pages:
+ // sidewalk snow is stacked at that boundary, carriageway snow is pushed
+ // to the sidewalk side). Sources:
+ //  https://www.pexels.com/photo/winter-street-scene-in-sapporo-japan-36477214
+ //  https://www.pexels.com/photo/winter-street-scene-in-sapporo-hokkaido-39062419
+ //  https://www.pexels.com/photo/snowy-winter-street-in-sapporo-japan-36464542
+ //  https://www.city.sapporo.jp/kensetsu/yuki/sagyou/type/04.html
  // The underground stays the lead: markings sit under the buildings and
  // under the gold route, and the palette is flat, not glowing.
  var ASPHALT_SCALE={trunk:1.05,primary:1.05,secondary:1.05,tertiary:1.05,
@@ -2890,7 +2901,7 @@ fetch('/sky/city2.json').then(function(r){return r.json();}).then(function(city)
   var base=Math.max(4,Math.min(30,r.w||8));
   var sc=typeof scale==='object'?(scale[r.c]||1):scale;
   return base*sc+(add?(add[r.c]||0):0);}
- function roadGeo(widthScale,y,cols,add){
+ function roadGeo(widthScale,y,cols,add,slush){
   var pos=[],col=[],idx=[],vi=0;
   city.roads.forEach(function(r){
    var w=roadW(r,widthScale,add);
@@ -2900,39 +2911,46 @@ fetch('/sky/city2.json').then(function(r){return r.json();}).then(function(city)
     var dx=b[0]-a[0],dz=b[1]-a[1],ln=Math.hypot(dx,dz)||1;
     var nx=-dz/ln*w/2,nz=dx/ln*w/2;
     pos.push(p[0]+nx,y,p[1]+nz,p[0]-nx,y,p[1]-nz);
-    col.push(c[0],c[1],c[2],c[0],c[1],c[2]);
+    // edge vertices pale toward slush / packed snow; a deterministic
+    // wobble along the street stops the ribbon reading as flat paint
+    var hv=Math.sin(p[0]*12.9898+p[1]*78.233)*43758.5453;
+    var vf=0.94+0.12*(hv-Math.floor(hv)),ef=slush?1.32:1.0;
+    col.push(Math.min(1,c[0]*vf*ef),Math.min(1,c[1]*vf*ef),Math.min(1,c[2]*vf*ef),
+             Math.min(1,c[0]*vf*ef),Math.min(1,c[1]*vf*ef),Math.min(1,c[2]*vf*ef));
     if(i>0){var v=vi+(i-1)*2;idx.push(v,v+1,v+2,v+1,v+3,v+2);}}
    vi+=r.p.length*2;});
   var g=new THREE.BufferGeometry();
   g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));
   g.setAttribute('color',new THREE.Float32BufferAttribute(col,3));
   g.setIndex(idx);return g;}
- // Sidewalks are blue-grey packed snow, clearly darker than the snow
- // ground, and the asphalt is near-black: at overview distance the old
- // pale residential roads vanished into the snow ("ここに道路が見えない").
+ // Sidewalks are near-white packed snow (photos above), a step brighter
+ // than the translucent snow ground so the street edge still reads, and
+ // the asphalt is wet dark blue-grey: at overview distance the old pale
+ // residential roads vanished into the snow ("ここに道路が見えない"), so
+ // side streets stay darker than the sidewalk snow, just not black.
  var shoulder=new THREE.Mesh(roadGeo(
    {trunk:1.18,primary:1.18,secondary:1.18,tertiary:1.18,residential:1.30,unclassified:1.30,pedestrian:1.15},0.25,{
-   trunk:[0.50,0.57,0.68],primary:[0.50,0.57,0.68],secondary:[0.49,0.56,0.67],
-   tertiary:[0.48,0.55,0.66],residential:[0.46,0.53,0.64],unclassified:[0.46,0.53,0.64],
-   pedestrian:[0.54,0.60,0.70]},
+   trunk:[0.70,0.76,0.85],primary:[0.70,0.76,0.85],secondary:[0.68,0.74,0.83],
+   tertiary:[0.66,0.73,0.82],residential:[0.64,0.71,0.80],unclassified:[0.64,0.71,0.80],
+   pedestrian:[0.72,0.78,0.86]},
    {trunk:3,primary:3,secondary:3,tertiary:3,residential:3,unclassified:3,pedestrian:2}),
   new THREE.MeshBasicMaterial({vertexColors:true,transparent:true,opacity:0.98,depthWrite:false,side:THREE.DoubleSide})); // roadGeo winding faces down on southbound polylines: without DoubleSide the asphalt vanished and buildings looked like they stood on the pale snow band (user photo 2026-12-10)
  shoulder.renderOrder=3;scene.add(shoulder);
  var asphalt=new THREE.Mesh(roadGeo(ASPHALT_SCALE,0.45,{
-   trunk:[0.028,0.036,0.050],primary:[0.038,0.046,0.062],secondary:[0.050,0.058,0.076],
-   tertiary:[0.064,0.072,0.090],residential:[0.080,0.090,0.110],unclassified:[0.080,0.090,0.110],
-   pedestrian:[0.240,0.260,0.290]}),
+   trunk:[0.115,0.135,0.165],primary:[0.130,0.150,0.180],secondary:[0.150,0.170,0.200],
+   tertiary:[0.170,0.190,0.220],residential:[0.210,0.230,0.260],unclassified:[0.210,0.230,0.260],
+   pedestrian:[0.300,0.340,0.400]},null,true), // packed-snow street, darker than the sidewalk
   new THREE.MeshBasicMaterial({vertexColors:true,transparent:true,opacity:0.99,depthWrite:false,side:THREE.DoubleSide}));
  asphalt.renderOrder=4;scene.add(asphalt);
  // --- road markings: edge lines, dashed centre / lane lines, zebras ---
  (function markings(){
-  var solid=[],dash=[],lane=[],zebra=[];
+  var solid=[],dash=[],lane=[],zebra=[],slush=[];
   function quad(arr,cx,cz,dx,dz,len,wid,y){
    var nx=-dz*wid/2,nz=dx*wid/2,hx=dx*len/2,hz=dz*len/2,vi=arr.pos.length/3;
    arr.pos.push(cx-hx+nx,y,cz-hz+nz,cx-hx-nx,y,cz-hz-nz,cx+hx+nx,y,cz+hz+nz,cx+hx-nx,y,cz+hz-nz);
    arr.idx.push(vi,vi+1,vi+2,vi+1,vi+3,vi+2);}
   function bucket(){return{pos:[],idx:[]};}
-  solid=bucket();dash=bucket();lane=bucket();zebra=bucket();
+  solid=bucket();dash=bucket();lane=bucket();zebra=bucket();slush=bucket();
   var majorSegs=[];
   city.roads.forEach(function(r){
    if(r.c==='pedestrian')return;
@@ -2947,6 +2965,10 @@ fetch('/sky/city2.json').then(function(r){return r.json();}).then(function(city)
     var trim=len>30?Math.min(11,len*0.22):0,t0=trim,t1=len-trim;
     if(t1-t0<4)continue;
     var mx=a[0]+ux*(t0+t1)/2,mz=a[1]+uz*(t0+t1)/2,segLen=t1-t0;
+    { // pale slush / packed snow between the wheel tracks, both halves
+     [-1,1].forEach(function(sd){
+      var off=W/4*sd;
+      quad(slush,mx+nx*off,mz+nz*off,ux,uz,segLen,W*0.30,0.56);});}
     { // white edge lines just inside the kerb, side streets too
      [-1,1].forEach(function(sd){
       var off=(W/2-0.9)*sd;
@@ -2996,16 +3018,43 @@ fetch('/sky/city2.json').then(function(r){return r.json();}).then(function(city)
      var cx=cr.x+d[0]*(wo/2+4.6)*sd,cz=cr.z+d[1]*(wo/2+4.6)*sd;
      for(var s=-w/2+1.7;s<w/2-1.2;s+=2.5)
       quad(zebra,cx+nx*s,cz+nz*s,d[0],d[1],3.8,1.2,0.66);});});});
-  function addMark(arr,opacity){
+  function addMark(arr,opacity,color){
    if(!arr.idx.length)return;
    var g=new THREE.BufferGeometry();
    g.setAttribute('position',new THREE.Float32BufferAttribute(arr.pos,3));
    g.setIndex(arr.idx);
-   var m=new THREE.Mesh(g,new THREE.MeshBasicMaterial({color:0xf4f7fa,
+   var m=new THREE.Mesh(g,new THREE.MeshBasicMaterial({color:color||0xe8edf2,
     transparent:true,opacity:opacity,depthWrite:false,side:THREE.DoubleSide}));
    m.material.userData.baseOpacity=opacity;markingMats.push(m.material);
    m.renderOrder=5;scene.add(m);}
-  addMark(solid,0.85);addMark(dash,0.88);addMark(lane,0.48);addMark(zebra,0.92);
+  addMark(slush,0.20,0xaebfd2); // slush under the paint
+  addMark(solid,0.60);addMark(dash,0.63);addMark(lane,0.36);addMark(zebra,0.72); // paint dimmed by snow
+ })();
+ // Snowbanks along both kerbs of the avenues: cleared snow piled at the
+ // carriageway / sidewalk boundary, broken at crossings (trimmed segment
+ // ends) and entrances (deterministic gaps), dirty grey in patches where
+ // traffic throws slush onto it. Positions come from the road data only;
+ // nothing existing moves. Instanced through the batches (flushed below).
+ (function winterRoads(){
+  var bankM=bMat(0xe8eef5,0.97,true),dirtyM=bMat(0xc3cedb,0.97,true);
+  city.roads.forEach(function(r){
+   if(r.c!=='trunk'&&r.c!=='primary'&&r.c!=='secondary')return;
+   var W=roadW(r,ASPHALT_SCALE);
+   for(var i=1;i<r.p.length;i++){
+    var a=r.p[i-1],b=r.p[i],dx=b[0]-a[0],dz=b[1]-a[1],len=Math.hypot(dx,dz);
+    if(len<34)continue;
+    var ux=dx/len,uz=dz/len,nx=-uz,nz=ux,ang=Math.atan2(dx,dz);
+    for(var d=18;d<len-15;d+=17){
+     [-1,1].forEach(function(sd){
+      var x=a[0]+ux*d+nx*(W/2+2.0)*sd,z=a[1]+uz*d+nz*(W/2+2.0)*sd;
+      if(Math.abs(x)>950||z<-1200||z>1650)return;
+      if(roadClearance(x,z)<1.3)return; // never on a carriageway / crossing
+      if(Math.hypot(x+659,z+174)<22)return; // Odori W8 sculpture plaza
+      var hv=Math.sin(x*12.9898+z*78.233+sd*37.7)*43758.5453,h=hv-Math.floor(hv);
+      if(h<0.14)return; // gap: crossing, entrance, bus stop
+      var hh=0.78+h*0.55;
+      batchAdd('ico',h>0.58?dirtyM:bankM,5,null,x,hh*0.72,z,
+       1.30+h*0.30,hh,8.0,0,ang,0);});}}});
  })();
  // --- Sapporo streetcar, laid on the real streets. Facts used
  // (Sapporo City / Hokkaido Shimbun): Susukino stop at Minami 4 Nishi 4
@@ -7685,13 +7734,14 @@ wallText(BLD({cx:90,cz:-842,w:96,d:92,h:42}),'S',32,16,20,3.6,'快活CLUB 札幌
   // same shapes as before, drawn through the instanced batches
   function bx(w,h,d,x,y,z,color,op,rx,ry,rz){
    batchAdd('box',bMat(color,op,true),7,null,x,y,z,w,h,d,rx||0,ry===undefined?0.184:ry,rz||0);}
-  var crownM=bMat(0x44584a,0.95,false),crownSnowM=bMat(0xeef3f8,0.9,false),
+  var crownM=bMat(0x4c554e,0.92,false),crownSnowM=bMat(0xeef3f8,0.94,false), // bare winter crown, snow on top
       shrubM=bMat(0x4d5f4c,0.97,false),shrubCapM=bMat(0xe8eef4,0.92,false),
       lampM=bMat(0xffd9a0,0.95,false,true);
   TREE_MATS.push(crownM,crownSnowM,shrubM,shrubCapM); // avenue trees: hide in cutaway
   function tree(x,z,s){
    bx(0.5*s,2.6*s,0.5*s,x,1.3*s,z,0x4a3a2c,0.95);
-   batchAdd('sph108',crownM,7,null,x,4.2*s,z,1.45*s,1.45*s,1.45*s);
+   // winter: smaller bare crown with snow lying over the top
+   batchAdd('sph108',crownM,7,null,x,4.2*s,z,1.18*s,1.3*s,1.18*s);
    batchAdd('sph106',crownSnowM,7,null,x,5.0*s,z,1.05*s,1.05*s*0.4,1.05*s);}
   for(var i=1;i<pts.length;i++){
    var a=pts[i-1],b=pts[i],len=Math.hypot(b[0]-a[0],b[1]-a[1]);
