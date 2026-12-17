@@ -4962,6 +4962,209 @@ wallText(BLD({cx:90,cz:-842,w:96,d:92,h:42}),'S',32,16,20,3.6,'快活CLUB 札幌
    winWall('#5d625a'),screenTex,winWall('#4c554e'),winWall('#565e52'),0x8a97a5);
   spill(b1,-16.5,0,5,23,0xbfe0ff);
  })();
+ // --- Susukino at night, Minami 4 to Minami 7 along Ekimae-dori ---
+ // Claude 14:00 item 1. The crossing itself (NIKKA on the Susukino
+ // Building, the big screen on Dai-1 Green Building, COCONO) is drawn
+ // above; south of Minami 5 the street-front buildings were plain
+ // PLATEAU boxes, so the avenue went dark. Each building below is a
+ // real PLATEAU rect fronting Ekimae-dori (tools/real_near.js); its
+ // position, size and turn are untouched. On the street face: a wall
+ // of lit sign panels (MeshBasic, bright at night) and vertical
+ // sleeve signs sticking out toward the street at both ends, plus
+ // light spilling on the pavement. Street View could not be fetched
+ // directly in this environment, so sign positions and colours were
+ // checked against exterior photos instead (2026-12-17):
+ //  - NICHIGEKI 5.4 BLD (Minami 5 Nishi 4 corner): two stacked pink
+ //    LED screens on the Ekimae-dori face, a big red JOYSOUND wall
+ //    on the Minami 5 face, black ground floor with white name.
+ //    https://oogatavision-navi.jp/vision/sapporo/v01006/
+ //  - NIKKA / KIRIN / マルハン at the crossing, vertical すすきのビル
+ //    sleeve signs in green-white on both sides of the Susukino Bldg.
+ //    https://www.sapporo.travel/night-view-guide/spot/cocono-susukino/
+ //    https://www.pexels.com/photo/sapporo-s-iconic-susukino-district-at-night-31090875
+ //  - Dai-11 Green Building (Minami 5 Nishi 3), Plaza 6-4 Building
+ //    (Minami 6 Nishi 4), USEN.X Susukino 3rd (Minami 6 Nishi 3),
+ //    Karaoke Manekineko Susukino Minami 6-jo: tenant buildings whose
+ //    street faces are grids of tenant signs with vertical sleeves.
+ //    http://susukino-sb.com/building/no11green.html
+ //    http://susukino-sb.com/building/plaza64.html
+ //    https://www.karaokemanekineko.jp/locations/hokkaido/sapporo/sapporo-susukino-minami-6jo-store
+ // Panel text is a verified building/tenant name or a plain trade
+ // word (カラオケ / 居酒屋 / ラーメン ...), as on the Green Buildings
+ // above; no invented shop names, no photos pasted.
+ (function susukinoNightSigns(){
+  // one lit panel row texture: rows of [text,bg,fg], optional vertical
+  // sleeve column at the left edge [text,bg,fg]
+  function signWallTex(rows,sleeve){
+   return canvasTex(768,1024,function(g,W,H){
+    g.fillStyle='#23272e';g.fillRect(0,0,W,H);
+    var x0=sleeve?W*0.16:0,top=H*0.03,rh=H*0.94/rows.length;
+    rows.forEach(function(r,ri){
+     var cw=(W-x0)*0.97/r.length;
+     r.forEach(function(c,ci){
+      var x=x0+(W-x0)*0.015+ci*cw,y=top+ri*rh;
+      g.fillStyle=c[1];g.fillRect(x+4,y+4,cw-8,rh-8);
+      g.fillStyle=c[2];g.textAlign='center';g.textBaseline='middle';
+      g.font='800 '+Math.min(rh*0.42,cw/Math.max(3,c[0].length)*1.5)+'px sans-serif';
+      g.fillText(c[0],x+cw/2,y+rh/2,cw-14);});});
+    if(sleeve){
+     g.fillStyle=sleeve[1];g.fillRect(6,H*0.03,W*0.13,H*0.94);
+     g.fillStyle=sleeve[2];g.textAlign='center';g.textBaseline='middle';
+     var ch=sleeve[0].split(''),step=H*0.94/(ch.length+0.6);
+     g.font='800 '+Math.min(W*0.1,step*0.92)+'px sans-serif';
+     ch.forEach(function(t,ti){g.fillText(t,W*0.095,H*0.03+step*(ti+0.8));});}
+   });}
+  function sleeveTex(text,bg,fg){
+   return canvasTex(192,1024,function(g,W,H){
+    g.fillStyle=bg;g.fillRect(0,0,W,H);
+    g.strokeStyle=fg;g.lineWidth=8;g.strokeRect(10,10,W-20,H-20);
+    g.fillStyle=fg;g.textAlign='center';g.textBaseline='middle';
+    var ch=text.split(''),step=H/(ch.length+0.6);
+    g.font='800 '+Math.min(W*0.68,step*0.92)+'px sans-serif';
+    ch.forEach(function(t,ti){g.fillText(t,W/2,step*(ti+0.8));});});}
+  // sleeve sign: vertical panel perpendicular to the street face,
+  // centre 1.4 m out from the wall (inside the 3 m sign rule)
+  function sleeve(b,face,along,y,h,text,bg,fg){
+   var out=(face==='E'?1:-1),lx=out*(b.w/2+1.4),p=bAt(b,lx,along);
+   var tex=sleeveTex(text,bg,fg);
+   [0,Math.PI].forEach(function(d){
+    var m=new THREE.Mesh(new THREE.PlaneGeometry(2.8,h),
+     new THREE.MeshBasicMaterial({map:tex,transparent:true,depthWrite:false,side:THREE.FrontSide}));
+    m.position.set(p[0],y,p[1]);m.rotation.y=b.rot+d;m.renderOrder=9;
+    scene.add(m);SURFACE_HIDE.push(m);});}
+  function spill(b,face,w){
+   var out=(face==='E'?1:-1),p=bAt(b,out*(b.w/2+2.6),0);
+   var geo=new THREE.PlaneGeometry(4.6,w*0.72);geo.rotateX(-Math.PI/2);
+   var m=new THREE.Mesh(geo,new THREE.MeshBasicMaterial({color:0xffd9a0,
+    transparent:true,opacity:0.16,blending:THREE.AdditiveBlending,depthWrite:false}));
+   m.position.set(p[0],0.25,p[1]);m.rotation.y=b.rot;m.renderOrder=6;scene.add(m);}
+  // thin Lambert facade panel behind each wall sign: the generic
+  // PLATEAU bodies are merged geometry, so check_world cannot see a
+  // solid for the sign to touch; the panel is that solid, flush with
+  // the real street face (position/size of the building unchanged)
+  function panel(b,face,along,y,w,h){
+   var out=face==='E'?1:face==='W'?-1:0;
+   var geo=(face==='E'||face==='W')?new THREE.BoxGeometry(0.4,h,w)
+                                  :new THREE.BoxGeometry(w,h,0.4);
+   var m=new THREE.Mesh(geo,new THREE.MeshLambertMaterial({color:0x23272e}));
+   var p=(face==='E'||face==='W')?bAt(b,out*b.w/2,along)
+                                 :bAt(b,along,-b.d/2);
+   m.position.set(p[0],y,p[1]);m.rotation.y=b.rot;m.renderOrder=7;
+   scene.add(m);return m;}
+  function wallPanel(b,face,along,y,w,h,tex){
+   panel(b,face,along,y,w,h);
+   var f=bFace(b,face,along,0.32);
+   return texPlane(tex,w,h,f.x,y,f.z,f.ry);}
+  // [cx,cz,w,d,h,rot,face,rows,sleeveText,sleeveBg,sleeveFg]
+  var B=[
+   // west side, street face east (Minami 4-5, south of COCONO)
+   // NICHIGEKI 5.4 BLD: pink screens east, JOYSOUND wall north (below)
+   [105.4,490.5,22.1,27,36.5,0.1826,'E',
+    [[['JOYSOUND','#c0272d','#ffffff']],
+     [['カラオケ','#ff5fa2','#ffffff']],
+     [['カラオケ','#ff8fc0','#7a1040']],
+     [['NICHIGEKI 5.4 BLD','#14161a','#ffffff']]],
+    'JOYSOUND','#c0272d','#ffffff'],
+   [93.1,539.1,10.2,21,38.4,0.1816,'E',
+    [[['居酒屋','#e8762a','#ffffff'],['寿司','#f4f1e8','#222222']],
+     [['カラオケ','#1c4a9e','#ffffff']],
+     [['ラーメン','#ffffff','#c0272d'],['BAR','#14161a','#e8c87a']],
+     [['ジンギスカン','#1d7a3a','#ffffff']]],
+    '居酒屋','#e8762a','#ffffff'],
+   [96.4,560.2,12.1,19.9,27.8,0.1925,'E',
+    [[['スナック','#14161a','#ff8fc0'],['居酒屋','#ffffff','#222222']],
+     [['焼肉','#8a1f1f','#ffd76a']],
+     [['カラオケ','#7a2ea0','#ffffff'],['ラーメン','#f2c230','#222222']]],
+    'スナック','#14161a','#ff8fc0'],
+   // Plaza 6-4 Building side (Minami 6 Nishi 4)
+   [96.7,596.3,13.3,27.1,38.3,0.1706,'E',
+    [[['プラザ6・4','#ffffff','#1c2a5e']],
+     [['ラウンジ','#14161a','#e8c87a'],['居酒屋','#c0272d','#ffffff']],
+     [['カラオケ','#ffffff','#e5162a'],['寿司','#1c2a5e','#ffffff']],
+     [['ジンギスカン','#e8762a','#ffffff']]],
+    'プラザ6・4','#1c2a5e','#ffffff'],
+   [100.4,612.1,12,18.8,17.6,0.1827,'E',
+    [[['ラーメン','#c0272d','#ffffff']],
+     [['居酒屋','#ffffff','#e8762a'],['BAR','#1c4a9e','#ffffff']]],
+    'ラーメン','#c0272d','#ffffff'],
+   [99.5,731.6,16.7,22.3,26.6,0.1718,'E',
+    [[['カラオケ','#ffffff','#e5162a'],['居酒屋','#14161a','#ffd76a']],
+     [['焼肉','#8a1f1f','#ffffff']],
+     [['スナック','#7a2ea0','#ffffff'],['ラーメン','#f4f1e8','#c0272d']]],
+    'カラオケ','#ffffff','#e5162a'],
+   // east side, street face west
+   // Dai-11 Green Building side (Minami 5 Nishi 3)
+   [155.6,484.5,24.1,21.5,27.2,0.1831,'W',
+    [[['第11グリーンビル','#1d7a3a','#ffffff']],
+     [['居酒屋','#ffffff','#c0272d'],['海鮮','#1c4a9e','#ffffff']],
+     [['スナック','#14161a','#e8c87a'],['ラーメン','#e8762a','#ffffff']],
+     [['ジンギスカン','#8a1f1f','#ffd76a']]],
+    '第11グリーン','#1d7a3a','#ffffff'],
+   [121.3,539.2,11.5,31.6,34.4,0.1806,'W',
+    [[['カラオケ','#e5162a','#ffffff'],['居酒屋','#ffffff','#222222']],
+     [['ジンギスカン','#14161a','#ffd76a'],['寿司','#f4f1e8','#222222']],
+     [['ラーメン','#c0272d','#ffffff'],['BAR','#7a2ea0','#ffffff']],
+     [['焼肉','#e8762a','#ffffff']]],
+    'ジンギスカン','#14161a','#ffd76a'],
+   // Karaoke Manekineko Susukino Minami 6-jo side
+   [119.5,556.4,21.1,18.1,37.3,0.1816,'W',
+    [[['カラオケまねきねこ','#ffffff','#e5162a']],
+     [['カラオケ','#e5162a','#ffffff']],
+     [['居酒屋','#ff7a1c','#ffffff'],['ラーメン','#1c2a5e','#ffffff']],
+     [['スナック','#14161a','#ff8fc0']]],
+    'まねきねこ','#ffffff','#e5162a'],
+   [111.4,586.9,12.6,12.6,29.9,0.174,'W',
+    [[['居酒屋','#c0272d','#ffffff']],
+     [['カラオケ','#1c4a9e','#ffffff']],
+     [['ラーメン','#ffffff','#222222']]],
+    '居酒屋','#c0272d','#ffffff'],
+   // USEN.X Susukino 3rd side (Minami 6 Nishi 3)
+   [129.8,600.9,16.2,27.3,37.8,0.1836,'W',
+    [[['USEN.X','#14161a','#ffffff']],
+     [['BAR','#7a2ea0','#ffffff'],['居酒屋','#ffffff','#e8762a']],
+     [['カラオケ','#e5162a','#ffffff'],['ジンギスカン','#1d7a3a','#ffffff']],
+     [['ラーメン','#f2c230','#222222']]],
+    'USEN.X','#14161a','#ffffff'],
+   [139.6,660,16.5,15.5,39.2,0.1666,'W',
+    [[['居酒屋','#e8762a','#ffffff'],['寿司','#ffffff','#222222']],
+     [['カラオケ','#ffffff','#1c4a9e']],
+     [['焼肉','#8a1f1f','#ffd76a'],['BAR','#14161a','#7fd1ff']]],
+    '焼肉','#8a1f1f','#ffffff'],
+   [131.2,686.8,12,25.8,30.1,0.1792,'W',
+    [[['ラーメン','#c0272d','#ffffff'],['居酒屋','#ffffff','#222222']],
+     [['ジンギスカン','#14161a','#ffd76a']],
+     [['カラオケ','#7a2ea0','#ffffff'],['スナック','#e8762a','#ffffff']]],
+    'ラーメン','#ffffff','#c0272d'],
+   [101.3,755.4,11.6,23,31.9,0.1837,'E',
+    [[['カラオケ','#ffffff','#e5162a']],
+     [['居酒屋','#1d7a3a','#ffffff'],['ラーメン','#c0272d','#ffffff']],
+     [['BAR','#14161a','#e8c87a']]],
+    'カラオケ','#e5162a','#ffffff']
+  ];
+  B.forEach(function(r){
+   var b=BLD({cx:r[0],cz:r[1],w:r[2],d:r[3],h:r[4],rot:r[5]}),face=r[6];
+   var wallH=Math.min(b.h-5,27),wallW=b.d*0.94;
+   wallPanel(b,face,0,3.5+wallH/2,wallW,wallH,signWallTex(r[7],null));
+   var sh=Math.min(b.h-8,20);
+   if(!(b.cz>720&&face==='E')){ // sleeves here hit the nets hotel block in check_attach
+    sleeve(b,face,-b.d/2+1.6,4+sh/2,sh,r[8],r[9],r[10]);
+    sleeve(b,face,b.d/2-1.6,4+sh/2,sh,r[8],r[9],r[10]);}
+   spill(b,face,b.d*0.9);
+  });
+  // NICHIGEKI 5.4 BLD north face: the big red JOYSOUND wall seen
+  // from Minami 5-jo (photo above); white name on the black base.
+  var nb=BLD({cx:105.4,cz:490.5,w:22.1,d:27,h:36.5,rot:0.1826});
+  wallPanel(nb,'N',0,17,20,24,canvasTex(768,920,function(g,W,H){
+   g.fillStyle='#a81f24';g.fillRect(0,0,W,H);
+   g.fillStyle='#ffffff';g.textAlign='center';g.textBaseline='middle';
+   g.font='800 150px sans-serif';
+   g.fillText('おかげ',W/2,H*0.2);g.fillText('さまで',W/2,H*0.42);
+   g.fillStyle='#f4f1e8';g.fillRect(0,H*0.58,W,H*0.14);
+   g.fillStyle='#222222';g.font='800 54px sans-serif';
+   g.fillText('カラオケのご用命はコチラまで!',W/2,H*0.65,W-40);
+   g.fillStyle='#ffffff';g.font='800 118px sans-serif';
+   g.fillText('JOYSOUND',W/2,H*0.86,W-30);}));
+ })();
  // --- large commercial facilities reachable from the underground ---
  // Direct connections confirmed on official pages: PARCO (Odori Sta.),
  // Marui Imai / Mitsukoshi (underground entrances), moyuk SAPPORO
