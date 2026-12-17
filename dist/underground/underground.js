@@ -1697,7 +1697,7 @@ function updateTourHud(){
  if(nm){hudArea.textContent=nm;hudArea.style.borderLeftColor='#'+(('00000'+(SEG_COLOR[k]||0x19b8a6).toString(16)).slice(-6));
   hudArea.style.display='block';}else hudArea.style.display='none';
  var nt=null;
- for(i=0;i<(tour.turns||[]).length;i++)if(tour.turns[i].arc>arc-2){nt=tour.turns[i];break;}
+ for(i=0;i<(tour.turns||[]).length;i++)if(tour.turns[i].arc>arc-2||(tour.turns[i].dir==='up'&&arc<tour.exitArc-0.5)){nt=tour.turns[i];break;} // keep "stairs up" on the stairs (critique 2026-12-17)
  var txt,icon;
  if(nt){var dd=nt.arc-arc,act=HUD_TX[nt.dir]||'';icon=HUD_ICON[nt.dir]||'↑';
   txt=dd<4?act:(dd>250?HUD_TX.straight(hudRound(dd)):HUD_TX.turn(hudRound(dd),act));
@@ -9976,11 +9976,13 @@ function ugLiveStair(tour){
  routeGroup.traverse(function(m){if(m.isMesh&&m.userData.ugShaft&&!m.userData.ugLive)m.visible=false;});
  var g=new THREE.Group();g.position.set(a.x,0,a.z);g.rotation.y=-Math.atan2(dz,dx);
  // steps: risers facing down the stairs, treads facing up
- var pos=[],col=[],cT=new THREE.Color(0xcfc9bc),cR=new THREE.Color(0x96918a);
+ var pos=[],col=[],cT=new THREE.Color(0xcfc9bc),cR=new THREE.Color(0x96918a),cN=new THREE.Color(0x5f5b55);
  function quad(p0,p1,p2,p3,c){[p0,p1,p2,p0,p2,p3].forEach(function(q){pos.push(q[0],q[1],q[2]);col.push(c.r,c.g,c.b);});}
  for(var k2=0;k2<N;k2++){var s0=k2*t,s1=s0+t,ya=y0+k2*r,yb=ya+r;
-  quad([s0,ya,-W],[s0,ya,W],[s0,yb,W],[s0,yb,-W],cR);
-  quad([s0,yb,-W],[s0,yb,W],[s1,yb,W],[s1,yb,-W],cT);}
+  quad([s0,ya,-W],[s0,ya,W],[s0,yb-0.05,W],[s0,yb-0.05,-W],cR);
+  quad([s0-0.004,yb-0.05,-W],[s0-0.004,yb-0.05,W],[s0-0.004,yb,W],[s0-0.004,yb,-W],cN); // dark lip on each riser: the steps read from below too
+  quad([s0,yb,-W],[s0,yb,W],[s1,yb,W],[s1,yb,-W],cT);
+  quad([s0,yb+0.005,-W],[s0,yb+0.005,W],[s0+0.08,yb+0.005,W],[s0+0.08,yb+0.005,-W],cN);} // step edge line, so the steps read from above
  var sg=new THREE.BufferGeometry();sg.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));
  sg.setAttribute('color',new THREE.Float32BufferAttribute(col,3));
  var steps=new THREE.Mesh(sg,cMat(new THREE.MeshBasicMaterial({vertexColors:true,depthWrite:false}),0.98));
@@ -10015,7 +10017,7 @@ function ugLiveStair(tour){
  var skyM=new THREE.MeshBasicMaterial({color:0xeef2f5,transparent:true,opacity:0.95,depthTest:false,depthWrite:false});
  var skyP=new THREE.Mesh(sky,skyM);skyP.renderOrder=9;g.add(skyP);tour._lsgSky=skyP;
  g.traverse(function(m){m.userData.ugShaft=true;m.userData.ugLive=true;});
- routeGroup.add(g);tour._lsg=g;}
+ routeGroup.add(g);tour._lsg=g;tour._climb={look:new THREE.Vector3(b.x+dx/run*6,b.y+1.0,b.z+dz/run*6)};}
 function ugStairHoles(scene,tour){
  if(!tour||tour._holes)return;tour._holes=true;
  if(tour.exitArc-tour.underLen<1)return; // walk ends underground: no stairs, no opening
@@ -14015,7 +14017,9 @@ function animate(){
    var look=head.pos.clone();
    look.x+=(ahead.pos.x-head.pos.x)*0.6;
    look.z+=(ahead.pos.z-head.pos.z)*0.6;
-   look.y=head.pos.y+(lookUp===undefined?1.1:lookUp);
+   // going down (the JR escalator): look down it, not level at the wall
+   // across the well (critique 2026-12-17)
+   look.y=Math.min(head.pos.y,0.4*head.pos.y+0.6*ahead.pos.y)+(lookUp===undefined?1.1:lookUp);
    return{pos:pos,look:look};}
   // Above ground the camera leaves walking eye level and watches
   // from斜め上 (obliquely above, behind the arrow along the road):
@@ -14234,7 +14238,10 @@ function animate(){
     // live: climb the stairs behind the arrow, under the stair ceiling;
     // the camera leaves the shaft only after the arrow is on the street
     // (owner 2026-12-17: 「天井を突き破る」)
-    if(!UGR&&tour.exitArc-tour.underLen>=1){camOverride=behindArrowCam(exitHeadArc,8);corridorTarget=1;}
+    if(!UGR&&tour.exitArc-tour.underLen>=1){camOverride=behindArrowCam(exitHeadArc,8);corridorTarget=1;
+     // look up the stairs, not round the next corner: the steps fill the
+     // lower screen and the daylight shows at the top (critique 2026-12-17)
+     if(tour._climb)camOverride.look.lerp(tour._climb.look,smooth01((0.8-camOverride.pos.y)/1.6));}
     if(UGR&&UGR.exitCam&&tour.ugrExit){var uxc=UGR.exitCam(tour,exitHeadArc,xe,tourPoint);
      if(uxc){camOverride=uxc.cam;corridorTarget=uxc.corr;if(pulse)pulse.visible=false;tour.fov=uxc.fov;}}
    }else if(tf<SURF_END){tour.phase='surface';
@@ -14251,6 +14258,7 @@ function animate(){
     else if(!UGR){ // follow the arrow up and out of the stairway, then rise
      var su=surfArc-tour.exitArc,sbd=Math.max(1.5,8-su),sw=behindArrowCam(surfArc,sbd);
      var sF=smooth01((su-6.5)/Math.max(1,Math.min(14,tour.total-tour.exitArc-6.5)));
+     if(tour._climb)sw.look.lerp(tour._climb.look,smooth01((0.8-sw.pos.y)/1.6));
      camOverride={pos:sw.pos.clone().lerp(camOverride.pos,sF),look:sw.look.clone().lerp(camOverride.look,sF)};
      corridorTarget=(1-sF)+sF*corridorTarget;}
     if(UGR&&UGR.surfCam&&tour.ugrExit){var usc=UGR.surfCam(tour,surfArc,tourPoint,camOverride);
