@@ -758,6 +758,11 @@ var SEG_NAME={ // segment label key by edge
  'aurora1-bcW':'gallery500','bcW-bcSta':'busConc','bcSta-bcE':'busConc',
  'aurora2-nishi2':'nishi2','nishi2-soseiSq':'nishi2',
  };
+// Pole Town shops, north to south, in the order of the official floor map
+// (sapporo-chikagai.jp chikamap_j.pdf, Nov 2026; tools/shops_place.json by Muse).
+// The map gives order and side only, no metres: drawPoleShops spreads them evenly.
+var POLE_SHOPS={W:["ジュアン", "POPUP SHOP", "Laline", "natural couture", "an-zu", "L'OCCITANE", "one after another NICE CLAUP", "&Candy.r", "FUJIMEGANE KIDS COLLECTION", "可否茶館", "CHARLES & KEITH", "生活の木", "POPUP SHOP", "Marché de Bleuet plus", "BRADELIS New York", "Atsugi", "Maison de FLEUR", "Dr.Martens SAPPORO", "cassetto Plus", "COSMETICS SHIMOZUMA", "ロシェ", "SAPPOROギフトショップようこそ", "クィールサックスバー", "サーティワンアイスクリーム", "HTBコーナー", "DREAM DOLCE", "クリスピー・クリーム・ドーナツ", "北海道銀行ATM", "HABA", "WACOAL minette", "TOKYO SHIRTS", "FONTAINE COUTURE", "リサイクル着物 和ものや傳", "Raffine", "Bánh mì Saigon Fresh", "とんかつ和幸", "セブン銀行ATM", "牛たん焼き仙台辺見", "アシックスウォーキング", "ローソン", "Mark工房 by UNIFORUM", "atelier haruka"],
+E:["靴下屋なかの", "GALA", "きものやまと", "宝くじ売場", "ROPÉ PICNIC", "シューズショップIWAI/ハッシュパピー", "SM2 ehkä söpö", "SATELLITE", "果汁工房果琳", "ペンギンベーカリーCoco", "COMME CA ISM", "VIBRAND Sparkl", "Heart dance", "3COINS", "urnis/C", "WWS", "KINOTOYA BAKE", "NATURAL KITCHEN and select", "富澤商店", "Lumiere", "LUDIC PARK PALEMO STORE", "MISTER MINIT", "PRONTO", "JUPITER", "STONE MARKET", "楽天モバイル", "ルーハシモト", "カフェ・バザール", "てもみん", "すき家", "ヴァンクールMAKI", "CAFE工房 MISUZU"]};
 var SEG_COLOR={apia:0x9a6ad8,sapporoConc:0x7fb2d9,chikaho:0x19b8a6,odoriSta:0x5b8fd6,aurora:0xf09a2e,gallery500:0xd65a7a,busConc:0xe8862e,tohoConc:0x2a8fc8,pole:0x35b56a,nishi2:0xe65aa0};
 // Official hours only. Shop hours are NOT passage hours: where the
 // passage closing time was not confirmed on an official page, say so.
@@ -10501,6 +10506,72 @@ function angleLerp(a,b,f){
 // so the buildings above remain visible: a cross-section of the city.
 function cMat(mat,base){mat.transparent=true;mat.opacity=0;mat.depthTest=false;
  mat.userData.baseOpacity=base;corridorMats.push(mat);return mat;}
+// Pole Town shop fronts (critique 2026-12-17: "no shops along the passage").
+// Names and order come from the official floor map (POLE_SHOPS); the map has
+// no metres, so the shops are spread evenly between the north end (south edge
+// of Odori Park) and the Susukino concourse, leaving the cross passages and
+// exits at the block corners open. No photos: plain lit fronts and name bands.
+var _poleShopTex=null;
+function poleShopTex(){
+ if(_poleShopTex)return _poleShopTex;
+ var names=POLE_SHOPS.W.concat(POLE_SHOPS.E),RH=48,rows=Math.ceil(names.length/2),H=64;
+ while(H<rows*RH)H*=2;
+ var cells=[];
+ var sign=canvasTex(1024,H,function(g){
+  g.fillStyle='#24221f';g.fillRect(0,0,1024,H);
+  g.textAlign='center';g.textBaseline='middle';
+  names.forEach(function(nm,i){var cx=(i%2)*512,cy=Math.floor(i/2)*RH;
+   g.fillStyle='rgba(255,255,255,0.12)';g.fillRect(cx,cy+RH-3,512,3);
+   var fs=30;g.font='700 '+fs+'px sans-serif';
+   while(g.measureText(nm).width>470&&fs>12){fs-=2;g.font='700 '+fs+'px sans-serif';}
+   g.fillStyle='#f6f1e6';g.fillText(nm,cx+256,cy+RH/2+1);
+   cells.push([cx/1024,1-(cy+RH)/H,(cx+512)/1024,1-cy/H]);});});
+ var glass=canvasTex(512,128,function(g){ // lit front, same look as the pole walls
+  var gr=g.createLinearGradient(0,0,0,128);gr.addColorStop(0,'#ffe9c4');gr.addColorStop(1,'#d8b98a');
+  g.fillStyle=gr;g.fillRect(0,0,512,128);
+  var cols=['#e86a1e','#c04a3a','#2e7a8e','#c8a028','#5e8e5e','#7a5a9e'],k=7;
+  function rnd(){k=(k*16807)%2147483647;return k/2147483647;}
+  g.fillStyle='rgba(90,64,40,0.55)';for(var r=0;r<3;r++)g.fillRect(0,34+r*30,512,5);
+  g.globalAlpha=0.55;for(var r2=0;r2<3;r2++)for(var x=6;x<506;){var w=8+rnd()*18;
+   g.fillStyle=cols[Math.floor(rnd()*cols.length)];g.fillRect(x,14+r2*30,w,18);x+=w+4+rnd()*10;}
+  g.globalAlpha=1;g.fillStyle='rgba(70,48,28,0.35)';g.fillRect(0,104,512,24);
+  g.fillStyle='rgba(40,34,28,0.9)';for(var m=0;m<512;m+=128)g.fillRect(m,0,5,128);
+  g.fillStyle='rgba(255,255,255,0.28)';g.beginPath();g.moveTo(60,128);g.lineTo(200,0);g.lineTo(250,0);g.lineTo(110,128);g.closePath();g.fill();});
+ glass.wrapS=THREE.RepeatWrapping;
+ _poleShopTex={sign:sign,glass:glass,cells:cells,nW:POLE_SHOPS.W.length};
+ return _poleShopTex;}
+function drawPoleShops(grp,rp,rw){
+ var T=poleShopTex(),Z0=-40,Z1=340,GAP=7,cuts=[N.nan1[1],N.nan2[1],N.tanuki[1],N.nan3[1]];
+ var iv=[],a=Z0;cuts.forEach(function(c){iv.push([a,c-GAP]);a=c+GAP;});iv.push([a,Z1]);
+ var L=iv.reduce(function(t,v){return t+v[1]-v[0];},0);
+ function atLen(t){for(var i=0;i<iv.length;i++){var d=iv[i][1]-iv[i][0];if(t<=d)return iv[i][0]+t;t-=d;}return Z1;}
+ function wallAt(z){for(var i=0;i+1<rp.length;i++){var A=rp[i],B=rp[i+1];
+   if((z-A[1])*(z-B[1])>0||A[1]===B[1])continue;
+   if(Math.abs(B[0]-A[0])>0.3*Math.abs(B[1]-A[1]))continue;
+   var t=(z-A[1])/(B[1]-A[1]);return{x:A[0]+(B[0]-A[0])*t,hw:rw[i]+(rw[i+1]-rw[i])*t};}
+  return null;}
+ var G={g:[],gu:[],s:[],su:[],f:[]};
+ function q(arr,uv,x,y0,y1,za,zb,u){arr.push(x,y0,za,x,y0,zb,x,y1,zb,x,y0,za,x,y1,zb,x,y1,za);
+  if(uv)uv.push(u[0],u[1],u[2],u[1],u[2],u[3],u[0],u[1],u[2],u[3],u[0],u[3]);}
+ [['W',-1,0],['E',1,T.nW]].forEach(function(sd){
+  var list=POLE_SHOPS[sd[0]],n=list.length,span=L/n;
+  for(var k=0;k<n;k++){
+   var za=atLen(k*span),zb=atLen((k+1)*span);
+   if(zb-za<span*0.6)continue; // straddles a corner gap
+   var zc=(za+zb)/2,w0=wallAt(za+0.3),w1=wallAt(zb-0.3),wc=wallAt(zc);
+   if(!w0||!w1||!wc)continue; // this route does not run past it
+   var x=wc.x+sd[1]*(wc.hw+0.22),p0=za+0.25,p1=zb-0.25,c=T.cells[sd[2]+k];
+   q(G.g,G.gu,x,DEPTH+0.15,DEPTH+2.55,p0,p1,[0,0,(p1-p0)/7,1]);
+   q(G.s,G.su,x-sd[1]*0.02,DEPTH+2.62,DEPTH+3.22,p0,p1,
+    sd[1]<0?[c[2],c[1],c[0],c[3]]:[c[0],c[1],c[2],c[3]]);
+   q(G.f,null,x-sd[1]*0.03,DEPTH+0.15,DEPTH+3.3,za-0.25,za+0.25);}});
+ function mesh(pos,uv,mat){if(!pos.length)return;var geo=new THREE.BufferGeometry();
+  geo.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));
+  if(uv)geo.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2));
+  var m=new THREE.Mesh(geo,mat);m.renderOrder=9;m.frustumCulled=false;m.userData.poleShops=true;grp.add(m);}
+ mesh(G.g,G.gu,cMat(new THREE.MeshBasicMaterial({map:T.glass,depthWrite:false,side:THREE.DoubleSide}),0.96));
+ mesh(G.s,G.su,cMat(new THREE.MeshBasicMaterial({map:T.sign,depthWrite:false,side:THREE.DoubleSide}),0.97));
+ mesh(G.f,null,cMat(new THREE.MeshBasicMaterial({color:0x4f4a44,depthWrite:false,side:THREE.DoubleSide}),0.97));}
 function offsetRibbon(pts,offset,width,y,mat,uvK){
  var pos=[],idx=[],uv=[];
  for(var i=0;i<pts.length;i++){
@@ -12522,6 +12593,7 @@ function buildCorridor(dense,segTags){
   (tacOffs||[null]).forEach(function(to){
    var tac=offsetRibbon(rp,to===null?rw.map(function(w){return -w+2.3;}):to,0.6,DEPTH+0.32,tactileMat,2.2);
    tac.renderOrder=9;grp.add(tac);});
+  if(run.tag==='pole')drawPoleShops(grp,rp,rw); // shop fronts with their real names
   [-1,1].forEach(function(side){
    // wall in chunks, leaving an opening where a ticket gate stands
    var chunk=[],chunkOff=[],chunkCeil=[],chunkS=[];
