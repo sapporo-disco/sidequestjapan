@@ -14909,7 +14909,11 @@ function animate(){
  // the moment the eye came out (the park sheet over the stairwell, 2026-12-14)
  // live page: the camera waits below the street, then rises through the
  // street layers while the walker is still on the ramp up
- ugLowHide(scene,!!(tour&&(UGR?tour.ugrCamLow:(camera.position.y<0.2||tourPoint(tour.arc||0).pos.y<-0.05))&&(tour.phase==='exit'||tour.phase==='surface')),surfaceHidden);
+ // within a few metres of the top of the exit stairs the street shows
+ // again (seen from below the flat street layers are culled anyway), so
+ // the opening is the real street, not a white or black screen
+ var nearTop=!!(tour&&tour._lsgSky&&tour._lsgSky.userData.c&&camera.position.distanceTo(tour._lsgSky.userData.c)<4.5);
+ ugLowHide(scene,!!(tour&&!nearTop&&(UGR?tour.ugrCamLow:(camera.position.y<0.2||tourPoint(tour.arc||0).pos.y<-0.05))&&(tour.phase==='exit'||tour.phase==='surface')),surfaceHidden);
  if(UGR&&UGR.inBldHide)UGR.inBldHide(scene,tour,camera,!!(tour&&tour.ugrExit&&(tour.phase==='exit'||tour.phase==='surface')));
  if(UGR&&UGR.uiFocus)UGR.uiFocus(tour);
  if(tour&&(tour.phase==='approach'||tour.phase==='follow'))ugWalkHoles(scene,tour);
@@ -14918,11 +14922,11 @@ function animate(){
   ugSightHide(scene,camera,shOn,tour,shOn?tourPoint(tour.arc||0).pos.add(new THREE.Vector3(0,1,0)):null);}
  if(tour&&!UGR&&(tour.phase==='follow'||tour.phase==='exit'||tour.phase==='surface'))ugStairHoles(scene,tour);
  if(tour&&tour._lsgSky){var lsk=tour._lsgSky;
-  // fade the daylight out as the camera reaches the top step, so it
-  // never fills the screen just before the street (branch shot j-surf-day)
+  // fade the daylight out as the camera nears the top step, where the
+  // street itself shows (branch shot j-surf-day: it filled the screen)
   if(!lsk.userData.c){lsk.geometry.computeBoundingSphere();lsk.updateMatrixWorld(true);lsk.userData.c=lsk.localToWorld(lsk.geometry.boundingSphere.center.clone());}
   var lskD=camera.position.distanceTo(lsk.userData.c);
-  lsk.material.opacity=0.95*Math.max(0,Math.min(1,(lskD-3)/5));
+  lsk.material.opacity=0.95*Math.max(0,Math.min(1,(lskD-4.5)/2.5));
   lsk.visible=camera.position.y<0.15&&lsk.material.opacity>0.01;
   if(typeof skyUni!=='undefined'&&skyUni.low)tour._lsgSky.material.color.copy(skyUni.low.value);} // the sky at the horizon, day or night
  if(tour&&tour._lsg)tour._lsg.visible=tour.phase==='exit'||tour.phase==='surface'||(tour.phase==='follow'&&(tour.arc||0)>tour.underLen-30);
