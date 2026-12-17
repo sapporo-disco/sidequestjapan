@@ -1,6 +1,6 @@
 # 3D 区画写真（自動撮影）
 
-撮影 2026/12/17 15:04:26 JST・commit 9f38ba0
+撮影 2026/12/17 15:27:12 JST・commit 6db0461
 
 丸の色 = tools/check_world.js が実際の地図データ（PLATEAU・OSM）とズレていると判定した物：赤 道路上、橙 建物が道路にはみ出し、紫 下に実際の建物がない、黄 通りに対して斜め、茶 実際の屋根より高すぎ、緑 公園・広場が道路をふさぐ、水色 広場・校庭が建物の上、ピンク 看板が建物から離れている、青 川が水面の外。
 全体で 道路上 2742 件・看板 137 件・川 0 件・はみ出し 4 件・建物なし 24 件・斜め 22 件・高すぎ 13 件・道路ふさぎ 29 件・建物の上の広場 34 件。
@@ -387,7 +387,7 @@
 
 ### すすきの・駅前通（x 0, z 450）ズレ 23
 
-<img src="live_450_0_top.png" width="420"> <img src="live_450_0_map.png" width="420"> <img src="live_450_0_ob.png" width="420"> <img src="live_450_0_ob_diff.png" width="420">
+<img src="live_450_0_top.png" width="420"> <img src="live_450_0_map.png" width="420"> <img src="live_450_0_ob.png" width="420">
 
 - 広場・校庭が建物の上 cocono<landmarks|Plane (47.3,407.7)
 - 公園・広場が道路をふさぐ susukinoNorth<landmarks|Plane (86.3,337.7)
@@ -450,7 +450,7 @@
 
 ### すすきの南・駅前通（x 0, z 750）ズレ 0
 
-<img src="live_750_0_top.png" width="420"> <img src="live_750_0_map.png" width="420"> <img src="live_750_0_ob.png" width="420"> <img src="live_750_0_top_diff.png" width="420">
+<img src="live_750_0_top.png" width="420"> <img src="live_750_0_map.png" width="420"> <img src="live_750_0_ob.png" width="420">
 
 - 道路上 texPlane<loveFacade|Plane (89,907.7)
 - 下に実際の建物がない hotelBlock<landmarks|Box (-232,535)
