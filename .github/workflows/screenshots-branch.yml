@@ -5,8 +5,9 @@ name: Screenshots (Claude branch trial)
 on:
   push:
     branches: ['claude/**']
-    paths-ignore:
-      - 'screenshots/**'
+    # 2026-12-17 アニキ「回数を減らして」：撮る場所の一覧を変えた時だけ撮る
+    paths:
+      - 'tools/branch_shots.json'
 
 permissions:
   contents: write
