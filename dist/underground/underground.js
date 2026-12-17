@@ -10746,14 +10746,23 @@ function drawAuroraShops(grp,rp,rw){
    var t=(x-A[0])/(B[0]-A[0]);return{c:A[1]+(B[1]-A[1])*t,hw:rw[i]+(rw[i+1]-rw[i])*t};}
   return null;}
  drawShopFronts(grp,'aurora','x',[['N',-1,AURORA_SHOPS.N],['S',1,AURORA_SHOPS.S]],
-  N.odori[0]+18,N.aurora1[0]-24,[N.aurora3[0],N.aurora2[0]],wallAt);}
-function drawApiaShops(grp){
- // Apia B1 runs from the JR station (north) to the subway concourse
- // (south); the drawn passage is that north-south line, half width 7.
- drawShopFronts(grp,'apia','z',[['W',-1,APIA_SHOPS.W],['E',1,APIA_SHOPS.E]],
-  N.jr[1]+7,N.sapporoSta[1]-7,
-  [N.jr[1]+52,N.jr[1]+92,N.jr[1]+132],
-  function(z){return{c:100,hw:7};});}
+  N.odori[0]+30,N.aurora1[0]-24,[N.aurora3[0],N.aurora2[0]],wallAt);}
+function drawApiaShops(grp,rp,rw){
+ // Apia B1: only along the drawn Apia passage (JR station to the Apia
+ // node and on to where the passage meets the concourse), on its real
+ // walls, leaving the hotel branch at the Apia node open. The 30 m wide
+ // subway concourse south of it has no shop walls. The passage is
+ // about 100 m, so fronts are kept at least 2.6 m wide and the names
+ // are taken evenly from each official list, keeping their order.
+ function wallAt(z){for(var i=0;i+1<rp.length;i++){var A=rp[i],B=rp[i+1];
+   if((z-A[1])*(z-B[1])>0||A[1]===B[1])continue;
+   if(Math.abs(B[0]-A[0])>0.3*Math.abs(B[1]-A[1]))continue;
+   var t=(z-A[1])/(B[1]-A[1]);return{c:A[0]+(B[0]-A[0])*t,hw:rw[i]+(rw[i+1]-rw[i])*t};}
+  return null;}
+ var zs=rp.map(function(p){return p[1];}),a0=Math.min.apply(null,zs)+7,a1=Math.max.apply(null,zs)-7;
+ var cuts=N.apia[1]>a0+8&&N.apia[1]<a1-8?[N.apia[1]]:[],n=Math.floor((a1-a0-12*cuts.length)/2.6);
+ function pick(l){if(l.length<=n)return l;var o=[];for(var k=0;k<n;k++)o.push(l[Math.floor(k*l.length/n)]);return o;}
+ drawShopFronts(grp,'apia'+n,'z',[['W',-1,pick(APIA_SHOPS.W)],['E',1,pick(APIA_SHOPS.E)]],a0,a1,cuts,wallAt);}
 function offsetRibbon(pts,offset,width,y,mat,uvK){
  var pos=[],idx=[],uv=[];
  for(var i=0;i<pts.length;i++){
@@ -12777,9 +12786,7 @@ function buildCorridor(dense,segTags){
    tac.renderOrder=9;grp.add(tac);});
   if(run.tag==='pole')drawPoleShops(grp,rp,rw); // shop fronts with their real names
   if(run.tag==='aurora')drawAuroraShops(grp,rp,rw);
-  if((run.tag==='apia'||run.tag==='sapporoConc')&&!grp.userData.apiaShops&&
-     pts.some(function(p){return Math.hypot(p[0]-N.apia[0],p[1]-N.apia[1])<3;})){
-   grp.userData.apiaShops=true;drawApiaShops(grp);}
+  if(run.tag==='apia'&&!grp.userData.apiaShops){grp.userData.apiaShops=true;drawApiaShops(grp,rp,rw);}
   [-1,1].forEach(function(side){
    // wall in chunks, leaving an opening where a ticket gate stands
    var chunk=[],chunkOff=[],chunkCeil=[],chunkS=[];
@@ -14829,6 +14836,9 @@ function animate(){
  // buildings: fully automatic - fades when zooming in or when a route is shown
  var indoorTour=!!(tour&&(tour.phase==='approach'||tour.phase==='follow'||tour.phase==='exit'));
  if(indoorTour&&tour.ugrOut)indoorTour=false; // trial: the street shows through the top of the exit stairs
+ // live: the street shows again a few metres before the top of the exit
+ // stairs, so the opening is the street (it was a white or black screen)
+ if(indoorTour&&tour.phase==='exit'&&tour._lsgSky&&tour._lsgSky.userData.open&&camera.position.distanceTo(tour._lsgSky.userData.c)<4.5)indoorTour=false;
  {
   var f=(orbit.dist-750)/(1900-750);f=Math.max(0,Math.min(1,f));
   buildTarget=0.88+f*0.08;               // solid city at every zoom (0.52 read as overlapping ghosts)
@@ -14902,7 +14912,11 @@ function animate(){
  // the moment the eye came out (the park sheet over the stairwell, 2026-12-14)
  // live page: the camera waits below the street, then rises through the
  // street layers while the walker is still on the ramp up
- ugLowHide(scene,!!(tour&&(UGR?tour.ugrCamLow:(camera.position.y<0.2||tourPoint(tour.arc||0).pos.y<-0.05))&&(tour.phase==='exit'||tour.phase==='surface')),surfaceHidden);
+ // within a few metres of the top of the exit stairs the street shows
+ // again (seen from below the flat street layers are culled anyway), so
+ // the opening is the real street, not a white or black screen
+ var nearTop=!!(tour&&tour._lsgSky&&tour._lsgSky.userData.open&&camera.position.distanceTo(tour._lsgSky.userData.c)<4.5);
+ ugLowHide(scene,!!(tour&&!nearTop&&(UGR?tour.ugrCamLow:(camera.position.y<0.2||tourPoint(tour.arc||0).pos.y<-0.05))&&(tour.phase==='exit'||tour.phase==='surface')),surfaceHidden);
  if(UGR&&UGR.inBldHide)UGR.inBldHide(scene,tour,camera,!!(tour&&tour.ugrExit&&(tour.phase==='exit'||tour.phase==='surface')));
  if(UGR&&UGR.uiFocus)UGR.uiFocus(tour);
  if(tour&&(tour.phase==='approach'||tour.phase==='follow'))ugWalkHoles(scene,tour);
@@ -14910,7 +14924,16 @@ function animate(){
  if(UG_CAMFIX){var shOn=!!(tour&&(tour.phase==='approach'||tour.phase==='follow'||tour.phase==='exit'));
   ugSightHide(scene,camera,shOn,tour,shOn?tourPoint(tour.arc||0).pos.add(new THREE.Vector3(0,1,0)):null);}
  if(tour&&!UGR&&(tour.phase==='follow'||tour.phase==='exit'||tour.phase==='surface'))ugStairHoles(scene,tour);
- if(tour&&tour._lsgSky){tour._lsgSky.visible=camera.position.y<0.15;
+ if(tour&&tour._lsgSky){var lsk=tour._lsgSky;
+  // fade the daylight out as the camera nears the top step, where the
+  // street itself shows (branch shot j-surf-day: it filled the screen)
+  if(!lsk.userData.c){lsk.geometry.computeBoundingSphere();lsk.updateMatrixWorld(true);lsk.userData.c=lsk.localToWorld(lsk.geometry.boundingSphere.center.clone());
+   // an exit that comes up inside a building keeps the street hidden (and
+   // its daylight) to the top: the street walls would cut the view there
+   lsk.userData.open=!(typeof buildingH==='function'&&buildingH(lsk.userData.c.x,lsk.userData.c.z)>0);}
+  var lskD=camera.position.distanceTo(lsk.userData.c);
+  lsk.material.opacity=lsk.userData.open?0.95*Math.max(0,Math.min(1,(lskD-4.5)/2.5)):0.95;
+  lsk.visible=camera.position.y<0.15&&lsk.material.opacity>0.01;
   if(typeof skyUni!=='undefined'&&skyUni.low)tour._lsgSky.material.color.copy(skyUni.low.value);} // the sky at the horizon, day or night
  if(tour&&tour._lsg)tour._lsg.visible=tour.phase==='exit'||tour.phase==='surface'||(tour.phase==='follow'&&(tour.arc||0)>tour.underLen-30);
  ugRiseHide(scene,camera,!!(tour&&!UGR&&(tour.phase==='exit'||tour.phase==='surface')),tour&&tourPoint(tour.arc||0).pos);
