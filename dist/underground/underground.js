@@ -2079,7 +2079,7 @@ function odoriFree(lx,lz,pad){pad=pad||0;
  // the river.
  [-1,1].forEach(function(sd){
   strip(4.5,0.35,0xcdd9e6,0.98,4,sd*26.2);   // sidewalks (packed snow)
-  strip(9.0,0.5,0x2c343e,0.99,4,sd*19.4);    // roadways (wet ploughed asphalt)
+  strip(9.0,0.5,0x5e6f87,0.99,4,sd*19.4);    // roadways (wet ploughed asphalt, v207 tone)
   strip(0.5,0.62,0xe8eef4,0.9,5,sd*15.2);    // kerb lines at park edge
   strip(0.4,0.62,0xd8e2ec,0.75,5,sd*23.6);   // outer edge lines
  });
@@ -2205,7 +2205,7 @@ function ribbon(pts,width,y,mat){
  g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));g.setIndex(idx);
  g.computeVertexNormals();return new THREE.Mesh(g,mat);
 }
-var ugStaticMats=[],markingMats=[],subwayMats=[];
+var ugStaticMats=[],markingMats=[],subwayMats=[],roadMats=[]; // roadMats: unlit road/snow bands, dimmed at night in fxApplyLight
 // The underground range (coloured passage bands, station boxes, shafts,
 // exit spurs) lies DEPTH under the translucent ground. Seen from above it
 // read as paint on the roads and park and as grey slabs floating over
@@ -2902,8 +2902,9 @@ fetch('/sky/city2.json').then(function(r){return r.json();}).then(function(city)
  })();
  // Winter Sapporo roads (Claude 14:00 item 3). Street View cannot be
  // fetched here, so colours were checked on winter street photos of
- // central Sapporo instead: ploughed carriageways are wet dark blue-grey
- // (not pure black), paler slush gathers toward the kerbs, sidewalks are
+ // central Sapporo instead: ploughed carriageways are mid blue-grey
+ // with wet sheen (not black: at street height the v204 tone read as
+ // near-black, Claude 20:14 item 2; winter photos show a mid tone), paler slush gathers toward the kerbs, sidewalks are
  // near-white packed snow, and cleared snow is piled in banks along the
  // carriageway / sidewalk boundary (Sapporo City snow-removal pages:
  // sidewalk snow is stacked at that boundary, carriageway snow is pushed
@@ -2954,13 +2955,13 @@ fetch('/sky/city2.json').then(function(r){return r.json();}).then(function(city)
    pedestrian:[0.72,0.78,0.86]},
    {trunk:3,primary:3,secondary:3,tertiary:3,residential:3,unclassified:3,pedestrian:2}),
   new THREE.MeshBasicMaterial({vertexColors:true,transparent:true,opacity:0.98,depthWrite:false,side:THREE.DoubleSide})); // roadGeo winding faces down on southbound polylines: without DoubleSide the asphalt vanished and buildings looked like they stood on the pale snow band (user photo 2026-12-10)
- shoulder.renderOrder=3;scene.add(shoulder);
+ shoulder.renderOrder=3;scene.add(shoulder);roadMats.push(shoulder.material);
  var asphalt=new THREE.Mesh(roadGeo(ASPHALT_SCALE,0.45,{
-   trunk:[0.115,0.135,0.165],primary:[0.130,0.150,0.180],secondary:[0.150,0.170,0.200],
-   tertiary:[0.170,0.190,0.220],residential:[0.210,0.230,0.260],unclassified:[0.210,0.230,0.260],
-   pedestrian:[0.300,0.340,0.400]},null,true), // packed-snow street, darker than the sidewalk
+   trunk:[0.280,0.330,0.400],primary:[0.300,0.350,0.420],secondary:[0.320,0.370,0.440],
+   tertiary:[0.340,0.390,0.460],residential:[0.360,0.400,0.460],unclassified:[0.360,0.400,0.460],
+   pedestrian:[0.400,0.440,0.500]},null,true), // packed-snow street, darker than the sidewalk
   new THREE.MeshBasicMaterial({vertexColors:true,transparent:true,opacity:0.99,depthWrite:false,side:THREE.DoubleSide}));
- asphalt.renderOrder=4;scene.add(asphalt);
+ asphalt.renderOrder=4;scene.add(asphalt);roadMats.push(asphalt.material);
  // --- road markings: edge lines, dashed centre / lane lines, zebras ---
  (function markings(){
   var solid=[],dash=[],lane=[],zebra=[],slush=[];
@@ -3044,7 +3045,7 @@ fetch('/sky/city2.json').then(function(r){return r.json();}).then(function(city)
    g.setIndex(arr.idx);
    var m=new THREE.Mesh(g,new THREE.MeshBasicMaterial({color:color||0xe8edf2,
     transparent:true,opacity:opacity,depthWrite:false,side:THREE.DoubleSide}));
-   m.material.userData.baseOpacity=opacity;markingMats.push(m.material);
+   m.material.userData.baseOpacity=opacity;m.material.userData.baseColor=m.material.color.clone();markingMats.push(m.material);
    m.renderOrder=5;scene.add(m);}
   addMark(slush,0.20,0xaebfd2); // slush under the paint
   addMark(solid,0.60);addMark(dash,0.63);addMark(lane,0.36);addMark(zebra,0.72); // paint dimmed by snow
@@ -8013,7 +8014,7 @@ wallText(BLD({cx:90,cz:-842,w:96,d:92,h:42}),'S',32,16,20,3.6,'快活CLUB 札幌
    return lmBox(w,h,d,p[0],y,p[1],color,op);}
   box(360,0.5,70,0,0.25,-168,0xe8eef4,0.95);              // snowy plaza
   box(300,0.62,16,0,0.32,-150,0x8fae94,0.9);              // green strip
-  box(360,0.55,14,0,0.28,-196,0x39424e,0.95);             // Kita 8-jo road
+  box(360,0.55,14,0,0.28,-196,0x65768d,0.95);             // Kita 8-jo road (v207 tone)
   // Aerial photo shape: semicircular bus loop west of centre, a
   // red-brown strip down the middle, taxi circle to the east.
   function flatRing(lx,lz,rIn,rOut,color,op,thetaStart,thetaLen){
@@ -8024,11 +8025,11 @@ wallText(BLD({cx:90,cz:-842,w:96,d:92,h:42}),'S',32,16,20,3.6,'快活CLUB 札幌
      opacity:op,depthWrite:false,side:THREE.DoubleSide}));
    ring.rotation.x=-Math.PI/2;ring.rotation.z=0.184;
    ring.position.set(rp[0],0.62,rp[1]);ring.renderOrder=4;scene.add(ring);}
-  flatRing(-55,-168,34,52,0x4a525c,0.95,0,Math.PI);       // bus loop road
+  flatRing(-55,-168,34,52,0x6c7d94,0.95,0,Math.PI);       // bus loop road (v207 tone)
   flatRing(-55,-168,52,55,0xf2f2f2,0.9,0,Math.PI);        // loop kerb
   flatRing(-55,-168,0.1,34,0xdfe7ef,0.95,0,Math.PI);      // loop island
   box(16,0.66,64,12,0.36,-168,0x9a5a48,0.95);             // red-brown strip
-  flatRing(92,-168,20,32,0x4a525c,0.95,0,Math.PI*2);      // taxi circle road
+  flatRing(92,-168,20,32,0x6c7d94,0.95,0,Math.PI*2);      // taxi circle road
   flatRing(92,-168,0.1,20,0xdfe7ef,0.95,0,Math.PI*2);     // taxi island
   for(var ba=0;ba<6;ba++){                                // buses on the loop
    var ang=Math.PI*(0.12+ba*0.15);
@@ -15128,6 +15129,12 @@ function fxApplyLight(){
   sun.intensity=0.55;sun.color.setHex(0xffc9a0);sun.position.set(-800,900,600);
   ['top','mid','low'].forEach(function(k){skyUni[k].value.copy(fxSkyNight[k]);});
  }
+ // unlit road layers follow the hour too, or the brighter v207 asphalt
+ // glows at night while the lit buildings go dark (street-height shots)
+ var roadDim=fxState.light?0.42+0.58*day:0.75;
+ roadMats.forEach(function(m){m.color.setScalar(roadDim);});
+ markingMats.forEach(function(m){if(m.userData.baseColor)
+  m.color.copy(m.userData.baseColor).multiplyScalar(0.55+0.45*(fxState.light?day:0.5));});
  fxWinMat.opacity=fxState.night?0.95*Math.max(0,1-day*1.6):0;
  WI_MATS.forEach(function(m){m.opacity=0.85*Math.max(0,1-day*1.8);}); // illumination only toward evening/night
  if(fxClockEl)fxClockEl.textContent=fxClockText(h);
