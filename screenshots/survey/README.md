@@ -1,6 +1,6 @@
 # 3D 区画写真（自動撮影）
 
-撮影 2026/12/17 14:07:20 JST・commit fc1cf12
+撮影 2026/12/17 14:41:07 JST・commit cf1c844
 
 丸の色 = tools/check_world.js が実際の地図データ（PLATEAU・OSM）とズレていると判定した物：赤 道路上、橙 建物が道路にはみ出し、紫 下に実際の建物がない、黄 通りに対して斜め、茶 実際の屋根より高すぎ、緑 公園・広場が道路をふさぐ、水色 広場・校庭が建物の上、ピンク 看板が建物から離れている、青 川が水面の外。
 全体で 道路上 2742 件・看板 137 件・川 0 件・はみ出し 4 件・建物なし 24 件・斜め 22 件・高すぎ 13 件・道路ふさぎ 29 件・建物の上の広場 34 件。
@@ -366,5 +366,75 @@
 - 道路上 winterTree<soseiRiver|Cylinder (430,-92)
 - 道路上 winterTree<soseiRiver|Cylinder (456,-92)
 - 道路上 winterTree<soseiRiver|Cylinder (434.3,-67.5)
+- …ほか
+
+### すすきの・西（x -300, z 450）ズレ 0
+
+<img src="live_450_-300_top.png" width="420"> <img src="live_450_-300_map.png" width="420"> <img src="live_450_-300_ob.png" width="420">
+
+- 実際の屋根より高すぎ tokyuRei<landmarks|Box (-96.3,439.4)
+- 実際の屋根より高すぎ tokyuRei<landmarks|Box (-41.1,441.4)
+- 下に実際の建物がない hotelBlock<landmarks|Box (-232,535)
+- 道路上 winterTree|Icosahedron (-129.5,399.1)
+- 道路上 winterTree|Icosahedron (-127.5,398.8)
+- 建物が道路にはみ出し tokyuRei<landmarks|Box (-131.7,446)
+- 実際の屋根より高すぎ tokyuRei<landmarks|Box (-61.9,433)
+- 看板が建物から離れている signPlane<drugstoreSigns|Plane (-97.5,279.8)
+- 看板が建物から離れている signPlane<drugstoreSigns|Plane (-140.8,217.4)
+- 看板が建物から離れている signPlane<hotelBlock|Plane (-229.9,546.3)
+- 看板が建物から離れている signPlane<hotelBlock|Plane (-217.7,532.3)
+- 看板が建物から離れている signPlane<hotelBlock|Plane (-234.1,523.7)
+
+### すすきの・駅前通（x 0, z 450）ズレ 23
+
+<img src="live_450_0_top.png" width="420"> <img src="live_450_0_map.png" width="420"> <img src="live_450_0_ob.png" width="420">
+
+- 広場・校庭が建物の上 cocono<landmarks|Plane (47.3,407.7)
+- 公園・広場が道路をふさぐ susukinoNorth<landmarks|Plane (86.3,337.7)
+- 公園・広場が道路をふさぐ susukinoNorth<landmarks|Plane (133,344.3)
+- 公園・広場が道路をふさぐ susukinoNorth<landmarks|Plane (118.4,330.2)
+- 道路上 clockPole<susukinoNorth|Box (119.7,345.6)
+- 道路上 signPlane<touristFacilities|Plane (25,398)
+- 実際の屋根より高すぎ tokyuRei<landmarks|Box (-96.3,439.4)
+- 実際の屋根より高すぎ tokyuRei<landmarks|Box (-41.1,441.4)
+- 下に実際の建物がない hotelBlock<landmarks|Box (-232,535)
+- 道路上 ekimaeDori<landmarks|Box (30,330)
+- 道路上 signPlane<wallText|Plane (25.9,330.8)
+- 道路上 board<susukinoDetail|Plane (113.8,511)
+- …ほか
+
+### すすきの・東（x 300, z 450）ズレ 11
+
+<img src="live_450_300_top.png" width="420"> <img src="live_450_300_map.png" width="420"> <img src="live_450_300_ob.png" width="420">
+
+- 広場・校庭が建物の上 cocono<landmarks|Plane (47.3,407.7)
+- 公園・広場が道路をふさぐ susukinoNorth<landmarks|Plane (86.3,337.7)
+- 公園・広場が道路をふさぐ susukinoNorth<landmarks|Plane (133,344.3)
+- 公園・広場が道路をふさぐ susukinoNorth<landmarks|Plane (118.4,330.2)
+- 道路上 clockPole<susukinoNorth|Box (119.7,345.6)
+- 実際の屋根より高すぎ hotelBlock<landmarks|Box (343,571)
+- 道路上 board<susukinoDetail|Plane (113.8,511)
+- 道路上 board<susukinoDetail|Plane (155.2,508)
+- 道路上 winterTree<soseiRiver|Cylinder (481.6,200.6)
+- 道路上 winterTree<soseiRiver|Cylinder (507.6,200.6)
+- 道路上 winterTree<soseiRiver|Cylinder (484.4,216.5)
+- 道路上 winterTree<soseiRiver|Cylinder (510.4,216.5)
+
+### すすきの・創成川東（x 600, z 450）ズレ 68
+
+<img src="live_450_600_top.png" width="420"> <img src="live_450_600_map.png" width="420">
+
+- 実際の屋根より高すぎ hotelBlock<landmarks|Box (343,571)
+- 道路上 winterTree<soseiRiver|Cylinder (481.6,200.6)
+- 道路上 winterTree<soseiRiver|Cylinder (507.6,200.6)
+- 道路上 winterTree<soseiRiver|Cylinder (484.4,216.5)
+- 道路上 winterTree<soseiRiver|Cylinder (510.4,216.5)
+- 道路上 winterTree<soseiRiver|Cylinder (487.2,232.3)
+- 道路上 winterTree<soseiRiver|Cylinder (513.2,232.3)
+- 道路上 winterTree<soseiRiver|Cylinder (490,248.1)
+- 道路上 winterTree<soseiRiver|Cylinder (516,248.1)
+- 道路上 winterTree<soseiRiver|Cylinder (492.8,263.9)
+- 道路上 winterTree<soseiRiver|Cylinder (518.8,263.9)
+- 道路上 winterTree<soseiRiver|Cylinder (495.6,279.7)
 - …ほか
 
