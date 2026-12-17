@@ -1,22 +1,22 @@
 [
 {
-"name": "h-pole-040.png",
-"url": "/ja/underground/?from=sapporo&to=apa&fxTime=13&tourT=0.400",
+"name": "i-pole-030.png",
+"url": "/ja/underground/?from=sapporo&to=apa&fxTime=13&tourT=0.300",
 "waitMs": 17000
 },
 {
-"name": "h-pole-045.png",
-"url": "/ja/underground/?from=sapporo&to=apa&fxTime=13&tourT=0.450",
+"name": "i-pole-034.png",
+"url": "/ja/underground/?from=sapporo&to=apa&fxTime=13&tourT=0.340",
 "waitMs": 17000
 },
 {
-"name": "h-pole-050.png",
-"url": "/ja/underground/?from=sapporo&to=apa&fxTime=13&tourT=0.500",
+"name": "i-pole-038.png",
+"url": "/ja/underground/?from=sapporo&to=apa&fxTime=13&tourT=0.380",
 "waitMs": 17000
 },
 {
-"name": "h-pole-tok.png",
-"url": "/ja/underground/?from=odori&to=tokurei&fxTime=13&tourT=0.350",
+"name": "i-pole-n36.png",
+"url": "/ja/underground/?from=sapporo&to=apa&fxTime=21&tourT=0.360",
 "waitMs": 17000
 }
 ]

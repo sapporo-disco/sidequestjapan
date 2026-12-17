@@ -10526,14 +10526,17 @@ function poleShopTex(){
    while(g.measureText(nm).width>470&&fs>12){fs-=2;g.font='700 '+fs+'px sans-serif';}
    g.fillStyle='#f6f1e6';g.fillText(nm,cx+256,cy+RH/2+1);
    cells.push([cx/1024,1-(cy+RH)/H,(cx+512)/1024,1-cy/H]);});});
- var glass=canvasTex(512,128,function(g){
-  g.fillStyle='#efe8da';g.fillRect(0,0,512,128);
-  var cols=['#c7b9a2','#8fa3b5','#b98b7d','#d9cfbf','#6f7f74','#a89cc0','#d6b36a'],k=7;
+ var glass=canvasTex(512,128,function(g){ // lit front, same look as the pole walls
+  var gr=g.createLinearGradient(0,0,0,128);gr.addColorStop(0,'#ffe9c4');gr.addColorStop(1,'#d8b98a');
+  g.fillStyle=gr;g.fillRect(0,0,512,128);
+  var cols=['#e86a1e','#c04a3a','#2e7a8e','#c8a028','#5e8e5e','#7a5a9e'],k=7;
   function rnd(){k=(k*16807)%2147483647;return k/2147483647;}
-  for(var r=0;r<3;r++)for(var x=6;x<506;){var w=10+rnd()*26;
-   g.fillStyle=cols[Math.floor(rnd()*cols.length)];g.fillRect(x,18+r*30,w,20+rnd()*6);x+=w+3+rnd()*8;}
-  g.fillStyle='#8c847a';g.fillRect(0,112,512,16);
-  g.fillStyle='rgba(255,255,255,0.35)';g.fillRect(0,0,512,8);});
+  g.fillStyle='rgba(90,64,40,0.55)';for(var r=0;r<3;r++)g.fillRect(0,34+r*30,512,5);
+  g.globalAlpha=0.55;for(var r2=0;r2<3;r2++)for(var x=6;x<506;){var w=8+rnd()*18;
+   g.fillStyle=cols[Math.floor(rnd()*cols.length)];g.fillRect(x,14+r2*30,w,18);x+=w+4+rnd()*10;}
+  g.globalAlpha=1;g.fillStyle='rgba(70,48,28,0.35)';g.fillRect(0,104,512,24);
+  g.fillStyle='rgba(40,34,28,0.9)';for(var m=0;m<512;m+=128)g.fillRect(m,0,5,128);
+  g.fillStyle='rgba(255,255,255,0.28)';g.beginPath();g.moveTo(60,128);g.lineTo(200,0);g.lineTo(250,0);g.lineTo(110,128);g.closePath();g.fill();});
  glass.wrapS=THREE.RepeatWrapping;
  _poleShopTex={sign:sign,glass:glass,cells:cells,nW:POLE_SHOPS.W.length};
  return _poleShopTex;}
