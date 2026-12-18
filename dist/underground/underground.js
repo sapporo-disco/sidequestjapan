@@ -1026,7 +1026,7 @@ var DESTS=[
  {id:'tanukikoji',area:'spot',node:'tanuki',pos:[-40,213],addr:'',exJa:'ポールタウン狸小路4丁目出口',exZh:'北極城（Pole Town）狸小路4丁目出口',wJa:'上がればアーケード',wZh:'上去就是拱廊商店街'},
  {id:'odoripark',area:'spot',node:'odori',pos:[41,-172],addr:'大通公園西3丁目',exJa:'大通駅5番出口から大通公園西3丁目',exZh:'從大通站5號出口到大通公園西3丁目',wJa:'上がれば噴水',wZh:'上去就是噴水池'},
  {id:'busTerminal',area:'spot',node:'bcW',pos:[485,-283],addr:'大通東1丁目',exJa:'バスセンター前駅2番出口',exZh:'巴士中心前站2號出口',wJa:'上がれば中央バス札幌ターミナル',wZh:'上去就是中央巴士札幌總站'},
- {id:'tvtower',area:'spot',node:'aurora1',pos:[358,-230],addr:'',exJa:'オーロラタウン東端・大通公園1丁目',exZh:'極光城（Aurora Town）東端・大通公園1丁目',wJa:'上がればテレビ塔',wZh:'上去就是電視塔'},
+ {id:'tvtower',area:'spot',node:'aurora1',pos:[358,-230],h:144,addr:'',exJa:'オーロラタウン東端・大通公園1丁目',exZh:'極光城（Aurora Town）東端・大通公園1丁目',wJa:'上がればテレビ塔',wZh:'上去就是電視塔'},
  {id:'nakajimapark',area:'spot',node:'nakajima',pos:[180,1230],addr:'中島公園',exJa:'中島公園駅',exZh:'中島公園站',wJa:'上がれば公園',wZh:'上去就是公園'}
 ];
 bindSapporoExits();
@@ -1501,6 +1501,10 @@ function makeHotelBuilding(dest){
      name:(CFG.destNames||{})[dest.id]||dest.id});
     eg.position.set(dest.pos[0],0,dest.pos[1]);eg.rotation.y=0.184;return eg;}
    return new THREE.Group();}
+ // Spot landmark drawn permanently (TV Tower: 144 m, official FAQ;
+ // the drawn tower already stands 144 m): no second body, but the
+ // real height drives the arrival framing instead of the 40 m default.
+ if(dest.h){dest._h=dest.h;return new THREE.Group();}
  var look=HOTEL_LOOK[dest.id];if(!look)return null;
  var floors=Math.max(2,look.floors||10);
  var H=Math.max(9,Math.min(140,floors*3.3+2));
@@ -10147,7 +10151,7 @@ function startTour(dense,dest,meters,segTags){
   // Capture the exact current framing: the move starts from what is on
   // screen right now, with no jump to the departure point.
   fromTarget:target.clone(),fromAz:orbit.az,fromPol:orbit.pol,fromDist:orbit.dist,
-  endTarget:new THREE.Vector3(dest.pos[0],Math.min(28,(dest._h||60)*0.42),dest.pos[1]),
+  endTarget:new THREE.Vector3(dest.pos[0],dest.area==='spot'&&(dest._h||0)>90?dest._h*0.40:Math.min(28,(dest._h||60)*0.42),dest.pos[1]),
   entrance:entrance,away:[eDx/eLn,eDz/eLn],arrCam:null,arrLift:null,
   midTarget:endTarget,endPol:1.35,endDist:135};
  targetDist=orbit.dist;vel.az=vel.pol=0;
@@ -14501,13 +14505,36 @@ function animate(){
    pos.y=Math.max(0,head.pos.y)+(height||38);
    var look=head.pos.clone();look.y=Math.max(0,head.pos.y)+2;
    return{pos:pos,look:look};}
+  // A tall spot landmark (the 144 m TV Tower) is not a hotel facade:
+  // the 40 m default put the camera at the foot of the lattice with
+  // the tower filling the screen (2026-12-18, Claude item 2). Frame
+  // the whole tower from across Odori Park instead: about 1.8x its
+  // height back on the street/park side, halfway up, looking at
+  // 0.40x its height so base, park and top all stay in frame.
+  function tallSpotH(){return tour.dest.area==='spot'&&(tour.dest._h||0)>90?tour.dest._h:0;}
+  function destLook(){
+   var hh=tour.dest._h||40,th=tallSpotH();
+   return new THREE.Vector3(tour.dest.pos[0],
+    th?th*0.40:Math.min(30,hh*0.45),tour.dest.pos[1]);}
   function arrivalCamPos(){
    // Oblique view from in front of the entrance, on the street side:
    // grounded facade reads whole, camera never inside a neighbour.
-   var hh=tour.dest._h||40,ad=Math.max(88,Math.min(155,72+hh*0.75));
+   var hh=tour.dest._h||40,th=tallSpotH();
+   if(th)return new THREE.Vector3(
+    tour.entrance[0]+tour.away[0]*th*1.8,th*0.55,
+    tour.entrance[1]+tour.away[1]*th*1.8);
+   var ad=Math.max(88,Math.min(155,72+hh*0.75));
    return new THREE.Vector3(
     tour.entrance[0]+tour.away[0]*ad,hh*1.05+20,
     tour.entrance[1]+tour.away[1]*ad);}
+  // Surface/arrival start for a tall spot: pull the oblique camera
+  // toward the arrival framing as the arrow reaches the foot, so the
+  // tower is never entered and its lower part and the park stay in
+  // view; arrival then continues the same move to the full framing.
+  function tallFrame(obl,f){
+   if(!tallSpotH()||f<=0)return obl;
+   return{pos:obl.pos.clone().lerp(arrivalCamPos(),f),
+    look:obl.look.clone().lerp(destLook(),f)};}
   function overviewCamPos(){
    var sp2=Math.sin(tour.overviewPol);
    return new THREE.Vector3(
@@ -14527,16 +14554,16 @@ function animate(){
    var skipArc=tour.skip.fromArc+(tour.total-tour.skip.fromArc)*sf;
    placeArrow(skipArc);
    corridorTarget=skipArc<tour.underLen?1:0;
-   var walkCam=skipArc<tour.exitArc?behindArrowCam(skipArc):obliqueCam(skipArc,60,38);
+   var walkCam=skipArc<tour.exitArc?behindArrowCam(skipArc):tallFrame(obliqueCam(skipArc,60,38),0.9*sf);
    // blend in from wherever the camera actually was: no jump
    var blendIn=smooth01(sfRaw/0.18);
    walkCam.pos=tour.skip.fromCam.clone().lerp(walkCam.pos,blendIn);
    walkCam.look=tour.skip.fromTarget.clone().lerp(walkCam.look,blendIn);
    var sf2=smooth01((sfRaw-0.55)/0.45);
    if(sf2>0){
-    var endWalk={pos:arrivalCamPos(),look:new THREE.Vector3(tour.dest.pos[0],Math.min(30,((tour.dest._h||40)*0.45)),tour.dest.pos[1])};
+    var endWalk={pos:arrivalCamPos(),look:destLook()};
     camOverride={pos:riseFirstLerp(endWalk.pos,overviewCamPos(),sf2),
-     look:endWalk.look.clone().lerp(tour.overviewTarget,sf2)};}
+     look:endWalk.look.clone().lerp(tour.overviewTarget,tallSpotH()?smooth01((sf2-0.30)/0.70):sf2)};}
    else camOverride=walkCam;
    if(bigExitLabel){bigExitLabel.fade=0.9*Math.max(sf,sf2);
     if(sf2>0){bigExitLabel.el.style.fontSize='12px';
@@ -14732,6 +14759,7 @@ function animate(){
      corridorTarget=(1-sF)+sF*corridorTarget;}
     if(UGR&&UGR.surfCam&&tour.ugrExit){var usc=UGR.surfCam(tour,surfArc,tourPoint,camOverride);
      if(usc){camOverride=usc.cam;corridorTarget=usc.corr;tour.fov=usc.fov;if(pulse)pulse.visible=usc.cam.pos.y>8;}}
+    camOverride=tallFrame(camOverride,0.6*we);
    }else if(tf<ARRIVE_END){tour.phase='arrival';
     // Arrival: push in close on the hotel itself, name readable, one move.
     var hf=(tf-SURF_END)/(ARRIVE_END-SURF_END);
@@ -14741,9 +14769,9 @@ function animate(){
     if(destLabel&&hf>0.25){destLabel.hidden=false;
      destLabel.el.style.opacity=String(smooth01((hf-0.25)/0.5));}
     tour.fov=46;
-    var arrStart=obliqueCam(tour.total,52,30),arrEnd=arrivalCamPos();
+    var arrStart=tallFrame(obliqueCam(tour.total,52,30),0.6),arrEnd=arrivalCamPos();
     var arrPos=arrStart.pos.clone().lerp(arrEnd,he);
-    var doorLook=new THREE.Vector3(tour.dest.pos[0],Math.min(30,((tour.dest._h||40)*0.45)),tour.dest.pos[1]);
+    var doorLook=destLook();
     camOverride={pos:arrPos,
      look:arrStart.look.clone().lerp(doorLook,he)};
    }else{tour.phase='overview';
@@ -14758,8 +14786,13 @@ function animate(){
     if(of>0.45){var infoO=document.getElementById('routeInfo');
      if(infoO)infoO.classList.add('open');}
     tour.fov=46;
+    // Tall spot: keep looking at the tower while the camera rises
+    // (riseFirstLerp delays the travel the same way); shifting the
+    // gaze to the route centre at once pushed the tower out of the
+    // narrow portrait frame sideways (tourT=0.90 shot, item 2).
+    var lookF=tallSpotH()?smooth01((oe-0.30)/0.70):oe;
     camOverride={pos:riseFirstLerp(arrivalCamPos(),overviewCamPos(),oe),
-     look:tour.endTarget.clone().lerp(tour.overviewTarget,oe)};
+     look:tour.endTarget.clone().lerp(tour.overviewTarget,lookF)};
    }
    if(tf>=1)finishTour();
    }

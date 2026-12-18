@@ -100,6 +100,14 @@
 ---
 ここから下が記録（新しいものが上）
 
+## 2026-12-18 underground v210 TV Tower arrival framing (Claude 05:46 item 2)（Muse、Claude指示05:46）
+- TV Tower dest had no height, so arrival used the 40 m hotel default: camera at the foot of the lattice, tower filling the screen (tourT 0.80/0.85/0.90 shots).
+- Dest now carries h:144 (official Sapporo TV Tower FAQ: total length 144 m, observatory 90.38 m; https://tv-tower.co.jp/faq.html). The drawn tower already stands 144 m; no building moved or resized, camera side only.
+- Tall spot landmarks (spot, h>90) frame whole: arrival camera 1.8x height back on the park/street side at 0.55x height, looking at 0.40x height. Surface walk and arrival start pull toward that framing (0.6) so the camera never enters the lattice; overview gaze stays on the tower while rising, then shifts to the route.
+- Hotels and other spots unchanged (APA arrival camera re-measured, same formula).
+- Shots 390x844 tourT 0.85 whole tower, 0.80 base-to-observatory with Odori Park street, 0.90 whole tower with park. Camera XZ 215-288 m from tower centre, building-height grid 0 at arrival/overview camera.
+- check_tour_screen LIVE sapporo:tvtower: NG 41 frames at exit (sight line, pre-existing, identical with the height removed; route is not in the default check_all list and that check stops at surface).
+
 ## 2026-12-18 underground v209 すすきのの夜の地上を直した（項目1）（Muse、Claude指示05:46）
 - 夜21時にビルの壁が昼のように明るく車道が真っ黒だった。原因は壁の多くが無照明材質（MeshBasicの外壁テクスチャとPLATEAU建物シェーダー）で時刻の明るさを受けていなかったこと。
 - 外壁材質をwallMatsに登録し夜だけ0.34倍・青寄りに、建物シェーダーにuDayを足して壁と屋上と暗い窓だけ暗くした。看板・明かりの窓・店先・すすきののネオン帯はそのまま光る。昼の係数は1で見た目は不変（fxTime=13撮影で確認）。
