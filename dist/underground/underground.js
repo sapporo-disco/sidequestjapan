@@ -2205,7 +2205,8 @@ function ribbon(pts,width,y,mat){
  g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));g.setIndex(idx);
  g.computeVertexNormals();return new THREE.Mesh(g,mat);
 }
-var ugStaticMats=[],markingMats=[],subwayMats=[],roadMats=[]; // roadMats: unlit road/snow bands, dimmed at night in fxApplyLight
+var ugStaticMats=[],markingMats=[],subwayMats=[],roadMats=[],wallMats=[]; // wallMats: unlit facade textures, dimmed at night in fxApplyLight (signs stay bright)
+function wallMat(m){m.userData.baseColor=m.color.clone();wallMats.push(m);return m;} // roadMats: unlit road/snow bands, dimmed at night in fxApplyLight
 // The underground range (coloured passage bands, station boxes, shafts,
 // exit spurs) lies DEPTH under the translucent ground. Seen from above it
 // read as paint on the roads and park and as grey slabs floating over
@@ -2277,7 +2278,7 @@ function buildingMaterial(isRoof){var m=buildingMaterial0(isRoof);if(UGR&&UGR.bl
 function buildingMaterial0(isRoof){
  return new THREE.ShaderMaterial({
   transparent:true,depthWrite:false,extensions:{derivatives:true},
-  uniforms:{uOpacity:{value:buildOpacity},uRoof:{value:isRoof?1:0},uDetail:{value:1},uHotel:{value:new THREE.Vector4(0,0,0,0)},uZones:{value:[
+  uniforms:{uOpacity:{value:buildOpacity},uRoof:{value:isRoof?1:0},uDetail:{value:1},uDay:{value:1},uHotel:{value:new THREE.Vector4(0,0,0,0)},uZones:{value:[
     [52,433,58,82],[136.9,409.1,13,45],[45,228,30,40],[190,468,34,38],
     [94,27,40,40],[83,-44,42,46],[245,-74,42,48],[124,152,46,115],
     [-182,-974,85,62],[-50,-999,85,62],[55,-1013,48,62],[27,-1026,40,180],[358,-230,30,160],
@@ -2300,7 +2301,7 @@ function buildingMaterial0(isRoof){
    ' gl_Position=projectionMatrix*mv;}'].join('\n'),
   fragmentShader:[
    'precision highp float;',
-   'uniform float uOpacity;uniform float uRoof;uniform float uDetail;uniform float uFogNear;uniform float uFogFar;uniform vec4 uHotel;uniform vec4 uZones[79];',
+   'uniform float uOpacity;uniform float uRoof;uniform float uDetail;uniform float uDay;uniform float uFogNear;uniform float uFogFar;uniform vec4 uHotel;uniform vec4 uZones[79];',
    'varying vec3 vW;varying vec3 vC;varying float vDepth;',
    'float hash(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}',
    'void main(){',
@@ -2316,8 +2317,8 @@ function buildingMaterial0(isRoof){
    ' float lum=dot(base,vec3(0.333));',
    ' base=mix(vec3(lum),base,1.02);',
    ' vec3 sunDir=normalize(vec3(-0.48,0.72,0.38));',
-   ' float dif=max(dot(n,sunDir),0.0);',
-   ' vec3 hemi=mix(vec3(0.30,0.33,0.42),vec3(0.62,0.68,0.82),n.y*0.5+0.5);',
+   ' float dif=max(dot(n,sunDir),0.0)*uDay;',
+   ' vec3 hemi=mix(vec3(0.30,0.33,0.42),vec3(0.62,0.68,0.82),n.y*0.5+0.5)*mix(0.30,1.0,uDay);', // night walls dark, lit windows/signs below stay
    ' vec3 col;',
    ' if(uRoof>0.5){', // roofs from aerial photos (Claude 14:00 item 4)
    '  float rpatch=hash(floor(vW.xz/11.0));',
@@ -2363,7 +2364,7 @@ function buildingMaterial0(isRoof){
    '  float h=hash(cell+vec2(floor(plane*0.37),floor(plane*0.11)));',
    '  vec3 glass=mix(vec3(0.16,0.22,0.30),vec3(0.42,0.52,0.62),f.y);',
    '  vec3 lit=mix(vec3(0.98,0.82,0.58),vec3(1.0,0.90,0.72),h);',
-   '  vec3 winCol=h<0.15?lit*(0.85+0.35*h):glass;',
+   '  vec3 winCol=h<0.15?lit*(0.85+0.35*h):glass*mix(0.35,1.0,uDay);',
    '  float frame=step(0.17,f.x)*step(f.x,0.85)*step(0.24,f.y)*step(f.y,0.91);',
    '  col=mix(col,vec3(0.08,0.09,0.11),frame*(1.0-win)*0.8);',
    '  float wfade=1.0-smoothstep(900.0,2100.0,vDepth)*0.55;',
@@ -3267,7 +3268,7 @@ function facadeTex(w,h,base,win,cols,rows,litRatio){
  g.fillStyle='rgba(0,0,0,0.25)';g.fillRect(0,246,512,10);
  var tex=new THREE.CanvasTexture(cv);tex.anisotropy=4;return tex;}
 function texBox(w,h,d,x,y,z,tex,roofColor){
- var side=new THREE.MeshBasicMaterial({map:tex,color:0xd8e0e8,transparent:true,opacity:0.97,depthWrite:true});
+ var side=wallMat(new THREE.MeshBasicMaterial({map:tex,color:0xd8e0e8,transparent:true,opacity:0.97,depthWrite:true}));
  var top=new THREE.MeshLambertMaterial({color:roofColor,transparent:true,opacity:0.97,depthWrite:true});
  var m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),[side,side,top,top,side,side]);
  m.position.set(x,y,z);m.rotation.y=0.184;m.renderOrder=7;scene.add(m);return m;}
@@ -3303,8 +3304,8 @@ function texPlane(tex,w,h,x,y,z,ry){
  m.position.set(x,y,z);m.rotation.y=ry;m.renderOrder=9;scene.add(m);SURFACE_HIDE.push(m);return m;}
 // Box with a different texture per face: [east,west,roof,roof,south,north]
 function faceBox(w,h,d,x,y,z,texE,texW,texS,texN,roofColor){
- function mat(t){return new THREE.MeshBasicMaterial({map:t,color:0xe8edf2,
-  transparent:true,opacity:0.98,depthWrite:true});}
+ function mat(t){return wallMat(new THREE.MeshBasicMaterial({map:t,color:0xe8edf2,
+  transparent:true,opacity:0.98,depthWrite:true}));}
  var top=new THREE.MeshLambertMaterial({color:roofColor,transparent:true,
   opacity:0.98,depthWrite:true});
  var m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),
@@ -4209,8 +4210,8 @@ wallText(BLD({cx:90,cz:-842,w:96,d:92,h:42}),'S',32,16,20,3.6,'快活CLUB 札幌
   sGeo.setAttribute('position',new THREE.Float32BufferAttribute(sPos,3));
   sGeo.setAttribute('uv',new THREE.Float32BufferAttribute(sUv,2));
   sGeo.computeVertexNormals();
-  var sides=new THREE.Mesh(sGeo,new THREE.MeshBasicMaterial(
-   {map:fTex,color:0xd8e0e8,transparent:true,opacity:0.98,depthWrite:true}));
+  var sides=new THREE.Mesh(sGeo,wallMat(new THREE.MeshBasicMaterial(
+   {map:fTex,color:0xd8e0e8,transparent:true,opacity:0.98,depthWrite:true})));
   sides.renderOrder=7;grp.add(sides);
   var rPos=[];
   for(var ri2=1;ri2<fp.length-1;ri2++)
@@ -4505,8 +4506,8 @@ wallText(BLD({cx:90,cz:-842,w:96,d:92,h:42}),'S',32,16,20,3.6,'快活CLUB 札幌
    g.fillText('TOY',256,496);});
   var gc=P(w/2-11,-d/2+11);
   var curve=new THREE.Mesh(new THREE.CylinderGeometry(13.5,13.5,h,24,1,false),
-   new THREE.MeshBasicMaterial({map:glassTex,color:0xe8edf2,transparent:true,
-    opacity:0.98,depthWrite:true}));
+   wallMat(new THREE.MeshBasicMaterial({map:glassTex,color:0xe8edf2,transparent:true,
+    opacity:0.98,depthWrite:true})));
   curve.position.set(gc[0],h/2,gc[1]);curve.rotation.y=0.184;
   curve.renderOrder=7;scene.add(curve);
   lmBox(w-10,0.8,d-8,cx-4,h+0.4,cz,0xdfe7ef,0.7);
@@ -4699,8 +4700,8 @@ wallText(BLD({cx:90,cz:-842,w:96,d:92,h:42}),'S',32,16,20,3.6,'快活CLUB 札幌
    g.fillRect(18,30,52,34);g.fillRect(170,150,64,42);g.fillRect(60,190,40,26);
    var t=new THREE.CanvasTexture(cv);t.anisotropy=4;return t;}
   var roofTex=snowRoofTex();
-  function fMat(t){return new THREE.MeshBasicMaterial({map:t,color:0xdfe5ec,
-   transparent:true,opacity:0.98,depthWrite:true});}
+  function fMat(t){return wallMat(new THREE.MeshBasicMaterial({map:t,color:0xdfe5ec,
+   transparent:true,opacity:0.98,depthWrite:true}));}
   var roofMat=new THREE.MeshLambertMaterial({map:roofTex,transparent:true,opacity:0.97,depthWrite:true});
   // faces: [+x east, -x west, top, bottom, +z south, -z north]
   function faceBox(w,h,d,x,z,f){
@@ -4787,8 +4788,8 @@ wallText(BLD({cx:90,cz:-842,w:96,d:92,h:42}),'S',32,16,20,3.6,'快活CLUB 札幌
    g.fillStyle='rgba(70,88,106,0.55)';g.fillRect(30,40,60,30);g.fillRect(150,140,56,48);
    var t=new THREE.CanvasTexture(cv);t.anisotropy=4;return t;}
   var roofMat=new THREE.MeshLambertMaterial({map:snowRoofTex(),transparent:true,opacity:0.97,depthWrite:true});
-  function fMat(t){return new THREE.MeshBasicMaterial({map:t,color:0xdfe5ec,
-   transparent:true,opacity:0.98,depthWrite:true});}
+  function fMat(t){return wallMat(new THREE.MeshBasicMaterial({map:t,color:0xdfe5ec,
+   transparent:true,opacity:0.98,depthWrite:true}));}
   // faces: [+x east, -x west, top, bottom, +z south, -z north]
   function faceBox(w,h,d,x,z,f,y0){
    var m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),
@@ -5984,7 +5985,7 @@ wallText(BLD({cx:90,cz:-842,w:96,d:92,h:42}),'S',32,16,20,3.6,'快活CLUB 札幌
   wallTex.wrapS=wallTex.wrapT=THREE.RepeatWrapping;wallTex.repeat.set(0.12,0.05);
   var hall=new THREE.Mesh(new THREE.ExtrudeGeometry(sh,{depth:20,bevelEnabled:false}),
    [new THREE.MeshLambertMaterial({color:0xb8c0c4,transparent:true,opacity:0.98,depthWrite:true}),
-    new THREE.MeshBasicMaterial({map:wallTex,color:0xe8edf2,transparent:true,opacity:0.98,depthWrite:true})]);
+    wallMat(new THREE.MeshBasicMaterial({map:wallTex,color:0xe8edf2,transparent:true,opacity:0.98,depthWrite:true}))]);
   hall.rotation.x=-Math.PI/2;hall.renderOrder=7;scene.add(hall);
   // lower front block on the north tip (PLATEAU, 13m) facing the
   // junction where the two streets meet; the logo and doors go on it
@@ -15138,11 +15139,11 @@ function fxApplyLight(){
  var h=fxHour,day=Math.max(0,Math.sin((h-6)/12*Math.PI));
  var dusk=Math.max(0,1-Math.abs(h-17.5)/2.5);
  if(fxState.light){
-  sun.intensity=(0.08+0.75*day)*(1-0.7*corridorFade);
+  sun.intensity=(0.02+0.81*day)*(1-0.7*corridorFade); // night: walls go dark, signs (unlit) carry the street; noon unchanged
   sun.color.setHSL(0.09-0.04*dusk,0.75*dusk+0.15,0.72);
   sun.position.set(-900+1800*(h-6)/12,250+800*day,650);
   if(UGR&&UGR.sunPos)UGR.sunPos(sun.position,h); // trial: low December sun
-  hemi.intensity=(0.35+0.85*day)*(1-corridorFade)+(0.92-0.10*corridorFade)*corridorFade;
+  hemi.intensity=(0.14+1.06*day)*(1-corridorFade)+(0.92-0.10*corridorFade)*corridorFade; // v209 night walls dark (was 0.35 floor: day-bright at 21:00), noon same 1.20
   ['top','mid','low'].forEach(function(k){
    skyUni[k].value.copy(fxSkyNight[k]).lerp(fxSkyDay[k],day);});
   skyUni.low.value.lerp(fxSkyDuskLow,dusk*0.8);
@@ -15154,10 +15155,16 @@ function fxApplyLight(){
  }
  // unlit road layers follow the hour too, or the brighter v207 asphalt
  // glows at night while the lit buildings go dark (street-height shots)
- var roadDim=fxState.light?0.42+0.58*day:0.75;
- roadMats.forEach(function(m){m.color.setScalar(roadDim);});
+ var roadDim=fxState.light?0.66+0.34*day:0.75; // night asphalt: not pitch black, dark blue-grey catching sign light (wet Susukino nights)
+ roadMats.forEach(function(m){var n=fxState.light?1-day:0.5;
+  m.color.setRGB(roadDim*(1-0.10*n),roadDim*(1-0.03*n),roadDim*(1+0.14*n));});
  markingMats.forEach(function(m){if(m.userData.baseColor)
   m.color.copy(m.userData.baseColor).multiplyScalar(0.55+0.45*(fxState.light?day:0.5));});
+ var dayEff=fxState.light?day:0.55;
+ buildingMats.forEach(function(m){if(m.uniforms.uDay)m.uniforms.uDay.value=dayEff;});
+ wallMats.forEach(function(m){var f=0.34+0.66*dayEff,n=1-dayEff;
+  m.color.copy(m.userData.baseColor).multiplyScalar(f);
+  m.color.b*=1+0.18*n;m.color.r*=1-0.08*n;}); // night facade: dark, slightly blue; day factor 1
  fxWinMat.opacity=fxState.night?0.95*Math.max(0,1-day*1.6):0;
  WI_MATS.forEach(function(m){m.opacity=0.85*Math.max(0,1-day*1.8);}); // illumination only toward evening/night
  if(fxClockEl)fxClockEl.textContent=fxClockText(h);
