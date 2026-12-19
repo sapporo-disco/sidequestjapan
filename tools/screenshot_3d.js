@@ -74,10 +74,12 @@ function pixelStats(buf) {
 
 async function shoot(browser, base, page) {
   const tab = await browser.newPage();
-  await tab.setViewport({ width: 390, height: 844, deviceScaleFactor: 1, isMobile: true, hasTouch: true });
+  // page.vw/vh/dpr: other screen sizes (desktop check); page.url may be a full https address (the live site)
+  const mobile = !page.vw || page.vw < 700;
+  await tab.setViewport({ width: page.vw || 390, height: page.vh || 844, deviceScaleFactor: page.dpr || 1, isMobile: mobile, hasTouch: mobile });
   tab.on('pageerror', (e) => console.log('  pageerror:', String(e).slice(0, 200)));
   tab.on('console', (m) => { const t = m.type(); if (t === 'error' || t === 'warning') console.log('  console.' + t + ':', m.text().slice(0, 400)); });
-  await tab.goto(base + page.url, { waitUntil: 'networkidle2', timeout: 90000 }).catch((e) => {
+  await tab.goto(/^https:\/\//.test(page.url) ? page.url : base + page.url, { waitUntil: 'networkidle2', timeout: 90000 }).catch((e) => {
     console.log('  goto warn:', e.message.slice(0, 120));
   });
   // canvas が現れるまで待つ（トップは iframe の中）
@@ -120,7 +122,7 @@ async function shoot(browser, base, page) {
       '--no-sandbox', '--disable-dev-shm-usage',
       '--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader',
       '--enable-webgl', '--ignore-gpu-blocklist', '--mute-audio',
-      '--window-size=390,844',
+      '--window-size=1440,900',
     ],
   });
   try {

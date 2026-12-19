@@ -1,62 +1,94 @@
 [
 {
-"name": "c-01-jr.png",
-"url": "/ja/underground/?from=sapporo&to=apa&fxTime=9&tourT=0.03",
+"name": "v216-p01-first-night.png",
+"url": "https://sidequestjapan.com/ja/underground/?fxTime=22.6",
 "waitMs": 17000
 },
 {
-"name": "c-02-apia.png",
-"url": "/ja/underground/?from=sapporo&to=gracery&fxTime=13&tourT=0.33",
+"name": "v216-p02-first-day.png",
+"url": "https://sidequestjapan.com/ja/underground/?fxTime=13",
 "waitMs": 17000
 },
 {
-"name": "c-03-chikaho.png",
-"url": "/ja/underground/?from=sapporo&to=apa&fxTime=13&tourT=0.2",
+"name": "v216-p03-jr.png",
+"url": "https://sidequestjapan.com/ja/underground/?from=sapporo&to=gracery&fxTime=21&tourT=0.03",
 "waitMs": 17000
 },
 {
-"name": "c-04-pole.png",
-"url": "/ja/underground/?from=sapporo&to=apa&fxTime=13&tourT=0.45",
+"name": "v216-p04-apia.png",
+"url": "https://sidequestjapan.com/ja/underground/?from=sapporo&to=gracery&fxTime=21&tourT=0.33",
 "waitMs": 17000
 },
 {
-"name": "c-05-stair.png",
-"url": "/ja/underground/?from=sapporo&to=apa&fxTime=13&tourT=0.64",
+"name": "v216-p05-chikaho.png",
+"url": "https://sidequestjapan.com/ja/underground/?from=sapporo&to=apa&fxTime=21&tourT=0.20",
 "waitMs": 17000
 },
 {
-"name": "c-06-street.png",
-"url": "/ja/underground/?from=sapporo&to=apa&fxTime=13&tourT=0.75",
+"name": "v216-p06-pole.png",
+"url": "https://sidequestjapan.com/ja/underground/?from=sapporo&to=apa&fxTime=21&tourT=0.45",
 "waitMs": 17000
 },
 {
-"name": "c-07-arrive.png",
-"url": "/ja/underground/?from=sapporo&to=apa&fxTime=13&tourT=0.95",
+"name": "v216-p07-aurora.png",
+"url": "https://sidequestjapan.com/ja/underground/?from=sapporo&to=tvtower&fxTime=21&tourT=0.46",
 "waitMs": 17000
 },
 {
-"name": "c-08-susu-night.png",
-"url": "/ja/underground/?from=sapporo&to=apa&fxTime=21&tourT=0.75",
+"name": "v216-p08-stair.png",
+"url": "https://sidequestjapan.com/ja/underground/?from=sapporo&to=apa&fxTime=21&tourT=0.64",
 "waitMs": 17000
 },
 {
-"name": "c-09-aurora.png",
-"url": "/ja/underground/?from=sapporo&to=tvtower&fxTime=13&tourT=0.46",
+"name": "v216-p09-street-night.png",
+"url": "https://sidequestjapan.com/ja/underground/?from=sapporo&to=apa&fxTime=21&tourT=0.75",
 "waitMs": 17000
 },
 {
-"name": "c-10-tvtower.png",
-"url": "/ja/underground/?from=sapporo&to=tvtower&fxTime=13&tourT=0.85",
+"name": "v216-p10-street-day.png",
+"url": "https://sidequestjapan.com/ja/underground/?from=sapporo&to=apa&fxTime=13&tourT=0.75",
 "waitMs": 17000
 },
 {
-"name": "c-11-above.png",
-"url": "/ja/underground/?fxTime=13",
+"name": "v216-p11-susu-night-wide.png",
+"url": "https://sidequestjapan.com/ja/underground/?from=sapporo&to=apa&fxTime=21&tourT=0.86",
 "waitMs": 17000
 },
 {
-"name": "c-12-above-night.png",
-"url": "/ja/underground/?fxTime=21",
+"name": "v216-p12-tvtower.png",
+"url": "https://sidequestjapan.com/ja/underground/?from=sapporo&to=tvtower&fxTime=13&tourT=0.85",
 "waitMs": 17000
+},
+{
+"name": "v216-p13-arrive-night.png",
+"url": "https://sidequestjapan.com/ja/underground/?from=sapporo&to=apa&fxTime=21&tourT=0.97",
+"waitMs": 17000
+},
+{
+"name": "v216-p14-first-night-dpr3.png",
+"url": "https://sidequestjapan.com/ja/underground/?fxTime=22.6",
+"waitMs": 17000,
+"dpr": 3
+},
+{
+"name": "v216-d01-first-night.png",
+"url": "https://sidequestjapan.com/ja/underground/?fxTime=21",
+"waitMs": 17000,
+"vw": 1440,
+"vh": 900
+},
+{
+"name": "v216-d02-first-day.png",
+"url": "https://sidequestjapan.com/ja/underground/?fxTime=13",
+"waitMs": 17000,
+"vw": 1440,
+"vh": 900
+},
+{
+"name": "v216-d03-susu-night.png",
+"url": "https://sidequestjapan.com/ja/underground/?from=sapporo&to=apa&fxTime=21&tourT=0.75",
+"waitMs": 17000,
+"vw": 1440,
+"vh": 900
 }
 ]
