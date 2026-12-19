@@ -2367,7 +2367,8 @@ function buildingMaterial0(isRoof){
    '  vec2 tang=normalize(vec2(-n.z,n.x)+vec2(0.0001));',
    '  float u=dot(vW.xz,tang);',
    '  float plane=dot(vW.xz,normalize(n.xz+vec2(0.0001)));',
-   '  float bh=hash(vec2(floor(plane*0.37),floor(plane*0.11)));',
+   '  float bk=floor((atan(n.z,n.x)+3.14159)/0.785398)*7.0;', // key per wall direction: the old wall-plane key flipped between the triangles of one wall and broke the colour bands / windows into ragged patches (owner 2026-12-19); city walls run about 10 deg off north, far from the 45 deg bucket edges
+   '  float bh=hash(vec2(floor(bk),floor(bk*0.31)));',
    '  float sta=step(vW.z,-450.0);', // Sapporo Sta. district facades (v193)
    '  float odo=step(-450.0,vW.z)*step(vW.z,150.0);', // Odori facades (v193)
    '  float sus=step(150.0,vW.z)*step(vW.z,750.0);', // Susukino facades (v193)
@@ -2376,7 +2377,7 @@ function buildingMaterial0(isRoof){
    '  float fy=vW.y/floorH,fx=u/colW;',
    '  vec2 cell=vec2(floor(fx),floor(fy));',
    '  vec2 f=vec2(fract(fx),fract(fy));',
-   '  float aaW=1.0-smoothstep(0.22,0.55,max(fwidth(fx),fwidth(fy)));', // windows smaller than ~3 px: fade to an even tone (the speckle seen on walls at a slant or far off, check 2026-12-19)
+   '  float aaW=1.0-smoothstep(0.12,0.35,max(fwidth(fx),fwidth(fy)));', // windows smaller than ~3 px: fade to an even tone (the speckle seen on walls at a slant or far off, check 2026-12-19)
    '  float slab=smoothstep(0.0,0.06,f.y)*smoothstep(1.0,0.94,f.y);',
    '  col*=0.82+0.18*slab;',
    '  float pil=smoothstep(0.0,0.05,fract(u/10.2))*smoothstep(1.0,0.95,fract(u/10.2));',
@@ -2385,7 +2386,7 @@ function buildingMaterial0(isRoof){
    '  float wy0=mix(0.30,0.16+0.16*bh,max(sta,odo)),wy1=mix(0.86,0.92-0.08*bh,max(sta,odo));',
    '  float win=step(wx0,f.x)*step(f.x,wx1)*step(wy0,f.y)*step(f.y,wy1);',
    '  float mull=step(abs(f.x-0.5),0.018)*win;',
-   '  float h=hash(cell+vec2(floor(plane*0.37),floor(plane*0.11)));',
+   '  float h=hash(cell+vec2(floor(bk),floor(bk*0.31)));',
    '  vec3 glass=mix(vec3(0.16,0.22,0.30),vec3(0.42,0.52,0.62),f.y);',
    '  vec3 lit=mix(vec3(0.98,0.82,0.58),vec3(1.0,0.90,0.72),h);',
    '  vec3 winCol=h<0.15?lit*(0.85+0.35*h):glass*mix(0.35,1.0,uDay);',
@@ -2401,19 +2402,19 @@ function buildingMaterial0(isRoof){
    '  col*=1.0-max(sta,odo)*clamp(tile,0.0,1.0)*0.10;',
    '  if(vW.y<4.6){',
    '   float shop=step(0.08,fract(u/6.8))*step(fract(u/6.8),0.92)*step(0.25,vW.y/4.6);',
-   '   float sh=hash(vec2(floor(u/6.8),floor(plane*0.37)));',
+   '   float sh=hash(vec2(floor(u/6.8),floor(bk)));',
    '   vec3 shopCol=sh<0.75?vec3(0.98,0.86,0.66):vec3(0.58,0.68,0.80);',
    '   col=mix(col,shopCol,shop*0.9);}',
    '  if(sta>0.5&&vW.y>=4.6&&vW.y<6.1){', // muted sign band over station shopfronts
-   '   float sb=hash(vec2(floor(u/9.0),floor(plane*0.37)));',
+   '   float sb=hash(vec2(floor(u/9.0),floor(bk)));',
    '   vec3 band=mix(vec3(0.16,0.20,0.26),vec3(0.42,0.36,0.28),step(0.6,sb));',
    '   col=mix(col,band,0.92);}',
    '  if(odo>0.5&&vW.y>=4.6&&vW.y<6.4){', // Odori dept-store sign band
-   '   float sb2=hash(vec2(floor(u/11.0),floor(plane*0.37)));',
+   '   float sb2=hash(vec2(floor(u/11.0),floor(bk)));',
    '   vec3 band2=mix(vec3(0.30,0.24,0.18),vec3(0.55,0.16,0.14),step(0.72,sb2));',
    '   col=mix(col,band2,0.92);}',
    '  if(sus>0.5&&vW.y>=4.6&&vW.y<9.2){', // Susukino tenant sign bands (no text)
-   '   float sb3=hash(vec2(floor(u/7.0),floor(plane*0.37)+floor(vW.y/4.6)));',
+   '   float sb3=hash(vec2(floor(u/7.0),floor(bk)+floor(vW.y/4.6)));',
    '   vec3 neon=sb3<0.25?vec3(0.85,0.16,0.22):sb3<0.5?vec3(0.10,0.35,0.75):sb3<0.75?vec3(0.95,0.72,0.12):vec3(0.12,0.55,0.45);',
    '   float slit=step(0.12,fract(u/7.0))*step(fract(u/7.0),0.88);',
    '   col=mix(col,neon,slit*0.88);}',
@@ -15058,7 +15059,7 @@ function animate(){
   lsk.material.opacity=lsk.userData.open?0.95*Math.max(0,Math.min(1,(lskD-4.5)/2.5)):0.95;
   lsk.visible=camera.position.y<0.15&&lsk.material.opacity>0.01;
   if(typeof skyUni!=='undefined'&&skyUni.low)tour._lsgSky.material.color.copy(skyUni.low.value);} // the sky at the horizon, day or night
- for(var edi=0;edi<EXIT_DOTS.length;edi++)EXIT_DOTS[edi].visible=camera.position.y>70&&EXIT_DOTS[edi].material.opacity>0.01;
+ for(var edi=0;edi<EXIT_DOTS.length;edi++)EXIT_DOTS[edi].visible=camera.position.y>300&&EXIT_DOTS[edi].material.opacity>0.01;
  if(tour&&tour._lsg)tour._lsg.visible=tour.phase==='exit'||tour.phase==='surface'||(tour.phase==='follow'&&(tour.arc||0)>tour.underLen-30);
  ugRiseHide(scene,camera,!!(tour&&!UGR&&(tour.phase==='exit'||tour.phase==='surface')),tour&&tourPoint(tour.arc||0).pos);
  ugDotHide(scene,camera,!!(tour&&(tour.phase==='exit'||tour.phase==='surface')),tour&&tourPoint(tour.arc||0).pos);
@@ -15266,7 +15267,7 @@ function fxApplyLight(){
   sun.color.setHSL(0.09-0.04*dusk,0.75*dusk+0.15,0.72);
   sun.position.set(-900+1800*(h-6)/12,250+800*day,650);
   if(UGR&&UGR.sunPos)UGR.sunPos(sun.position,h); // trial: low December sun
-  hemi.intensity=(0.14+1.06*day)*(1-corridorFade)+(0.92-0.10*corridorFade)*corridorFade; // v209 night walls dark (was 0.35 floor: day-bright at 21:00), noon same 1.20
+  hemi.intensity=(0.26+0.94*day)*(1-corridorFade)+(0.92-0.10*corridorFade)*corridorFade; // night floor 0.26: v209's 0.14 turned the station and JR Tower roofs into a black blob at night (owner's iPhone 2026-12-19); v201 0.35 was day-bright; noon same 1.20
   ['top','mid','low'].forEach(function(k){
    skyUni[k].value.copy(fxSkyNight[k]).lerp(fxSkyDay[k],day);});
   skyUni.low.value.lerp(fxSkyDuskLow,dusk*0.8);
