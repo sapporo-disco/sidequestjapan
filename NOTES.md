@@ -100,6 +100,11 @@
 ---
 ここから下が記録（新しいものが上）
 
+## 2026-12-18 underground v215 すすきの交差点の大型ビジョン（Muse、Claude指示05:46）
+- 第1グリーンビル西面・第2グリーンビル北面・ココノススキノ北面（公式約26m×9m・約230㎡）・PRINCE 5.4 BLD東面（正式名を看板表記にも反映、旧NICHIGEKI表記を直した）に、光る色面の平面を重ね、色がゆっくり変わる形にした。実写写真は貼っていない。光源は足していない。
+- 位置・大きさは既存の看板面に合わせた。ストリートビューはこの環境で直接取得できないため外観写真と公式情報で代替した。出典：ココノ https://www.tokyu-land.co.jp/news/uploads/e49b4b2f1b873be7f30994c59316c301_1.pdf ／ PRINCE 5.4 BLD https://oogatavision-navi.jp/vision/sapporo/v01006/ ／ 交差点全景 https://www.sapporo.travel/night-view-guide/spot/cocono-susukino/
+- FPS：ソフトウェア描画（swiftshader）390x844夜の交差点で前0.6・後0.8（測定誤差の範囲、重くなったとは言えない）。実機iPhoneのFPSは未確認。
+
 ## 2026-12-18 underground v214 オーロラタウンの店（05:46項目6）（Muse、Claude指示05:46）
 - 店先が柱（1.6m角、中心hw-1.15）の陰で見えなかった。店先を壁際hw+0.22（壁hw+0.3の0.08m手前）からhw-1.85へ出した。柱の通路側の面hw-1.95より0.10m奥、壁からは2.15m手前。柱は消していない。
 - 数字確認（tools/scene_headless.js）：オーロラ店先メッシュx130-389、看板帯y DEPTH+2.62〜3.22。

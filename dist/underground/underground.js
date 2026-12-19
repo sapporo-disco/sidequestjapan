@@ -2210,7 +2210,14 @@ function ribbon(pts,width,y,mat){
  g.computeVertexNormals();return new THREE.Mesh(g,mat);
 }
 var ugStaticMats=[],markingMats=[],subwayMats=[],roadMats=[],wallMats=[]; // wallMats: unlit facade textures, dimmed at night in fxApplyLight (signs stay bright)
-function wallMat(m){m.userData.baseColor=m.color.clone();wallMats.push(m);return m;} // roadMats: unlit road/snow bands, dimmed at night in fxApplyLight
+function wallMat(m){m.userData.baseColor=m.color.clone();wallMats.push(m);return m;}
+var VISION_MATS=[],NEON_GROUPS=[[],[],[],[]],fxDayEff=1; // large visions (slow colour) / neon sign groups (night blink)
+function visionMat(phase){var m=new THREE.MeshBasicMaterial({color:0xbfd9ff,transparent:true,opacity:0.92,depthWrite:false});
+ m.userData.phase=phase||0;VISION_MATS.push(m);return m;}
+function visionPlane(w,h,x,y,z,ry,phase,parent){
+ var m=new THREE.Mesh(new THREE.PlaneGeometry(w,h),visionMat(phase));
+ m.position.set(x,y,z);m.rotation.y=ry;m.renderOrder=10;
+ (parent||scene).add(m);if(!parent)SURFACE_HIDE.push(m);return m;} // roadMats: unlit road/snow bands, dimmed at night in fxApplyLight
 // The underground range (coloured passage bands, station boxes, shafts,
 // exit spurs) lies DEPTH under the translucent ground. Seen from above it
 // read as paint on the roads and park and as grey slabs floating over
@@ -4713,6 +4720,10 @@ wallText(BLD({cx:90,cz:-842,w:96,d:92,h:42}),'S',32,16,20,3.6,'快活CLUB 札幌
     [fMat(f.e),fMat(f.w),roofMat,roofMat,fMat(f.s),fMat(f.n)]);
    m.position.set(x,h/2,z);m.renderOrder=7;grp.add(m);return m;}
   faceBox(T.w,T.h,T.w,T.x,T.z,{e:towerE,w:towerSW,s:towerSW,n:towerN});
+  // COCONO digital signage (official: about 26m x 9m, 230m2, lower
+  // north wall; Tokyu Land release 2023-05-08): glowing colour plane
+  // over the drawn screen, colour changes slowly in fxFrame.
+  visionPlane(9,26,T.x,26.5,T.z-T.w/2-0.18,Math.PI,0,grp);
   faceBox(Hs.w,Hs.h,Hs.d,Hs.x,Hs.z,{e:hotelW,w:hotelW,s:hotelS,n:hotelN});
   faceBox(C.w,C.h,C.d,C.x,C.z,{e:beigeE,w:beigeW,s:beigeS,n:beigeW});
   faceBox(P.w,P.h,P.d,P.x,P.z,{e:lowW,w:lowW,s:lowS,n:lowW});
@@ -5176,7 +5187,7 @@ wallText(BLD({cx:90,cz:-842,w:96,d:92,h:42}),'S',32,16,20,3.6,'快活CLUB 札幌
     [[['JOYSOUND','#c0272d','#ffffff']],
      [['カラオケ','#ff5fa2','#ffffff']],
      [['カラオケ','#ff8fc0','#7a1040']],
-     [['NICHIGEKI 5.4 BLD','#14161a','#ffffff']]],
+     [['PRINCE 5.4 BLD','#14161a','#ffffff']]],
     'JOYSOUND','#c0272d','#ffffff'],
    [93.1,539.1,10.2,21,38.4,0.1816,'E',
     [[['居酒屋','#e8762a','#ffffff'],['寿司','#f4f1e8','#222222']],
@@ -5277,6 +5288,22 @@ wallText(BLD({cx:90,cz:-842,w:96,d:92,h:42}),'S',32,16,20,3.6,'快活CLUB 札幌
    g.fillText('カラオケのご用命はコチラまで!',W/2,H*0.65,W-40);
    g.fillStyle='#ffffff';g.font='800 118px sans-serif';
    g.fillText('JOYSOUND',W/2,H*0.86,W-30);}));
+  // Large visions (glowing colour planes, slow colour change in
+  // fxFrame; no photo pasted, no light added). Positions/sizes follow
+  // the drawn sign faces checked against exterior photos (Street
+  // View cannot be fetched directly here):
+  //  - PRINCE 5.4 BLD (formal name on the building; Minami 5 Nishi 4):
+  //    two stacked pink LED screens on the Ekimae-dori face.
+  //    https://oogatavision-navi.jp/vision/sapporo/v01006/
+  //  - Dai-1 Green Building west face: the big screen over the
+  //    Kaikatsu CLUB / MOULIN ROUGE signs.
+  //  - Dai-2 Green Building north face: screen over the upper sign
+  //    grid facing the crossing.
+  var pv=bFace(nb,'E',0,0.55);visionPlane(20,12,pv.x,17,pv.z,pv.ry,1.7);
+  var g1=BLD({cx:147,cz:430.2,w:27.2,d:23.3,h:36.9,rot:0.1913});
+  var gv=bFace(g1,'W',0,0.3);visionPlane(19,11,gv.x,29,gv.z,gv.ry,3.4);
+  var g2=BLD({cx:154.4,cz:403.8,w:20,d:26.6,h:37,rot:0.1785});
+  var gw=bFace(g2,'N',0,0.3);visionPlane(16,9,gw.x,28,gw.z,gw.ry,5.1);
  })();
  // --- large commercial facilities reachable from the underground ---
  // Direct connections confirmed on official pages: PARCO (Odori Sta.),
@@ -15231,7 +15258,7 @@ function fxApplyLight(){
   m.color.setRGB(roadDim*(1-0.10*n),roadDim*(1-0.03*n),roadDim*(1+0.14*n));});
  markingMats.forEach(function(m){if(m.userData.baseColor)
   m.color.copy(m.userData.baseColor).multiplyScalar(0.55+0.45*(fxState.light?day:0.5));});
- var dayEff=fxState.light?day:0.55;
+ var dayEff=fxState.light?day:0.55;fxDayEff=dayEff;
  buildingMats.forEach(function(m){if(m.uniforms.uDay)m.uniforms.uDay.value=dayEff;});
  wallMats.forEach(function(m){var f=0.34+0.66*dayEff,n=1-dayEff;
   m.color.copy(m.userData.baseColor).multiplyScalar(f);
@@ -15243,6 +15270,12 @@ function fxApplyLight(){
 var fxDummy=new THREE.Object3D();
 function fxFrame(dt,t){
  fxApplyLight();
+ // large visions: slow colour cycle, brighter at night (colour only,
+ // no lights, no canvas redraw)
+ VISION_MATS.forEach(function(m){
+  var hue=(t*0.02+m.userData.phase)%1;
+  m.color.setHSL(hue,0.55,0.55+0.25*(1-fxDayEff));
+  m.opacity=0.55+0.4*(1-fxDayEff);});
  if(fxState.life){
   fxCarData.forEach(function(cd,i){
    var p=((cd.p+cd.v*t+1050)%2100+2100)%2100-1050;
