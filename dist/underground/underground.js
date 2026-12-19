@@ -628,13 +628,13 @@ if(IS_PHONE&&window.THREE){
  var OrigCanvasTexture=THREE.CanvasTexture;
  THREE.CanvasTexture=function(canvas,mapping,wrapS,wrapT,magFilter,minFilter,format,type,anisotropy){
   var img=canvas;
-  if(canvas&&canvas.width>128&&canvas.height>64){
+  if(canvas&&canvas.width>128&&canvas.width<1400&&canvas.height>64){
    img=document.createElement('canvas');
    img.width=Math.max(64,canvas.width>>1);
    img.height=Math.max(32,canvas.height>>1);
    img.getContext('2d').drawImage(canvas,0,0,img.width,img.height);}
   var tex=new OrigCanvasTexture(img,mapping,wrapS,wrapT,magFilter,minFilter,format,type,anisotropy);
-  tex.generateMipmaps=false;tex.minFilter=THREE.LinearFilter;
+  tex.generateMipmaps=true;tex.minFilter=THREE.LinearMipmapLinearFilter;tex.anisotropy=Math.max(tex.anisotropy||0,8);
   return tex;};
  THREE.CanvasTexture.prototype=OrigCanvasTexture.prototype;}
 var DEPTH=-8; // staged shallowing (v150): real B1 floor is a few m down; was -16
@@ -1592,8 +1592,8 @@ scene.fog=new THREE.Fog(0x141c30,2200,5600);
 // near 0.35, not 1: at walking eye level signs and walls pass within
 // a metre, and a 1 m near plane clipped through them (owner 2026-12-12)
 var camera=new THREE.PerspectiveCamera(46,innerWidth/innerHeight,0.35,9000);
-var renderer=new THREE.WebGLRenderer({antialias:innerWidth>=700});
-renderer.setPixelRatio(IS_PHONE?1:Math.min(devicePixelRatio,1.8));
+var renderer=new THREE.WebGLRenderer({antialias:true});
+renderer.setPixelRatio(IS_PHONE?Math.min(devicePixelRatio,1.5):Math.min(devicePixelRatio,1.8));
 renderer.setSize(innerWidth,innerHeight);
 document.getElementById('scene').appendChild(renderer.domElement);
 // black cover for the tour opening (fade out, place at the gate, fade in)
@@ -5025,7 +5025,7 @@ wallText(BLD({cx:90,cz:-842,w:96,d:92,h:42}),'S',32,16,20,3.6,'快活CLUB 札幌
   var b3=BLD({cx:203.1,cz:398.9,w:53.4,d:35.2,h:36.9,rot:0.1844});
   faceBox(b3.w,b3.h,b3.d,b3.cx,b3.h/2,b3.cz,
    winWall('#3f6b52','#c9b498'),winWall('#5a6258'),winWall('#4c554e'),
-   signWall(1400,960,'#46523f',[
+   signWall(2048,1408,'#46523f',[
     [['★ 北海道は サッポロビール','#f7f5ee','#1c2a5e']],
     [['カラオケまねきねこ','#ffffff','#c0392b'],['Seicomart','#d22630','#ffffff']],
     [['プロミス','#f2c230','#1c2a5e'],['牛角','#ffffff','#222222'],['レイク','#1d7a3a','#ffffff']],
