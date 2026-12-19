@@ -100,6 +100,12 @@
 ---
 ここから下が記録（新しいものが上）
 
+## 2026-12-18 underground v214 オーロラタウンの店（05:46項目6）（Muse、Claude指示05:46）
+- 店先が柱（1.6m角、中心hw-1.15）の陰で見えなかった。店先を壁際hw+0.22（壁hw+0.3の0.08m手前）からhw-1.85へ出した。柱の通路側の面hw-1.95より0.10m奥、壁からは2.15m手前。柱は消していない。
+- 数字確認（tools/scene_headless.js）：オーロラ店先メッシュx130-389、看板帯y DEPTH+2.62〜3.22。
+- 撮影390x844 tvtower tourT=0.46/0.48：両側に店先と店名の帯が見える。
+- 出典URL：店名・順は公式フロアマップ https://www.sapporo-chikagai.jp/assets/img/floor/chikamap_j.pdf （既存データのまま）。
+
 ## 2026-12-18 underground v213 すすきのの看板の字（05:46項目5）（Muse、Claude指示05:46）
 - スマホ向けCanvasTextureの縮小でmipmapを切っていたのを、mipmap有効＋LinearMipmapLinear＋anisotropy8にし、幅1400以上の大きな看板テクスチャは半分に縮小しないようにした。第3グリーンビルの看板壁は1400x960→2048x1408。
 - スマホで切っていたアンチエイリアスを有効にし、pixelRatioを1→最大1.5にした。

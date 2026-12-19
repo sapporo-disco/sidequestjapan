@@ -10709,7 +10709,7 @@ function shopFrontTex(key,lists){
    cells.push([cx/1024,1-(cy+RH)/H,(cx+512)/1024,1-cy/H]);});});
  var T={sign:sign,glass:poleShopTex().glass,cells:cells,offs:offs};
  _shopTexCache[key]=T;return T;}
-function drawShopFronts(grp,key,axis,lists,a0,a1,cuts,wallAt){
+function drawShopFronts(grp,key,axis,lists,a0,a1,cuts,wallAt,frontOff){
  var T=shopFrontTex(key,lists),GAP=6;
  var iv=[],a=a0;cuts.forEach(function(c){iv.push([a,c-GAP]);a=c+GAP;});iv.push([a,a1]);
  var L=iv.reduce(function(t,v){return t+v[1]-v[0];},0);
@@ -10730,7 +10730,7 @@ function drawShopFronts(grp,key,axis,lists,a0,a1,cuts,wallAt){
      if(mid<c0)pb=c0-GAP;else pa=c0+GAP;}
     if(pb-pa<1.2)continue;}
    var pc=(pa+pb)/2,wc=wallAt(pc);if(!wc)continue;
-   var fixed=wc.c+sd[1]*(wc.hw+0.22),p0=pa+0.25,p1=pb-0.25,c=T.cells[T.offs[sd[0]]+k];
+   var fixed=wc.c+sd[1]*(wc.hw+(frontOff==null?0.22:frontOff)),p0=pa+0.25,p1=pb-0.25,c=T.cells[T.offs[sd[0]]+k];
    // text reads from the passage: flip u on the wall whose reading
    // direction runs against the axis (south wall / west wall)
    var flip=(axis==='x'&&sd[1]>0)||(axis==='z'&&sd[1]<0);
@@ -10750,8 +10750,14 @@ function drawAuroraShops(grp,rp,rw){
    if((x-A[0])*(x-B[0])>0||A[0]===B[0])continue;
    var t=(x-A[0])/(B[0]-A[0]);return{c:A[1]+(B[1]-A[1])*t,hw:rw[i]+(rw[i+1]-rw[i])*t};}
   return null;}
+ // Aurora pillars (1.6m sq at hw-1.15) hid the fronts recessed at
+ // hw+0.22, 0.08m in front of the wall (hw+0.3): bring the fronts to
+ // hw-1.85, 0.10m behind the pillar passage-side face (hw-1.95) and
+ // 2.15m in front of the wall, so fronts and names read from the
+ // passage between the pillars (scene_headless: aurora front meshes
+ // x130-389, sign band y DEPTH+2.62..3.22).
  drawShopFronts(grp,'aurora','x',[['N',-1,AURORA_SHOPS.N],['S',1,AURORA_SHOPS.S]],
-  N.odori[0]+30,N.aurora1[0]-24,[N.aurora3[0],N.aurora2[0]],wallAt);}
+  N.odori[0]+30,N.aurora1[0]-24,[N.aurora3[0],N.aurora2[0]],wallAt,-1.85);}
 function drawApiaShops(grp,rp,rw){
  // Apia B1: only along the drawn Apia passage (JR station to the Apia
  // node and on to where the passage meets the concourse), on its real
