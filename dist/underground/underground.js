@@ -14690,6 +14690,38 @@ function animate(){
      var lookUp=(1.5*(1-ride)-0.7*ride)*(1-out)+1.3*out; // -8 m: less downward than at -16, foot signs in frame
      lookUp=lookUp*(1-out2)+1.1*out2;
      var jrCam=behindArrowCam(arc,back,lookUp);
+     // Stand in the escalator lane, not beside it (item 3, 3a): the
+     // approach path runs diagonally in from the concourse and the
+     // safe-back trail collapses at that bend, so the camera ended
+     // up over the stairs lane, ~0.5 m from its handrail, looking
+     // diagonally across all four black belts. Blend the camera
+     // onto the lane centre line (mouth -> foot axis) from 14 m
+     // before the mouth (full by 6 m before it; starting later
+     // left the belt crossing the frame at 7 m out), trailing
+     // 3.5 m behind the arrow at first so the blend path stays
+     // south of the concourse column, opening to 5.5 m at the
+     // mouth and 6.5 m while riding, until 8 m past the foot,
+     // then release it back to the usual trail by e1+24 where
+     // this block ends. The handrails then frame the edges and
+     // the escalator, the sign over the mouth and the B1 shops
+     // beyond stay in view.
+     var align=smooth01((arc-(e0-14))/8)*(1-smooth01((arc-(e1+8))/16));
+     if(align>0){
+      var escA=tourPoint(e0).pos,escB=tourPoint(e1).pos;
+      var ax=escB.x-escA.x,az=escB.z-escA.z,escH=Math.hypot(ax,az)||1;
+      ax/=escH;az/=escH;
+      var headP=tourPoint(arc).pos;
+      var camAlong=(headP.x-escA.x)*ax+(headP.z-escA.z)*az
+       -(3.5+2.0*smooth01((arc-(e0-10))/8)+1.0*ride*(1-out));
+      var laneY=camAlong<=0?escA.y:camAlong>=escH?escB.y
+       :escA.y+(escB.y-escA.y)*camAlong/escH;
+      jrCam.pos.lerp(new THREE.Vector3(
+       escA.x+ax*camAlong,laneY+1.4,escA.z+az*camAlong),align);
+      // stepping off at the foot: rise a little over the belts so
+      // they drop to the bottom edge and the B1 passage and shops
+      // ahead carry the frame (item 3, 3b; looking up instead put
+      // the shaft ceiling's black wedge across the top)
+      jrCam.pos.y+=0.4*smooth01((arc-(e1-2))/8)*align;}
      // out of the West Gates, look left into the south concourse
      // before turning, so the left turn reads as one move (owner
      // 2026-12-11); the glance blends out well before the mouth

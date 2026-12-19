@@ -100,6 +100,12 @@
 ---
 ここから下が記録（新しいものが上）
 
+## 2026-12-18 underground v211 JR escalator camera stands in the lane (Claude 05:46 item 3)（Muse、Claude指示05:46）
+- 3a (apa tourT=0.03, arc 25.4 m, escalator mouth 28.9 m): the approach path runs diagonally in from the concourse and the safe-back trail collapses at that bend, so the camera sat over the stairs lane (local x48.5 vs lane centre x44.9, ~0.5 m from the outer handrail at x48.95) looking diagonally across all four black belts. 3b (gracery tourT=0.33, arc 61.6 m, foot 57.7 m): handrail wedge filled the lower-left corner.
+- Camera side only: no handrail/building dimension, colour or position changed (existing belt height 1.24 m, lane dividers x43.55/46.25 kept). The JR escalator camera now blends onto the lane centre line (mouth->foot axis) from 14 m before the mouth, full by 6 m before it, trailing 3.5 m behind the arrow at first (blend path stays south of the concourse column at x46.5) opening to 5.5 m at the mouth and 6.5 m while riding, until 8 m past the foot, then releases to the usual trail by foot+24 m where the JR block ends. Stepping off, it rises 0.4 m over the belts so they drop to the bottom edge.
+- Shots 390x844: 3a handrails frame the left/right edges only, steps, the sign over the mouth and APIA beyond in view; 3b handrail a sliver at the left edge, B1 passage floor/red line and shops ahead. Extra shots: 7 m before the mouth (arc 21.5, camera local x45.1) sign readable, belts at edges; riding down centred with APIA ahead; foot+24 m and passage walk unchanged (shops both sides, signs).
+- No external source needed: no dimension was changed, camera only, using the existing lane geometry in buildJrConcourse.
+
 ## 2026-12-18 underground v210 TV Tower arrival framing (Claude 05:46 item 2)（Muse、Claude指示05:46）
 - TV Tower dest had no height, so arrival used the 40 m hotel default: camera at the foot of the lattice, tower filling the screen (tourT 0.80/0.85/0.90 shots).
 - Dest now carries h:144 (official Sapporo TV Tower FAQ: total length 144 m, observatory 90.38 m; https://tv-tower.co.jp/faq.html). The drawn tower already stands 144 m; no building moved or resized, camera side only.
