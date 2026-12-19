@@ -100,6 +100,11 @@
 ---
 ここから下が記録（新しいものが上）
 
+## 2026-12-18 underground v212 チ・カ・ホの天井の看板（05:46項目4）（Muse、Claude指示05:46）
+- 吊り看板を高さ1.15m→0.8m、中心DEPTH+3.75→+4.05へ上げ、設置位置の位相をずらしてtourT=0.20で字が切れないようにした。出口11入口の黒い案内板も高さ0.9→0.7m、中心DEPTH+3.4→+4.1へ上げた。
+- 撮影390x844 apa tourT=0.20：前は画面上の看板の字が切れていた。後は上の看板が画面に入らず、奥の「大通・すすきの方面 SP10」が全部読める。
+- 出典URLなし（既存看板の寸法・高さ調整のみ、新規の色・文字なし）。
+
 ## 2026-12-18 underground v211 JR escalator camera stands in the lane (Claude 05:46 item 3)（Muse、Claude指示05:46）
 - 3a (apa tourT=0.03, arc 25.4 m, escalator mouth 28.9 m): the approach path runs diagonally in from the concourse and the safe-back trail collapses at that bend, so the camera sat over the stairs lane (local x48.5 vs lane centre x44.9, ~0.5 m from the outer handrail at x48.95) looking diagonally across all four black belts. 3b (gracery tourT=0.33, arc 61.6 m, foot 57.7 m): handrail wedge filled the lower-left corner.
 - Camera side only: no handrail/building dimension, colour or position changed (existing belt height 1.24 m, lane dividers x43.55/46.25 kept). The JR escalator camera now blends onto the lane centre line (mouth->foot axis) from 14 m before the mouth, full by 6 m before it, trailing 3.5 m behind the arrow at first (blend path stays south of the concourse column at x46.5) opening to 5.5 m at the mouth and 6.5 m while riding, until 8 m past the foot, then releases to the usual trail by foot+24 m where the JR block ends. Stepping off, it rises 0.4 m over the belts so they drop to the bottom edge.

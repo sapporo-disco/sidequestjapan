@@ -11589,7 +11589,7 @@ function buildSapporoConcourse(grp,pts,tags,halfW){
   if(Math.abs(d)<=1)continue; // doors held open in the middle
   var gp=new THREE.Mesh(new THREE.PlaneGeometry(2.2,2.9),glass);gp.position.set(gx2,DEPTH+1.45,gz);gp.renderOrder=10;grp.add(gp);
   box(0.12,3.0,0.12,gx2+1.15,DEPTH+1.5,gz,grey,10);}
- plate(ghw*2-2,0.9,100,DEPTH+3.4,gz-0.1,Math.PI,blackSign(L3('札幌駅前通地下歩行空間 大通・すすきの方面','札幌站前通地下步行空間 大通・薄野方向'),'Sapporo Ekimae-dori Underground Walkway',11));
+ plate(ghw*2-2,0.7,100,DEPTH+4.1,gz-0.1,Math.PI,blackSign(L3('札幌駅前通地下歩行空間 大通・すすきの方面','札幌站前通地下步行空間 大通・薄野方向'),'Sapporo Ekimae-dori Underground Walkway',11));
 }
 function chikahoWallTex(st){
  // light wall panels with lit poster boxes, digital signage and the
@@ -12866,7 +12866,7 @@ function buildCorridor(dense,segTags){
     var per=new THREE.Mesh(new THREE.PlaneGeometry(0.55,1.7),personMat);
     per.position.set(px+nx*ps*(hw-2.2),DEPTH+0.85,pz+nz*ps*(hw-2.2));
     per.rotation.y=ang+(ps>0?Math.PI:0);per.renderOrder=9;grp.add(per);}
-   if(!inShaft&&(j%4===1||(m.st.shop&&j%2===1))){
+   if(!inShaft&&((chk?j%4===3:j%4===1)||(m.st.shop&&j%2===1))){
     var segName=S[run.tag]||run.tag;
     var nearSt=null,nearD=1e18;
     STATIONS.forEach(function(st2){var q=N[st2[0]];
@@ -12876,10 +12876,10 @@ function buildCorridor(dense,segTags){
      if(d<nearED){nearED=d;nearEx=S[ex[2]]||ex[2];}});
     var sub=(nearSt||'')+(nearEx?'　'+nearEx:'');
     var gsW=chk?hw*2-1.2:Math.min(5.6,hw*0.8);
-    var gs=new THREE.Mesh(new THREE.PlaneGeometry(gsW,chk?1.15:gsW/7.6),
+    var gs=new THREE.Mesh(new THREE.PlaneGeometry(gsW,chk?0.8:gsW/7.6),
      cMat(new THREE.MeshBasicMaterial({map:chk?chikahoSignTex(dz>0?(L3('大通・すすきの','大通・薄野')):(L3('札幌駅','札幌站')),nearEx||''):guideSignTex(segName,sub,'up'),
       depthWrite:false,side:THREE.FrontSide}),0.96));
-    gs.position.set(px,DEPTH+(chk?3.75:3.4),pz);gs.rotation.y=ang+Math.PI;gs.renderOrder=10;
+    gs.position.set(px,DEPTH+(chk?4.05:3.4),pz);gs.rotation.y=ang+Math.PI;gs.renderOrder=10;
     gs.material.depthTest=true;grp.add(gs);
     var gs2=new THREE.Mesh(gs.geometry,chk?cMat(new THREE.MeshBasicMaterial({
       map:chikahoSignTex(dz>0?(L3('札幌駅','札幌站')):(L3('大通・すすきの','大通・薄野')),nearEx||''),
@@ -12888,9 +12888,9 @@ function buildCorridor(dense,segTags){
     gs2.position.copy(gs.position);gs2.rotation.y=ang;gs2.renderOrder=10;
     grp.add(gs2);
     [-1.9,1.9].forEach(function(off){
-     var rodH=Math.max(0.3,ceilYs[gi2]-(DEPTH+(chk?4.32:3.48)));
+     var rodH=Math.max(0.3,ceilYs[gi2]-(DEPTH+(chk?4.45:3.48)));
      var rod=new THREE.Mesh(new THREE.BoxGeometry(0.09,rodH,0.09),pillarMat);
-     rod.position.set(px+nx*off,DEPTH+(chk?4.32:3.48)+rodH/2,pz+nz*off);rod.renderOrder=9;grp.add(rod);});}
+     rod.position.set(px+nx*off,DEPTH+(chk?4.45:3.48)+rodH/2,pz+nz*off);rod.renderOrder=9;grp.add(rod);});}
   }});
  // stair shaft cover at the exit end: ceiling rises with the stairs
  (function(){
