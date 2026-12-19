@@ -2217,7 +2217,15 @@ function visionMat(phase){var m=new THREE.MeshBasicMaterial({color:0xbfd9ff,tran
 function visionPlane(w,h,x,y,z,ry,phase,parent){
  var m=new THREE.Mesh(new THREE.PlaneGeometry(w,h),visionMat(phase));
  m.position.set(x,y,z);m.rotation.y=ry;m.renderOrder=10;
- (parent||scene).add(m);if(!parent)SURFACE_HIDE.push(m);return m;} // roadMats: unlit road/snow bands, dimmed at night in fxApplyLight
+ (parent||scene).add(m);if(!parent)SURFACE_HIDE.push(m);return m;}
+// Neon signs (Susukino): register the sign material in one of 4 blink
+// groups. fxFrame only scales material colour/opacity at night
+// (MeshBasic has no emissive; colour is its brightness) - no lights
+// added, no canvas redrawn, positions/sizes untouched.
+var neonSeq=0;
+function neonMat(m){m.userData.baseColor=m.color.clone();
+ m.userData.baseOpacity=m.opacity;
+ NEON_GROUPS[neonSeq++%4].push(m);return m;} // roadMats: unlit road/snow bands, dimmed at night in fxApplyLight
 // The underground range (coloured passage bands, station boxes, shafts,
 // exit spurs) lies DEPTH under the translucent ground. Seen from above it
 // read as paint on the roads and park and as grey slabs floating over
@@ -5153,7 +5161,7 @@ wallText(BLD({cx:90,cz:-842,w:96,d:92,h:42}),'S',32,16,20,3.6,'快活CLUB 札幌
    var tex=sleeveTex(text,bg,fg);
    [0,Math.PI].forEach(function(d){
     var m=new THREE.Mesh(new THREE.PlaneGeometry(2.8,h),
-     new THREE.MeshBasicMaterial({map:tex,transparent:true,depthWrite:false,side:THREE.FrontSide}));
+     neonMat(new THREE.MeshBasicMaterial({map:tex,transparent:true,depthWrite:false,side:THREE.FrontSide})));
     m.position.set(p[0],y,p[1]);m.rotation.y=b.rot+d;m.renderOrder=9;
     scene.add(m);SURFACE_HIDE.push(m);});}
   function spill(b,face,w){
@@ -5178,7 +5186,7 @@ wallText(BLD({cx:90,cz:-842,w:96,d:92,h:42}),'S',32,16,20,3.6,'快活CLUB 札幌
   function wallPanel(b,face,along,y,w,h,tex){
    panel(b,face,along,y,w,h);
    var f=bFace(b,face,along,0.32);
-   return texPlane(tex,w,h,f.x,y,f.z,f.ry);}
+   var m=texPlane(tex,w,h,f.x,y,f.z,f.ry);neonMat(m.material);return m;}
   // [cx,cz,w,d,h,rot,face,rows,sleeveText,sleeveBg,sleeveFg]
   var B=[
    // west side, street face east (Minami 4-5, south of COCONO)
@@ -8393,8 +8401,8 @@ wallText(BLD({cx:90,cz:-842,w:96,d:92,h:42}),'S',32,16,20,3.6,'快活CLUB 札幌
   var neon=['#ff5a7a','#ffd76a','#54c8ff','#7affa0','#c89aff','#ff9a5a'];
   function board(x,y,z,w,h,ry,c){
    var m=new THREE.Mesh(new THREE.PlaneGeometry(w,h),
-    new THREE.MeshBasicMaterial({color:new THREE.Color(c),transparent:true,
-     opacity:0.92,depthWrite:false,side:THREE.DoubleSide}));
+    neonMat(new THREE.MeshBasicMaterial({color:new THREE.Color(c),transparent:true,
+     opacity:0.92,depthWrite:false,side:THREE.DoubleSide})));
    m.position.set(x,y,z);m.rotation.y=ry;m.renderOrder=9;scene.add(m);}
   // vertical neon blades on the building fronts along Ekimae-dori south
   // of the crossing (Minami 4-6), set on the kerb line of the avenue,
@@ -15276,6 +15284,18 @@ function fxFrame(dt,t){
   var hue=(t*0.02+m.userData.phase)%1;
   m.color.setHSL(hue,0.55,0.55+0.25*(1-fxDayEff));
   m.opacity=0.55+0.4*(1-fxDayEff);});
+ // Susukino neon: night only, 4 blink patterns, brightness only.
+ // Day (fxDayEff near 1) restores every sign to its base colour.
+ var neonNight=Math.max(0,Math.min(1,(0.35-fxDayEff)/0.35));
+ var neonF=[0.92+0.08*Math.sin(t*1.4),
+  (t%2.4)<1.7?1:0.38,
+  ((t%3.1)<0.18||((t+0.35)%3.1)<0.12)?0.45:1,
+  (t%1.6)<0.8?1:0.62];
+ NEON_GROUPS.forEach(function(grp,gi){
+  var f=1-neonNight*(1-neonF[gi]);
+  grp.forEach(function(m){
+   m.color.copy(m.userData.baseColor).multiplyScalar(f);
+   m.opacity=m.userData.baseOpacity*(0.72+0.28*f);});});
  if(fxState.life){
   fxCarData.forEach(function(cd,i){
    var p=((cd.p+cd.v*t+1050)%2100+2100)%2100-1050;
