@@ -1,92 +1,132 @@
 [
 {
-"name": "fix-before-koban-night.png",
+"name": "fix2-before-koban-night.png",
 "url": "https://sidequestjapan.com/ja/underground/?tx=167&tz=392&dist=45&pol=1.25&az=0.9&fxTime=21",
 "waitMs": 17000
 },
 {
-"name": "fix-after-koban-night.png",
+"name": "fix2-after-koban-night.png",
 "url": "/ja/underground/?tx=167&tz=392&dist=45&pol=1.25&az=0.9&fxTime=21",
 "waitMs": 17000
 },
 {
-"name": "fix-before-koban-day.png",
-"url": "https://sidequestjapan.com/ja/underground/?tx=167&tz=392&dist=45&pol=1.25&az=0.9&fxTime=13",
-"waitMs": 17000
-},
-{
-"name": "fix-after-koban-day.png",
-"url": "/ja/underground/?tx=167&tz=392&dist=45&pol=1.25&az=0.9&fxTime=13",
-"waitMs": 17000
-},
-{
-"name": "fix-before-green-night.png",
+"name": "fix2-before-green-night.png",
 "url": "https://sidequestjapan.com/ja/underground/?tx=155&tz=484&dist=70&pol=0.95&az=-0.8&fxTime=21",
 "waitMs": 17000
 },
 {
-"name": "fix-after-green-night.png",
+"name": "fix2-after-green-night.png",
 "url": "/ja/underground/?tx=155&tz=484&dist=70&pol=0.95&az=-0.8&fxTime=21",
 "waitMs": 17000
 },
 {
-"name": "fix-before-green-day.png",
-"url": "https://sidequestjapan.com/ja/underground/?tx=155&tz=484&dist=70&pol=0.95&az=-0.8&fxTime=13",
-"waitMs": 17000
-},
-{
-"name": "fix-after-green-day.png",
-"url": "/ja/underground/?tx=155&tz=484&dist=70&pol=0.95&az=-0.8&fxTime=13",
-"waitMs": 17000
-},
-{
-"name": "fix-before-ramen-night.png",
+"name": "fix2-before-ramen-night.png",
 "url": "https://sidequestjapan.com/ja/underground/?tx=190&tz=475&dist=90&pol=0.7&az=0.3&fxTime=21",
 "waitMs": 17000
 },
 {
-"name": "fix-after-ramen-night.png",
+"name": "fix2-after-ramen-night.png",
 "url": "/ja/underground/?tx=190&tz=475&dist=90&pol=0.7&az=0.3&fxTime=21",
 "waitMs": 17000
 },
 {
-"name": "fix-before-ramen-day.png",
+"name": "fix2-before-ramen-day.png",
 "url": "https://sidequestjapan.com/ja/underground/?tx=190&tz=475&dist=90&pol=0.7&az=0.3&fxTime=13",
 "waitMs": 17000
 },
 {
-"name": "fix-after-ramen-day.png",
+"name": "fix2-after-ramen-day.png",
 "url": "/ja/underground/?tx=190&tz=475&dist=90&pol=0.7&az=0.3&fxTime=13",
 "waitMs": 17000
 },
 {
-"name": "fix-before-kaikatsu-night.png",
+"name": "fix2-before-holiday-w-night.png",
+"url": "https://sidequestjapan.com/ja/underground/?tx=185&tz=470&dist=110&pol=0.75&az=-1.2&fxTime=21",
+"waitMs": 17000
+},
+{
+"name": "fix2-after-holiday-w-night.png",
+"url": "/ja/underground/?tx=185&tz=470&dist=110&pol=0.75&az=-1.2&fxTime=21",
+"waitMs": 17000
+},
+{
+"name": "fix2-before-kaikatsu-night.png",
 "url": "https://sidequestjapan.com/ja/underground/?tx=147&tz=430&dist=90&pol=0.8&az=2.5&fxTime=21",
 "waitMs": 17000
 },
 {
-"name": "fix-after-kaikatsu-night.png",
+"name": "fix2-after-kaikatsu-night.png",
 "url": "/ja/underground/?tx=147&tz=430&dist=90&pol=0.8&az=2.5&fxTime=21",
 "waitMs": 17000
 },
 {
-"name": "fix-before-kaikatsu-day.png",
-"url": "https://sidequestjapan.com/ja/underground/?tx=147&tz=430&dist=90&pol=0.8&az=2.5&fxTime=13",
+"name": "fix2-before-crossing-night.png",
+"url": "https://sidequestjapan.com/ja/underground/?tx=150&tz=420&dist=160&pol=0.9&az=-2.6&fxTime=21",
 "waitMs": 17000
 },
 {
-"name": "fix-after-kaikatsu-day.png",
-"url": "/ja/underground/?tx=147&tz=430&dist=90&pol=0.8&az=2.5&fxTime=13",
+"name": "fix2-after-crossing-night.png",
+"url": "/ja/underground/?tx=150&tz=420&dist=160&pol=0.9&az=-2.6&fxTime=21",
 "waitMs": 17000
 },
 {
-"name": "fix-before-stair-night.png",
+"name": "fix2-before-stair-night.png",
 "url": "https://sidequestjapan.com/ja/underground/?from=sapporo&to=apa&tourT=0.64&fxTime=21",
 "waitMs": 17000
 },
 {
-"name": "fix-after-stair-night.png",
+"name": "fix2-after-stair-night.png",
 "url": "/ja/underground/?from=sapporo&to=apa&tourT=0.64&fxTime=21",
+"waitMs": 17000
+},
+{
+"name": "fix2-before-station-night.png",
+"url": "https://sidequestjapan.com/ja/underground/?tx=-40&tz=-960&dist=450&pol=0.85&az=0&fxTime=21",
+"waitMs": 17000
+},
+{
+"name": "fix2-after-station-night.png",
+"url": "/ja/underground/?tx=-40&tz=-960&dist=450&pol=0.85&az=0&fxTime=21",
+"waitMs": 17000
+},
+{
+"name": "fix2-before-station-day.png",
+"url": "https://sidequestjapan.com/ja/underground/?tx=-40&tz=-960&dist=450&pol=0.85&az=0&fxTime=13",
+"waitMs": 17000
+},
+{
+"name": "fix2-after-station-day.png",
+"url": "/ja/underground/?tx=-40&tz=-960&dist=450&pol=0.85&az=0&fxTime=13",
+"waitMs": 17000
+},
+{
+"name": "fix2-before-first-night.png",
+"url": "https://sidequestjapan.com/ja/underground/?x=1&fxTime=22.6",
+"waitMs": 17000
+},
+{
+"name": "fix2-after-first-night.png",
+"url": "/ja/underground/?x=1&fxTime=22.6",
+"waitMs": 17000
+},
+{
+"name": "fix2-before-first-route-night.png",
+"url": "https://sidequestjapan.com/ja/underground/?from=sapporo&to=gracery&fxTime=22.6",
+"waitMs": 17000
+},
+{
+"name": "fix2-after-first-route-night.png",
+"url": "/ja/underground/?from=sapporo&to=gracery&fxTime=22.6",
+"waitMs": 17000
+},
+{
+"name": "fix2-before-exit3-night.png",
+"url": "https://sidequestjapan.com/ja/underground/?from=sapporo&to=apa&tourT=0.70&fxTime=21",
+"waitMs": 17000
+},
+{
+"name": "fix2-after-exit3-night.png",
+"url": "/ja/underground/?from=sapporo&to=apa&tourT=0.70&fxTime=21",
 "waitMs": 17000
 }
 ]

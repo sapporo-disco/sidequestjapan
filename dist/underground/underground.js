@@ -2273,6 +2273,9 @@ STATIONS.forEach(function(st){
  shaft.position.set(p[0],DEPTH/2,p[1]);shaft.renderOrder=6;ugStatic(shaft);
 });
 // exit shafts + dots
+// the 8 m white ball marks an exit on the map from above; seen from
+// street height it was a big white blob (すすきの3, owner 2026-12-19)
+var EXIT_DOTS=[];
 EXITS.forEach(function(ex){
  var shaft=new THREE.Mesh(new THREE.CylinderGeometry(1.1,1.1,-DEPTH,6),
   new THREE.MeshBasicMaterial({color:0xb9c4c9,transparent:true,opacity:0.4,depthWrite:false}));
@@ -2280,6 +2283,7 @@ EXITS.forEach(function(ex){
  var dot=new THREE.Mesh(new THREE.SphereGeometry(4.2,10,8),
   new THREE.MeshBasicMaterial({color:0xdfe8ee,transparent:true,opacity:0.85,depthWrite:false}));
  dot.position.set(ex[0],1.5,ex[1]);dot.renderOrder=7;dot.material.userData.surface=true;ugStatic(dot);
+ EXIT_DOTS.push(dot); // hidden when the camera is near street level (frame loop)
  // spur from spine to exit
  var np=N[ex[3]];
  var spur=ribbon([[np[0],np[1]],[ex[0],ex[1]]],8,DEPTH+0.3,
@@ -2372,6 +2376,7 @@ function buildingMaterial0(isRoof){
    '  float fy=vW.y/floorH,fx=u/colW;',
    '  vec2 cell=vec2(floor(fx),floor(fy));',
    '  vec2 f=vec2(fract(fx),fract(fy));',
+   '  float aaW=1.0-smoothstep(0.22,0.55,max(fwidth(fx),fwidth(fy)));', // windows smaller than ~3 px: fade to an even tone (the speckle seen on walls at a slant or far off, check 2026-12-19)
    '  float slab=smoothstep(0.0,0.06,f.y)*smoothstep(1.0,0.94,f.y);',
    '  col*=0.82+0.18*slab;',
    '  float pil=smoothstep(0.0,0.05,fract(u/10.2))*smoothstep(1.0,0.95,fract(u/10.2));',
@@ -2385,10 +2390,11 @@ function buildingMaterial0(isRoof){
    '  vec3 lit=mix(vec3(0.98,0.82,0.58),vec3(1.0,0.90,0.72),h);',
    '  vec3 winCol=h<0.15?lit*(0.85+0.35*h):glass*mix(0.35,1.0,uDay);',
    '  float frame=step(0.17,f.x)*step(f.x,0.85)*step(0.24,f.y)*step(f.y,0.91);',
-   '  col=mix(col,vec3(0.08,0.09,0.11),frame*(1.0-win)*0.8);',
+   '  col=mix(col,vec3(0.08,0.09,0.11),frame*(1.0-win)*0.8*aaW);',
    '  float wfade=1.0-smoothstep(900.0,2100.0,vDepth)*0.55;',
-   '  col=mix(col,winCol,win*wfade*uDetail);',
-   '  col=mix(col,vec3(0.10,0.12,0.15),mull*max(sta,odo)*0.85);', // window mullions, station glass
+   '  col=mix(col,winCol,win*wfade*uDetail*aaW);',
+   '  col=mix(col,mix(col*0.78,lit,0.10+0.06*(1.0-uDay)),(1.0-aaW)*wfade*uDetail*0.6);',
+   '  col=mix(col,vec3(0.10,0.12,0.15),mull*max(sta,odo)*0.85*aaW);', // window mullions, station glass
    '  float grain=hash(floor(vec2(u*2.2,vW.y*2.2)));',
    '  col*=1.0+max(sta,odo)*(grain-0.5)*0.07;', // stone/tile grain
    '  float tile=step(fract(vW.y/0.9),0.045)+step(fract(u/1.8),0.03);',
@@ -5265,7 +5271,12 @@ wallText(BLD({cx:90,cz:-842,w:96,d:92,h:42}),'S',32,16,20,3.6,'快活CLUB 札幌
      [['BAR','#14161a','#e8c87a']]],
     'カラオケ','#e5162a','#ffffff']
   ];
-  B.forEach(function(r){
+  // Not drawn since 2026-12-19: the names and trade words on these walls
+  // were not checked (owner: 「こんなところにそんなビルないぞ」), and the
+  // flat walls, fitted to a rectangle, floated off or cut through the
+  // real PLATEAU shapes (the jumbled strips near Kaikatsu CLUB).
+  var DRAW_STREET_SIGN_WALLS=false;
+  if(DRAW_STREET_SIGN_WALLS)B.forEach(function(r){
    var b=BLD({cx:r[0],cz:r[1],w:r[2],d:r[3],h:r[4],rot:r[5]}),face=r[6];
    var wallH=Math.min(b.h-5,27),wallW=b.d*0.94;
    wallPanel(b,face,0,3.5+wallH/2,wallW,wallH,signWallTex(r[7],null));
@@ -9177,7 +9188,8 @@ wallText(BLD({cx:90,cz:-842,w:96,d:92,h:42}),'S',32,16,20,3.6,'快活CLUB 札幌
    signPlane(L3('交番','POLICE'),kw-1,3.4,kN[0],7.6,kN[1],Math.PI+0.184,'#123a6e','#ffffff');
    signPlane(L3(k[2],k[3]),kw,3.2,kT[0],11.6,kT[1],0.184,'#ffffff','#123a6e');
    // red lamp on a pole at the corner, with glow
-   var lampX=x+(kw<10?kw/2-1:kw/2+1.5),lampZ=z+(kw<10?kd/2-1:kd/2+1);
+   var kw0=kw-0.6,kd0=kd-0.6; // lamp stays where it was (data outline)
+   var lampX=x+(kw0<10?kw0/2-1:kw0/2+1.5),lampZ=z+(kw0<10?kd0/2-1:kd0/2+1);
    lmBox(0.5,11,0.5,lampX,5.5,lampZ,0x3a444e,0.95);
    var lamp=new THREE.Mesh(new THREE.SphereGeometry(kw<10?1.0:1.7,14,10),
     new THREE.MeshBasicMaterial({color:0xff2a22,transparent:true,opacity:0.98,depthWrite:false}));
@@ -13527,6 +13539,11 @@ Object.keys(LM_BUILT).forEach(function(id){var f=LM_BUILT[id],t=f.label?L3(f.lab
  // drugstore labels are small: they appear only when zoomed right in,
  // so 21 of them do not cover the centre at the opening view
  if(id.indexOf('drug')===0){addLabel(f.cx,Math.min(f.h,18),f.cz,t,'facility',14);return;}
+ // Ramen Yokocho is an alley, not the whole building: pin it at the alley
+ // mouth under its sign, at street height (owner 2026-12-19
+ // 「このビルがラーメン横丁か？」)
+ if(id==='ramenYokocho'){var rE=outlineEdges(f,5).reduce(function(a,e){return e.mz>a.mz?e:a;});
+  osmCard(addLabel(rE.mx+rE.nx*1.5,9,rE.mz+rE.nz*1.5,t,'facility',14),f.label);return;}
  osmCard(addLabel(f.cx,Math.min(f.h,14+f.h*0.38),f.cz,t,'facility',f.h<=30?14:(f.h>90?90:38)),f.label);});
 // Nakajima Park hotels: name labels appear only when zoomed in
 DESTS.forEach(function(d){if(d.area==='nakajima'&&d.id!=='nakajimapark'){
@@ -13611,18 +13628,20 @@ function updateLabels(){
    if(l.fade<=0.01){l.el.style.display='none';return;}
    l.el.style.opacity=l.fade.toFixed(2);}
   else if(isExit){
-   if(exitFade<=0.01||corridorFade>0.6){l.el.style.display='none';return;}
+   if(exitFade*labelDim<0.5||corridorFade>0.6){l.el.style.display='none';return;}
    l.el.style.opacity=(exitFade*labelDim).toFixed(2);}
   else if(isFac){
    if(isTower){l.el.style.opacity=(labelDim).toFixed(2);}
    else{
    if(l.occluded||(l.small&&orbit.dist>430)){l.el.style.display='none';return;}
    var facFade=Math.max(0,Math.min(1,(760-orbit.dist)/260));
-   if(facFade<=0.01||corridorFade>0.6){l.el.style.display='none';return;}
+   if(facFade*labelDim<0.5||corridorFade>0.6){l.el.style.display='none';return;}
    l.el.style.opacity=(facFade*labelDim).toFixed(2);}}
   else if(isArea){
-   if(areaFade<=0.01||corridorFade>0.6){l.el.style.display='none';return;}
-   l.el.style.opacity=(areaFade*labelDim).toFixed(2);}
+   // half-faded area names read as ghost text painted over the city
+   // (check 2026-12-19): show them clearly or not at all
+   if(areaFade*labelDim<0.6||corridorFade>0.6){l.el.style.display='none';return;}
+   l.el.style.opacity='1';}
   else if(isFind)l.el.style.opacity='1';
   else if(!isDest)l.el.style.opacity=(labelDim).toFixed(2);
   V.set(l.x,l.y,l.z).project(camera);
@@ -13639,6 +13658,15 @@ function updateLabels(){
   cands.push({l:l,sx:sx,sy:sy,cy:stem0?sy-16-h/2:sy,pri:pri,d:dCam,w:w,h:h});});
  cands.sort(function(a,b){return a.pri-b.pri||a.d-b.d;});
  var placed=[],seenText=[];
+ // keep labels out from under every on-screen control (title bar, the
+ // range button, the right-hand buttons, the route card, the station
+ // switch, the hotel button, the bottom bar, the map credit): owner's
+ // iPhone 2026-12-19, labels sat behind the buttons and the route card
+ if(!updateLabels._ui||nowMs-updateLabels._uiAt>500){updateLabels._uiAt=nowMs;updateLabels._ui=[];
+  document.querySelectorAll('.hud,#panelBtn,#resetBtn,#cutBtn,#findBtn,#fxGearBtn,#routeInfo,#startSeg,#areaSeg,#listWrap,#attr,.sqj-bottomnav,.sqj-mapsbtn,#rangeLegend').forEach(function(e){
+   if(!e.offsetParent&&getComputedStyle(e).position!=='fixed')return;
+   var r=e.getBoundingClientRect();if(r.width>0&&r.height>0&&r.bottom>0&&r.top<innerHeight)updateLabels._ui.push(r);});}
+ var uiRects=updateLabels._ui;
  var maxLabels=orbit.dist>1400?10:(orbit.dist>900?16:26);
  cands.forEach(function(c){
   // keep labels off the top-right button column (reset / cutaway / find,
@@ -13648,6 +13676,9 @@ function updateLabels(){
   if(pinLab)c.sx=Math.max(c.w/2+4,Math.min(innerWidth-c.w/2-4,c.sx));
   if(c.sx-c.w/2<4||c.sx+c.w/2>innerWidth-4||
      (!pinLab&&c.sx+c.w/2>innerWidth-160&&c.cy-c.h/2<196)){c.l.el.style.display='none';return;}
+  for(var ui=0;ui<uiRects.length;ui++){var R=uiRects[ui];
+   if(c.sx+c.w/2>R.left-4&&c.sx-c.w/2<R.right+4&&c.cy+c.h/2>R.top-4&&c.cy-c.h/2<R.bottom+4){
+    c.l.el.style.display='none';return;}}
   if(placed.length>=maxLabels&&c.pri>0){c.l.el.style.display='none';return;}
   var txt=c.l.el.textContent;
   // never show the same name twice (station vs area vs facility)
@@ -15027,6 +15058,7 @@ function animate(){
   lsk.material.opacity=lsk.userData.open?0.95*Math.max(0,Math.min(1,(lskD-4.5)/2.5)):0.95;
   lsk.visible=camera.position.y<0.15&&lsk.material.opacity>0.01;
   if(typeof skyUni!=='undefined'&&skyUni.low)tour._lsgSky.material.color.copy(skyUni.low.value);} // the sky at the horizon, day or night
+ for(var edi=0;edi<EXIT_DOTS.length;edi++)EXIT_DOTS[edi].visible=camera.position.y>70&&EXIT_DOTS[edi].material.opacity>0.01;
  if(tour&&tour._lsg)tour._lsg.visible=tour.phase==='exit'||tour.phase==='surface'||(tour.phase==='follow'&&(tour.arc||0)>tour.underLen-30);
  ugRiseHide(scene,camera,!!(tour&&!UGR&&(tour.phase==='exit'||tour.phase==='surface')),tour&&tourPoint(tour.arc||0).pos);
  ugDotHide(scene,camera,!!(tour&&(tour.phase==='exit'||tour.phase==='surface')),tour&&tourPoint(tour.arc||0).pos);
