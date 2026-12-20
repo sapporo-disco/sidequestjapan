@@ -853,7 +853,7 @@ var FACILITY_LABELS=[ // [x,y,z,text] shown only when zoomed in; real positions
  [132,26,-394,'時計台'],[46,46,-991,'ステラプレイス'],[-215,58,-961,'大丸'],[25,88,425,'COCONO SUSUKINO'],
  [34,46,236,'MEGAドン・キホーテ狸小路本店'],[151,40,463,'ドン・キホーテすすきの店'],
  [-327,42,-546,'赤れんが庁舎'],[-419,62,-586,'北海道庁'],[41,14,-172,'大通公園 噴水'],[423,16,-176,'創成川公園'],[-1071,16,-380,'大通公園西12丁目 バラ園'],
- [162,10,393,'薄野交番'],[346,10,-255,'大通交番'],[-173,10,-863,'札幌駅前交番'],[-307,10,343,'南三条交番'],
+ [167,10,392,'薄野交番'],[346,10,-255,'大通交番'],[-173,10,-863,'札幌駅前交番'],[-307,10,343,'南三条交番'],
  [46,24,1411,'豊平館'],[606,16,165,'二条市場'],[24,34,1628,'Kitara'],[36,22,1520,'札幌市天文台'],[196,16,1433,'菖蒲池'],
  [293,40,115,'ベガスベガス'],[36,38,160,'ベガスベガス狸小路店'],[244,44,-885,'ベガスベガス札幌店'],
  [32,60,-859,'ひまわりタワー'],[95,52,-845,'東急百貨店'],[240,56,-600,'ニューオータニイン札幌'],
@@ -2498,7 +2498,7 @@ function buildingAt(x,z){var m=0;
 window.__UG_BAT=function(x,z){return [buildingAt(x,z),!!prGrid,!!colGrid];}; // for headless checks
 window.__UG_HUD=function(){return{area:hudArea.style.display==='none'?'':hudArea.textContent,turn:hudTurn.style.display==='none'?'':hudTurnText.textContent,icon:hudTurnIcon.textContent,map:hudMap.style.display!=='none'};};
 window.__UG_CAMX=function(){return{zoomAt:zoomAt,orbitCamPos:orbitCamPos,buildingH:buildingH,resolve:resolveCameraCollision,camera:camera,target:target,orbit:orbit,setDist:function(d){targetDist=d;orbit.dist=d;}};}; // tools/check_camera.js
-window.__UG_SCENE=function(){return scene;}; // headless probes (z-fight check)
+window.__UG_SCENE=function(){return scene;};window.__UG_H1=function(x,z){return buildingH1(x,z);}; // headless probes (z-fight check)
 function buildingH(x,z){
  if(!colGrid)return 0;
  var gx=Math.floor((x-COL_X0)/COL_CELL),gz=Math.floor((z-COL_Z0)/COL_CELL),m=0;
@@ -13598,12 +13598,36 @@ var occLast=0;
 function labelOccluded(l){
  if(!colGrid||buildOpacity<0.45)return false;
  var dx=l.x-camera.position.x,dy=l.y-camera.position.y,dz=l.z-camera.position.z;
- var dist=Math.hypot(dx,dy,dz);if(dist<90)return false;
+ var dist=Math.hypot(dx,dy,dz);
  dx/=dist;dy/=dist;dz/=dist;
+ // small street-level places (koban, fountain, clock tower...): test the
+ // whole line from just in front of the camera, one grid cell at a time.
+ // The 薄野交番 label floated over the tall building in front at 45-60 m
+ // (owner 2026-12-20 「交番の札も直して」): the old test skipped any label
+ // nearer than 90 m and the first 30 m of the line.
+ if((l.r||38)<=14){
+  // the grid's heights are OSM's: the camera can sit "inside" a footprint
+  // that is drawn lower, so cells are counted only after the line has
+  // first come out into open air
+  var outside=false;
+  for(var d1=3;d1<dist-l.r;d1+=1.5){
+   var qx=camera.position.x+dx*d1,qy=camera.position.y+dy*d1,qz=camera.position.z+dz*d1;
+   var bh=buildingH1(qx,qz);
+   if(bh<=qy+1)outside=true;
+   else if(outside)return true;}
+  return false;}
+ if(dist<90)return false;
  for(var d=30;d<dist-(l.r||38);d+=4){
   var px=camera.position.x+dx*d,py=camera.position.y+dy*d,pz=camera.position.z+dz*d;
   if(buildingH(px,pz)>py+2)return true;}
  return false;}
+// height of the one 3 m collision cell under x,z (no 3x3 margin, so a
+// line running along a street is not caught by the facades beside it)
+function buildingH1(x,z){
+ if(!colGrid)return 0;
+ var gx=Math.floor((x-COL_X0)/COL_CELL),gz=Math.floor((z-COL_Z0)/COL_CELL);
+ if(gx<0||gx>=COL_W||gz<0||gz>=COL_H)return 0;
+ return colGrid[gz*COL_W+gx];}
 // drawn width of a label's text: full-width (Japanese) characters are
 // about 1 em plus the .04em letter spacing, Latin ones about 0.6 em
 function labelTextW(t,fs){var w=0;for(var i=0;i<t.length;i++)w+=t.charCodeAt(i)>0x2e7f?fs*1.04:fs*0.62;return w;}
@@ -13611,7 +13635,8 @@ function updateLabels(){
  var nowMs=performance.now();
  if(nowMs-occLast>200){occLast=nowMs;
   labels.forEach(function(l){
-   if(l.el.className.indexOf('facility')>=0)l.occluded=labelOccluded(l);});}
+   if(l.el.className.indexOf('facility')>=0)l.occluded=labelOccluded(l);
+   else if(l.el.className.indexOf('exit')>=0)l.occluded=labelOccluded({x:l.x,y:l.y,z:l.z,r:6});});} // exit numbers stand at street level: hide them behind a building like the koban (v218)
  var exitFade=Math.max(0,Math.min(1,(640-orbit.dist)/160));
  var areaFade=Math.max(0,Math.min(1,(1250-orbit.dist)/350))*
   Math.max(0,Math.min(1,(orbit.dist-620)/260)); // area names yield to facility names up close
@@ -13640,7 +13665,7 @@ function updateLabels(){
    if(l.fade<=0.01){l.el.style.display='none';return;}
    l.el.style.opacity=l.fade.toFixed(2);}
   else if(isExit){
-   if(exitFade*labelDim<0.5||corridorFade>0.6){l.el.style.display='none';return;}
+   if(l.occluded||exitFade*labelDim<0.5||corridorFade>0.6){l.el.style.display='none';return;}
    l.el.style.opacity=(exitFade*labelDim).toFixed(2);}
   else if(isFac){
    if(isTower){l.el.style.opacity=(labelDim).toFixed(2);}
