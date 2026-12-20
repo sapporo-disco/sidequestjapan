@@ -45,7 +45,7 @@ var EN_EXACT={
  '閉鎖中（2024年8月3日から）':'Closed (since 3 Aug 2024)',
  '時計台・市役所':'Clock Tower / City Hall','札幌ノースプラザ':'Sapporo North Plaza',
  '大同生命ビル miredo':'Daido Life Building miredo','大同生命札幌ビル miredo':'Daido Life Sapporo Building miredo',
- '朝日生命ビル・敷島ビル':'Asahi Life Building / Shikishima Building','敷島ビル':'Shikishima Building',
+ '朝日生命ビル・敷島ビル':'Asahi Life Building / Shikishima Building','朝日生命ビル':'Asahi Life Building','敷島ビル':'Shikishima Building',
  '井門札幌ビル':'Imon Sapporo Building','北一条地下駐車場':'Kita 1-jo Underground Parking',
  'サンメモリアビル':'Sun Memoria Building','出口22 サンメモリアビル ↓':'Exit 22, Sun Memoria Building ↓',
  '北3条広場・道庁':'Kita 3-jo Plaza / Hokkaido Government Office',
@@ -316,7 +316,7 @@ var KO_EXACT={'駅直結':'역 직결','地下直結':'지하 직결', // short 
  'ヒューリックスクエア札幌':'훌릭 스퀘어 삿포로','札幌国際ビル・北海道林業会館':'삿포로 국제 빌딩 · 홋카이도 임업회관',
  '閉鎖中（2024年8月3日から）':'폐쇄 중 (2024년 8월 3일부터)','時計台・市役所':'시계탑 · 시청',
  '札幌ノースプラザ':'삿포로 노스 플라자','大同生命ビル miredo':'다이도생명 빌딩 miredo',
- '大同生命札幌ビル miredo':'다이도생명 삿포로 빌딩 miredo','朝日生命ビル・敷島ビル':'아사히생명 빌딩 · 시키시마 빌딩',
+ '大同生命札幌ビル miredo':'다이도생명 삿포로 빌딩 miredo','朝日生命ビル・敷島ビル':'아사히생명 빌딩 · 시키시마 빌딩','朝日生命ビル':'아사히생명 빌딩',
  '敷島ビル':'시키시마 빌딩','井門札幌ビル':'이몬 삿포로 빌딩','北一条地下駐車場':'기타1조 지하 주차장',
  'サンメモリアビル':'선 메모리아 빌딩','出口22 サンメモリアビル ↓':'22번 출구 선 메모리아 빌딩 ↓',
  '北3条広場・道庁':'기타3조 광장 · 홋카이도청','北3条広場・赤れんが庁舎':'기타3조 광장 · 붉은 벽돌 청사',
@@ -832,7 +832,7 @@ var CHIKAHO_EXITS=[
  {n:4,y:888,side:-1,ja:'北3条広場・赤れんが庁舎',zh:'北3條廣場・紅磚廳舍'},
  {n:3,y:952,side:1,ja:'sitatte sapporo方面',zh:'sitatte sapporo方向'},
  {n:6,y:1250,side:-1,ja:'北海道ビル',zh:'北海道大樓'},
- {n:5,y:1265,side:1,ja:'朝日生命ビル・敷島ビル',zh:'朝日生命大樓・敷島大樓'},
+ {n:5,y:1265,side:1,ja:'朝日生命ビル',zh:'朝日生命大樓'}, // 敷島ビル is exit 9 (official Chi-ka-ho map, Muse list checked 2026-12-20)
  {n:8,y:1430,side:-1,ja:'札幌グランドホテル',zh:'札幌格蘭大飯店'},
  {n:7,y:1460,side:1,ja:'北1条西3丁目',zh:'北1條西3丁目'},
  {n:10,y:1748,side:-1,ja:'札幌ノースプラザ',zh:'札幌North Plaza'},
@@ -5827,28 +5827,8 @@ wallText(BLD({cx:90,cz:-842,w:96,d:92,h:42}),'S',32,16,20,3.6,'快活CLUB 札幌
   texPlane(bandTex,11,32,be[0],18,be[1],Math.PI/2+0.184);
   var bn=P(w/2-4.5,-d/2-0.35);
   texPlane(bandTex,9,32,bn[0],18,bn[1],Math.PI+0.184);
-  // round Donpen sign under the corner band, east face
-  var donpenTex=canvasTex(384,384,function(g){
-   g.fillStyle='#1d1d20';g.beginPath();g.arc(192,192,188,0,Math.PI*2);g.fill();
-   g.fillStyle='#f5c400';g.beginPath();g.arc(192,192,158,0,Math.PI*2);g.fill();
-   g.fillStyle='#2a5fa8';                                    // penguin body
-   g.beginPath();g.ellipse(192,225,72,92,0,0,Math.PI*2);g.fill();
-   g.fillStyle='#ffffff';
-   g.beginPath();g.ellipse(192,248,46,64,0,0,Math.PI*2);g.fill();
-   g.beginPath();g.ellipse(192,158,52,46,0,0,Math.PI*2);g.fill();
-   g.fillStyle='#1d1d20';
-   g.beginPath();g.arc(172,150,8,0,Math.PI*2);g.fill();
-   g.beginPath();g.arc(212,150,8,0,Math.PI*2);g.fill();
-   g.fillStyle='#e8862e';                                    // beak
-   g.beginPath();g.moveTo(178,168);g.lineTo(206,168);g.lineTo(192,186);g.closePath();g.fill();
-   g.fillStyle='#c0272d';                                    // cap
-   g.beginPath();g.arc(192,138,54,Math.PI,0);g.fill();
-   g.fillRect(128,132,128,14);});
-  var dp=P(w/2+0.55,-d/2+5.5);
-  var disc=new THREE.Mesh(new THREE.CircleGeometry(4.6,28),
-   new THREE.MeshBasicMaterial({map:donpenTex,transparent:true,depthWrite:false}));
-  disc.position.set(dp[0],6.8,dp[1]);disc.rotation.y=Math.PI/2+0.184;
-  disc.renderOrder=10;scene.add(disc);
+  // (the round Donpen sign was removed 2026-12-20: a store mascot is not
+  // drawn here; the store name boards stay)
   // Tanukikoji entrance, north face: lit glass + small yellow sign
   var ent=P(-10,-d/2-0.4);
   var entM=new THREE.Mesh(new THREE.PlaneGeometry(16,5.6),
@@ -5858,21 +5838,13 @@ wallText(BLD({cx:90,cz:-842,w:96,d:92,h:42}),'S',32,16,20,3.6,'快活CLUB 札幌
   var es=P(-10,-d/2-0.45);
   signPlane(L3('MEGAドンキ','MEGA DONKI'),18,4.5,es[0],8.6,es[1],
    Math.PI+0.184,'#1d1d20','#f5c400');
-  // rooftop board: black, Donpen disc + yellow letters, facing Ekimae-dori
+  // rooftop board: black, yellow letters, facing Ekimae-dori
   var roofTex=canvasTex(1024,384,function(g){
    g.fillStyle='#17171a';g.fillRect(0,0,1024,384);
-   g.fillStyle='#f5c400';g.beginPath();g.arc(150,150,104,0,Math.PI*2);g.fill();
-   g.fillStyle='#2a5fa8';
-   g.beginPath();g.ellipse(150,175,48,62,0,0,Math.PI*2);g.fill();
-   g.fillStyle='#ffffff';
-   g.beginPath();g.ellipse(150,192,30,42,0,0,Math.PI*2);g.fill();
-   g.beginPath();g.ellipse(150,128,36,32,0,0,Math.PI*2);g.fill();
-   g.fillStyle='#c0272d';
-   g.beginPath();g.arc(150,112,38,Math.PI,0);g.fill();g.fillRect(104,106,92,10);
-   g.textAlign='left';g.fillStyle='#f5c400';
-   g.font='700 64px sans-serif';g.fillText('驚安の殿堂',300,130);
-   g.font='900 118px sans-serif';g.fillText('MEGAドンキ',292,268);
-   g.fillRect(292,300,660,10);});
+   g.textAlign='center';g.fillStyle='#f5c400'; // name only, no mascot (2026-12-20)
+   g.font='700 64px sans-serif';g.fillText('驚安の殿堂',512,130);
+   g.font='900 118px sans-serif';g.fillText('MEGAドンキ',512,268);
+   g.fillRect(182,300,660,10);});
   var rb=P(10,-6);
   texPlane(roofTex,32,12,rb[0],h+8.5,rb[1],Math.PI/2+0.184);
   texPlane(roofTex,32,12,rb[0],h+8.5,rb[1],-Math.PI/2+0.184);
@@ -6347,9 +6319,9 @@ wallText(BLD({cx:90,cz:-842,w:96,d:92,h:42}),'S',32,16,20,3.6,'快活CLUB 札幌
    lmBox(1.4,38,1.4,cx+gx,19,cz+gz,0x7c8794,0.95);
   lmBox(46,2,38,cx,39,cz,0x9aa6b2,0.9);
   // tower crane
-  lmBox(2,74,2,cx+24,37,cz-18,0xc9a227,0.97);
-  lmBox(52,1.6,1.6,cx+2,73,cz-18,0xc9a227,0.97);
-  lmBox(1.6,10,1.6,cx+24,79,cz-18,0xc9a227,0.97);
+  // (tower crane removed 2026-12-20: a bare pole and bar with no jib,
+  // cab or lights read as a giant T-post over the station plaza; the
+  // number and place of real cranes are not checked)
   lmBox(0.4,26,0.4,cx-18,60,cz-18,0x39424e,0.95);
   lmBox(6,3,4,cx-18,45.5,cz-18,0x8a929a,0.95);
  })();
@@ -7175,8 +7147,9 @@ wallText(BLD({cx:90,cz:-842,w:96,d:92,h:42}),'S',32,16,20,3.6,'快活CLUB 札幌
   for(var fl=0;fl<4;fl++)lmBox(52,1.2,40,cx,4+fl*5.2,cz,0xb9c4ce,0.95);
   for(var gx=-24;gx<=24;gx+=12)for(var gz=-16;gz<=16;gz+=16)
    lmBox(1.4,22,1.4,cx+gx,11,cz+gz,0x7c8794,0.95);
-  lmBox(2,64,2,cx+28,32,cz-16,0xc9a227,0.97);
-  lmBox(56,1.6,1.6,cx+2,63,cz-16,0xc9a227,0.97);
+  // (tower crane removed 2026-12-20: a bare pole and bar with no jib,
+  // cab or lights read as a giant T-post over the station plaza; the
+  // number and place of real cranes are not checked)
   lmBox(0.4,22,0.4,cx-20,52,cz-16,0x39424e,0.95);
  })();
  // Round One Sapporo Susukino (Minami 5 Nishi 3-6-1, 9F). From the
@@ -7992,11 +7965,9 @@ wallText(BLD({cx:90,cz:-842,w:96,d:92,h:42}),'S',32,16,20,3.6,'快活CLUB 札幌
    for(var fl=0;fl<3;fl++)lmBox(96,1.6,64,cx+8,5+fl*6.5,cz,0x8a949e,0.97);
    for(var gx=-40;gx<=56;gx+=16)for(var gz=-28;gz<=28;gz+=18)
     lmBox(1.6,19,1.6,cx+gx,9.5,cz+gz,0x7c8794,0.95);
-   [[-34,-26],[44,24]].forEach(function(cr){
-    lmBox(2.2,72,2.2,cx+cr[0],36,cz+cr[1],0xc9a227,0.97);
-    lmBox(58,1.8,1.8,cx+cr[0]+16,71,cz+cr[1],0xc9a227,0.97);
-    lmBox(0.4,30,0.4,cx+cr[0]+38,55,cz+cr[1],0x39424e,0.95);
-    lmBox(6,4,6,cx+cr[0]+38,38,cz+cr[1],0x8a949e,0.95);});
+  // (tower crane removed 2026-12-20: a bare pole and bar with no jib,
+  // cab or lights read as a giant T-post over the station plaza; the
+  // number and place of real cranes are not checked)
   })();
  })();
  // --- Sapporo Station south plaza: taxi forecourt detail ---
