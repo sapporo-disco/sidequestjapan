@@ -2273,6 +2273,9 @@ STATIONS.forEach(function(st){
  shaft.position.set(p[0],DEPTH/2,p[1]);shaft.renderOrder=6;ugStatic(shaft);
 });
 // exit shafts + dots
+// the 8 m white ball marks an exit on the map from above; seen from
+// street height it was a big white blob (すすきの3, owner 2026-12-19)
+var EXIT_DOTS=[];
 EXITS.forEach(function(ex){
  var shaft=new THREE.Mesh(new THREE.CylinderGeometry(1.1,1.1,-DEPTH,6),
   new THREE.MeshBasicMaterial({color:0xb9c4c9,transparent:true,opacity:0.4,depthWrite:false}));
@@ -2280,6 +2283,7 @@ EXITS.forEach(function(ex){
  var dot=new THREE.Mesh(new THREE.SphereGeometry(4.2,10,8),
   new THREE.MeshBasicMaterial({color:0xdfe8ee,transparent:true,opacity:0.85,depthWrite:false}));
  dot.position.set(ex[0],1.5,ex[1]);dot.renderOrder=7;dot.material.userData.surface=true;ugStatic(dot);
+ EXIT_DOTS.push(dot); // hidden when the camera is near street level (frame loop)
  // spur from spine to exit
  var np=N[ex[3]];
  var spur=ribbon([[np[0],np[1]],[ex[0],ex[1]]],8,DEPTH+0.3,
@@ -2297,8 +2301,9 @@ function buildingMaterial(isRoof){var m=buildingMaterial0(isRoof);if(UGR&&UGR.bl
 function buildingMaterial0(isRoof){
  return new THREE.ShaderMaterial({
   transparent:true,depthWrite:false,extensions:{derivatives:true},
+  // [0,0,0,-99]: was [190,468,34,38], the old Don Quijote box; the store moved to Ekimae-dori on 2026-12-16 but its cut stayed and carved a circle out of the buildings beside ANA Holiday Inn (owner 2026-12-19 「半分崩れたビル」). Kept as a no-op so the count stays 79. Same for [190,475,27,36] (ANA Holiday Inn): its PLATEAU body is already dropped at load (inHotelPerm), the 27 m circle only cut the neighbours (v217).
   uniforms:{uOpacity:{value:buildOpacity},uRoof:{value:isRoof?1:0},uDetail:{value:1},uDay:{value:1},uHotel:{value:new THREE.Vector4(0,0,0,0)},uZones:{value:[
-    [52,433,58,82],[136.9,409.1,13,45],[45,228,30,40],[190,468,34,38],
+    [52,433,58,82],[136.9,409.1,13,45],[45,228,30,40],[0,0,0,-99],
     [94,27,40,40],[83,-44,42,46],[245,-74,42,48],[124,152,46,115],
     [-182,-974,85,62],[-50,-999,85,62],[55,-1013,48,62],[27,-1026,40,180],[358,-230,30,160],
     [-327,-546,40,38],[-419,-586,58,58],[-80,320,22,84],
@@ -2308,7 +2313,7 @@ function buildingMaterial0(isRoof){
     [-313,-924,54,34],[-297,-854,50,95],[-77,445,64,52],[105,-563,24,68],[-168,-60,38,48],[279,388,10,54],[326.6,509,23,57],[-420,-834,52,52],[-571,-823,51,87],[72.3,-714.3,23,72],[270,-731,38,88],[-306,-784,58,74],[-100,-355,52,62],[-195,-349,34,30],
     [697,-692,32,24],[707,-642,32,24],[-75,-65,48,30],[165,530,32,36],[251,307,17,36],[548,201,32,50],[290,-470,72,135],[288,-351,45,24],[244,-812,21,32],[292,-595,45,98],[194,-337,26,80],
     [-37,-633,34,62],[488,-282,58,27],[855,-693,108,46],[880,-578,108,34],[-25,-564,36,61],[-132,-692,34,62],[-204,-809,28,72],[0,-805,82,70],
-    [206,-702,29,50],[-49,-699,35,74],[411,-25,13,50],[314,-148,33,42],[17,171,26,42],[-139,122,18,48],[-350,-339,19,52],[303,378,30,48],[190,475,27,36],[343,571,32,54],[-191,539,19,50],[-419,-707,40,48],[-912,350,26,109],[-289,-730,32,52],
+    [206,-702,29,50],[-49,-699,35,74],[411,-25,13,50],[314,-148,33,42],[17,171,26,42],[-139,122,18,48],[-350,-339,19,52],[303,378,30,48],[0,0,0,-99],[343,571,32,54],[-191,539,19,50],[-419,-707,40,48],[-912,350,26,109],[-289,-730,32,52],
     [-250,220,26,34],[-101,122,32,52],[269,200,11,52],[103,217,36,49],[-90,257,21,48],[347,372,27,38],[406,347,26,48],[409,396,18,46],[-56,507,32,52],[96,681,26,48],[286,803,36,42],[305,967,22,48],[8,1072,40,86],[539,1020,21,48],[42,-270,48,100],[-371,275,56,24]].map(function(z){return new THREE.Vector4(z[0],z[1],z[2],z[3]);})},
    uFogNear:{value:2200},uFogFar:{value:5600}},
   vertexShader:[
@@ -2341,14 +2346,15 @@ function buildingMaterial0(isRoof){
    ' vec3 col;',
    ' if(uRoof>0.5){', // roofs from aerial photos (Claude 14:00 item 4)
    '  float rpatch=hash(floor(vW.xz/11.0));',
-   '  float rb=hash(vec2(base.r*13.7+base.g*7.1,base.b*17.3+base.r*3.9));',
+   '  vec3 bq=floor(base*6.0+0.5);', // roof kind from the colour in 6 steps: hashing the raw interpolated vertex colour gave every pixel its own roof kind wherever the colour changes across a roof (grainy roofs, v217)
+   '  float rb=hash(vec2(bq.r*13.7+bq.g*7.1,bq.b*17.3+bq.r*3.9));',
    '  float warm=clamp((base.r-base.b)*3.0+0.35,0.0,1.0);',
    '  vec3 membrane=mix(vec3(0.22,0.24,0.27),vec3(0.38,0.32,0.26),warm);',
    '  vec3 concrete=mix(vec3(0.42,0.46,0.50),vec3(0.55,0.50,0.44),warm);',
    '  vec3 greenish=vec3(0.36,0.44,0.40);',
    '  vec3 roof=rb<0.45?membrane:(rb<0.82?concrete:greenish);',
    '  roof=mix(roof,base*0.62,0.28);',
-   '  float snowAmt=0.38+0.34*hash(vec2(rb*91.7,base.g*57.3));',
+   '  float snowAmt=0.38+0.34*hash(vec2(rb*91.7,bq.g*57.3));',
    '  float spatch=smoothstep(1.0-snowAmt-0.45,1.0-snowAmt+0.45,rpatch);',
    '  vec3 snow=mix(vec3(0.80,0.86,0.93),vec3(0.92,0.94,0.98),rpatch);',
    '  col=mix(roof,snow,spatch*0.68);',
@@ -2361,9 +2367,12 @@ function buildingMaterial0(isRoof){
    '  col=base*(hemi+vec3(1.0,0.80,0.58)*dif*0.75);',
    '  col*=0.72+0.28*smoothstep(0.0,14.0,vW.y);',
    '  vec2 tang=normalize(vec2(-n.z,n.x)+vec2(0.0001));',
-   '  float u=dot(vW.xz,tang);',
+   '  vec2 gA=vec2(0.98312,-0.18296),gB=vec2(0.18296,0.98312);', // city street grid axes (rotation 0.184 rad, as every hand-built box)
+   '  float dA=dot(tang,gA),dB=dot(tang,gB);',
+   '  float u=abs(dA)>abs(dB)?dot(vW.xz,gA)*sign(dA):dot(vW.xz,gB)*sign(dB);', // along-wall coordinate on a FIXED axis: dot(vW.xz,tang) multiplied the tiny per-pixel noise of the derivative normal by the ~400 m distance from the origin (1 m jitter at 8 m away), which broke windows and sign bands into speckle (koban / Green Bldg, owner 2026-12-19)
    '  float plane=dot(vW.xz,normalize(n.xz+vec2(0.0001)));',
-   '  float bh=hash(vec2(floor(plane*0.37),floor(plane*0.11)));',
+   '  float bk=floor((atan(n.z,n.x)+3.14159)/0.785398)*7.0;', // key per wall direction: the old wall-plane key flipped between the triangles of one wall and broke the colour bands / windows into ragged patches (owner 2026-12-19); city walls run about 10 deg off north, far from the 45 deg bucket edges
+   '  float bh=hash(vec2(floor(bk),floor(bk*0.31)));',
    '  float sta=step(vW.z,-450.0);', // Sapporo Sta. district facades (v193)
    '  float odo=step(-450.0,vW.z)*step(vW.z,150.0);', // Odori facades (v193)
    '  float sus=step(150.0,vW.z)*step(vW.z,750.0);', // Susukino facades (v193)
@@ -2372,6 +2381,7 @@ function buildingMaterial0(isRoof){
    '  float fy=vW.y/floorH,fx=u/colW;',
    '  vec2 cell=vec2(floor(fx),floor(fy));',
    '  vec2 f=vec2(fract(fx),fract(fy));',
+   '  float aaW=1.0-smoothstep(0.12,0.35,max(fwidth(fx),fwidth(fy)));', // windows smaller than ~3 px: fade to an even tone (the speckle seen on walls at a slant or far off, check 2026-12-19)
    '  float slab=smoothstep(0.0,0.06,f.y)*smoothstep(1.0,0.94,f.y);',
    '  col*=0.82+0.18*slab;',
    '  float pil=smoothstep(0.0,0.05,fract(u/10.2))*smoothstep(1.0,0.95,fract(u/10.2));',
@@ -2380,34 +2390,35 @@ function buildingMaterial0(isRoof){
    '  float wy0=mix(0.30,0.16+0.16*bh,max(sta,odo)),wy1=mix(0.86,0.92-0.08*bh,max(sta,odo));',
    '  float win=step(wx0,f.x)*step(f.x,wx1)*step(wy0,f.y)*step(f.y,wy1);',
    '  float mull=step(abs(f.x-0.5),0.018)*win;',
-   '  float h=hash(cell+vec2(floor(plane*0.37),floor(plane*0.11)));',
+   '  float h=hash(cell+vec2(floor(bk),floor(bk*0.31)));',
    '  vec3 glass=mix(vec3(0.16,0.22,0.30),vec3(0.42,0.52,0.62),f.y);',
    '  vec3 lit=mix(vec3(0.98,0.82,0.58),vec3(1.0,0.90,0.72),h);',
    '  vec3 winCol=h<0.15?lit*(0.85+0.35*h):glass*mix(0.35,1.0,uDay);',
    '  float frame=step(0.17,f.x)*step(f.x,0.85)*step(0.24,f.y)*step(f.y,0.91);',
-   '  col=mix(col,vec3(0.08,0.09,0.11),frame*(1.0-win)*0.8);',
+   '  col=mix(col,vec3(0.08,0.09,0.11),frame*(1.0-win)*0.8*aaW);',
    '  float wfade=1.0-smoothstep(900.0,2100.0,vDepth)*0.55;',
-   '  col=mix(col,winCol,win*wfade*uDetail);',
-   '  col=mix(col,vec3(0.10,0.12,0.15),mull*max(sta,odo)*0.85);', // window mullions, station glass
+   '  col=mix(col,winCol,win*wfade*uDetail*aaW);',
+   '  col=mix(col,mix(col*0.78,lit,0.10+0.06*(1.0-uDay)),(1.0-aaW)*wfade*uDetail*0.6);',
+   '  col=mix(col,vec3(0.10,0.12,0.15),mull*max(sta,odo)*0.85*aaW);', // window mullions, station glass
    '  float grain=hash(floor(vec2(u*2.2,vW.y*2.2)));',
    '  col*=1.0+max(sta,odo)*(grain-0.5)*0.07;', // stone/tile grain
    '  float tile=step(fract(vW.y/0.9),0.045)+step(fract(u/1.8),0.03);',
    '  col*=1.0-max(sta,odo)*clamp(tile,0.0,1.0)*0.10;',
    '  if(vW.y<4.6){',
    '   float shop=step(0.08,fract(u/6.8))*step(fract(u/6.8),0.92)*step(0.25,vW.y/4.6);',
-   '   float sh=hash(vec2(floor(u/6.8),floor(plane*0.37)));',
+   '   float sh=hash(vec2(floor(u/6.8),floor(bk)));',
    '   vec3 shopCol=sh<0.75?vec3(0.98,0.86,0.66):vec3(0.58,0.68,0.80);',
    '   col=mix(col,shopCol,shop*0.9);}',
    '  if(sta>0.5&&vW.y>=4.6&&vW.y<6.1){', // muted sign band over station shopfronts
-   '   float sb=hash(vec2(floor(u/9.0),floor(plane*0.37)));',
+   '   float sb=hash(vec2(floor(u/9.0),floor(bk)));',
    '   vec3 band=mix(vec3(0.16,0.20,0.26),vec3(0.42,0.36,0.28),step(0.6,sb));',
    '   col=mix(col,band,0.92);}',
    '  if(odo>0.5&&vW.y>=4.6&&vW.y<6.4){', // Odori dept-store sign band
-   '   float sb2=hash(vec2(floor(u/11.0),floor(plane*0.37)));',
+   '   float sb2=hash(vec2(floor(u/11.0),floor(bk)));',
    '   vec3 band2=mix(vec3(0.30,0.24,0.18),vec3(0.55,0.16,0.14),step(0.72,sb2));',
    '   col=mix(col,band2,0.92);}',
    '  if(sus>0.5&&vW.y>=4.6&&vW.y<9.2){', // Susukino tenant sign bands (no text)
-   '   float sb3=hash(vec2(floor(u/7.0),floor(plane*0.37)+floor(vW.y/4.6)));',
+   '   float sb3=hash(vec2(floor(u/7.0),floor(bk)+floor(vW.y/4.6)));',
    '   vec3 neon=sb3<0.25?vec3(0.85,0.16,0.22):sb3<0.5?vec3(0.10,0.35,0.75):sb3<0.75?vec3(0.95,0.72,0.12):vec3(0.12,0.55,0.45);',
    '   float slit=step(0.12,fract(u/7.0))*step(fract(u/7.0),0.88);',
    '   col=mix(col,neon,slit*0.88);}',
@@ -2487,6 +2498,7 @@ function buildingAt(x,z){var m=0;
 window.__UG_BAT=function(x,z){return [buildingAt(x,z),!!prGrid,!!colGrid];}; // for headless checks
 window.__UG_HUD=function(){return{area:hudArea.style.display==='none'?'':hudArea.textContent,turn:hudTurn.style.display==='none'?'':hudTurnText.textContent,icon:hudTurnIcon.textContent,map:hudMap.style.display!=='none'};};
 window.__UG_CAMX=function(){return{zoomAt:zoomAt,orbitCamPos:orbitCamPos,buildingH:buildingH,resolve:resolveCameraCollision,camera:camera,target:target,orbit:orbit,setDist:function(d){targetDist=d;orbit.dist=d;}};}; // tools/check_camera.js
+window.__UG_SCENE=function(){return scene;}; // headless probes (z-fight check)
 function buildingH(x,z){
  if(!colGrid)return 0;
  var gx=Math.floor((x-COL_X0)/COL_CELL),gz=Math.floor((z-COL_Z0)/COL_CELL),m=0;
@@ -3753,7 +3765,7 @@ function loveFacade(id,f){
     g.fillText(L3('元祖 さっぽろ','GANSO SAPPORO'),512,112);
     g.fillStyle='#c8102e';g.font='900 118px sans-serif';
     g.fillText(L3('ラーメン横丁','RAMEN YOKOCHO'),512,262);});
-   var rp=lmP(f,5,f.d/2+0.4);
+   var rp=lmP(f,5,f.d/2+0.75); // clear of the Holiday Inn podium face next door
    texPlane(rTex,22,6.9,rp[0],7.5,rp[1],f.rot);
    texPlane(rTex,22,6.9,rp[0],7.5,rp[1],Math.PI+f.rot);}
  });})();
@@ -4279,7 +4291,7 @@ wallText(BLD({cx:90,cz:-842,w:96,d:92,h:42}),'S',32,16,20,3.6,'快活CLUB 札幌
    var vm=new THREE.Mesh(new THREE.PlaneGeometry(3.4,15),
     new THREE.MeshBasicMaterial({map:vTex,transparent:true,
      opacity:0.98,depthWrite:false}));
-   vm.position.set(-8.6,17,-6+dz);
+   vm.position.set(-8.6,17,-6+dz*1.8); // clear of the 0.5 m box faces (they shared a plane)
    vm.rotation.y=vi?0:Math.PI;vm.renderOrder=9;grp.add(vm);});
   gBox(3.6,15.4,0.5,-8.6,17,-6,0x2c2822);
   var cv=document.createElement('canvas');cv.width=640;cv.height=1024;
@@ -4406,7 +4418,7 @@ wallText(BLD({cx:90,cz:-842,w:96,d:92,h:42}),'S',32,16,20,3.6,'快活CLUB 札幌
   var board=new THREE.Mesh(new THREE.PlaneGeometry(7.4,11.8),
    new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(cv),
     transparent:true,opacity:0.99,depthWrite:false}));
-  board.position.set(0,17.4,0.45);board.renderOrder=10;boardG.add(board);
+  board.position.set(0,17.4,0.6);board.renderOrder=10;boardG.add(board); // 0.2 m in front of the back box face
   var back=new THREE.Mesh(new THREE.BoxGeometry(7.9,12.3,0.8),
    new THREE.MeshLambertMaterial({color:0x3a352e,transparent:true,opacity:0.98,depthWrite:false}));
   back.position.set(0,17.4,0);back.renderOrder=9;boardG.add(back);
@@ -5114,7 +5126,7 @@ wallText(BLD({cx:90,cz:-842,w:96,d:92,h:42}),'S',32,16,20,3.6,'快活CLUB 札幌
  //    sleeve signs in green-white on both sides of the Susukino Bldg.
  //    https://www.sapporo.travel/night-view-guide/spot/cocono-susukino/
  //    https://www.pexels.com/photo/sapporo-s-iconic-susukino-district-at-night-31090875
- //  - Dai-11 Green Building (Minami 5 Nishi 3), Plaza 6-4 Building
+ //  - (removed 2026-12-19: Dai-11 Green Building name not verified) Plaza 6-4 Building
  //    (Minami 6 Nishi 4), USEN.X Susukino 3rd (Minami 6 Nishi 3),
  //    Karaoke Manekineko Susukino Minami 6-jo: tenant buildings whose
  //    street faces are grids of tenant signs with vertical sleeves.
@@ -5135,25 +5147,17 @@ wallText(BLD({cx:90,cz:-842,w:96,d:92,h:42}),'S',32,16,20,3.6,'快活CLUB 札幌
      var cw=(W-x0)*0.97/r.length;
      r.forEach(function(c,ci){
       var x=x0+(W-x0)*0.015+ci*cw,y=top+ri*rh;
-      g.fillStyle=c[1];g.fillRect(x+4,y+4,cw-8,rh-8);
-      g.fillStyle=c[2];g.textAlign='center';g.textBaseline='middle';
-      g.font='800 '+Math.min(rh*0.42,cw/Math.max(3,c[0].length)*1.5)+'px sans-serif';
-      g.fillText(c[0],x+cw/2,y+rh/2,cw-14);});});
-    if(sleeve){
-     g.fillStyle=sleeve[1];g.fillRect(6,H*0.03,W*0.13,H*0.94);
-     g.fillStyle=sleeve[2];g.textAlign='center';g.textBaseline='middle';
-     var ch=sleeve[0].split(''),step=H*0.94/(ch.length+0.6);
-     g.font='800 '+Math.min(W*0.1,step*0.92)+'px sans-serif';
-     ch.forEach(function(t,ti){g.fillText(t,W*0.095,H*0.03+step*(ti+0.8));});}
+      // lit panel colour only: the shop names / trade words were not
+      // checked (owner 2026-12-19, 「第11グリーンビル」 does not exist
+      // there), so no text is drawn on these walls
+      g.fillStyle=c[1];g.fillRect(x+4,y+4,cw-8,rh-8);});});
+    if(sleeve){g.fillStyle=sleeve[1];g.fillRect(6,H*0.03,W*0.13,H*0.94);}
    });}
   function sleeveTex(text,bg,fg){
    return canvasTex(192,1024,function(g,W,H){
     g.fillStyle=bg;g.fillRect(0,0,W,H);
     g.strokeStyle=fg;g.lineWidth=8;g.strokeRect(10,10,W-20,H-20);
-    g.fillStyle=fg;g.textAlign='center';g.textBaseline='middle';
-    var ch=text.split(''),step=H/(ch.length+0.6);
-    g.font='800 '+Math.min(W*0.68,step*0.92)+'px sans-serif';
-    ch.forEach(function(t,ti){g.fillText(t,W/2,step*(ti+0.8));});});}
+   });}
   // sleeve sign: vertical panel perpendicular to the street face,
   // centre 1.4 m out from the wall (inside the 3 m sign rule)
   function sleeve(b,face,along,y,h,text,bg,fg){
@@ -5225,13 +5229,13 @@ wallText(BLD({cx:90,cz:-842,w:96,d:92,h:42}),'S',32,16,20,3.6,'快活CLUB 札幌
      [['スナック','#7a2ea0','#ffffff'],['ラーメン','#f4f1e8','#c0272d']]],
     'カラオケ','#ffffff','#e5162a'],
    // east side, street face west
-   // Dai-11 Green Building side (Minami 5 Nishi 3)
+   // tenant building, Minami 5 Nishi 3 (name not verified, 2026-12-19)
    [155.6,484.5,24.1,21.5,27.2,0.1831,'W',
-    [[['第11グリーンビル','#1d7a3a','#ffffff']],
+    [[['','#1d7a3a','#ffffff']],
      [['居酒屋','#ffffff','#c0272d'],['海鮮','#1c4a9e','#ffffff']],
      [['スナック','#14161a','#e8c87a'],['ラーメン','#e8762a','#ffffff']],
      [['ジンギスカン','#8a1f1f','#ffd76a']]],
-    '第11グリーン','#1d7a3a','#ffffff'],
+    '','#1d7a3a','#ffffff'],
    [121.3,539.2,11.5,31.6,34.4,0.1806,'W',
     [[['カラオケ','#e5162a','#ffffff'],['居酒屋','#ffffff','#222222']],
      [['ジンギスカン','#14161a','#ffd76a'],['寿司','#f4f1e8','#222222']],
@@ -5273,7 +5277,12 @@ wallText(BLD({cx:90,cz:-842,w:96,d:92,h:42}),'S',32,16,20,3.6,'快活CLUB 札幌
      [['BAR','#14161a','#e8c87a']]],
     'カラオケ','#e5162a','#ffffff']
   ];
-  B.forEach(function(r){
+  // Not drawn since 2026-12-19: the names and trade words on these walls
+  // were not checked (owner: 「こんなところにそんなビルないぞ」), and the
+  // flat walls, fitted to a rectangle, floated off or cut through the
+  // real PLATEAU shapes (the jumbled strips near Kaikatsu CLUB).
+  var DRAW_STREET_SIGN_WALLS=false;
+  if(DRAW_STREET_SIGN_WALLS)B.forEach(function(r){
    var b=BLD({cx:r[0],cz:r[1],w:r[2],d:r[3],h:r[4],rot:r[5]}),face=r[6];
    var wallH=Math.min(b.h-5,27),wallW=b.d*0.94;
    wallPanel(b,face,0,3.5+wallH/2,wallW,wallH,signWallTex(r[7],null));
@@ -5283,19 +5292,9 @@ wallText(BLD({cx:90,cz:-842,w:96,d:92,h:42}),'S',32,16,20,3.6,'快活CLUB 札幌
     sleeve(b,face,b.d/2-1.6,4+sh/2,sh,r[8],r[9],r[10]);}
    spill(b,face,b.d*0.9);
   });
-  // NICHIGEKI 5.4 BLD north face: the big red JOYSOUND wall seen
-  // from Minami 5-jo (photo above); white name on the black base.
+  // (the red JOYSOUND north wall was removed 2026-12-19: no source
+  // shows it; the vision source names the building 日劇ビル only)
   var nb=BLD({cx:105.4,cz:490.5,w:22.1,d:27,h:36.5,rot:0.1826});
-  wallPanel(nb,'N',0,17,20,24,canvasTex(768,920,function(g,W,H){
-   g.fillStyle='#a81f24';g.fillRect(0,0,W,H);
-   g.fillStyle='#ffffff';g.textAlign='center';g.textBaseline='middle';
-   g.font='800 150px sans-serif';
-   g.fillText('おかげ',W/2,H*0.2);g.fillText('さまで',W/2,H*0.42);
-   g.fillStyle='#f4f1e8';g.fillRect(0,H*0.58,W,H*0.14);
-   g.fillStyle='#222222';g.font='800 54px sans-serif';
-   g.fillText('カラオケのご用命はコチラまで!',W/2,H*0.65,W-40);
-   g.fillStyle='#ffffff';g.font='800 118px sans-serif';
-   g.fillText('JOYSOUND',W/2,H*0.86,W-30);}));
   // Large visions (glowing colour planes, slow colour change in
   // fxFrame; no photo pasted, no light added). Positions/sizes follow
   // the drawn sign faces checked against exterior photos (Street
@@ -7229,7 +7228,7 @@ wallText(BLD({cx:90,cz:-842,w:96,d:92,h:42}),'S',32,16,20,3.6,'快活CLUB 札幌
    g.font='700 30px sans-serif';g.fillText('SPORTS',96,52);});
   var vs=P(w/2+0.4,d/2-4);
   texPlane(vTex,7.5,21,vs[0],h-11,vs[1],Math.PI/2+0.184);
-  var vs2=P(w/2-3.4,d/2+0.4);
+  var vs2=P(w/2-3.4,d/2+0.6); // in front of the ROUND1 board, not in its plane
   texPlane(vTex,6.5,21,vs2[0],h-11,vs2[1],0.184);
   // tenant boards under the vertical sign, east face
   ['#3a2a4a','#f5c400','#7a1f2b'].forEach(function(col,i){
@@ -8787,9 +8786,15 @@ wallText(BLD({cx:90,cz:-842,w:96,d:92,h:42}),'S',32,16,20,3.6,'快活CLUB 札幌
    gr.addColorStop(1,'rgba(255,255,255,0)');
    cg.fillStyle=gr;cg.fillRect(0,0,64,64);
    wiPoints.tex=new THREE.CanvasTexture(cv);}
-  var pts=new THREE.Points(geo,new THREE.PointsMaterial({size:size||4.5,
+  // bulb size 0.35x (v217): at 4.5 m a bulb the 90 bulbs of one tree
+  // merged into a white figure-like blob seen from above (station south
+  // plaza, check 2026-12-20); small bulbs, at least 1.6 px so far trees
+  // still sparkle instead of vanishing
+  var pm=new THREE.PointsMaterial({size:(size||4.5)*0.35,
    map:wiPoints.tex,sizeAttenuation:true,vertexColors:true,transparent:true,
-   opacity:0.8,blending:THREE.AdditiveBlending,depthWrite:false}));
+   opacity:0.8,blending:THREE.AdditiveBlending,depthWrite:false});
+  pm.onBeforeCompile=function(sh){sh.vertexShader=sh.vertexShader.replace('#include <fog_vertex>','gl_PointSize=max(gl_PointSize,1.6);\n#include <fog_vertex>');};
+  var pts=new THREE.Points(geo,pm);
   pts.renderOrder=11;pts.frustumCulled=false;pts.userData.pointsOk='illumination bulbs on their trees/frames';
   WI_MATS.push(pts.material); // daytime: bare trees, no white glow lumps
   TREE_MESHES.push(pts); // illumination tree glow: hide in cutaway (v154)
@@ -9173,7 +9178,10 @@ wallText(BLD({cx:90,cz:-842,w:96,d:92,h:42}),'S',32,16,20,3.6,'快活CLUB 札幌
    [-173,-863,'札幌駅前交番','SAPPORO EKIMAE KOBAN'],
    [-307,343,'南三条交番','MINAMI-SANJO KOBAN']];
   KOBAN.forEach(function(k){
-   var x=k[0],z=k[1],kw=k[4]||16,kd=k[5]||12;
+   // 0.6 m wider than the data outline: drawn flush, its walls and signs
+   // shared a plane with the PLATEAU body there and showed ragged
+   // patches (owner 2026-12-19 「これが交番か？」)
+   var x=k[0],z=k[1],kw=(k[4]||16)+0.6,kd=(k[5]||12)+0.6;
    var tex=facadeTex(kw,8,'#e8ecf0','rgba(40,58,84,0.95)',4,2,0.55);
    // Drawn with normal depth testing: with depthTest off the koban
    // showed through the TV tower (and every other building) from far
@@ -9192,7 +9200,8 @@ wallText(BLD({cx:90,cz:-842,w:96,d:92,h:42}),'S',32,16,20,3.6,'快活CLUB 札幌
    signPlane(L3('交番','POLICE'),kw-1,3.4,kN[0],7.6,kN[1],Math.PI+0.184,'#123a6e','#ffffff');
    signPlane(L3(k[2],k[3]),kw,3.2,kT[0],11.6,kT[1],0.184,'#ffffff','#123a6e');
    // red lamp on a pole at the corner, with glow
-   var lampX=x+(kw<10?kw/2-1:kw/2+1.5),lampZ=z+(kw<10?kd/2-1:kd/2+1);
+   var kw0=kw-0.6,kd0=kd-0.6; // lamp stays where it was (data outline)
+   var lampX=x+(kw0<10?kw0/2-1:kw0/2+1.5),lampZ=z+(kw0<10?kd0/2-1:kd0/2+1);
    lmBox(0.5,11,0.5,lampX,5.5,lampZ,0x3a444e,0.95);
    var lamp=new THREE.Mesh(new THREE.SphereGeometry(kw<10?1.0:1.7,14,10),
     new THREE.MeshBasicMaterial({color:0xff2a22,transparent:true,opacity:0.98,depthWrite:false}));
@@ -13542,6 +13551,11 @@ Object.keys(LM_BUILT).forEach(function(id){var f=LM_BUILT[id],t=f.label?L3(f.lab
  // drugstore labels are small: they appear only when zoomed right in,
  // so 21 of them do not cover the centre at the opening view
  if(id.indexOf('drug')===0){addLabel(f.cx,Math.min(f.h,18),f.cz,t,'facility',14);return;}
+ // Ramen Yokocho is an alley, not the whole building: pin it at the alley
+ // mouth under its sign, at street height (owner 2026-12-19
+ // 「このビルがラーメン横丁か？」)
+ if(id==='ramenYokocho'){var rE=outlineEdges(f,5).reduce(function(a,e){return e.mz>a.mz?e:a;});
+  osmCard(addLabel(rE.mx+rE.nx*1.5,9,rE.mz+rE.nz*1.5,t,'facility',14),f.label);return;}
  osmCard(addLabel(f.cx,Math.min(f.h,14+f.h*0.38),f.cz,t,'facility',f.h<=30?14:(f.h>90?90:38)),f.label);});
 // Nakajima Park hotels: name labels appear only when zoomed in
 DESTS.forEach(function(d){if(d.area==='nakajima'&&d.id!=='nakajimapark'){
@@ -13626,18 +13640,20 @@ function updateLabels(){
    if(l.fade<=0.01){l.el.style.display='none';return;}
    l.el.style.opacity=l.fade.toFixed(2);}
   else if(isExit){
-   if(exitFade<=0.01||corridorFade>0.6){l.el.style.display='none';return;}
+   if(exitFade*labelDim<0.5||corridorFade>0.6){l.el.style.display='none';return;}
    l.el.style.opacity=(exitFade*labelDim).toFixed(2);}
   else if(isFac){
    if(isTower){l.el.style.opacity=(labelDim).toFixed(2);}
    else{
    if(l.occluded||(l.small&&orbit.dist>430)){l.el.style.display='none';return;}
    var facFade=Math.max(0,Math.min(1,(760-orbit.dist)/260));
-   if(facFade<=0.01||corridorFade>0.6){l.el.style.display='none';return;}
+   if(facFade*labelDim<0.5||corridorFade>0.6){l.el.style.display='none';return;}
    l.el.style.opacity=(facFade*labelDim).toFixed(2);}}
   else if(isArea){
-   if(areaFade<=0.01||corridorFade>0.6){l.el.style.display='none';return;}
-   l.el.style.opacity=(areaFade*labelDim).toFixed(2);}
+   // half-faded area names read as ghost text painted over the city
+   // (check 2026-12-19): show them clearly or not at all
+   if(areaFade*labelDim<0.6||corridorFade>0.6){l.el.style.display='none';return;}
+   l.el.style.opacity='1';}
   else if(isFind)l.el.style.opacity='1';
   else if(!isDest)l.el.style.opacity=(labelDim).toFixed(2);
   V.set(l.x,l.y,l.z).project(camera);
@@ -13654,6 +13670,15 @@ function updateLabels(){
   cands.push({l:l,sx:sx,sy:sy,cy:stem0?sy-16-h/2:sy,pri:pri,d:dCam,w:w,h:h});});
  cands.sort(function(a,b){return a.pri-b.pri||a.d-b.d;});
  var placed=[],seenText=[];
+ // keep labels out from under every on-screen control (title bar, the
+ // range button, the right-hand buttons, the route card, the station
+ // switch, the hotel button, the bottom bar, the map credit): owner's
+ // iPhone 2026-12-19, labels sat behind the buttons and the route card
+ if(!updateLabels._ui||nowMs-updateLabels._uiAt>500){updateLabels._uiAt=nowMs;updateLabels._ui=[];
+  document.querySelectorAll('.hud,#panelBtn,#resetBtn,#cutBtn,#findBtn,#fxGearBtn,#routeInfo,#startSeg,#areaSeg,#listWrap,#attr,.sqj-bottomnav,.sqj-mapsbtn,#rangeLegend').forEach(function(e){
+   if(!e.offsetParent&&getComputedStyle(e).position!=='fixed')return;
+   var r=e.getBoundingClientRect();if(r.width>0&&r.height>0&&r.bottom>0&&r.top<innerHeight)updateLabels._ui.push(r);});}
+ var uiRects=updateLabels._ui;
  var maxLabels=orbit.dist>1400?10:(orbit.dist>900?16:26);
  cands.forEach(function(c){
   // keep labels off the top-right button column (reset / cutaway / find,
@@ -13663,6 +13688,9 @@ function updateLabels(){
   if(pinLab)c.sx=Math.max(c.w/2+4,Math.min(innerWidth-c.w/2-4,c.sx));
   if(c.sx-c.w/2<4||c.sx+c.w/2>innerWidth-4||
      (!pinLab&&c.sx+c.w/2>innerWidth-160&&c.cy-c.h/2<196)){c.l.el.style.display='none';return;}
+  for(var ui=0;ui<uiRects.length;ui++){var R=uiRects[ui];
+   if(c.sx+c.w/2>R.left-4&&c.sx-c.w/2<R.right+4&&c.cy+c.h/2>R.top-4&&c.cy-c.h/2<R.bottom+4){
+    c.l.el.style.display='none';return;}}
   if(placed.length>=maxLabels&&c.pri>0){c.l.el.style.display='none';return;}
   var txt=c.l.el.textContent;
   // never show the same name twice (station vs area vs facility)
@@ -15042,6 +15070,7 @@ function animate(){
   lsk.material.opacity=lsk.userData.open?0.95*Math.max(0,Math.min(1,(lskD-4.5)/2.5)):0.95;
   lsk.visible=camera.position.y<0.15&&lsk.material.opacity>0.01;
   if(typeof skyUni!=='undefined'&&skyUni.low)tour._lsgSky.material.color.copy(skyUni.low.value);} // the sky at the horizon, day or night
+ for(var edi=0;edi<EXIT_DOTS.length;edi++)EXIT_DOTS[edi].visible=camera.position.y>300&&EXIT_DOTS[edi].material.opacity>0.01;
  if(tour&&tour._lsg)tour._lsg.visible=tour.phase==='exit'||tour.phase==='surface'||(tour.phase==='follow'&&(tour.arc||0)>tour.underLen-30);
  ugRiseHide(scene,camera,!!(tour&&!UGR&&(tour.phase==='exit'||tour.phase==='surface')),tour&&tourPoint(tour.arc||0).pos);
  ugDotHide(scene,camera,!!(tour&&(tour.phase==='exit'||tour.phase==='surface')),tour&&tourPoint(tour.arc||0).pos);
@@ -15249,7 +15278,7 @@ function fxApplyLight(){
   sun.color.setHSL(0.09-0.04*dusk,0.75*dusk+0.15,0.72);
   sun.position.set(-900+1800*(h-6)/12,250+800*day,650);
   if(UGR&&UGR.sunPos)UGR.sunPos(sun.position,h); // trial: low December sun
-  hemi.intensity=(0.14+1.06*day)*(1-corridorFade)+(0.92-0.10*corridorFade)*corridorFade; // v209 night walls dark (was 0.35 floor: day-bright at 21:00), noon same 1.20
+  hemi.intensity=(0.26+0.94*day)*(1-corridorFade)+(0.92-0.10*corridorFade)*corridorFade; // night floor 0.26: v209's 0.14 turned the station and JR Tower roofs into a black blob at night (owner's iPhone 2026-12-19); v201 0.35 was day-bright; noon same 1.20
   ['top','mid','low'].forEach(function(k){
    skyUni[k].value.copy(fxSkyNight[k]).lerp(fxSkyDay[k],day);});
   skyUni.low.value.lerp(fxSkyDuskLow,dusk*0.8);
