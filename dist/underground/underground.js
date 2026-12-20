@@ -309,7 +309,8 @@ function trZh(s){
 // connection), not word-for-word substitution. Hotel names stay in
 // English (no confirmed official Korean names); station names use
 // the official Korean line-map spellings.
-var KO_EXACT={
+var KO_EXACT={'駅直結':'역 직결','地下直結':'지하 직결', // short hotel-label tags (v219)
+
  'JRタワーホテル日航札幌 入口':'JR Tower Hotel Nikko Sapporo 입구',
  '北海道ビル':'홋카이도 빌딩','東急':'도큐','りそな銀行':'리소나은행','大通ビッセ':'오도리 BISSE',
  'ヒューリックスクエア札幌':'훌릭 스퀘어 삿포로','札幌国際ビル・北海道林業会館':'삿포로 국제 빌딩 · 홋카이도 임업회관',
@@ -6134,7 +6135,8 @@ wallText(BLD({cx:90,cz:-842,w:96,d:92,h:42}),'S',32,16,20,3.6,'快活CLUB 札幌
   signPlane('T38',16,7,-40,168,-1018,S,'#24303c','#ffffff');
   signPlane('TOHOシネマズ',30,6,25,52,398,S,'#1a1a22','#ffffff');
   signPlane('札幌シネマフロンティア',18,6,80,42,-1018,S,'#24303c','#ffffff');
-  signPlane('道新ホール',24,6,55,30,-196,S,'#24303c','#ffffff');
+  // 道新ホール: its name board floated 30 m up over Odori Park (sweep
+  // 2026-12-20); removed, the label stays
   // Theater Kino (Tanukikoji 6-chome, south side): the sign floated 20 m
   // up over the arcade with nothing under it. It now stands on the roof
   // edge of the PLATEAU building under the label (-192.3,253.3,
@@ -8968,8 +8970,8 @@ wallText(BLD({cx:90,cz:-842,w:96,d:92,h:42}),'S',32,16,20,3.6,'快活CLUB 札幌
     new THREE.MeshBasicMaterial({color:0xa8d4ff,transparent:true,opacity:0.10,
      blending:THREE.AdditiveBlending,depthWrite:false,side:THREE.DoubleSide}));
    dome.position.set(B5,1.5,0);dome.scale.z=0.85;dome.renderOrder=10;g.add(dome);
-   signPlane(L3('ホワイトイルミネーション 大通会場','WHITE ILLUMINATION ODORI'),
-    62,7,41-0,40,-176-8,Math.PI+0.184,'#14233f','#dceeff');
+   // (the 62 m name board 40 m up over the park was removed 2026-12-20:
+   // it floated in the air with nothing holding it)
   }
   // Ekimae-dori: median + sidewalk trees, Kita 4 to Minami 4.
   // North of Odori white/blue; Odori-Susukino colour programme (official).
@@ -13482,7 +13484,10 @@ AREA_LABELS.forEach(function(a){var q=[a[0],a[1]];
  ends.forEach(function(e){var w=ugW(e[0]);var el=addLabel(w[0],10,w[1],e[1],'exit');
   el.style.background='rgba(120,20,60,.88)';el.style.borderColor='#ff9ecb';el.style.fontWeight='700';});
  DESTS.forEach(function(d){if(!DIRECT_DEST[d.id])return;
-  var el=addLabel(d.pos[0],16,d.pos[1],d.id==='nikko'?L3('駅直結・東改札から徒歩約3分','車站直達・東剪票口步行約3分鐘'):L3('地下直結・外に出ずに着く','地下直達・不用到地面'),'facility');
+  // the hotel's name first: the bare sentence floated over the station
+  // with nothing saying which building it meant (sweep 2026-12-20)
+  var dn=(CFG.destNames||{})[d.id]||'';
+  var el=addLabel(d.pos[0],16,d.pos[1],dn?dn+'（'+(d.id==='nikko'?L3('駅直結','車站直達','Station-connected'):L3('地下直結','地下直達'))+'）':(d.id==='nikko'?L3('駅直結・東改札から徒歩約3分','車站直達・東剪票口步行約3分鐘'):L3('地下直結・外に出ずに着く','地下直達・不用到地面')),'facility');
   el.style.background='rgba(120,84,0,.92)';el.style.borderColor='#ffd76a';});
  // legend: folded to one small button by default (the open panel
  // covered the upper-left of the phone screen); a tap opens it and
