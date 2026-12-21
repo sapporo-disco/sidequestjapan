@@ -3321,8 +3321,20 @@ for(var i=0;i<SNOW_N;i++){snowPos[i*3]=100+(Math.random()-0.5)*2600;
  snowPos[i*3+1]=Math.random()*420;snowPos[i*3+2]=-220+(Math.random()-0.5)*2200;}
 var snowGeo=new THREE.BufferGeometry();
 snowGeo.setAttribute('position',new THREE.BufferAttribute(snowPos,3));
-var snowMat=new THREE.PointsMaterial({color:0xffffff,size:2.2,
- transparent:true,opacity:0.75,depthWrite:false});
+// Snowflakes are soft round dots, at most 5 px: plain square points
+// turned a flake passing close to the camera into a big white square
+// floating over the street (v224, Susukino night shot).
+function snowFlakeMat(m){
+ if(!snowFlakeMat.tex){var cv=document.createElement('canvas');cv.width=cv.height=32;
+  var cg=cv.getContext('2d'),gr=cg.createRadialGradient(16,16,1,16,16,15);
+  gr.addColorStop(0,'rgba(255,255,255,1)');gr.addColorStop(0.5,'rgba(255,255,255,0.6)');
+  gr.addColorStop(1,'rgba(255,255,255,0)');cg.fillStyle=gr;cg.fillRect(0,0,32,32);
+  snowFlakeMat.tex=new THREE.CanvasTexture(cv);}
+ m.map=snowFlakeMat.tex;m.transparent=true;m.depthWrite=false;
+ m.onBeforeCompile=function(sh){sh.vertexShader=sh.vertexShader.replace('#include <fog_vertex>','gl_PointSize=min(gl_PointSize,5.0);\n#include <fog_vertex>');};
+ return m;}
+var snowMat=snowFlakeMat(new THREE.PointsMaterial({color:0xffffff,size:2.2,
+ transparent:true,opacity:0.75,depthWrite:false}));
 var snowPts=new THREE.Points(snowGeo,snowMat);snowPts.userData.pointsOk='falling snow';scene.add(snowPts);
 
 // ---------- station landmarks (readable even in the overview) ----------
@@ -15309,7 +15321,7 @@ var fxWinMat,fxSnow;
  var SN=900,sp=new Float32Array(SN*3);
  for(var j=0;j<SN;j++){sp[j*3]=-400+fxR()*1000;sp[j*3+1]=fxR()*220;sp[j*3+2]=-1100+fxR()*1700;}
  var sg=new THREE.BufferGeometry();sg.setAttribute('position',new THREE.BufferAttribute(sp,3));
- fxSnow=new THREE.Points(sg,new THREE.PointsMaterial({color:0xffffff,size:2.4,transparent:true,opacity:0.85}));
+ fxSnow=new THREE.Points(sg,snowFlakeMat(new THREE.PointsMaterial({color:0xffffff,size:2.4,transparent:true,opacity:0.85})));
  fxSnow.userData.pointsOk='falling snow';fxGroups.night.add(fxSnow);})();
 // 3 window rows + colour signs (place names only, no shop names/logos).
 // Attached to registry buildings with BLD/bFace so they sit on the wall,
