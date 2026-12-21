@@ -6257,8 +6257,10 @@ wallText(BLD({cx:90,cz:-842,w:96,d:92,h:42}),'S',32,16,20,3.6,'快活CLUB 札幌
   signPlane('INTERCONTINENTAL',52,7,cx,54,cz-22.6,Math.PI,'#1d2733','#ffffff');
   signPlane(L3('ライラックスクエア','LILAC SQUARE'),40,6,cx,10,cz-27.6,Math.PI,'#24303c','#ffd76a');
   // entrance canopy + glass on the west (park) side
-  lmBox(8,1.6,30,cx-37,6.8,cz,0x2e3944);
-  for(var pz=-14;pz<=14;pz+=7)lmBox(1.1,6.8,1.1,cx-40,3.4,cz+pz,0x5a6672,0.95);
+  // snow on the canopy: the bare dark slate read as a black hole across
+  // the screen on the walk in at night (v222)
+  lmBoxMesh(8,1.6,30,cx-37,6.8,cz,0xc4d0dc,0.95);
+  for(var pz=-14;pz<=14;pz+=7)lmBoxMesh(1.1,6.8,1.1,cx-40,3.4,cz+pz,0x5a6672,0.95);
   var ent=new THREE.Mesh(new THREE.PlaneGeometry(30,6),
    new THREE.MeshBasicMaterial({color:0xffd9a0,transparent:true,opacity:0.85,depthWrite:false}));
   ent.position.set(cx-35.4,3.2,cz);ent.rotation.y=-Math.PI/2;ent.renderOrder=9;scene.add(ent);
@@ -14650,6 +14652,13 @@ function animate(){
    if(!tallSpotH()||f<=0)return obl;
    return{pos:obl.pos.clone().lerp(arrivalCamPos(),f),
     look:obl.look.clone().lerp(destLook(),f)};}
+  // Last 80 m before the hotel: the follow camera backs off and rises
+  // (52 m back, 30 m up -> 80 m back, 44 m up) so the hotel's entrance
+  // canopy and lower walls don't fill the screen just before arrival
+  // (InterContinental at night, v222). Arrival starts from the same
+  // values, so the move stays continuous.
+  function nearN(arc){var hp=tourPoint(arc).pos;
+   return tallSpotH()?0:smooth01(1-Math.hypot(hp.x-tour.entrance[0],hp.z-tour.entrance[1])/80);}
   function overviewCamPos(){
    var sp2=Math.sin(tour.overviewPol);
    return new THREE.Vector3(
@@ -14896,7 +14905,7 @@ function animate(){
     if(bigExitLabel)bigExitLabel.fade=0.95;
     tour.fov=52;if(pulse)pulse.visible=true;
     corridorTarget=0.15*(1-smooth01((surfArc-tour.exitArc)/20));
-    camOverride=liftObl(obliqueCam(surfArc,52,30));
+    var nN=nearN(surfArc);camOverride=liftObl(obliqueCam(surfArc,52+28*nN,30+14*nN));
     if(tour.exitArc-tour.underLen<1)tourFadeOp=1-smooth01(wf/0.6);
     else if(!UGR){ // follow the arrow up and out of the stairway, then rise
      var su=surfArc-tour.exitArc,sbd=Math.max(1.5,8-su),sw=behindArrowCam(surfArc,sbd);
@@ -14916,7 +14925,7 @@ function animate(){
     if(destLabel&&hf>0.25){destLabel.hidden=false;
      destLabel.el.style.opacity=String(smooth01((hf-0.25)/0.5));}
     tour.fov=46;
-    var arrStart=tallFrame(liftObl(obliqueCam(tour.total,52,30)),0.6),arrEnd=arrivalCamPos();
+    var arrStart=tallFrame(liftObl(obliqueCam(tour.total,52+28*nearN(tour.total),30+14*nearN(tour.total))),0.6),arrEnd=arrivalCamPos();
     var arrPos=riseFirstLerp(arrStart.pos,arrEnd,he);
     var doorLook=destLook();
     camOverride={pos:arrPos,
