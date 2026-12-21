@@ -2212,11 +2212,67 @@ function ribbon(pts,width,y,mat){
 }
 var ugStaticMats=[],markingMats=[],subwayMats=[],roadMats=[],wallMats=[]; // wallMats: unlit facade textures, dimmed at night in fxApplyLight (signs stay bright)
 function wallMat(m){m.userData.baseColor=m.color.clone();wallMats.push(m);return m;}
-var VISION_MATS=[],NEON_GROUPS=[[],[],[],[]],fxDayEff=1; // large visions (slow colour) / neon sign groups (night blink)
-function visionMat(phase){var m=new THREE.MeshBasicMaterial({color:0xbfd9ff,transparent:true,opacity:0.92,depthWrite:false});
+var VISION_MATS=[],NEON_GROUPS=[[],[],[],[]],fxDayEff=1; // large visions (screen texture, brightness in fxFrame) / neon sign groups (night blink)
+// Large-vision screen face, drawn once: dark bezel, saturated gradient,
+// abstract shapes, LED scanlines and a sheen, so it reads as a lit
+// screen in daylight and from far away instead of a blank colour slab
+// (v215 flat colour at 0.55 daytime opacity looked like a hoarding).
+// No photo, no invented text. fxFrame only scales material colour
+// (brightness) - no lights added, no per-frame canvas redraw.
+function visionTex(w,h,phase){
+ var v=Math.abs(Math.round(phase||0))%4;
+ var pal=[['#0b2a6b','#0e7fd8','#7fe3ff','#ffffff'],
+          ['#5b0f4d','#c2185b','#ff7a3c','#ffe9b0'],
+          ['#063b3a','#0a9b7a','#8ee63c','#fff6c9'],
+          ['#1b1050','#5b2ee5','#ff4fa3','#ffd7ef']][v];
+ var W=512,H=Math.max(160,Math.min(1024,Math.round(512*h/w)));
+ var cv=document.createElement('canvas');cv.width=W;cv.height=H;
+ var g=cv.getContext('2d');
+ g.fillStyle='#0c0f16';g.fillRect(0,0,W,H); // bezel
+ var bx=W*0.035,by=H*0.035,bw=W-bx*2,bh=H-by*2;
+ var gr=g.createLinearGradient(bx,by,bx+bw,by+bh);
+ gr.addColorStop(0,pal[0]);gr.addColorStop(0.45,pal[1]);
+ gr.addColorStop(0.8,pal[2]);gr.addColorStop(1,pal[3]);
+ g.fillStyle=gr;g.fillRect(bx,by,bw,bh);
+ g.save();g.beginPath();g.rect(bx,by,bw,bh);g.clip();
+ // abstract programme shapes (different per screen)
+ g.globalAlpha=0.85;g.fillStyle=pal[3];
+ if(v===0){g.beginPath();g.arc(bx+bw*0.68,by+bh*0.30,bw*0.34,0,7);g.fill();
+  g.globalAlpha=0.5;g.fillStyle=pal[0];
+  for(var i=0;i<5;i++)g.fillRect(bx,by+bh*(0.58+i*0.085),bw*(0.9-i*0.13),bh*0.045);}
+ else if(v===1){for(var i=0;i<6;i++){g.globalAlpha=0.28+0.1*i;
+   g.save();g.translate(bx+bw*i/5,by+bh);g.rotate(-0.6);
+   g.fillRect(0,0,bw*0.09,bh*1.4);g.restore();}}
+ else if(v===2){for(var r=0;r<4;r++)for(var c=0;c<6;c++){
+   g.globalAlpha=((r+c)%2)?0.55:0.18;
+   g.fillRect(bx+bw*c/6+3,by+bh*r/4+3,bw/6-6,bh/4-6);}}
+ else{g.lineWidth=bw*0.05;g.strokeStyle=pal[3];
+  for(var i=0;i<4;i++){g.globalAlpha=0.75-i*0.15;g.beginPath();
+   g.arc(bx+bw*0.28,by+bh*0.78,bw*(0.16+i*0.15),Math.PI,2*Math.PI);g.stroke();}}
+ // bottom ticker band with blocks (no letters)
+ g.globalAlpha=0.92;g.fillStyle='rgba(5,8,18,0.85)';
+ g.fillRect(bx,by+bh*0.90,bw,bh*0.10);g.fillStyle=pal[3];
+ for(var i=0;i<9;i++)g.fillRect(bx+bw*(0.04+i*0.105),by+bh*0.935,
+  bw*(0.05+((i*37+v*13)%3)*0.018),bh*0.03);
+ // LED scanlines + dot grid
+ g.globalAlpha=0.16;g.fillStyle='#000000';
+ for(var y=by;y<by+bh;y+=4)g.fillRect(bx,y,bw,1.4);
+ g.globalAlpha=0.10;
+ for(var x=bx;x<bx+bw;x+=6)g.fillRect(x,by,1.2,bh);
+ // diagonal sheen
+ var sh=g.createLinearGradient(bx,by,bx+bw,by+bh);
+ sh.addColorStop(0,'rgba(255,255,255,0.34)');sh.addColorStop(0.35,'rgba(255,255,255,0)');
+ sh.addColorStop(0.75,'rgba(255,255,255,0.14)');sh.addColorStop(1,'rgba(255,255,255,0)');
+ g.globalAlpha=1;g.fillStyle=sh;g.fillRect(bx,by,bw,bh);
+ g.restore();
+ g.strokeStyle='rgba(255,255,255,0.55)';g.lineWidth=3;
+ g.strokeRect(bx,by,bw,bh); // lit inner edge
+ var t=new THREE.CanvasTexture(cv);t.anisotropy=8;return t;}
+function visionMat(w,h,phase){var m=new THREE.MeshBasicMaterial({map:visionTex(w,h,phase),
+  transparent:true,opacity:0.97,depthWrite:false});
  m.userData.phase=phase||0;VISION_MATS.push(m);return m;}
 function visionPlane(w,h,x,y,z,ry,phase,parent){
- var m=new THREE.Mesh(new THREE.PlaneGeometry(w,h),visionMat(phase));
+ var m=new THREE.Mesh(new THREE.PlaneGeometry(w,h),visionMat(w,h,phase));
  m.position.set(x,y,z);m.rotation.y=ry;m.renderOrder=10;
  (parent||scene).add(m);if(!parent)SURFACE_HIDE.push(m);return m;}
 // Neon signs (Susukino): register the sign material in one of 4 blink
@@ -15362,12 +15418,15 @@ function fxApplyLight(){
 var fxDummy=new THREE.Object3D();
 function fxFrame(dt,t){
  fxApplyLight();
- // large visions: slow colour cycle, brighter at night (colour only,
- // no lights, no canvas redraw)
+ // large visions: screen texture stays readable by day (near-full
+ // opacity, true colours); at night brightness goes above 1 so the
+ // screens glow against the dark facades. Colour only, no lights,
+ // no canvas redraw. Slow warm/cool drift suggests changing content.
  VISION_MATS.forEach(function(m){
-  var hue=(t*0.02+m.userData.phase)%1;
-  m.color.setHSL(hue,0.55,0.55+0.25*(1-fxDayEff));
-  m.opacity=0.55+0.4*(1-fxDayEff);});
+  var night=1-fxDayEff,drift=0.5+0.5*Math.sin(t*0.35+m.userData.phase*2.1);
+  var b=0.92+0.55*night;
+  m.color.setRGB(b*(0.96+0.07*drift),b,b*(1.03-0.07*drift));
+  m.opacity=0.97+0.03*night;});
  // Susukino neon: night only, 4 blink patterns, brightness only.
  // Day (fxDayEff near 1) restores every sign to its base colour.
  var neonNight=Math.max(0,Math.min(1,(0.35-fxDayEff)/0.35));
