@@ -1835,7 +1835,7 @@ var _spruceMats=[0x33523e,0x3d5c46,0x2c4636].map(function(c){
  return new THREE.MeshLambertMaterial({color:c,transparent:true,opacity:0.96,depthWrite:false});});
 var _snowCapMat=new THREE.MeshLambertMaterial({color:0xeaf1f8,transparent:true,opacity:0.92,depthWrite:false});
 var _twigMat=new THREE.MeshLambertMaterial({color:0x5a4a3c,transparent:true,opacity:0.55,depthWrite:false}); // bare twig clusters, dark like the branches (winter photos); white here read as snow lumps
-function winterTree(parent,x,z,h,seed,spruce){
+function winterTree(parent,x,z,h,seed,spruce,noTwig){
  var pm=parentMatrix(parent);
  var rnd=function(n){var v=Math.sin(seed*127.1+n*311.7)*43758.5453;return v-Math.floor(v);};
  var trunkH=h*(spruce?0.22:0.42),tr=0.55+h*0.02;
@@ -1866,7 +1866,7 @@ function winterTree(parent,x,z,h,seed,spruce){
   branch(x,trunkH*0.75,z,(rnd(1)-0.5)*0.3,1,(rnd(2)-0.5)*0.3,h*0.30,3,1);
   batchLines(_branchMat,5,pts,pm);
   // a few snow-dusted twig clusters so the crown reads at distance
-  for(var c=0;c<3;c++)
+  for(var c=0;c<(noTwig?0:3);c++)
    batchAdd('ico',_twigMat,5,pm,
     x+(rnd(c+20)-0.5)*h*0.34,h*(0.72+rnd(c+24)*0.22),z+(rnd(c+28)-0.5)*h*0.34,
     h*0.034,h*0.026,h*0.034);
@@ -8780,8 +8780,10 @@ wallText(BLD({cx:90,cz:-842,w:96,d:92,h:42}),'S',32,16,20,3.6,'快活CLUB 札幌
    var f=wiRnd(seed+i*3.7),a=i*2.39996+seed;
    var y=2.2+f*(h-2.6),r=(1-f*0.72)*h*0.30*(0.45+wiRnd(seed+i*7.3)*0.75);
    list.push([x+Math.cos(a)*r,y,z+Math.sin(a)*r,colors[i%colors.length]]);}
-  for(var m=0;m<14;m++){var ta=m*0.85+seed;
-   list.push([x+Math.cos(ta)*0.8,0.8+m*0.32,z+Math.sin(ta)*0.8,
+  // trunk wrapped from the ground up: the lights read as standing on
+  // their tree, not floating over the plaza (v221)
+  for(var m=0;m<22;m++){var ta=m*0.85+seed;
+   list.push([x+Math.cos(ta)*0.6,0.3+m*0.26,z+Math.sin(ta)*0.6,
     colors[m%colors.length]]);}}
 
  // --- Kita 3-jo Plaza (Akapura): red-brick paved square between
@@ -8954,15 +8956,20 @@ wallText(BLD({cx:90,cz:-842,w:96,d:92,h:42}),'S',32,16,20,3.6,'快活CLUB 札幌
    // (42m west of the centre by z=300). Do not flatten these.
    var pts=[[-101,-750],[-92,-700],[-73,-600],[-45,-450],[-17,-300],
     [2,-200],[21,-100],[40,0],[59,100],[76,200],[95,300],[106,360]];
-   var E=[];
+   var E=[],EKI_CROSS=[[-79.6,-735.6],[-116,-729],[-40.1,-322.7],[18,-215],[-18.4,-208.1],[104.3,249.6],[67.9,256.5],[116.4,314.4],[80,321]];
    for(var i2=1;i2<pts.length;i2++){
     var a=pts[i2-1],b2=pts[i2],len=Math.hypot(b2[0]-a[0],b2[1]-a[1]);
     var nx=(b2[1]-a[1])/len,nz=-(b2[0]-a[0])/len;
     for(var d2=18;d2<len-10;d2+=36){
      var f2=d2/len,x=a[0]+(b2[0]-a[0])*f2,z=a[1]+(b2[1]-a[1])*f2;
      var pal=z<-190?WHITE:COLOR;
-     wiTree(E,x+nx*18.5,z+nz*18.5,11,pal,x+z,60);
-     wiTree(E,x-nx*18.5,z-nz*18.5,10.5,pal,x-z,60);}
+     // the sidewalk tree the lights hang on (they floated in the air,
+     // v221); none where the spacing lands in a cross street (the 9
+     // spots check_world found on the carriageway)
+     [[1,11,x+z],[-1,10.5,x-z]].forEach(function(sd){
+      var wx=x+sd[0]*nx*18.5,wz=z+sd[0]*nz*18.5;
+      if(EKI_CROSS.some(function(q){return Math.hypot(q[0]-wx,q[1]-wz)<3;}))return;
+      wiTree(E,wx,wz,sd[1],pal,sd[2],60);winterTree(scene,wx,wz,sd[1],sd[2],false,true);});}
     for(var td=30;td<len-24;td+=36){
      var tf=td/len,tx3=a[0]+(b2[0]-a[0])*tf,tz3=a[1]+(b2[1]-a[1])*tf;
      wiTree(E,tx3,tz3,13,tz3<-190?WHITE:COLOR,tx3*2+tz3,70);}}
@@ -8996,7 +9003,10 @@ wallText(BLD({cx:90,cz:-842,w:96,d:92,h:42}),'S',32,16,20,3.6,'快活CLUB 札幌
    function P(lx,lz){return[-90+CS*lx+SN*lz,-1010-SN*lx+CS*lz];}
    for(var lx=-150;lx<=150;lx+=30){
     var p=P(lx,98);wiTree(S,p[0],p[1],10,WHITE,lx*1.3,70);
-    var p2=P(lx+15,74);wiTree(S,p2[0],p2[1],8,COLOR,lx*2.1,50);}
+    var p2=P(lx+15,74);wiTree(S,p2[0],p2[1],8,COLOR,lx*2.1,50);
+    // the tree under the lights: without it the bulbs floated in the
+    // air over the bare plaza at night (v221 sweep 2026-12-21)
+    winterTree(scene,p[0],p[1],10,lx*1.3,false,true);winterTree(scene,p2[0],p2[1],8,lx*2.1,false,true);}
    wiPoints(S,scene,4.5);
   }
   // Nakajima Park "SNOWFISH" balloon over Shobugaike pond (Jan only)
@@ -13402,7 +13412,7 @@ function drawRoute(startKey,dest){
  surfChevCount=surfChev.geometry.index?surfChev.geometry.index.count:0;
  surfChev.renderOrder=15;routeGroup.add(surfChev);
  var ring=new THREE.Mesh(new THREE.RingGeometry(8,10,40),
-  new THREE.MeshBasicMaterial({color:0xff2a1a,transparent:true,opacity:0,depthWrite:false,depthTest:false,side:THREE.DoubleSide}));
+  new THREE.MeshBasicMaterial({color:0xff2a1a,transparent:true,opacity:0,depthWrite:false,side:THREE.DoubleSide}));
  ring.geometry.rotateX(-Math.PI/2);ring.position.set(np[0],2.5,np[1]);
  ring.renderOrder=14;routeGroup.add(ring);exitRing=ring;
  var pin=new THREE.Mesh(new THREE.SphereGeometry(2.5,14,10),
@@ -13915,7 +13925,8 @@ window.__UG_TOUR=function(){if(!tour)return null;return{
  cam:[camera.position.x,camera.position.y,camera.position.z],
  tgt:[target.x,target.y,target.z],
  path:tour.path.map(function(p){return[p.x,p.y,p.z];}),
- camPath:tour.camPath.map(function(p){return[p.x,p.y,p.z];})};};
+ camPath:tour.camPath.map(function(p){return[p.x,p.y,p.z];}),
+ arr:{e:tour.entrance,a:tour.away,d:tour.dest.pos,h:tour.dest._h,c:tour.arrCam&&[tour.arrCam.x,tour.arrCam.y,tour.arrCam.z]}};};
 
 // ---------- cutaway (断面) view ----------
 // NY-block style cut-open earth blocks at Susukino and Odori, shown
@@ -14531,7 +14542,9 @@ function animate(){
     Math.max(0,Math.min(1,(arc-tour.underLen)/(tour.exitArc-tour.underLen))):0;
    setReveal(tour.reveal,surfF);
    if(exitRing){var rp=exitF>0&&exitF<1?exitF:(arc>=tour.exitArc?1:0);
-    exitRing.material.opacity=rp>0?0.35*(1-rp*0.4):0;
+    // gone once the walk is on its way to the hotel: it stayed up through
+    // the arrival as a big red ellipse in front of the hotel (v221)
+    exitRing.material.opacity=rp>0&&tour.phase!=='arrival'&&tour.phase!=='overview'?0.35*(1-rp*0.4)*(1-smooth01(surfF/0.45)):0;
     var rs=1+rp*0.45;exitRing.scale.set(rs,1,rs);}
    if(pulse){pulse.position.copy(head.pos);pulse.position.y=head.pos.y+0.12;
     pulse.rotation.order='YXZ';
@@ -14575,6 +14588,18 @@ function animate(){
    pos.y=Math.max(0,head.pos.y)+(height||38);
    var look=head.pos.clone();look.y=Math.max(0,head.pos.y)+2;
    return{pos:pos,look:look};}
+  // Above-ground follow camera: rise until the sight line to the arrow
+  // clears the roofs in between, eased so it never pops. At a fixed
+  // 30 m the last street before a hotel often put a neighbour's dark
+  // wall across the whole screen at night (v221 sweep 2026-12-21).
+  function liftObl(c){
+   var L=Math.hypot(c.look.x-c.pos.x,c.look.z-c.pos.z),need=c.pos.y;
+   for(var d=2;d<L*0.85;d+=2){var f=d/L,H=buildingH1(c.pos.x+(c.look.x-c.pos.x)*f,c.pos.z+(c.look.z-c.pos.z)*f);
+    if(H>0){var y=(H+3-c.look.y*f)/(1-f);if(y>need)need=y;}}
+   for(var ra=0;ra<8;ra++){var rr=buildingH(c.pos.x+Math.cos(ra*0.785)*10,c.pos.z+Math.sin(ra*0.785)*10)+4;if(rr>need)need=rr;} // not between two walls
+   need=Math.min(need,c.pos.y+45);
+   tour._oY=tour._oY===undefined?need:tour._oY+(need-tour._oY)*Math.min(1,dt*(need>tour._oY?4:1.5));
+   c.pos.y=Math.max(c.pos.y,tour._oY);return c;}
   // A tall spot landmark (the 144 m TV Tower) is not a hotel facade:
   // the 40 m default put the camera at the foot of the lattice with
   // the tower filling the screen (2026-12-18, Claude item 2). Frame
@@ -14594,9 +14619,29 @@ function animate(){
     tour.entrance[0]+tour.away[0]*th*1.8,th*0.55,
     tour.entrance[1]+tour.away[1]*th*1.8);
    var ad=Math.max(88,Math.min(155,72+hh*0.75));
-   return new THREE.Vector3(
+   if(tour.arrCam)return tour.arrCam.clone();
+   // Pick the side that sees the hotel: straight out from the entrance
+   // first, then turned left/right and higher, keeping the one whose
+   // sight line to the hotel crosses the fewest other roofs. Straight
+   // out alone put a neighbour's dark roof or wall in front of the
+   // hotel at night (dormy, richmond: v221 sweep 2026-12-21).
+   var lk=destLook(),a0=Math.atan2(tour.away[0],tour.away[1]),best=null,
+    hr=Math.max(24,Math.hypot(tour.entrance[0]-tour.dest.pos[0],tour.entrance[1]-tour.dest.pos[1])+10);
+   [0,20,-20,40,-40,60,-60,90,-90,120,-120].forEach(function(off){
+    [0,22].forEach(function(up){
+     var a=a0+off*Math.PI/180,cx=tour.entrance[0]+Math.sin(a)*ad,cz=tour.entrance[1]+Math.cos(a)*ad,cy=hh*1.05+20+up;
+     if(buildingH(cx,cz)>cy-6)return;
+     var L=Math.hypot(lk.x-cx,lk.z-cz),blk=0;
+     [lk.y,Math.min(hh*0.8,lk.y+14)].forEach(function(ly){
+      for(var d=4;d<L;d+=2){var f=d/L,px=cx+(lk.x-cx)*f,pz=cz+(lk.z-cz)*f;
+       if(Math.hypot(px-tour.dest.pos[0],pz-tour.dest.pos[1])<hr)break; // the hotel's own walls
+       if(buildingH1(px,pz)>cy+(ly-cy)*f)blk++;}});
+     var sc=Math.max(0,blk-14)+Math.abs(off)/10+up/15; // a sign or the hotel's own wing may graze the line
+     if(!best||sc<best.sc)best={sc:sc,v:new THREE.Vector3(cx,cy,cz)};});});
+   tour.arrCam=best?best.v:new THREE.Vector3(
     tour.entrance[0]+tour.away[0]*ad,hh*1.05+20,
-    tour.entrance[1]+tour.away[1]*ad);}
+    tour.entrance[1]+tour.away[1]*ad);
+   return tour.arrCam.clone();}
   // Surface/arrival start for a tall spot: pull the oblique camera
   // toward the arrival framing as the arrow reaches the foot, so the
   // tower is never entered and its lower part and the park stay in
@@ -14851,7 +14896,7 @@ function animate(){
     if(bigExitLabel)bigExitLabel.fade=0.95;
     tour.fov=52;if(pulse)pulse.visible=true;
     corridorTarget=0.15*(1-smooth01((surfArc-tour.exitArc)/20));
-    camOverride=obliqueCam(surfArc,52,30);
+    camOverride=liftObl(obliqueCam(surfArc,52,30));
     if(tour.exitArc-tour.underLen<1)tourFadeOp=1-smooth01(wf/0.6);
     else if(!UGR){ // follow the arrow up and out of the stairway, then rise
      var su=surfArc-tour.exitArc,sbd=Math.max(1.5,8-su),sw=behindArrowCam(surfArc,sbd);
@@ -14871,8 +14916,8 @@ function animate(){
     if(destLabel&&hf>0.25){destLabel.hidden=false;
      destLabel.el.style.opacity=String(smooth01((hf-0.25)/0.5));}
     tour.fov=46;
-    var arrStart=tallFrame(obliqueCam(tour.total,52,30),0.6),arrEnd=arrivalCamPos();
-    var arrPos=arrStart.pos.clone().lerp(arrEnd,he);
+    var arrStart=tallFrame(liftObl(obliqueCam(tour.total,52,30)),0.6),arrEnd=arrivalCamPos();
+    var arrPos=riseFirstLerp(arrStart.pos,arrEnd,he);
     var doorLook=destLook();
     camOverride={pos:arrPos,
      look:arrStart.look.clone().lerp(doorLook,he)};
