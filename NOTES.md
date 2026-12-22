@@ -100,6 +100,11 @@
 ---
 ここから下が記録（新しいものが上）
 
+## 2026-12-22 スリフトマップ 川沿合体店カードに写真22枚（Muse、アニキ撮影・指示）
+- HARD OFF札幌川沿店（n:44）はBOOKOFF PLUS札幌川沿店との合体店。カード名・タグ・説明を合体店に直した（正面入口右ブックオフ／左ハードオフ）。出典：https://www.bookoff.co.jp/shop/shop20230.html ／ https://hardoff-kaitori.com/archives/4332
+- アニキ撮影22枚（正面夜景をメイン、看板塔＋店内20枚）をカードのギャラリーに置いた。webp軽量化（合計約1.4MB）、GitHub pushがUTF-8テキスト専用のため dist/assets/stores/kawazoe/NN.webp.b64 として置き、カードが近づいた時／ギャラリーを開いた時だけfetchして表示する遅延読み込み。全言語版（ja/zh/en/ko）＋places.json。
+- 店舗データに photos:"kawazoe", photoCount:22 を足すと他店にも同じ形で置ける。
+
 ## 2026-12-21 underground v224 雪の粒（Claude）
 - Museのv223（すすきの交差点の大型ビジョン4面）を確認：変わったのはビジョンの絵だけ、v221・v222の直しは残っている、check_all合格、公開成功、本番で昼夜を撮って確認。
 - 降る雪（snowPts・夜のfxSnow）を丸いぼかしの粒にして、画面上の大きさを最大5pxに（snowFlakeMat）。四角い点のままだと、カメラの近くを通る粒が道路の上に浮く大きな白い四角に見えていた（すすきの交差点の夜の本番画像）。

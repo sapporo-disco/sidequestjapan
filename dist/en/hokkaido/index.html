@@ -272,6 +272,12 @@
       .status.closed{color:var(--ink2)}
       .status.unknown{color:var(--ink2);font-weight:700}
       .note{font-size:13.5px;color:var(--ink2);margin:8px 0 0}
+
+      .store-photos{margin:10px 0 0}
+      .store-photos img{display:block;width:100%;height:auto;border-radius:10px;background:#111;aspect-ratio:4/3;object-fit:cover}
+      .sp-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:6px}
+      .sp-grid[hidden]{display:none}
+      .sp-toggle{margin-top:8px}
       .warn{font-size:13px;font-weight:700;color:var(--red-ink);margin:8px 0 0}
       .inv-note{font-size:12.5px;color:var(--ink2);margin:6px 0 0}
       .addr{
@@ -679,10 +685,10 @@
        addr:"北海道札幌市東区伏古二条3丁目3番15号", addrEn:"3-15, Fushiko 2-jo 3-chome, Higashi-ku, Sapporo", tel:"011-780-2361", hours:"10:00–20:00", park:"Parking: 33 spaces",
        lat:43.0839861, lng:141.3903731,
        note:"A standalone HARD OFF. Retro games, film cameras, audio and instruments. Right near the OFF HOUSE Fushiko store."},
-      {n:44, nm:[["HARD OFF","201225"]], name:"札幌川沿店", nameEn:"Sapporo Kawazoi", brand:"HARD OFF", chain:"hardoff", chainLabel:"HARD OFF", city:"札幌市", region:"metro", ward:"南区", cats:[], typeLabel:"Games, Appliances & Instruments",
+      {n:44, nm:[["HARD OFF","201225"]], name:"札幌川沿店", nameEn:"Sapporo Kawazoi", brand:"HARD OFF／BOOKOFF PLUS", chain:"hardoff", chainLabel:"HARD OFF", city:"札幌市", region:"metro", ward:"南区", cats:[], subTag:"With BOOKOFF PLUS", photos:"kawazoe", photoCount:22, typeLabel:"Games, Appliances & Instruments",
        addr:"北海道札幌市南区川沿一条1丁目3番70号", addrEn:"3-70, Kawazoi 1-jo 1-chome, Minami-ku, Sapporo", tel:"011-578-5225", hours:"10:00–20:00", park:"Parking: 100 spaces",
        lat:43.0008103, lng:141.3362542,
-       note:"The Kawazoi HARD OFF in Minami Ward. Games, cameras, audio and appliances. Not far from the 2nd STREET Kawazoi store."},
+       note:"A combined HARD OFF and BOOKOFF PLUS in one building: BOOKOFF on the right of the front entrance (books, clothes, sports gear, hobby goods, trading cards, brand items, CDs, plastic models, figures), HARD OFF on the left (games, cameras, audio, appliances, instruments). Inside are also boxes of junk cameras and lenses, retro game consoles and cartridges, records, speakers, guitars and a full range of ski gear. Not far from the 2nd STREET Kawazoi store. Photos taken on the night of 22 December 2026."},
       {n:45, nm:[["HOBBY OFF","208144"]], name:"イオン札幌元町店", nameEn:"AEON Sapporo Motomachi", brand:"HOBBY OFF", chain:"hardoff", chainLabel:"HARD OFF", city:"札幌市", region:"metro", ward:"東区", cats:[], typeLabel:"Models & Toys",
        addr:"北海道札幌市東区北三十一条東15丁目1番1号 イオン札幌元町店3階", addrEn:"1-1, Kita 31-jo Higashi 15-chome, Higashi-ku, Sapporo, AEON Sapporo Motomachi 3F", tel:"011-374-6390", hours:"10:00–21:00", park:null,
        lat:43.1018278, lng:141.3679903,
@@ -1117,6 +1123,48 @@
       return '<div class="actions">' + links + '</div>' +
              ((s.sid || s.nm || s.bb) ? '<p class="inv-note">Online stock may already have sold in store — check before you go.</p>' : '');
     }
+
+    function photosHtml(s){
+      if(!s.photos) return "";
+      var h = '<div class="store-photos"><img class="sp-img" data-b64="/assets/stores/' + s.photos + '/01.webp.b64" alt="' + esc(s.brand) + ' ' + esc(s.name) + '">';
+      h += '<div class="sp-grid" hidden>';
+      for(var i=2;i<=s.photoCount;i++){
+        var nn = (i<10?"0":"") + i;
+        h += '<img class="sp-img" data-b64="/assets/stores/' + s.photos + '/' + nn + '.webp.b64" alt="' + esc(s.brand) + ' ' + esc(s.name) + ' ' + i + '" loading="lazy">';
+      }
+      h += '</div><button class="btn sp-toggle" type="button" data-open="See 22 photos of the store" data-close="Hide photos">See 22 photos of the store</button></div>';
+      return h;
+    }
+    function loadB64Img(img){
+      if(!img || img.dataset.loaded) return;
+      img.dataset.loaded = "1";
+      fetch(img.dataset.b64).then(function(r){ return r.text(); }).then(function(t){
+        var bin = atob(t.trim()), bytes = new Uint8Array(bin.length);
+        for(var i=0;i<bin.length;i++) bytes[i] = bin.charCodeAt(i);
+        img.src = URL.createObjectURL(new Blob([bytes], {type:"image/webp"}));
+      }).catch(function(){ img.style.display = "none"; });
+    }
+    if("IntersectionObserver" in window){
+      var spObs = window.__spObs = new IntersectionObserver(function(es){
+        es.forEach(function(e){ if(e.isIntersecting){ loadB64Img(e.target); spObs.unobserve(e.target); } });
+      }, {rootMargin:"400px"});
+      document.addEventListener("DOMContentLoaded", function(){
+        document.querySelectorAll(".sp-img").forEach(function(img){ spObs.observe(img); });
+      });
+      setTimeout(function(){
+        document.querySelectorAll(".sp-img").forEach(function(img){ spObs.observe(img); });
+      }, 0);
+    }
+    document.addEventListener("click", function(ev){
+      var b = ev.target.closest ? ev.target.closest(".sp-toggle") : null;
+      if(!b) return;
+      ev.stopPropagation(); ev.preventDefault();
+      var grid = b.parentNode.querySelector(".sp-grid");
+      var open = grid.hidden;
+      grid.hidden = !open;
+      b.textContent = open ? b.dataset.close : b.dataset.open;
+      if(open) grid.querySelectorAll(".sp-img").forEach(loadB64Img);
+    }, true);
     function cardInner(s){
       var h = '<div class="card-top">' +
         '<div class="num num--' + s.chain + '">' + s.n + '</div>' +
@@ -1125,7 +1173,7 @@
           '<div class="tags">' + tagsHtml(s) + distHtml(s) + '</div>' +
           iconsHtml(s) +
         '</div>' + statusHtml(s) + '</div>' +
-        '<p class="note descx">' + esc(s.note) + '</p>';
+        '<p class="note descx">' + esc(s.note) + '</p>' + photosHtml(s);
       if(s.parkNone) h += '<p class="warn">No parking — please use a nearby paid car park.</p>';
       h += '<a class="addr" href="' + gmapsUrl(s) + '" target="_blank" rel="noopener"><svg class="pin-ic" width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>' + esc(dispAddr(s)) + '</a>' +
         '<div class="meta">' + metaHtml(s) + '</div>' + invHtml(s);
@@ -1134,7 +1182,7 @@
     function panelInner(s){
       return '<h2>' + s.n + '. ' + esc(dispName(s)) + '</h2>' +
         '<div class="tags">' + tagsHtml(s) + '</div>' + iconsHtml(s) +
-        '<p class="note descx">' + esc(s.note) + '</p>' +
+        '<p class="note descx">' + esc(s.note) + '</p>' + photosHtml(s) +
         (s.parkNone ? '<p class="warn">No parking — please use a nearby paid car park.</p>' : '') +
         '<a class="addr" href="' + gmapsUrl(s) + '" target="_blank" rel="noopener">' + esc(dispAddr(s)) + '</a>' +
         '<div class="meta">' + metaHtml(s) + '</div>' +
@@ -1342,6 +1390,7 @@
       var swipeMode = window.matchMedia("(max-width: 700px)").matches;
       if(!swipeMode || opts.panel || fromMap){
         panel.innerHTML = panelInner(s);
+        panel.querySelectorAll(".sp-img").forEach(function(img){ if(window.__spObs) window.__spObs.observe(img); else loadB64Img(img); });
         var jump = document.getElementById("panelJump");
         if(jump) jump.addEventListener("click", function(){
           if(card) sqjRowScroll(card);

@@ -260,6 +260,12 @@
       .status.closed{color:var(--ink2)}
       .status.unknown{color:var(--ink2);font-weight:700}
       .note{font-size:13.5px;color:var(--ink2);margin:8px 0 0}
+
+      .store-photos{margin:10px 0 0}
+      .store-photos img{display:block;width:100%;height:auto;border-radius:10px;background:#111;aspect-ratio:4/3;object-fit:cover}
+      .sp-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:6px}
+      .sp-grid[hidden]{display:none}
+      .sp-toggle{margin-top:8px}
       .warn{font-size:13px;font-weight:700;color:var(--red-ink);margin:8px 0 0}
       .inv-note{font-size:12.5px;color:var(--ink2);margin:6px 0 0}
       .addr{
@@ -678,10 +684,10 @@
        addr:"北海道札幌市東区伏古二条3丁目3番15号", tel:"011-780-2361", hours:"10:00–20:00", park:"停車場 33 台",
        lat:43.0839861, lng:141.3903731,
        note:"HARD OFF 單獨店。復古遊戲、底片相機、音響和樂器。就在 OFF HOUSE 伏古店附近。"},
-      {n:44, nm:[["HARD OFF","201225"]], name:"札幌川沿店", brand:"HARD OFF", chain:"hardoff", chainLabel:"HARD OFF", city:"札幌市", region:"metro", ward:"南区", cats:[], typeLabel:"遊戲・家電・樂器",
+      {n:44, nm:[["HARD OFF","201225"]], name:"札幌川沿店", brand:"HARD OFF／BOOKOFF PLUS", chain:"hardoff", chainLabel:"HARD OFF", city:"札幌市", region:"metro", ward:"南区", cats:[], subTag:"BOOKOFF PLUS 合體", photos:"kawazoe", photoCount:22, typeLabel:"遊戲・家電・樂器",
        addr:"北海道札幌市南区川沿一条1丁目3番70号", tel:"011-578-5225", hours:"10:00–20:00", park:"停車場 100 台",
        lat:43.0008103, lng:141.3362542,
-       note:"南區的 HARD OFF。遊戲、相機、音響、家電都有。離 2nd STREET 川沿店不遠。"},
+       note:"HARD OFF 和 BOOKOFF PLUS 的合體店。同一個建築，正面入口右邊是 BOOKOFF（書、衣服、運動用品、模型玩具、卡牌、品牌品、CD、塑膠模型、公仔），左邊是 HARD OFF（遊戲、相機、音響、家電、樂器）。店裡還有垃圾相機和鏡頭的箱子、復古遊戲主機和卡帶、黑膠唱片、喇叭、吉他、滑雪用品全套。離 2nd STREET 川沿店不遠。照片是 2026 年 12 月 22 日晚上拍的。"},
       {n:45, nm:[["HOBBY OFF","208144"]], name:"イオン札幌元町店", brand:"HOBBY OFF", chain:"hardoff", chainLabel:"HARD OFF", city:"札幌市", region:"metro", ward:"東区", cats:[], typeLabel:"模型・玩具專門",
        addr:"北海道札幌市東区北三十一条東15丁目1番1号 イオン札幌元町店3階", tel:"011-374-6390", hours:"10:00–21:00", park:null,
        lat:43.1018278, lng:141.3679903,
@@ -1114,6 +1120,48 @@
       return '<div class="actions">' + links + '</div>' +
              ((s.sid || s.nm || s.bb) ? '<p class="inv-note">온라인 재고는 매장에서 이미 팔렸을 수 있으니 출발 전에 확인하세요</p>' : '');
     }
+
+    function photosHtml(s){
+      if(!s.photos) return "";
+      var h = '<div class="store-photos"><img class="sp-img" data-b64="/assets/stores/' + s.photos + '/01.webp.b64" alt="' + esc(s.brand) + ' ' + esc(s.name) + '">';
+      h += '<div class="sp-grid" hidden>';
+      for(var i=2;i<=s.photoCount;i++){
+        var nn = (i<10?"0":"") + i;
+        h += '<img class="sp-img" data-b64="/assets/stores/' + s.photos + '/' + nn + '.webp.b64" alt="' + esc(s.brand) + ' ' + esc(s.name) + ' ' + i + '" loading="lazy">';
+      }
+      h += '</div><button class="btn sp-toggle" type="button" data-open="매장 사진 22장 보기" data-close="사진 닫기">매장 사진 22장 보기</button></div>';
+      return h;
+    }
+    function loadB64Img(img){
+      if(!img || img.dataset.loaded) return;
+      img.dataset.loaded = "1";
+      fetch(img.dataset.b64).then(function(r){ return r.text(); }).then(function(t){
+        var bin = atob(t.trim()), bytes = new Uint8Array(bin.length);
+        for(var i=0;i<bin.length;i++) bytes[i] = bin.charCodeAt(i);
+        img.src = URL.createObjectURL(new Blob([bytes], {type:"image/webp"}));
+      }).catch(function(){ img.style.display = "none"; });
+    }
+    if("IntersectionObserver" in window){
+      var spObs = window.__spObs = new IntersectionObserver(function(es){
+        es.forEach(function(e){ if(e.isIntersecting){ loadB64Img(e.target); spObs.unobserve(e.target); } });
+      }, {rootMargin:"400px"});
+      document.addEventListener("DOMContentLoaded", function(){
+        document.querySelectorAll(".sp-img").forEach(function(img){ spObs.observe(img); });
+      });
+      setTimeout(function(){
+        document.querySelectorAll(".sp-img").forEach(function(img){ spObs.observe(img); });
+      }, 0);
+    }
+    document.addEventListener("click", function(ev){
+      var b = ev.target.closest ? ev.target.closest(".sp-toggle") : null;
+      if(!b) return;
+      ev.stopPropagation(); ev.preventDefault();
+      var grid = b.parentNode.querySelector(".sp-grid");
+      var open = grid.hidden;
+      grid.hidden = !open;
+      b.textContent = open ? b.dataset.close : b.dataset.open;
+      if(open) grid.querySelectorAll(".sp-img").forEach(loadB64Img);
+    }, true);
     function cardInner(s){
       var h = '<div class="card-top">' +
         '<div class="num num--' + s.chain + '">' + s.n + '</div>' +
@@ -1122,7 +1170,7 @@
           '<div class="tags">' + tagsHtml(s) + distHtml(s) + '</div>' +
           iconsHtml(s) +
         '</div>' + statusHtml(s) + '</div>' +
-        '<p class="note descx">' + esc(s.note) + '</p>';
+        '<p class="note descx">' + esc(s.note) + '</p>' + photosHtml(s);
       if(s.parkNone) h += '<p class="warn">주차장이 없습니다. 근처 유료 주차장을 이용해 주세요.</p>';
       h += '<a class="addr" href="' + gmapsUrl(s) + '" target="_blank" rel="noopener"><svg class="pin-ic" width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>' + esc(s.addr) + '</a>' +
         '<div class="meta">' + metaHtml(s) + '</div>' + invHtml(s);
@@ -1131,7 +1179,7 @@
     function panelInner(s){
       return '<h2>' + s.n + '. ' + esc(s.brand) + ' ' + esc(s.name) + '</h2>' +
         '<div class="tags">' + tagsHtml(s) + '</div>' + iconsHtml(s) +
-        '<p class="note descx">' + esc(s.note) + '</p>' +
+        '<p class="note descx">' + esc(s.note) + '</p>' + photosHtml(s) +
         (s.parkNone ? '<p class="warn">주차장이 없습니다. 근처 유료 주차장을 이용해 주세요.</p>' : '') +
         '<a class="addr" href="' + gmapsUrl(s) + '" target="_blank" rel="noopener">' + esc(s.addr) + '</a>' +
         '<div class="meta">' + metaHtml(s) + '</div>' +
@@ -1339,6 +1387,7 @@
       var swipeMode = window.matchMedia("(max-width: 700px)").matches;
       if(!swipeMode || opts.panel || fromMap){
         panel.innerHTML = panelInner(s);
+        panel.querySelectorAll(".sp-img").forEach(function(img){ if(window.__spObs) window.__spObs.observe(img); else loadB64Img(img); });
         var jump = document.getElementById("panelJump");
         if(jump) jump.addEventListener("click", function(){
           if(card) sqjRowScroll(card);
