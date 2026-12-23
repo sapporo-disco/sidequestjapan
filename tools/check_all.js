@@ -9,6 +9,7 @@
 // check_tour_screen (trial page: the real camera, frame by frame, never sees the
 // arrow through anything drawn on screen; run again with LIVE=1 for the live page),
 // check_ug_plan (position picker plan.json still matches underground.js),
+// check_plateau_ug (2026-12-23: passage walls stay inside the PLATEAU underground mall outline; --selftest: the old drift is caught),
 // check_exit_list (every exit a hotel names, or the concourse draws, is routable).
 // check_world (nothing NEW against PLATEAU/OSM: on roads, signs off buildings, river off the water, buildings over road edges /
 //   off real footprints / turned off their street / above the real roof, parks across roads, yards over buildings;
@@ -23,7 +24,7 @@
 const cp=require('child_process'),path=require('path');
 const NOSCREEN=process.argv.includes('--no-screen');
 let bad=0;
-for(const t of ['check_ground','check_underground','check_overlap','check_attach','test_attach_helpers','check_tour_walls','check_tour_gates','check_tour_screen','check_tour_screen LIVE','check_ceiling LIVE','check_ug_plan','check_exit_list','check_world','check_camera','check_world --selftest','check_underground --selftest','world_regress']){
+for(const t of ['check_ground','check_underground','check_overlap','check_attach','test_attach_helpers','check_tour_walls','check_tour_gates','check_tour_screen','check_tour_screen LIVE','check_ceiling LIVE','check_ug_plan','check_plateau_ug','check_plateau_ug --selftest','check_exit_list','check_world','check_camera','check_world --selftest','check_underground --selftest','world_regress']){
  const [name,arg]=t.split(' '),live=arg==='LIVE';
  if(NOSCREEN&&(name==='check_tour_screen'||name==='check_ceiling')){console.log('== '+t+' (skipped: --no-screen)');continue;}
  console.log('== '+t);
