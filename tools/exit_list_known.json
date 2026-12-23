@@ -2,10 +2,6 @@
  "about": "Exits named by hotels or drawn in the concourse but not in EXITS (found 2026-12-16 after Sapporo exit 10). Only shrinks: register the exit, then take its line off. SP3: regionia (Kita-2 Nishi-2) names Sapporo exit 3, which the official map puts at Kita-4 Nishi-4; left until checked.",
  "gaps": [
   {
-   "code": "O1",
-   "who": "kokoOdori"
-  },
-  {
    "code": "O34",
    "who": "tokyuStaySapporo"
   },
@@ -22,32 +18,8 @@
    "who": "regionia"
   },
   {
-   "code": "O1",
-   "who": "nakatono"
-  },
-  {
    "code": "SP16",
    "who": "granbellBy"
-  },
-  {
-   "code": "O1",
-   "who": "yuen"
-  },
-  {
-   "code": "O1",
-   "who": "viewOdori"
-  },
-  {
-   "code": "O1",
-   "who": "apaOdoriSouth"
-  },
-  {
-   "code": "O1",
-   "who": "bougainvillea"
-  },
-  {
-   "code": "O1",
-   "who": "tmarkOdori"
   },
   {
    "code": "SP3",

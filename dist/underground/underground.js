@@ -694,6 +694,19 @@ N.bcW=[540,-143.5];N.bcSta=[850,-143.5];N.bcE=[1210,-143.5];
 // to Sapporo Sosei Square, City Hall and Hokkaido Economic Center).
 // Local frame measured against city2.json building centres (Sosei Square
 // world 254,-438 -> local 391,-398); junction on Aurora Town at Nishi-2.
+// Odori west concourse (Odori station west gate, exits 1-4). PLATEAU 2020
+// underground mall model: it leaves the Pole Town line about 40 m south of
+// the Odori line, runs west under the south edge of Odori Park and ends at
+// x=-115 (Nishi-5, between the Nishi-4/5 street x=-30 and Nishi-5/6 x=-160
+// on the road data). Exit 1 = Showa Bldg, Minami-1 Nishi-5 (south side);
+// exit 2 = Odori Park 5-chome, sign "Kita-1 Nishi-5" (north side)
+// (city.sapporo.jp s380/19601, hokkaido.press Odori exits, Muse 2026-12-24).
+// The exact stair spots are not on any readable official map: both are put
+// at the west end of the PLATEAU passage. Before v226 the arm ran 40 m
+// north, through the middle of the park, and ended in Nishi-6.
+// odoriWj also joins Pole Town (nan1-odoriWj), so a walk from Susukino turns
+// west there instead of going up to Odori and back.
+N.odoriWj=[100,-135];N.odoriW=[-112,-130.5];
 N.nishi2=[345,-285];N.soseiSq=[391,-398];
 // PLATEAU Sapporo underground mall outline (2020 LOD4, GroundSurface of the
 // whole mall, local frame; tools/plateau_ug/README.md). Covers Chi-ka-ho from
@@ -717,7 +730,7 @@ function ugPlatClamp(pts,halfW){return halfW.map(function(w,i){
  var p=pts[i];if(!ugPlatIn(p[0],p[1]))return w;
  var a=pts[Math.max(0,i-1)],b=pts[Math.min(pts.length-1,i+1)],dx=b[0]-a[0],dz=b[1]-a[1],l=Math.hypot(dx,dz)||1;
  var nx=-dz/l,nz=dx/l,lim=Math.min(ugPlatRay(p[0],p[1],nx,nz),ugPlatRay(p[0],p[1],-nx,-nz))-0.3;
- return lim>1e8?w:Math.min(w,Math.max(lim,3.2));});}
+ return lim>1e8?w:Math.min(w,Math.max(lim,1.5));});} // the west passage to Odori exit 1 is only ~3.3 m wide (PLATEAU)
 // Exit spur inside the PLATEAU outline (Chi-ka-ho, Odori, Pole Town,
 // Susukino): walk the passage to the exit's cross line, then turn to the
 // stairs (PLATEAU: the stairs leave the passage sideways), never a diagonal
@@ -731,7 +744,7 @@ function ugSideSpur(pts,segKey,ex){
  return dm;}
 
 var EDGES=[['jr','apia'],['apia','sapporoSta'],['sapporoSta','k3'],['k3','k2'],['k2','k1'],
- ['k1','odori'],['odori','odoriW'],['odori','aurora3'],['aurora3','aurora2'],['aurora2','aurora1'],
+ ['k1','odori'],['odori','odoriWj'],['odoriWj','odoriW'],['nan1','odoriWj'],['odori','aurora3'],['aurora3','aurora2'],['aurora2','aurora1'],
  ['odori','nan1'],['nan1','nan2'],['nan2','tanuki'],['tanuki','nan3'],['nan3','susukino'],
  ['sapporoSta','p13'],['p13','toho'],['toho','toho22'],
  ['aurora1','bcW'],['bcW','bcSta'],['bcSta','bcE'],
@@ -786,7 +799,7 @@ function bindSapporoExits(){DESTS.forEach(function(d){
  d.node=cand[0][3];d._spExit=[cand[0][0],cand[0][1]];});}
 var SEG_NAME={ // segment label key by edge
  'jr-apia':'apia','apia-sapporoSta':'sapporoConc','sapporoSta-k3':'chikaho','k3-k2':'chikaho',
- 'k2-k1':'chikaho','k1-odori':'chikaho','odori-odoriW':'odoriSta','odori-aurora3':'aurora',
+ 'k2-k1':'chikaho','k1-odori':'chikaho','odori-odoriWj':'odoriSta','odoriWj-odoriW':'odoriSta','nan1-odoriWj':'pole','odori-aurora3':'aurora',
  'aurora3-aurora2':'aurora','aurora2-aurora1':'aurora','odori-nan1':'pole','nan1-nan2':'pole',
  'nan2-tanuki':'pole','tanuki-nan3':'pole','nan3-susukino':'pole',
  'sapporoSta-p13':'tohoConc','p13-toho':'tohoConc','toho-toho22':'tohoConc',
@@ -834,10 +847,10 @@ var EXITS=[
  [138,-500,'C1','k3'],[62,-478,'C2','k3'],[138,-370,'C3','k2'],[62,-348,'C4','k2'],
  [138,-262,'C5','k1'],[138,-240,'C7','k1'],[62,-240,'C8','k1'],[138,-218,'C9','k1'],[62,-196,'C11','k1'],
  [138,-140,'C13','odori'],[62,-128,'C14','odori'],
- [-170,-45,'O2','odoriW'],[86,-171,'O5','odori'], // 5: Odori Park 4-chome, NW stairs past the station office
+ [86,-171,'O5','odori'], // 5: Odori Park 4-chome, NW stairs past the station office
  [210,-88,'park3','aurora3'],[300,-104,'park2','aurora2'],
  [138,65,'parco','nan1'],[62,88,'plaza4','nan1'],[62,205,'tanuki4','tanuki'],
- [138,285,'moyuk','nan3'],[142,340,'S1','susukino'],[142,388,'S3','susukino'],[66,388,'S4','susukino'],[104,402,'S5','susukino'],
+ [138,186.2,'moyuk','tanuki'] /* moyuk SAPPORO, Minami-2 Nishi-3-20 (block north of Tanukikoji, east side), Pole Town B2 direct (moyuk.jp official PDF); was drawn a block south */,[142,340,'S1','susukino'],[142,388,'S3','susukino'],[66,388,'S4','susukino'],[104,402,'S5','susukino'],
  [250,-640,'SP22','sapporoSta'],[250,-600,'SP21','sapporoSta'],[195,-560,'SP24','sapporoSta'],
  [180,-520,'SP13','k3'],[62,-170,'C12','odori'],[62,-262,'C6','k1'],
  [170,40,'O36','nan1'],[185,205,'tanuki3','tanuki'],[66,340,'S2','susukino'],[300,-112,'O30','aurora2']
@@ -859,7 +872,11 @@ EXITS=EXITS.filter(function(ex){return !/^SP/.test(ex[2]);}).concat([
  // south side = Minami 1 Higashi (local x = 100 + metres east of Ekimae-dori)
  [570,-133.5,'BC1','bcW'],[620,-153.5,'BC2','bcW'],[690,-133.5,'BC3','bcW'],[800,-133.5,'BC4','bcSta'],
  [740,-153.5,'BC5','bcSta'],[880,-133.5,'BC6','bcSta'],[940,-133.5,'BC7','bcSta'],[1000,-153.5,'BC8','bcSta'],
- [1100,-133.5,'BC9','bcE'],[1210,-153.5,'BC10','bcE']]);
+ [1100,-133.5,'BC9','bcE'],[1210,-153.5,'BC10','bcE'],
+ // Odori west gate exits at the west end of the concourse (see N.odoriW):
+ // 1 into the Showa Bldg on the south side, 2 up into Odori Park 5-chome
+ // on its north side (local frame, after the remap)
+ [-112,-121,'O1','odoriW'],[-112,-205,'O2','odoriW']]);
 var CHIKAHO_EXITS=[
  {n:1,y:590,side:1,ja:'大同生命ビル miredo',zh:'大同生命大樓 miredo'},
  {n:2,y:690,side:-1,ja:'北3条広場・道庁',zh:'北3條廣場・道廳'},
@@ -12818,8 +12835,8 @@ function buildCorridor(dense,segTags){
   // where PLATEAU knows the mall (its outline holds the last metres of the
   // walk), the passage does not run on past the exit into solid ground:
   // extend only while still inside the real outline
-  var cov=false;if(!UGR)for(var c=pts.length-1,cl=0;c>=0&&cl<=50;c--){if(ugPlatIn(pts[c][0],pts[c][1])){cov=true;break;}
-   if(c>0)cl+=Math.hypot(pts[c][0]-pts[c-1][0],pts[c][1]-pts[c-1][1]);} // last 50 m of the walk
+  var cov=false;if(!UGR)for(var c=pts.length-1,cl=0;c>=0&&cl<=90;c--){if(ugPlatIn(pts[c][0],pts[c][1])){cov=true;break;}
+   if(c>0)cl+=Math.hypot(pts[c][0]-pts[c-1][0],pts[c][1]-pts[c-1][1]);} // last 90 m of the walk (exit spurs run up to ~75 m)
   for(var e=1;e<=6;e++){var q=[b[0]+dx/ln*11*e,b[1]+dz/ln*11*e];
    if(cov&&!ugPlatIn(q[0],q[1]))break;
    pts.push(q);tags.push(tags[tags.length-1]);}})();

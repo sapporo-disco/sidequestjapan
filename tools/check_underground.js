@@ -14,7 +14,7 @@ function near(p){let m=1e9;roads.forEach(r=>{for(let i=1;i<r.p.length;i++)
  m=Math.min(m,Math.max(0,dseg(p[0],p[1],r.p[i-1],r.p[i])-(r.w||8)/2));});return m;}
 // exits that are meant to be off the road: inside Odori Park, or a direct
 // connection into a building basement
-const OFFROAD={O5:'Odori Park 4-chome',plaza4:'4PLA (building connection)',O36:'building side, unverified'};
+const OFFROAD={O5:'Odori Park 4-chome',plaza4:'4PLA (building connection)',moyuk:'moyuk SAPPORO B2 (building connection, moyuk.jp official PDF)',O36:'building side, unverified'};
 let bad=0;ctx.EXITS.forEach(ex=>{const w=ctx.ugW(ex),d=near(w);if(d>12&&!OFFROAD[ex[2]])bad++;
  console.log(ex[2].padEnd(12),w.map(v=>v.toFixed(0)).join(','),'road '+d.toFixed(1)+'m'+(d>12?(OFFROAD[ex[2]]?'  (ok: '+OFFROAD[ex[2]]+')':'  <-- far'):''));});
 console.log(bad?bad+' exits far from a road':'ALL EXITS within 12m of a road edge');

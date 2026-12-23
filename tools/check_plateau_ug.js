@@ -27,7 +27,7 @@ function dEdge(x,z){let m=1e9;for(const r of rings)for(let i=0,j=r.length-1;i<r.
  m=Math.min(m,Math.hypot(x-a[0]-t*dx,z-a[1]-t*dz));}return m;}
 const DEFAULT=('odori:apa odori:tvtower sapporo:odoripark odori:busTerminal odori:soseiSquare odori:kokoSusukino '+
  'odori:intercontinental sapporo:tokurei susukino:nikko susukino:odoripark sapporo:grandMercure odori:tanukikoji '+
- 'sapporo:apa odori:rb sapporo:richmond susukino:tvtower').split(' ');
+ 'sapporo:apa odori:rb sapporo:richmond susukino:tvtower odori:resol odori:kokoOdori odori:viewOdori').split(' ');
 (async()=>{
  if(process.argv.includes('--selftest')){
   const tmp=path.join(require('os').tmpdir(),'ug_v224_selftest.js');
