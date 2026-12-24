@@ -741,10 +741,10 @@
        addr:"北海道千歳市あずさ6丁目2番2号", addrEn:"2-2, Azusa 6-chome, Chitose", tel:"0123-21-8849", tel2:"0123-21-8848", hours:"10:00–20:00", park:"Parking: 228 spaces",
        lat:42.8473739, lng:141.6491825,
        note:"A combo store with HARD OFF, parking for 228 cars."},
-      {n:58, name:"千歳信濃店", nameEn:"Chitose Shinano", brand:"BIGBAN", chain:"bigban", bb:[["","1013"]], chainLabel:"BIGBAN", city:"千歳市", region:"metro", cats:["clothes","home"], typeLabel:"General Thrift",
+      {n:58, name:"千歳信濃店", nameEn:"Chitose Shinano", brand:"BIGBAN", chain:"bigban", bb:[["","1013"]], chainLabel:"BIGBAN", city:"千歳市", region:"metro", cats:["clothes","home"], subTag:"Tool Hall inside", photos:"chitose-bigban", photoCount:7, typeLabel:"General Thrift",
        addr:"北海道千歳市信濃3丁目5-1", addrEn:"5-1, Shinano 3-chome, Chitose", tel:"0123-40-3196", hours:"10:00–20:00（收購至 19:00）", park:"Parking: 52 spaces",
        lat:42.8377575, lng:141.6366842,
-       note:"A general store with a Tool Hall section inside (per the official store list)."},
+       note:"A general recycle store with a Tool Hall inside (its entrance is on the right of the front). The sign lists gold, platinum and brand goods, tools and electrical materials, games and trading cards, figures and plastic models. Inside are menswear and Fighters goods, glass cases of watches and a liquor corner, sneakers, and retro goods and antiques (ceramic jars, a carved wooden bear, kokeshi dolls, an iron tea kettle and more). Photos taken on the night of 24 December 2026."},
       {n:59, nm:[["OFF HOUSE","203142"],["HARD OFF","201260"]], name:"岩見沢店", nameEn:"Iwamizawa", brand:"OFF HOUSE／HARD OFF", chain:"offhouse", chainLabel:"OFF HOUSE", city:"岩見沢市", region:"sorachi", cats:["home"], typeLabel:"Home & Living",
        addr:"北海道岩見沢市大和四条6丁目2-4", addrEn:"2-4, Yamato 4-jo 6-chome, Iwamizawa", tel:"0126-31-6877", tel2:"0126-31-6876", hours:"10:00–20:00", park:"Parking: 110 spaces",
        lat:43.1872189, lng:141.7435897,
@@ -1132,7 +1132,8 @@
         var nn = (i<10?"0":"") + i;
         h += '<img class="sp-img" data-b64="/assets/stores/' + s.photos + '/' + nn + '.webp.b64" alt="' + esc(s.brand) + ' ' + esc(s.name) + ' ' + i + '" loading="lazy">';
       }
-      h += '</div><button class="btn sp-toggle" type="button" data-open="See 22 photos of the store" data-close="Hide photos">See 22 photos of the store</button></div>';
+      var openLabel = "See 22 photos of the store".replace("22", s.photoCount);
+      h += '</div><button class="btn sp-toggle" type="button" data-open="' + openLabel + '" data-close="Hide photos">' + openLabel + '</button></div>';
       return h;
     }
     function loadB64Img(img){
