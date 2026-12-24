@@ -13806,7 +13806,9 @@ function updateLabels(){
   var dCam=camera.position.distanceTo(new THREE.Vector3(l.x,l.y,l.z));
   // exits far from the view centre drop out first when zoomed in
   if(isExit&&orbit.dist<500&&dCam>orbit.dist*2.6){l.el.style.display='none';return;}
-  var pri=isDest?-1:(isBig?0:(isFind?0.4:(isTower?0.6:(isStation?1:(isFac?2:(isExit?3:4))))));
+  // live-camera pins sit below station names unless their list is open
+  var isCam=cls.indexOf('campin')>=0;
+  var pri=isDest?-1:(isBig?0:(isCam&&!window.__camOpen?1.5:(isFind?0.4:(isTower?0.6:(isStation?1:(isFac?2:(isExit?3:4)))))));
   var fs=isBig?14:(isDest||isFind?13:(isStation?parseFloat(l.el.style.fontSize)||15:(isArea?14:(isFac?12:11))));
   var w=Math.max(labelTextW(l.el.textContent,fs)+(isExit?16:22),l.ow||0),h=Math.max(fs*1.4+8,l.oh||0);
   var stem0=isFac||isDest||isStation||isFind;
@@ -13818,7 +13820,7 @@ function updateLabels(){
  // switch, the hotel button, the bottom bar, the map credit): owner's
  // iPhone 2026-12-19, labels sat behind the buttons and the route card
  if(!updateLabels._ui||nowMs-updateLabels._uiAt>500){updateLabels._uiAt=nowMs;updateLabels._ui=[];
-  document.querySelectorAll('.hud,#panelBtn,#resetBtn,#cutBtn,#findBtn,#fxGearBtn,#routeInfo,#startSeg,#areaSeg,#listWrap,#attr,.sqj-bottomnav,.sqj-mapsbtn,#rangeLegend').forEach(function(e){
+  document.querySelectorAll('.hud,#panelBtn,#resetBtn,#cutBtn,#findBtn,#camBtn,#camBox,#fxGearBtn,#routeInfo,#startSeg,#areaSeg,#listWrap,#attr,.sqj-bottomnav,.sqj-mapsbtn,#rangeLegend').forEach(function(e){
    if(!e.offsetParent&&getComputedStyle(e).position!=='fixed')return;
    var r=e.getBoundingClientRect();if(r.width>0&&r.height>0&&r.bottom>0&&r.top<innerHeight)updateLabels._ui.push(r);});}
  var uiRects=updateLabels._ui;
@@ -13830,7 +13832,7 @@ function updateLabels(){
   var pinLab=c.l.el.className.indexOf('eventpin')>=0||c.l.el.className.indexOf('towerlab')>=0;
   if(pinLab)c.sx=Math.max(c.w/2+4,Math.min(innerWidth-c.w/2-4,c.sx));
   if(c.sx-c.w/2<4||c.sx+c.w/2>innerWidth-4||
-     (!pinLab&&c.sx+c.w/2>innerWidth-160&&c.cy-c.h/2<196)){c.l.el.style.display='none';return;}
+     (!pinLab&&c.sx+c.w/2>innerWidth-160&&c.cy-c.h/2<266)){c.l.el.style.display='none';return;}
   for(var ui=0;ui<uiRects.length;ui++){var R=uiRects[ui];
    if(c.sx+c.w/2>R.left-4&&c.sx-c.w/2<R.right+4&&c.cy+c.h/2>R.top-4&&c.cy-c.h/2<R.bottom+4){
     c.l.el.style.display='none';return;}}
@@ -14576,6 +14578,118 @@ if(resetBtn)resetBtn.addEventListener('click',function(){
  btn.addEventListener('click',function(){setOpen(box.style.display!=='block');});
  var cl=box.querySelector('.fclose');if(cl)cl.addEventListener('click',function(){setOpen(false);});
  if(qp.get('find')){setOpen(true);if(KINDS[qp.get('find')])show(qp.get('find'));}
+})();
+
+// ---------- ライブカメラ / 即時影像: public YouTube live cameras in town ----------
+// Owner 2026-12-24 「地図に入れて」「右か左、画面にライブカメラをタップしたら出てくる感じに」.
+// List from Muse (作業メモ 2026-12-24); each stream checked live on YouTube and
+// embeddable (oEmbed) by Claude on 2026-12-24. A pin sits where the camera looks;
+// the video loads only when tapped (nothing is fetched until then).
+// Pins use world x,z. Placed from hotels with the same 条・丁目 address
+// (tanuki8 is estimated: east end of Tanukikoji 8-chome).
+(function(){
+ function C5(ja,zh,en,ko){if(LANG==='ja')return ja;if(LANG==='zh')return zh;
+  if(LANG==='zh-cn')return trSc(zh);if(LANG==='ko')return ko;return en;}
+ var PLACES=[
+  {id:'susukino',x:88,z:444,n:['すすきの交差点（ニッカの看板）','薄野十字路口（NIKKA看板）','Susukino Crossing (NIKKA sign)','스스키노 교차로(닛카 간판)'],
+   cams:[['T8K4Lp_AY9s','HTB（SODANE）']]},
+  {id:'tanuki4',x:-15,z:205,n:['狸小路4丁目','狸小路4丁目','Tanukikoji 4-chome','다누키코지 4초메'],
+   cams:[['-OQGljFAumI','たぬきや']]},
+  {id:'tanuki8',x:-465,z:290,n:['狸小路8丁目の交差点','狸小路8丁目路口','Tanukikoji 8-chome crossing','다누키코지 8초메 교차로'],
+   cams:[['TPIzbMwlrOI','Hokkaido Kurashi no Yomimono']]},
+  {id:'jr',x:-110,z:-925,n:['JR札幌駅','JR札幌站','JR Sapporo Station','JR 삿포로역'],
+   cams:[['gaNLXSEUVRw','HTB'],['I1kJB1jdGo0','STV'],['_k37pCChbbg','HBC',['線路とホーム','鐵軌與月台','Tracks and platforms','선로와 플랫폼']]]},
+  {id:'sosei',x:254,z:-438,n:['大通公園・テレビ塔（創世スクエアから）','大通公園・電視塔（從創世廣場）','Odori Park & TV Tower (from Sosei Square)','오도리 공원·TV타워(소세이 스퀘어에서)'],
+   cams:[['kfIQBC0hrII','HTB（SODANE）'],['RBHsITnIoI0',['朝日新聞','朝日新聞','Asahi Shimbun','아사히신문']]]},
+  {id:'stv',x:-640,z:-328,n:['札幌の街並み（STV屋上）','札幌街景（STV屋頂）','Sapporo skyline (STV rooftop)','삿포로 시내(STV 옥상)'],
+   cams:[['z3OUPSoABJk','STV']]},
+  {id:'kuyakusho',x:-925,z:240,n:['市電 中央区役所前','路面電車 中央區役所前','Streetcar, Chuo-Kuyakusho-mae','노면전차 주오쿠야쿠쇼마에'],
+   cams:[['lQNDWuaZUUA','yuki nomad']]},
+  {id:'r36',x:470,z:380,n:['国道36号と創成川','國道36號與創成川','Route 36 & Sosei River','국도 36호선과 소세이강'],
+   cams:[['6DhFMy_i8bg',['技研工房','技研工房','Giken Kobo','기켄코보']]]},
+  {id:'e4',x:740,z:-121,n:['南1条東4丁目の交差点','南1條東4丁目路口','Minami 1 Higashi 4 crossing','미나미1조 히가시4초메 교차로'],
+   cams:[['FV17da94F7Q',['技研工房','技研工房','Giken Kobo','기켄코보']]]},
+  {id:'tongu',x:691,z:-45,n:['北海道神宮頓宮','北海道神宮頓宮','Hokkaido Jingu Tongu','홋카이도 신궁 돈구'],
+   cams:[['G0CS22WltjI',['技研工房','技研工房','Giken Kobo','기켄코보']]]},
+  {id:'nakajima',x:144,z:990,n:['中島公園駅のまわり','中島公園站周邊','Around Nakajima-koen Station','나카지마코엔역 주변'],
+   cams:[['WRFxBWoOzb8',['技研工房','技研工房','Giken Kobo','기켄코보']]]}];
+ function tx(a){return Array.isArray(a)?C5(a[0],a[1],a[2],a[3]):a;}
+ function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+ var st=document.createElement('style');
+ st.textContent='#camBtn{position:fixed;right:10px;top:222px;z-index:10;color:#efe9df;background:rgba(20,24,36,.62);border:1px solid rgba(239,233,223,.4);border-radius:999px;padding:7px 12px;font-family:inherit;font-size:12px;cursor:pointer;backdrop-filter:blur(4px)}'+
+  '#camBtn.on{background:#a3241c}#camBtn i{display:inline-block;width:7px;height:7px;border-radius:50%;background:#ff3b30;margin-right:6px;vertical-align:1px;box-shadow:0 0 6px #ff3b30}'+
+  '#camBox{display:none;position:fixed;right:10px;top:262px;z-index:12;width:min(320px,92vw);max-height:52vh;overflow:auto;color:#efe9df;background:rgba(20,24,36,.92);padding:10px 12px;border-radius:12px;backdrop-filter:blur(4px);font-size:12.5px;line-height:1.55;-webkit-overflow-scrolling:touch}'+
+  '#camBox .ctitle{font-weight:700;font-size:13.5px;margin:0 0 2px}#camBox .cnote{color:#aab4bc;font-size:11px;margin:0 0 8px}'+
+  '#camBox .cplace{margin:0 0 7px}#camBox .cpn{display:block;border:0;background:transparent;color:#ffb3ad;font-family:inherit;font-size:13px;font-weight:700;padding:3px 0;cursor:pointer;text-align:left}'+
+  '#camBox .ccam{display:flex;align-items:center;gap:7px;width:100%;box-sizing:border-box;margin:3px 0;border:1px solid rgba(239,233,223,.22);background:rgba(255,255,255,.06);color:#efe9df;border-radius:10px;padding:7px 10px;font-family:inherit;font-size:12.5px;cursor:pointer;text-align:left;min-height:38px}'+
+  '#camBox .ccam b{flex:none;color:#ff6b61;font-size:11px}#camBox .cclose{float:right;border:0;background:transparent;color:#efe9df;font-size:18px;cursor:pointer;line-height:1}'+
+  '.lab.campin{font-size:11.5px;font-weight:700;color:#fff;background:rgba(150,20,14,.94);padding:2px 8px;border-radius:999px;border:1.5px solid #ff6b61;pointer-events:auto;cursor:pointer}'+
+  '.lab.campin::after{background:#ff6b61}.lab.campin::before{background:#ff3b30}'+
+  '#camVid{display:none;position:fixed;inset:0;z-index:300;background:rgba(6,10,18,.72);align-items:center;justify-content:center}'+
+  '#camVid .cv{width:min(640px,94vw);background:#0a111d;border:1px solid rgba(255,107,97,.6);border-radius:14px;overflow:hidden;box-shadow:0 10px 40px rgba(0,0,0,.6)}'+
+  '#camVid .cvf{position:relative;width:100%;padding-top:56.25%;background:#000}#camVid iframe{position:absolute;inset:0;width:100%;height:100%;border:0}'+
+  '#camVid .cvb{display:flex;align-items:center;gap:10px;padding:9px 12px;color:#efe9df;font-size:12.5px;line-height:1.45}'+
+  '#camVid .cvt{flex:1;min-width:0}#camVid .cvt b{display:block;font-size:13.5px}#camVid .cvt span{color:#aab4bc;font-size:11px}'+
+  '#camVid a{flex:none;color:#ffd9a0;font-size:12px}#camVid .cvx{flex:none;border:1px solid rgba(239,233,223,.4);background:transparent;color:#efe9df;border-radius:999px;padding:6px 12px;font-family:inherit;font-size:12px;cursor:pointer}'+
+  'body.embed #camBtn,body.embed #camBox{display:none!important}';
+ (document.head||document.body).appendChild(st);
+ var btn=document.createElement('button');btn.id='camBtn';btn.setAttribute('aria-controls','camBox');
+ btn.innerHTML='<i></i>'+esc(C5('ライブカメラ','即時影像','Live cams','라이브 카메라'));
+ var box=document.createElement('div');box.id='camBox';
+ var vid=document.createElement('div');vid.id='camVid';
+ document.body.appendChild(btn);document.body.appendChild(box);document.body.appendChild(vid);
+ [btn,box,vid].forEach(function(e){e.addEventListener('pointerdown',function(ev){ev.stopPropagation();});});
+ var LIVE='LIVE';
+ function camName(p,c){return c[2]?tx(c[2])+'（'+tx(c[1])+'）':tx(c[1]);}
+ function openVid(p,c){
+  var t=tx(p.n);
+  vid.innerHTML='<div class="cv"><div class="cvf"><iframe src="https://www.youtube-nocookie.com/embed/'+encodeURIComponent(c[0])+
+   '?autoplay=1&mute=1&playsinline=1&rel=0" title="'+esc(t)+'" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>'+
+   '<div class="cvb"><div class="cvt"><b>'+esc(t)+'</b><span>'+esc(C5('配信：','直播：','Stream: ','방송: ')+camName(p,c))+'</span></div>'+
+   '<a href="https://www.youtube.com/watch?v='+encodeURIComponent(c[0])+'" target="_blank" rel="noopener">'+esc(C5('YouTubeで開く','在YouTube開啟','Open in YouTube','YouTube에서 열기'))+'</a>'+
+   '<button class="cvx">'+esc(C5('閉じる','關閉','Close','닫기'))+'</button></div></div>';
+  vid.style.display='flex';
+  var cx=vid.querySelector&&vid.querySelector('.cvx');if(cx)cx.addEventListener('click',closeVid);}
+ function closeVid(){vid.style.display='none';vid.innerHTML='';}
+ vid.addEventListener('click',function(e){if(e.target===vid)closeVid();});
+ document.addEventListener('keydown',function(e){if(e.key==='Escape'&&vid.style.display==='flex')closeVid();});
+ function flyTo(p){
+  if(tour)finishTour();setPanelOpen(false);vel.az=vel.pol=vel.x=vel.z=0;
+  focusAnim={t:0,dur:1.1,fromTarget:target.clone(),fromAz:orbit.az,fromPol:orbit.pol,fromDist:orbit.dist,
+   endTarget:new THREE.Vector3(Math.max(-800,Math.min(1080,p.x)),0,p.z),endAz:orbit.az,endPol:0.95,endDist:innerWidth<600?440:400};}
+ var html='<button class="cclose" aria-label="close">×</button><div class="ctitle">'+
+  esc(C5('街のライブカメラ','街頭即時影像','Live street cameras','거리 라이브 카메라'))+'</div><div class="cnote">'+
+  esc(C5('YouTubeのライブ配信。押すと今の様子が見られます。','YouTube直播。點一下就能看到現在的樣子。','YouTube live streams. Tap to see the street right now.','YouTube 라이브 방송. 누르면 지금 모습을 볼 수 있어요.'))+'</div>';
+ PLACES.forEach(function(p,i){
+  html+='<div class="cplace"><button class="cpn" data-i="'+i+'">'+esc(tx(p.n))+' ›</button>';
+  p.cams.forEach(function(c,j){html+='<button class="ccam" data-i="'+i+'" data-j="'+j+'"><b>● '+LIVE+'</b>'+esc(camName(p,c))+'</button>';});
+  html+='</div>';});
+ box.innerHTML=html;
+ function qa(sel){return box.querySelectorAll?box.querySelectorAll(sel):[];}
+ Array.prototype.forEach.call(qa('.cpn'),function(b){
+  b.addEventListener('click',function(){flyTo(PLACES[+b.dataset.i]);});});
+ Array.prototype.forEach.call(qa('.ccam'),function(b){
+  b.addEventListener('click',function(){var p=PLACES[+b.dataset.i];openVid(p,p.cams[+b.dataset.j]);});});
+ // map pins: one per place; a tap plays it (a place with several cameras opens the list there)
+ PLACES.forEach(function(p){
+  var el=addLabel(p.x,14,p.z,'● '+LIVE+(p.cams.length>1?' ×'+p.cams.length:''),'find campin');
+  el.title=tx(p.n);
+  el.addEventListener('pointerdown',function(e){e.stopPropagation();});
+  el.addEventListener('click',function(e){e.stopPropagation();
+   if(p.cams.length===1)openVid(p,p.cams[0]);
+   else{setOpen(true);var b=box.querySelector&&box.querySelector('.cpn[data-i="'+PLACES.indexOf(p)+'"]');if(b&&b.scrollIntoView)b.scrollIntoView({block:'start'});}});});
+ var findBtn=document.getElementById('findBtn'),findBox=document.getElementById('findBox'),helpBox=document.getElementById('help');
+ function fxClose(){var fp=document.getElementById('fxPanel'),fb=document.getElementById('fxGearBtn');if(fp&&fb&&fp.style.display!=='none')fb.click();}
+ function setOpen(o){box.style.display=o?'block':'none';btn.classList.toggle('on',o);window.__camOpen=o;
+  if(o){if(helpBox)helpBox.style.display='none';
+   if(findBox&&findBox.style.display==='block'&&findBtn)findBtn.click();fxClose();}}
+ btn.addEventListener('click',function(){setOpen(box.style.display!=='block');});
+ var cc=box.querySelector&&box.querySelector('.cclose');if(cc)cc.addEventListener('click',function(){setOpen(false);});
+ if(findBtn)findBtn.addEventListener('click',function(){if(box.style.display==='block')setOpen(false);});
+ setTimeout(function(){var fb=document.getElementById('fxGearBtn');if(fb)fb.addEventListener('click',function(){if(box.style.display==='block'){box.style.display='none';btn.classList.remove('on');window.__camOpen=false;}});},0);
+ if(qp.get('cams')){setOpen(true);}
+ if(qp.get('cam')){var pq=PLACES.filter(function(p){return p.id===qp.get('cam');})[0];if(pq)openVid(pq,pq.cams[0]);}
+ window.__LIVECAMS=PLACES;
 })();
 
 // query presets for screenshots / deep links: ?from=odori&to=richmond
