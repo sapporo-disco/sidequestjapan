@@ -9838,6 +9838,15 @@ function gateStart(dense,from){
 // The passage model draws without depth; this scene clears depth and
 // draws over it while the walk is at the gate, then fades out.
 var gateScene=null,S1G=2;
+// Baked JR West Gates (tools/westgate): geometry + two light-baked textures,
+// fetched once when a walk from JR Sapporo is near (about 0.4 MB).
+var WG={data:null,loading:false};
+function wgLoad(){if(WG.data||WG.loading)return;WG.loading=true;var base='/underground/westgate/';
+ var meta,bin,tA,tF,left=4;function done(){if(--left)return;WG.data={meta:meta,bin:bin,texA:tA,texF:tF};}
+ function tex(u,cb){new THREE.TextureLoader().load(base+u,function(t){t.anisotropy=4;cb(t);done();},undefined,function(){WG.loading=false;});}
+ fetch(base+'westgate.json?v=1').then(function(r){return r.json();}).then(function(j){meta=j;done();}).catch(function(){WG.loading=false;});
+ fetch(base+'westgate.bin?v=1').then(function(r){return r.arrayBuffer();}).then(function(b){bin=b;done();}).catch(function(){WG.loading=false;});
+ tex('westgate-a.jpg?v=1',function(t){tA=t;});tex('westgate-f.jpg?v=1',function(t){tF=t;});}
 function gateSceneTex(kind,o){
  return canvasTex(o.w||512,o.h||128,function(c,w,h){
   c.textBaseline='middle';
@@ -9901,6 +9910,92 @@ function buildGateScene(sc){
   opacity:0,depthTest:false,depthWrite:false,colorWrite:false}));
  clr.frustumCulled=false;clr.renderOrder=49;
  clr.onBeforeRender=function(r){r.state.buffers.depth.setMask(true);r.clearDepth();};g.add(clr);
+ // JR West Gates, baked (v228): the room was modelled in Blender to the
+ // owner's photos of the West Gates (2026-12-11) and Muse's sign and
+ // departure-board notes (2026-12-20); light and soft shadows are baked
+ // into two textures (tools/westgate/), so the phone draws it unlit.
+ // Signs are crisp canvas planes on top; flaps, lamps and the IC pad
+ // stay live. Falls back to the drawn scene below if not loaded.
+ if(jr&&WG.data&&qp.get('wg')!=='0')return buildWestGateBaked();
+ function buildWestGateBaked(){
+  var D=WG.data,root=new THREE.Group();g.add(root);
+  function geo(gr){var o=D.meta.groups[gr],b=D.bin,n=o.nv;
+   var P=new Float32Array(b,o.off,n*3),uo=o.off+n*12,U=new Uint16Array(b,uo,n*2),io=uo+n*4;io+=(4-io%4)%4;
+   var I=o.i32?new Uint32Array(b,io,o.ni):new Uint16Array(b,io,o.ni),gm=new THREE.BufferGeometry();
+   gm.setAttribute('position',new THREE.BufferAttribute(P,3));gm.setAttribute('uv',new THREE.BufferAttribute(U,2,true));
+   gm.setIndex(new THREE.BufferAttribute(I,1));return gm;}
+  function mesh(gm,m,ro,par){var me=new THREE.Mesh(gm,m);me.renderOrder=ro;me.frustumCulled=false;(par||root).add(me);return me;}
+  var gA=geo('a'),gF=geo('f');
+  var mA=M(0xffffff,{map:D.texA,side:THREE.FrontSide}),mF=M(0xffffff,{map:D.texF,opacity:0.84,side:THREE.FrontSide});
+  // polished floor: the room mirrored under a see-through floor
+  var refl=new THREE.Group();refl.scale.y=-1;root.add(refl);
+  var mR=M(0x8a8a8a,{map:D.texA,side:THREE.BackSide});
+  mesh(gA,mR,50,refl);mesh(gF,mF,51);mesh(gA,mA,52);
+  // signs
+  function boardTex(id){
+   var head={b0:'苫小牧・東室蘭・函館・帯広・釧路方面',b1:'新千歳空港行発着時刻',b2:'岩見沢・旭川・網走・稚内方面',b3:'手稲・小樽・倶知安方面'}[id];
+   var rows={b0:[['#ff5050','特急 とかち','帯広','8'],['#6dff5a','普通','千歳','8'],['#ff5050','特急 すずらん','室蘭','7']],
+    b1:[['#ffa020','快速エアポート','新千歳空港','5'],['#ff5050','特別快速エアポート','新千歳空港','5'],['#ffa020','快速エアポート','新千歳空港','5']],
+    b2:[['#6dff5a','普通','江別','9'],['#ff5050','特急 カムイ','旭川','10'],['#6dff5a','普通','岩見沢','9']],
+    b3:[['#6dff5a','普通','小樽','2'],['#ffa020','快速','小樽','1'],['#6dff5a','普通','手稲','2']]}[id];
+   return canvasTex(1024,264,function(c,w,h){c.fillStyle='#060606';c.fillRect(0,0,w,h);
+    c.fillStyle='#e8e8e8';c.font='700 34px sans-serif';c.textBaseline='middle';c.fillText(head,16,26,w-32);
+    c.fillStyle='#222';c.fillRect(0,50,w,2);
+    rows.forEach(function(r,i){var y=86+i*62;c.font='700 40px sans-serif';
+     c.fillStyle=r[0];c.fillText(r[1],16,y,340);c.fillStyle='#6dff5a';c.fillText(['12:'+(10+i*7)][0],370,y);
+     c.fillText(r[2],520,y,260);c.fillStyle='#ffa020';c.fillText(r[3],840,y);c.font='700 28px sans-serif';c.fillText('番線',900,y+4);});
+    c.fillStyle='rgba(0,0,0,0.35)';for(var yy=0;yy<h;yy+=4)c.fillRect(0,yy,w,1);});}
+  function clockTex(){return canvasTex(256,192,function(c,w,h){c.fillStyle='#0b0b0b';c.fillRect(0,0,w,h);
+   c.fillStyle='#f2f2ee';c.beginPath();c.arc(w/2,h*0.42,62,0,7);c.fill();c.strokeStyle='#222';c.lineWidth=3;
+   for(var i=0;i<12;i++){var a=i/12*6.283;c.beginPath();c.moveTo(w/2+Math.sin(a)*52,h*0.42-Math.cos(a)*52);c.lineTo(w/2+Math.sin(a)*58,h*0.42-Math.cos(a)*58);c.stroke();}
+   c.lineWidth=5;c.beginPath();c.moveTo(w/2,h*0.42);c.lineTo(w/2+30,h*0.42-14);c.stroke();
+   c.lineWidth=3;c.beginPath();c.moveTo(w/2,h*0.42);c.lineTo(w/2-8,h*0.42-48);c.stroke();
+   c.fillStyle='#6dff5a';c.font='700 30px monospace';c.textAlign='center';c.fillText('12:10',w/2,h*0.9);});}
+  function shopTex(i){var pal=[['#fbefd6','#d9b98a'],['#eef4f6','#b8c8d0'],['#f8eedc','#d4bc94'],['#f1f4ea','#c2cdb4']][i];
+   return canvasTex(256,192,function(c,w,h){var gr=c.createLinearGradient(0,0,0,h);gr.addColorStop(0,pal[0]);gr.addColorStop(1,pal[1]);
+    c.fillStyle=gr;c.fillRect(0,0,w,h);
+    // shelves and goods seen through glass, soft
+    for(var s=0;s<3;s++){c.fillStyle='rgba(90,70,50,0.35)';c.fillRect(8,62+s*40,w-16,4);
+     for(var it=0;it<16;it++){c.fillStyle='rgba('+(120+((it*53+i*31)%110))+','+(90+((it*37+s*29)%90))+','+(70+((it*71)%80))+',0.45)';
+      c.fillRect(12+it*15,36+s*40,11,24);}}
+    var rg=c.createLinearGradient(0,0,w,h);rg.addColorStop(0,'rgba(255,255,255,0.0)');rg.addColorStop(0.45,'rgba(255,255,255,0.28)');rg.addColorStop(0.55,'rgba(255,255,255,0.0)');
+    c.fillStyle=rg;c.fillRect(0,0,w,h);
+    c.fillStyle='rgba(70,68,64,0.92)';c.fillRect(0,0,w,5);c.fillRect(0,h-5,w,5);
+    for(var x=0;x<=w;x+=w/3)c.fillRect(x-2,0,4,h);});}
+  var TX={west:gateSceneTex('yellow',{w:640,h:196,a:'西改札口',b:'West Gates　出口 Exit'}),
+   south:gateSceneTex('red',{w:512,h:116,a:'南口',b:'South Exit'}),north:gateSceneTex('red',{w:512,h:116,a:'北口',b:'North Exit'}),
+   band:canvasTex(1024,100,function(c,w,h){c.fillStyle='#14233f';c.fillRect(0,0,w,h);c.fillStyle='#fff';c.textBaseline='middle';
+    c.font='800 40px sans-serif';c.fillText('← 南口・地下鉄・アピア',18,40,w*0.55);c.textAlign='right';c.fillText('北口・東改札口 →',w-18,40,w*0.4);
+    c.font='600 22px sans-serif';c.fillStyle='#d6dde6';c.textAlign='left';c.fillText('South Exit / Subway / APIA',60,80);c.textAlign='right';c.fillText('North Exit / East Gates',w-60,80);}),
+   clk:clockTex()};
+  ['b0','b1','b2','b3'].forEach(function(id){TX[id]=boardTex(id);});
+  for(var si=0;si<4;si++){TX['shop'+si]=shopTex(si);TX['shopsg'+si]=canvasTex(256,32,function(c,w,h){c.fillStyle='#f3f1ea';c.fillRect(0,0,w,h);});}
+  D.meta.signs.forEach(function(s){var t=TX[s.id];if(!t)return;var fz=s.f==='+z'?1:-1;
+   var m=M(0xffffff,{map:t,side:THREE.FrontSide});
+   var p=mesh(new THREE.PlaneGeometry(s.w,s.h),m,53);p.position.set(s.c[0],s.c[1],s.c[2]+fz*0.006);p.rotation.y=fz>0?0:Math.PI;
+   var r=mesh(new THREE.PlaneGeometry(s.w,s.h),M(0xffffff,{map:t,side:THREE.BackSide,opacity:0.9}),50,refl);r.position.copy(p.position);r.rotation.y=p.rotation.y;});
+  // live parts: flap doors, lane lamps, the IC pad and screen of our lane
+  var PITCH=0.86,CL=1.55,CW=0.26,CH=0.98,nL=12,k=6,gx=[];
+  for(var j=0;j<=nL;j++)gx.push((j-k-0.5)*PITCH+(j===nL?0.34:0));
+  var flapM=M(0x3a8a68,{opacity:0.62}),flaps=[];
+  for(var i=0;i<nL;i++){var a=gx[i]+CW/2,b=gx[i+1]-CW/2,hw=(b-a)/2;
+   [[a,1],[b,-1]].forEach(function(e){var fg=new THREE.PlaneGeometry(hw,0.34);fg.translate(e[1]*hw/2,0,0);
+    var f=add(fg,flapM,e[0],0.7,0.25);f.renderOrder=53;if(i===k)flaps.push(f);});}
+  var okM=T(gateSceneTex('lamp',{w:64,h:64,ok:true})),noM=T(gateSceneTex('lamp',{w:64,h:64,ok:false})),lampGeo=new THREE.PlaneGeometry(0.13,0.13);
+  var icTex=gateSceneTex('ic',{w:128,h:128,bg:'#2d6fb3'}),icGeo=new THREE.PlaneGeometry(0.19,0.19);icGeo.rotateX(-Math.PI/2);
+  var icM=T(icTex),icHot=M(0x9fe0ff,{map:icTex,side:THREE.FrontSide});
+  var lcdGeo=new THREE.PlaneGeometry(0.15,0.09);lcdGeo.rotateX(-Math.PI/2);var lcdM=M(0x0f2a1c),lcdHot=M(0x0f2a1c);
+  for(var j2=0;j2<nL;j2++){var cx=gx[j2];var noE=(j2===1||j2===nL-2);
+   add(lampGeo,noE?noM:okM,cx+0.02,0.8,-CL/2-0.04,Math.PI).renderOrder=53;
+   add(icGeo,j2===k?icHot:icM,cx+0.03,CH+0.032,-0.42).renderOrder=53;
+   add(lcdGeo,j2===k?lcdHot:lcdM,cx+0.03,CH+0.032,-0.1).renderOrder=53;}
+  return{group:g,mats:mats,flaps:flaps,ic:icHot,lcd:lcdHot,
+   update:function(s,op){
+    var tch=Math.max(0,Math.min(1,(s+1.75)/0.2)),open=tch*(1-Math.max(0,Math.min(1,(s-1.4)/0.5)));
+    flaps.forEach(function(f){f.scale.x=Math.max(0.02,1-open);});
+    icHot.color.setRGB(0.62+0.38*tch,0.88+0.12*tch,1);
+    lcdHot.color.setRGB(0.06+0.2*tch,0.16+0.75*tch,0.11+0.3*tch);
+    mats.forEach(function(m){m.opacity=m.userData.base*op;m.depthWrite=op>0.98&&m.userData.base>0.5;});}};}
  var W=7.5,H=jr?2.9:3.0,PITCH=jr?0.86:0.84,CL=jr?1.55:1.45,CW=jr?0.26:0.22,CH=jr?0.98:1.0;
  var nL=jr?12:7,k=Math.floor(nL/2);
  var gx=[];for(var j=0;j<=nL;j++)gx.push((j-k-0.5)*PITCH+(j===nL?0.34:0));
@@ -10305,6 +10400,7 @@ function startTour(dense,dest,meters,segTags){
  targetDist=orbit.dist;vel.az=vel.pol=0;
  if(UGR&&UGR.tourInit)UGR.tourInit(tour,ugW,DEPTH);
  if(segTags)tour.areaKeys=tourAreaKeys(path,lastUnder,dense0,segTags);
+ if(gateInfo&&gateInfo.style==='jr')wgLoad();
  if(qp.get('tourT')){tour.t=tour.dur*Math.max(0,Math.min(1,parseFloat(qp.get('tourT'))));tour.freeze=true;}
  setReveal(0,0);}
 function pointOn(path,lens,total,arc){
@@ -14954,7 +15050,9 @@ function animate(){
    var INTRO_OUT=0.30,INTRO_BLACK=0.45,INTRO_IN=1.05,INTRO_END=G?WALK0+WALKD:2.0;
    if(tour.introT===undefined)tour.introT=tour.freeze?INTRO_END:0;
    if(tour.introT<INTRO_END){tour.phase='approach';
-    tour.introT+=Math.min(dt,1/30); // a slow first frame cannot skip the fade
+    // the baked West Gates are still loading: stay on the black frame (at most 3 s)
+    var wgHold=G&&G.style==='jr'&&WG.loading&&!WG.data&&(tour.introT>=INTRO_OUT||qp.get('introT'))&&(tour.wgWait=(tour.wgWait||0)+dt)<3;
+    if(qp.get('introT')){if(!wgHold)tour.introT=+qp.get('introT');}else if(!wgHold)tour.introT+=Math.min(dt,1/30); // a slow first frame cannot skip the fade
     var it=tour.introT;
     placeArrow(tour.arc0||0);
     if(it<INTRO_OUT){
@@ -14985,6 +15083,9 @@ function animate(){
       if(UGR)pitch+=0.10*smooth01((sP-0.4)/1.4);
       var fx=G.dx*Math.cos(yaw)-(-G.dz)*Math.sin(yaw)*-1,fz=G.dz*Math.cos(yaw)-G.dx*Math.sin(yaw);
       var gLook=new THREE.Vector3(gPos.x+fx*8,gPos.y+8*Math.tan(pitch),gPos.z+fz*8);
+      // headless shots: ?gateCam=<m> stands at that point of the lane; past the gate line it looks back at the gates
+      if(qp.get('gateCam')){var gs2=+qp.get('gateCam'),bk=gs2>0?-1:1;gPos=new THREE.Vector3(G.lx+G.dx*gs2,G.y+1.6,G.lz+G.dz*gs2);
+       gLook=new THREE.Vector3(gPos.x+G.dx*bk*8,gPos.y+(bk<0?0.3:-0.25),gPos.z+G.dz*bk*8);}
       camOverride={pos:gPos,look:gLook};tour.beatPos=gPos;tour.beatLook=gLook;
       if(pulse)pulse.visible=false;
      }else{
