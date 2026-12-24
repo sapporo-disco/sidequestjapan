@@ -738,10 +738,10 @@
        addr:"北海道千歳市あずさ6丁目2番2号", tel:"0123-21-8849", tel2:"0123-21-8848", hours:"10:00–20:00", park:"駐車場 228台",
        lat:42.8473739, lng:141.6491825,
        note:"HARD OFF併設の複合店。駐車場228台。"},
-      {n:58, name:"千歳信濃店", brand:"BIGBAN", chain:"bigban", bb:[["","1013"]], chainLabel:"BIGBAN", city:"千歳市", region:"metro", cats:["clothes","home"], typeLabel:"総合リサイクル",
+      {n:58, name:"千歳信濃店", brand:"BIGBAN", chain:"bigban", bb:[["","1013"]], chainLabel:"BIGBAN", city:"千歳市", region:"metro", cats:["clothes","home"], subTag:"工具館併設", photos:"chitose-bigban", photoCount:7, typeLabel:"総合リサイクル",
        addr:"北海道千歳市信濃3丁目5-1", tel:"0123-40-3196", hours:"10:00–20:00（收購至 19:00）", park:"駐車場 52台",
        lat:42.8377575, lng:141.6366842,
-       note:"総合店。店内に工具館コーナーあり（公式の店舗一覧による）。"},
+       note:"総合リサイクル店で、店内に工具館を併設（正面右側に工具館の入口）。看板には金・プラチナ・ブランド、工具・電材、ゲーム・トレカ、フィギュア・プラモ。店内はメンズ衣料とファイターズグッズ、時計のガラスケースとお酒コーナー、スニーカー、レトロ雑貨・骨董（陶器の壺、木彫りの熊、こけし、茶釜等）が並ぶ。写真は2026年12月24日夜に撮影。"},
       {n:59, nm:[["OFF HOUSE","203142"],["HARD OFF","201260"]], name:"岩見沢店", brand:"OFF HOUSE／HARD OFF", chain:"offhouse", chainLabel:"OFF HOUSE", city:"岩見沢市", region:"sorachi", cats:["home"], typeLabel:"生活リサイクル",
        addr:"北海道岩見沢市大和四条6丁目2-4", tel:"0126-31-6877", tel2:"0126-31-6876", hours:"10:00–20:00", park:"駐車場 110台",
        lat:43.1872189, lng:141.7435897,
@@ -1127,7 +1127,8 @@
         var nn = (i<10?"0":"") + i;
         h += '<img class="sp-img" data-b64="/assets/stores/' + s.photos + '/' + nn + '.webp.b64" alt="' + esc(s.brand) + ' ' + esc(s.name) + ' ' + i + '" loading="lazy">';
       }
-      h += '</div><button class="btn sp-toggle" type="button" data-open="店内写真22枚を見る" data-close="写真を閉じる">店内写真22枚を見る</button></div>';
+      var openLabel = "店内写真22枚を見る".replace("22", s.photoCount);
+      h += '</div><button class="btn sp-toggle" type="button" data-open="' + openLabel + '" data-close="写真を閉じる">' + openLabel + '</button></div>';
       return h;
     }
     function loadB64Img(img){
