@@ -3997,7 +3997,7 @@ STN.build=function(){
    'const vec4 G=vec4('+G.map(function(x){return x.toFixed(1);}).join(',')+');',
    'float h(vec2 p){return fract(sin(dot(p,vec2(12.98,78.23)))*43758.5);}',
    'float ns(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.0-2.0*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}',
-   'vec3 mir(float a,float y){vec2 q=vec2((a+20.0)/168.0,y/50.0);if(q.x<0.0||q.x>1.0||q.y>1.0||q.y<0.0)return vec3(0.0);return texture2D(mN,q,1.6).rgb*smoothstep(0.0,0.04,q.x)*smoothstep(0.995,0.86,q.x);}',
+   'vec3 mir(float a,float y){vec2 q=vec2((a+20.0)/168.0,y/50.0);if(q.x<0.0||q.x>1.0||q.y>1.0||q.y<0.0)return vec3(0.0);return texture2D(mN,q,1.6).rgb*smoothstep(0.0,0.04,q.x)*smoothstep(0.999,0.95,q.x);}',
    'void main(){',
    ' if((vA.x<-16.5&&vA.y<-1330.0)||(vA.x>127.6&&vA.y<-1351.6)||vA.y<-1369.9||(vA.x>152.0&&vA.y>-1352.0))discard;',
    ' vec2 q=vec2((vA.x-G.x)/(G.y-G.x),(G.w-vA.y)/(G.w-G.z));',
@@ -4265,7 +4265,7 @@ STN.frame=function(day,hour){
    g.fillStyle='#3e5f92';g.fillRect(0,0,w,3);g.fillRect(0,0,2,h);});
   block(149,207,-1419.6,-1376,27,75,tw,tw,tw,0x8a8d90); // JR Tower lower tier roof
   block(153,202,-1411,-1385,102,60,tw,tw,tw,0x7d8288); // JR Tower shaft roof
-  [[148.6,153,-1380,-1375.6,27,75],[203,207.4,-1380,-1375.6,27,75],[148.6,149.4,-1409,-1398,27,73],[206.6,207.4,-1409,-1398,27,73],
+  [[148.6,153,-1380,-1375.6,20,82],[203,207.4,-1380,-1375.6,20,82],[148.6,149.4,-1409,-1398,27,73],[206.6,207.4,-1409,-1398,27,73],
    [152.6,156,-1388,-1384.6,102,60],[199,202.4,-1388,-1384.6,102,60]].forEach(function(q){
    block(q[0],q[1],q[2],q[3],q[4],q[5],strip,strip,strip,0x1f3a66);});
   block(153,202,-1411,-1385,162,9,towerTop,towerTop,towerTop,0x4a5058);

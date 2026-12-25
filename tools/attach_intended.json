@@ -116,7 +116,7 @@
    "reason": "光の球は建物より大きく描く（Claude判定23:56）"
   },
   {
-   "key": "OVERHANG | 大丸 | daimaru < sapporoStation < landmarks | -180,-945",
+   "key": "OVERHANG | 大丸 | daimaru < sapporoStation < landmarks | -170,-940",
    "building": "大丸",
    "part": "円錐屋根",
    "reason": "円錐は四角い屋根からはみ出す形（Claude判定23:56）"
@@ -200,12 +200,6 @@
    "reason": "下のJR高架ホーム屋根で測っている（Claude判定16:58）"
   },
   {
-   "key": "OVERHANG | nikko | face < daimaru < sapporoStation | -170,-965",
-   "building": "大丸",
-   "part": "ロゴ板",
-   "reason": "厚さ0.8mの帯で測っている（Claude判定16:58）"
-  },
-  {
    "key": "OVERHANG | anaHoliday | ? < signPlane < donkiBuilding | 215,470",
    "building": "ドンキ",
    "part": "壁看板",
@@ -240,6 +234,18 @@
    "building": "元祖さっぽろラーメン横丁",
    "part": "横丁入口の黄色い看板（南の壁）",
    "reason": "看板はPLATEAU輪郭で描いたN-Grandeビル（block。箱ではない）の南の壁に付いている。check_attachは箱だけを支えに数えるので、隣のANAホリデイ・インを支えと見ている（Claude判定 2026-12-16）"
+  },
+  {
+   "key": "OVERHANG | (名前なし) | face < daimaru < sapporoStation | -155,-930",
+   "building": "大丸",
+   "part": "丸い角の入口の看板",
+   "reason": "南東の丸い角に沿って斜め45度に付く看板。四角い下の棟で測っている（v230）"
+  },
+  {
+   "key": "TURN | (名前なし) | face < daimaru < sapporoStation | -155,-930",
+   "building": "大丸",
+   "part": "丸い角の入口の看板",
+   "reason": "南東の丸い角に沿って斜め45度に付く看板。四角い下の棟で測っている（v230）"
   }
  ]
 }

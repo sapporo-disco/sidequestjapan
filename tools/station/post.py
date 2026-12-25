@@ -69,6 +69,11 @@ H,W=gd.shape;fx=np.minimum(1,np.minimum(np.arange(W),np.arange(W)[::-1])/40.0);f
 fade=(fx[None,:]*fy[:,None]);gd=1-(1-gd)*fade;gn=gn*fade[...,None]
 Image.fromarray((gd*255).astype(np.uint8)).convert('RGB').save(OUT+'/ground-day.webp',quality=70,method=6)
 Image.fromarray(gn.astype(np.uint8)).save(OUT+'/ground-night.webp',quality=75,method=6)
-Image.open(N+'/mirror.png').convert('RGB').resize((1024,256),Image.LANCZOS).save(OUT+'/mirror-night.webp',quality=70,method=6)
+# the mirror plane cuts the east block and the pylon open: put their own fronts there
+mr=Image.open(N+'/mirror.png').convert('RGB').resize((1024,256),Image.LANCZOS)
+for n,a0,a1,h in(('ebS',128.5,148,46),('pyS',127.6,137.2,49)):
+    x0,x1=round((a0+20)/168*1024),round((a1+20)/168*1024);y0=round((1-h/50)*256)
+    mr.paste(Image.open(N+'/'+n+'.png').convert('RGB').resize((x1-x0,256-y0),Image.LANCZOS),(x0,y0))
+mr.save(OUT+'/mirror-night.webp',quality=70,method=6)
 for f in sorted(os.listdir(OUT)): print(f,os.path.getsize(OUT+'/'+f)//1024,'KB')
 print('verts',len(P)//3,'tris',len(I)//3)
