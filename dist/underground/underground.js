@@ -4035,7 +4035,10 @@ STN.build=function(){
  function hand(l,wd){var h2=new THREE.Mesh(new THREE.PlaneGeometry(wd,l),new THREE.MeshBasicMaterial({color:0xf5f5f0}));h2.geometry.translate(0,l/2-0.4,0);
   var c=STN.W(56.5,-1369.9);h2.position.set(c[0],34.6,c[1]);h2.rotation.order='YXZ';h2.rotation.y=0.184;h2.renderOrder=8;STN.root.add(h2);return h2;}
  STN.hh=hand(2.2,0.42);STN.mh=hand(3.1,0.28);
- STN.root.children.forEach(function(o){o.userData.stn=1;});};
+ STN.root.children.forEach(function(o){o.userData.stn=1;});
+ // trunks and firs write no depth: draw them after the plaza floor and the
+ // foot shade, or the floor paints them out and only twigs hang in the air (v230)
+ TREE_MESHES.forEach(function(o){if(o.renderOrder>=5&&o.renderOrder<6.3)o.renderOrder=6.3;});};
 // Foot shade round the station (v231, tools/station/contact.js + contact.py):
 // one grey picture of how much sky each spot of ground loses to the walls,
 // trunks, posts and kiosks standing there, multiplied over the ground. One
