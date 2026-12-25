@@ -902,7 +902,7 @@ var STATIONS=[['jr','stJR'],['sapporoSta','stSapporo'],['odori','stOdori'],['sus
 var FACILITY_LABELS=[ // [x,y,z,text] shown only when zoomed in; real positions
  [94,44,27,'PARCO'],[83,50,-44,'三越'],[245,52,-74,'丸井今井'],
  [122,120,144,'moyuk SAPPORO'],[-40,22,213,'狸小路商店街'],
- [132,26,-394,'時計台'],[46,46,-991,'ステラプレイス'],[-215,58,-961,'大丸'],[25,88,425,'COCONO SUSUKINO'],
+ [132,26,-394,'時計台'],[-83,46,-982,'ステラプレイス'],[-204,50,-959,'大丸'],[25,88,425,'COCONO SUSUKINO'],
  [34,46,236,'MEGAドン・キホーテ狸小路本店'],[151,40,463,'ドン・キホーテすすきの店'],
  [-327,42,-546,'赤れんが庁舎'],[-419,62,-586,'北海道庁'],[41,14,-172,'大通公園 噴水'],[423,16,-176,'創成川公園'],[-1071,16,-380,'大通公園西12丁目 バラ園'],
  [167,10,392,'薄野交番'],[346,10,-255,'大通交番'],[-173,10,-863,'札幌駅前交番'],[-307,10,343,'南三条交番'],
@@ -3949,6 +3949,109 @@ function loveFacade(id,f){
 [[44,20,193,'快活CLUB 狸小路店'],[303,20,145,'快活CLUB 狸小路2号店'],
 ].forEach(function(a){signPlane(a[3],20,3.6,a[0],a[1],a[2],0.184,'#26221f','#ffffff');});
 wallText(BLD({cx:90,cz:-842,w:96,d:92,h:42}),'S',32,16,20,3.6,'快活CLUB 札幌駅南口店','#26221f','#ffffff');
+// ---------- Sapporo Station, baked (v229, tools/station) ----------
+// Station building / Stellar Place, JR Tower, Daimaru, the Apia dome:
+// modelled in Blender from the PLATEAU massing and photos, light and shade
+// rendered into one atlas for day and one for night. About 170 flat
+// pieces, no light sums on the phone. Loaded only when the station is
+// near and in view; until then (or if it fails, or ?stn=0) the plain
+// boxes of sapporoStation() stand in. A sheet over the plaza adds the
+// shade at the foot (day), the light on the ground and the front
+// mirrored in the wet paving (night).
+var STN={old:new THREE.Group(),root:new THREE.Group(),state:0,tex:{},want:{},t:0,off:qp.get('stn')==='0'};
+scene.add(STN.old);scene.add(STN.root);
+STN.W=function(a,s){var C=Math.cos(0.184),S=Math.sin(0.184);return[110.5+C*a+S*s,380.5-S*a+C*s];};
+STN.uni={tD:{value:null},tN:{value:null},uD:{value:0},uL:{value:1},gD:{value:null},gN:{value:null},mN:{value:null},uG:{value:0},
+ fogColor:{value:new THREE.Color()},fogNear:{value:1},fogFar:{value:2}};
+STN.load=function(name,cb){var k=name;if(STN.want[k])return;STN.want[k]=1;
+ new THREE.TextureLoader().load('/underground/station/'+name+'.webp?v=1',function(t){
+  t.anisotropy=4;t.wrapS=t.wrapT=THREE.ClampToEdgeWrapping;STN.tex[k]=t;if(cb)cb(t);},undefined,function(){STN.want[k]=0;STN.fail=(STN.fail||0)+1;});};
+STN.near=function(){ // the station is in the picture and not far away
+ var c=STN.c||(STN.c=(function(){var w=STN.W(60,-1385);return new THREE.Vector3(w[0],45,w[1]);})());
+ var d=camera.position.distanceTo(c);if(d>1500)return false;if(d<320)return true;
+ var f=STN.f||(STN.f=new THREE.Frustum()),m=STN.m||(STN.m=new THREE.Matrix4());
+ m.multiplyMatrices(camera.projectionMatrix,camera.matrixWorldInverse);f.setFromProjectionMatrix(m);
+ return f.intersectsSphere(STN.sp||(STN.sp=new THREE.Sphere(c,130)));};
+STN.build=function(){
+ var D=STN.data,n=D.p.length/3,P=new Float32Array(n*3),i,w;
+ for(i=0;i<n;i++){w=STN.W(D.p[i*3],D.p[i*3+2]);P[i*3]=w[0];P[i*3+1]=D.p[i*3+1];P[i*3+2]=w[1];}
+ var g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(P,3));
+ g.setAttribute('uv',new THREE.BufferAttribute(new Float32Array(D.u),2));g.setIndex(D.i);
+ var fogV='varying float vF;',fogF='uniform vec3 fogColor;uniform float fogNear;uniform float fogFar;varying float vF;';
+ var mat=new THREE.ShaderMaterial({uniforms:STN.uni,
+  vertexShader:'varying vec2 vU;'+fogV+'void main(){vU=uv;vec4 mv=modelViewMatrix*vec4(position,1.0);vF=-mv.z;gl_Position=projectionMatrix*mv;}',
+  fragmentShader:'uniform sampler2D tD;uniform sampler2D tN;uniform float uD;uniform float uL;varying vec2 vU;'+fogF+
+   'void main(){vec3 c=uD<0.004?texture2D(tN,vU).rgb:(uD>0.996?texture2D(tD,vU).rgb*uL:mix(texture2D(tN,vU).rgb,texture2D(tD,vU).rgb*uL,uD));'+
+   'gl_FragColor=vec4(mix(c,fogColor,smoothstep(fogNear,fogFar,vF)),1.0);}'});
+ var m=new THREE.Mesh(g,mat);m.renderOrder=7;m.name='stationBaked';STN.root.add(m);
+ // plaza sheet
+ var G=D.ground,cor=[[G[0],G[3]],[G[1],G[3]],[G[1],G[2]],[G[0],G[2]]],gp=[],gl=[];
+ cor.forEach(function(c){w=STN.W(c[0],c[1]);gp.push(w[0],0.74,w[1]);gl.push(c[0],c[1]);});
+ var gg=new THREE.BufferGeometry();gg.setAttribute('position',new THREE.Float32BufferAttribute(gp,3));
+ gg.setAttribute('uv',new THREE.Float32BufferAttribute(gl,2));gg.setIndex([0,1,2,0,2,3]);
+ var u=Object.assign({},STN.uni,{cam:{value:new THREE.Vector3()}});STN.gu=u;
+ var gm=new THREE.ShaderMaterial({uniforms:u,transparent:true,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-2,
+  blending:THREE.CustomBlending,blendEquation:THREE.AddEquation,blendSrc:THREE.OneFactor,blendDst:THREE.OneMinusSrcAlphaFactor,
+  vertexShader:'varying vec2 vA;varying float vF;void main(){vA=uv;vec4 mv=modelViewMatrix*vec4(position,1.0);vF=-mv.z;gl_Position=projectionMatrix*mv;}',
+  fragmentShader:['uniform sampler2D gD;uniform sampler2D gN;uniform sampler2D mN;uniform float uD;uniform vec3 cam;varying vec2 vA;varying float vF;',
+   'const vec4 G=vec4('+G.map(function(x){return x.toFixed(1);}).join(',')+');',
+   'float h(vec2 p){return fract(sin(dot(p,vec2(12.98,78.23)))*43758.5);}',
+   'float ns(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.0-2.0*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}',
+   'vec3 mir(float a,float y){vec2 q=vec2((a+20.0)/168.0,y/50.0);if(q.x<0.0||q.x>1.0||q.y>1.0||q.y<0.0)return vec3(0.0);return texture2D(mN,q,1.6).rgb*smoothstep(0.0,0.04,q.x)*smoothstep(1.0,0.96,q.x);}',
+   'void main(){',
+   ' if((vA.x<-16.5&&vA.y<-1330.0)||(vA.x>127.6&&vA.y<-1351.6)||vA.y<-1369.9||(vA.x>152.0&&vA.y>-1352.0))discard;',
+   ' vec2 q=vec2((vA.x-G.x)/(G.y-G.x),(G.w-vA.y)/(G.w-G.z));',
+   ' vec3 n=texture2D(gN,q).rgb*0.85;float dk=(1.0-texture2D(gD,q).r)*0.75;',
+   ' vec3 v=normalize(vec3(vA.x,0.74,vA.y)-cam);vec3 add=vec3(0.0);',
+   ' if(uD<0.99&&v.z<-0.02){float w=ns(vA*1.7)*0.6+ns(vA*6.0)*0.4;float r=(-1370.0-vA.y)/v.z;',
+   '  float a=vA.x+v.x*r+(w-0.5)*1.6,y=-v.y*r;float s=0.6+y*0.10;',
+   '  vec3 c=(mir(a,y)*0.34+mir(a,y+s)*0.22+mir(a,max(0.0,y-s))*0.22+mir(a,y+2.0*s)*0.11+mir(a,max(0.0,y-2.0*s))*0.11);',
+   '  float fr=0.10+0.90*pow(1.0-clamp(-v.y,0.0,1.0),4.0);add=c*fr*(0.35+0.75*w);}',
+   ' float f=smoothstep(900.0,200.0,vF)*0.5+0.5;',
+   ' gl_FragColor=vec4((n+add)*(1.0-uD)*f,dk*uD);}'].join('\n')});
+ var gmesh=new THREE.Mesh(gg,gm);gmesh.renderOrder=6;gmesh.name='stationGround';STN.root.add(gmesh);
+ // signs (crisp, on the walls) and the live hands of the star clock
+ function pl(tex,w2,h2,a,y,s,ry){var c=STN.W(a,s),o=new THREE.Mesh(new THREE.PlaneGeometry(w2,h2),new THREE.MeshBasicMaterial({map:tex,transparent:true,depthWrite:false}));
+  o.position.set(c[0],y,c[1]);o.rotation.y=0.184+(ry||0);o.renderOrder=8;STN.root.add(o);return o;}
+ function txt(cw,ch,fn){var t=canvasTex(cw,ch,fn);t.anisotropy=4;return t;}
+ var jr=txt(512,68,function(g){g.fillStyle='#fff';g.textAlign='center';g.textBaseline='middle';g.font='800 50px sans-serif';g.fillText('JR 札幌駅',256,37);});
+ [4.5,108.5].forEach(function(a){pl(jr,10,1.33,a,7.25,-1369.72);});
+ var star=txt(256,192,function(g){g.fillStyle='#2f5fd0';g.beginPath();for(var k=0;k<8;k++){var r=k%2?10:34,an=-Math.PI/2+k*Math.PI/4;g.lineTo(128+r*Math.cos(an)*(k%4===0?1:0.75),44+r*Math.sin(an));}g.fill();
+  g.fillStyle='#f4f1e8';g.textAlign='center';g.font='700 42px serif';g.fillText('STELLAR',128,128);g.fillText('PLACE',128,172);});
+ [20.5,92.5].forEach(function(a){pl(star,5.4,4.05,a,21.5,-1370.2);});
+ 'DAIMARU'.split('').forEach(function(ch,k){var th=Math.PI/2*(k+1)/8;
+  pl(txt(64,80,function(g){g.fillStyle='#35c8b8';g.textAlign='center';g.font='800 70px sans-serif';g.fillText(ch,32,66);}),1.7,2.1,-32+12.25*Math.sin(th),51.6,-1348+12.25*Math.cos(th),th);});
+ var dm=txt(128,160,function(g){g.fillStyle='#35c8b8';g.beginPath();g.arc(64,56,46,0,Math.PI*2);g.fill();g.font='700 40px sans-serif';g.textAlign='center';g.fillText('大丸',64,148);});
+ pl(dm,2.5,3.1,-40,48.3,-1335.5);pl(dm,2.5,3.1,-19.5,48.3,-1356,Math.PI/2);
+ pl(txt(512,96,function(g){g.fillStyle='#35c8b8';g.beginPath();g.arc(46,48,38,0,Math.PI*2);g.fill();g.textBaseline='middle';g.font='800 74px sans-serif';g.fillText('DAIMARU',104,52,400);}),15,2.8,-63,47.6,-1412.2,Math.PI);
+ function hand(l,wd){var h2=new THREE.Mesh(new THREE.PlaneGeometry(wd,l),new THREE.MeshBasicMaterial({color:0xf5f5f0}));h2.geometry.translate(0,l/2-0.4,0);
+  var c=STN.W(56.5,-1369.9);h2.position.set(c[0],34.6,c[1]);h2.rotation.order='YXZ';h2.rotation.y=0.184;h2.renderOrder=8;STN.root.add(h2);return h2;}
+ STN.hh=hand(2.2,0.42);STN.mh=hand(3.1,0.28);
+ STN.root.children.forEach(function(o){o.userData.stn=1;});};
+STN.frame=function(day,hour){
+ if(STN.off)return;STN.t++;
+ // blend: the lit night picture until the sky is clearly bright
+ var d=Math.max(0,Math.min(1,(day-0.04)/0.40));d=d*d*(3-2*d);
+ if(STN.state===0){if(STN.t<90||STN.t%15||!HAND_BODIES||!STN.near())return;
+  STN.state=1;fetch('/underground/station/station.json?v=1').then(function(r){return r.json();}).then(function(j){STN.data=j;}).catch(function(){STN.state=9;});}
+ if(STN.state===9)return;
+ if(d<0.996){STN.load('station-night');STN.load('ground-night');STN.load('mirror-night');}
+ if(d>0.004)STN.load('station-day');
+ STN.load('ground-day');
+ var T=STN.tex,U=STN.uni;
+ if(STN.state===1){ // all pieces for this hour are here: swap in one frame
+  if(!STN.data||!T['ground-day']||(d<0.996&&(!T['station-night']||!T['ground-night']||!T['mirror-night']))||(d>0.004&&!T['station-day']))return;
+  STN.build();STN.state=2;STN.old.visible=false;STN.old.traverse(function(o){if(o.isMesh){o.geometry.dispose();[].concat(o.material).forEach(function(m){if(m.map)m.map.dispose();m.dispose();});}});STN.old.clear&&STN.old.clear();}
+ // the other picture may still be on its way after the time slider moved
+ if(!T['station-day'])d=0;else if(!T['station-night'])d=1;
+ U.tD.value=T['station-day']||T['station-night'];U.tN.value=T['station-night']||T['station-day'];
+ U.gD.value=T['ground-day'];U.gN.value=T['ground-night']||T['ground-day'];U.mN.value=T['mirror-night']||T['ground-day'];
+ if(!T['ground-night']||!T['mirror-night'])STN.gu.uD=U.uD;
+ U.uD.value=d;U.uL.value=0.72+0.28*Math.min(1,day*1.3);
+ U.fogColor.value.copy(scene.fog.color);U.fogNear.value=scene.fog.near;U.fogFar.value=scene.fog.far;
+ var C=Math.cos(0.184),S=Math.sin(0.184),x=camera.position.x-110.5,z=camera.position.z-380.5;
+ STN.gu.cam.value.set(C*x-S*z,camera.position.y,S*x+C*z);
+ var hr=hour%12;STN.hh.rotation.z=-hr/12*Math.PI*2;STN.mh.rotation.z=-(hr%1)*Math.PI*2;};
 (function landmarks(){
  // --- Sapporo Station: station shed, elevated platforms + trains to the
  // north, JR Tower (173m) at the east end, Stellar Place / Daimaru podium.
@@ -3981,12 +4084,12 @@ wallText(BLD({cx:90,cz:-842,w:96,d:92,h:42}),'S',32,16,20,3.6,'快活CLUB 札幌
     g.fillStyle='#d22630';g.textAlign='center';
     g.font='700 30px sans-serif';g.fillText('JR 札幌駅',1255,228);}});}
  // leaning glass cone in the south plaza in front of Daimaru (owner's photos)
- (function(){var CS=Math.cos(0.184),SN=Math.sin(0.184),a=-8,s2=-1318;
-  var x=110.5+CS*a+SN*s2,z=380.5-SN*a+CS*s2;
-  var cone=new THREE.Mesh(new THREE.CylinderGeometry(9,13,12,32,1,false),
+ (function(){var CS=Math.cos(0.184),SN=Math.sin(0.184),a=15.5,s2=-1336.5; // PLATEAU footprint (2026-12-25)
+  var x=110.5+CS*a+SN*s2,z=380.5-SN*a+CS*s2,scene=STN.old; // hidden once the baked station is in
+  var cone=new THREE.Mesh(new THREE.CylinderGeometry(6.5,8.8,12,32,1,false),
    new THREE.MeshLambertMaterial({color:0x6fa7c0,transparent:true,opacity:0.7,depthWrite:false}));
   cone.position.set(x,6,z);cone.rotation.set(0.22,0.184,0);cone.renderOrder=8;scene.add(cone);
-  var rim=new THREE.Mesh(new THREE.TorusGeometry(9.2,0.35,6,32),new THREE.MeshLambertMaterial({color:0xe8edf2}));
+  var rim=new THREE.Mesh(new THREE.TorusGeometry(6.7,0.35,6,32),new THREE.MeshLambertMaterial({color:0xe8edf2}));
   rim.position.set(x,12,z);rim.rotation.set(Math.PI/2+0.22,0,0);rim.renderOrder=8;scene.add(rim);})();
  // Station complex rebuilt 2026-12-11 from the PLATEAU massing (heights
  // per 10 m cell, street-grid metres a = east of Ekimae-dori, s = south of
@@ -3997,7 +4100,11 @@ wallText(BLD({cx:90,cz:-842,w:96,d:92,h:42}),'S',32,16,20,3.6,'快活CLUB 札幌
  // lower tier to 104 m and the shaft to 174 m. Walls are lit (Lambert),
  // opaque, and use small repeating window textures so the window size is
  // the same on every building (metres per bay below).
- (function sapporoStation(){
+ // v229: massing re-measured from PLATEAU per 1 m cell (the 2026-12-11
+ // boxes stood 10-30 m off: the east part covered ESTA's street front).
+ // These boxes are the fallback; the baked model (STN below,
+ // tools/station) takes their place as soon as it has loaded.
+ (function sapporoStation(scene){
   var CS=Math.cos(0.184),SN=Math.sin(0.184);
   function W(a,s2){return[110.5+CS*a+SN*s2,380.5-SN*a+CS*s2];}
   function bay(wpx,hpx,bw,bh,draw){return{tex:canvasTex(wpx,hpx,draw),bw:bw,bh:bh};}
@@ -4057,14 +4164,14 @@ wallText(BLD({cx:90,cz:-842,w:96,d:92,h:42}),'S',32,16,20,3.6,'快活CLUB 札幌
     var gr=g.createLinearGradient(0,0,0,h);gr.addColorStop(0,'#cfe0e6');gr.addColorStop(1,'#7f9fb0');
     g.fillStyle=gr;g.fillRect(4,8,w-8,h-14);g.fillStyle='#e8e0d0';g.fillRect(w/2-1,8,2,h-14);});
    // body with the south-east corner cut for the round tower (r 14)
-   block(-120,-44,-1415,-1342,10,37,wall,wall,wall,0x6b5f52); // Daimaru roof: dark warm membrane (aerial)
-   block(-44,-30,-1415,-1356,10,37,wall,wall,wall,0x6b5f52);
-   block(-120,-44,-1415,-1342,47,4,top,top,top,0x7d6f5e);
-   block(-44,-30,-1415,-1356,47,4,top,top,top,0x7d6f5e);
-   block(-121,-44,-1416,-1341,0,10,arch,arch,arch,0xd9d2c4);
-   block(-44,-29,-1416,-1356,0,10,arch,arch,arch,0xd9d2c4);
+   block(-107,-32,-1412,-1336,0,46,wall,wall,wall,0x6b5f52); // Daimaru roof: dark warm membrane (aerial)
+   block(-32,-20,-1412,-1348,0,46,wall,wall,wall,0x6b5f52);
+   block(-107,-32,-1412,-1336,46,4,top,top,top,0x7d6f5e);
+   block(-32,-20,-1412,-1348,46,4,top,top,top,0x7d6f5e);
+   block(-110,-26,-1337,-1330,0,10,arch,arch,arch,0xd9d2c4);
+   block(-20.5,-16.5,-1371,-1341,0,10,arch,arch,arch,0xd9d2c4);
    // round glass corner tower
-   var cc=W(-44,-1356),R=14,H=56,rt=round.tex.clone();rt.needsUpdate=true;
+   var cc=W(-32,-1348),R=12,H=53,rt=round.tex.clone();rt.needsUpdate=true;
    rt.wrapS=rt.wrapT=THREE.RepeatWrapping;rt.repeat.set(Math.round(2*Math.PI*R/3),Math.round((H-10)/4.5));
    var cyl=new THREE.Mesh(new THREE.CylinderGeometry(R,R,H-10,40,1,true),new THREE.MeshLambertMaterial({map:rt}));
    cyl.position.set(cc[0],10+(H-10)/2,cc[1]);cyl.renderOrder=7;scene.add(cyl);
@@ -4080,23 +4187,23 @@ wallText(BLD({cx:90,cz:-842,w:96,d:92,h:42}),'S',32,16,20,3.6,'快活CLUB 札幌
      new THREE.MeshLambertMaterial({map:tex,transparent:true}));
     m.position.set(c[0],y,c[1]);m.rotation.y=0.184+ry;m.renderOrder=9;scene.add(m);SURFACE_HIDE.push(m);return m;}
    var dir=Math.PI/4,da=Math.sin(dir)*(R+0.3),ds=Math.cos(dir)*(R+0.3);
-   face(txt('DAIMARU','#2fa39a'),18,3.2,-44+da,-1356+ds,H-3,dir,true);
-   face(txt('DAIMARU','#2fa39a'),12,2.2,-44+da,-1356+ds,12.2,dir,true);
+   face(txt('DAIMARU','#2fa39a'),18,3.2,-32+da,-1348+ds,H-3,dir,true);
+   face(txt('DAIMARU','#2fa39a'),12,2.2,-32+da,-1348+ds,12.2,dir,true);
    // green round logo on cream panels, south face and east face
    var logo=canvasTex(128,160,function(g){g.fillStyle='#efe9dd';g.fillRect(0,0,128,160);
     g.fillStyle='#1f8f6a';g.beginPath();g.arc(64,64,44,0,Math.PI*2);g.fill();
     g.strokeStyle='#efe9dd';g.lineWidth=5;for(var k=0;k<4;k++){g.beginPath();g.arc(64,96,30+k*9,Math.PI*1.15,Math.PI*1.85);g.stroke();}
     g.fillStyle='#1f8f6a';g.font='700 26px sans-serif';g.textAlign='center';g.fillText('大丸',64,142);});
-   face(logo,7,8.75,-64,-1341.7,46,0);
-   face(logo,7,8.75,-29.7,-1376,46,Math.PI/2);
+   face(logo,3,3.7,-44,-1335.5,47.9,0);
+   face(logo,3,3.7,-19.5,-1360,47.9,Math.PI/2);
    // the long banners in the dark strip beside the tower
    face(canvasTex(64,512,function(g){g.fillStyle='#2b3138';g.fillRect(0,0,64,512);
-    g.fillStyle='#f0e7c8';g.fillRect(8,10,22,480);g.fillStyle='#3a5a9a';g.fillRect(34,10,22,480);}),5.5,30,-63,-1341.6,27,0);
-   face(txt(L3('大丸札幌店','DAIMARU SAPPORO'),'#2b6f5c','#ece6da'),24,3,-95,-1341.6,49,0);
+    g.fillStyle='#f0e7c8';g.fillRect(8,10,22,480);g.fillStyle='#3a5a9a';g.fillRect(34,10,22,480);}),5.5,30,-39,-1335.5,27,0);
+   face(txt(L3('大丸札幌店','DAIMARU SAPPORO'),'#2b6f5c','#ece6da'),18,2.2,-72,-1335.5,48.3,0);
    // rooftop plant rows (aerial: dark units in rows on the membrane)
-   [[-112,-92,-1402,-1392],[-84,-66,-1402,-1392],[-112,-94,-1382,-1372],
-    [-86,-64,-1382,-1372],[-108,-88,-1362,-1352]].forEach(function(q){
-    block(q[0],q[1],q[2],q[3],51,2.6,deck,deck,deck,0xb8c0c8);});
+   [[-101,-81,-1403,-1393],[-73,-55,-1403,-1393],[-101,-83,-1383,-1373],
+    [-75,-53,-1383,-1373],[-97,-77,-1363,-1353]].forEach(function(q){
+    block(q[0],q[1],q[2],q[3],50,2.6,deck,deck,deck,0xb8c0c8);});
   })();
   // Station building and Stellar Place podium, south faces from the
   // owner's photos, in bands from the street up: lit shop glass; big tan
@@ -4120,53 +4227,49 @@ wallText(BLD({cx:90,cz:-842,w:96,d:92,h:42}),'S',32,16,20,3.6,'快活CLUB 札幌
    g.fillStyle='#d8e0dc';g.fillRect(0,0,3,h);g.fillRect(0,0,w,3);g.fillStyle='#5f7f78';g.fillRect(0,h-6,w,6);});
   function front(a0,a1,sf,bands){bands.forEach(function(b){       // thin facade layers
    block(a0,a1,sf-0.2,sf+(b[3]||0.6),b[0],b[1]-b[0],plain,b[2],plain,0xe4e0d6);});}
-  block(-30,140,-1420,-1376,0,47,plain,plain,plain,0x707880); // station roof: mid grey (aerial)
-  block(-26,136,-1416,-1380,47,4,green,green,green,0x6d7d78);          // top glass band (set back), muted green-grey roof
-  front(-30,140,-1376,[[0,10,shop],[10,26,panel],[26,31,winRow],[31,43,slits],[43,47,green,0.2]]);
-  block(140,235,-1420,-1342,0,40,plain,plain,plain,0xa8adb2); // Stellar podium roof: pale grey (aerial)
-  front(140,235,-1342,[[0,10,shop],[10,22,panel],[22,27,winRow],[27,37,slits],[37,40,green,0.2]]);
-  // rooftop plaza on the exposed south strip of the podium
-  // (aerial: pink-red paving with a green edge; Stellar Place 9F
-  //  "sora no hiroba Stella 9" rooftop plaza)
-  block(148,232,-1373,-1346,40,0.5,{color:0xc08574},{color:0xc08574},{color:0xc08574},0xc98d7c);
-  block(148,232,-1373,-1369,40.5,0.4,{color:0x5d7a58},{color:0x5d7a58},{color:0x5d7a58},0x6d8a64);
-  [[156,-1362],[186,-1362],[214,-1362]].forEach(function(q){
-   block(q[0],q[0]+12,q[1]-4,q[1]+4,40.5,2.2,deck,deck,deck,0xb8c0c8);}); // plant on the plaza roof
-  block(205,233,-1418,-1376,40,0.5,{color:0xc08574},{color:0xc08574},{color:0xc08574},0xc98d7c); // east strip of the plaza
-  // blue glass panel with the star clock (west part of the station)
+  block(-20,149,-1420,-1370,0,46,plain,plain,plain,0x707880); // station roof: mid grey (aerial)
+  block(17,93,-1395,-1374,46,4.8,green,green,green,0x6d7d78);
+  block(17,33,-1384,-1372.5,50.8,5.2,grey,grey,grey,0x8a9096);block(80,92.5,-1384,-1372.5,50.8,5.2,grey,grey,grey,0x8a9096);          // top glass band (set back), muted green-grey roof
+  front(-20,128.5,-1370,[[0,12,shop],[12,28,panel],[28,38,winRow],[38,46,slits]]);
+  // east end: block, white pylon, low Stellar front with the roof garden
+  // behind it, east wing
+  block(128.5,148,-1376,-1355,0,46,plain,plain,plain,0xa8adb2);
+  block(127.6,137.2,-1361.5,-1351.6,0,49,{color:0xe2e2de},{color:0xe2e2de},{color:0xe2e2de},0xe2e2de);
+  block(148,207,-1376,-1357.5,0,27,plain,plain,plain,0xc98d7c);
+  block(148,207,-1357.5,-1355,0,36,plain,plain,plain,0xa8adb2);
+  front(148,207,-1355,[[0,12,shop],[12,26,panel],[26,36,winRow]]);
+  block(207,248,-1420,-1357,0,39,plain,plain,plain,0xa8adb2);
+  block(220,234,-1412,-1360,39,13,grey,grey,grey,0x8a9096);
+  // glass panel with the star clock (middle of the front)
   var blueGrid=bay(48,48,3,3,function(g,w,h){g.fillStyle='#1c3f7a';g.fillRect(0,0,w,h);
    g.fillStyle='#4a6ea6';g.fillRect(0,0,2,h);g.fillRect(0,0,w,2);});
-  block(12,34,-1376,-1374.4,8,40,blueGrid,blueGrid,blueGrid,0x1c3f7a);
+  block(48.5,64.5,-1370,-1369.2,8,36,blueGrid,blueGrid,blueGrid,0x1c3f7a);
   plate(canvasTex(160,160,function(g){g.fillStyle='#f4f1ea';g.fillRect(0,0,160,160);
    g.fillStyle='#16305e';g.beginPath();g.arc(80,80,66,0,Math.PI*2);g.fill();
    g.fillStyle='#ffffff';for(var t2=0;t2<12;t2++){var an=t2*Math.PI/6,x=80+54*Math.cos(an),y=80+54*Math.sin(an);
     g.beginPath();for(var k=0;k<10;k++){var r=k%2?3:7,aa=an+k*Math.PI/5;g.lineTo(x+r*Math.cos(aa),y+r*Math.sin(aa));}g.fill();}
    g.strokeStyle='#ffffff';g.lineCap='round';g.lineWidth=7;g.beginPath();g.moveTo(80,80);g.lineTo(80,34);g.stroke();
-   g.lineWidth=9;g.beginPath();g.moveTo(80,80);g.lineTo(104,94);g.stroke();}),13,13,23,-1374.2,38);
+   g.lineWidth=9;g.beginPath();g.moveTo(80,80);g.lineTo(104,94);g.stroke();}),7.5,7.5,56.5,-1369.1,34.6);
   // glass atrium of the main entrance, with its vertical signs
   var truss=bay(64,64,4,4,function(g,w,h){g.fillStyle='rgba(150,190,205,0.9)';g.fillRect(0,0,w,h);
    g.fillStyle='rgba(255,230,180,0.5)';g.fillRect(6,6,52,52);g.strokeStyle='#f0f0ec';g.lineWidth=4;
    g.strokeRect(0,0,w,h);g.beginPath();g.moveTo(0,0);g.lineTo(w,h);g.stroke();});
-  block(110,138,-1377,-1373.5,0,26,truss,truss,truss,0xe4e0d6);
-  function vsign(t,a,y,bg,fg,z){plate(canvasTex(96,384,function(g,w,h){g.fillStyle=bg;g.fillRect(0,0,w,h);
-   g.fillStyle=fg;g.font='800 54px sans-serif';g.textAlign='center';
-   for(var c=0;c<t.length;c++)g.fillText(t[c],w/2,58+c*(320/Math.max(t.length,1)));}),2.4,9.6,a,z===undefined?-1376.1:z,y);}
-  vsign('JRTOWER',106,17,'#2a3440','#ffffff');vsign('STELLAR',142,17,'#2a3440','#ffffff',-1341.9);
+  block(-6.7,15.7,-1370,-1369.2,8,19.6,truss,truss,truss,0xe4e0d6);block(97.3,119.7,-1370,-1369.2,8,19.6,truss,truss,truss,0xe4e0d6);
   // JR Tower: beige grid with a dark blue glass strip down the middle of
   // each face, lower tier to 104 m, shaft to 174 m, lit crown
   var tw=bay(32,40,3.2,3.6,function(g,w,h){g.fillStyle='#e7dfcf';g.fillRect(0,0,w,h);
    g.fillStyle='#55697c';g.fillRect(8,10,16,20);g.fillStyle='rgba(255,216,150,0.5)';g.fillRect(8,10,16,20);});
   var strip=bay(48,48,3,3.6,function(g,w,h){g.fillStyle='#1f3a66';g.fillRect(0,0,w,h);
    g.fillStyle='#3e5f92';g.fillRect(0,0,w,3);g.fillRect(0,0,2,h);});
-  block(142,202,-1420,-1376,40,64,tw,tw,tw,0x8a8d90); // JR Tower lower tier roof
-  block(150,200,-1420,-1385,104,58,tw,tw,tw,0x7d8288); // JR Tower shaft roof
-  [[167,185,-1376.8,-1375.6,40,64],[167,183,-1385.8,-1384.6,104,58],[142.6+0,143.8,-1406,-1392,40,64],
-   [149.4,150.6,-1410,-1396,104,58],[199.4,200.6,-1410,-1396,104,58],[201.4,202.6,-1406,-1392,40,64]].forEach(function(q){
+  block(149,207,-1419.6,-1376,27,75,tw,tw,tw,0x8a8d90); // JR Tower lower tier roof
+  block(153,202,-1411,-1385,102,60,tw,tw,tw,0x7d8288); // JR Tower shaft roof
+  [[148.6,153,-1380,-1375.6,27,75],[203,207.4,-1380,-1375.6,27,75],[148.6,149.4,-1409,-1398,27,73],[206.6,207.4,-1409,-1398,27,73],
+   [152.6,156,-1388,-1384.6,102,60],[199,202.4,-1388,-1384.6,102,60]].forEach(function(q){
    block(q[0],q[1],q[2],q[3],q[4],q[5],strip,strip,strip,0x1f3a66);});
-  block(150,200,-1420,-1385,162,10,towerTop,towerTop,towerTop,0x4a5058);
-  var crown=W(175,-1402.5);lmBox(50,2.4,35,crown[0],173.2,crown[1],0xd8d2c4,0.97);
+  block(153,202,-1411,-1385,162,9,towerTop,towerTop,towerTop,0x4a5058);
+  block(153,202,-1411,-1385,171,1.6,{color:0xd8d2c4},{color:0xd8d2c4},{color:0xd8d2c4},0x7d8288);
   // helipad on the JR Tower roof (official floor list: rooftop heliport)
-  (function(){var hp=W(175,-1402.5);
+  (function(){var hp=W(181.5,-1398);
    var tex=canvasTex(256,256,function(g){
     g.fillStyle='#3c4248';g.fillRect(0,0,256,256);
     g.strokeStyle='#e8e4da';g.lineWidth=10;
@@ -4176,18 +4279,17 @@ wallText(BLD({cx:90,cz:-842,w:96,d:92,h:42}),'S',32,16,20,3.6,'快活CLUB 札幌
    var m=new THREE.Mesh(new THREE.PlaneGeometry(24,24),
     new THREE.MeshBasicMaterial({map:tex,transparent:true,opacity:0.98,depthWrite:true}));
    m.rotation.x=-Math.PI/2;m.rotation.z=0.184;
-   m.position.set(hp[0],174.55,hp[1]);m.renderOrder=8;scene.add(m);})();
+   m.position.set(hp[0],172.9,hp[1]);m.renderOrder=8;scene.add(m);})();
   // plant on the exposed lower-tier roof strip (south of the shaft)
-  [[146,-1381],[164,-1381],[186,-1381]].forEach(function(q){
-   block(q[0],q[0]+10,q[1]-3,q[1]+3,104,3,deck,deck,deck,0xb8c0c8);});
+  [[156,-1380.5],[170,-1380.5],[186,-1380.5]].forEach(function(q){
+   block(q[0],q[0]+10,q[1]-2.5,q[1]+2.5,102,2.4,deck,deck,deck,0xb8c0c8);});
   // names on the south faces (lit panels, readable from the plaza)
   var ja=CFG.lang==='ja';
   function nameTex(t,bg,fg){return canvasTex(512,128,function(g,w,h){g.fillStyle=bg;g.fillRect(0,0,w,h);
    g.fillStyle=fg;g.textAlign='center';g.textBaseline='middle';g.font='800 64px sans-serif';g.fillText(t,w/2,h/2+4,w-40);});}
-  plate(nameTex(L3('JR 札幌駅','JR SAPPORO STATION'),'#1d2733','#ffffff'),30,7.5,60,-1375.1,6.5);
-  plate(nameTex(L3('ステラプレイス','STELLAR PLACE'),'#24303c','#ffffff'),40,7,188,-1341.6,32);
-  plate(nameTex('JR TOWER','#ece8de','#39434e'),26,6,175,-1384.4,166);
- })();
+  [4.5,108.5].forEach(function(a){plate(nameTex(L3('JR 札幌駅','JR SAPPORO STATION'),'#1d2733','#ffffff'),10.4,1.9,a,-1369.1,7.2);});
+  [20.5,92.5].forEach(function(a){plate(nameTex('STELLAR PLACE','#8a7058','#ffffff'),6,1.5,a,-1369.3,21);});
+ })(STN.old);
  // elevated platforms, canopies, tracks and trains (north side)
  var platZ=[-1046,-1064,-1082,-1100];
  platZ.forEach(function(z,pi){
@@ -8112,7 +8214,7 @@ wallText(BLD({cx:90,cz:-842,w:96,d:92,h:42}),'S',32,16,20,3.6,'快活CLUB 札幌
   for(var tx=60;tx<=156;tx+=16)                           // taxis, east side
    box(7,2,3,tx,1.25,108,0x2e3944,0.95);
   // Apia underground entrance glass pavilions on the plaza
-  [-120,-40,40,120].forEach(function(ax){
+  [0,40].forEach(function(ax){ // v229: the ones at -120/-40/120 stood inside Daimaru, the Apia dome and ESTA's street front
    var gp=P(ax,52);
    var glass=new THREE.Mesh(new THREE.CylinderGeometry(4.2,4.2,4.6,14),
     new THREE.MeshBasicMaterial({color:0xa8c8dc,transparent:true,opacity:0.55,depthWrite:false}));
@@ -15707,6 +15809,7 @@ function fxApplyLight(){
 var fxDummy=new THREE.Object3D();
 function fxFrame(dt,t){
  fxApplyLight();
+ STN.frame(fxDayEff,fxHour);
  // large visions: screen texture stays readable by day (near-full
  // opacity, true colours); at night brightness goes above 1 so the
  // screens glow against the dark facades. Colour only, no lights,
