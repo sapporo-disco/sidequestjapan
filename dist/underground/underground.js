@@ -1828,6 +1828,8 @@ function unitGeo(kind){
   case 'sph108':g=new THREE.SphereGeometry(1,10,8);break;
   case 'sph106':g=new THREE.SphereGeometry(1,10,6);break;
   case 'sph97':g=new THREE.SphereGeometry(1,9,7);break;
+  case 'twig':g=new THREE.CylinderGeometry(0.25,1,1,4,1,true);break;
+  case 'limb':g=new THREE.CylinderGeometry(0.66,1,1,5,1,true);break;
   case 'cyl5':g=new THREE.CylinderGeometry(1,1,1,5);break;
   default:g=new THREE.SphereGeometry(1,8,6);} // 'sph86'
  return _GEO[kind]=g;}
@@ -1847,6 +1849,11 @@ function batchAdd(kind,mat,order,pm,x,y,z,sx,sy,sz,rx,ry,rz){
  _bm.compose(_bp.set(x,y,z),_bq,_bs.set(sx,sy,sz));
  if(pm)_bm.premultiply(pm);
  bt.list.push(_bm.clone());}
+// tapered stick from a to b, r = half width at a
+function batchLimb(mat,order,pm,ax,ay,az,bx,by,bz,r,kind){
+ var l=Math.hypot(bx-ax,by-ay,bz-az)||1;
+ _bq.setFromUnitVectors(_bv.set(0,1,0),_bs.set((bx-ax)/l,(by-ay)/l,(bz-az)/l));_be.setFromQuaternion(_bq,'XYZ');
+ batchAdd(kind||'limb',mat,order,pm,(ax+bx)/2,(ay+by)/2,(az+bz)/2,r,l*1.02,r,_be.x,_be.y,_be.z);}
 function batchLines(mat,order,pts,pm){
  var key=mat.uuid+'|'+order,bt=LINE_BATCHES[key];
  if(!bt)bt=LINE_BATCHES[key]={mat:mat,order:order,pos:[]};
@@ -1864,7 +1871,7 @@ function flushBatches(){
    im.instanceMatrix.needsUpdate=true;
    im.frustumCulled=false; // instances span the whole city
    im.renderOrder=bt.order;scene.add(im);SURFACE_HIDE.push(im);done=true;
-   if(bt.mat===_trunkMat||bt.mat===_twigMat||bt.mat===_snowCapMat||_spruceMats.indexOf(bt.mat)>=0||TREE_MATS.indexOf(bt.mat)>=0)TREE_MESHES.push(im);
+   if(bt.mat===_trunkMat||bt.mat===_snowCapMat||bt.mat===_firSnowMat||_spruceMats.indexOf(bt.mat)>=0||TREE_MATS.indexOf(bt.mat)>=0)TREE_MESHES.push(im);
   }catch(err){done=false;}
   if(!done)bt.list.forEach(function(m){ // old three.js: plain meshes
    var mesh=new THREE.Mesh(geo,bt.mat);mesh.matrixAutoUpdate=false;
@@ -1877,34 +1884,36 @@ function flushBatches(){
   if(bt.mat===_branchMat)TREE_MESHES.push(ls);});
  BATCHES={};LINE_BATCHES={};}
 
-// Winter trees: bare deciduous (trunk + branching lines) or spruce
-// (layered, offset, squashed tiers). No plain cones. Deterministic
+// Winter trees: bare deciduous (trunk, solid limbs, fine branching lines)
+// or fir (five snowy skirts on one axis). Deterministic
 // variation from position so sizes and shapes differ tree to tree.
-var _trunkMat=new THREE.MeshLambertMaterial({color:0x5d4c3c,transparent:true,opacity:0.96,depthWrite:false});
+// v231: trunks, firs and their snow are solid and write depth. Before, the tiers of
+// a fir were painted over each other in the wrong order and looked crooked.
+var _trunkMat=new THREE.MeshLambertMaterial({color:0x5d4c3c,transparent:true,opacity:1,depthWrite:true});
 var _branchMat=new THREE.LineBasicMaterial({color:0x4a3d31,transparent:true,opacity:0.9,depthWrite:false});
 var _spruceMats=[0x33523e,0x3d5c46,0x2c4636].map(function(c){
- return new THREE.MeshLambertMaterial({color:c,transparent:true,opacity:0.96,depthWrite:false});});
+ return new THREE.MeshLambertMaterial({color:c,transparent:true,opacity:1,depthWrite:true});});
 var _snowCapMat=new THREE.MeshLambertMaterial({color:0xeaf1f8,transparent:true,opacity:0.92,depthWrite:false});
-var _twigMat=new THREE.MeshLambertMaterial({color:0x5a4a3c,transparent:true,opacity:0.55,depthWrite:false}); // bare twig clusters, dark like the branches (winter photos); white here read as snow lumps
+var _firSnowMat=new THREE.MeshLambertMaterial({color:0xd3dde8,transparent:true,opacity:1,depthWrite:true});
 function winterTree(parent,x,z,h,seed,spruce,noTwig){
  var pm=parentMatrix(parent);
  var rnd=function(n){var v=Math.sin(seed*127.1+n*311.7)*43758.5453;return v-Math.floor(v);};
- var trunkH=h*(spruce?0.22:0.42),tr=0.55+h*0.02;
+ var trunkH=h*(spruce?0.16:0.36),tr=spruce?0.10+h*0.012:0.16+h*0.018;
  batchAdd('trunk',_trunkMat,5,pm,x,trunkH/2,z,tr,trunkH,tr);
- if(spruce){
-  var tiers=4;
-  for(var i=0;i<tiers;i++){
-   var t=i/(tiers-1), r=(1-t*0.72)*h*0.30*(0.9+rnd(i)*0.25);
-   batchAdd('cone9',_spruceMats[i%3],5,pm,
-    x+(rnd(i+3)-0.5)*1.6,trunkH+h*0.16+i*h*0.19,z+(rnd(i+5)-0.5)*1.6,
-    r,h*0.34,r*(0.82+rnd(i+9)*0.3),0,rnd(i+7)*3.14,0);
-}
-  batchAdd('cone8',_snowCapMat,6,pm,x,h*0.98,z,h*0.07,h*0.12,h*0.07);
+ if(spruce){ // five skirts on one axis, each sitting in the one below, snow on every one
+  var fm=_spruceMats[Math.floor(rnd(1)*2.99)],y0=h*0.10,wide=0.235+rnd(2)*0.045;
+  for(var i=0;i<5;i++){
+   var t=i/4,r=h*(wide*(1-t)+0.062*t)*(0.96+rnd(i+3)*0.08),th=h*(0.34-0.08*t),ty=y0+h*0.155*i;
+   var sx=0.95+rnd(i+9)*0.10,ry=rnd(i+7)*3.14;
+   batchAdd('cone9',fm,5,pm,x,ty+th/2,z,r,th,r*sx,0,ry,0);
+   batchAdd('cone9',_firSnowMat,5,pm,x,ty+th*(0.675+rnd(i+13)*0.02)+h*0.006,z,r*0.67,th*0.63,r*sx*0.67,0.05*(rnd(i+15)-0.5),ry,0.05*(rnd(i+17)-0.5));
+  }
  }else{
   var pts=[];
   function branch(bx,by,bz,dx,dy,dz,len,depth,n){
    var ex=bx+dx*len,ey=by+dy*len,ez=bz+dz*len;
-   pts.push(bx,by,bz,ex,ey,ez);
+   if(depth>=2)batchLimb(_trunkMat,5,pm,bx,by,bz,ex,ey,ez,tr*(depth===3?0.66:0.42),depth===3?'limb':'twig'); // the thick ones have a body
+   else pts.push(bx,by,bz,ex,ey,ez);
    if(depth<=0)return;
    var kids=depth>1?3:2;
    for(var k=0;k<kids;k++){
@@ -1914,13 +1923,8 @@ function winterTree(parent,x,z,h,seed,spruce,noTwig){
     var ndy=Math.abs(dy)*Math.cos(tilt)+0.35;
     var nl=Math.hypot(ndx,ndy,ndz)||1;
     branch(ex,ey,ez,ndx/nl,ndy/nl,ndz/nl,len*(0.62+rnd(n+k)*0.18),depth-1,n*3+k+1);}}
-  branch(x,trunkH*0.75,z,(rnd(1)-0.5)*0.3,1,(rnd(2)-0.5)*0.3,h*0.30,3,1);
+  branch(x,trunkH*0.985,z,(rnd(1)-0.5)*0.2,1,(rnd(2)-0.5)*0.2,h*0.24,3,1);
   batchLines(_branchMat,5,pts,pm);
-  // a few snow-dusted twig clusters so the crown reads at distance
-  for(var c=0;c<(noTwig?0:3);c++)
-   batchAdd('ico',_twigMat,5,pm,
-    x+(rnd(c+20)-0.5)*h*0.34,h*(0.72+rnd(c+24)*0.22),z+(rnd(c+28)-0.5)*h*0.34,
-    h*0.034,h*0.026,h*0.034);
  }
 }
 
@@ -3403,11 +3407,13 @@ function signTexture(text,bg,fg){
  var tex=new THREE.CanvasTexture(cv);tex.anisotropy=4;signTexCache[key]=tex;return tex;}
 // Plain grid-aligned box. Goes into the instanced batches; use
 // lmBoxMesh when the caller needs the object itself (to tilt it etc).
+// a wall or roof is solid: at 0.9 the street and its shade showed through the roofs (v231)
+function solidOp(op){return op===undefined||op>=0.9?1:op;}
 function lmBox(w,h,d,x,y,z,color,op){
- batchAdd('box',bMat(color,op===undefined?0.94:op,true),7,null,x,y,z,w,h,d,0,0.184,0);}
+ batchAdd('box',bMat(color,solidOp(op),true),7,null,x,y,z,w,h,d,0,0.184,0);}
 function lmBoxMesh(w,h,d,x,y,z,color,op){
  var m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),
-  new THREE.MeshLambertMaterial({color:color,transparent:true,opacity:op===undefined?0.94:op,depthWrite:true}));
+  new THREE.MeshLambertMaterial({color:color,transparent:true,opacity:solidOp(op),depthWrite:true}));
  m.position.set(x,y,z);m.rotation.y=0.184;m.renderOrder=7;scene.add(m);SURFACE_HIDE.push(m);return m;}
 function facadeTex(w,h,base,win,cols,rows,litRatio){
  var cv=document.createElement('canvas');cv.width=512;cv.height=256;
@@ -3420,8 +3426,8 @@ function facadeTex(w,h,base,win,cols,rows,litRatio){
  g.fillStyle='rgba(0,0,0,0.25)';g.fillRect(0,246,512,10);
  var tex=new THREE.CanvasTexture(cv);tex.anisotropy=4;return tex;}
 function texBox(w,h,d,x,y,z,tex,roofColor){
- var side=wallMat(new THREE.MeshBasicMaterial({map:tex,color:0xd8e0e8,transparent:true,opacity:0.97,depthWrite:true}));
- var top=new THREE.MeshLambertMaterial({color:roofColor,transparent:true,opacity:0.97,depthWrite:true});
+ var side=wallMat(new THREE.MeshBasicMaterial({map:tex,color:0xd8e0e8,transparent:true,opacity:1,depthWrite:true}));
+ var top=new THREE.MeshLambertMaterial({color:roofColor,transparent:true,opacity:1,depthWrite:true});
  var m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),[side,side,top,top,side,side]);
  m.position.set(x,y,z);m.rotation.y=0.184;m.renderOrder=7;scene.add(m);return m;}
 var _beamUp=new THREE.Vector3(0,1,0);
