@@ -3307,8 +3307,8 @@ fetch('/sky/city2.json').then(function(r){return r.json();}).then(function(city)
   // section, between the tracks where the line runs in the road centre
   for(var pi=0;pi<centre.length;pi+=10){
    var n=normalAt(centre,pi),c0=centre[pi];
-   if(path[pi].side)[1,-1].forEach(function(sd){var d=(off[pi]+2.4)*sd;
-    batchAdd('box',poleMat,7,null,c0[0]+n[0]*d,3.6,c0[1]+n[1]*d,0.4,7.2,0.4);});
+   if(path[pi].side){if(off[pi]>13.5)[1,-1].forEach(function(sd){var d=(off[pi]+2.4)*sd;
+    batchAdd('box',poleMat,7,null,c0[0]+n[0]*d,3.6,c0[1]+n[1]*d,0.4,7.2,0.4);});}
    else if(off[pi]<3)batchAdd('box',poleMat,7,null,c0[0],3.6,c0[1],0.45,7.2,0.45);} // none in the middle of a corner
   // stops (names and blocks from the City): shelters on both sides
   var shelterRoof=bMat(0x2e3944,0.97,true),shelterGlass=bMat(0xa8c8dc,0.5,false);
