@@ -3990,7 +3990,7 @@ STN.build=function(){
  var gg=new THREE.BufferGeometry();gg.setAttribute('position',new THREE.Float32BufferAttribute(gp,3));
  gg.setAttribute('uv',new THREE.Float32BufferAttribute(gl,2));gg.setIndex([0,1,2,0,2,3]);
  var u=Object.assign({},STN.uni);STN.gu=u;
- var gm=new THREE.ShaderMaterial({uniforms:u,transparent:true,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-2,
+ var gm=new THREE.ShaderMaterial({uniforms:u,extensions:{derivatives:true},transparent:true,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-2,
   blending:THREE.CustomBlending,blendEquation:THREE.AddEquation,blendSrc:THREE.OneFactor,blendDst:THREE.OneMinusSrcAlphaFactor,
   vertexShader:'varying vec2 vA;varying float vF;varying vec3 vC;void main(){vA=uv;vec2 q=cameraPosition.xz-vec2(110.5,380.5);vC=vec3(0.98312*q.x-0.18296*q.y,cameraPosition.y,0.18296*q.x+0.98312*q.y);vec4 mv=modelViewMatrix*vec4(position,1.0);vF=-mv.z;gl_Position=projectionMatrix*mv;}',
   fragmentShader:['uniform sampler2D gD;uniform sampler2D gN;uniform sampler2D mN;uniform float uD;varying vec3 vC;varying vec2 vA;varying float vF;',
@@ -4003,22 +4003,26 @@ STN.build=function(){
    ' vec2 q=vec2((vA.x-G.x)/(G.y-G.x),(G.w-vA.y)/(G.w-G.z));',
    ' vec3 n=texture2D(gN,q).rgb*0.85;float dk=(1.0-texture2D(gD,q).r)*0.75;',
    ' vec3 v=normalize(vec3(vA.x,0.74,vA.y)-vC);vec3 add=vec3(0.0);',
-   ' if(uD<0.99&&v.z<-0.02){float w=ns(vA*1.7)*0.6+ns(vA*6.0)*0.4;float r=(-1370.0-vA.y)/v.z;',
+   ' if(uD<0.99&&v.z<-0.02){float w=mix(ns(vA*1.7)*0.6+ns(vA*6.0)*0.4,0.5,smoothstep(12.0,70.0,vF));float r=(-1370.0-vA.y)/v.z;',
    '  float a=vA.x+v.x*r+(w-0.5)*1.6,y=-v.y*r;float s=0.6+y*0.10;',
    '  vec3 c=(mir(a,y)*0.34+mir(a,y+s)*0.22+mir(a,max(0.0,y-s))*0.22+mir(a,y+2.0*s)*0.11+mir(a,max(0.0,y-2.0*s))*0.11);',
    '  float fr=0.10+0.90*pow(1.0-clamp(-v.y,0.0,1.0),4.0);add=c*fr*(0.35+0.75*w);}',
    ' float f=smoothstep(900.0,200.0,vF)*0.5+0.5;',
    // paving joints: 3 m slabs, only close up
-   ' vec2 jt=abs(fract(vA/3.0)-0.5)*3.0;float pv=smoothstep(0.045+vF*0.0012,0.0,1.5-max(jt.x,jt.y))*smoothstep(140.0,30.0,vF);',
-   ' dk=max(dk,0.07+0.05*ns(vA*0.35)+0.13*pv);n*=1.0-0.35*pv;add*=1.0-0.45*pv;',
-   ' gl_FragColor=vec4((n+add)*(1.0-uD)*f,dk*uD);}'].join('\n')});
+   ' vec2 jt=abs(fract(vA/3.0)-0.5)*3.0;vec2 jw=fwidth(vA)*0.9+0.03,jl=smoothstep(jw,vec2(0.0),1.5-jt)*clamp(0.05/jw,0.0,1.0);float pv=max(jl.x,jl.y);',
+   ' float sl=h(floor(vA/3.0)),gr=mix(ns(vA*9.0)*0.5+ns(vA*23.0)*0.5,0.5,smoothstep(6.0,40.0,vF));dk=max(dk,0.11+0.07*ns(vA*0.13)+0.05*sl+0.05*gr+0.22*pv)+dk*0.35;n*=1.0-0.35*pv;add*=1.0-0.45*pv;',
+   ' vec3 lit=n+add;lit=lit/(1.0+0.45*lit);gl_FragColor=vec4(lit*(1.0-uD)*f,clamp(dk,0.0,0.85)*uD);}'].join('\n')});
  var gmesh=new THREE.Mesh(gg,gm);gmesh.renderOrder=6;gmesh.name='stationGround';STN.root.add(gmesh);
+ STN.dome(fogV,fogF);
  // signs (crisp, on the walls) and the live hands of the star clock
  function pl(tex,w2,h2,a,y,s,ry){var c=STN.W(a,s),o=new THREE.Mesh(new THREE.PlaneGeometry(w2,h2),new THREE.MeshBasicMaterial({map:tex,transparent:true,depthWrite:false}));
   o.position.set(c[0],y,c[1]);o.rotation.y=0.184+(ry||0);o.renderOrder=8;STN.root.add(o);return o;}
  function txt(cw,ch,fn){var t=canvasTex(cw,ch,fn);t.anisotropy=4;return t;}
- var jr=txt(512,68,function(g){g.fillStyle='#fff';g.textAlign='center';g.textBaseline='middle';g.font='800 50px sans-serif';g.fillText('JR 札幌駅',256,37);});
- [4.5,108.5].forEach(function(a){pl(jr,10,1.33,a,7.25,-1369.72);});
+ // station name over both entrances: free-standing dark letters with a pale
+ // glow behind them, right of the middle (photos dusk 2005, night 2023)
+ var jr=txt(512,104,function(g){g.textAlign='center';g.textBaseline='middle';g.font='800 62px sans-serif';g.shadowColor='#d8fff0';g.shadowBlur=16;g.fillStyle='#e8fff6';
+  g.fillText('JR 札幌駅',256,54,470);g.fillText('JR 札幌駅',256,54,470);g.shadowBlur=0;g.fillStyle='#16241f';g.fillText('JR 札幌駅',257,55,470);});
+ [8,112].forEach(function(a){pl(jr,8,1.62,a,7.4,-1369.6);});
  var star=txt(256,192,function(g){g.fillStyle='#2f5fd0';g.beginPath();for(var k=0;k<8;k++){var r=k%2?10:34,an=-Math.PI/2+k*Math.PI/4;g.lineTo(128+r*Math.cos(an)*(k%4===0?1:0.75),44+r*Math.sin(an));}g.fill();
   g.fillStyle='#f4f1e8';g.textAlign='center';g.font='700 42px serif';g.fillText('STELLAR',128,128);g.fillText('PLACE',128,172);});
  [20.5,92.5].forEach(function(a){pl(star,5.4,4.05,a,21.5,-1370.2);});
@@ -4031,6 +4035,53 @@ STN.build=function(){
   var c=STN.W(56.5,-1369.9);h2.position.set(c[0],34.6,c[1]);h2.rotation.order='YXZ';h2.rotation.y=0.184;h2.renderOrder=8;STN.root.add(h2);return h2;}
  STN.hh=hand(2.2,0.42);STN.mh=hand(3.1,0.28);
  STN.root.children.forEach(function(o){o.userData.stn=1;});};
+// The Apia dome: clear glass you can see through (photos 2025-06, night), a
+// white rim, pale green lattice columns inside. Far side, columns, near side
+// are drawn in that order; no light sums, about 1,200 triangles.
+STN.dome=function(fogV,fogF){
+ var N=40,A=15.5,S0=-1336.5;
+ function pt(i,k,top){var t=2*Math.PI*i/N,c=Math.cos(t),s=Math.sin(t),r=top?0.8:1;
+  return[A+7.4*r*k*c,top?10.4-(3.86*s+c)*k:0.5,S0+10.6*r*k*s];}
+ function mesh(fill,frag,opt,order){var P=[],U=[],I=[];fill(function(q,uv){var b=P.length/3; // q: 4 corners
+   q.forEach(function(v){var w=STN.W(v[0],v[2]);P.push(w[0],v[1],w[1]);});uv.forEach(function(v){U.push(v[0],v[1]);});I.push(b,b+1,b+2,b,b+2,b+3);});
+  var g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(P,3));g.setAttribute('uv',new THREE.Float32BufferAttribute(U,2));g.setIndex(I);g.computeVertexNormals();
+  var m=new THREE.Mesh(g,new THREE.ShaderMaterial(Object.assign({uniforms:Object.assign({},STN.uni),
+   vertexShader:'varying vec2 vU;varying vec3 vN;varying vec3 vE;'+fogV+'void main(){vU=uv;vN=normal;vec4 w=modelMatrix*vec4(position,1.0);vE=cameraPosition-w.xyz;vec4 mv=viewMatrix*w;vF=-mv.z;gl_Position=projectionMatrix*mv;}',
+   fragmentShader:'uniform sampler2D tT;uniform float uD;varying vec2 vU;varying vec3 vN;varying vec3 vE;'+fogF+
+    'float h(vec2 p){return fract(sin(dot(p,vec2(12.98,78.23)))*43758.5);}void main(){vec3 c;float a;'+frag+'gl_FragColor=vec4(mix(c,fogColor,smoothstep(fogNear,fogFar,vF)),a);}'},opt)));
+  m.renderOrder=order;m.name='stationDome';STN.root.add(m);return m;}
+ function mix(a,b,k){return[a[0]+(b[0]-a[0])*k,a[1]+(b[1]-a[1])*k,a[2]+(b[2]-a[2])*k];}
+ function wall(add){for(var i=0;i<N;i++){var a=pt(i,1,0),b=pt(i+1,1,0),c=pt(i,1,1),d=pt(i+1,1,1);
+  for(var j=0;j<6;j++)add([mix(b,d,j/6),mix(a,c,j/6),mix(a,c,(j+1)/6),mix(b,d,(j+1)/6)],[[(i+1)/2,j/6],[i/2,j/6],[i/2,(j+1)/6],[(i+1)/2,(j+1)/6]]);}}
+ // glass: thin dark joints, each pane catches the sky a little differently
+ var glass='vec2 q=vec2(vU.x,vU.y*6.0),i=floor(q),f=abs(fract(q)-0.5);vec2 fw=fwidth(q)*0.75;'+
+  'float ln=max(smoothstep(0.5-0.018-fw.x,0.5-0.010,f.x),smoothstep(0.5-0.022-fw.y,0.5-0.012,f.y));'+
+  'float fr=pow(1.0-abs(dot(normalize(vN),normalize(vE))),2.5),r=h(i);'+
+  'vec3 day=mix(vec3(0.17,0.30,0.31),vec3(0.62,0.76,0.84),clamp(fr*1.1+(r-0.5)*0.28+vU.y*0.22,0.0,1.0));'+
+  'vec3 glow=mix(vec3(0.62,0.72,0.62),vec3(0.05,0.09,0.10),smoothstep(-0.10,0.55,vU.y+(r-0.5)*0.12));'+
+  'vec3 ngt=glow+vec3(0.10,0.13,0.19)*fr+vec3(0.10,0.08,0.05)*r*(1.0-vU.y);'+
+  'c=mix(ngt,day,uD);a=mix(0.30+0.25*(1.0-vU.y)+0.30*fr,0.40+0.42*fr+(r-0.5)*0.16,uD);'+
+  'vec3 lc=mix(vec3(0.10,0.13,0.14),vec3(0.13,0.20,0.21),uD);c=mix(c,lc,ln*0.8);a=mix(a,0.82,ln*0.8);';
+ var T={transparent:true,depthWrite:false,extensions:{derivatives:true}};
+ mesh(wall,glass,Object.assign({side:THREE.FrontSide},T),8.1);
+ // lattice columns: two tubes and cross braces, on a cut-out picture
+ var lat=canvasTex(64,512,function(g){g.clearRect(0,0,64,512);g.strokeStyle='#fff';g.lineWidth=9;[9,55].forEach(function(x){g.beginPath();g.moveTo(x,0);g.lineTo(x,512);g.stroke();});
+  g.lineWidth=5;g.beginPath();for(var k=0;k<=10;k++)g.lineTo(k%2?55:9,k*51.2);g.stroke();for(k=0;k<=10;k++){g.beginPath();g.moveTo(9,k*51.2);g.lineTo(55,k*51.2);g.stroke();}});
+ var lm=mesh(function(add){for(var i=0;i<N;i+=4){var b=pt(i+1,0.90,0),t=pt(i+1,0.88,1),an=2*Math.PI*(i+1)/N,x=-Math.sin(an)*0.55,z=Math.cos(an)*0.55;
+   [[x,z],[Math.cos(an)*0.5,Math.sin(an)*0.5]].forEach(function(d){
+    add([[b[0]-d[0],b[1],b[2]-d[1]],[b[0]+d[0],b[1],b[2]+d[1]],[t[0]+d[0]*0.8,t[1]-0.3,t[2]+d[1]*0.8],[t[0]-d[0]*0.8,t[1]-0.3,t[2]-d[1]*0.8]],[[0,0],[1,0],[1,1],[0,1]]);});}},
+  'float m=texture2D(tT,vU).a;c=mix(mix(vec3(0.62,0.74,0.66),vec3(0.16,0.24,0.23),smoothstep(0.0,0.8,vU.y)),vec3(0.50,0.66,0.63),uD);a=m;if(a<0.02)discard;',
+  Object.assign({side:THREE.DoubleSide},T),8.2);
+ lm.material.uniforms.tT={value:lat};
+ mesh(wall,glass,Object.assign({side:THREE.BackSide},T),8.4);
+ // flat glass top and the white rim round it
+ mesh(function(add){for(var i=0;i<N;i++)add([pt(i,0.97,1),pt(i+1,0.97,1),pt(i+1,0.02,1),pt(i,0.02,1)],[[i/2,0],[(i+1)/2,0],[(i+1)/2,1],[i/2,1]]);},
+  'float f=abs(fract(vU.x)-0.5),l=smoothstep(0.44,0.48,f)+smoothstep(0.46,0.49,abs(fract(vU.y*3.0)-0.5));c=mix(vec3(0.05,0.08,0.09),vec3(0.50,0.62,0.66),uD);c=mix(c,mix(vec3(0.16),vec3(0.72,0.74,0.74),uD),min(l,1.0));a=0.72;',
+  Object.assign({side:THREE.DoubleSide},T),8.3);
+ mesh(function(add){for(var i=0;i<N;i++){var a=pt(i,1.015,1),b=pt(i+1,1.015,1),d=pt(i,0.93,1),e=pt(i+1,0.93,1);
+   add([[b[0],b[1]-0.55,b[2]],[a[0],a[1]-0.55,a[2]],a,b],[[1,0],[0,0],[0,1],[1,1]]);add([a,b,e,d].map(function(v){return[v[0],v[1]+0.01,v[2]];}),[[0,1],[1,1],[1,1],[0,1]]);}},
+  'float g=0.72+0.28*abs(normalize(vN).x*0.6+normalize(vN).z*0.5+0.4);c=mix(vec3(0.27,0.28,0.29),vec3(0.86,0.87,0.86),uD)*g*(0.75+0.25*vU.y);a=1.0;',
+  {side:THREE.DoubleSide},7.5);};
 STN.frame=function(day,hour){
  if(STN.off)return;
  // blend: the lit night picture until the sky is clearly bright
@@ -8218,14 +8269,21 @@ STN.frame=function(day,hour){
   for(var tx=60;tx<=156;tx+=16)                           // taxis, east side
    box(7,2,3,tx,1.25,108,0x2e3944,0.95);
   // Apia underground entrance glass pavilions on the plaza
-  [0,40].forEach(function(ax){ // v230: the ones at -120/-40/120 stood inside Daimaru, the Apia dome and ESTA's street front
+  // (v230: clear panes with joints, a thin roof and the stair head inside; the
+  // ones at -120/-40/120 stood inside Daimaru, the Apia dome and ESTA's street front)
+  var pvT=canvasTex(512,128,function(g){g.clearRect(0,0,512,128);var gr=g.createLinearGradient(0,0,0,128);
+   gr.addColorStop(0,'rgba(120,150,160,0.34)');gr.addColorStop(0.6,'rgba(150,180,184,0.20)');gr.addColorStop(1,'rgba(222,214,184,0.30)');
+   g.fillStyle=gr;g.fillRect(0,0,512,128);g.fillStyle='rgba(70,84,90,0.92)';
+   for(var k=0;k<14;k++)g.fillRect(Math.round(k*512/14),0,4,128);g.fillRect(0,0,512,5);g.fillRect(0,44,512,3);g.fillRect(0,120,512,8);});
+  [0,40].forEach(function(ax){
    var gp=P(ax,52);
-   var glass=new THREE.Mesh(new THREE.CylinderGeometry(4.2,4.2,4.6,14),
-    new THREE.MeshBasicMaterial({color:0xa8c8dc,transparent:true,opacity:0.55,depthWrite:false}));
-   glass.position.set(gp[0],2.3,gp[1]);glass.renderOrder=8;scene.add(glass);
-   var cap=new THREE.Mesh(new THREE.CylinderGeometry(4.6,4.6,0.7,14),
-    new THREE.MeshLambertMaterial({color:0x2e3944,transparent:true,opacity:0.97,depthWrite:false}));
-   cap.position.set(gp[0],4.9,gp[1]);cap.renderOrder=8;scene.add(cap);});
+   var glass=new THREE.Mesh(new THREE.CylinderGeometry(4.2,4.2,4.4,14,1,true),
+    new THREE.MeshBasicMaterial({map:pvT,transparent:true,side:THREE.DoubleSide,depthWrite:false}));
+   glass.position.set(gp[0],2.4,gp[1]);glass.rotation.y=0.184;glass.renderOrder=8;scene.add(glass);
+   box(3.0,2.5,4.6,ax,1.45,51.4,0xa9a49a,1);
+   var cap=new THREE.Mesh(new THREE.CylinderGeometry(4.5,4.5,0.32,28),
+    new THREE.MeshLambertMaterial({color:0x7f898f,transparent:true,opacity:0.99}));
+   cap.position.set(gp[0],4.76,gp[1]);cap.renderOrder=8;scene.add(cap);});
   // plaza lamps and benches in grid rows
   for(var lx=-150;lx<=150;lx+=50){
    box(0.4,9,0.4,lx,4.5,98,0x39424e,0.95);

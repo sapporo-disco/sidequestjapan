@@ -5,7 +5,7 @@ from PIL import Image,ImageFilter
 D,N,OUT=sys.argv[1:4];SZ=int(sys.argv[4]) if len(sys.argv)>4 else 2048;Q=int(sys.argv[5]) if len(sys.argv)>5 else 78
 os.makedirs(OUT,exist_ok=True);meta=json.load(open(D+'/meta.json'))
 PAD=3
-cards=[m for m in meta if m['n'] not in('ground','mirror')]
+cards=[m for m in meta if m['n'] not in('ground','mirror') and not m['n'].startswith('ap')]  # ap* = Apia dome: drawn as real see-through glass by STN.dome()
 def pack(cards,k):
     r=[]
     for m in cards: r.append((max(4,int(m['w']*k)),max(4,int(m['h']*k)),m))

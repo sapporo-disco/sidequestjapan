@@ -153,15 +153,34 @@ def win(f,u0,u1,y0,y1,d,g,nx=1,ny=1,fr=FRAME,t=0.07):
         x=u0+(u1-u0)*i/nx;f.box(fr,max(u0,x-t/2),min(u1,x+t/2),y0,y1,d,d+0.09)
     for j in range(ny+1):
         y=y0+(y1-y0)*j/ny;f.box(fr,u0,u1,max(y0,y-t/2),min(y1,y+t/2),d,d+0.09)
+rg=random.Random(11)
+PAN=[pm('pn%d'%i,c,0.03,0.6,em=(c,e)) for i,(c,e) in enumerate([((236,224,200),0.62),((246,240,226),0.80),((214,192,158),0.48),((176,160,138),0.34),((226,226,220),0.66)])]
 def goods(f,u0,u1,y0,y1,d,floor=3.0,dens=0.5):
-    # what is seen through shop glass: shelves, displays, posters, lamps (no names)
-    y=y0
-    while y<y1-0.8:
-        h=min(floor,y1-y);n=int((u1-u0)*dens*5)
-        for i in range(n):
-            w=rnd.choice((0.25,0.35,0.5,0.7,1.1));hh=rnd.choice((0.35,0.6,0.9,1.4));x=rnd.uniform(u0,max(u0,u1-w));yy=y+(0 if rnd.random()<0.6 else rnd.uniform(0.3,max(0.31,h-hh-0.3)))
-            f.rect(STUFF[rnd.choice((0,0,1,1,1,2,2,2,4,5,6,7,7,7,8))],x,min(u1,x+w),yy,min(y+h-0.25,yy+hh),d+0.01+0.012*i/max(1,n))
-        for i in range(int((u1-u0)/1.6)): x=u0+1.6*(i+0.5);f.rect(STUFF[3],x-0.35,x+0.35,y+h-0.2,y+h-0.1,d+0.03)
+    # what is seen through shop glass: one shop front beside the other on each floor. Quiet
+    # light panels, a header band, shelves or a low table with a figure; few strong colours
+    y=y0;fl=max(1,round((y1-y0)/floor));h=(y1-y0)/fl
+    for k in range(fl):
+        nb=max(1,round((u1-u0)/rg.uniform(3.0,4.6)));bw=(u1-u0)/nb
+        for b in range(nb):
+            a=u0+bw*b;e=a+bw;top=y+h-0.32;hd=min(0.42,h*0.13)
+            f.rect(rg.choice((PAN[0],PAN[0],PAN[1],PAN[1],PAN[2],PAN[3],PAN[4])),a,e,y,top,d+0.010)
+            f.rect(STUFF[rg.choice((0,1,8,8,7))],a+0.06,e-0.06,top-hd-0.1,top-0.1,d+0.014)
+            f.rect(STUFF[1],a-0.05,a+0.05,y,top,d+0.022)
+            m=a+bw*0.5;w=bw*rg.uniform(0.28,0.36);r=rg.random()
+            if r<0.45:      # shelves
+                for q in range(3):
+                    ys=y+0.35+q*0.55
+                    if ys>top-hd-0.5: break
+                    f.rect(STUFF[1],m-w,m+w,ys-0.05,ys,d+0.018);x=m-w+0.04
+                    while x<m+w-0.15:
+                        ww=rg.choice((0.10,0.14,0.20));f.rect(STUFF[rg.choice((0,1,1,2,2,7,7,7,4,5,6))],x,x+ww,ys,ys+rg.uniform(0.16,0.36),d+0.02);x+=ww+rg.choice((0.02,0.03,0.12))
+            elif r<0.8:     # table and one or two figures
+                f.rect(STUFF[1],m-w,m+w*0.4,y,y+0.75,d+0.018);f.rect(STUFF[2],m-w*0.8,m+w*0.2,y+0.75,y+0.95,d+0.02)
+                for q in range(rg.choice((1,2))):
+                    x=m+w*0.6+q*0.55;c=STUFF[rg.choice((0,8,5,7))];f.rect(c,x-0.15,x+0.15,y,y+1.3,d+0.02);f.rect(c,x-0.07,x+0.07,y+1.36,y+1.56,d+0.02)
+            else:           # doorway into the shop
+                f.rect(STUFF[8],m-w*0.7,m+w*0.7,y,y+min(2.2,h*0.62),d+0.018);f.rect(STUFF[1],m-w*0.55,m+w*0.55,y+0.02,y+min(2.05,h*0.58),d+0.02)
+        for q in range(max(1,int((u1-u0)/1.6))): x=u0+1.6*(q+0.5);f.rect(STUFF[3],x-0.45,min(u1,x+0.45),y+h-0.2,y+h-0.12,d+0.03)
         y+=h
 def pick(G,p1=0.35,p2=0.35):
     r=rnd.random();return G[2] if r<p2 else (G[1] if r<p2+p1 else G[0])
@@ -241,8 +260,10 @@ def station_front():
         w=a1-a0
         # lit interior: floors with ceilings, back wall
         f.rect(ATR,a0-1,a1+1,7,28.5,-9.0);goods(f,a0-0.5,a1+0.5,8.6,27.8,-8.95,4.8,0.7)
-        for y in (13.9,18.7,23.5): f.box(STL,a0-1,a1+1,y+1.0,y+1.08,-6.05,-5.98);f.box(DGF,a0-1,a1+1,y,y+1.0,-6.0,-5.97) if False else None
-        for y in (13.2,18.0,22.8): f.box(ATRF,a0-1,a1+1,y,y+0.7,-9,-6.0);f.box(LAMPW,a0,a1,y-0.06,y,-7.2,-7.0)
+        for y in (13.2,18.0,22.8):   # gallery floors, bowed towards the glass
+            f.box(LAMPW,a0,a1,y-0.06,y,-7.2,-7.0)
+            for q in range(14):
+                x0,x1=a0-1+(w+2)*q/14,a0-1+(w+2)*(q+1)/14;z=-6.6+2.4*math.cos((q+0.5-7)/7*math.pi/2);f.box(ATRF,x0,x1,y,y+0.62,-9,z);f.box(STL,x0,x1,y+1.62,y+1.70,z-0.06,z);f.box(LAMPW,x0,x1,y+0.02,y+0.09,z,z+0.02)
         f.box(ATRF,a0-1,a1+1,27.9,28.4,-9,-0.5);f.box(ATRF,a0-1,a1+1,7.6,8.2,-9,-0.5)
         for q in (a0-0.9,a1+0.7): f.box(ATRF,q,q+0.2,7.8,28.2,-9,-0.6)
         # glass wall 3 m back with white space-truss
@@ -261,7 +282,6 @@ def station_front():
             f.bar(WFR,(sx+q*1.9,8.6,-1.0),(sx+q*1.9,25.4,-1.0),0.08)
         # entrance doors below
         win(f,a0-0.2,a1+0.2,0.25,6.0,-1.6,SHOP2,14,1,STL);f.box(STL,a0,a1,2.9,3.05,-1.6,-1.4)
-        f.box(BLK,a0+w/2-5.2,a0+w/2+5.2,6.55,7.95,0.0,0.22)
     f.wall(STONE,X0,X0+144,0,45.4,ops,0.5)
     f.wall(STONE,-20.0,X0,0,45.4,[],0.5)
     f.box(FIN,-20,X0+144,45.4,46.0,-1.2,0.35);f.box(FIN,-20,X0+144,38.55,38.8,-0.3,0.22);f.box(FIN,-20,X0+144,28.35,28.75,-0.3,0.28);f.box(FIN,-20,X0+144,12.6,12.95,-0.3,0.25);f.box(FIN,-20,X0+144,7.95,8.35,-0.3,0.25)
@@ -368,8 +388,9 @@ def tower_face(g,u0,u1,y0,y1,strips,fh=4.0,cw=3.7,top=None,lit=0.22):
             n=max(1,round((b-a)/cw));p=(b-a)/n;y=y0+1.0
             ytop=y1-(top or 3)+1.6
             while y+fh<ytop:
+                lf=rnd.choice((0.35,0.7,0.7,1.0,1.0,1.7))
                 for i in range(n):
-                    x=a+p*(i+0.5);ops.append((x-0.95,x+0.95,y+0.6,y+2.7));g.rect(pick(TW,lit*0.6,lit),x-0.95,x+0.95,y+0.6,y+2.7,-0.4);g.box(DARK,x-0.03,x+0.03,y+0.6,y+2.7,-0.4,-0.3)
+                    x=a+p*(i+0.5);ops.append((x-0.95,x+0.95,y+0.6,y+2.7));g.rect(pick(TW,lit*0.6*lf,lit*0.8*lf),x-0.95,x+0.95,y+0.6,y+2.7,-0.4);g.box(DARK,x-0.03,x+0.03,y+0.6,y+2.7,-0.4,-0.3)
                 y+=fh
     return ops
 TL=(149.0,207.0,-1419.6,-1376.0,102.0);TS=(153.0,202.0,-1411.0,-1385.0,172.6)
@@ -497,10 +518,10 @@ top_poly=[dp(i,1) for i in range(DN)][::-1]
 # entrance canopies under the two atria
 CANO=[(-5.5,14.5),(98.5,118.5)]
 for a0,a1 in CANO:
-    abox(STL,a0,a1,6.15,6.45,SF+0.3,SF+6.0)
+    abox(STL,a0,a1,4.85,5.15,SF+0.3,SF+6.0)
     for i in range(5):
-        x=a0+0.4+(a1-a0-0.8)*i/4;abox(STL,x-0.12,x+0.12,0,6.2,SF+5.4,SF+5.64)
-    for i in range(6): x=a0+1.6+(a1-a0-3.2)*i/5;abox(LAMPW,x-0.35,x+0.35,6.09,6.14,SF+3,SF+3.25)
+        x=a0+0.4+(a1-a0-0.8)*i/4;abox(STL,x-0.12,x+0.12,0,4.9,SF+5.4,SF+5.64)
+    for i in range(6): x=a0+1.6+(a1-a0-3.2)*i/5;abox(LAMPW,x-0.35,x+0.35,4.79,4.84,SF+3,SF+3.25)
 # neighbours that only throw shade / catch light
 abox(CONC,153,248,0,float(os.environ.get('ESTA','44')),-1450+98,-1262)  # ESTA; ESTA=10 for the cards 3 m behind it (slS, ewS)
 abox(CONC,-54,172,12,16,-1520,-1421)
@@ -522,17 +543,17 @@ def area(a,y,s,ta,ty,ts,sx,sy,pw,col):
 if NIGHT:
     bg.inputs[0].default_value=(0.045,0.065,0.13,1);bg.inputs[1].default_value=0.55
     WARM=(1.0,0.86,0.72)
-    for a in range(-10,130,20): area(a,1.0,SF+17,a,30,SF,12,1,2600,WARM)          # flood lights on the front
+    for a in range(-10,130,20): area(a,1.0,SF+17,a,30,SF,12,1,2100,WARM)          # flood lights on the front
     for a in range(-98,-30,17): area(a,11.5,DS1+4.5,a,40,DS1,10,0.6,1700,(1,.80,.58))
     area(-14.5,11.5,-1357,-20,40,-1357,14,0.6,1500,(1,.80,.58));area(-18,11.5,-1339,-30,42,-1347,8,0.6,1700,(1,.80,.58))
-    for a in (165,190): area(a,104,-1368,a,130,-1385,20,1,9000,(1,.90,.76))
-    area(140,104,-1398,153,132,-1398,18,1,7000,(1,.90,.76));area(216,104,-1398,202,132,-1398,18,1,5000,(1,.90,.76))
-    for a in (165,192): area(a,28,-1362,a,60,-1376,22,1,9000,(1,.90,.76))
-    area(140,47,-1398,149,80,-1398,34,1,9000,(1,.90,.76))
+    for a in (165,190): area(a,104,-1368,a,130,-1385,20,1,1900,(1,.90,.76))
+    area(140,104,-1398,153,132,-1398,18,1,1500,(1,.90,.76));area(216,104,-1398,202,132,-1398,18,1,1100,(1,.90,.76))
+    for a in (165,192): area(a,28,-1362,a,60,-1376,22,1,1900,(1,.90,.76))
+    area(140,47,-1398,149,80,-1398,34,1,1900,(1,.90,.76))
     area(118,1,-1350,128,34,-1357,3,3,3000,(.92,.95,1));area(133,1,-1340,133,34,-1352,3,3,3000,(.92,.95,1))
     area(178,1,-1340,178,22,-1355,40,1,5000,WARM)
     for a in range(0,130,26): area(a,52,-1424,a,30,-1420,16,.6,800,(1,.85,.65))
-    for a in (165,190): area(a,104,-1424,a,130,-1411,20,1,4000,(1,.90,.76));area(a,20,-1440,a,60,-1420,22,1,9000,(1,.88,.74))
+    for a in (165,190): area(a,104,-1424,a,130,-1411,20,1,1000,(1,.90,.76));area(a,20,-1440,a,60,-1420,22,1,2200,(1,.88,.74))
 else:
     bg.inputs[0].default_value=(0.42,0.60,0.95,1);bg.inputs[1].default_value=0.75
     sun(207,33,3.6,1.2,(1,.93,.82))
@@ -585,7 +606,7 @@ card('aT',[[(-104,10.5,AS),(-26,10.5,AS),(AE,10.5,-1341),(AE,10.5,-1371),(-20,10
 for i,q in enumerate(dome): card('ap%02d'%i,[list(q)],11,0.6)
 card('apT',[top_poly],6,1)
 for i,(a,b) in enumerate(CANO):
-    card('cnT%d'%i,[hr(a,b,SF,SF+6,6.45)],4,1);card('cnS%d'%i,[vr(S(SF+6),a,b,6.05,6.45)],6,0.3);card('cnB%d'%i,[[(a,6.1,SF),(b,6.1,SF),(b,6.1,SF+6),(a,6.1,SF+6)]],6,0.5)
+    card('cnT%d'%i,[hr(a,b,SF,SF+6,5.15)],4,1);card('cnS%d'%i,[vr(S(SF+6),a,b,4.75,5.15)],6,0.3);card('cnB%d'%i,[[(a,4.8,SF),(b,4.8,SF),(b,4.8,SF+6),(a,4.8,SF+6)]],6,0.5)
 # ground light / shade, and the night front for the wet-pavement mirror
 EXTRA=[('ground',[hr(-125,262,-1376,-1286,0.02)],2.0,5.5),('mirror',[vr(f,-20,148,0,50)],6.0,0.8)]
 
