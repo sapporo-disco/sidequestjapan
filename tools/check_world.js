@@ -180,6 +180,10 @@ let THREE_V=null;const LOWB={on:true};
  const t0=Date.now();const r=await load(process.env.CW_LANG||'ja',{stacks:true,search:process.env.CW_SEARCH||'?wi=20261220'});const {scene,THREE}=r;THREE_V=THREE.Vector3;if(SELFTEST)plantSelftest(scene,THREE);scene.updateMatrixWorld(true);
  const v=new THREE.Vector3(),m4=new THREE.Matrix4();
  const onRoad={},signOff={},overRoad={},noBldg={},angleOff={},tooTall={},onGround={},onBldg={},pts=[],snap={},signs=[],solids={},riverOff={};
+ // the planted median of Ekimae-dori: the strip between the two carriageways, whose drawn widths
+ // meet in the middle (city2.json lines run 5.5 m either side of this line); 3 m each way is not lane
+ const EKI=[[-116,-835],[-101,-750],[-92,-700],[-73,-600],[-45,-450],[-17,-300],[2,-200],[21,-100],[40,0],[59,100],[76,200],[95,300],[106,360]];
+ const onMedian=(x,z)=>{for(let i=1;i<EKI.length;i++){const a=EKI[i-1],b=EKI[i];if(z<a[1]||z>b[1])continue;return Math.abs(x-a[0]-(b[0]-a[0])*(z-a[1])/(b[1]-a[1]))*0.983<3;}return false;};
  function visit(o,mw,st){const g=o.geometry;if(!g)return;if(!g.boundingBox)g.computeBoundingBox();const bb=g.boundingBox;
   let y0=1e9,y1=-1e9,x0=1e9,x1=-1e9,z0=1e9,z1=-1e9;
   for(const x of [bb.min.x,bb.max.x])for(const y of [bb.min.y,bb.max.y])for(const z of [bb.min.z,bb.max.z]){v.set(x,y,z).applyMatrix4(mw);
@@ -226,7 +230,7 @@ let THREE_V=null;const LOWB={on:true};
    if(fb<0.3&&fr<0.5&&!(y1<25&&inGreen(cx,cz))){(noBldg[mk]=noBldg[mk]||[]).push([+cx.toFixed(1),+cz.toFixed(1),Math.round(fb*100),lineOf(st)]);pts.push({x:+cx.toFixed(1),z:+cz.toFixed(1),y:+y1.toFixed(1),kind:'bldg',maker:mk,pct:Math.round(fb*100)});}}
   const isSign=/signPlane|texPlane/.test(mk);
   // a tree counts once, by its trunk (winterTree|Cylinder): its limbs and skirts stand where the trunk stands
-  if(inr/(N*N)>=0.5&&!/Tram/.test(mk)&&!/^batchLimb|^winterTree.*\|Cone$/.test(mk)){(onRoad[mk]=onRoad[mk]||[]).push([+cx.toFixed(1),+cz.toFixed(1),lineOf(st)]);pts.push({x:+cx.toFixed(1),z:+cz.toFixed(1),y:+y1.toFixed(1),kind:'road',maker:mk,line:lineOf(st)});}
+  if(inr/(N*N)>=0.5&&!/Tram/.test(mk)&&!/^batchLimb|^winterTree.*\|Cone$/.test(mk)&&!(/ekimaeDori/.test(mk)&&(x1-x0)*(z1-z0)<40&&onMedian(cx,cz))){(onRoad[mk]=onRoad[mk]||[]).push([+cx.toFixed(1),+cz.toFixed(1),lineOf(st)]);pts.push({x:+cx.toFixed(1),z:+cz.toFixed(1),y:+y1.toFixed(1),kind:'road',maker:mk,line:lineOf(st)});}
   if(isSign)signs.push({mk,cx,cz,y0,y1,yc:(y0+y1)/2,st});
   else if(y1-y0>5&&(x1-x0)*(z1-z0)>40&&!/Tree|tree|Tram/.test(mk)){const inv=new THREE.Matrix4().copy(mw).invert();const s3=new THREE.Vector3();mw.decompose(new THREE.Vector3(),new THREE.Quaternion(),s3);
    const so={mk,fb:inb/(N*N),bb:bb.clone(),inv,sc:Math.min(Math.abs(s3.x),Math.abs(s3.z))||1,y0,y1};for(let gx=Math.floor(x0/CELL);gx<=Math.floor(x1/CELL);gx++)for(let gz=Math.floor(z0/CELL);gz<=Math.floor(z1/CELL);gz++)(solids[gx+','+gz]=solids[gx+','+gz]||[]).push(so);}}

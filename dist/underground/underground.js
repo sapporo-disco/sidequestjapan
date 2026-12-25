@@ -1814,6 +1814,12 @@ under.rotation.x=-Math.PI/2;under.position.set(100,DEPTH-14,-220);scene.add(unde
 // park benches) used to be one mesh -- one draw call -- each. They are
 // collected here and drawn as a few InstancedMesh objects: same shapes,
 // same colours, same places, a fraction of the draw calls.
+// Ekimae-dori: middle of the two carriageways (road data), blocks between crossings
+var EKI={pts:[[-116,-835],[-101,-750],[-92,-700],[-73,-600],[-45,-450],[-17,-300],[2,-200],[21,-100],[40,0],[59,100],[76,200],[95,300],[106,360]],
+ cross:[[-728,16],[-594,11],[-464,16],[-337,22],[-207,12],[-161,9],[-127,12],[-63,7],[1,11],[65,7],[128,16],[254.5,12]],beds:[],trees:[],
+ pav:[[-637,'チ・カ・ホ'],[-377,'チ・カ・ホ'],[-93,'チ・カ・ホ'],[222,'ポールタウン']],
+ at:function(z){var p=EKI.pts,i=1;while(i<p.length-1&&z>p[i][1])i++;var a=p[i-1],b=p[i],f=(z-a[1])/(b[1]-a[1]);return [a[0]+(b[0]-a[0])*f,z];}};
+(function(){var z=-822;EKI.cross.concat([[362,16]]).forEach(function(c){var e=c[0]-c[1]/2-8;if(e-z>14)EKI.beds.push([z,e]);z=c[0]+c[1]/2+8;});})();
 var BATCHES={},LINE_BATCHES={},_GEO={},MAT_CACHE={},SURFACE_HIDE=[],surfaceHidden=null;
 var _bm=new THREE.Matrix4(),_bq=new THREE.Quaternion(),_be=new THREE.Euler(),
     _bp=new THREE.Vector3(),_bs=new THREE.Vector3(),_bv=new THREE.Vector3();
@@ -1890,7 +1896,7 @@ function flushBatches(){
 // v231: trunks, firs and their snow are solid and write depth. Before, the tiers of
 // a fir were painted over each other in the wrong order and looked crooked.
 var _trunkMat=new THREE.MeshLambertMaterial({color:0x5d4c3c,transparent:true,opacity:1,depthWrite:true});
-var _branchMat=new THREE.LineBasicMaterial({color:0x4a3d31,transparent:true,opacity:0.9,depthWrite:false});
+var _branchMat=new THREE.LineBasicMaterial({color:0x4a3d31,transparent:true,opacity:1,depthWrite:true}); // must write depth: roads and buildings are drawn later and wiped the twigs in front of them
 var _spruceMats=[0x33523e,0x3d5c46,0x2c4636].map(function(c){
  return new THREE.MeshLambertMaterial({color:c,transparent:true,opacity:1,depthWrite:true});});
 var _snowCapMat=new THREE.MeshLambertMaterial({color:0xeaf1f8,transparent:true,opacity:0.92,depthWrite:false});
@@ -2016,7 +2022,7 @@ function odoriFree(lx,lz,pad){pad=pad||0;
  var darkStone=new THREE.MeshLambertMaterial({color:0x2c2e33,transparent:true,opacity:0.97,depthWrite:false});
  var bronzeMat=new THREE.MeshLambertMaterial({color:0x4a5a50,transparent:true,opacity:0.97,depthWrite:false});
  var iceMat=new THREE.MeshBasicMaterial({color:0xcfe0ee,transparent:true,opacity:0.95,depthWrite:false});
- var hedgeMat=new THREE.MeshLambertMaterial({color:0x3d5c46,transparent:true,opacity:0.95,depthWrite:false});
+ var hedgeMat=new THREE.MeshLambertMaterial({color:0x3d5c46,transparent:true,opacity:1,depthWrite:true});
  function cxOf(chome){return ODORI_BLK[chome-1][0];}
  function cyl(r,h,x,y,z,mat){batchAdd('trunk',mat,6,gm,x,y,z,r,h,r);}
  function statue(x,z,h,mat){
@@ -2177,7 +2183,7 @@ function odoriFree(lx,lz,pad){pad=pad||0;
  var paveMat=new THREE.MeshLambertMaterial({color:0xa89880,transparent:true,opacity:0.96,depthWrite:false});
  var wallMat=new THREE.MeshLambertMaterial({color:0x6e767e,transparent:true,opacity:0.97,depthWrite:false});
  var railMat=new THREE.MeshLambertMaterial({color:0x3a444e,transparent:true,opacity:0.97,depthWrite:false});
- var lilacMat=new THREE.MeshLambertMaterial({color:0x24402c,transparent:true,opacity:0.95,depthWrite:false});
+ var lilacMat=new THREE.MeshLambertMaterial({color:0x24402c,transparent:true,opacity:1,depthWrite:true});
  var benchMat=new THREE.MeshLambertMaterial({color:0x7a5c42,transparent:true,opacity:0.97,depthWrite:false});
  var lampMat2=new THREE.MeshBasicMaterial({color:0xffe2b0,transparent:true,opacity:0.95,depthWrite:false});
  function riverAt(z){
@@ -3251,26 +3257,42 @@ fetch('/sky/city2.json').then(function(r){return r.json();}).then(function(city)
   function leg(from,dir,len,side){
    for(var s=(path.length?4:0);s<=len;s+=4){
     var p=[from[0]+dir[0]*s,from[1]+dir[1]*s],sn=snap(p,dir);
+    // beside both pavements of the whole street; snapping took one carriageway
+    // for the street and put a track in its middle (v231)
+    if(side&&p[1]<362)sn={q:EKI.at(p[1]),w:35};
+    // no jump onto another street at the end of a leg: carry straight on
+    var pv=path[path.length-1];if(pv&&s>8&&pv.side===side){var cq=[pv.p[0]+dir[0]*4,pv.p[1]+dir[1]*4],nq=sn?sn.q:p;
+     if(Math.hypot(nq[0]-cq[0],nq[1]-cq[1])>9)sn={q:cq,w:pv.w};}
     path.push({p:sn?sn.q:p,w:sn?Math.max(14,sn.w):30,side:side});}}
   leg([J[0]+Wd[0]*700,J[1]+Wd[1]*700],E,700,false); // Minami 1-jo, eastbound
   leg(J,Sd,419,true);                                // Ekimae-dori, southbound
   leg(C,Wd,760,false);                               // Tsukisamu-dori, westbound
-  // round the corners, then blend the track spacing
-  for(var it=0;it<4;it++){
-   path=path.map(function(o,i){
-    if(i<2||i>path.length-3)return o;
-    var sx=0,sz=0;for(var k=-2;k<=2;k++){sx+=path[i+k].p[0];sz+=path[i+k].p[1];}
-    return{p:[sx/5,sz/5],w:o.w,side:o.side};});}
-  var off=path.map(function(o){return o.side?Math.max(2.6,o.w/2-3.0):2.6;});
-  for(var it2=0;it2<6;it2++)off=off.map(function(v,i){
-   var a=off[Math.max(0,i-1)],b=off[Math.min(off.length-1,i+1)];return (a+v*2+b)/4;});
   function normalAt(pts,i){
    var a=pts[Math.max(0,i-1)],b=pts[Math.min(pts.length-1,i+1)];
    var dx=b[0]-a[0],dz=b[1]-a[1],L=Math.hypot(dx,dz)||1;return[-dz/L,dx/L];}
-  var centre=path.map(function(o){return o.p;});
-  function offsetLine(pts,d){return pts.map(function(p,i){var n=normalAt(pts,i);
-   var dd=Array.isArray(d)?d[i]:d;return[p[0]+n[0]*dd,p[1]+n[1]*dd];});}
-  var tracks=[offsetLine(centre,off),offsetLine(centre,off.map(function(v){return -v;}))];
+  // each track by itself (v231): straight along its leg at its own spacing, then one
+  // round curve per corner. Same number of points on both, stops are found by index.
+  var legs=[[],[],[]],li=0;
+  path.forEach(function(o,i){if(i&&((li===0&&o.side)||(li===1&&!o.side)))li++;legs[li].push(o);});
+  function trackLine(sd){
+   var L=legs.map(function(lg){var ps=lg.map(function(o){return o.p;});
+    for(var it=0;it<4;it++)ps=ps.map(function(q,i){if(i<2||i>ps.length-3)return q;
+     var x=0,z=0;for(var k=-2;k<=2;k++){x+=ps[i+k][0];z+=ps[i+k][1];}return [x/5,z/5];});
+    return ps.map(function(q,i){var n=normalAt(ps,i),d=sd*(lg[i].side?Math.max(2.6,lg[i].w/2-3.0):2.6);return [q[0]+n[0]*d,q[1]+n[1]*d];});});
+   for(var c=0;c<2;c++){
+    var A=L[c],B=L[c+1],a1=A[A.length-12],a2=A[A.length-16],b1=B[14],b2=B[18];
+    var ux=a1[0]-a2[0],uz=a1[1]-a2[1],vx=b2[0]-b1[0],vz=b2[1]-b1[1],ul=Math.hypot(ux,uz),vl=Math.hypot(vx,vz);ux/=ul;uz/=ul;vx/=vl;vz/=vl;
+    var det=ux*vz-uz*vx,s=((b1[0]-a1[0])*vz-(b1[1]-a1[1])*vx)/det,I=[a1[0]+ux*s,a1[1]+uz*s],R=sd>0?17:24;
+    var i0=A.length-1;while(i0>0&&(I[0]-A[i0][0])*ux+(I[1]-A[i0][1])*uz<R)i0--;
+    var i1=0;while(i1<B.length-1&&(B[i1][0]-I[0])*vx+(B[i1][1]-I[1])*vz<R)i1++;
+    var n=(A.length-i0)+i1,P0=A[i0],P1=B[i1];
+    for(var q=1;q<n;q++){var f=q/n,g=1-f,w=[g*g*P0[0]+2*g*f*I[0]+f*f*P1[0],g*g*P0[1]+2*g*f*I[1]+f*f*P1[1]];
+     if(i0+q<A.length)A[i0+q]=w;else B[i0+q-A.length]=w;}}
+   return L[0].concat(L[1],L[2]);}
+  var tracks=[trackLine(1),trackLine(-1)];
+  var centre=tracks[0].map(function(q,i){return [(q[0]+tracks[1][i][0])/2,(q[1]+tracks[1][i][1])/2];});
+  var off=tracks[0].map(function(q,i){return Math.hypot(q[0]-tracks[1][i][0],q[1]-tracks[1][i][1])/2;});
+  function offsetLine(pts,d){return pts.map(function(p,i){var n=normalAt(pts,i);return [p[0]+n[0]*d,p[1]+n[1]*d];});}
   var bedMat=new THREE.MeshBasicMaterial({color:0x2b3038,transparent:true,opacity:0.85,depthWrite:false,side:THREE.DoubleSide});
   var railMat=new THREE.MeshBasicMaterial({color:0xc3ccd5,transparent:true,opacity:0.9,depthWrite:false,side:THREE.DoubleSide});
   var wireMat=new THREE.LineBasicMaterial({color:0x3a434e,transparent:true,opacity:0.8,depthWrite:false});
@@ -3287,7 +3309,7 @@ fetch('/sky/city2.json').then(function(r){return r.json();}).then(function(city)
    var n=normalAt(centre,pi),c0=centre[pi];
    if(path[pi].side)[1,-1].forEach(function(sd){var d=(off[pi]+2.4)*sd;
     batchAdd('box',poleMat,7,null,c0[0]+n[0]*d,3.6,c0[1]+n[1]*d,0.4,7.2,0.4);});
-   else batchAdd('box',poleMat,7,null,c0[0],3.6,c0[1],0.45,7.2,0.45);}
+   else if(off[pi]<3)batchAdd('box',poleMat,7,null,c0[0],3.6,c0[1],0.45,7.2,0.45);} // none in the middle of a corner
   // stops (names and blocks from the City): shelters on both sides
   var shelterRoof=bMat(0x2e3944,0.97,true),shelterGlass=bMat(0xa8c8dc,0.5,false);
   var STOPS=[[C[0]+Wd[0]*55,C[1]+Wd[1]*55,'すすきの','SUSUKINO'],
@@ -8106,59 +8128,37 @@ STN.frame=function(day,hour){
  // underground entrance pavilions along the real avenue line (OSM),
  // from Sapporo Station through Odori to the Susukino crossing.
  (function ekimaeDori(){
-  var pts=[[-112,-830],[-78,-700],[-44,-540],[-24,-390],[-2,-250],[24,-120],[40,20],[48,180],[54,325]];
   // same shapes as before, drawn through the instanced batches
   function bx(w,h,d,x,y,z,color,op,rx,ry,rz){
    batchAdd('box',bMat(color,op,true),7,null,x,y,z,w,h,d,rx||0,ry===undefined?0.184:ry,rz||0);}
-  var crownM=bMat(0x4a4238,0.92,false),crownSnowM=bMat(0xe8eef4,0.85,false), // bare winter crown (dark twigs), thin snow on top only
-      shrubM=bMat(0x4d5f4c,0.97,false),shrubCapM=bMat(0xe8eef4,0.92,false),
+  var shrubM=bMat(0x4d5f4c,1,true),shrubCapM=bMat(0xe8eef4,1,true),
       lampM=bMat(0xffd9a0,0.95,false,true);
-  TREE_MATS.push(crownM,crownSnowM,shrubM,shrubCapM); // avenue trees: hide in cutaway
-  function tree(x,z,s){
-   bx(0.5*s,2.6*s,0.5*s,x,1.3*s,z,0x4a3a2c,0.95);
-   // winter: smaller bare crown with snow lying over the top
-   batchAdd('sph108',crownM,7,null,x,4.2*s,z,1.05*s,1.25*s,1.05*s);
-   batchAdd('sph106',crownSnowM,7,null,x,5.25*s,z,0.72*s,0.72*s*0.22,0.72*s);}
-  for(var i=1;i<pts.length;i++){
-   var a=pts[i-1],b=pts[i],len=Math.hypot(b[0]-a[0],b[1]-a[1]);
-   var ang=Math.atan2(b[0]-a[0],b[1]-a[1]);
-   // No solid slab over the avenue: the OSM carriageways, snow
-   // shoulders and markings underneath are drawn exactly like every
-   // other street. The 36m width reads from the two carriageways,
-   // the median and the tree rows, not from a dark overlay.
-   // Median planting strip (Ekimae-dori harunire median): light grey
-   // curb, snow-dusted muted bed, low shrubs and bare harunire trees.
-   // Segmented with gaps at crossings so it never reads as a painted
-   // line, and kept pale so it never reads as a dark trench.
-   var segLen=len-26;
-   bx(5.2,0.4,segLen,(a[0]+b[0])/2,0.2,(a[1]+b[1])/2,0x9aa2a8,0.97,0,ang,0);
-   bx(4.4,0.4,segLen,(a[0]+b[0])/2,0.45,(a[1]+b[1])/2,0x66755f,0.97,0,ang,0);
-   var nx0=(b[1]-a[1])/len,nz0=-(b[0]-a[0])/len;
-   for(var md=30;md<len-24;md+=13){
-    var mf=md/len,mx=a[0]+(b[0]-a[0])*mf,mz=a[1]+(b[1]-a[1])*mf;
-    var off=((md*7)%5)-2;
-    batchAdd('sph97',shrubM,7,null,mx+nx0*off*0.55,1.05,mz+nz0*off*0.55,
-     1.35,1.35*0.62,1.35*1.5,0,ang,0);
-    if(md%39<13)batchAdd('sph86',shrubCapM,7,null,mx+nx0*off*0.55,1.5,mz+nz0*off*0.55,
-     0.8,0.8*0.25,0.8*1.25,0,ang,0);}
-   for(var td=30;td<len-24;td+=36){       // harunire in the median
-    var tf=td/len,tx=a[0]+(b[0]-a[0])*tf,tz=a[1]+(b[1]-a[1])*tf;
-    bx(0.8,7.5,0.8,tx,4.4,tz,0x3d2e20,0.97);
-    for(var br=0;br<5;br++){
-     var ba=br*1.256+td;
-     bx(0.3,6.2,0.3,tx+Math.cos(ba)*2.1,9.8,tz+Math.sin(ba)*2.1,0x463628,0.95,
-      -Math.sin(ba)*0.62,0.184,Math.cos(ba)*0.62);}}
-   var nx=(b[1]-a[1])/len,nz=-(b[0]-a[0])/len;
-   for(var d=18;d<len-10;d+=36){
-    var f=d/len,x=a[0]+(b[0]-a[0])*f,z=a[1]+(b[1]-a[1])*f;
-    tree(x+nx*16.5,z+nz*16.5,1.25);tree(x-nx*16.5,z-nz*16.5,1.15);
-    bx(0.4,9.5,0.4,x+nx*13.5,4.75,z+nz*13.5,0x2c3540,0.95);
-    bx(0.4,9.5,0.4,x-nx*13.5,4.75,z-nz*13.5,0x2c3540,0.95);
-    batchAdd('sph86',lampM,9,null,x+nx*13.5,9.8,z+nz*13.5,0.85,0.85,0.85);
-    batchAdd('sph86',lampM,9,null,x-nx*13.5,9.8,z-nz*13.5,0.85,0.85,0.85);}}
+  TREE_MATS.push(shrubM,shrubCapM); // avenue trees: hide in cutaway
+  // Everything stands on EKI.at(z), the midpoint of the two carriageways in the
+  // road data; the hand points used before ran up to 24 m off it, through the
+  // buildings on the east side (v231). One bed per block, open at the crossings.
+  // Sidewalk trees are planted with the illumination below.
+  EKI.beds.forEach(function(q){
+   var a=EKI.at(q[0]),b=EKI.at(q[1]),len=Math.hypot(b[0]-a[0],b[1]-a[1]),ang=Math.atan2(b[0]-a[0],b[1]-a[1]);
+   var ux=(b[0]-a[0])/len,uz=(b[1]-a[1])/len,nx=uz,nz=-ux,cx=(a[0]+b[0])/2,cz=(a[1]+b[1])/2;
+   // light grey curb, snow-dusted muted bed, low shrubs, bare harunire trees
+   bx(4.4,0.4,len,cx,0.2,cz,0x9aa2a8,0.97,0,ang,0);
+   bx(3.6,0.4,len-0.8,cx,0.45,cz,0x66755f,0.97,0,ang,0);
+   for(var md=6,k=0;md<len-3;md+=13,k++){
+    var off=((k*7)%5)-2,sx=a[0]+ux*md+nx*off*0.4,sz=a[1]+uz*md+nz*off*0.4;
+    batchAdd('sph97',shrubM,7,null,sx,1.05,sz,1.2,0.8,1.8,0,ang,0);
+    if(k%3===0)batchAdd('sph86',shrubCapM,7,null,sx,1.5,sz,0.72,0.2,1.0,0,ang,0);}
+   var n=Math.max(1,Math.floor(len/24));
+   for(var i=0;i<n;i++){var d=len*(i+0.5)/n,tx=a[0]+ux*d,tz=a[1]+uz*d;
+    EKI.trees.push([tx,tz]);winterTree(scene,tx,tz,12.5,tx+tz*1.3,false);}
+   // lamps at the kerb (the carriageways are wider from Odori south), none at a pavilion
+   var kerb=q[0]<-200?16:18.8;
+   for(var ld=8;ld<len;ld+=34)[-kerb,kerb].forEach(function(o){var lx=a[0]+ux*ld+nx*o,lz=a[1]+uz*ld+nz*o;
+    if(o>0&&EKI.pav.some(function(e){return Math.abs(e[0]-3.5-lz)<9;}))return;
+    bx(0.4,9.5,0.4,lx,4.75,lz,0x2c3540,0.95);batchAdd('sph86',lampM,9,null,lx,9.8,lz,0.85,0.85,0.85);});});
   // underground entrance pavilions beside the avenue
-  [[-84,-640,'チ・カ・ホ'],[-8,-370,'チ・カ・ホ'],[16,-120,'チ・カ・ホ'],
-   [66,180,'ポールタウン'],[30,330,'ポールタウン']].forEach(function(e){
+  // on the east sidewalk (v231): they stood in the middle of the southbound lanes
+  EKI.pav.map(function(e){var c=EKI.at(e[0]);return [c[0]+19*0.983,c[1]-19*0.183,e[1]];}).concat([[30,330,'ポールタウン']]).forEach(function(e){
    var glass=new THREE.Mesh(new THREE.BoxGeometry(7,3.4,12),
     new THREE.MeshBasicMaterial({color:0xa8c8dc,transparent:true,opacity:0.55,depthWrite:false}));
    glass.position.set(e[0],1.7,e[1]);glass.rotation.y=0.184;glass.renderOrder=8;scene.add(glass);
@@ -8975,7 +8975,7 @@ STN.frame=function(day,hour){
   AKA_TREES.forEach(function(tp,i){
    winterTree(scene,tp[0],tp[1],14+(i%6)*2.4,i*5.3+tp[0],i%3===0);});
   // low shrubs with snow, scattered along the beds (not hedge boxes)
-  var shrubMat=new THREE.MeshLambertMaterial({color:0x4e6b52,transparent:true,opacity:0.95,depthWrite:false});
+  var shrubMat=new THREE.MeshLambertMaterial({color:0x4e6b52,transparent:true,opacity:1,depthWrite:true});
   for(var si=0;si<34;si++){
    var sx=-300+((si*67)%105),sz=-585+((si*41)%150);
    if(sx>-310&&sx<-300)continue;
@@ -9140,7 +9140,7 @@ STN.frame=function(day,hour){
    box(17,0.25,2.2,sx,2.4,sz,snowMat,5);});}
   // black planters in two rows down the middle, snow-capped shrubs
   var plantMat=new THREE.MeshLambertMaterial({color:0x2c2c30,transparent:true,opacity:0.97,depthWrite:false});
-  var shrubMat2=new THREE.MeshLambertMaterial({color:0x4e6b52,transparent:true,opacity:0.95,depthWrite:false});
+  var shrubMat2=new THREE.MeshLambertMaterial({color:0x4e6b52,transparent:true,opacity:1,depthWrite:true});
   for(var px=0;px<=72;px+=24){[-9.5,9.5].forEach(function(pz){
    box(7,1.7,3.2,px+8,1.7,pz,plantMat,5);
    var sh=new THREE.Mesh(new THREE.IcosahedronGeometry(2.1,0),shrubMat2);
@@ -9260,7 +9260,7 @@ STN.frame=function(day,hour){
   }
   // Ekimae-dori: median + sidewalk trees, Kita 4 to Minami 4.
   // North of Odori white/blue; Odori-Susukino colour programme (official).
-  if(WI.ekimae){
+  (function(){ // the trees stand all winter, the lights only in season (v231)
    // Centre line = midpoint of the two carriageways in the road data
    // (dist/sky/city2.json, primary/trunk pair) at each z. The street
    // follows the city grid (dx/dz = 0.186); hand points that flattened
@@ -9281,20 +9281,19 @@ STN.frame=function(day,hour){
      [[1,11,x+z],[-1,10.5,x-z]].forEach(function(sd){
       var wx=x+sd[0]*nx*18.5,wz=z+sd[0]*nz*18.5;
       if(EKI_CROSS.some(function(q){return Math.hypot(q[0]-wx,q[1]-wz)<3;}))return;
-      wiTree(E,wx,wz,sd[1],pal,sd[2],60);winterTree(scene,wx,wz,sd[1],sd[2],false,true);});}
-    for(var td=30;td<len-24;td+=36){
-     var tf=td/len,tx3=a[0]+(b2[0]-a[0])*tf,tz3=a[1]+(b2[1]-a[1])*tf;
-     wiTree(E,tx3,tz3,13,tz3<-190?WHITE:COLOR,tx3*2+tz3,70);}}
-   wiPoints(E,scene,4.5);
-  }
+      if(EKI.pav.some(function(e){var c=EKI.at(e[0]);return Math.hypot(c[0]+18.7-wx,c[1]-3.5-wz)<10;}))return;
+      if(WI.ekimae)wiTree(E,wx,wz,sd[1],pal,sd[2],60);winterTree(scene,wx,wz,sd[1],sd[2],false,true);});}}
+   if(WI.ekimae)EKI.trees.forEach(function(q){wiTree(E,q[0],q[1],12.5,q[1]<-190?WHITE:COLOR,q[0]*2+q[1],70);});
+   if(WI.ekimae)wiPoints(E,scene,4.5);
+  })();
   // Minami-1-jo W1-W3: 46 ginkgo both sides, about 300m (official).
   // Street centre from the road data: z = 7 - 0.186x at Ekimae-dori.
   if(WI.minami1){
    var M=[];
    for(var mx=340;mx>=-260;mx-=26){
     var mz=7-0.186*mx;
-    wiTree(M,mx,mz-13,13,[0xfff2cc,0xffffff,0xffd76a],mx,80);
-    wiTree(M,mx-13,mz+13+2.4,13,[0xfff2cc,0xffffff,0xffd76a],mx+5,80);}
+    [[mx,mz-13,mx],[mx-13,mz+13+2.4,mx+5]].forEach(function(q){
+     if(Math.abs(q[0]-EKI.at(q[1])[0])>19)wiTree(M,q[0],q[1],13,[0xfff2cc,0xffffff,0xffd76a],q[2],80);});} // none on the Ekimae-dori carriageway
    wiPoints(M,scene,4.5);
   }
   // Akarenga government building: garden trees + east roofline.
@@ -16040,6 +16039,7 @@ function fxApplyLight(){
   m.color.copy(m.userData.baseColor).multiplyScalar(f);
   m.color.b*=1+0.18*n;m.color.r*=1-0.08*n;}); // night facade: dark, slightly blue; day factor 1
  fxWinMat.opacity=fxState.night?0.95*Math.max(0,1-day*1.6):0;
+ _branchMat.color.setHex(0x4a3d31).multiplyScalar(0.30+0.70*dayEff); // twigs are unlit lines: darken with the trunk
  WI_MATS.forEach(function(m){m.opacity=0.85*Math.max(0,1-day*1.8);}); // illumination only toward evening/night
  if(fxClockEl)fxClockEl.textContent=fxClockText(h);
 }
