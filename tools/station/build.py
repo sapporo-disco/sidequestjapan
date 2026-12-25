@@ -34,7 +34,7 @@ def pm(name,rgb,var=0.05,vs=0.25,joint=None,em=None,rough=0.7,dem=None,clutter=0
     L.new(mr.outputs['Result'],mul.inputs['Scale']);out=mul.outputs['Vector']
     if col2:
         mx=N.new('ShaderNodeMix');mx.data_type='RGBA';n2=N.new('ShaderNodeTexNoise');n2.inputs['Scale'].default_value=col2[1];n2.inputs['Detail'].default_value=5
-        L.new(geo.outputs['Position'],n2.inputs['Vector']);r2=N.new('ShaderNodeMapRange');r2.inputs['From Min'].default_value=col2[2]-0.04;r2.inputs['From Max'].default_value=col2[2]+0.04
+        L.new(geo.outputs['Position'],n2.inputs['Vector']);r2=N.new('ShaderNodeMapRange');r2.inputs['From Min'].default_value=col2[2]-0.15;r2.inputs['From Max'].default_value=col2[2]+0.15
         L.new(n2.outputs['Fac'],r2.inputs['Value']);L.new(r2.outputs['Result'],mx.inputs['Factor']);L.new(out,mx.inputs['A']);mx.inputs['B'].default_value=(*lin(*col2[0]),1);out=mx.outputs['Result']
     if joint:
         sep=N.new('ShaderNodeSeparateXYZ');L.new(geo.outputs['Position'],sep.inputs[0])
@@ -84,7 +84,7 @@ TGL=pm('tgl',(40,46,58),0.12,dem=((120,140,170),0.10),em=((60,72,100),0.03))
 SHOP=pm('shop',(60,56,50),0.1,dem=((225,205,170),0.12),em=((255,200,128),0.62))
 SHOP2=pm('shop2',(56,58,60),0.1,dem=((205,212,212),0.14),em=((255,216,160),0.70))
 ATR=pm('atr',(92,96,98),0.08,dem=((190,205,215),0.10),em=((255,226,176),0.55))
-STUFF=[pm('sf%d'%i,c,0.05,em=(c,e)) for i,(c,e) in enumerate([((60,48,40),0.10),((120,96,76),0.25),((236,222,196),1.1),((255,246,226),1.7),((176,70,60),0.45),((70,104,150),0.45),((96,140,104),0.35),((206,170,110),0.8),((40,40,44),0.08)])]
+STUFF=[pm('sf%d'%i,c,0.05,em=(c,e)) for i,(c,e) in enumerate([((92,76,62),0.22),((136,114,92),0.34),((232,216,188),0.85),((255,246,226),1.5),((150,92,80),0.36),((104,116,136),0.36),((122,138,116),0.34),((196,166,120),0.6),((66,62,60),0.14)])]
 ATRF=pm('atrf',(176,174,168),0.03,dem=((230,230,225),0.03),em=((255,240,208),0.75))
 CGL=pm('cgl',(48,70,88),0.12,dem=((140,166,180),0.20),em=((60,84,130),0.035))
 CGR=pm('cgr',(150,170,184),0.03,em=((110,130,160),0.05))
@@ -95,8 +95,8 @@ CREAM=pm('cream',(214,204,184),0.05,0.2)
 DBR=pm('dbr',(126,110,97),0.07,0.3,(1.2,0.6,0.02,0.86,0.5))
 DBR2=pm('dbr2',(118,99,84),0.07,0.3)
 DCR=pm('dcr',(222,213,196),0.04)
-ROOF=pm('roof',(118,118,114),0.12,0.12,col2=((214,218,222),0.10,0.52))
-ROOF2=pm('roof2',(134,122,108),0.12,0.12,col2=((214,218,222),0.10,0.55))
+ROOF=pm('roof',(146,148,148),0.08,0.12,col2=((214,218,222),0.07,0.46))
+ROOF2=pm('roof2',(158,150,140),0.08,0.12,col2=((214,218,222),0.07,0.48))
 DECK=pm('deck',(170,120,104),0.08,0.3,col2=((222,226,230),0.12,0.56))
 GRASS=pm('grass',(94,116,84),0.12,0.4,col2=((222,226,230),0.2,0.55))
 PLANT=pm('plant',(166,172,176),0.06)
@@ -157,10 +157,10 @@ def goods(f,u0,u1,y0,y1,d,floor=3.0,dens=0.5):
     # what is seen through shop glass: shelves, displays, posters, lamps (no names)
     y=y0
     while y<y1-0.8:
-        h=min(floor,y1-y);n=int((u1-u0)*dens*2)
+        h=min(floor,y1-y);n=int((u1-u0)*dens*5)
         for i in range(n):
-            w=rnd.choice((0.4,0.6,0.9,1.4,2.0));hh=rnd.choice((0.5,0.9,1.3,1.8));x=rnd.uniform(u0,max(u0,u1-w));yy=y+(0 if rnd.random()<0.6 else rnd.uniform(0.3,max(0.31,h-hh-0.3)))
-            f.rect(STUFF[rnd.choice((0,0,1,1,2,2,3,4,5,6,7,7,8))],x,min(u1,x+w),yy,min(y+h-0.25,yy+hh),d+0.01+0.012*i/max(1,n))
+            w=rnd.choice((0.25,0.35,0.5,0.7,1.1));hh=rnd.choice((0.35,0.6,0.9,1.4));x=rnd.uniform(u0,max(u0,u1-w));yy=y+(0 if rnd.random()<0.6 else rnd.uniform(0.3,max(0.31,h-hh-0.3)))
+            f.rect(STUFF[rnd.choice((0,0,1,1,1,2,2,2,4,5,6,7,7,7,8))],x,min(u1,x+w),yy,min(y+h-0.25,yy+hh),d+0.01+0.012*i/max(1,n))
         for i in range(int((u1-u0)/1.6)): x=u0+1.6*(i+0.5);f.rect(STUFF[3],x-0.35,x+0.35,y+h-0.2,y+h-0.1,d+0.03)
         y+=h
 def pick(G,p1=0.35,p2=0.35):
@@ -502,7 +502,7 @@ for a0,a1 in CANO:
         x=a0+0.4+(a1-a0-0.8)*i/4;abox(STL,x-0.12,x+0.12,0,6.2,SF+5.4,SF+5.64)
     for i in range(6): x=a0+1.6+(a1-a0-3.2)*i/5;abox(LAMPW,x-0.35,x+0.35,6.09,6.14,SF+3,SF+3.25)
 # neighbours that only throw shade / catch light
-abox(CONC,153,248,0,44,-1450+98,-1262);
+abox(CONC,153,248,0,float(os.environ.get('ESTA','44')),-1450+98,-1262)  # ESTA; ESTA=10 for the cards 3 m behind it (slS, ewS)
 abox(CONC,-54,172,12,16,-1520,-1421)
 quad(GRND,[(-260,0,-1180),(420,0,-1180),(420,0,-1560),(-260,0,-1560)])
 

@@ -3949,10 +3949,10 @@ function loveFacade(id,f){
 [[44,20,193,'快活CLUB 狸小路店'],[303,20,145,'快活CLUB 狸小路2号店'],
 ].forEach(function(a){signPlane(a[3],20,3.6,a[0],a[1],a[2],0.184,'#26221f','#ffffff');});
 wallText(BLD({cx:90,cz:-842,w:96,d:92,h:42}),'S',32,16,20,3.6,'快活CLUB 札幌駅南口店','#26221f','#ffffff');
-// ---------- Sapporo Station, baked (v229, tools/station) ----------
+// ---------- Sapporo Station, baked (v230, tools/station) ----------
 // Station building / Stellar Place, JR Tower, Daimaru, the Apia dome:
 // modelled in Blender from the PLATEAU massing and photos, light and shade
-// rendered into one atlas for day and one for night. About 170 flat
+// rendered into one atlas for day and one for night. About 250 flat
 // pieces, no light sums on the phone. Loaded only when the station is
 // near and in view; until then (or if it fails, or ?stn=0) the plain
 // boxes of sapporoStation() stand in. A sheet over the plaza adds the
@@ -3989,25 +3989,28 @@ STN.build=function(){
  cor.forEach(function(c){w=STN.W(c[0],c[1]);gp.push(w[0],0.74,w[1]);gl.push(c[0],c[1]);});
  var gg=new THREE.BufferGeometry();gg.setAttribute('position',new THREE.Float32BufferAttribute(gp,3));
  gg.setAttribute('uv',new THREE.Float32BufferAttribute(gl,2));gg.setIndex([0,1,2,0,2,3]);
- var u=Object.assign({},STN.uni,{cam:{value:new THREE.Vector3()}});STN.gu=u;
+ var u=Object.assign({},STN.uni);STN.gu=u;
  var gm=new THREE.ShaderMaterial({uniforms:u,transparent:true,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-2,
   blending:THREE.CustomBlending,blendEquation:THREE.AddEquation,blendSrc:THREE.OneFactor,blendDst:THREE.OneMinusSrcAlphaFactor,
-  vertexShader:'varying vec2 vA;varying float vF;void main(){vA=uv;vec4 mv=modelViewMatrix*vec4(position,1.0);vF=-mv.z;gl_Position=projectionMatrix*mv;}',
-  fragmentShader:['uniform sampler2D gD;uniform sampler2D gN;uniform sampler2D mN;uniform float uD;uniform vec3 cam;varying vec2 vA;varying float vF;',
+  vertexShader:'varying vec2 vA;varying float vF;varying vec3 vC;void main(){vA=uv;vec2 q=cameraPosition.xz-vec2(110.5,380.5);vC=vec3(0.98312*q.x-0.18296*q.y,cameraPosition.y,0.18296*q.x+0.98312*q.y);vec4 mv=modelViewMatrix*vec4(position,1.0);vF=-mv.z;gl_Position=projectionMatrix*mv;}',
+  fragmentShader:['uniform sampler2D gD;uniform sampler2D gN;uniform sampler2D mN;uniform float uD;varying vec3 vC;varying vec2 vA;varying float vF;',
    'const vec4 G=vec4('+G.map(function(x){return x.toFixed(1);}).join(',')+');',
    'float h(vec2 p){return fract(sin(dot(p,vec2(12.98,78.23)))*43758.5);}',
    'float ns(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.0-2.0*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}',
-   'vec3 mir(float a,float y){vec2 q=vec2((a+20.0)/168.0,y/50.0);if(q.x<0.0||q.x>1.0||q.y>1.0||q.y<0.0)return vec3(0.0);return texture2D(mN,q,1.6).rgb*smoothstep(0.0,0.04,q.x)*smoothstep(1.0,0.96,q.x);}',
+   'vec3 mir(float a,float y){vec2 q=vec2((a+20.0)/168.0,y/50.0);if(q.x<0.0||q.x>1.0||q.y>1.0||q.y<0.0)return vec3(0.0);return texture2D(mN,q,1.6).rgb*smoothstep(0.0,0.04,q.x)*smoothstep(0.995,0.86,q.x);}',
    'void main(){',
    ' if((vA.x<-16.5&&vA.y<-1330.0)||(vA.x>127.6&&vA.y<-1351.6)||vA.y<-1369.9||(vA.x>152.0&&vA.y>-1352.0))discard;',
    ' vec2 q=vec2((vA.x-G.x)/(G.y-G.x),(G.w-vA.y)/(G.w-G.z));',
    ' vec3 n=texture2D(gN,q).rgb*0.85;float dk=(1.0-texture2D(gD,q).r)*0.75;',
-   ' vec3 v=normalize(vec3(vA.x,0.74,vA.y)-cam);vec3 add=vec3(0.0);',
+   ' vec3 v=normalize(vec3(vA.x,0.74,vA.y)-vC);vec3 add=vec3(0.0);',
    ' if(uD<0.99&&v.z<-0.02){float w=ns(vA*1.7)*0.6+ns(vA*6.0)*0.4;float r=(-1370.0-vA.y)/v.z;',
    '  float a=vA.x+v.x*r+(w-0.5)*1.6,y=-v.y*r;float s=0.6+y*0.10;',
    '  vec3 c=(mir(a,y)*0.34+mir(a,y+s)*0.22+mir(a,max(0.0,y-s))*0.22+mir(a,y+2.0*s)*0.11+mir(a,max(0.0,y-2.0*s))*0.11);',
    '  float fr=0.10+0.90*pow(1.0-clamp(-v.y,0.0,1.0),4.0);add=c*fr*(0.35+0.75*w);}',
    ' float f=smoothstep(900.0,200.0,vF)*0.5+0.5;',
+   // paving joints: 3 m slabs, only close up
+   ' vec2 jt=abs(fract(vA/3.0)-0.5)*3.0;float pv=smoothstep(0.045+vF*0.0012,0.0,1.5-max(jt.x,jt.y))*smoothstep(140.0,30.0,vF);',
+   ' dk=max(dk,0.07+0.05*ns(vA*0.35)+0.13*pv);n*=1.0-0.35*pv;add*=1.0-0.45*pv;',
    ' gl_FragColor=vec4((n+add)*(1.0-uD)*f,dk*uD);}'].join('\n')});
  var gmesh=new THREE.Mesh(gg,gm);gmesh.renderOrder=6;gmesh.name='stationGround';STN.root.add(gmesh);
  // signs (crisp, on the walls) and the live hands of the star clock
@@ -4029,10 +4032,11 @@ STN.build=function(){
  STN.hh=hand(2.2,0.42);STN.mh=hand(3.1,0.28);
  STN.root.children.forEach(function(o){o.userData.stn=1;});};
 STN.frame=function(day,hour){
- if(STN.off)return;STN.t++;
+ if(STN.off)return;
  // blend: the lit night picture until the sky is clearly bright
  var d=Math.max(0,Math.min(1,(day-0.04)/0.40));d=d*d*(3-2*d);
- if(STN.state===0){if(STN.t<90||STN.t%15||!HAND_BODIES||!STN.near())return;
+ if(STN.state===0){var now=performance.now();if(!STN.t0)STN.t0=now; // first picture first, then this
+  if(now-STN.t0<2500||now<(STN.tn||0)||!HAND_BODIES)return;STN.tn=now+250;if(!STN.near())return;
   STN.state=1;fetch('/underground/station/station.json?v=1').then(function(r){return r.json();}).then(function(j){STN.data=j;}).catch(function(){STN.state=9;});}
  if(STN.state===9)return;
  if(d<0.996){STN.load('station-night');STN.load('ground-night');STN.load('mirror-night');}
@@ -4049,8 +4053,6 @@ STN.frame=function(day,hour){
  if(!T['ground-night']||!T['mirror-night'])STN.gu.uD=U.uD;
  U.uD.value=d;U.uL.value=0.72+0.28*Math.min(1,day*1.3);
  U.fogColor.value.copy(scene.fog.color);U.fogNear.value=scene.fog.near;U.fogFar.value=scene.fog.far;
- var C=Math.cos(0.184),S=Math.sin(0.184),x=camera.position.x-110.5,z=camera.position.z-380.5;
- STN.gu.cam.value.set(C*x-S*z,camera.position.y,S*x+C*z);
  var hr=hour%12;STN.hh.rotation.z=-hr/12*Math.PI*2;STN.mh.rotation.z=-(hr%1)*Math.PI*2;};
 (function landmarks(){
  // --- Sapporo Station: station shed, elevated platforms + trains to the
@@ -4100,7 +4102,7 @@ STN.frame=function(day,hour){
  // lower tier to 104 m and the shaft to 174 m. Walls are lit (Lambert),
  // opaque, and use small repeating window textures so the window size is
  // the same on every building (metres per bay below).
- // v229: massing re-measured from PLATEAU per 1 m cell (the 2026-12-11
+ // v230: massing re-measured from PLATEAU per 1 m cell (the 2026-12-11
  // boxes stood 10-30 m off: the east part covered ESTA's street front).
  // These boxes are the fallback; the baked model (STN below,
  // tools/station) takes their place as soon as it has loaded.
@@ -8210,11 +8212,13 @@ STN.frame=function(day,hour){
   function P(lx,lz){return[-90+CS*lx+SN*lz,-1010-SN*lx+CS*lz];}
   function box(w,h,d,lx,y,lz,color,op){var p=P(lx,lz);
    return lmBox(w,h,d,p[0],y,p[1],color,op);}
-  box(340,0.5,54,0,0.25,92,0xe8eef4,0.95);                 // snowy plaza
+  // plaza, on to the station front; order 5: under the light sheet of STN (v230)
+  [[340,54,0,92],[143,31,-1.5,49.5]].forEach(function(q){var p=P(q[2],q[3]);
+   batchAdd('box',bMat(0xdadde0,0.95,true),5,null,p[0],0.25,p[1],q[0],0.5,q[1],0,0.184,0);});
   for(var tx=60;tx<=156;tx+=16)                           // taxis, east side
    box(7,2,3,tx,1.25,108,0x2e3944,0.95);
   // Apia underground entrance glass pavilions on the plaza
-  [0,40].forEach(function(ax){ // v229: the ones at -120/-40/120 stood inside Daimaru, the Apia dome and ESTA's street front
+  [0,40].forEach(function(ax){ // v230: the ones at -120/-40/120 stood inside Daimaru, the Apia dome and ESTA's street front
    var gp=P(ax,52);
    var glass=new THREE.Mesh(new THREE.CylinderGeometry(4.2,4.2,4.6,14),
     new THREE.MeshBasicMaterial({color:0xa8c8dc,transparent:true,opacity:0.55,depthWrite:false}));
@@ -8226,7 +8230,7 @@ STN.frame=function(day,hour){
   for(var lx=-150;lx<=150;lx+=50){
    box(0.4,9,0.4,lx,4.5,98,0x39424e,0.95);
    var lp=P(lx,98);
-   var lamp=new THREE.Mesh(new THREE.SphereGeometry(1.1,8,6),
+   var lamp=new THREE.Mesh(new THREE.SphereGeometry(0.5,8,6),
     new THREE.MeshBasicMaterial({color:0xffd9a0,transparent:true,opacity:0.95,depthWrite:false}));
    lamp.position.set(lp[0],9.3,lp[1]);lamp.renderOrder=9;scene.add(lamp);
    box(7,1,2.2,lx+22,0.9,98,0x6b5a48,0.95);}
@@ -8304,7 +8308,7 @@ STN.frame=function(day,hour){
   for(var lx=-150;lx<=150;lx+=50){
    box(0.4,9,0.4,lx,4.5,-162,0x39424e,0.95);
    var lp=P(lx,-162);
-   var lamp=new THREE.Mesh(new THREE.SphereGeometry(1.1,8,6),
+   var lamp=new THREE.Mesh(new THREE.SphereGeometry(0.5,8,6),
     new THREE.MeshBasicMaterial({color:0xffd9a0,transparent:true,opacity:0.95,depthWrite:false}));
    lamp.position.set(lp[0],9.3,lp[1]);lamp.renderOrder=9;scene.add(lamp);}
   // underground walkway entrances (glass pavilions, as south side)
@@ -9225,11 +9229,13 @@ STN.frame=function(day,hour){
    var CS=Math.cos(0.184),SN=Math.sin(0.184),S=[];
    function P(lx,lz){return[-90+CS*lx+SN*lz,-1010-SN*lx+CS*lz];}
    for(var lx=-150;lx<=150;lx+=30){
+    if(lx>110)continue;                                   // v230: stood inside ESTA
     var p=P(lx,98);wiTree(S,p[0],p[1],10,WHITE,lx*1.3,70);
-    var p2=P(lx+15,74);wiTree(S,p2[0],p2[1],8,COLOR,lx*2.1,50);
+    var p2=P(lx+15,74),in2=lx>80||lx===-60;               // v230: ESTA / inside the Apia dome
+    if(!in2)wiTree(S,p2[0],p2[1],8,COLOR,lx*2.1,50);
     // the tree under the lights: without it the bulbs floated in the
     // air over the bare plaza at night (v221 sweep 2026-12-21)
-    winterTree(scene,p[0],p[1],10,lx*1.3,false,true);winterTree(scene,p2[0],p2[1],8,lx*2.1,false,true);}
+    winterTree(scene,p[0],p[1],10,lx*1.3,false,true);if(!in2)winterTree(scene,p2[0],p2[1],8,lx*2.1,false,true);}
    wiPoints(S,scene,4.5);
   }
   // Nakajima Park "SNOWFISH" balloon over Shobugaike pond (Jan only)
