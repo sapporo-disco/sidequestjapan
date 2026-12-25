@@ -2516,7 +2516,8 @@ function buildingMaterial0(isRoof){
    '   float shop=step(0.08,fract(u/6.8))*step(fract(u/6.8),0.92)*step(0.25,vW.y/4.6);',
    '   float sh=hash(vec2(floor(u/6.8),floor(bk)));',
    '   vec3 shopCol=sh<0.75?vec3(0.98,0.86,0.66):vec3(0.58,0.68,0.80);',
-   '   col=mix(col,shopCol,shop*0.9);}',
+   '   col=mix(col,shopCol,shop*0.9);',
+   '   if(sta>0.5)col*=0.62+0.38*smoothstep(0.0,1.5,vW.y);}', // foot of the wall, station district (v231)
    '  if(sta>0.5&&vW.y>=4.6&&vW.y<6.1){', // muted sign band over station shopfronts
    '   float sb=hash(vec2(floor(u/9.0),floor(bk)));',
    '   vec3 band=mix(vec3(0.16,0.20,0.26),vec3(0.42,0.36,0.28),step(0.6,sb));',
@@ -4035,6 +4036,21 @@ STN.build=function(){
   var c=STN.W(56.5,-1369.9);h2.position.set(c[0],34.6,c[1]);h2.rotation.order='YXZ';h2.rotation.y=0.184;h2.renderOrder=8;STN.root.add(h2);return h2;}
  STN.hh=hand(2.2,0.42);STN.mh=hand(3.1,0.28);
  STN.root.children.forEach(function(o){o.userData.stn=1;});};
+// Foot shade round the station (v231, tools/station/contact.js + contact.py):
+// one grey picture of how much sky each spot of ground loses to the walls,
+// trunks, posts and kiosks standing there, multiplied over the ground. One
+// flat piece, no light sums. ?ct=0 turns it off.
+STN.contact=function(tex){tex.format=THREE.LuminanceFormat; // one byte a pixel: about 2.3 MB on the graphics side
+ var A0=-330,A1=406.4,S0=-1560,S1=-968,P=[];
+ [[A0,S1],[A1,S1],[A1,S0],[A0,S0]].forEach(function(c){var w=STN.W(c[0],c[1]);P.push(w[0],0.78,w[1]);});
+ var g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(P,3));
+ g.setAttribute('uv',new THREE.Float32BufferAttribute([0,0,1,0,1,1,0,1],2));g.setIndex([0,1,2,0,2,3]);
+ var m=new THREE.Mesh(g,new THREE.ShaderMaterial({uniforms:{t:{value:tex},k:STN.ck},transparent:true,depthWrite:false,
+  blending:THREE.CustomBlending,blendEquation:THREE.AddEquation,blendSrc:THREE.ZeroFactor,blendDst:THREE.SrcColorFactor,
+  vertexShader:'varying vec2 v;void main(){v=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.0);}',
+  fragmentShader:'uniform sampler2D t;uniform float k;varying vec2 v;void main(){float s=1.0-(1.0-texture2D(t,v).r)*k;gl_FragColor=vec4(pow(vec3(s),vec3(1.06,1.02,0.92)),1.0);}'}));
+ m.renderOrder=6.2;m.name='stationContact';STN.root.add(m);};
+STN.ck={value:1};
 // The Apia dome: clear glass you can see through (photos 2025-06, night), a
 // white rim, pale green lattice columns inside. Far side, columns, near side
 // are drawn in that order; no light sums, about 1,200 triangles.
@@ -4093,6 +4109,8 @@ STN.frame=function(day,hour){
  if(d<0.996){STN.load('station-night');STN.load('ground-night');STN.load('mirror-night');}
  if(d>0.004)STN.load('station-day');
  STN.load('ground-day');
+ if(STN.state===2&&qp.get('ct')!=='0')STN.load('contact',STN.contact);
+ STN.ck.value=0.9*d+0.8*(1-d);
  var T=STN.tex,U=STN.uni;
  if(STN.state===1){ // all pieces for this hour are here: swap in one frame
   if(!STN.data||!T['ground-day']||(d<0.996&&(!T['station-night']||!T['ground-night']||!T['mirror-night']))||(d>0.004&&!T['station-day']))return;

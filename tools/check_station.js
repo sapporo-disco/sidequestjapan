@@ -8,7 +8,7 @@ const size=n=>{const f=path.join(DIR,n);if(!fs.existsSync(f)){bad.push(n+' missi
 const used=[...new Set([...src.matchAll(/STN\.load\('([\w-]+)'\)/g)].map(m=>m[1]+'.webp'))];
 if(used.length<5)bad.push('STN.load() calls not found in underground.js');
 used.forEach(size);
-const day=size('station-day.webp')+size('ground-day.webp')+size('station.json');
+const day=size('station-day.webp')+size('ground-day.webp')+size('station.json')+size('contact.webp');
 const night=day-size('station-day.webp')+size('station-night.webp')+size('ground-night.webp')+size('mirror-night.webp');
 console.log('  day '+Math.round(day/1024)+' KB, night '+Math.round(night/1024)+' KB');
 if(Math.max(day,night)>LIMIT)bad.push('over '+LIMIT/1024+' KB for one time of day');
