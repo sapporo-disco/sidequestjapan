@@ -15196,8 +15196,12 @@ function animate(){
    if(tour.introT===undefined)tour.introT=tour.freeze?INTRO_END:0;
    if(tour.introT<INTRO_END){tour.phase='approach';
     // the baked gate room is still loading: stay on the black frame (at most 3 s)
-    var wgR=G?(G.style==='jr'?WG:GB[gateRoom(G.name)]):null,wgHold=wgR&&wgR.loading&&!wgR.data&&(tour.introT>=INTRO_OUT||qp.get('introT'))&&(tour.wgWait=(tour.wgWait||0)+dt)<3;
-    if(qp.get('introT')){if(!wgHold)tour.introT=+qp.get('introT');}else if(!wgHold)tour.introT+=Math.min(dt,1/30); // a slow first frame cannot skip the fade
+    // (the hold is decided on the next value: a frame that stepped past INTRO_OUT used to
+    // build the plain room before the baked one had arrived)
+    var wgR=G?(G.style==='jr'?WG:GB[gateRoom(G.name)]):null,
+     itN=qp.get('introT')?+qp.get('introT'):tour.introT+Math.min(dt,1/30); // a slow first frame cannot skip the fade
+    if(itN>=INTRO_OUT&&!tour.atGate&&wgR&&wgR.loading&&!wgR.data&&(tour.wgWait=(tour.wgWait||0)+dt)<3)itN=INTRO_OUT-0.001;
+    tour.introT=itN;
     var it=tour.introT;
     placeArrow(tour.arc0||0);
     if(it<INTRO_OUT){
