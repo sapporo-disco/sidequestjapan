@@ -41,9 +41,6 @@ const ALL=process.argv.includes('--all');
 // today and anything NEW stands out. Remove an entry once it is fixed.
 const ALLOW_ROAD=[
  [488,-282,45,'Chuo Bus Sapporo Terminal: buses drive through the ground floor'],
- [92,-1110,40,'未確認: OSM building north of Sapporo Station over road (under the JR elevated line?)'],
- [908,-1120,30,'未確認: PLATEAU 39x75 6m building over a road, east of the station'],
- [994,-1100,20,'未確認: PLATEAU 25x21 8m building over the same road'],
 ];
 const ALLOW_DOUBLE=[
  [-995,-219,30,'未確認 Grand Mercure: PLATEAU has a 25m block over the whole site, the hotel is drawn 68m'],
@@ -74,6 +71,8 @@ function margin(h,x,z){let m=1e9;for(let i=0;i<h.length;i++){const a=h[i],b=h[(i
  const r=await load('ja',{stacks:true});
  const {scene,THREE,F,uZones}=r;
  const city=JSON.parse(require('fs').readFileSync(path.join(__dirname,'../dist/sky/city2.json')));
+ require('./street').fit(city.roads); // the streets as drawn (v231)
+ const REAL=JSON.parse(require('fs').readFileSync(path.join(__dirname,'road_real_over.json'))),realOver=(x,z)=>REAL.some(r=>r.at?Math.hypot(x-r.at[0],z-r.at[1])<r.r:x>r.x[0]&&x<r.x[1]&&Math.abs(z-r.line[0]-r.line[1]*x)<r.half);
  // ---------- hand-drawn bodies ----------
  const bodies=[],seeThrough=[];const v=new THREE.Vector3(),m4=new THREE.Matrix4();
  function addBody(o,mw,st){
@@ -163,7 +162,7 @@ function margin(h,x,z){let m=1e9;for(let i=0;i<h.length;i++){const a=h[i],b=h[(i
  const RC=new Set(['trunk','primary','secondary','tertiary','residential','unclassified']);
  // metres a point is inside the carriageway of a car road (<=0: not on one)
  const RG={};city.roads.forEach(rd=>{if(!RC.has(rd.c))return;for(let i=1;i<rd.p.length;i++){const a=rd.p[i-1],b=rd.p[i];
-  for(let gx=Math.floor(Math.min(a[0],b[0])/50)-1;gx<=Math.floor(Math.max(a[0],b[0])/50)+1;gx++)for(let gz=Math.floor(Math.min(a[1],b[1])/50)-1;gz<=Math.floor(Math.max(a[1],b[1])/50)+1;gz++)(RG[gx+','+gz]=RG[gx+','+gz]||[]).push([a,b,(rd.w||8)/2]);}});
+  for(let gx=Math.floor(Math.min(a[0],b[0])/50)-1;gx<=Math.floor(Math.max(a[0],b[0])/50)+1;gx++)for(let gz=Math.floor(Math.min(a[1],b[1])/50)-1;gz<=Math.floor(Math.max(a[1],b[1])/50)+1;gz++)(RG[gx+','+gz]=RG[gx+','+gz]||[]).push([a,b,Math.min((rd.w||8)/2,Math.max(rd.fa[0][i-1],rd.fa[0][i],rd.fa[1][i-1],rd.fa[1][i]))]);}});
  function carriage(x,z){let best=-1e9;for(const [a,b,hw] of (RG[Math.floor(x/50)+','+Math.floor(z/50)]||[])){const dx=b[0]-a[0],dz=b[1]-a[1],l2=dx*dx+dz*dz||1;let t=((x-a[0])*dx+(z-a[1])*dz)/l2;t=Math.max(0,Math.min(1,t));const d=hw-Math.hypot(x-a[0]-t*dx,z-a[1]-t*dz);if(d>best)best=d;}return best;}
  const road=new Map();
  const ground=bodies.filter(b=>b.y0<4.5);
@@ -185,7 +184,7 @@ function margin(h,x,z){let m=1e9;for(let i=0;i<h.length;i++){const a=h[i],b=h[(i
    if(carriage(x,z)>=1.5)n++;}
   if(n>=40){const k='B'+bi+'|w';if(![...road.keys()].some(kk=>kk.startsWith('B'+bi+'|')))road.set(k,{len:0,area:n,kind:'hand',bi,ri:-1,x:b.cx,z:b.cz});}});
  road.forEach(e=>{
-  if(e.kind==='hand'&&e.len<6&&!e.area)return;if(e.kind==='data'&&e.len<6)return;
+  if(e.kind==='hand'&&e.len<6&&!e.area)return;if(e.kind==='data'&&(e.len<6||realOver(e.x,e.z)))return; // check_road.js sees to it that these stay clear of the lane
   const rd=e.ri>=0?city.roads[e.ri]:null;const rdesc=rd?rd.c+' w'+rd.w+' road#'+e.ri:'carriageway';
   if(e.kind==='data'){const c=comps[e.id];
    out.push(['ROAD',Math.round(e.len),c.src+' '+Math.round(c.mxx-c.mnx)+'x'+Math.round(c.mxz-c.mnz)+' h'+c.h.toFixed(0)+' on '+rdesc+' for '+Math.round(e.len)+' m',nameAt(c.cx,c.cz),Math.round(c.cx)+','+Math.round(c.cz),latlon(c.cx,c.cz),'']);}

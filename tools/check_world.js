@@ -47,15 +47,20 @@ function officialTop(x,z){let t=0;for(const r of REALH){if(Math.hypot(x-r.x,z-r.
  const v=r.h?r.h*1.05+2:r.floors?r.floors*3.6+6:0;if(v>t)t=v;}return t;}
 const KNOWN=path.join(__dirname,'world_known.json'),SNAP=path.join(__dirname,'world_snapshot.json'),MOVES=path.join(__dirname,'world_moves_ok.json');
 const city=JSON.parse(fs.readFileSync(path.join(ROOT,'dist/sky/city2.json')));
+const lined=city.roads.map(r=>({c:r.c,p:r.p.map(q=>q.slice())})); // the street as mapped: which way it runs (a fitted lane bends a little round houses)
 require('./street').fit(city.roads); // as drawn since v231: r.p moved a little, r.fa = half widths per side
 const SKIP_ROAD=/^(pedestrian|footway|service|path|steps|cycleway|track|living_street)$/;
-const CELL=50,rg={},segs=[];
+const CELL=50,rg={},segs=[],lg={},lsegs=[];
 function gk(x,z){return Math.floor(x/CELL)+','+Math.floor(z/CELL);}
 city.roads.forEach(r=>{if(SKIP_ROAD.test(r.c||''))return;
  for(let i=1;i<r.p.length;i++){const a=r.p[i-1],b=r.p[i],si=segs.length;segs.push([a,b,Math.max(r.fa[0][i-1],r.fa[0][i]),Math.max(r.fa[1][i-1],r.fa[1][i])]);
   for(let gx=Math.floor(Math.min(a[0],b[0])/CELL)-1;gx<=Math.floor(Math.max(a[0],b[0])/CELL)+1;gx++)
    for(let gz=Math.floor(Math.min(a[1],b[1])/CELL)-1;gz<=Math.floor(Math.max(a[1],b[1])/CELL)+1;gz++)(rg[gx+','+gz]=rg[gx+','+gz]||[]).push(si);}});
-function roadDir(x,z,maxD){let best=maxD,ang=null;for(const i of rg[gk(x,z)]||[]){const [a,b]=segs[i];const vx=b[0]-a[0],vz=b[1]-a[1],L2=vx*vx+vz*vz||1;
+lined.forEach(r=>{if(SKIP_ROAD.test(r.c||''))return;
+ for(let i=1;i<r.p.length;i++){const a=r.p[i-1],b=r.p[i],si=lsegs.length;lsegs.push([a,b]);
+  for(let gx=Math.floor(Math.min(a[0],b[0])/CELL)-1;gx<=Math.floor(Math.max(a[0],b[0])/CELL)+1;gx++)
+   for(let gz=Math.floor(Math.min(a[1],b[1])/CELL)-1;gz<=Math.floor(Math.max(a[1],b[1])/CELL)+1;gz++)(lg[gx+','+gz]=lg[gx+','+gz]||[]).push(si);}});
+function roadDir(x,z,maxD){let best=maxD,ang=null;for(const i of lg[gk(x,z)]||[]){const [a,b]=lsegs[i];const vx=b[0]-a[0],vz=b[1]-a[1],L2=vx*vx+vz*vz||1;
  const t=Math.max(0,Math.min(1,((x-a[0])*vx+(z-a[1])*vz)/L2));const d=Math.hypot(x-a[0]-vx*t,z-a[1]-vz*t);if(d<best&&L2>100){best=d;ang=Math.atan2(vz,vx);}}return ang;}
 function inRoad(x,z){for(const i of rg[gk(x,z)]||[]){const [a,b,hl,hr]=segs[i];const vx=b[0]-a[0],vz=b[1]-a[1],L2=vx*vx+vz*vz||1,hw=(z-a[1])*vx-(x-a[0])*vz>=0?hl:hr;
  const t=Math.max(0,Math.min(1,((x-a[0])*vx+(z-a[1])*vz)/L2));if(Math.hypot(x-a[0]-vx*t,z-a[1]-vz*t)<hw-0.8)return true;}return false;}

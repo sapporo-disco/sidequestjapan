@@ -11,14 +11,37 @@
 const fs=require('fs'),path=require('path'),GD=require('./ground_data');
 const ROOT=path.join(__dirname,'..'),{street:W}=require('./street');
 const city=JSON.parse(fs.readFileSync(path.join(ROOT,'dist/sky/city2.json')));
+(async()=>{const {run,intended}=require('./road_over');
 const O=2200,R=0.25,N=O*2/R,M=new Uint8Array(N*N),ix=v=>Math.round((v+O)/R);
+const OUT=[3763]; // the station's platforms (drawn by hand as a viaduct; the outline stood as a 12 m block across the street under them)
+// The survey was cut to a box, triangle by triangle: the houses on its edge lost half their roof and walls. The page leaves
+// them out (cut = [x0,z0,x1,z1] in metres, whole house), the OSM house stands there instead.
+const OSMC=[...city.buildings,...GD.fill()].filter(b=>b.p&&b.p.length>2).map(b=>[0,1].map(k=>b.p.reduce((s,q)=>s+q[k],0)/b.p.length));
+const PL=GD.readPlateau(),BOX=[-1149,-1199,1149,1099],cut=[],inCut=new Set();{const seen=new Set();PL.roofs.forEach((_,k)=>{if(seen.has(k))return;const g=[k],st=[k];seen.add(k);while(st.length)PL.links[st.pop()].forEach(j=>{if(!seen.has(j)){seen.add(j);g.push(j);st.push(j);}});
+ const b=[1e9,1e9,-1e9,-1e9];g.forEach(q=>PL.roofs[q].tris.forEach(t=>{for(let v=0;v<6;v+=2){b[0]=Math.min(b[0],t[v]);b[1]=Math.min(b[1],t[v+1]);b[2]=Math.max(b[2],t[v]);b[3]=Math.max(b[3],t[v+1]);}}));
+ const T=g.flatMap(q=>PL.roofs[q].tris),rc=GD.minRect(T.flatMap(t=>[[t[0],t[1]],[t[2],t[3]],[t[4],t[5]]])),whole=T.reduce((s,t)=>s+Math.abs((t[2]-t[0])*(t[5]-t[1])-(t[4]-t[0])*(t[3]-t[1]))/2,0)>(OSMC.some(q=>q[0]>b[0]&&q[0]<b[2]&&q[1]>b[1]&&q[1]<b[3])?0.78:0.6)*rc.w*rc.d; // still a (nearly) full rectangle; stricter where an OSM house can take its place
+ if(!whole&&(b[0]<BOX[0]||b[1]<BOX[1]||b[2]>BOX[2]||b[3]>BOX[3])){g.forEach(q=>inCut.add(q));cut.push([Math.floor(b[0]),Math.floor(b[1]),Math.ceil(b[2]),Math.ceil(b[3])]);}});}
+const ROOFS=PL.roofs.filter((_,k)=>!inCut.has(k));console.log('survey houses cut in half at the edge of the data',cut.length);
+// OSM outlines (west part 2-2.5 m east of the survey) of houses that PLATEAU has too: drawn as well, they stood half beside the
+// survey's house and reached into the lane. Left out by the page (index in city2.buildings + fill_buildings, as differences).
+const DRAWN=(await run({keep:true,fit:undefined})).items,S1=new Uint8Array(N*N); // only a survey house that is really drawn, and stands up, replaces the OSM one
+DRAWN.filter(i=>i.kind==='city'&&!i.osm&&i.y1>3).forEach(r=>r.tris.forEach(t=>{for(let i=Math.max(0,ix(Math.min(t[0],t[2],t[4])));i<=Math.min(N-1,ix(Math.max(t[0],t[2],t[4])));i++)for(let j=Math.max(0,ix(Math.min(t[1],t[3],t[5])));j<=Math.min(N-1,ix(Math.max(t[1],t[3],t[5])));j++)if(!S1[j*N+i]&&GD.inTri(t,i*R-O,j*R-O))S1[j*N+i]=1;}));
+const dup=[],isDup=new Set();let last=0,nd=0;[...city.buildings,...GD.fill()].forEach((b,bi)=>{const p=b.p;if(!p||p.length<3)return;const X=p.map(q=>q[0]),Z=p.map(q=>q[1]);let n=0,k=0;
+ for(let i=ix(Math.max(-O+1,Math.min(...X)));i<=ix(Math.min(O-1,Math.max(...X)));i+=2)for(let j=ix(Math.max(-O+1,Math.min(...Z)));j<=ix(Math.min(O-1,Math.max(...Z)));j+=2)if(GD.inPoly(p,i*R-O,j*R-O)){n++;k+=S1[j*N+i];}
+ if(n&&k/n>=0.4||OUT.includes(bi)){dup.push(bi-last);last=bi;nd++;isDup.add(bi);}});console.log('houses in both sources',nd);
 // 1 = building, 2 = something small (kiosk, subway entrance hut, up to 60 m2): it stands on the sidewalk, never on the asphalt
 const SMALL=60,put=(i,j,v)=>{const k=j*N+i;if(M[k]!==1)M[k]=v;};
-GD.readPlateau().roofs.forEach(r=>{if(r.h<=3)return;let ar=0;r.tris.forEach(t=>{ar+=Math.abs((t[2]-t[0])*(t[5]-t[1])-(t[4]-t[0])*(t[3]-t[1]))/2;});const v=ar<SMALL?2:1;
+// the Tanukikoji arcade roof runs on over the crossing streets (checked on satellite photos of the crossings, 2026-12-26): no obstacle for them
+const arcade=(x,z)=>x>-460&&x<470&&Math.abs(z-205.7+0.186*x)<9,isArcade=r=>r.h>10.5&&r.h<15&&r.tris.every(t=>arcade(t[0],t[1])&&arcade(t[2],t[3])&&arcade(t[4],t[5]))&&r.tris.reduce((s,t)=>s+Math.abs((t[2]-t[0])*(t[5]-t[1])-(t[4]-t[0])*(t[3]-t[1]))/2,0)>60;
+ROOFS.forEach(r=>{if(r.h<=3||isArcade(r))return;let ar=0;r.tris.forEach(t=>{ar+=Math.abs((t[2]-t[0])*(t[5]-t[1])-(t[4]-t[0])*(t[3]-t[1]))/2;});const v=ar<SMALL?2:1;
  r.tris.forEach(t=>{for(let i=Math.max(0,ix(Math.min(t[0],t[2],t[4])));i<=Math.min(N-1,ix(Math.max(t[0],t[2],t[4])));i++)for(let j=Math.max(0,ix(Math.min(t[1],t[3],t[5])));j<=Math.min(N-1,ix(Math.max(t[1],t[3],t[5])));j++)
  if(M[j*N+i]!==1&&GD.inTri(t,i*R-O,j*R-O))put(i,j,v);});});
-[...city.buildings,...GD.fill()].forEach(b=>{const p=b.p;if(!p||p.length<3)return;const X=p.map(q=>q[0]),Z=p.map(q=>q[1]),x0=Math.min(...X),x1=Math.max(...X),z0=Math.min(...Z),z1=Math.max(...Z);if(x0<-O+1||x1>O-1||z0<-O+1||z1>O-1)return;const v=Math.abs(GD.area(p))<SMALL?2:1;
+[...city.buildings,...GD.fill()].forEach((b,bi)=>{const p=b.p;if(!p||p.length<3||isDup.has(bi))return;const X=p.map(q=>q[0]),Z=p.map(q=>q[1]),x0=Math.min(...X),x1=Math.max(...X),z0=Math.min(...Z),z1=Math.max(...Z);if(x0<-O+1||x1>O-1||z0<-O+1||z1>O-1)return;const v=Math.abs(GD.area(p))<SMALL?2:1;
  for(let i=ix(x0);i<=ix(x1);i++)for(let j=ix(z0);j<=ix(z1);j++)if(M[j*N+i]!==1&&GD.inPoly(p,i*R-O,j*R-O))put(i,j,v);});
+// the bodies made by hand (landmarks, hotels) stand as they are drawn
+const HAND=DRAWN.filter(i=>i.kind==='hand'&&i.y1>1.2&&!/^winterTree|soseiRiver/.test(i.chain)&&!intended(i));
+const cells=(t,f)=>{const x0=Math.min(t[0],t[2],t[4]),x1=Math.max(t[0],t[2],t[4]),z0=Math.min(t[1],t[3],t[5]),z1=Math.max(t[1],t[3],t[5]);if(x0<-O+1||x1>O-1||z0<-O+1||z1>O-1)return;for(let i=ix(x0);i<=ix(x1);i++)for(let j=ix(z0);j<=ix(z1);j++)if(GD.inTri(t,i*R-O,j*R-O))f(i,j);};
+HAND.filter(i=>i.y0<2&&i.y1>4&&i.area>=40&&/Box|Extrude|Buffer/.test(i.geo)).forEach(i=>i.tris.forEach(t=>cells(t,(x,z)=>put(x,z,1))));
 // 3 = park (OSM): the asphalt stops at its edge
 (city.green||[]).forEach(p=>{const X=p.map(q=>q[0]),Z=p.map(q=>q[1]),x0=Math.max(-O+1,Math.min(...X)),x1=Math.min(O-1,Math.max(...X)),z0=Math.max(-O+1,Math.min(...Z)),z1=Math.min(O-1,Math.max(...Z));
  for(let i=ix(x0);i<=ix(x1);i++)for(let j=ix(z0);j<=ix(z1);j++)if(!M[j*N+i]&&GD.inPoly(p,i*R-O,j*R-O))M[j*N+i]=3;});
@@ -50,14 +73,69 @@ const P=city.roads.map(r=>r.p.map(p=>{const d=moved[key(p)];return d?[p[0]+d[0],
 // The subway entrance huts and the pavement of the 36 m street start there.
 const EKI=[[-116,-835],[-101,-750],[-92,-700],[-73,-600],[-45,-450],[-17,-300],[2,-200],[21,-100],[40,0],[59,100],[76,200],[95,300],[106,360]];
 const onEki=(a,b)=>{const x=(a[0]+b[0])/2,z=(a[1]+b[1])/2;if(Math.abs(b[1]-a[1])<Math.abs(b[0]-a[0]))return false;for(let i=1;i<EKI.length;i++){const p=EKI[i-1],q=EKI[i];if(z<p[1]||z>q[1])continue;return Math.abs(x-p[0]-(q[0]-p[0])*(z-p[1])/(q[1]-p[1]))<9;}return false;};
-const w={};let narrow=0,seg=0,under=0,tight=0;
+const small=r=>/residential|unclassified/.test(r.c),left=[];const w={};let narrow=0,seg=0,under=0,tight=0;
 city.roads.forEach((r,ri)=>{const h=W.half(r),A=[[],[]],S=[[],[]];for(let i=1;i<P[ri].length;i++){seg++;const c=key(P[ri][i-1])===key(P[ri][i])?{l:[]}:scan(P[ri][i-1],P[ri][i]);let nr=0,tg=0;
   if(c.under)under++;for(const k of [0,1]){let a=h.asphalt,s=h.walk;if(c.l.length){const m=pct(k?c.r:c.l,.05),q=pct(k?c.ra:c.la,.3)-0.4;
-    if(m<s){nr=1;s=Math.max(1.5,m);if(m<1.5)tg=1;}a=Math.min(a,Math.max(1.3,s<h.walk?(s<6?s*0.85:s-2):a),Math.max(h.asphalt*0.65,q),Math.max(3,pct(k?c.rp:c.lp,.1)-0.2));}
-   if((r.c==='trunk'||r.c==='primary')&&onEki(P[ri][i-1],P[ri][i]))a=k?5.4:h.asphalt;
+    if(m<s){nr=1;s=Math.max(1.5,m);if(m<1.5)tg=1;}a=Math.min(a,Math.max(1.3,s<h.walk?(s<6?s*0.85:s-2):a),Math.max(h.asphalt*0.65,q),Math.max(3,pct(k?c.rp:c.lp,.1)-0.2));
+    // nothing nearer than the kerb anywhere along the stretch: the whole kerb steps back to it
+    const near=Math.min(...(k?c.ra:c.la))-0.35;if(near<a){if(near>=(small(r)?1.4:3))a=near;else left.push([r.c,ri,i,k,near.toFixed(1)]);}}
+   if((r.c==='trunk'||r.c==='primary')&&onEki(P[ri][i-1],P[ri][i]))a=k?(Math.max(P[ri][i-1][1],P[ri][i][1])<-100?4.2:5.4):h.asphalt;
    A[k].push(a);S[k].push(s);}narrow+=nr;tight+=tg;}
  const v=(L,i)=>Math.round(Math.min(i>0?L[i-1]:1e9,i<L.length?L[i]:1e9)*10),all=[A[0],A[1],S[0],S[1]].map(L=>r.p.map((p,i)=>v(L,i)));
  if(all[0].concat(all[1]).some(q=>q<Math.round(h.asphalt*10))||all[2].concat(all[3]).some(q=>q<Math.round(h.walk*10)))w[ri]=all;});
-const out={note:'made by tools/build_street_fit.js: corner shifts (key = x*10,z*10) and half widths in decimetres per corner [asphalt left, asphalt right, with sidewalk left, right]',roads:city.roads.length,move:moved,w};
-fs.writeFileSync(path.join(ROOT,'dist/underground/street_fit.json'),JSON.stringify(out));
+// 3. the city as it is really drawn (a few buildings are left out or added there): where something still stands on the
+// asphalt, that stretch moves aside and narrows until the street runs through the gap
+const D=new Uint8Array(N*N),dat=(x,z)=>x>-O&&x<O&&z>-O&&z<O?D[ix(z)*N+ix(x)]:0;
+// the free strip beside the JR line: the OSM line of this street runs 5-10 m inside the works along it (PLATEAU survey), nothing stands south of them
+const PUT={1175:[[1135.7,-1090],[1094.5,-1088.5],[992.8,-1088],[967.1,-1088.5],[942.3,-1089.5],[885.7,-1094],[878.9,-1095]],
+ 1302:[[-147.4,-939.1],[-147.4,-939.1]]}; // the walk through the station building itself: starts at its south wall
+
+// the Sosei tunnel (city page: South 5 to North 3, 4 lanes below, 4 above): OSM draws its two tubes too; up here only the surface lanes 1189 and 72 exist
+const hide=[167,169];
+const add={};// extra points in long lanes, so that a lane can bend round a house: {street:[[after corner i,x,z],...]}
+const readCity=()=>JSON.parse(fs.readFileSync(path.join(ROOT,'dist/sky/city2.json')));
+function gap(a,b,reach){const L=Math.hypot(b[0]-a[0],b[1]-a[1]);if(L<0.5)return null;const nx=-(b[1]-a[1])/L,nz=(b[0]-a[0])/L;let hi=MAX,lo=-MAX;
+ for(let d=0;d<=L;d+=0.5){const x=a[0]+(b[0]-a[0])*d/L,z=a[1]+(b[1]-a[1])*d/L,at=q=>dat(x+nx*q,z+nz*q);let c=0;
+  if(at(0)){c=null;for(let q=R;q<=reach;q+=R){if(!at(q)){c=q;break;}if(!at(-q)){c=-q;break;}}if(c===null)return{over:1,x,z};}
+  let l=c,r=c;while(l<MAX&&!at(l))l+=R;while(r>-MAX&&!at(r))r-=R;hi=Math.min(hi,l-R/2);lo=Math.max(lo,r+R/2);}
+ return{hi,lo,nx,nz};}
+function splitLane(ri){const p=city.roads[ri].p,A=[],old=w[ri],nw=old&&[[],[],[],[]];
+ for(let i=0;i<p.length;i++){if(nw)nw.forEach((l,q)=>l.push(old[q][i]));if(i===p.length-1)break;const a=p[i],b=p[i+1],L=Math.hypot(b[0]-a[0],b[1]-a[1]),n=L>32?Math.round(L/14):1;
+  const da=moved[key(a)]||[0,0],db=moved[key(b)]||[0,0];
+  for(let k=1;k<n;k++){const t=k/n,q=[+(a[0]+(b[0]-a[0])*t).toFixed(1),+(a[1]+(b[1]-a[1])*t).toFixed(1)];A.push([i+1,...q]);moved[key(q)]=[+(da[0]+(db[0]-da[0])*t).toFixed(2),+(da[1]+(db[1]-da[1])*t).toFixed(2)];
+   if(nw)nw.forEach((l,z)=>l.push(Math.round(old[z][i]+(old[z][i+1]-old[z][i])*t)));}}
+ add[ri]=A;if(nw)w[ri]=nw;}
+function save(){const out={note:'made by tools/build_street_fit.js: corner shifts (key = x*10,z*10) and half widths in decimetres per corner [asphalt left, asphalt right, with sidewalk left, right]',roads:city.roads.length,move:moved,w,add,dup,hide,cut};
+fs.writeFileSync(path.join(ROOT,'dist/underground/street_fit.json'),JSON.stringify(out));}
+async function repair(){save();
+ for(const ri in PUT)PUT[ri].forEach((q,k)=>{const p=city.roads[ri].p[k];moved[key(p)]=[+(q[0]-p[0]).toFixed(2),+(q[1]-p[1]).toFixed(2)];});
+ const Q=await run({keep:true,fit:{move:moved,w,add,dup,hide,cut}});const LOW=11.5; // a ledge lower than that is over a lorry
+ const id=i=>i.x.toFixed(0)+','+i.z.toFixed(0),near=i=>{const o=[];for(const a of [-1,0,1])for(const b of [-1,0,1])o.push((Math.round(i.x)+a)+','+(Math.round(i.z)+b));return o;};
+ const C=Q.items.filter(i=>i.kind==='city'),stand=new Set(C.filter(i=>i.y0<LOW).map(id));
+ const roof=i=>i.y1<18&&i.area>300&&Math.abs(i.x)<470&&Math.abs(i.z-205.7+0.186*i.x)<4;
+ const items=C.filter(i=>!roof(i)&&(i.y0<LOW||near(i).some(k=>stand.has(k)))).concat(HAND,C.filter(roof).map(i=>({tris:i.lowT,flats:i.lowF}))); // walls and roof come as two pieces for the plain blocks
+ items.forEach(i=>i.flats.forEach(f=>{const L=Math.hypot(f[2]-f[0],f[3]-f[1]),n=Math.ceil(L/0.2)||1;for(let k=0;k<=n;k++){const x=f[0]+(f[2]-f[0])*k/n,z=f[1]+(f[3]-f[1])*k/n;if(Math.abs(x)<O-1&&Math.abs(z)<O-1)D[ix(z)*N+ix(x)]=1;}}));
+ items.forEach(it=>it.tris.forEach(t=>{const x0=Math.min(t[0],t[2],t[4]),x1=Math.max(t[0],t[2],t[4]),z0=Math.min(t[1],t[3],t[5]),z1=Math.max(t[1],t[3],t[5]);if(x0<-O+1||x1>O-1||z0<-O+1||z1>O-1)return;
+  for(let i=ix(x0);i<=ix(x1);i++)for(let j=ix(z0);j<=ix(z1);j++)if(!D[j*N+i]&&GD.inTri(t,i*R-O,j*R-O))D[j*N+i]=1;}));
+ const frozen=new Set();city.roads.forEach((r,ri)=>{if(r.c==='trunk'||r.c==='primary')r.p.forEach(q=>frozen.add(key(q)));});
+ const mv=(k,dx,dz)=>{if(frozen.has(k))return;const m=moved[k]||[0,0];moved[k]=[+(m[0]+dx).toFixed(2),+(m[1]+dz).toFixed(2)];};
+ let left=[];for(let round=0;round<12;round++){left=[];const roads=require('./street').fit(readCity().roads,{move:moved,w,add,hide}),src=require('./street').split(readCity().roads,add);let cut=0;
+  let n=0;roads.forEach((r,ri)=>{const sm=small(r)||r.c==='pedestrian';for(let i=1;i<r.p.length;i++){const a=r.p[i-1],b=r.p[i],g=gap(a,b,5);if(!g)continue;
+    const aL=Math.max(r.fa[0][i-1],r.fa[0][i]),aR=Math.max(r.fa[1][i-1],r.fa[1][i]);
+    if(g.over){left.push([r.c,ri,i,'under',g.x.toFixed(0),g.z.toFixed(0)]);continue;}
+    if(g.hi>=aL+0.2&&-g.lo>=aR+0.2)continue;
+    if(sm&&!add[ri]&&round<2&&Math.hypot(b[0]-a[0],b[1]-a[1])>32&&(g.hi<1.7||-g.lo<1.7)){cut++;splitLane(ri);continue;}
+    const G=g.hi-g.lo,M0=G<3.4?0.15:0.3;if(G<2){left.push([r.c,ri,i,'gap '+G.toFixed(1),...a.map(v=>v.toFixed(0)),...b.map(v=>v.toFixed(0))]);continue;}
+    n++;const want=Math.min((aL+aR)/2,G/2-M0,sm?2.2:3.2),lo=g.lo+M0+want,hi=g.hi-M0-want;let d=Math.max(lo,Math.min(hi,0)); // least move that leaves room on both sides
+    if(!sm)d=0;if(Math.abs(d)>0.05)for(const q of [i-1,i])mv(key(src[ri].p[q]),g.nx*d,g.nz*d);
+    if(d===0&&(g.hi<1.5||-g.lo<1.5)&&!sm){left.push([r.c,ri,i,'line touches',...a.map(v=>v.toFixed(0)),...b.map(v=>v.toFixed(0))]);continue;}
+    const h=W.half(r),nl=Math.min(aL,g.hi-d-M0),nr=Math.min(aR,d-g.lo-M0);
+    const cur=w[ri]||(w[ri]=[h.asphalt,h.asphalt,h.walk,h.walk].map(v=>r.p.map(()=>Math.round(v*10))));
+    for(const q of [i-1,i]){cur[0][q]=Math.min(cur[0][q],Math.floor(nl*10));cur[1][q]=Math.min(cur[1][q],Math.floor(nr*10));cur[2][q]=Math.min(cur[2][q],Math.max(cur[0][q]+2,Math.floor((g.hi-d)*10)+(h.walk-h.asphalt>0&&nl<aL?0:200)));cur[3][q]=Math.min(cur[3][q],Math.max(cur[1][q]+2,Math.floor((d-g.lo)*10)+(nr<aR?0:200)));}
+   }});console.log('repair round',round,'stretches changed',n,'lanes cut',cut,'left',left.length);if(!n&&!cut)break;}
+ if(process.argv.includes('--left'))left.forEach(l=>console.log('  ',l.join(' ')));}
+await repair();
+save();
 console.log(`streets ${city.roads.length}, stretches ${seg}: narrowed ${narrow}, under a building ${under}, gap under 3 m ${tight}; corners ${Object.keys(node).length}, moved ${Object.keys(moved).length}`);
+
+process.exit(0);})();
