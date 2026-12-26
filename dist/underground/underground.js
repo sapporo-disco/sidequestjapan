@@ -2871,6 +2871,19 @@ function plainBoards(pos,idx,col){
   if(!(big<2.6||(b[4]>9&&hi>1.5&&lo<2.6)||(b[4]>15&&hi<7&&lo<9&&big<16&&under<10)||(b[4]>25&&hi<20&&big<13&&lo<9)||
      (big>30&&lo<14&&b[4]>1&&b[5]<18&&Math.abs((b[2]+b[3])/2-202.2)<3)))continue;
   grp[k].forEach(function(t){for(var q=0;q<3;q++){var v=idx[t+q]*3;col[v]=col[v+1]=col[v+2]=1.6;}});}}
+// The survey ends in a straight line, triangle by triangle: houses on it have no wall on the far side. Close
+// every edge of their roofs that has no wall under it.
+function closeEdge(wPos,wIdx,rPos,rIdx,rCol){
+ var key=function(P,i){return Math.round(P[i]*5)+','+Math.round(P[i+1]*5)+','+Math.round(P[i+2]*5);},far=function(P,i){return Math.abs(P[i])>1040||P[i+2]<-1090||P[i+2]>990;};
+ var rg=meshGroups(rPos,rIdx),W={},out=[],oc=[];
+ for(var t=0;t<wIdx.length;t+=3)for(var q=0;q<3;q++){var a=wIdx[t+q]*3,b=wIdx[t+(q+1)%3]*3;if(far(wPos,a)){var ka=key(wPos,a),kb=key(wPos,b);W[ka<kb?ka+'|'+kb:kb+'|'+ka]=1;}}
+ for(var k in rg){var bb=groupBox(rPos,rIdx,rg[k]);if(!(bb[0]<-1147||bb[2]>1147||bb[1]<-1197||bb[3]>1097))continue;
+  var E={};rg[k].forEach(function(t){for(var q=0;q<3;q++){var a=rIdx[t+q]*3,b=rIdx[t+(q+1)%3]*3,c=rIdx[t+(q+2)%3]*3,ka=key(rPos,a),kb=key(rPos,b),id=ka<kb?ka+'|'+kb:kb+'|'+ka;if(E[id])E[id].n++;else E[id]={n:1,a:a,b:b,c:c};}});
+  for(var id in E){var e=E[id];if(e.n>1||W[id])continue;var A=e.a,B=e.b,C=e.c,dx=rPos[B]-rPos[A],dz=rPos[B+2]-rPos[A+2];if(Math.abs(dx)+Math.abs(dz)<0.05)continue;
+   if(-dz*(rPos[C]-rPos[A])+dx*(rPos[C+2]-rPos[A+2])<0){var s=A;A=B;B=s;} // turn it so that the wall faces away from its roof
+   var ax=rPos[A],ay=rPos[A+1],az=rPos[A+2],bx=rPos[B],by=rPos[B+1],bz=rPos[B+2];
+   out.push(ax,ay,az, bx,by,bz, bx,0,bz, ax,ay,az, bx,0,bz, ax,0,az);for(var n=0;n<6;n++)oc.push(rCol[A]-0.06,rCol[A+1]-0.06,rCol[A+2]-0.06);}}
+ return{pos:out,col:oc};}
 // connected vertex groups of an indexed mesh: {root:[tri start ...]}
 function meshGroups(pos,idx){
  var nv=pos.length/3,par=new Int32Array(nv);for(var i=0;i<nv;i++)par[i]=i;
@@ -2937,7 +2950,7 @@ function tryFillBuildings(){
   var poly=b.p;if(!poly||poly.length<3)return;
   var cx=0,cz=0;poly.forEach(function(q){cx+=q[0];cz+=q[1];});
   cx/=poly.length;cz/=poly.length;
-  if(cx<-1750||cx>950||cz<-1650||cz>1950)return;
+  if(!b.now&&(cx<-1750||cx>950||cz<-1650||cz>1950))return; // now: built since the survey, looked up one by one
   // real open spaces stay open
   var plx=0.9831*cx-0.1830*(cz+176),plz=0.1830*cx+0.9831*(cz+176);
   if(plx>-1190&&plx<322&&Math.abs(plz)<42)return;          // Odori Park (diagonal band)
@@ -2954,7 +2967,7 @@ function tryFillBuildings(){
   for(var vi=0;vi<poly.length;vi++)
    if(!busTerm&&roadClearance(poly[vi][0],poly[vi][1])<-5)return;  // corner deep in a road
   var gx=Math.floor((cx+1500)/25),gz=Math.floor((cz+1500)/25);
-  if(gx>=0&&gx<120&&gz>=0&&gz<120&&plateauOcc[gz*120+gx]>60&&!inCut(cx,cz))return; // PLATEAU here
+  if(gx>=0&&gx<120&&gz>=0&&gz<120&&plateauOcc[gz*120+gx]>60&&!inCut(cx,cz)&&!b.now)return; // PLATEAU here
   var h=Math.max(4,Math.min(90,b.h||12));
   var col=pal[bi%pal.length];
   var pts=poly.slice();
@@ -3037,6 +3050,9 @@ Promise.all([loadBuildings(),
  var hd=handDropPlateau(wallsR.pos,wallsR.g.index.array,roofsR.pos,roofsR.g.index.array);
  wallsR.g.setIndex(new THREE.BufferAttribute(hd.walls,1));
  roofsR.g.setIndex(new THREE.BufferAttribute(hd.roofs,1));
+ var ce=closeEdge(wallsR.pos,hd.walls,roofsR.pos,hd.roofs,roofsR.g.attributes.aCol.array);
+ if(ce.pos.length){var ceG=new THREE.BufferGeometry();ceG.setAttribute('position',new THREE.Float32BufferAttribute(ce.pos,3));ceG.setAttribute('aCol',new THREE.Float32BufferAttribute(ce.col,3));
+  var ceM=buildingMaterial(false);buildingMats.push(ceM);var ceO=new THREE.Mesh(ceG,ceM);ceO.renderOrder=8;ceO.userData.edge=1;buildingGroup.add(ceO);}
  plateauOcc=new Uint16Array(120*120);
  for(var oi=0;oi<roofPosAll.length;oi+=3){
   var ogx=Math.floor((roofPosAll[oi]+1500)/25),ogz=Math.floor((roofPosAll[oi+2]+1500)/25);

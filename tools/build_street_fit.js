@@ -17,13 +17,23 @@ const OUT=[3763]; // the station's platforms (drawn by hand as a viaduct; the ou
 // The survey was cut to a box, triangle by triangle: the houses on its edge lost half their roof and walls. The page leaves
 // them out (cut = [x0,z0,x1,z1] in metres, whole house), the OSM house stands there instead.
 const OSMC=[...city.buildings,...GD.fill()].filter(b=>b.p&&b.p.length>2).map(b=>[0,1].map(k=>b.p.reduce((s,q)=>s+q[k],0)/b.p.length));
+const OSMP=[...city.buildings,...GD.fill()].filter((b,i)=>b.p&&b.p.length>2&&i!==3763).map(b=>{const X=b.p.map(q=>q[0]),Z=b.p.map(q=>q[1]);return{p:b.p,b:[Math.min(...X),Math.min(...Z),Math.max(...X),Math.max(...Z)],cx:X.reduce((a,v)=>a+v,0)/X.length};}).filter(o=>o.cx>-1750&&o.cx<950); // the page draws OSM houses only that far east
+// Left out only where OSM houses really cover the place (until 2026-12-27 it was enough to be cut in half: some twenty houses that still stand
+// were left as empty lots). The others stay, and the page closes their open side (closeEdge in underground.js).
+const replaced=T=>{let n=0,h=0;T.forEach(t=>{const x=(t[0]+t[2]+t[4])/3,z=(t[1]+t[3]+t[5])/3,A=Math.abs((t[2]-t[0])*(t[5]-t[1])-(t[4]-t[0])*(t[3]-t[1]))/2;n+=A;if(OSMP.some(o=>x>o.b[0]&&x<o.b[2]&&z>o.b[1]&&z<o.b[3]&&GD.inPoly(o.p,x,z)))h+=A;});return h/n>0.5;};
 const PL=GD.readPlateau(),BOX=[-1149,-1199,1149,1099],cut=[],inCut=new Set();{const seen=new Set();PL.roofs.forEach((_,k)=>{if(seen.has(k))return;const g=[k],st=[k];seen.add(k);while(st.length)PL.links[st.pop()].forEach(j=>{if(!seen.has(j)){seen.add(j);g.push(j);st.push(j);}});
  const b=[1e9,1e9,-1e9,-1e9];g.forEach(q=>PL.roofs[q].tris.forEach(t=>{for(let v=0;v<6;v+=2){b[0]=Math.min(b[0],t[v]);b[1]=Math.min(b[1],t[v+1]);b[2]=Math.max(b[2],t[v]);b[3]=Math.max(b[3],t[v+1]);}}));
  const T=g.flatMap(q=>PL.roofs[q].tris),rc=GD.minRect(T.flatMap(t=>[[t[0],t[1]],[t[2],t[3]],[t[4],t[5]]])),whole=T.reduce((s,t)=>s+Math.abs((t[2]-t[0])*(t[5]-t[1])-(t[4]-t[0])*(t[3]-t[1]))/2,0)>(OSMC.some(q=>q[0]>b[0]&&q[0]<b[2]&&q[1]>b[1]&&q[1]<b[3])?0.78:0.6)*rc.w*rc.d; // still a (nearly) full rectangle; stricter where an OSM house can take its place
- if(!whole&&(b[0]<BOX[0]||b[1]<BOX[1]||b[2]>BOX[2]||b[3]>BOX[3])){g.forEach(q=>inCut.add(q));cut.push([Math.floor(b[0]),Math.floor(b[1]),Math.ceil(b[2]),Math.ceil(b[3])]);}});}
-// Pulled down since the survey: the yard north of the JR line (Kita 5 Higashi 6-7), warehouses and sheds. Satellite photo 2026-12-26:
-// bare ground, and the new street Naebo-eki Renraku-dori (1175) runs through where they stood. The gas company's warehouse (947,-1148) is still there.
-const GONE=[[880,-1195,930,-1084],[930,-1118,968,-1084],[968,-1195,1146,-1084]];
+ if(!whole&&replaced(T)&&(b[0]<BOX[0]||b[1]<BOX[1]||b[2]>BOX[2]||b[3]>BOX[3])){g.forEach(q=>inCut.add(q));cut.push([Math.floor(b[0]),Math.floor(b[1]),Math.ceil(b[2]),Math.ceil(b[3])]);}});}
+// Pulled down since the survey, each one looked up (a box holds the middle of the house, and nothing else):
+// - Kita 5 Higashi 6-7, the yard north of the JR line: bare ground in Google Street View of 2025-08, seen from all four streets, on the
+//   Google satellite photo (looked at 2026-12-26) and on OpenStreetMap (edited 2026-06). Naebo-eki Renraku-dori (1175, open since 2023-03-16)
+//   runs through where they stood. Still standing there: Hokkaido Gas building 6 (947,-1148) and the low shed beside it (972,-1118).
+//   New there: a two-storey site building, added to fill_buildings.json (now:1).
+// - Kita 1 Nishi 12: Sapporo Geibunkan (pulled down by the city, sapporo.jp kita1nishi12), an excavated lot on the satellite photo.
+// - Kita 6 Higashi 2: the wholesale centre; the new buildings are going up on the satellite photo, OSM has the hotel tower.
+const GONE=[[1016,-1204,1131,-1090],[888,-1172,929,-1095],[972.6,-1150,1014,-1090],[966,-1182,984,-1147],[932,-1110,952,-1092],
+ [-1165,-262,-1060,-141],[398,-1219,506,-1165]];
 {const seen=new Set();PL.roofs.forEach((_,k)=>{if(seen.has(k))return;const b=[1e9,1e9,-1e9,-1e9];PL.roofs[k].tris.forEach(t=>{for(let v=0;v<6;v+=2){b[0]=Math.min(b[0],t[v]);b[1]=Math.min(b[1],t[v+1]);b[2]=Math.max(b[2],t[v]);b[3]=Math.max(b[3],t[v+1]);}});
  const x=(b[0]+b[2])/2,z=(b[1]+b[3])/2;if(GONE.some(g=>x>g[0]&&x<g[2]&&z>g[1]&&z<g[3]))inCut.add(k);});cut.push(...GONE);}
 const ROOFS=PL.roofs.filter((_,k)=>!inCut.has(k));console.log('survey houses cut in half at the edge of the data',cut.length);
@@ -91,7 +101,8 @@ city.roads.forEach((r,ri)=>{const h=W.half(r),A=[[],[]],S=[[],[]];for(let i=1;i<
 // 3. the city as it is really drawn (a few buildings are left out or added there): where something still stands on the
 // asphalt, that stretch moves aside and narrows until the street runs through the gap
 const D=new Uint8Array(N*N),dat=(x,z)=>x>-O&&x<O&&z>-O&&z<O?D[ix(z)*N+ix(x)]:0;
-const PUT={1302:[[-147.4,-939.1],[-147.4,-939.1]]}; // the walk through the station building itself: starts at its south wall
+const PUT={1299:[[-1074.2,1107.5],[-1054.2,1107.3],[-1049.3,1105.5]], // a 20 m stub between houses at z 1105 and 1110: in the middle of the gap
+ 1302:[[-147.4,-939.1],[-147.4,-939.1]]}; // the walk through the station building itself: starts at its south wall
 
 // the Sosei tunnel (city page: South 5 to North 3, 4 lanes below, 4 above): OSM draws its two tubes too; up here only the surface lanes 1189 and 72 exist
 const hide=[167,169];

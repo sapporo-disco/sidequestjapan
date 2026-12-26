@@ -29,7 +29,7 @@
 const cp=require('child_process'),path=require('path');
 const NOSCREEN=process.argv.includes('--no-screen');
 let bad=0;
-for(const t of ['check_gates','check_station','check_ground','check_underground','check_overlap','check_attach','test_attach_helpers','check_tour_walls','check_tour_gates','check_tour_screen','check_tour_screen LIVE','check_ceiling LIVE','check_ug_plan','check_plateau_ug','check_plateau_ug --selftest','check_exit_list','check_world','check_camera','check_world --selftest','check_signs','check_road','check_road --selftest','check_signs --selftest','check_underground --selftest','world_regress']){
+for(const t of ['check_gates','check_station','check_ground','check_underground','check_overlap','check_attach','test_attach_helpers','check_tour_walls','check_tour_gates','check_tour_screen','check_tour_screen LIVE','check_ceiling LIVE','check_ug_plan','check_plateau_ug','check_plateau_ug --selftest','check_exit_list','check_world','check_camera','check_world --selftest','check_signs','check_road','check_road --selftest','check_lost','check_lost --selftest','check_signs --selftest','check_underground --selftest','world_regress']){
  const [name,arg]=t.split(' '),live=arg==='LIVE';
  if(NOSCREEN&&(name==='check_tour_screen'||name==='check_ceiling')){console.log('== '+t+' (skipped: --no-screen)');continue;}
  console.log('== '+t);
