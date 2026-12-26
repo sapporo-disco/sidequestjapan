@@ -1,0 +1,17 @@
+[
+ {"chain":"^batchLimb<","why":"枝。車道の上に張り出してよい"},
+ {"chain":"^winterTree","geo":"Cone|Icosahedron|Sphere","max":4,"why":"木の葉・枝の広がり。幹（Cylinder）は別に見る"},
+ {"chain":"(^|<)soseiRiver$","seg":"^(trunk|primary|tertiary|secondary)$","along":"sosei","why":"創成川公園。創成川通の中心線の上に公園の地面を描いて道を隠している。横切る道の上は along で別に見る"},
+ {"chain":"^(ekimaeDori|winterTree<ekimaeDori)<landmarks$","why":"駅前通りの中央分離帯の低木・木（実物も道の中央）"},
+ {"chain":"(^|<)buildTram$","why":"路面電車・電停・架線柱（実物も道の上）"},
+ {"chain":"^$","geo":"Sphere","why":"地下の出口を示す地図の印"},
+ {"chain":"^(landmarks|train<landmarks)$","z":[-1140,-1020],"why":"JRの高架と列車（実物も道の上を通る）"},
+ {"chain":"(^|<)busTerminal<landmarks$","max":4.2,"why":"バスターミナル。バスの通り道が建物の下を抜ける"},
+ {"chain":"^northPlaza<landmarks$","y1":3.8,"max":6,"why":"北口広場のバスとタクシー（道の上に止まっている車）"},
+ {"chain":"^kamokamoRiver<landmarks$","y1":2.2,"max":2.6,"why":"鴨々川の橋の低い手すり"},
+ {"chain":"^nakajimaDetail<landmarks$","geo":"Sphere","why":"中島公園の池と小山（地面）"},
+ {"chain":"^nakajimaDetail<landmarks$","y1":10.6,"max":2.4,"why":"中島公園の園路の街灯"},
+ {"chain":"^clockTower<landmarks$","max":2.4,"why":"時計台の庭の木の枝"},
+ {"chain":"^koban<landmarks$","geo":"Sphere","max":1.6,"why":"交番の赤色灯の光のにじみ"},
+ {"chain":"^winterRoads$","y1":2.6,"why":"道の端の雪山"}
+]

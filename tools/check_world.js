@@ -47,16 +47,17 @@ function officialTop(x,z){let t=0;for(const r of REALH){if(Math.hypot(x-r.x,z-r.
  const v=r.h?r.h*1.05+2:r.floors?r.floors*3.6+6:0;if(v>t)t=v;}return t;}
 const KNOWN=path.join(__dirname,'world_known.json'),SNAP=path.join(__dirname,'world_snapshot.json'),MOVES=path.join(__dirname,'world_moves_ok.json');
 const city=JSON.parse(fs.readFileSync(path.join(ROOT,'dist/sky/city2.json')));
+require('./street').fit(city.roads); // as drawn since v231: r.p moved a little, r.fa = half widths per side
 const SKIP_ROAD=/^(pedestrian|footway|service|path|steps|cycleway|track|living_street)$/;
 const CELL=50,rg={},segs=[];
 function gk(x,z){return Math.floor(x/CELL)+','+Math.floor(z/CELL);}
-city.roads.forEach(r=>{if(SKIP_ROAD.test(r.c||''))return;const hw=Math.max(4,Math.min(30,r.w||8))/2;
- for(let i=1;i<r.p.length;i++){const a=r.p[i-1],b=r.p[i],si=segs.length;segs.push([a,b,hw]);
+city.roads.forEach(r=>{if(SKIP_ROAD.test(r.c||''))return;
+ for(let i=1;i<r.p.length;i++){const a=r.p[i-1],b=r.p[i],si=segs.length;segs.push([a,b,Math.max(r.fa[0][i-1],r.fa[0][i]),Math.max(r.fa[1][i-1],r.fa[1][i])]);
   for(let gx=Math.floor(Math.min(a[0],b[0])/CELL)-1;gx<=Math.floor(Math.max(a[0],b[0])/CELL)+1;gx++)
    for(let gz=Math.floor(Math.min(a[1],b[1])/CELL)-1;gz<=Math.floor(Math.max(a[1],b[1])/CELL)+1;gz++)(rg[gx+','+gz]=rg[gx+','+gz]||[]).push(si);}});
 function roadDir(x,z,maxD){let best=maxD,ang=null;for(const i of rg[gk(x,z)]||[]){const [a,b]=segs[i];const vx=b[0]-a[0],vz=b[1]-a[1],L2=vx*vx+vz*vz||1;
  const t=Math.max(0,Math.min(1,((x-a[0])*vx+(z-a[1])*vz)/L2));const d=Math.hypot(x-a[0]-vx*t,z-a[1]-vz*t);if(d<best&&L2>100){best=d;ang=Math.atan2(vz,vx);}}return ang;}
-function inRoad(x,z){for(const i of rg[gk(x,z)]||[]){const [a,b,hw]=segs[i];const vx=b[0]-a[0],vz=b[1]-a[1],L2=vx*vx+vz*vz||1;
+function inRoad(x,z){for(const i of rg[gk(x,z)]||[]){const [a,b,hl,hr]=segs[i];const vx=b[0]-a[0],vz=b[1]-a[1],L2=vx*vx+vz*vz||1,hw=(z-a[1])*vx-(x-a[0])*vz>=0?hl:hr;
  const t=Math.max(0,Math.min(1,((x-a[0])*vx+(z-a[1])*vz)/L2));if(Math.hypot(x-a[0]-vx*t,z-a[1]-vz*t)<hw-0.8)return true;}return false;}
 const bg={};(city.buildings||[]).forEach((b,bi)=>{const p=b.p;if(!p||p.length<3)return;let x0=1e9,x1=-1e9,z0=1e9,z1=-1e9;p.forEach(q=>{x0=Math.min(x0,q[0]);x1=Math.max(x1,q[0]);z0=Math.min(z0,q[1]);z1=Math.max(z1,q[1]);});
  for(let gx=Math.floor(x0/CELL);gx<=Math.floor(x1/CELL);gx++)for(let gz=Math.floor(z0/CELL);gz<=Math.floor(z1/CELL);gz++)(bg[gx+','+gz]=bg[gx+','+gz]||[]).push({p,h:b.h||10});});
@@ -108,7 +109,7 @@ function stStack(...names){return 'Error\n'+names.map((n,i)=>'    at '+n+' (/sel
 const ST_BANDS=[[-1100,-600],[-600,-150],[-150,500],[500,1300]];
 function findSpots(z0,z1){const S={};
  // a wide carriageway, mid-block, not on a building / park / water
- for(const [a,b,hw] of segs){const L=Math.hypot(b[0]-a[0],b[1]-a[1]);if(hw<8||L<40)continue;const m=[(a[0]+b[0])/2,(a[1]+b[1])/2];
+ for(const [a,b,hl,hr] of segs){const hw=Math.min(hl,hr),L=Math.hypot(b[0]-a[0],b[1]-a[1]);if(hw<8||L<40)continue;const m=[(a[0]+b[0])/2,(a[1]+b[1])/2];
   if(Math.abs(m[0])>600||m[1]<z0||m[1]>=z1)continue;if(!inRoad(m[0],m[1])||realAt(m[0],m[1],0)||inGreen(m[0],m[1])||waterDist(m[0],m[1])<25)continue;
   S.road={x:m[0],z:m[1],hw,ux:(b[0]-a[0])/L,uz:(b[1]-a[1])/L};break;}
  // open ground: no road, no real building, no park, no water within 12 m

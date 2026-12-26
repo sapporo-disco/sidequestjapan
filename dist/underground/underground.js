@@ -915,9 +915,9 @@ var FACILITY_LABELS=[ // [x,y,z,text] shown only when zoomed in; real positions
  [97,26,1074,'Zepp Sapporo'],[300,16,880,'鴨々川'],
  [124,44,152,'AOAO SAPPORO'],[-40,182,-990,'JRタワー展望室T38'],
  [-70,24,1750,'北海道立文学館'],[170,20,1330,'八窓庵・日本庭園'],
- [-987,24,-516,'北海道大学植物園'],[-554,42,-470,'北海道立アイヌ総合センター'],
+ [-776,24,-534,'北海道大学植物園'],[-554,42,-470,'北海道立アイヌ総合センター'],
  [55,40,-170,'道新ホール'],[-190,30,270,'シアターキノ'],
- [-680,18,-180,'ブラック・スライド・マントラ'],[25,62,425,'TOHOシネマズすすきの'],
+ [-569,18,-61,'ブラック・スライド・マントラ'],[25,62,425,'TOHOシネマズすすきの'],
  [80,66,-991,'札幌シネマフロンティア'],
  // Kaikatsu CLUB (2026-12-11): tenants inside other buildings
  // (Nanairo 6F / Kinichikan 5F / Daiichi Green Bldg 9F /
@@ -1365,8 +1365,8 @@ var HOTEL_PERM=[
  ['smileSouth',563,778,20,24,27,'fins','#e6e2d8','#d9232e','Smile Hotel','#222222','#ffffff',9],
  ['tiara',213,818,19,9,32,'grid','#ddd3c0','#6b3a44','ティアラホテル','#6b3a44','#ffffff',4],
  ['unwind',32,1020,16,22,32,'dark','#4a3b30','#d94f30','Unwind','#3a2a20','#ff6a4a',4],
- ['mystaysPremier',407,1047,29,21,85,'grid','#c9b18c','#333333','MYSTAYS PREMIER','#333333','#ffffff',8],
- ['resolNakajima',88,1127,35,22,40,'grid','#d8d2c4','#8a4a3a','HOTEL RESOL','#5a3428','#4a90ff',11],
+ ['mystaysPremier',406,1047.2,27,21,85,'grid','#c9b18c','#333333','MYSTAYS PREMIER','#333333','#ffffff',8],
+ ['resolNakajima',88.6,1124.9,33,18,40,'grid','#d8d2c4','#8a4a3a','HOTEL RESOL','#5a3428','#4a90ff',11],
  ['lifort',410,1324,40,26,56,'grid','#cbb99e','#2a5a8a','ホテルライフォート札幌','#2a5a8a','#ffffff',6],
  ['keihan',-470,-970,36,23,46,'brick','#c4a08e','#8c3a2e','HOTEL KEIHAN','#e8e8e8','#333333',7],
  ['toyokoNorth',175,-1149,26,30,45,'grid','#c2a37e','#00479d','toyoko inn','#ffffff','#00479d',4],
@@ -1377,7 +1377,7 @@ var HOTEL_PERM=[
  ['cabin',-343,642,30,26,33,'brick','#b8734a','#5a3428','CABIN','#ffffff','#333333',7],
  ['globalview',-377,707,16,30,33,'grid','#cfc0a0','#8a2a3a','HOTEL GLOBAL VIEW','#333333','#ffffff',7],
  ['annex',2,823,21,22,26,'grid','#6a5a4e','#c8b48a','Hotel annex','#333333','#ffffff',0],
- ['norte',470,1392,34,24,34,'balc','#e0d4c0','#b03a3a','ノルテ','#a02a2a','#ffffff',8],
+ ['norte',469,1392.2,32,24,34,'balc','#e0d4c0','#b03a3a','ノルテ','#a02a2a','#ffffff',8],
  ['maki',-241,1778,27,15,10,'grid','#e8e9e7','#2a5a4a','ホテル牧','#ffffff','#1a3a5a',0],
  ['tokeidai',23,-547,18,10,24,'brick','#9c4a36','#6e2f22','HOTEL時計台','#2a2a2a','#ffffff',0],
  ['kokoOdori',-289,97,20,42,34,'stripes','#ccd1d8','#343a42','KOKO HOTEL','#1c2126','#ffffff',6],
@@ -1387,15 +1387,15 @@ var HOTEL_PERM=[
  ['nakatono',-403,34,16,16,18,'grid','#8d857c','#5a534c','','#3a3632','#e8dcc8',0],
  ['theb',229,207,18,19,38,'stripes','#e8e4dc','#8a6a52','the b','#222222','#ffffff',5],
  ['smilePremium',447,269,37,29,44,'stripes','#e9e6e0','#7a5a5e','Smile Hotel PREMIUM','#1e1e22','#ffffff',9],
- ['holidayExpress',-232,535,28,22,44,'grid','#cdb2a2','#0057a8','Holiday Inn Express','#0057a8','#ffffff',6],
+ ['holidayExpress',-231,534.8,26,22,44,'grid','#cdb2a2','#0057a8','Holiday Inn Express','#0057a8','#ffffff',6],
  ['axia',-76.3,700.9,13,18,31,'grid','#c9b8a2','#c0392b','アクシアイン','#c0392b','#ffffff',6],
  ['nets',121,747,15,28,34,'balc','#e3d5c0','#b07a4a','NETS','#ffffff','#b03a3a',0],
  ['androoms',535,651,26,14,46,'dark','#3d4249','#a67c52','androoms','#22262c','#e8dcc8',5],
  ['ibis',257,970,49,41,54,'grid','#eef0ee','#7ab648','ibis styles','#7ab648','#ffffff',8],
- ['oriental',144,990,40,37,34,'grid','#dcdad2','#1f6fb2','オリエンタル','#1f6fb2','#ffffff',5],
+ ['oriental',141.5,985,13.6,23.6,34,'grid','#dcdad2','#1f6fb2','オリエンタル','#1f6fb2','#ffffff',5],
  ['classe',370,922,36,10,34,'grid','#9a9da0','#c8a87a','CLASSE STAY','#eceae6','#555555',5],
  ['livemax',287,1021,21,19,32,'glass','#a8bcc8','#2456a6','LIVEMAX','#2456a6','#ffffff',6],
- ['vistaNakajima',65,1177,17,25,44,'grid','#f0efec','#3a3f45','HOTEL VISTA','#ffffff','#333333',5],
+ ['vistaNakajima',67.2,1177.3,10,22,44,'grid','#f0efec','#3a3f45','HOTEL VISTA','#ffffff','#333333',5],
  ['premierNakajima',-7,1255,38,32,100,'grid','#e8e4da','#5a4632','PREMIER','#5a4632','#ffffff',10],
  ['livemaxBudgetEkimae',-569,-955,17,16,28,'balc','#cfcbc4','#c0392b','LIVEMAX','#e8e4da','#2456a6',5],
  ['granbellBy',458,-1199,44,36,100,'glass','#b9d2de','#3a4a52','GRANBELL','#1e2a32','#ffffff',10],
@@ -1419,12 +1419,12 @@ var HOTEL_PERM=[
  ['frame',-302,547,18,31,24,'dark','#555a5e','#c0272d','FRAME HOTEL','#b02020','#f2c14e',4],
  ['koko2nd',-7,630,12,46,45,'fins','#9a8d7c','#3f444b','KOKO HOTEL','#2e3238','#ffffff',9],
  ['dormyAnnex',-239,279,17,48,30,'brick','#8a5f4d','#2e7a4a','dormy inn ANNEX','#4a382c','#ffffff',5],
- ['apaSouth',463,731,22,20,32,'grid','#e8d9c8','#ff7a00','APA HOTEL','#1c1c1c','#f2c14e',5],
+ ['apaSouth',463.3,732.5,22,17,32,'grid','#e8d9c8','#ff7a00','APA HOTEL','#1c1c1c','#f2c14e',5],
  ['relief',282,906,13,35,30,'stripes','#c9bda6','#c0272d','HOTEL RELIEF','#3a3d40','#ffffff',5],
  ['quintessaNakajima',-11,1009,45,32,36,'grid','#d8cfba','#4a382c','QUINTESSA','#3a2e26','#ffffff',9],
- ['northcity',456,1050,20,18,30,'grid','#d6c6a8','#4a3a2a','HOTEL NORTH CITY','#3a332c','#ffffff',5],
+ ['northcity',457.1,1050.3,18,17,30,'grid','#d6c6a8','#4a3a2a','HOTEL NORTH CITY','#3a332c','#ffffff',5],
  ['vesselInn',207,1041,23,43,42,'balc','#d9d9d6','#009444','VESSEL INN','#e8e8e6','#009444',4],
- ['daiwaNakajima',23,1175,53,24,36,'grid','#eceae4','#2a3a5a','Daiwa Roynet','#3a3d40','#ffffff',6],
+ ['daiwaNakajima',21.7,1176.3,50,22,36,'grid','#eceae4','#2a3a5a','Daiwa Roynet','#3a3d40','#ffffff',6],
  ['keikyu',-259,-1076,37,20,42,'brick','#b99b78','#5a4632','KEIKYU EX HOTEL','#5a4632','#ffffff',5],
  ['washingtonPlaza',152,-1148,18,30,45,'grid','#e9e7e1','#3a3d40','WASHINGTON HOTEL PLAZA','#e9e7e1','#333333',5],
  ['nakamuraya',-536,-532,30,22,11,'grid','#d9cdb2','#5a4632','旅館中村屋','#3a2e26','#e8e8e8',4],
@@ -1433,9 +1433,9 @@ var HOTEL_PERM=[
  ['tmarkOdori',-428,198,28,26,36,'darkgrid','#6a6d70','#c9ccce','Tmark City Hotel','#2e2a26','#ffffff',5],
  ['livemaxPremiumOdori',-639,212,12,23,39,'balc','#d9d9d6','#c0392b','HOTEL LIVEMAX','#4a4d50','#ffffff',8],
  ['granbellTanuki',-501,328,16,43,42,'dark','#4a4d50','#b08a5a','GRANBELL HOTEL','#2e2a26','#ffffff',6],
- ['favlux',-279,732,21,20,42,'brick','#7a5a4e','#d9c9a8','FAV','#3a2e26','#ffffff',5],
+ ['favlux',-278.7,733.5,21,17,42,'brick','#7a5a4e','#d9c9a8','FAV','#3a2e26','#ffffff',5],
  ['rembrandt',-62,771,14,48,36,'stripes','#e6e7e5','#3f4448','REMBRANDT','#e6e7e5','#222222',6],
- ['line',-79,906,21,10,20,'balc','#ece6da','#6e2230','ライン','#6e2230','#a8c8e8',4],
+ ['line',-79.6,906.4,19.6,10,20,'balc','#ece6da','#6e2230','ライン','#6e2230','#a8c8e8',4],
  ['mystaysNakajima',405,1826,36,28,24,'grid','#c9ccce','#1f3a5f','HOTEL MYSTAYS','#1c1c1c','#ffffff',4],
 ];
 function inHotelPerm(x,z){
@@ -1950,8 +1950,8 @@ function osmPolygon(pts,color,op,y,order){
 // 108m long, centred on z 0) sat about 36m east, so every lawn ran
 // across a cross street. W8 and W9 have no cross road in the map data,
 // so that span is split in half. [local x centre, length]
-var ODORI_BLK=[[335.2,112.1],[202.4,115.4],[77.5,103],[-61.9,106.6],[-185.3,115.4],
- [-316.2,115.1],[-443.8,115.4],[-577.7,121],[-698.7,121],[-829.4,109],[-969.5,95.4],[-1089.5,113.3]];
+var ODORI_BLK=[[335.2,112.1],[201.9,114.4],[77.5,103],[-61.9,106.6],[-185.3,115.4],
+ [-316.2,115.1],[-443.8,115.4],[-577.7,121],[-698.7,121],[-826.7,103.5],[-971,92.3],[-1089.5,113.3]];
 var ODORI_LZ=-2.4,ODORI_D=67;
 // what else stands inside the park blocks (world x, z, half sizes along
 // the grid): the TV Tower on the east part of W1 and the Odori koban.
@@ -1999,7 +1999,7 @@ function odoriFree(lx,lz,pad){pad=pad||0;
    if(odoriFree(cx+lx,-7,1)){
     box(0.6,9,0.6,cx+lx,4.5,-7,trunkMat,5);
     batchAdd('sph86',lampMat,6,gm,cx+lx,9.6,-7,1.4,1.4,1.4);}
-   if(odoriFree(cx+lx+10,7,2))box(6,1,2,cx+lx+10,2.6,7,trunkMat,5);}              // bench
+   if(lx+13<bl/2-1&&odoriFree(cx+lx+10,7,2))box(6,1,2,cx+lx+10,2.6,7,trunkMat,5);}              // bench
   if(b===11){ // W12 rose garden + canal (82m x 2.1m, official)
    // sunken garden: canal on the east-west axis (82m x 2.1m official),
    // rose beds on both sides, frozen in winter
@@ -2041,13 +2041,13 @@ function odoriFree(lx,lz,pad){pad=pad||0;
  for(var b2=0;b2<12;b2++){var bx=cxOf(b2+1);
   [-1,1].forEach(function(sd){
    // hedge in 10m pieces, left out where the tower or koban stands
-   for(var hp=-45;hp<=45;hp+=10)if(odoriFree(bx+hp,sd*21.5,6))
+   for(var hp=-45;hp<=45;hp+=10)if(Math.abs(hp)+5<ODORI_BLK[b2][1]/2+1&&odoriFree(bx+hp,sd*21.5,6))
     box(10,0.9,3.2,bx+hp,2.35,sd*21.5,hedgeMat,5);
-   for(var fx2=-46;fx2<=46;fx2+=7.5)if(odoriFree(bx+fx2,sd*21.5,2))
+   for(var fx2=-46;fx2<=46;fx2+=7.5)if(Math.abs(fx2)+2<ODORI_BLK[b2][1]/2&&odoriFree(bx+fx2,sd*21.5,2))
     batchAdd('ico',hedgeMat,5,gm,bx+fx2,3.0,sd*21.5,2.3,1.0,1.7);});
   // snow drifts piled along the paths, cleared centre
   for(var dx=-42;dx<=42;dx+=21)[-1,1].forEach(function(sd){
-   if(odoriFree(bx+dx,sd*8.5,4))batchAdd('ico',snowMat,5,gm,bx+dx+((b2*7)%5),2.5,sd*8.5,7.5,1.5,2.6);});}
+   if(Math.abs(dx+((b2*7)%5))+7<ODORI_BLK[b2][1]/2&&odoriFree(bx+dx,sd*8.5,4))batchAdd('ico',snowMat,5,gm,bx+dx+((b2*7)%5),2.5,sd*8.5,7.5,1.5,2.6);});}
  // W2: wall fountain (33m long, 1.8m high) + border beds
  box(33,1.8,1.6,cxOf(2),3.0,-12,stoneMat,6);
  box(33,0.5,3.4,cxOf(2),2.25,-9.5,iceMat,5);
@@ -2120,16 +2120,29 @@ function odoriFree(lx,lz,pad){pad=pad||0;
  var pts=[[259,-1068],[281,-945],[304,-822],[334,-659],[355,-551],
   [359,-531],[376,-437],[389,-367],[404,-291],[408,-272],[419,-220],
   [443,-92],[474,83],[489,169],[509,282],[542,467],[562,573]];
- function strip(width,y,color,op,order,off){
+ // The streets that cross the river: from z to z along the centre line, sidewalks included
+ // (the drawn streets, tools/street.js; names in OSM: 北五条橋・北四条橋・北三条橋・北二条橋・北1条・
+ // 北大通・南大通・創成橋・南二条橋・南三条橋・月寒通・南五条橋). The river and the park stop there
+ // and the street runs through. Until v231 there were humps 3 m high, and hedges, walls and trees
+ // stood on the lanes.
+ var CROSS=[[-945,-920.5],[-813,-792.5],[-679.5,-659],[-549,-528.5],[-425.5,-397.5],[-288.5,-276],
+  [-210.5,-193.5],[-85,-64.5],[42,63],[169.5,190],[273,316.5],[426.5,442]];
+ function open_(z,pad){return !CROSS.some(function(c){return z>c[0]-pad&&z<c[1]+pad;});}
+ function xAt(z){for(var i=0;i<pts.length-1;i++)if(z<=pts[i+1][1])return pts[i][0]+(pts[i+1][0]-pts[i][0])*(z-pts[i][1])/(pts[i+1][1]-pts[i][1]);return pts[pts.length-1][0];}
+ function strip(width,y,color,op,order,off,cut){
   off=off||0;
-  var pos=[],idx=[];
-  for(var i=0;i<pts.length;i++){
-   var p=pts[i],q=pts[Math.min(i+1,pts.length-1)],o=pts[Math.max(i-1,0)];
+  var pos=[],idx=[],brk={},line=pts;
+  if(cut){ // leave the crossing streets open (each end squared to the street)
+   line=pts.filter(function(p){return open_(p[1],1);});
+   CROSS.forEach(function(c){c.forEach(function(z,e){if(z>pts[0][1]&&z<pts[pts.length-1][1])line.push([xAt(z),z,e]);});});
+   line.sort(function(a,b){return a[1]-b[1];});}
+  for(var i=0;i<line.length;i++){
+   var p=line[i],q=line[Math.min(i+1,line.length-1)],o=line[Math.max(i-1,0)];
    var dx=q[0]-o[0],dz=q[1]-o[1],ln=Math.hypot(dx,dz)||1;
    var ux=-dz/ln,uz=dx/ln,nx=ux*width/2,nz=uz*width/2;
    var cx=p[0]+ux*off,cz=p[1]+uz*off;
    pos.push(cx+nx,y,cz+nz,cx-nx,y,cz-nz);
-   if(i>0){var v=(i-1)*2;idx.push(v,v+1,v+2,v+1,v+3,v+2);}}
+   if(i>0&&p[2]!==1){var v=(i-1)*2;idx.push(v,v+1,v+2,v+1,v+3,v+2);}}
   var geo=new THREE.BufferGeometry();
   geo.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));
   geo.setIndex(idx);geo.computeVertexNormals();
@@ -2146,26 +2159,22 @@ function odoriFree(lx,lz,pad){pad=pad||0;
  [-1,1].forEach(function(sd){
   strip(4.5,0.35,0xcdd9e6,0.98,4,sd*26.2);   // sidewalks (packed snow)
   strip(9.0,0.5,0x5e6f87,0.99,4,sd*19.4);    // roadways (wet ploughed asphalt, v207 tone)
-  strip(0.5,0.62,0xe8eef4,0.9,5,sd*15.2);    // kerb lines at park edge
+  strip(0.5,0.62,0xe8eef4,0.9,5,sd*15.2,1);    // kerb lines at park edge
   strip(0.4,0.62,0xd8e2ec,0.75,5,sd*23.6);   // outer edge lines
  });
- strip(29.82,0.55,0x5c6e52,0.96,5);    // park ground (grass under snow)
- strip(12,0.75,0x7c848c,0.96,5);       // stone embankment walls
- strip(10,0.95,0x1e4258,0.98,6);       // water (about 10m wide)
- strip(5,1.1,0x356a86,0.9,6);          // lighter centre flow
- // bridges where avenues cross the river
- // real bridges from OSM (北五条橋・北四条橋・北三条橋・北二条橋・
- // 北大通橋・南大通橋・創成橋・南二条橋・南三条橋・月寒通・南五条橋・鴨江橋)
- [[284,-937],[308,-806],[333,-672],[358,-541],[406,-284],[422,-203],
-  [445,-75],[468,52],[491,180],[510,288],[538,436],[560,563]].forEach(function(bp){
-  var deck=new THREE.Mesh(new THREE.BoxGeometry(30,1.6,11),
-   new THREE.MeshLambertMaterial({color:0x565e68,transparent:true,opacity:0.97,depthWrite:false}));
-  deck.position.set(bp[0],2.2,bp[1]);deck.rotation.y=0.184;deck.renderOrder=6;scene.add(deck);
-  [-5.5,5.5].forEach(function(off){
-   var rail=new THREE.Mesh(new THREE.BoxGeometry(30,1.0,0.8),
-    new THREE.MeshLambertMaterial({color:0xd6dee6,transparent:true,opacity:0.95,depthWrite:false}));
-   rail.position.set(bp[0]+Math.sin(0.184)*off,3.6,bp[1]+Math.cos(0.184)*off);
-   rail.rotation.y=0.184;rail.renderOrder=6;scene.add(rail);});});
+ strip(29.82,0.55,0x5c6e52,0.96,5,0,1);    // park ground (grass under snow)
+ strip(12,0.75,0x7c848c,0.96,5,0,1);       // stone embankment walls
+ strip(10,0.95,0x1e4258,0.98,6,0,1);       // water (about 10m wide)
+ strip(5,1.1,0x356a86,0.9,6,0,1);          // lighter centre flow
+ // open stretches between the crossings, cut into pieces of about 14 m
+ function pieces(z0,z1){var a=z0,out=[];CROSS.concat([[z1,z1]]).forEach(function(c){
+  if(c[1]<=z0||c[0]>z1)return;var b=Math.min(c[0],z1);
+  if(b-a>4){var n=Math.max(1,Math.round((b-a)/14)),l=(b-a)/n;for(var i=0;i<n;i++)out.push([a+l*(i+0.5),l+0.3]);}
+  a=c[1];});return out;}
+ var deckRail=new THREE.MeshLambertMaterial({color:0xd6dee6,transparent:true,opacity:0.95,depthWrite:false});
+ CROSS.forEach(function(c){var z=(c[0]+c[1])/2,w=(c[1]-c[0])*0.983,x=xAt(z);
+  [-1,1].forEach(function(sd){var o=sd*(w/2+0.2);
+   batchAdd('box',deckRail,7,null,x+Math.sin(0.184)*o,1.7,z+Math.cos(0.184)*o,12.4,1.1,0.4,0,0.184,0);});});
  // bank trees + lamps
  var trunkMat=new THREE.MeshLambertMaterial({color:0x6b5a48,transparent:true,opacity:0.95,depthWrite:false});
  var crownMat=new THREE.MeshLambertMaterial({color:0xdfe9e2,transparent:true,opacity:0.9,depthWrite:false});
@@ -2174,7 +2183,7 @@ function odoriFree(lx,lz,pad){pad=pad||0;
    var x=pts[i][0]+(pts[i+1][0]-pts[i][0])*t;
    var z=pts[i][1]+(pts[i+1][1]-pts[i][1])*t;
    [-13,13].forEach(function(off){
-    winterTree(scene,x+off,z,13+((i*7+t*40)%4),x+z+off,off>0&&i%3===0);});}}
+    if(open_(z+off*0.183,1.5))winterTree(scene,x+off,z,13+((i*7+t*40)%4),x+z+off,off>0&&i%3===0);});}}
  // --- Soseigawa Park (official: Minami 4 to Kita 1, 820m, 18,000m2,
  // both banks; sapporo-park.or.jp/sousei). Paved promenades, stone
  // embankment walls, railings, lilac shrubs, benches, lamps and the
@@ -2193,32 +2202,33 @@ function odoriFree(lx,lz,pad){pad=pad||0;
     return [pts[i][0]+(pts[i+1][0]-pts[i][0])*t,
             Math.atan2(pts[i+1][0]-pts[i][0],pts[i+1][1]-pts[i][1])];}}
   return [pts[pts.length-1][0],0.18];}
- for(var pz=-405;pz<=305;pz+=14){
-  var rp=riverAt(pz),rx=rp[0],ra=rp[1];
+ var PK=pieces(-412,312);
+ for(var pk=0;pk<PK.length;pk++){var pz=PK[pk][0],pl=PK[pk][1];
+  var rp=riverAt(pz),rx=rp[0],ra=rp[1],k=pk;
   var nx=Math.cos(ra),nz=-Math.sin(ra);
   [-1,1].forEach(function(sd){
    // promenade paving + stone wall down to the water + railing
-   batchAdd('box',paveMat,6,null,rx+nx*sd*10,1.45,pz+nz*sd*10,9.8,1.1,14.5,0,ra,0);
-   batchAdd('box',wallMat,7,null,rx+nx*sd*5.6,1.0,pz+nz*sd*5.6,1.6,3.0,14.5,0,ra,0);
-   batchAdd('box',railMat,7,null,rx+nx*sd*6.8,3.4,pz+nz*sd*6.8,0.6,0.6,14.5,0,ra,0);
-   batchAdd('box',lilacMat,7,null,rx+nx*sd*13.8,2.4,pz+nz*sd*13.8,2.2,3.8,14.5,0,ra,0);
-   if(((pz+405)/14)%2===0)
+   batchAdd('box',paveMat,6,null,rx+nx*sd*10,1.45,pz+nz*sd*10,9.8,1.1,pl,0,ra,0);
+   batchAdd('box',wallMat,7,null,rx+nx*sd*5.6,1.0,pz+nz*sd*5.6,1.6,3.0,pl,0,ra,0);
+   batchAdd('box',railMat,7,null,rx+nx*sd*6.8,3.4,pz+nz*sd*6.8,0.6,0.6,pl,0,ra,0);
+   batchAdd('box',lilacMat,7,null,rx+nx*sd*13.8,2.4,pz+nz*sd*13.8,2.2,3.8,pl,0,ra,0);
+   if(k%2===0)
     batchAdd('box',railMat,6,null,rx+nx*sd*6.8,2.2,pz+nz*sd*6.8,0.4,1.6,0.4,0,ra,0);
    // lilac shrubs + snow caps along the outer edge
-   if(((pz+405)/14)%3===0){
+   if(k%3===0){
     batchAdd('ico',lilacMat,7,null,rx+nx*sd*12.6,3.2,pz+nz*sd*12.6,3.6,3.0,3.6);
     batchAdd('ico',_snowCapMat,6,null,rx+nx*sd*12.6,4.2,pz+nz*sd*12.6,1.2,0.55,1.2);}
    // benches facing the water, lamps between them
-   if(((pz+405)/14)%6===2)
+   if(k%6===2)
     batchAdd('box',benchMat,7,null,rx+nx*sd*11,2.3,pz+nz*sd*11,2.8,1.2,8.0,0,ra,0);
-   if(((pz+405)/14)%6===5){
+   if(k%6===5){
     batchAdd('box',railMat,6,null,rx+nx*sd*13,5.2,pz+nz*sd*13,0.45,7.5,0.45);
     batchAdd('sph86',lampMat2,8,null,rx+nx*sd*13,9.4,pz+nz*sd*13,2.4,2.4,2.4);}});}
  // spruce rows on both banks inside the park: bare winter branches
  // alone vanish at overview distance, the dark crowns mark the park
  for(var tz=-392;tz<=292;tz+=28){
   var tp=riverAt(tz),tnx=Math.cos(tp[1]),tnz=-Math.sin(tp[1]);
-  [-1,1].forEach(function(sd){
+  if(open_(tz,4))[-1,1].forEach(function(sd){
    winterTree(scene,tp[0]+tnx*sd*12.4,tz+tnz*sd*12.4,
     11+((tz/28+sd+40)%4),tz*3+sd*17,true);});}
  // block sculptures / monuments (official park map, by block):
@@ -2247,17 +2257,16 @@ function odoriFree(lx,lz,pad){pad=pad||0;
  // Sosei Bridge (Minami 1): stone arch form restored to the 1910 look,
  // red-brick Kaitaku plaza on the east bank
  (function(){
-  var rp=riverAt(-75),bx=rp[0];
-  batchAdd('box',new THREE.MeshLambertMaterial({color:0xb8a898,transparent:true,opacity:0.97,depthWrite:false}),
-   7,null,bx,2.9,-75,34,1.8,12.5,0,0.184,0);
-  [-1,1].forEach(function(sd){
-   batchAdd('box',wallMat,7,null,bx+Math.sin(0.184)*sd*6,4.6,-75+Math.cos(0.184)*sd*6,
-    34,1.7,1.1,0,0.184,0);
-   for(var i=0;i<7;i++)
-    batchAdd('box',railMat,7,null,bx-15+i*5+Math.sin(0.184)*sd*6,5.9,
-     -75+Math.cos(0.184)*sd*6-(i-3)*0.9,0.5,1.6,0.5);});
-  batchAdd('box',new THREE.MeshLambertMaterial({color:0xa85a44,transparent:true,opacity:0.96,depthWrite:false}),
-   4,null,bx,1.25,-75,29.8,0.8,64,0,rp[1],0);})();
+  var c=CROSS[7],z=(c[0]+c[1])/2,w=(c[1]-c[0])*0.983,bx=xAt(z),stone=new THREE.MeshLambertMaterial({color:0xb8a898,transparent:true,opacity:0.97,depthWrite:false});
+  // stone parapets along both edges of the street, over the water
+  [-1,1].forEach(function(sd){var o=sd*(w/2+0.7);
+   batchAdd('box',stone,8,null,bx+Math.sin(0.184)*o,1.9,z+Math.cos(0.184)*o,15,1.7,1.0,0,0.184,0);
+   [-7.5,7.5].forEach(function(e){
+    batchAdd('box',stone,8,null,bx+Math.cos(0.184)*e+Math.sin(0.184)*o,2.2,z-Math.sin(0.184)*e+Math.cos(0.184)*o,1.4,2.6,1.4,0,0.184,0);});});
+  // red-brick Kaitaku plaza on the two banks beside it
+  var brick=new THREE.MeshLambertMaterial({color:0xa85a44,transparent:true,opacity:0.96,depthWrite:false});
+  [[c[0]-22,c[0]],[c[1],c[1]+22]].forEach(function(q){var m=(q[0]+q[1])/2,rp=riverAt(m);
+   [-1,1].forEach(function(sd){batchAdd('box',brick,7,null,rp[0]+Math.cos(rp[1])*sd*9.8,2.05,m-Math.sin(rp[1])*sd*9.8,6.4,0.16,22,0,rp[1],0);});});})();
 })();
 
 function ribbon(pts,width,y,mat){
@@ -2272,7 +2281,30 @@ function ribbon(pts,width,y,mat){
  g.computeVertexNormals();return new THREE.Mesh(g,mat);
 }
 var ugStaticMats=[],markingMats=[],subwayMats=[],roadMats=[],wallMats=[]; // wallMats: unlit facade textures, dimmed at night in fxApplyLight (signs stay bright)
-function wallMat(m){m.userData.baseColor=m.color.clone();wallMats.push(m);return m;}
+// At night the wall texture is dimmed, but what is painted on it as lit
+// (warm windows and shop glass, saturated sign colours) keeps its own
+// brightness: the building's own windows glow, no window sheet in front.
+// WALL_NIGHT is 0 by day, so the day look is untouched. A face can also
+// carry a night map (nightMap): lit parts that are dark glass by day.
+var WALL_NIGHT={value:0},NIGHT_ONLY=[]; // NIGHT_ONLY: lights that show only after dark
+function wallLit(sh){
+ var m=this;sh.uniforms.uWN=WALL_NIGHT;sh.uniforms.uNM={value:m.userData.nightMap||null};
+ sh.fragmentShader='uniform float uWN;\n#ifdef UG_NMAP\nuniform sampler2D uNM;\n#endif\n'+
+  sh.fragmentShader.replace('#include <map_fragment>',['#include <map_fragment>',
+  '#ifdef USE_MAP',
+  'if(uWN>0.0){vec3 tx=texelColor.rgb;',
+  'float mxc=max(tx.r,max(tx.g,tx.b)),mnc=min(tx.r,min(tx.g,tx.b));',
+  'float wm=smoothstep(0.88,0.97,tx.r)*smoothstep(0.11,0.17,tx.r-tx.b);',
+  'float sg=smoothstep(0.50,0.60,mxc-mnc);',
+  'diffuseColor.rgb=mix(diffuseColor.rgb,tx,uWN*max(wm,sg));',
+  '#ifdef UG_NMAP',
+  'vec4 nm=texture2D(uNM,vUv);diffuseColor.rgb=diffuseColor.rgb*(1.0-nm.a*uWN)+nm.rgb*uWN;',
+  '#endif',
+  '}','#endif'].join('\n'));}
+function wallMat(m){m.userData.baseColor=m.color.clone();wallMats.push(m);
+ if(m.map)m.onBeforeCompile=wallLit;return m;}
+function nightMap(m,tex){m.userData.nightMap=tex;m.defines={UG_NMAP:1};
+ if(!m.userData.baseColor)wallMat(m);else m.onBeforeCompile=wallLit;m.needsUpdate=true;return m;}
 var VISION_MATS=[],NEON_GROUPS=[[],[],[],[]],fxDayEff=1; // large visions (screen texture, brightness in fxFrame) / neon sign groups (night blink)
 // Large-vision screen face, drawn once: dark bezel, saturated gradient,
 // abstract shapes, LED scanlines and a sheen, so it reads as a lit
@@ -2720,14 +2752,33 @@ function inSusuFoot(x,z,pad){var p=susuAB(x,z);pad=pad||0;
 // widths the asphalt ribbons use, so generic data buildings that sit
 // on a road can be dropped instead of drawn over it.
 var roadFilter=null;
+// widths the street is drawn with, by road class (tools/check_road.js reads this too)
+var STREET={asphalt:{trunk:1.05,primary:1.05,secondary:1.05,tertiary:1.05,residential:1.15,unclassified:1.15,pedestrian:1.05},
+ walk:{trunk:1.18,primary:1.18,secondary:1.18,tertiary:1.18,residential:1.30,unclassified:1.30,pedestrian:1.15},
+ walkAdd:{trunk:3,primary:3,secondary:3,tertiary:3,residential:3,unclassified:3,pedestrian:2}};
+// The map data has no street widths, so each class had one, and narrow streets came
+// out wider than the gap between the real buildings: walls stood on the asphalt
+// (アニキ 2026-12-26 「道路から建物がはみ出てないか」). street_fit.json (tools/build_street_fit.js)
+// holds the measured gap: small corner shifts and half widths per corner.
+// r.fa / r.fs = half width of the asphalt / with sidewalk: [left,right], each per point.
+function streetHalf(r){var b=Math.max(4,Math.min(30,r.w||8));
+ return [b*(STREET.asphalt[r.c]||1)/2,(b*(STREET.walk[r.c]||1)+(STREET.walkAdd[r.c]||0))/2];}
+function fitStreets(city,f){
+ (city.roads||[]).forEach(function(r,i){
+  var h=streetHalf(r),w=f&&f.w[i];
+  if(f)r.p=r.p.map(function(p){var d=f.move[Math.round(p[0]*10)+','+Math.round(p[1]*10)];
+   return d?[p[0]+d[0],p[1]+d[1]]:p;});
+  function side(q,d){return r.p.map(function(p,k){return w?Math.min(d,w[q][k]/10):d;});}
+  r.fa=[side(0,h[0]),side(1,h[0])];r.fs=[side(2,h[1]),side(3,h[1])];});
+ return city;}
+var cityReady=Promise.all([fetch('/sky/city2.json').then(function(r){return r.json();}),
+ fetch('/underground/street_fit.json').then(function(r){return r.ok===false?null:r.json();}).catch(function(){return null;})])
+ .then(function(a){return fitStreets(a[0],a[1]&&a[1].roads===a[0].roads.length?a[1]:null);});
 function buildRoadFilter(roads){
- var scale={trunk:1.05,primary:1.05,secondary:1.05,tertiary:1.05,
-  residential:1.15,unclassified:1.15,pedestrian:1.05};
  var segs=[],grid={};
  (roads||[]).forEach(function(r){
-  var hw=Math.max(4,Math.min(30,r.w||8))*(scale[r.c]||1)/2;
   for(var i=1;i<r.p.length;i++){
-   var a=r.p[i-1],b=r.p[i],si=segs.length;segs.push([a,b,hw]);
+   var a=r.p[i-1],b=r.p[i],si=segs.length;segs.push([a,b,Math.max(r.fa[0][i-1],r.fa[0][i]),Math.max(r.fa[1][i-1],r.fa[1][i])]);
    for(var gx=Math.floor(Math.min(a[0],b[0])/50)-1;gx<=Math.floor(Math.max(a[0],b[0])/50)+1;gx++)
     for(var gz=Math.floor(Math.min(a[1],b[1])/50)-1;gz<=Math.floor(Math.max(a[1],b[1])/50)+1;gz++){
      var k=gx+','+gz;(grid[k]=grid[k]||[]).push(si);}}});
@@ -2738,7 +2789,7 @@ function roadClearance(x,z){
  for(var i=0;i<lst.length;i++){var sg=roadFilter.segs[lst[i]],a=sg[0],b=sg[1];
   var vx=b[0]-a[0],vz=b[1]-a[1],L2=vx*vx+vz*vz||1;
   var t=Math.max(0,Math.min(1,((x-a[0])*vx+(z-a[1])*vz)/L2));
-  var d=Math.hypot(x-(a[0]+vx*t),z-(a[1]+vz*t))-sg[2];
+  var d=Math.hypot(x-(a[0]+vx*t),z-(a[1]+vz*t))-((z-a[1])*vx-(x-a[0])*vz>=0?sg[2]:sg[3]);
   if(d<best)best=d;}
  return best;}
 // Remove whole data buildings (connected vertex groups) whose middle is
@@ -2890,8 +2941,7 @@ function loadBuildings(){
   return r.arrayBuffer();});
 }
 Promise.all([loadBuildings(),
- fetch('/sky/city2.json').then(function(r){return r.json();})
-  .then(function(city){buildRoadFilter(city.roads);}).catch(function(){})]
+ cityReady.then(function(city){if(!roadFilter)buildRoadFilter(city.roads);}).catch(function(){})]
 ).then(function(res){var buf=res[0];
  var dv=new DataView(buf),magic=String.fromCharCode(dv.getUint8(0),dv.getUint8(1),dv.getUint8(2),dv.getUint8(3)),
      wv=dv.getUint32(4,true),wi=dv.getUint32(8,true),
@@ -2964,7 +3014,7 @@ function updateTrams(dt){
 fetch('/underground/fill_buildings.json').then(function(r){return r.json();})
  .then(function(extra){fillExtra=extra;buildCollisionGrid();tryFillBuildings();})
  .catch(function(){fillExtra=[];buildCollisionGrid();tryFillBuildings();});
-fetch('/sky/city2.json').then(function(r){return r.json();}).then(function(city){
+cityReady.then(function(city){
  cityBuildings=city.buildings||[];if(!roadFilter)buildRoadFilter(city.roads);
  buildCollisionGrid();tryFillBuildings();
  // Road graph for the surface walk: exit -> hotel follows real streets
@@ -3066,22 +3116,17 @@ fetch('/sky/city2.json').then(function(r){return r.json();}).then(function(city)
  //  https://www.city.sapporo.jp/kensetsu/yuki/sagyou/type/04.html
  // The underground stays the lead: markings sit under the buildings and
  // under the gold route, and the palette is flat, not glowing.
- var ASPHALT_SCALE={trunk:1.05,primary:1.05,secondary:1.05,tertiary:1.05,
-  residential:1.15,unclassified:1.15,pedestrian:1.05};
- function roadW(r,scale,add){
-  var base=Math.max(4,Math.min(30,r.w||8));
-  var sc=typeof scale==='object'?(scale[r.c]||1):scale;
-  return base*sc+(add?(add[r.c]||0):0);}
- function roadGeo(widthScale,y,cols,add,slush){
+ function roadW(r,i){ // asphalt of the stretch before point i: [width, how far its middle lies left of the line]
+  var l=Math.min(r.fa[0][i-1],r.fa[0][i]),q=Math.min(r.fa[1][i-1],r.fa[1][i]);return [l+q,(l-q)/2];}
+ function roadGeo(half,y,cols,slush){ // half: 'fa' asphalt, 'fs' with sidewalk
   var pos=[],col=[],idx=[],vi=0;
   city.roads.forEach(function(r){
-   var w=roadW(r,widthScale,add);
    var c=cols[r.c]||cols.residential;
    for(var i=0;i<r.p.length;i++){
     var a=r.p[Math.max(i-1,0)],b=r.p[Math.min(i+1,r.p.length-1)],p=r.p[i];
     var dx=b[0]-a[0],dz=b[1]-a[1],ln=Math.hypot(dx,dz)||1;
-    var nx=-dz/ln*w/2,nz=dx/ln*w/2;
-    pos.push(p[0]+nx,y,p[1]+nz,p[0]-nx,y,p[1]-nz);
+    var w=r[half][0][i],w2=r[half][1][i],nx=-dz/ln,nz=dx/ln;
+    pos.push(p[0]+nx*w,y,p[1]+nz*w,p[0]-nx*w2,y,p[1]-nz*w2);
     // edge vertices pale toward slush / packed snow; a deterministic
     // wobble along the street stops the ribbon reading as flat paint
     var hv=Math.sin(p[0]*12.9898+p[1]*78.233)*43758.5453;
@@ -3099,18 +3144,16 @@ fetch('/sky/city2.json').then(function(r){return r.json();}).then(function(city)
  // the asphalt is wet dark blue-grey: at overview distance the old pale
  // residential roads vanished into the snow ("ここに道路が見えない"), so
  // side streets stay darker than the sidewalk snow, just not black.
- var shoulder=new THREE.Mesh(roadGeo(
-   {trunk:1.18,primary:1.18,secondary:1.18,tertiary:1.18,residential:1.30,unclassified:1.30,pedestrian:1.15},0.25,{
+ var shoulder=new THREE.Mesh(roadGeo('fs',0.25,{
    trunk:[0.70,0.76,0.85],primary:[0.70,0.76,0.85],secondary:[0.68,0.74,0.83],
    tertiary:[0.66,0.73,0.82],residential:[0.64,0.71,0.80],unclassified:[0.64,0.71,0.80],
-   pedestrian:[0.72,0.78,0.86]},
-   {trunk:3,primary:3,secondary:3,tertiary:3,residential:3,unclassified:3,pedestrian:2}),
+   pedestrian:[0.72,0.78,0.86]}),
   new THREE.MeshBasicMaterial({vertexColors:true,transparent:true,opacity:0.98,depthWrite:false,side:THREE.DoubleSide})); // roadGeo winding faces down on southbound polylines: without DoubleSide the asphalt vanished and buildings looked like they stood on the pale snow band (user photo 2026-12-10)
  shoulder.renderOrder=3;scene.add(shoulder);roadMats.push(shoulder.material);
- var asphalt=new THREE.Mesh(roadGeo(ASPHALT_SCALE,0.45,{
+ var asphalt=new THREE.Mesh(roadGeo('fa',0.45,{
    trunk:[0.280,0.330,0.400],primary:[0.300,0.350,0.420],secondary:[0.320,0.370,0.440],
    tertiary:[0.340,0.390,0.460],residential:[0.360,0.400,0.460],unclassified:[0.360,0.400,0.460],
-   pedestrian:[0.400,0.440,0.500]},null,true), // packed-snow street, darker than the sidewalk
+   pedestrian:[0.400,0.440,0.500]},true), // packed-snow street, darker than the sidewalk
   new THREE.MeshBasicMaterial({vertexColors:true,transparent:true,opacity:0.99,depthWrite:false,side:THREE.DoubleSide}));
  asphalt.renderOrder=4;scene.add(asphalt);roadMats.push(asphalt.material);
  // --- road markings: edge lines, dashed centre / lane lines, zebras ---
@@ -3125,12 +3168,12 @@ fetch('/sky/city2.json').then(function(r){return r.json();}).then(function(city)
   var majorSegs=[];
   city.roads.forEach(function(r){
    if(r.c==='pedestrian')return;
-   var W=roadW(r,ASPHALT_SCALE);
    var major=(r.c==='trunk'||r.c==='primary'||r.c==='secondary'||r.c==='tertiary');
    for(var i=1;i<r.p.length;i++){
     var a=r.p[i-1],b=r.p[i],dx=b[0]-a[0],dz=b[1]-a[1],len=Math.hypot(dx,dz);
     if(len<3)continue;
-    var ux=dx/len,uz=dz/len,nx=-uz,nz=ux;
+    var RW=roadW(r,i),W=RW[0],ux=dx/len,uz=dz/len,nx=-uz,nz=ux;
+    a=[a[0]+nx*RW[1],a[1]+nz*RW[1]];b=[b[0]+nx*RW[1],b[1]+nz*RW[1]]; // middle of the asphalt
     majorSegs.push({a:a,b:b,ux:ux,uz:uz,w:W,road:r,major:major});
     // trim near intersections so lines break at crossings like real paint
     var trim=len>30?Math.min(11,len*0.22):0,t0=trim,t1=len-trim;
@@ -3210,13 +3253,14 @@ fetch('/sky/city2.json').then(function(r){return r.json();}).then(function(city)
   var bankM=bMat(0xe8eef5,0.97,true),dirtyM=bMat(0xc3cedb,0.97,true);
   city.roads.forEach(function(r){
    if(r.c!=='trunk'&&r.c!=='primary'&&r.c!=='secondary')return;
-   var W=roadW(r,ASPHALT_SCALE);
    for(var i=1;i<r.p.length;i++){
     var a=r.p[i-1],b=r.p[i],dx=b[0]-a[0],dz=b[1]-a[1],len=Math.hypot(dx,dz);
     if(len<34)continue;
     var ux=dx/len,uz=dz/len,nx=-uz,nz=ux,ang=Math.atan2(dx,dz);
     for(var d=18;d<len-15;d+=17){
      [-1,1].forEach(function(sd){
+      var k=sd>0?0:1,W=2*Math.min(r.fa[k][i-1],r.fa[k][i]);
+      if(Math.min(r.fs[k][i-1],r.fs[k][i])-W/2<2.6)return; // no room beside a wall
       var x=a[0]+ux*d+nx*(W/2+2.0)*sd,z=a[1]+uz*d+nz*(W/2+2.0)*sd;
       if(Math.abs(x)>950||z<-1200||z>1650)return;
       if(roadClearance(x,z)<1.3)return; // never on a carriageway / crossing
@@ -3239,11 +3283,11 @@ fetch('/sky/city2.json').then(function(r){return r.json();}).then(function(city)
  (function buildTram(){
   var GA=0.184,E=[Math.cos(GA),-Math.sin(GA)],NV=[-Math.sin(GA),-Math.cos(GA)];
   var Wd=[-E[0],-E[1]],Sd=[-NV[0],-NV[1]];
-  var C=[110.5,380.5],J=[C[0]+NV[0]*419,C[1]+NV[1]*419];
+  var C=[110.5,380.5],J=[C[0]+NV[0]*387,C[1]+NV[1]*387]; // the crossing itself (it lay 30 m north, a street too far)
   var major=[];
   city.roads.forEach(function(r){
    if(r.c!=='trunk'&&r.c!=='primary'&&r.c!=='secondary'&&r.c!=='tertiary')return;
-   for(var i=1;i<r.p.length;i++)major.push({a:r.p[i-1],b:r.p[i],w:roadW(r,ASPHALT_SCALE)});});
+   for(var i=1;i<r.p.length;i++)major.push({a:r.p[i-1],b:r.p[i],w:roadW(r,i)[0]});});
   function snap(p,dir){
    var best=null,bd=28;
    major.forEach(function(sg){
@@ -3259,13 +3303,13 @@ fetch('/sky/city2.json').then(function(r){return r.json();}).then(function(city)
     var p=[from[0]+dir[0]*s,from[1]+dir[1]*s],sn=snap(p,dir);
     // beside both pavements of the whole street; snapping took one carriageway
     // for the street and put a track in its middle (v231)
-    if(side&&p[1]<362)sn={q:EKI.at(p[1]),w:35};
+    if(side&&p[1]<362)sn={q:EKI.at(p[1]),w:24.8};
     // no jump onto another street at the end of a leg: carry straight on
     var pv=path[path.length-1];if(pv&&s>8&&pv.side===side){var cq=[pv.p[0]+dir[0]*4,pv.p[1]+dir[1]*4],nq=sn?sn.q:p;
      if(Math.hypot(nq[0]-cq[0],nq[1]-cq[1])>9)sn={q:cq,w:pv.w};}
     path.push({p:sn?sn.q:p,w:sn?Math.max(14,sn.w):30,side:side});}}
   leg([J[0]+Wd[0]*700,J[1]+Wd[1]*700],E,700,false); // Minami 1-jo, eastbound
-  leg(J,Sd,419,true);                                // Ekimae-dori, southbound
+  leg(J,Sd,387,true);                                // Ekimae-dori, southbound
   leg(C,Wd,760,false);                               // Tsukisamu-dori, westbound
   function normalAt(pts,i){
    var a=pts[Math.max(0,i-1)],b=pts[Math.min(pts.length-1,i+1)];
@@ -3307,7 +3351,7 @@ fetch('/sky/city2.json').then(function(r){return r.json();}).then(function(city)
   // section, between the tracks where the line runs in the road centre
   for(var pi=0;pi<centre.length;pi+=10){
    var n=normalAt(centre,pi),c0=centre[pi];
-   if(path[pi].side){if(off[pi]>13.5)[1,-1].forEach(function(sd){var d=(off[pi]+2.4)*sd;
+   if(path[pi].side){if(off[pi]>8.8)[1,-1].forEach(function(sd){var d=(off[pi]+2.4)*sd;
     batchAdd('box',poleMat,7,null,c0[0]+n[0]*d,3.6,c0[1]+n[1]*d,0.4,7.2,0.4);});}
    else if(off[pi]<3)batchAdd('box',poleMat,7,null,c0[0],3.6,c0[1],0.45,7.2,0.45);} // none in the middle of a corner
   // stops (names and blocks from the City): shelters on both sides
@@ -3493,6 +3537,16 @@ function canvasTex(w,h,draw){
  var cv=document.createElement('canvas');cv.width=w;cv.height=h;
  draw(cv.getContext('2d'),w,h);
  var tex=new THREE.CanvasTexture(cv);tex.anisotropy=4;return tex;}
+// Night map of a face: only what is lit is drawn (premultiplied, so the
+// edges do not darken). Half size is enough, it is seen at night only.
+function nightTex(w,h,draw){
+ var t=canvasTex(w/2,h/2,function(g){g.scale(0.5,0.5);draw(g);});
+ t.premultiplyAlpha=true;return t;}
+// street light washing up the lower wall
+function nightWash(g,w,y0,y1,rgb,a){
+ var gr=g.createLinearGradient(0,y0,0,y1);
+ gr.addColorStop(0,'rgba('+rgb+',0)');gr.addColorStop(1,'rgba('+rgb+','+a+')');
+ g.fillStyle=gr;g.fillRect(0,y0,w,y1-y0);}
 // Single textured plane (facade-attached signs, glass corners).
 function texPlane(tex,w,h,x,y,z,ry){
  var m=new THREE.Mesh(new THREE.PlaneGeometry(w,h),
@@ -3527,10 +3581,15 @@ function roofSnow(w,d,x,y,z,tone,seed){
   g.strokeStyle='rgba(90,100,110,0.35)';g.lineWidth=2;
   for(var l=0;l<6;l++){g.beginPath();g.moveTo(0,l*64);g.lineTo(512,l*64);g.stroke();}});
  var m=new THREE.Mesh(new THREE.PlaneGeometry(w,d),
-  new THREE.MeshBasicMaterial({map:tex,transparent:true,opacity:0.98,depthWrite:true}));
+  wallMat(new THREE.MeshBasicMaterial({map:tex,transparent:true,opacity:0.98,depthWrite:true})));
  m.rotation.x=-Math.PI/2;m.rotation.z=0.184;
  m.position.set(x,y,z);m.renderOrder=7;scene.add(m);return m;}
 // Local (grid) offset -> world, for a building centred at cx,cz.
+// Fence round a building site, w x d on the street grid (each side was placed on the
+// map axes before, so the four sides did not meet and stood on the road).
+function siteFence(cx,cz,w,d,h){
+ [[0,-d/2,w,1],[0,d/2,w,1],[-w/2,0,1,d],[w/2,0,1,d]].forEach(function(f){
+  var q=gridP(cx,cz,f[0],f[1]);lmBox(f[2],h,f[3],q[0],h/2,q[1],0xd8dee6,0.97);});}
 function gridP(cx,cz,lx,lz){
  var CS=Math.cos(0.184),SN=Math.sin(0.184);
  return[cx+CS*lx+SN*lz,cz-SN*lx+CS*lz];}
@@ -4833,6 +4892,22 @@ STN.frame=function(day,hour){
  sg.setAttribute('position',new THREE.Float32BufferAttribute(spokePos,3));
  wheel.add(new THREE.LineSegments(sg,new THREE.LineBasicMaterial(
   {color:0xd8dee6,transparent:true,opacity:0.9,depthWrite:false})));
+ wallMat(rim.material);wallMat(rim2.material); // the ring itself is not lit at night
+ // Night: the spokes are lit in colours (photos 2018 and 2026-09: purple,
+ // pink, white, green); hidden by day.
+ (function(){
+  var pos=[],col=[],c=new THREE.Color(),cols=[0xb46cff,0xff6cc0,0xf6f2ff,0x9a5cff,0x7ef0b0,0xff86d0,0xf6f2ff,0x8f6cff];
+  for(var i=0;i<16;i++){var a=i*Math.PI/8,u=Math.cos(a),v=Math.sin(a),q=0.42,z=0.9;
+   c.setHex(cols[i%8]);
+   [z,-z].forEach(function(zz){
+    var A=[u*2.4-v*q,v*2.4+u*q,zz],B=[u*2.4+v*q,v*2.4-u*q,zz],C=[u*20.4+v*q,v*20.4-u*q,zz],D=[u*20.4-v*q,v*20.4+u*q,zz];
+    [A,B,C,A,C,D].forEach(function(p){pos.push(p[0],p[1],p[2]);col.push(c.r,c.g,c.b);});});}
+  var g=new THREE.BufferGeometry();
+  g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));
+  g.setAttribute('color',new THREE.Float32BufferAttribute(col,3));
+  var m=new THREE.Mesh(g,new THREE.MeshBasicMaterial({vertexColors:true,transparent:true,opacity:0,
+   side:THREE.DoubleSide,depthWrite:false}));
+  m.renderOrder=11;m.visible=false;wheel.add(m);NIGHT_ONLY.push(m);})();
  scene.add(wheel);
  lmBox(3.4,34,3.4,-102.8,17,325.6,0x8a94a2);lmBox(3.4,34,3.4,-75.2,17,320.4,0x8a94a2);
  // Norbesa (Minami 4 Nishi 3): from the photos, pink/white vertical
@@ -4885,11 +4960,18 @@ STN.frame=function(day,hour){
   var tw=P(-6,-4);
   lmBox(30,13,24,tw[0],h+6.5,tw[1],0x14263e,0.98);
   var tn=P(-6,-16.5);
-  signPlane('NORBESA',28,6,tn[0],h+9.5,tn[1],Math.PI+0.184,'#14263e','#e0232a');
-  var te=P(9.5,-4);
-  signPlane('NORBESA',22,6,te[0],h+9.5,te[1],Math.PI/2+0.184,'#14263e','#e0232a');
-  var ts=P(-6,8.5); // south tower face also carries NORBESA (photo)
-  signPlane('NORBESA',28,6,ts[0],h+9.5,ts[1],0.184,'#14263e','#e0232a');
+  // NORBESA in letters as tall as the band allows (day photo); lit red after dark
+  function nbTex(w,h,fg,edge){return canvasTex(1024,Math.round(1024*h/w),function(g,W,H){
+   g.fillStyle='#14263e';g.fillRect(0,0,W,H);
+   g.textAlign='center';g.textBaseline='middle';g.font='900 '+Math.round(H*0.82)+'px sans-serif';
+   if(edge){g.strokeStyle=edge;g.lineWidth=H*0.07;g.lineJoin='round';g.strokeText('NORBESA',W/2,H*0.54,W*0.9);}
+   g.fillStyle=fg;g.fillText('NORBESA',W/2,H*0.54,W*0.9);});}
+  function nbSign(w,h,p,ry){
+   var m=texPlane(nbTex(w,h,'#e0232a'),w,h,p[0],p[2],p[1],ry).material;
+   nightMap(m,nbTex(w,h,'#ff5a48','#a01c24'));}
+  nbSign(28,6,[tn[0],tn[1],h+9.5],Math.PI+0.184);
+  var te=P(9.5,-4);nbSign(22,6,[te[0],te[1],h+9.5],Math.PI/2+0.184);
+  var ts=P(-6,8.5);nbSign(28,6,[ts[0],ts[1],h+9.5],0.184); // south tower face also carries NORBESA (photo)
   var tq=P(-9,-d/2-0.6);
   signPlane('nORIA',20,5.5,tq[0],24,tq[1],Math.PI+0.184,'#14263e','#ffffff');
  })();
@@ -5248,7 +5330,7 @@ STN.frame=function(day,hour){
    bulb(-29+ox*Math.cos(bbRy)+1.6*bnx,K.h+3+9.4,-45-ox*Math.sin(bbRy)+1.6*bnz);}
 
   // ================= NE: Asahi / SAMTY corner =================
-  var A={a0:19.5,a1:38,b0:-62,b1:-34,h:32};
+  var A={a0:19.5,a1:38,b0:-60,b1:-34,h:32};
   var aW=A.a1-A.a0,aD=A.b1-A.b0,BX=4.2; // board starts BX m from the west corner
   var asahiS=tex(aW,A.h,function(a,w,h){
    a.rect(0,0,w,h,'#2a2c31');
@@ -5290,7 +5372,7 @@ STN.frame=function(day,hour){
   faceBox(aW,A.h,aD,(A.a0+A.a1)/2,(A.b0+A.b1)/2,{e:asahiE,w:asahiW,s:asahiS,n:asahiN});
   lBox(aW+0.4,0.8,aD+0.4,(A.a0+A.a1)/2,A.h+0.4,(A.b0+A.b1)/2,0x26282d);
   // the lower beige office building next door along Tsukisamu-dori
-  var B={a0:38,a1:55.5,b0:-62,b1:-34,h:25};
+  var B={a0:38,a1:55.5,b0:-60,b1:-34,h:25};
   var begS=tex(B.a1-B.a0,B.h,function(a,w,h){a.rect(0,0,w,h,'#b9a58a');
    for(var y=4.6;y<h-1;y+=3.3){a.rect(0,y,w,0.5,'#cdbda2');
     for(var x=0.8;x<w-0.8;x+=3.1){var k=((y*7+x*3)|0)%9;a.rect(x,y+0.9,2.5,1.9,k<3?'#f0c98e':'#2f3a45');}}
@@ -5718,12 +5800,23 @@ STN.frame=function(day,hour){
     for(var m=0;m<=8;m++)g.fillRect(m*64-3,y,6,104);
     g.fillStyle='#232d38';g.fillRect(0,y+104,512,56);
     g.fillStyle='rgba(255,255,255,0.14)';g.fillRect(0,y+104,512,5);}});
-  faceBox(w,h,d,cx,h/2,cz,tileTex(),tileTex(),tileTex(),tileTex(),0x8f979e);
+  var pb=faceBox(w,h,d,cx,h/2,cz,tileTex(),tileTex(),tileTex(),tileTex(),0x8f979e);
+  var pn=nightTex(1024,640,function(g){nightWash(g,1024,250,472,'150,140,120',0.62);});
+  [0,1,4,5].forEach(function(i){nightMap(pb.material[i],pn);});
+  // glass corner after dark: shop floors lit from inside, not blue sky
+  var glassN=nightTex(512,640,function(g){
+   for(var r=0;r<4;r++){var y=r*160,gr=g.createLinearGradient(0,y,0,y+104);
+    gr.addColorStop(0,'#fff0d2');gr.addColorStop(0.35,'#e2c494');gr.addColorStop(1,'#a1835a');
+    g.fillStyle=gr;g.fillRect(0,y,512,104);
+    g.fillStyle='rgba(40,34,30,0.9)';
+    for(var m=0;m<=8;m++)g.fillRect(m*64-3,y,6,104);
+    g.fillStyle='rgba(70,52,38,0.45)';
+    for(var k=0;k<8;k++)g.fillRect(k*64+12+((k*5+r*3)%4)*6,y+58,26,46);}});
   roofSnow(w-1,d-1,cx,h+0.15,cz,'#7e8894',3); // PARCO roof: blue-grey membrane (aerial)
   var gs=P(-w/2+15,d/2+0.35);
-  texPlane(glassTex,26,17,gs[0],h-9.5,gs[1],0.184);
+  nightMap(texPlane(glassTex,26,17,gs[0],h-9.5,gs[1],0.184).material,glassN);
   var gw=P(-w/2-0.35,d/2-7);
-  texPlane(glassTex,12,17,gw[0],h-9.5,gw[1],-Math.PI/2+0.184);
+  nightMap(texPlane(glassTex,12,17,gw[0],h-9.5,gw[1],-Math.PI/2+0.184).material,glassN);
   var cp=P(-w/2+0.6,d/2-0.6);
   lmBox(3.2,h-8,3.2,cp[0],(h-8)/2+8,cp[1],0xd8cfba,0.98);
   function parcoSignTex(bg,fg){
@@ -5734,14 +5827,15 @@ STN.frame=function(day,hour){
     for(var i=0;i<word.length;i++){
      g.fillStyle=(word[i]==='A')?'#d22630':fg;
      g.fillText(word[i],x,190);x+=g.measureText(word[i]).width+10;}});}
+  var litP=parcoSignTex('#fffaf0','#fffaf0',1); // lit letters (their shape comes from the day map)
   var ls=P(6,d/2+0.45);
-  texPlane(parcoSignTex('rgba(0,0,0,0)','#7e8287'),24,6,ls[0],12.5,ls[1],0.184);
+  nightMap(texPlane(parcoSignTex('rgba(0,0,0,0)','#7e8287'),24,6,ls[0],12.5,ls[1],0.184).material,litP);
   // Photo audit 2026-12-16: PARCO letters at two places on the south
   // face (corner side and east side), not one.
   var ls2=P(-w/2+14,d/2+0.45);
-  texPlane(parcoSignTex('rgba(0,0,0,0)','#7e8287'),20,5,ls2[0],12.5,ls2[1],0.184);
+  nightMap(texPlane(parcoSignTex('rgba(0,0,0,0)','#7e8287'),20,5,ls2[0],12.5,ls2[1],0.184).material,litP);
   var lw=P(-w/2-0.45,-2);
-  texPlane(parcoSignTex('rgba(0,0,0,0)','#7e8287'),24,6,lw[0],12.5,lw[1],-Math.PI/2+0.184);
+  nightMap(texPlane(parcoSignTex('rgba(0,0,0,0)','#7e8287'),24,6,lw[0],12.5,lw[1],-Math.PI/2+0.184).material,litP);
   var bannerTex=canvasTex(384,256,function(g){
    // Photo audit: white upper half, pink lower half.
    g.fillStyle='#ffffff';g.fillRect(0,0,384,128);
@@ -5767,8 +5861,14 @@ STN.frame=function(day,hour){
    g.fillStyle='#d9d7d0';g.fillRect(0,0,256,256);
    g.strokeStyle='rgba(150,146,136,0.5)';
    for(var ty=0;ty<256;ty+=32){g.beginPath();g.moveTo(0,ty);g.lineTo(256,ty);g.stroke();}});
-  faceBox(rbw,rbh,rbd,rp[0],h+rbh/2,rp[1],
+  var rs=faceBox(rbw,rbh,rbd,rp[0],h+rbh/2,rp[1],
    plainTex,plainTex,roofSignTex,plainTex,0xaab2ba);
+  nightMap(rs.material[4],nightTex(1024,320,function(g){
+   g.textAlign='left';g.font='300 190px sans-serif';
+   var word='PARCO',x=110;
+   for(var i=0;i<word.length;i++){
+    g.fillStyle=g.strokeStyle=(word[i]==='A')?'#ff4b4b':'#fffaf0';g.lineWidth=5;
+    g.fillText(word[i],x,205);g.strokeText(word[i],x,205);x+=g.measureText(word[i]).width+10;}}));
   var bp=P(-w/2+7,-2);
   standBoard({tex:parcoSignTex('#26221f','#e8e6e0'),w:20,h:5,x:bp[0],y:h+4.5,z:bp[1],ry:-Math.PI/2+0.184,base:h,both:1});
   var ph=P(w/2-9,-d/2+8);
@@ -5858,10 +5958,23 @@ STN.frame=function(day,hour){
     g.fillRect(c*64+4,r*32+3,56,26);}
    g.fillStyle='rgba(24,34,44,0.9)';
    for(var m=0;m<=4;m++)g.fillRect(m*64-2,0,4,640);});
-  faceBox(w,h,d,cx,h/2,cz,pleatTex(22),pleatTex(16),pleatTex(22),pleatTex(22),0x9a8870);
+  var mb=faceBox(w,h,d,cx,h/2,cz,pleatTex(22),pleatTex(16),pleatTex(22),pleatTex(22),0x9a8870);
+  // after dark (photos 2023-12, 2026-06): the shop windows on the ground
+  // floor are bright, the stone wall above catches their light, upper floors dark
+  function shopNight(cols){return nightTex(1024,640,function(g){
+   var cw=1024/cols;nightWash(g,1024,230,514,'150,132,102',0.72);
+   for(var e=0;e<cols;e++){var gx=e*cw+cw*0.14,gwid=cw*0.72;
+    var gr=g.createLinearGradient(0,540,0,632);
+    gr.addColorStop(0,'#fff3da');gr.addColorStop(1,'#eac48a');g.fillStyle=gr;
+    g.beginPath();g.moveTo(gx,632);g.lineTo(gx,566);
+    g.arc(gx+gwid/2,566,gwid/2,Math.PI,0);g.lineTo(gx+gwid,632);g.closePath();g.fill();
+    g.fillStyle='rgba(60,44,30,0.9)';
+    g.fillRect(gx+gwid/2-3,540,6,92);g.fillRect(gx,584,gwid,5);}});}
+  var n22=shopNight(22),n16=shopNight(16);
+  [0,4,5].forEach(function(i){nightMap(mb.material[i],n22);});nightMap(mb.material[1],n16);
   roofSnow(w-1,d-1,cx,h+0.15,cz,'#8a7a66',5); // Mitsukoshi roof: warm beige-brown (aerial)
   var gs=P(w/2-7,d/2+0.35);
-  texPlane(glassTex,10,h-6,gs[0],h/2+1,gs[1],0.184);
+  wallMat(texPlane(glassTex,10,h-6,gs[0],h/2+1,gs[1],0.184).material);
   var bannerTex=canvasTex(128,900,function(g){
    g.fillStyle='#c0272d';g.fillRect(0,0,128,900);
    g.fillStyle='#ffffff';g.textAlign='center';
@@ -5899,7 +6012,13 @@ STN.frame=function(day,hour){
    g.beginPath();g.arc(192,160,118,0,Math.PI*2);g.fill();
    g.fillStyle='#ffffff';g.textAlign='center';
    g.font='900 138px sans-serif';g.fillText('越',192,212);});
-  faceBox(10.5,8,10.5,tp[0],h+14,tp[1],markTex,markTex,markTex,markTex,0xb9c2ca);
+  var mk=faceBox(10.5,8,10.5,tp[0],h+14,tp[1],markTex,markTex,markTex,markTex,0xb9c2ca);
+  var mkN=nightTex(384,320,function(g){ // the round mark is lit red-orange at night (photo 2026-06)
+   g.fillStyle='rgba(246,214,190,0.42)';g.fillRect(0,0,384,320);
+   g.fillStyle='#f0452c';g.beginPath();g.arc(192,160,118,0,Math.PI*2);g.fill();
+   g.fillStyle='#ffffff';g.textAlign='center';
+   g.font='900 138px sans-serif';g.fillText('越',192,212);});
+  [0,1,4,5].forEach(function(i){nightMap(mk.material[i],mkN);});
   lmBox(11,0.7,11,tp[0],h+18.3,tp[1],0xdfe7ef,0.85);
   var ph=P(-w/2+11,-4);
   lmBox(14,4.5,12,ph[0],h+2.2,ph[1],0xc4b49a,0.97);
@@ -5945,9 +6064,9 @@ STN.frame=function(day,hour){
   var lat=P(2,-4);lmBox(26,5,14,lat[0],h+2.5,lat[1],0x8a6f4d,0.97); // lattice box
   // glass corner, north-west (Odori / Nishi 2 side)
   var gn=P(-w/2+7,-d/2-0.35);
-  texPlane(glassTex,14,37,gn[0],20.5,gn[1],Math.PI+0.184);
+  wallMat(texPlane(glassTex,14,37,gn[0],20.5,gn[1],Math.PI+0.184).material);
   var gw=P(-w/2-0.35,-d/2+7);
-  texPlane(glassTex,14,37,gw[0],20.5,gw[1],-Math.PI/2+0.184);
+  wallMat(texPlane(glassTex,14,37,gw[0],20.5,gw[1],-Math.PI/2+0.184).material);
   // Photo audit 2026-12-16: no orange banner on the north face;
   // a white vertical sign with red letters at its east end instead
   // (drawn below with the west vertical sign's texture).
@@ -6005,7 +6124,10 @@ STN.frame=function(day,hour){
     for(var e=0;e<6;e++){
      g.fillStyle='rgba(255,232,190,0.97)';g.fillRect(e*128+14,532,100,92);
      g.fillStyle='rgba(60,50,40,0.85)';g.fillRect(e*128+60,532,8,92);}});}
-  faceBox(w,h,d,cx,h/2,cz,faceTex(),faceTex(),faceTex(),faceTex(),0x9aa4ac);
+  var pv=faceBox(w,h,d,cx,h/2,cz,faceTex(),faceTex(),faceTex(),faceTex(),0x9aa4ac);
+  var pvN=nightTex(768,640,function(g){ // the painted lit windows, lit
+   for(var r=0;r<6;r++)for(var c=0;c<9;c++)if((r+c)%3===0){g.fillStyle='#ffe6bc';g.fillRect(52+c*76,63+r*72,44,26);}});
+  [0,1,4,5].forEach(function(i){nightMap(pv.material[i],pvN);});
   roofSnow(w-1,d-1,cx,h+0.15,cz,'#767e88',11); // PIVOT CROSS roof: dark grey (aerial)
   var sn=P(0,-d/2+2);
   signPlane('PIVOT CROSS',Math.min(w,26),4.6,sn[0],h+3,sn[1],Math.PI+0.184,'#bcc0c4','#3a4046');
@@ -6143,7 +6265,9 @@ STN.frame=function(day,hour){
      g.fillRect(s2*128+6,514,116,34);
      g.fillStyle=s2%3===1?'#1d1d20':'#ffffff';
      g.fillRect(s2*128+22,526,84,10);}});}
-  faceBox(w,h,d,cx,h/2,cz,brickTex(7),brickTex(7,true),brickTex(8),brickTex(8),0x4a3a32);
+  var db=faceBox(w,h,d,cx,h/2,cz,brickTex(7),brickTex(7,true),brickTex(8),brickTex(8),0x4a3a32);
+  var dn=nightTex(1024,640,function(g){nightWash(g,1024,210,504,'176,122,74',0.66);}); // shop signs light the brick
+  [0,1,4,5].forEach(function(i){nightMap(db.material[i],dn);});
   lmBox(w-8,0.8,d-8,cx-3,h+0.4,cz,0xdfe7ef,0.7);            // snow on roof
   var ph=P(-11,2);lmBox(12,6,10,ph[0],h+3,ph[1],0xe8e4da,0.97); // penthouse
   // black corner band with round window + yellow vertical letters,
@@ -6179,9 +6303,9 @@ STN.frame=function(day,hour){
   var roofTex=canvasTex(1024,384,function(g){
    g.fillStyle='#17171a';g.fillRect(0,0,1024,384);
    g.textAlign='center';g.fillStyle='#f5c400'; // name only, no mascot (2026-12-20)
-   g.font='700 64px sans-serif';g.fillText('驚安の殿堂',512,130);
-   g.font='900 118px sans-serif';g.fillText('MEGAドンキ',512,268);
-   g.fillRect(182,300,660,10);});
+   g.font='900 92px sans-serif';g.fillText('驚安の殿堂',512,122);
+   g.font='900 156px sans-serif';g.fillText('MEGAドンキ',512,300,960);
+   g.fillRect(60,334,904,12);});
   // a real board with a back, at the avenue edge of the roof, on posts with braces behind
   var rb=P(w/2-1.6,-6);
   standBoard({tex:roofTex,w:24,h:9,x:rb[0],y:h+5.5,z:rb[1],ry:Math.PI/2+0.184,base:h,brace:6});
@@ -6233,7 +6357,7 @@ STN.frame=function(day,hour){
   for(var sx=-420;sx<=450;sx+=28){
    if(!inTanukiSeg(sx,5))continue;
    [-1,1].forEach(function(sd,si){
-    if((sx===-252&&sd===-1)||(sx===-140&&sd===1))return;
+    if(sx===-252||(sx===-140&&sd===1)||(sx===-392&&sd===-1)||(sx===28&&sd===-1))return; // no wall there to carry it
     var sz=tanukiZ(sx)+sd*5.2;
     var sign=new THREE.Mesh(new THREE.PlaneGeometry(4,3.4),
      new THREE.MeshBasicMaterial({color:new THREE.Color(cols[Math.abs(sx/28+si*3)%6]),
@@ -6287,27 +6411,33 @@ STN.frame=function(day,hour){
      for(var k=0;k<4;k++)g.fillRect(x+14+k*20,86,16,22);}  // crates
     g.fillStyle='#f4ead2';g.font='700 20px sans-serif';g.textAlign='center';
     g.fillText('二条市場',256,27);g.fillText('Welcome',768,27);});}
-  faceBox(128,7.5,7,606,3.75,170,shopTex(),shopTex(),shopTex(),shopTex(),0x4a4238);
+  // three blocks: the two streets that cross stay open (it was one 128 m wall across both),
+  // set back so that the canopy covers the sidewalk and not the lane
+  var SEG=[[-64,-38],[-27,23],[42,64]];
+  SEG.forEach(function(sg){var q=gridP(606,170,(sg[0]+sg[1])/2,sg[0]===42?-0.3:0.7);
+   faceBox(sg[1]-sg[0],7.5,sg[0]===42?2:4,q[0],3.75,q[1],shopTex(),shopTex(),shopTex(),shopTex(),0x4a4238);});
   // translucent blue glass canopy over the sidewalk
   var canopyTex=canvasTex(512,64,function(g){
    g.fillStyle='rgba(120,175,215,0.85)';g.fillRect(0,0,512,64);
    g.strokeStyle='rgba(30,45,70,0.9)';g.lineWidth=4;
    for(var x=0;x<=512;x+=42){g.beginPath();g.moveTo(x,0);g.lineTo(x,64);g.stroke();}
    g.beginPath();g.moveTo(0,32);g.lineTo(512,32);g.stroke();});
-  var canopy=new THREE.Mesh(new THREE.BoxGeometry(118,0.5,8),
-   new THREE.MeshBasicMaterial({map:canopyTex,transparent:true,opacity:0.82,depthWrite:false}));
-  canopy.position.set(cx,8.6,cz);canopy.rotation.y=0.184;canopy.renderOrder=9;scene.add(canopy);
-  lmBox(118,1.0,1.4,cx,8.1,cz-3.6,0x2c3a4e,0.97);       // canopy edge beam
-  for(var px=-60;px<=60;px+=15){var pp=gridP(cx,cz,px,-3.4);
-   lmBox(0.7,8.4,0.7,pp[0],4.2,pp[1],0x5a646e,0.95);}     // posts
+  SEG.forEach(function(sg){var L=sg[1]-sg[0],mx=(sg[0]+sg[1])/2,q=gridP(606,170,mx,-2.1),e=gridP(606,170,mx,-3.1);
+   var canopy=new THREE.Mesh(new THREE.BoxGeometry(L,0.5,2),
+    new THREE.MeshBasicMaterial({map:canopyTex,transparent:true,opacity:0.82,depthWrite:false}));
+   canopy.position.set(q[0],8.6,q[1]);canopy.rotation.y=0.184;canopy.renderOrder=9;scene.add(canopy);
+   lmBox(L,1.0,0.5,e[0],8.1,e[1],0x2c3a4e,0.97);       // canopy edge beam
+   for(var n=Math.max(1,Math.round(L/15)),k=0;k<=n;k++){var pp=gridP(606,170,sg[0]+0.4+(L-0.8)*k/n,-3.1);
+    lmBox(0.4,8.4,0.4,pp[0],4.2,pp[1],0x5a646e,0.95);}});     // posts
   // glass-float lights + crab crates along the frontage
   var floatMat=new THREE.MeshBasicMaterial({color:0xffe2b0,transparent:true,opacity:0.95,depthWrite:false});
-  for(var fx=-60;fx<=60;fx+=12){var fp=gridP(cx,cz,fx,1.5);
-   var fl=new THREE.Mesh(new THREE.SphereGeometry(1.1,10,8),floatMat);
+  for(var fx=-60;fx<=60;fx+=12){if(!SEG.some(function(q){return fx>q[0]+1&&fx<q[1]-1;}))continue;
+   var fp=gridP(606,170,fx,-2.2);
+   var fl=new THREE.Mesh(new THREE.SphereGeometry(0.6,10,8),floatMat);
    fl.position.set(fp[0],6.8,fp[1]);fl.renderOrder=9;scene.add(fl);
-   if(fx%24===0)lmBox(4.5,1.6,2.2,fp[0],0.8,fp[1]-3.4,0xd96a2a,0.97);}
+   if(fx%24===0){var fc=gridP(606,170,fx,-1.9);lmBox(4.5,1.2,1,fc[0],0.6,fc[1],0xd96a2a,0.97);}}
   // the ultramarine noren at the west entrance, facing the street
-  var n1=gridP(cx,cz,-52,-4.35),n2=gridP(cx,cz,-30,-4.35); // hung from the canopy beam
+  var n1=gridP(606,170,-51,-3.4),n2=gridP(606,170,-16,-3.4); // hung from the canopy beam
   signPlane('二条市場',16,6.5,n1[0],4.8,n1[1],Math.PI+0.184,'#1d2f7a','#ffffff');
   signPlane('Welcome',16,6.5,n2[0],4.8,n2[1],Math.PI+0.184,'#1d2f7a','#ffffff');
  })();
@@ -6399,15 +6529,16 @@ STN.frame=function(day,hour){
   strip(13,0.58,0xb9c6d4,0.95,5);       // snowy promenade edges
   strip(8,0.82,0x1e4258,0.98,6);        // water, about 8m wide
   strip(3.5,0.98,0x356a86,0.9,6);       // lighter centre flow
+  var deckM=bMat(0x5c6b80,0.99,false,true);deckM.userData.baseColor=deckM.color.clone();markingMats.push(deckM); // dims at night with the street
   // bridges: every drivable road that crosses the line (city2 roads,
   // crossing point, road angle, deck width = road width up to 18m)
-  [[553,590,1.762,18],[544,592,1.755,8],[473,643,0.179,7],[436,710,-1.388,16],
+  [[549,591,1.762,21],[473,643,0.179,7],[436,710,-1.388,16],
    [352,735,0.162,11],[330,862,1.752,16],[210,924,-1.387,16],[175,1018,0.184,11],
    [152,1142,0.178,18]].forEach(function(bp){
     var ca=Math.cos(bp[2]),sa=Math.sin(bp[2]);
-    batchAdd('box',bMat(0x6a747e,0.97,true),7,null,bp[0],2.0,bp[1],24,1.3,bp[3],0,bp[2],0);
-    [-1,1].forEach(function(sd){var off=sd*(bp[3]/2-0.4);
-     batchAdd('box',bMat(0xd6dee6,0.95,true),7,null,bp[0]+sa*off,3.2,bp[1]+ca*off,24,0.9,0.7,0,bp[2],0);});});
+    batchAdd('box',deckM,7,null,bp[0],0.7,bp[1],19,0.8,bp[3],0,bp[2],0); // flat: they were humps with a wall across the street until v231
+    [-1,1].forEach(function(sd){var off=sd*(bp[3]/2+0.2);
+     batchAdd('box',bMat(0xd6dee6,0.95,true),7,null,bp[0]+sa*off,1.6,bp[1]+ca*off,9,1.0,0.4,0,bp[2],0);});});
   // park path bridges in Nakajima Park (on the OSM line)
   [[184,1230],[25,1368],[-43,1553],[145,1811]]
    .forEach(function(bp){
@@ -6421,7 +6552,7 @@ STN.frame=function(day,hour){
   // clear of city2 roads (worked out once from the map; a tree is left
   // out where both banks are road)
   [[463.6,601.6,11],[475.8,689.1,12],[350.7,718.2,10],[356.6,817.6,11],[257.1,864.9,12],[164,1048.3,11],[182,1168.7,12],[149.8,1278.2,10],[73.7,1324.5,11],[-1.1,1413.8,12],[-33,1552.9,10],[1.2,1717.8,11],[92.9,1780,12],[158.8,1834.7,10],[203.8,1940.8,11]].forEach(function(t){winterTree(scene,t[0],t[1],t[2],t[0]+t[1],false);});
-  [[479.2,611.6],[351.8,719.2],[268,879.9],[182.5,1049.6],[164.9,1288.9],[15.7,1421.6],[17.4,1708.9],[174,1824.2]].forEach(function(l){
+  [[479.2,611.6],[351.8,719.2],[266.7,879.1],[182.5,1049.6],[164.9,1288.9],[15.7,1421.6],[17.4,1708.9],[174,1824.2]].forEach(function(l){
    batchAdd('box',bMat(0x3a444e,0.97,true),6,null,l[0],3.4,l[1],0.4,6.8,0.4);
    batchAdd('sph86',bMat(0xffe2b0,0.95,false,true),8,null,l[0],7.2,l[1],1.8,1.8,1.8);});
  })();
@@ -6462,19 +6593,15 @@ STN.frame=function(day,hour){
   lmBox(14,6,11,170,3,1330,0xd8cbb2,0.97);
   lmBox(15,2.2,12,170,7.1,1330,0x333a40,0.98);             // roof
   standBoard({text:'八窓庵',bg:'#33302a',fg:'#ffffff',w:5,h:1.6,x:170,y:2.9,z:1318,ry:S,base:0});
-  // Botanic Garden: green ground, museum house, winter trees
-  lmBox(240,0.8,300,-980,1.2,-520,0xa9c2ae,0.9);
-  lmBox(26,10,18,-940,5,-560,0xcbbfa8,0.97);
-  lmBox(26,2.4,18,-940,11.2,-560,0x4a4238,0.98);
-  standBoard({text:'北海道大学植物園',bg:'#2c4632',fg:'#ffffff',w:11,h:2.2,x:-900,y:3.4,z:-430,ry:S,base:0,both:1});
-  for(var i=0;i<14;i++)winterTree(scene,-1060+(i%5)*42,-640+Math.floor(i/5)*95,
-   12+(i%3),i*37,false);
-  // Black Slide Mantra: black spiral slide mound in Odori Park
-  lmBox(34,2,26,-680,1,-180,0xdfe7ef,0.95);
-  for(var s2=0;s2<7;s2++){var a2=s2/7*Math.PI*1.6;
-   lmBox(10-s2*0.7,3.2,7,-680+Math.cos(a2)*(11-s2),2.6+s2*1.5,
-    -180+Math.sin(a2)*(8-s2*0.7),0x15181c,0.98);}
-  lmBox(9,12,9,-680,8,-180,0x15181c,0.98);
+  // Botanic Garden: snowy ground filling the one block without streets there (13.6 ha between
+  // the drawn streets, the real garden is 13.3 ha). Until v231 the ground lay 210 m too far
+  // west, over streets and houses. Its own houses come with the PLATEAU buildings.
+  lmBox(359,0.8,376,-782,1.2,-533,0xa9c2ae,0.9);
+  var bgp=gridP(-776,-534,140,182);
+  standBoard({text:'北海道大学植物園',bg:'#2c4632',fg:'#ffffff',w:11,h:2.2,x:bgp[0],y:3.4,z:bgp[1],ry:S,base:0,both:1});
+  [[-973,-662],[-973,-613],[-950,-569],[-950,-520],[-950,-471],[-928,-426],[-928,-378],[-905,-333],[-929,-679],[-929,-630],[-906,-585],[-906,-536],[-884,-492],[-884,-443],[-884,-394],[-861,-349],[-885,-695],[-863,-650],[-863,-601],[-863,-552],[-840,-508],[-840,-459],[-840,-410],[-818,-366],[-841,-711],[-819,-666],[-819,-618],[-814,-542],[-791,-498],[-791,-449],[-769,-404],[-793,-701],[-770,-656],[-770,-607],[-748,-563],[-748,-465],[-725,-420],[-725,-372],[-726,-721],[-726,-672],[-726,-624],[-704,-579],[-704,-530],[-704,-481],[-681,-437],[-681,-388],[-682,-738],[-683,-689],[-683,-640],[-660,-595],[-660,-546],[-638,-502],[-633,-426],[-634,-727],[-634,-678],[-611,-634],[-611,-585],[-611,-536],[-589,-492],[-589,-443]].forEach(function(t,i){winterTree(scene,t[0],t[1],12+(i%4)*2,i*37,i%4===1);});
+  // (Black Slide Mantra: drawn with the park blocks, W8; a second one stood inside a building
+  // 100 m north of the park until v231)
  })();
  // --- Sapporo Park Hotel (Nakajima Park, Minami 10 Nishi 3): Junzo
  // Sakakura, 1964. The slab is turned diagonally to the street grid,
@@ -6517,8 +6644,8 @@ STN.frame=function(day,hour){
   signPlane('SAPPORO PARK HOTEL',50,6,cx-6,33,cz-10,Math.PI,'#24303c','#ffffff');
   // banquet low-rise south of the tower (big flat roof in the aerial)
   var lowTex=facadeTex(96,13,'#9aa79c','rgba(46,58,72,0.9)',26,3,0.6);
-  texBox(84,13,40,cx-2,6.5,cz+54,lowTex,0x8b8d88);
-  lmBox(86,1.2,42,cx-2,13.6,cz+54,0xdfe7ef,0.92);
+  texBox(80,13,40,cx-4,6.5,cz+54.4,lowTex,0x8b8d88);
+  lmBox(80,1.2,40,cx-4,13.6,cz+54.4,0xdfe7ef,0.92);
   for(var lv=-38;lv<=38;lv+=4)lmBox(1.0,11,1.0,cx-44.5,6,cz+54+lv*0.45,0x5f7268,0.95);
   // wide forecourt on the west (street) side: court, circular drive,
   // garden strips and gate pillars, well clear of the neighbouring hotel
@@ -6595,8 +6722,8 @@ STN.frame=function(day,hour){
   // entrance canopy + glass on the west (park) side
   // snow on the canopy: the bare dark slate read as a black hole across
   // the screen on the walk in at night (v222)
-  lmBoxMesh(8,1.6,30,cx-37,6.8,cz,0xc4d0dc,0.95);
-  for(var pz=-14;pz<=14;pz+=7)lmBoxMesh(1.1,6.8,1.1,cx-40,3.4,cz+pz,0x5a6672,0.95);
+  lmBoxMesh(6,1.6,18,cx-36,6.8,cz+6,0xc4d0dc,0.95);
+  for(var pz=0;pz<=14;pz+=7)lmBoxMesh(0.8,6.8,0.8,cx-38,3.4,cz+pz,0x5a6672,0.95);
   var ent=new THREE.Mesh(new THREE.PlaneGeometry(30,6),
    new THREE.MeshBasicMaterial({color:0xffd9a0,transparent:true,opacity:0.85,depthWrite:false}));
   ent.position.set(cx-35.4,3.2,cz);ent.rotation.y=-Math.PI/2;ent.renderOrder=9;scene.add(ent);
@@ -6616,7 +6743,7 @@ STN.frame=function(day,hour){
     g.fillRect(c*86+10,90,66,210);}
    g.fillStyle='#e8b45a';g.fillRect(0,64,1024,14);       // warm light band
    g.fillStyle='rgba(255,240,210,0.95)';g.fillRect(0,40,1024,10);});
-  faceBox(52,14,44,cx,7,cz,podTex,podTex,podTex,podTex,0x39434e);
+  var pq=P(-0.5,1);faceBox(51,14,42,pq[0],7,pq[1],podTex,podTex,podTex,podTex,0x39434e);
   var offTex=canvasTex(1024,768,function(g){
    var gr=g.createLinearGradient(0,0,0,768);
    gr.addColorStop(0,'#8fb8cc');gr.addColorStop(1,'#4a7a9c');
@@ -6634,9 +6761,9 @@ STN.frame=function(day,hour){
    g.fillStyle='#161c22';g.fillRect(0,0,512,160);
    g.fillStyle='#ffffff';g.textAlign='center';
    g.font='300 104px sans-serif';g.fillText('4PLA',256,118);});
-  var se=P(26.4,-10);
+  var se=P(25.4,-10);
   texPlane(signTex,16,5,se[0],6,se[1],Math.PI/2+0.184);
-  var sn=P(10,-22.4);
+  var sn=P(10,-20.4);
   texPlane(signTex,16,5,sn[0],6,sn[1],Math.PI+0.184);
  })();
  // --- Sapporo Daibiru site (Minami 2 Nishi 4): PIVOT closed
@@ -6644,17 +6771,16 @@ STN.frame=function(day,hour){
  // has been under construction since 2024-06, due 2027 (Daibiru).
  // Drawn as a construction site, not a finished building.
  (function daibiruSite(){
-  var cx=-18,cz=112;
-  lmBox(62,0.6,52,cx,0.3,cz,0x8a929a,0.95);              // site ground
+  var cx=-18.4,cz=110,fE=gridP(cx,cz,31.6,0);
+  lmBox(62,0.6,48,cx,0.3,cz,0x8a929a,0.95);              // site ground
   // hoarding around the site
-  [[0,-26,62,1],[0,26,62,1],[-31,0,1,52],[31,0,1,52]].forEach(function(w){
-   lmBox(w[2],4,w[3],cx+w[0],2,cz+w[1],0xd8dee6,0.97);});
+  siteFence(cx,cz,62,48,4);
   signPlane(L3('札幌ダイビル（工事中）','SAPPORO DAIBIRU (CONSTRUCTION)'),
-   44,6,cx+32,5.5,cz,Math.PI/2+0.184,'#24303c','#ffd76a');
+   44,6,fE[0],5.5,fE[1],Math.PI/2+0.184,'#24303c','#ffd76a');
   // rising frame: columns and floor slabs, part-built
   for(var fl=0;fl<7;fl++)lmBox(46,1.2,38,cx,4+fl*5.2,cz,0xb9c4ce,0.95);
-  for(var gx=-20;gx<=20;gx+=10)for(var gz=-16;gz<=16;gz+=16)
-   lmBox(1.4,38,1.4,cx+gx,19,cz+gz,0x7c8794,0.95);
+  for(var gx=-20;gx<=20;gx+=10)for(var gz=-16;gz<=16;gz+=16){
+   var gq=gridP(cx,cz,gx,gz);lmBox(1.4,38,1.4,gq[0],19,gq[1],0x7c8794,0.95);}
   lmBox(46,2,38,cx,39,cz,0x9aa6b2,0.9);
   // tower crane
   // (tower crane removed 2026-12-20: a bare pole and bar with no jib,
@@ -6669,7 +6795,7 @@ STN.frame=function(day,hour){
   y0=y0||0;
   var tex=facadeTex(w,h,base,win,cols,rows,lit===undefined?0.5:lit);
   texBox(w,h,d,x,y0+h/2,z,tex,0x4c5864);
-  lmBox(w+2,1.4,d+2,x,y0+h+0.7,z,0xa7b0b8,0.94); // roof slab: grey, not a white board (aerial)
+  lmBox(w+0.6,1.4,d+0.6,x,y0+h+0.7,z,0xa7b0b8,0.94); // roof slab: grey, not a white board (aerial)
   if(sign){
    signPlane(sign,Math.min(w*0.4,9),7.5,x-0.183*(d/2+0.5),y0+h-5,z-0.983*(d/2+0.5),Math.PI+0.184,signBg,signFg);
    signPlane(sign,Math.min(d*0.35,9),7.5,x+0.983*(w/2+0.5),y0+h-5,z-0.183*(w/2+0.5),Math.PI/2+0.184,signBg,signFg);}}
@@ -6731,7 +6857,7 @@ STN.frame=function(day,hour){
  // 'Himawari Tower', vertical teal letters on the west glass.
  (function himawari(){
   // height: PLATEAU roof 35.9m (6 storeys, official); was 52
-  var cx=32,cz=-859,w=24,h=35.9,d=40;
+  var cx=32.9,cz=-857.1,w=23,h=35.9,d=36; // 4 m off the north street (it stood on it)
   function P(lx,lz){return gridP(cx,cz,lx,lz);}
   var glassTex=canvasTex(512,1024,function(g){
    var gr=g.createLinearGradient(0,0,512,1024);
@@ -6760,8 +6886,10 @@ STN.frame=function(day,hour){
    g.fillStyle='#101418';g.fillRect(112,748,160,52);
    g.fillStyle='#ffffff';g.font='700 40px sans-serif';
    g.fillRect(92,852,200,36);});
-  var cp=P(-w/2+1,-d/2+1);
-  texPlane(screenTex,17,50,cp[0],26,cp[1],-Math.PI*0.75+0.184);
+  // on the west wall at the north corner: set across the corner, 17 m wide and 51 m high, it
+  // stood out over the street and above the 36 m roof
+  var cp=P(-w/2-0.35,-d/2+5.5);
+  texPlane(screenTex,9.5,28,cp[0],18,cp[1],-Math.PI/2+0.184);
   // vertical teal letters on the west glass
   var vertTex=canvasTex(160,1024,function(g){
    g.clearRect(0,0,160,1024);
@@ -6777,7 +6905,7 @@ STN.frame=function(day,hour){
  // a slim west tower with blue glass strips and the silver clock
  // needle, and the big blue vertical TOKYU sign.
  (function tokyu(){
-  var cx=90,cz=-842,w=96,h=42,d=92;
+  var cx=88.8,cz=-840.3,w=93,h=42,d=89;
   function P(lx,lz){return gridP(cx,cz,lx,lz);}
   function finTex(cols){
    return canvasTex(1024,640,function(g){
@@ -6913,7 +7041,7 @@ STN.frame=function(day,hour){
  // the east face, dark horizontal bands on the west face, blue
  // name letters at the top corner.
  (function kinokuniya(){
-  var cx=-313,cz=-924,w=88,d=46;
+  var cx=-314.5,cz=-923.7,w=85,d=46;
   function P(lx,lz){return gridP(cx,cz,lx,lz);}
   var glassTex=canvasTex(1024,256,function(g){
    var gr=g.createLinearGradient(0,0,0,256);
@@ -6968,15 +7096,14 @@ STN.frame=function(day,hour){
  // was demolished by 2026-03; redevelopment is due 2028-2031.
  // Drawn as the present fenced vacant lot, not the old tower.
  (function sumitomoSite(){
-  var cx=-297,cz=-854;
-  lmBox(78,0.6,54,cx,0.3,cz,0x9aa2a8,0.95);
-  lmBox(60,0.5,38,cx,0.65,cz,0xe6edf4,0.85);
-  [[0,-27,78,1],[0,27,78,1],[-39,0,1,54],[39,0,1,54]].forEach(function(w){
-   lmBox(w[2],3.6,w[3],cx+w[0],1.8,cz+w[1],0xd8dee6,0.97);});
+  var cx=-298.6,cz=-859.8,fS=gridP(cx,cz,0,21.6),fN=gridP(cx,cz,0,-21.6);
+  lmBox(77,0.6,42,cx,0.3,cz,0x9aa2a8,0.95);
+  lmBox(60,0.5,30,cx,0.65,cz,0xe6edf4,0.85);
+  siteFence(cx,cz,77,42,3.6);
   signPlane(L3('旧住友生命札幌ビル跡地（再開発予定）','OLD SUMITOMO LIFE SITE'),
-   52,6,cx,5.2,cz+27.6,0.184,'#24303c','#ffd76a');
+   52,6,fS[0],5.2,fS[1],0.184,'#24303c','#ffd76a');
   signPlane(L3('旧住友生命札幌ビル跡地（再開発予定）','OLD SUMITOMO LIFE SITE'),
-   52,6,cx,5.2,cz-27.6,Math.PI+0.184,'#24303c','#ffd76a');
+   52,6,fN[0],5.2,fN[1],Math.PI+0.184,'#24303c','#ffd76a');
  })();
  // Sapporo Tokyu Rei Hotel (Minami 4 Nishi 5-1, 12F, 575 rooms).
  // From photos: white slabs bent in an L, red-brown towers at
@@ -6994,8 +7121,8 @@ STN.frame=function(day,hour){
     g.fillRect(40+c*84,66,34,52);}
    g.fillStyle='rgba(255,232,190,0.97)';g.fillRect(412,150,200,106);
    g.fillStyle='#5c2c24';g.fillRect(0,0,1024,18);});
-  faceBox(112,13,48,cx,6.5,cz,podTex,podTex,podTex,podTex,0x7c3c32);
-  lmBox(114,1.1,50,cx,13.6,cz,0xdfe7ef,0.88);
+  var pq=P(0.5,0.5);faceBox(111,13,47,pq[0],6.5,pq[1],podTex,podTex,podTex,podTex,0x7c3c32);
+  lmBox(111,1.1,47,pq[0],13.6,pq[1],0xdfe7ef,0.88);
   var whiteTex=canvasTex(1024,640,function(g){
    g.fillStyle='#f2f0ea';g.fillRect(0,0,1024,640);
    for(var r=0;r<9;r++)for(var c=0;c<20;c++){
@@ -7010,10 +7137,10 @@ STN.frame=function(day,hour){
   faceBox(40,34,38,b[0],13+17,b[1],whiteTex,whiteTex,whiteTex,whiteTex,0x9aa6ae);
   lmBox(42,1.2,40,b[0],47.6,b[1],0xdfe7ef,0.9);
   // red-brown towers: west end, corner, east end
-  [[-54,-9,9,24],[17,-9,10,26],[54,3,9,40]].forEach(function(t){
+  [[-52.2,-9,5.4,24],[17,-9,10,26],[53.1,3,7.2,40]].forEach(function(t){
    var tp=P(t[0],t[1]);
    lmBox(t[2],50,t[3],tp[0],25,tp[1],0xa04a3a,0.97);
-   lmBox(t[2]+1.4,1.2,t[3]+1.4,tp[0],50.6,tp[1],0xdfe7ef,0.9);});
+   lmBox(t[2]+0.6,1.2,t[3]+1.4,tp[0],50.6,tp[1],0xdfe7ef,0.9);});
   var signTex=canvasTex(192,1024,function(g){
    g.fillStyle='#9c4a3c';g.fillRect(0,0,192,1024);
    g.fillStyle='#ffffff';g.textAlign='center';
@@ -7022,7 +7149,7 @@ STN.frame=function(day,hour){
    for(var k=0;k<word.length;k++)g.fillText(word[k],96,110+k*96);});
   var sp=P(17,-22.6);
   texPlane(signTex,6,34,sp[0],30,sp[1],Math.PI+0.184);
-  var sp2=P(-18,-23.9);
+  var sp2=P(-18,-23.2);
   signPlane(L3('札幌東急REIホテル','SAPPORO TOKYU REI HOTEL'),40,6,sp2[0],10.5,sp2[1],Math.PI+0.184,'#5c2c24','#ffffff');
  })();
  // Prominent hotels redrawn as permanent landmarks from photo
@@ -7108,8 +7235,8 @@ STN.frame=function(day,hour){
      g.fillStyle=(c%3===0)?'rgba(255,232,190,0.97)':'rgba(150,190,205,0.88)';
      g.fillRect(c*64+8,44,48,190);}
     g.fillStyle=accent;g.fillRect(0,0,1024,22);}));
-   faceBox(w+2,podH,d+2,cx,podH/2,cz,podTex,podTex,podTex,podTex,0x6a7a84);
-   lmBox(w+3,1.1,d+3,cx,podH+0.6,cz,0xdfe7ef,0.88);}
+   faceBox(w+1,podH,d+1,cx,podH/2,cz,podTex,podTex,podTex,podTex,0x6a7a84);
+   lmBox(w+1.4,1.1,d+1.4,cx,podH+0.6,cz,0xdfe7ef,0.88);} // (the slab hung 1.5 m out over narrow sidewalks)
   var y0=podH||0;
   faceBox(w,h-y0,d,cx,y0+(h-y0)/2,cz,tex,tex,tex,tex,0x8a959e);
   lmBox(w-8,1.3,d-8,cx,h+0.7,cz,0xdfe7ef,0.9);
@@ -7278,7 +7405,7 @@ STN.frame=function(day,hour){
   'EXCEL HOTEL TOKYU','#4a3430','#ffffff',9);
  // Courtyard by Marriott Sapporo (Minami 10 Nishi 1, 13F):
  // white wide slab over a podium, brown Courtyard sign.
- hotelBlock(539,1020,30,28,44,'grid','#f0ece4','#8a6a4a',
+ hotelBlock(538.5,1020.1,29,28,44,'grid','#f0ece4','#8a6a4a',
   'COURTYARD by Marriott','#3a3128','#ffffff',9);
  // --- Final batch (2026-12-10): the remaining 88 hotels, each
  // checked against exterior photos and its map position, drawn
@@ -7335,10 +7462,10 @@ STN.frame=function(day,hour){
   var sp=P(-14.8,2);
   signPlane('HOTEL SOSEI',24,3.4,sp[0],18.2,sp[1],-Math.PI/2+0.184,'#8f8b7d','#2e2a24');
   // black entrance canopy on two columns, west face
-  var kp=P(-17.5,2);
-  lmBox(6,0.8,19,kp[0],5.4,kp[1],0x1c1e22,0.98);
+  var kp=P(-14.7,2);
+  lmBox(0.8,0.8,19,kp[0],5.4,kp[1],0x1c1e22,0.98);
   [-6,10].forEach(function(lz){
-   var q=P(-19.8,lz);lmBox(1.1,5.2,1.1,q[0],2.6,q[1],0x24262a,0.98);});
+   var q=P(-14.8,lz);lmBox(0.4,5.2,0.4,q[0],2.6,q[1],0x24262a,0.98);});
  })();
  // Hotel Polestar Sapporo (Kita 4 Nishi 6, 13F): white slab
  // tower behind a windowless red-brown low-rise, with the
@@ -7477,14 +7604,13 @@ STN.frame=function(day,hour){
  // Dogin Building site (Odori Nishi 4): demolished from autumn
  // 2024, redevelopment tower under construction (185m, due 2028).
  (function doginSite(){
-  var cx=-75,cz=-65;
-  lmBox(72,0.6,56,cx,0.3,cz,0x8a929a,0.95);
-  [[0,-28,72,1],[0,28,72,1],[-36,0,1,56],[36,0,1,56]].forEach(function(w){
-   lmBox(w[2],4,w[3],cx+w[0],2,cz+w[1],0xd8dee6,0.97);});
-  signPlane(L3('道銀ビル跡地（再開発中）','DOGIN SITE (REDEVELOPMENT)'),48,6,cx,5.5,cz-28.6,Math.PI+0.184,'#24303c','#ffd76a');
-  for(var fl=0;fl<4;fl++)lmBox(52,1.2,40,cx,4+fl*5.2,cz,0xb9c4ce,0.95);
-  for(var gx=-24;gx<=24;gx+=12)for(var gz=-16;gz<=16;gz+=16)
-   lmBox(1.4,22,1.4,cx+gx,11,cz+gz,0x7c8794,0.95);
+  var cx=-68.8,cz=-72.8,fN=gridP(cx,cz,0,-22.1);
+  lmBox(57,0.6,43,cx,0.3,cz,0x8a929a,0.95);
+  siteFence(cx,cz,57,43,4);
+  signPlane(L3('道銀ビル跡地（再開発中）','DOGIN SITE (REDEVELOPMENT)'),48,6,fN[0],5.5,fN[1],Math.PI+0.184,'#24303c','#ffd76a');
+  for(var fl=0;fl<4;fl++)lmBox(46,1.2,34,cx,4+fl*5.2,cz,0xb9c4ce,0.95);
+  for(var gx=-20;gx<=20;gx+=10)for(var gz=-14;gz<=14;gz+=14){
+   var gq=gridP(cx,cz,gx,gz);lmBox(1.4,22,1.4,gq[0],11,gq[1],0x7c8794,0.95);}
   // (tower crane removed 2026-12-20: a bare pole and bar with no jib,
   // cab or lights read as a giant T-post over the station plaza; the
   // number and place of real cranes are not checked)
@@ -7585,8 +7711,8 @@ STN.frame=function(day,hour){
      g.fillRect(30+e*124,566,92,74);}});}
   faceBox(w,h,d,cx,h/2,cz,kaniTex(),kaniTex(),kaniTex(),kaniTex(),0x2a2c30);
   // tiled ground-floor roof skirt, south side
-  var skirt=P(0,d/2+2.2);
-  lmBox(w+5,1.1,5.5,skirt[0],6.4,skirt[1],0x23252a,0.98);
+  var skirt=P(0,d/2+1);
+  lmBox(w+3,1.1,2.4,skirt[0],6.4,skirt[1],0x23252a,0.98);
   // huge blue rooftop board, south and east faces, red crab
   function boardTex(){
    return canvasTex(1024,512,function(g){
@@ -7938,11 +8064,13 @@ STN.frame=function(day,hour){
   var kp=P(-w*0.08,-d/2-2.4);
   lmBox(w*0.72,0.8,4.8,kp[0],7.6,kp[1],0x2a343c,0.98);
  })();
- // Mitsukoshi lion statue at the central entrance (Minami 1 Nishi 3)
- lmBox(4,2,7,83,1,-69,0x8a7a5c,0.97);
- lmBox(2.4,2.6,5,83,3.2,-69,0xa8905c,0.97);
- lmBox(2,2,2,83,5.2,-71,0xa8905c,0.97);
- signPlane(L3('三越','MITSUKOSHI'),18,5,83,10,-67.6,Math.PI+0.184,'#5a4632','#f4ead8');
+ // Mitsukoshi lion statue, on the pavement of Minami-1-jo in front of the south wall. It lay on
+ // the narrow street north of the store, which has no pavement; its exact spot is not checked.
+ (function(){var f=LM('mitsukoshi'),q=gridP(f.cx,f.cz,4,f.d/2+1.7),hd=gridP(f.cx,f.cz,5.6,f.d/2+1.7),n=gridP(f.cx,f.cz,0,-f.d/2-0.5);
+  lmBox(5,1.3,2,q[0],0.65,q[1],0x8a7a5c,0.97);
+  lmBox(3.6,1.6,1.3,q[0],2.1,q[1],0xa8905c,0.97);
+  lmBox(1.4,1.4,1.4,hd[0],3.4,hd[1],0xa8905c,0.97);
+  signPlane(L3('三越','MITSUKOSHI'),18,5,n[0],10,n[1],Math.PI+0.184,'#5a4632','#f4ead8');})();
  // Fairfield by Marriott Sapporo (Minami 4 Higashi 1, 13F, ex-Tobu)
  lmBuilding(47,46,44,548,201,'#c4b8a4','rgba(44,58,72,0.92)',14,13,L3('フェアフィールド・バイ・マリオット札幌','FAIRFIELD BY MARRIOTT'),'#24303c','#ffffff');
 
@@ -8053,16 +8181,16 @@ STN.frame=function(day,hour){
      g.closePath();g.fill();g.restore();}});}
   var mall=mallTex(false),mallSign=mallTex(true);
   // Renga-kan: brick, gabled, red star on the south gable
-  faceBox(35,19,85,796,9.5,-693,brickTex(false),brickTex(false),
+  faceBox(32,19,85,794.5,9.5,-692.7,brickTex(false),brickTex(false),
    brickTex(true),brickTex(true),0x4a3a34);
-  lmBox(5,2,87,796,21,-693,0xdfe7ef,0.9);
+  lmBox(5,2,85,794.5,21,-692.7,0xdfe7ef,0.9);
   [-9,9].forEach(function(off){
-   var roof=lmBoxMesh(21,1,87,796+off*0.983,20.2,-693-off*0.183,0x5f6a66,0.97);
+   var roof=lmBoxMesh(19,1,85,794.5+off*0.9,20.2,-692.7-off*0.168,0x5f6a66,0.97);
    roof.rotation.z=off<0?0.42:-0.42;});
   // 2-jo-kan (south) and 3-jo-kan (north) of the atrium
-  faceBox(124,20,34,878,10,-660,mall,mall,mallSign,mall,0x8a929a);
+  faceBox(124,20,30,877.6,10,-662,mall,mall,mallSign,mall,0x8a929a);
   faceBox(134,20,42,884,10,-736,mall,mall,mall,mallSign,0x8a929a);
-  lmBox(118,1,30,878,20.5,-660,0xcbd6df,0.82);
+  lmBox(118,1,26,877.6,20.5,-662,0xcbd6df,0.82);
   lmBox(126,1,38,884,20.5,-736,0xcbd6df,0.82);
   // Atrium: glass barrel vault running east-west between them
   faceBox(104,13,34,882,6.5,-693,mall,mall,mall,mall,0x9fb4bc);
@@ -8117,7 +8245,7 @@ STN.frame=function(day,hour){
  // Kanamoto Hall / Sapporo Citizens Hall (Kita 1 Nishi 1, 4F, 1500 seats)
  lmBuilding(70,20,57,288,-351,'#b8a894','rgba(255,226,180,0.95)',14,4,L3('カナモトホール','KANAMOTO HALL'),'#5a4632','#f4ead8');
  // Kyosai Hall (Kita 4 Nishi 1, Kyosai Building 6F, 650 seats, 1967)
- lmBuilding(31,28,29,244,-812,'#b0a89c','rgba(44,58,72,0.92)',12,7,L3('共済ホール','KYOSAI HALL'),'#24303c','#ffffff');
+ lmBuilding(31,28,25,243.6,-814,'#b0a89c','rgba(44,58,72,0.92)',12,7,L3('共済ホール','KYOSAI HALL'),'#24303c','#ffffff');
  // Hotel Monterey Edelhof Sapporo / Maruito Sapporo Building
  // (Kita 2 Nishi 1, 22F, 93.81m, hotel 12-22F, Vienna theme)
  lmBuilding(37,48,81,292,-595,'#cfc8ba','rgba(44,58,72,0.92)',12,11,null,'#3c3430','#f4ead8');
@@ -8156,19 +8284,19 @@ STN.frame=function(day,hour){
    for(var i=0;i<n;i++){var d=len*(i+0.5)/n,tx=a[0]+ux*d,tz=a[1]+uz*d;
     EKI.trees.push([tx,tz]);winterTree(scene,tx,tz,12.5,tx+tz*1.3,false);}
    // lamps at the kerb (the carriageways are wider from Odori south), none at a pavilion
-   var kerb=q[0]<-200?16:18.8;
+   var kerb=13;
    for(var ld=8;ld<len;ld+=34)[-kerb,kerb].forEach(function(o){var lx=a[0]+ux*ld+nx*o,lz=a[1]+uz*ld+nz*o;
     if(o>0&&EKI.pav.some(function(e){return Math.abs(e[0]-3.5-lz)<9;}))return;
     bx(0.4,9.5,0.4,lx,4.75,lz,0x2c3540,0.95);batchAdd('sph86',lampM,9,null,lx,9.8,lz,0.85,0.85,0.85);});});
   // underground entrance pavilions beside the avenue
   // on the east sidewalk (v231): they stood in the middle of the southbound lanes
-  EKI.pav.map(function(e){var c=EKI.at(e[0]);return [c[0]+19*0.983,c[1]-19*0.183,e[1]];}).concat([[30,330,'ポールタウン']]).forEach(function(e){
-   var glass=new THREE.Mesh(new THREE.BoxGeometry(7,3.4,12),
+  EKI.pav.map(function(e){var c=EKI.at(e[0]);return [c[0]+15.2*0.983,c[1]-15.2*0.183,e[1]];}).forEach(function(e){
+   var glass=new THREE.Mesh(new THREE.BoxGeometry(3.6,3.4,12),
     new THREE.MeshBasicMaterial({color:0xa8c8dc,transparent:true,opacity:0.55,depthWrite:false}));
    glass.position.set(e[0],1.7,e[1]);glass.rotation.y=0.184;glass.renderOrder=8;scene.add(glass);
-   lmBox(8,0.7,13,e[0],3.7,e[1],0x2e3944,0.97);
-   lmBox(8.4,0.5,13.4,e[0],4.25,e[1],0xdfe7ef,0.92);
-   wallText(BLD({cx:e[0],cz:e[1],w:8,d:13,h:4.5}),'W',0,5.6,11,2.2,
+   lmBox(4.2,0.7,12.6,e[0],3.7,e[1],0x2e3944,0.97);
+   lmBox(4.4,0.5,12.8,e[0],4.25,e[1],0xdfe7ef,0.92);
+   wallText(BLD({cx:e[0],cz:e[1],w:4.2,d:12.6,h:4.5}),'W',0,5.6,11,2.2,
     L3(e[2],e[2]==='チ・カ・ホ'?'Chi-Ka-Ho':'Pole Town',e[2]==='チ・カ・ホ'?'Chi-Ka-Ho':'Pole Town'),
     '#24303c','#ffd76a');});
  })();
@@ -8211,12 +8339,12 @@ STN.frame=function(day,hour){
    lmBox(w,1.4,d,cx,h+0.7,cz,0x39434e,0.97);
    lmBox(w,0.6,d,cx,h+1.6,cz,0xdfe7ef,0.9);       // snow roof
    lmBox(w*0.4,3.2,d*0.4,cx,h+3,cz,0x8a949e,0.95);    // rooftop plant
-   var fx=cx+side*(w/2+0.6);                          // avenue face
+   var F=function(o){return gridP(cx,cz,side*(w/2+o),0);},f1=F(0.6),f2=F(1),cw=(opts&&opts.can)||3,f3=F(cw/2-0.3),f0=F(0.15); // avenue face
    // lit ground-floor frontage + entrance canopy on the avenue
-   lmBox(1.2,6.5,d*0.86,fx,3.25,cz,0xffd9a0,0.85);
-   lmBox(5,1.1,d*0.5,cx+side*(w/2+2.2),7.4,cz,0x2e3944,0.97);
-   lmBox(1.4,6.5,6,fx+side*0.4,3.25,cz,0x24303c,0.95);
-   if(!(opts&&opts.noSign))signPlane(name,Math.min(d*0.7,36),6.5,fx,h-5,cz,
+   lmBox(1.2,6.5,d*0.86,f1[0],3.25,f1[1],0xffd9a0,0.85);
+   lmBox(cw,1.1,d*0.5,f3[0],7.4,f3[1],0x2e3944,0.97);
+   lmBox(1.4,6.5,6,f2[0],3.25,f2[1],0x24303c,0.95);
+   if(!(opts&&opts.noSign))signPlane(name,Math.min(d*0.7,36),6.5,f0[0],h-5,f0[1],
     side>0?Math.PI/2+0.184:-Math.PI/2+0.184,signBg,signFg);}
   // Yomiuri Hokkaido Building / Hotel Gracery Sapporo
   // (Kita 4 Nishi 4, 16F, 69.4m, 2006): checker glass/PC facade.
@@ -8243,35 +8371,35 @@ STN.frame=function(day,hour){
   // D-LIFEPLACE Sapporo (Kita 3 Nishi 4, 13F, about 60m, 2023):
   // vertical slit windows, warm open space at the avenue base.
   front(-132,-692,48,33,60,'slit',1,'D-LIFEPLACE '+ (L3('札幌','SAPPORO')),
-   '#5a4632','#f4ead8');
-  lmBox(1.6,11,26,-107.4,5.5,-692,0xc8a878,0.9);      // timber open space
+   '#5a4632','#f4ead8',{can:2.4});
+  var dlp=gridP(-132,-692,24.7,0);lmBox(1.2,11,26,dlp[0],5.5,dlp[1],0xc8a878,0.9);      // timber open space
   // Daido Seimei Sapporo Building / miredo (Kita 3 Nishi 3,
   // 14F, 60m, 2020): icoi Lounge large glass on the 2nd floor.
-  front(-37,-633,49,40,60,'bands',-1,
+  front(-37.5,-632.9,48,40,60,'bands',-1,
    L3('大同生命札幌ビル miredo','miredo'),'#3a3430','#f4ead8');
-  lmBox(1.6,7,30,-62.1,9.5,-633,0xa8c8dc,0.75);       // icoi Lounge glass
+  var ico=gridP(-37.5,-632.9,-24.6,0);lmBox(1.2,7,30,ico[0],9.5,ico[1],0xa8c8dc,0.75);       // icoi Lounge glass
   // Sapporo Fukoku Seimei Koshiyama Building / sitatte sapporo
   // (Kita 2 Nishi 3, 13F, 59m, 2017): snow-white large windows,
   // step garden stair rising from the avenue into the building.
-  front(-25,-564,50,44,59,'snowwin',-1,
-   L3('札幌フコク生命越山ビル','FUKOKU SEIMEI BLDG'),'#24303c','#ffffff');
-  signPlane('sitatte sapporo',30,5,-50.8,12,-564,-Math.PI/2+0.184,
+  front(-25.5,-563.9,47,44,59,'snowwin',-1,
+   L3('札幌フコク生命越山ビル','FUKOKU SEIMEI BLDG'),'#24303c','#ffffff',{can:2.4});
+  var sit=gridP(-25.5,-563.9,-24.6,0);signPlane('sitatte sapporo',30,5,sit[0],12,sit[1],-Math.PI/2+0.184,
    '#7a5c44','#ffffff');
-  for(var st=0;st<5;st++)
-   lmBox(3.2,1.1+st*1.5,16,-52.5-st*0.2,0.6+st*0.75,-552,0xc8a878,0.95);
+  for(var st=0;st<5;st++){var sq=gridP(-25.5,-563.9,-23.6,8+st*2.4); // along the wall, not out over the lane
+   lmBox(1.8,1.1+st*1.5,2.4,sq[0],0.6+st*0.75,sq[1],0xc8a878,0.95);}
   // Kita 4 Nishi 3 redevelopment site (ex-Seibu): under
   // construction since 2025-03, due 2028-07. Hoarding, concrete
   // frame and cranes, not the finished towers.
   (function kita4nishi3(){
-   var cx=0,cz=-805;
-   lmBox(150,0.6,104,cx,0.3,cz,0x9aa2a8,0.95);
-   [[0,-52,150,1],[0,52,150,1],[-75,0,1,104],[75,0,1,104]].forEach(function(f){
-    lmBox(f[2],4.5,f[3],cx+f[0],2.25,cz+f[1],0xd8dee6,0.97);});
+   // one block, Nishi 3 (it was drawn 150 m wide, across the street to the east)
+   var cx=-32.3,cz=-801,fW=gridP(cx,cz,-43.2,0);
+   lmBox(85,0.6,100,cx,0.3,cz,0x9aa2a8,0.95);
+   siteFence(cx,cz,85,100,4.5);
    signPlane(L3('北4西3再開発（工事中）','KITA 4 NISHI 3 (UNDER CONSTRUCTION)'),
-    62,7,cx-75.8,8,cz,-Math.PI/2+0.184,'#24303c','#ffd76a');
-   for(var fl=0;fl<3;fl++)lmBox(96,1.6,64,cx+8,5+fl*6.5,cz,0x8a949e,0.97);
-   for(var gx=-40;gx<=56;gx+=16)for(var gz=-28;gz<=28;gz+=18)
-    lmBox(1.6,19,1.6,cx+gx,9.5,cz+gz,0x7c8794,0.95);
+    62,7,fW[0],8,fW[1],-Math.PI/2+0.184,'#24303c','#ffd76a');
+   for(var fl=0;fl<3;fl++)lmBox(66,1.6,64,cx,5+fl*6.5,cz,0x8a949e,0.97);
+   for(var gx=-30;gx<=30;gx+=15)for(var gz=-28;gz<=28;gz+=18){
+    var gq=gridP(cx,cz,gx,gz);lmBox(1.6,19,1.6,gq[0],9.5,gq[1],0x7c8794,0.95);}
   // (tower crane removed 2026-12-20: a bare pole and bar with no jib,
   // cab or lights read as a giant T-post over the station plaza; the
   // number and place of real cranes are not checked)
@@ -8385,6 +8513,7 @@ STN.frame=function(day,hour){
     g.font='800 84px sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillText(ex[2],64,68);});
    standBoard({tex:et,w:3.2,h:3.2,x:ep[0],y:5.4,z:ep[1],ry:Math.PI+0.184,base:0,both:1});});
   for(var sh=-126;sh<=126;sh+=42){                        // shelters
+   if(sh===-42||sh===84)continue;                          // two streets cross the plaza there
    box(26,0.7,5,sh,5.2,-172,0x2e3944,0.97);
    box(26.4,0.5,5.4,sh,5.8,-172,0xdfe7ef,0.9);
    box(24,4.6,0.4,sh,2.5,-174.2,0xa8c8dc,0.5);
@@ -8392,9 +8521,10 @@ STN.frame=function(day,hour){
    box(0.5,5,0.5,sh+12,2.5,-170,0x5a6672,0.95);}
   // plaza trees + lamps + benches in grid rows
   for(var gx=-160;gx<=160;gx+=32){
-   var tp=P(gx,-150);winterTree(scene,tp[0],tp[1],13+(Math.abs(gx)%3)*2,gx*3,gx%64===0);
-   box(7,1,2.2,gx+14,0.9,-156,0x6b5a48,0.95);}
+   var tp=P(gx,-150);if(gx!==-64&&gx!==64)winterTree(scene,tp[0],tp[1],13+(Math.abs(gx)%3)*2,gx*3,gx%64===0);  // two streets cross there
+   if(gx!==-64)box(7,1,2.2,gx+14,0.9,-156,0x6b5a48,0.95);}
   for(var lx=-150;lx<=150;lx+=50){
+   if(lx===-50)continue;                                  // on the street that crosses the plaza
    box(0.4,9,0.4,lx,4.5,-162,0x39424e,0.95);
    var lp=P(lx,-162);
    var lamp=new THREE.Mesh(new THREE.SphereGeometry(0.5,8,6),
@@ -8577,10 +8707,10 @@ STN.frame=function(day,hour){
    28,6.5,bkN[0],33,bkN[1],Math.PI+0.184,'#1d3a5c','#ffffff');
   // commercial block (Zero Gate) north side: white tile, display openings
   var comTex=facadeTex(52,17,'#eceae4','rgba(40,56,72,0.9)',10,4,0.35);
-  texBox(52,17,30,cx,8.5,cz-22,comTex,0x8a929a);
-  lmBox(54,1.2,32,cx,17.6,cz-22,0x5a6672,0.97);
+  texBox(52,17,26,cx+0.4,8.5,cz-20,comTex,0x8a929a);
+  lmBox(52,1.2,26,cx+0.4,17.6,cz-20,0x5a6672,0.97);
   lmBox(44,5.5,1.2,cx,2.8,cz-6.4,0xffd9a0,0.8);
-  var zg=gridP(cx,cz-22,0,15.5);signPlane('ZERO GATE',34,5.5,zg[0],14,zg[1],0.184,'#2c2e33','#ffffff');
+  var zg=gridP(cx+0.4,cz-20,0,13.5);signPlane('ZERO GATE',34,5.5,zg[0],14,zg[1],0.184,'#2c2e33','#ffffff');
  })();
  // --- Kita 1 Nishi 3 block (east side of Ekimae-dori) ---
  // Verified buildings: Sapporo MN Building (12F, 1987, renewed 2011),
@@ -8650,36 +8780,37 @@ STN.frame=function(day,hour){
   // the building and the water, as in the real cross-section.
   var cx=290,cz=-463;
   var towerTex=facadeTex(64,124,'#aebfc9','rgba(34,54,72,0.94)',16,27,0.5);
-  texBox(64,124,58,cx-28,62,cz,towerTex,0x39434e);
-  for(var i=0;i<9;i++)lmBox(1.4,124,1.4,cx-58+i*7.5,62,cz+29.6,0xd8e2ea,0.95);
-  lmBox(63,3,57,cx-28,125.5,cz,0x39434e,0.97);
-  lmBox(63,0.8,57,cx-28,127.4,cz,0x9aa4ac,0.92); // Sosei Square tower roof (aerial: pale, helipad side)
+  var tx0=cx-27,tz0=cz-0.2;texBox(62,124,58,tx0,62,tz0,towerTex,0x39434e);
+  for(var i=0;i<9;i++){var fq=gridP(tx0,tz0,-29+i*7.25,29.6);lmBox(1.4,124,1.4,fq[0],62,fq[1],0xd8e2ea,0.95);}
+  lmBox(61,3,57,tx0,125.5,tz0,0x39434e,0.97);
+  lmBox(61,0.8,57,tx0,127.4,tz0,0x9aa4ac,0.92); // Sosei Square tower roof (aerial: pale, helipad side)
   var ssT=gridP(cx-28,cz,0,29.5);signPlane('HTB',30,10,ssT[0],112,ssT[1],0.184,'#ffffff','#e8384f');
   signPlane(L3('さっぽろ創世スクエア','SAPPORO SOSEI SQUARE'),
    40,7,ssT[0],18,ssT[1],0.184,'#24303c','#ffffff');
   // low-rise plaza: full glass south face, warm interior glow
   var plazaTex=facadeTex(58,66,'#7d97a8','rgba(255,220,170,0.95)',14,9,0.72);
   texBox(40,66,54,cx+25,33,cz+2,plazaTex,0x4a5a66);
-  for(var j=0;j<8;j++)lmBox(1.6,66,1.6,cx+7+j*7.8,33,cz+29.6,0xe8eef4,0.95);
+  for(var j=0;j<8;j++){var jq=gridP(cx+25,cz+2,-19+j*5.4,27.6);lmBox(1.6,66,1.6,jq[0],33,jq[1],0xe8eef4,0.95);}
   lmBox(36,2.6,44,cx+25,67.3,cz+2,0x4a5a66,0.97);
   lmBox(36,0.8,44,cx+25,69,cz+2,0x8a949c,0.92); // Sosei Square low roof: grey (aerial)
   var ssH=gridP(cx+25,cz+2,0,27.5);signPlane('hitaru',34,9,ssH[0],54,ssH[1],0.184,'#1c2c3c','#ffffff');
   signPlane(L3('札幌市図書・情報館 / SCARTS','LIBRARY / SCARTS'),
    38,6.5,ssH[0],12,ssH[1],0.184,'#ffffff','#24303c');
   // entrance canopy + on-chan terrace yellow sphere (generic form)
-  lmBox(70,1.4,10,cx,7.5,cz+34,0x2e3944,0.97);
-  lmBox(52,6.4,1.4,cx-28,3.2,cz+30.2,0xffd9a0,0.85);
+  var ca=gridP(cx,cz,0,33),gl=gridP(tx0,tz0,0,29.8),bl=gridP(cx,cz,-46,38);
+  lmBox(70,1.4,8,ca[0],7.5,ca[1],0x2e3944,0.97);
+  lmBox(50,6.4,1.4,gl[0],3.2,gl[1],0xffd9a0,0.85);
   var ball=new THREE.Mesh(new THREE.SphereGeometry(3.2,18,14),
    new THREE.MeshLambertMaterial({color:0xffd23c}));
-  ball.position.set(cx-52,3.4,cz+38);scene.add(ball);
-  lmBox(7,0.8,7,cx-52,0.4,cz+38,0x8a949e,0.95);
+  ball.position.set(bl[0],3.4,bl[1]);scene.add(ball);
+  lmBox(7,0.8,7,bl[0],0.4,bl[1],0x8a949e,0.95);
   // plaza paving, trees, lamps in front
-  lmBox(128,0.25,16,cx,0.13,cz+42,0xc9cfd6,0.95);
-  for(var k=0;k<7;k++){var tx=cx-66+k*22;
-   lmBox(0.5,5,0.5,tx,2.5,cz+44,0x5a4a3c,0.95);
+  var pv=gridP(cx,cz,0,38);lmBox(110,0.25,14,pv[0],0.13,pv[1],0xc9cfd6,0.95);
+  for(var k=0;k<7;k++){var tq=gridP(cx,cz,-51+k*15,43);
+   lmBox(0.5,5,0.5,tq[0],2.5,tq[1],0x5a4a3c,0.95);
    var crown=new THREE.Mesh(new THREE.SphereGeometry(2.6,10,8),
     new THREE.MeshLambertMaterial({color:0x5a4f42})); // bare winter crown, not a snow ball
-   crown.position.set(tx,6.4,cz+44);scene.add(crown);}
+   crown.position.set(tq[0],6.4,tq[1]);scene.add(crown);}
  })();
  // --- Susukino detail: neon sign rows along the crossing streets,
  // tram stop platform, taxi stand. Generic boards only, no invented
@@ -8699,8 +8830,8 @@ STN.frame=function(day,hour){
   for(var i=0;i<14;i++){
    var zE=448+i*12,zW=478+i*11;
    // (none on the Don Quijote front, z 440-480: it carries its own signs)
-   if((i<6||i>8)&&!(zE>440&&zE<480))board(aveX(zE)+21,12+(i%4)*3.5,zE,2.0,10,-Math.PI/2+0.184,neon[i%neon.length]);
-   board(aveX(zW)-21,11+((i+2)%4)*3.5,zW,2.0,9,Math.PI/2+0.184,neon[(i+3)%neon.length]);}
+   if(i!==5&&(i<6||i>8)&&!(zE>440&&zE<480))board(aveX(zE)+21,12+(i%4)*3.5,zE,2.0,10,-Math.PI/2+0.184,neon[i%neon.length]);
+   if(i!==3&&i!==8)board(aveX(zW)-21,11+((i+2)%4)*3.5,zW,2.0,9,Math.PI/2+0.184,neon[(i+3)%neon.length]);}
   // taxi stand row east of the crossing
   for(var tx=0;tx<5;tx++)lmBox(7,2,3,150+tx*11,1.25,404,0x2e3944,0.95);
   standBoard({text:L3('タクシー乗り場','TAXI'),bg:'#24303c',fg:'#ffd76a',w:6,h:1.4,x:172,y:3.6,z:400.5,ry:Math.PI+0.184,base:0,both:1});
@@ -8811,7 +8942,7 @@ STN.frame=function(day,hour){
   lmBox(1.1,1.1,33,cx+29,0.55,cz,0x8a8578,0.97);
   lmBox(58,0.35,33,cx,0.18,cz+0.5,0xe8eef4,0.9);          // snowy plot
   // bare trees and a pine in the plot
-  [[-20,8],[21,6],[-23,-9],[24,-10]].forEach(function(tp,i){
+  [[-20,8],[21,6],[-23,-9],[20,-7]].forEach(function(tp,i){
    var tx=cx+tp[0],tz=cz+tp[1];
    lmBox(0.6,6,0.6,tx,3,tz,0x4a3a2c,0.97);
    for(var br=0;br<6;br++){var ba=br*1.047+i;
@@ -8972,7 +9103,7 @@ STN.frame=function(day,hour){
    var r=ribbon(pth,3.6,1.05,pathMat2);r.renderOrder=4;scene.add(r);});
   // mapped trees (OSM natural=tree in the grounds); species mix per
   // official garden notes: spruce among bare ginkgo / elm / poplar.
-  var AKA_TREES=[[-319,-592],[-308,-585],[-288,-585],[-321,-609],[-330,-603],[-288,-572],[-282,-540],[-283,-535],[-295,-522],[-302,-518],[-296,-531],[-297,-503],[-305,-493],[-305,-474],[-296,-435],[-309,-430],[-319,-429],[-331,-425],[-334,-514],[-351,-539],[-351,-556],[-347,-552],[-358,-585],[-365,-605],[-348,-667],[-270,-552],[-266,-575],[-280,-582],[-305,-582],[-306,-570],[-311,-589],[-329,-589],[-338,-589],[-356,-571],[-356,-566],[-352,-550],[-351,-542],[-349,-531],[-348,-525],[-347,-524],[-346,-521],[-299,-498],[-242,-694],[-250,-693],[-264,-691],[-272,-689],[-280,-688],[-304,-683],[-289,-686],[-312,-682],[-323,-680],[-225,-685],[-223,-672],[-210,-667],[-222,-664],[-220,-654],[-206,-652],[-216,-635],[-201,-626],[-200,-619],[-211,-602],[-212,-611],[-213,-617],[-214,-627],[-201,-552],[-199,-540],[-197,-527],[-192,-503],[-190,-490],[-279,-430],[-265,-432],[-251,-435],[-241,-437],[-235,-438],[-222,-440],[-208,-442],[-217,-441]];
+  var AKA_TREES=[[-319,-592],[-308,-585],[-288,-585],[-321,-609],[-330,-603],[-288,-572],[-282,-540],[-283,-535],[-295,-522],[-302,-518],[-296,-531],[-297,-503],[-305,-493],[-305,-474],[-296,-435],[-309,-430],[-319,-429],[-331,-425],[-334,-514],[-351,-539],[-351,-556],[-347,-552],[-358,-585],[-365,-605],[-348,-667],[-270,-552],[-266,-575],[-280,-582],[-305,-582],[-306,-570],[-311,-589],[-329,-589],[-338,-589],[-356,-571],[-356,-566],[-352,-550],[-351,-542],[-349,-531],[-348,-525],[-347,-524],[-346,-521],[-299,-498],[-240.7,-689.8],[-248.8,-690.8],[-262.9,-688.2],[-270.5,-684.3],[-278.5,-685.4],[-303.4,-680.8],[-286.6,-681.3],[-310.9,-679.5],[-321.9,-677.5],[-229.8,-683],[-224.9,-670.9],[-210,-667],[-225.9,-661.7],[-221.7,-653.5],[-206,-652],[-220.5,-632.7],[-201,-626],[-200,-619],[-214.4,-600.6],[-213.7,-610.5],[-214.7,-616],[-219.1,-625.7],[-202.6,-551.3],[-200.5,-539.8],[-200.5,-525.8],[-193.6,-502.3],[-191.2,-489.1],[-280.4,-433.4],[-265.9,-433.5],[-251.6,-436.1],[-242.8,-440.3],[-235.8,-439],[-222.8,-441.3],[-209.9,-446.3],[-217.9,-442.2]];
   AKA_TREES.forEach(function(tp,i){
    winterTree(scene,tp[0],tp[1],14+(i%6)*2.4,i*5.3+tp[0],i%3===0);});
   // low shrubs with snow, scattered along the beds (not hedge boxes)
@@ -9472,38 +9603,38 @@ STN.frame=function(day,hour){
   var KOBAN=[
    [167.1,391.9,'薄野交番','SUSUKINO KOBAN',7.2,8.3],
    [346,-255,'大通交番','ODORI KOBAN'],
-   [-173,-863,'札幌駅前交番','SAPPORO EKIMAE KOBAN'],
-   [-307,343,'南三条交番','MINAMI-SANJO KOBAN']];
+   [-173.5,-865.9,'札幌駅前交番','SAPPORO EKIMAE KOBAN',16.4,6.6,0.62],
+   [-309,344,'南三条交番','MINAMI-SANJO KOBAN',7.8,5.4]];
   KOBAN.forEach(function(k){
    // 0.6 m wider than the data outline: drawn flush, its walls and signs
    // shared a plane with the PLATEAU body there and showed ragged
    // patches (owner 2026-12-19 「これが交番か？」)
-   var x=k[0],z=k[1],kw=(k[4]||16)+0.6,kd=(k[5]||12)+0.6;
+   var f=k[6]||1,x=k[0],z=k[1],kw=(k[4]||16)+0.6,kd=(k[5]||12)+0.6;
    var tex=facadeTex(kw,8,'#e8ecf0','rgba(40,58,84,0.95)',4,2,0.55);
    // Drawn with normal depth testing: with depthTest off the koban
    // showed through the TV tower (and every other building) from far
    // away. The data building under each koban is hidden by
    // handDropPlateau instead.
-   texBox(kw,8.5,kd,x,4.25,z,tex,0x2c3a4a);
-   lmBoxMesh(kw+0.5,1.1,kd+0.5,x,9.1,z,0x2c3a4a,0.97); // roof
-   lmBox(kw+0.5,0.7,kd+0.5,x,9.9,z,0xdfe7ef,0.9);           // snow
+   texBox(kw,8.5*f,kd,x,4.25*f,z,tex,0x2c3a4a);
+   lmBoxMesh(kw+0.5,1.1*f,kd+0.5,x,9.05*f,z,0x2c3a4a,0.97); // roof
+   lmBox(kw+0.5,0.7*f,kd+0.5,x,9.95*f,z,0xdfe7ef,0.9);           // snow
    // glass front + entrance light (south face)
-   var glass=new THREE.Mesh(new THREE.PlaneGeometry(kw-4,5.5),
+   var glass=new THREE.Mesh(new THREE.PlaneGeometry(kw-4,5.5*f),
     new THREE.MeshBasicMaterial({color:0xffe2b0,transparent:true,opacity:0.85,depthWrite:false}));
-   var kS=gridP(x,z,0,kd/2+0.15),kN=gridP(x,z,0,-kd/2-0.15),kT=gridP(x,z,0,4);
-   glass.position.set(kS[0],3.2,kS[1]);glass.rotation.y=0.184;glass.renderOrder=9;scene.add(glass);
+   var kS=gridP(x,z,0,kd/2+0.15),kN=gridP(x,z,0,-kd/2-0.15),kT=gridP(x,z,0,Math.min(4,kd/2-0.6));
+   glass.position.set(kS[0],3.2*f,kS[1]);glass.rotation.y=0.184;glass.renderOrder=9;scene.add(glass);
    // sign band: 交番 / POLICE, both faces
-   signPlane(L3('交番','POLICE'),kw-1,3.4,kS[0],7.6,kS[1],0.184,'#123a6e','#ffffff');
-   signPlane(L3('交番','POLICE'),kw-1,3.4,kN[0],7.6,kN[1],Math.PI+0.184,'#123a6e','#ffffff');
-   signPlane(L3(k[2],k[3]),kw,3.2,kT[0],11.6,kT[1],0.184,'#ffffff','#123a6e');
+   signPlane(L3('交番','POLICE'),(kw-1)*f,3.4*f,kS[0],7.6*f,kS[1],0.184,'#123a6e','#ffffff');
+   signPlane(L3('交番','POLICE'),(kw-1)*f,3.4*f,kN[0],7.6*f,kN[1],Math.PI+0.184,'#123a6e','#ffffff');
+   signPlane(L3(k[2],k[3]),kw*f,3.2*f,kT[0],11.7*f,kT[1],0.184,'#ffffff','#123a6e');
    // red lamp on a pole at the corner, with glow
    var kw0=kw-0.6,kd0=kd-0.6; // lamp stays where it was (data outline)
-   var lampX=x+(kw0<10?kw0/2-1:kw0/2+1.5),lampZ=z+(kw0<10?kd0/2-1:kd0/2+1);
-   lmBox(0.5,11,0.5,lampX,5.5,lampZ,0x3a444e,0.95);
-   var lamp=new THREE.Mesh(new THREE.SphereGeometry(kw<10?1.0:1.7,14,10),
+   var small=kw<10||kd<8,lp=small?gridP(x,z,kw0/2-1,kd0/2-1):gridP(x,z,kw0/2+1.5,kd0/2+1),lampX=lp[0],lampZ=lp[1];
+   lmBox(0.5,11*f,0.5,lampX,5.5*f,lampZ,0x3a444e,0.95);
+   var lamp=new THREE.Mesh(new THREE.SphereGeometry(small?1.0:1.7,14,10),
     new THREE.MeshBasicMaterial({color:0xff2a22,transparent:true,opacity:0.98,depthWrite:false}));
-   lamp.position.set(lampX,11.6,lampZ);lamp.renderOrder=10;scene.add(lamp);
-   var glow=new THREE.Mesh(new THREE.SphereGeometry(kw<10?1.8:3.6,14,10),
+   lamp.position.set(lampX,11.6*f,lampZ);lamp.renderOrder=10;scene.add(lamp);
+   var glow=new THREE.Mesh(new THREE.SphereGeometry(small?1.8:3.6,14,10),
     new THREE.MeshBasicMaterial({color:0xff5040,transparent:true,opacity:0.28,
      blending:THREE.AdditiveBlending,depthWrite:false}));
    glow.position.copy(lamp.position);glow.renderOrder=10;scene.add(glow);});
@@ -9723,8 +9854,8 @@ STN.frame=function(day,hour){
    [92,128].forEach(function(ax){
     winterTree(scene,ax,az,19+((az/54)%3)*2,ax+az,false);});
    var lamp=new THREE.Mesh(new THREE.SphereGeometry(1.5,8,6),lampMat);
-   lamp.position.set(110,9,az+27);lamp.renderOrder=6;scene.add(lamp);
-   lmBox(0.6,9,0.6,110,4.5,az+27,0x5a646e,0.9);
+   lamp.position.set(az>1200?110:114,9,az+27);lamp.renderOrder=6;scene.add(lamp); // the first one stood on a street
+   lmBox(0.6,9,0.6,az>1200?110:114,4.5,az+27,0x5a646e,0.9);
    // snow lantern (yukiakari) beside the path
    var lan=lmBoxMesh(2.6,3.2,2.6,120,1.6,az+12,0xf4f8fc,0.95);
    var glow=new THREE.Mesh(new THREE.BoxGeometry(1.4,1.4,1.4),lampMat);
@@ -9759,7 +9890,7 @@ STN.frame=function(day,hour){
 // area; thinned to one per 25 m cell and kept off carriageways
 // (tools/ground_data.js carriage check), leaving 941. Winter shape
 // as the other trees; needle-leaved in OSM become spruce.
-var OSM_TREES=[[238,737,0],[273,713,0],[283,708,0],[-997,-560,0],[-1005,-559,0],[-697,-1223,0],[-704,-1240,0],[-341,761,0],[-153,-1220,0],[-89,-1246,0],[-74,-1241,0],[-69,-1211,0],[-145,-1160,0],[-249,-1241,0],[-255,-1240,0],[-280,-1236,0],[-301,-1232,0],[-176,-1224,0],[-319,-591,0],[-288,-584,0],[-321,-608,0],[-330,-602,0],[-288,-571,0],[-282,-539,0],[-295,-521,0],[-302,-517,0],[-305,-492,0],[-305,-474,0],[-296,-434,0],[-309,-429,0],[-331,-425,0],[-334,-513,0],[-351,-538,0],[-351,-556,0],[-347,-551,0],[-358,-584,0],[-365,-604,0],[-348,-666,0],[-270,-551,0],[-306,-569,0],[-329,-588,0],[-349,-530,0],[-299,-497,0],[-101,-598,0],[-128,-593,0],[-153,-589,0],[-178,-584,0],[-97,-582,0],[-149,-573,0],[-154,-572,0],[-181,-567,0],[-126,-114,0],[-253,-90,0],[279,633,0],[285,658,0],[-743,-44,0],[-359,-86,0],[-243,-63,0],[185,943,0],[235,912,0],[-260,-107,0],[-468,-57,0],[-1022,8,0],[-1018,35,0],[391,-400,0],[-842,940,0],[464,65,0],[478,135,0],[482,170,0],[468,-845,0],[476,-846,0],[430,-837,0],[411,-833,0],[397,-831,0],[466,-799,0],[497,-710,0],[504,-712,0],[554,-722,0],[630,-736,0],[650,-740,0],[681,-745,0],[706,-750,0],[152,-402,0],[156,-395,0],[142,-413,0],[125,-410,0],[110,-399,0],[128,-381,0],[401,-965,0],[393,-963,0],[361,-958,0],[344,-955,0],[322,-950,0],[-493,-125,0],[-526,-118,0],[-566,-111,0],[-579,-108,0],[-609,-103,0],[-654,-94,0],[-712,-84,0],[-731,-80,0],[-699,-86,0],[-784,-70,0],[-806,-66,0],[-830,-62,0],[-852,-58,0],[452,-1,0],[-103,-934,0],[-97,-934,0],[-106,-953,0],[-95,-955,0],[-73,-968,0],[-34,-919,1],[-19,-922,1],[-31,-945,1],[-24,-946,1],[-87,-915,0],[-102,-901,0],[-101,-895,0],[1087,800,0],[1096,803,0],[-439,-377,1],[273,-249,0],[-382,-66,0],[-703,-742,0],[-967,-691,0],[-129,398,0],[958,1019,0],[954,1030,0],[-27,-186,0],[-544,66,0],[-529,85,0],[243,-277,0],[205,-254,0],[180,-249,0],[171,-248,0],[234,-325,0],[230,-351,0],[130,-257,0],[126,-277,0],[120,-312,0],[116,-329,0],[354,595,0],[355,607,0],[-442,-406,1],[151,-219,0],[315,-237,0],[319,-219,0],[298,-223,0],[1070,-365,0],[1068,-377,0],[1030,-339,0],[1020,-337,0],[985,-331,0],[974,-329,0],[340,-420,0],[344,-428,0],[325,-417,0],[295,-412,0],[275,-408,0],[243,-411,0],[240,-427,0],[229,-457,0],[222,-493,0],[242,-526,0],[212,-551,0],[207,-578,0],[204,-628,0],[228,-638,0],[261,-642,0],[287,-647,0],[120,-374,0],[294,-283,0],[306,-305,0],[296,-307,0],[274,-312,0],[299,-271,0],[231,-260,0],[66,399,0],[46,403,0],[53,402,0],[19,408,0],[3,373,0],[29,368,0],[52,364,0],[238,629,0],[253,627,0],[192,637,0],[212,634,0],[302,604,0],[332,599,0],[383,602,0],[336,611,0],[271,-808,0],[236,-801,0],[220,-798,0],[187,-792,0],[605,-758,0],[599,-793,0],[528,-855,0],[554,-860,0],[596,-868,0],[607,-878,0],[614,-871,0],[632,-874,0],[649,-877,0],[658,-879,0],[686,-884,0],[450,-888,0],[444,-923,0],[422,-1037,0],[418,-980,0],[445,-973,0],[450,-974,0],[486,-980,0],[514,-986,0],[535,-990,0],[580,-998,0],[602,-1002,0],[630,-1007,0],[657,-1012,0],[569,-877,0],[562,-911,0],[555,-953,0],[573,-929,0],[824,-771,0],[829,-772,0],[858,-778,0],[878,-782,0],[763,-741,0],[783,-745,0],[855,-758,0],[890,-765,0],[929,-772,0],[1056,-795,0],[1096,-803,0],[981,-801,0],[971,-799,0],[1100,-690,0],[1089,-723,0],[1081,-755,0],[644,-719,0],[580,-707,0],[443,-700,0],[395,-691,0],[405,-693,0],[359,-699,0],[487,-614,0],[427,-560,0],[401,-555,0],[391,-554,0],[529,-579,0],[644,-600,0],[679,-607,0],[701,-611,0],[729,-617,0],[803,-630,0],[832,-636,0],[891,-646,0],[906,-649,0],[913,-651,0],[936,-655,0],[950,-657,0],[1000,-666,0],[1037,-673,0],[1058,-677,0],[617,-695,0],[607,-666,0],[743,-723,0],[737,-676,0],[751,-679,0],[753,-669,0],[741,-651,0],[743,-641,0],[626,-570,0],[630,-546,0],[640,-491,0],[665,-482,0],[768,-595,0],[783,-592,0],[776,-547,0],[794,-556,0],[799,-525,0],[801,-515,0],[160,-923,0],[172,-925,0],[196,-930,0],[205,-932,0],[244,-939,0],[463,-235,0],[480,-238,0],[490,-209,0],[473,-206,0],[522,-214,0],[541,-218,0],[508,-243,0],[531,-247,0],[584,-257,0],[611,-263,0],[613,-231,0],[662,-240,0],[712,-281,0],[764,-290,0],[778,-292,0],[738,-271,0],[752,-273,0],[885,-314,0],[903,-317,0],[927,-321,0],[838,-289,0],[859,-293,0],[875,-296,0],[846,-275,0],[911,-287,0],[971,-297,0],[984,-300,0],[997,-302,0],[1020,-324,0],[1096,-337,0],[692,-292,0],[670,-329,0],[658,-396,0],[653,-422,0],[690,-377,0],[710,-381,0],[749,-389,0],[767,-392,0],[775,-393,0],[650,-369,0],[582,-357,0],[567,-355,0],[564,-273,0],[530,-382,0],[611,-373,0],[652,-374,0],[649,-385,0],[647,-403,0],[648,-431,0],[152,-879,0],[132,-878,0],[135,-863,0],[154,-864,0],[156,-847,0],[166,-797,0],[145,-810,0],[103,-1042,0],[131,-781,0],[103,-778,0],[90,-775,0],[74,-773,0],[50,-768,0],[900,-939,0],[899,-944,0],[899,-951,0],[895,-980,0],[888,-1002,0],[889,-1039,0],[929,-911,0],[956,-915,0],[909,-904,0],[910,-887,0],[912,-873,0],[918,-843,0],[922,-817,0],[945,-802,0],[285,-898,0],[290,-874,0],[295,-847,0],[308,-780,0],[309,-774,0],[325,-745,0],[326,-738,0],[329,-724,0],[319,-722,0],[333,-697,0],[323,-694,0],[332,-647,0],[348,-622,0],[350,-607,0],[341,-598,0],[352,-599,0],[345,-573,0],[356,-574,0],[554,-1033,0],[-1031,-269,0],[711,-807,0],[664,-1044,0],[371,-825,0],[509,-495,0],[1028,-307,0],[445,-105,0],[440,-130,0],[436,-154,0],[418,-189,0],[494,-75,0],[543,-84,0],[556,-86,0],[566,-186,0],[617,-116,0],[690,-221,0],[704,-224,0],[696,-189,0],[701,-161,0],[660,-123,0],[675,-126,0],[738,-138,0],[823,-136,0],[817,-242,0],[823,-212,0],[845,-169,0],[857,-160,0],[892,-148,0],[919,-154,0],[954,-160,0],[952,-220,0],[994,-167,0],[1008,-170,0],[458,14,0],[460,27,0],[513,38,0],[527,36,0],[594,-36,0],[580,26,0],[727,-24,0],[721,-52,0],[714,-92,0],[712,-104,0],[730,-107,0],[756,-117,0],[733,-96,0],[754,-8,0],[790,-14,0],[775,3,0],[811,-18,0],[940,-42,0],[975,-34,0],[978,-83,0],[1012,-56,0],[1067,-66,0],[1083,-69,0],[1099,-137,0],[1094,-164,0],[496,231,0],[499,204,0],[500,212,0],[504,230,0],[500,257,0],[562,174,0],[551,177,0],[542,178,0],[590,154,0],[610,53,0],[629,58,0],[621,115,0],[624,128,0],[686,27,0],[690,55,0],[652,143,0],[665,155,0],[690,150,0],[708,132,0],[727,144,0],[735,19,0],[740,50,0],[725,17,0],[743,65,0],[747,85,0],[839,108,0],[918,93,0],[1003,55,0],[1001,45,0],[996,21,0],[637,201,0],[642,227,0],[758,148,0],[762,167,0],[766,188,0],[844,173,0],[853,202,0],[820,228,0],[902,217,0],[896,185,0],[892,161,0],[889,147,0],[539,423,0],[522,321,0],[523,326,0],[525,341,0],[527,351,0],[533,383,0],[518,361,0],[567,459,0],[572,486,0],[577,514,0],[547,456,0],[563,545,0],[558,518,0],[528,523,0],[569,590,0],[570,604,0],[619,647,0],[627,649,0],[632,650,0],[587,434,0],[606,430,0],[632,425,0],[660,420,0],[660,325,0],[-261,-958,0],[-259,-944,0],[-254,-920,0],[-250,-894,0],[-246,-874,0],[-263,-872,0],[-264,-879,0],[-275,-942,0],[706,412,0],[776,399,0],[823,376,0],[838,373,0],[855,370,0],[866,276,0],[877,280,0],[901,292,0],[913,301,0],[519,578,0],[501,567,0],[493,568,0],[499,581,0],[462,574,0],[445,577,0],[468,588,0],[682,446,0],[684,456,0],[688,479,0],[693,508,0],[-280,-842,0],[-305,-838,0],[-353,-832,0],[-342,-808,0],[-323,-812,0],[-294,-818,0],[-270,-822,0],[-399,-914,0],[-396,-891,0],[-392,-872,0],[-395,-821,0],[-403,-820,0],[-436,-814,0],[-454,-810,0],[-481,-805,0],[-476,-784,0],[-468,-785,0],[-439,-791,0],[-413,-796,0],[-391,-800,0],[-494,-831,0],[-502,-832,0],[-507,-854,0],[-513,-887,0],[-516,-904,0],[-528,-903,0],[-528,-897,0],[-527,-866,0],[-512,-809,0],[-529,-795,0],[-553,-790,0],[-586,-784,0],[-604,-781,0],[-603,-762,0],[-593,-764,0],[-567,-769,0],[-550,-772,0],[-522,-777,0],[-636,-756,0],[-659,-752,0],[-671,-750,0],[-678,-749,0],[-726,-740,0],[-755,-735,0],[-778,-730,0],[-806,-725,0],[-820,-722,0],[-834,-720,0],[-871,-713,0],[-884,-710,0],[-912,-705,0],[-935,-701,0],[-946,-699,0],[-676,-766,0],[-703,-761,0],[-729,-756,0],[-835,-738,0],[-875,-730,0],[-955,-715,0],[-790,-857,0],[-906,-840,0],[-935,-839,0],[-1051,-698,0],[-1086,-691,0],[-1080,-673,0],[-1033,-904,0],[-177,-725,0],[-223,-740,0],[-225,-750,0],[-232,-789,0],[-250,-813,0],[-237,-744,0],[-363,-792,0],[-354,-741,0],[-351,-722,0],[-348,-703,0],[-327,-698,0],[-318,-700,0],[-290,-705,0],[-245,-714,0],[-242,-693,0],[-250,-692,0],[-280,-687,0],[-304,-682,0],[-378,-669,0],[-410,-663,0],[-442,-656,0],[-384,-688,0],[-407,-683,0],[-439,-677,0],[-453,-675,0],[-502,-760,0],[-498,-737,0],[-488,-754,0],[-494,-714,0],[-479,-699,0],[-480,-637,0],[-474,-604,0],[-469,-580,0],[-468,-572,0],[-463,-546,0],[-452,-484,0],[-450,-475,0],[-445,-449,0],[-436,-477,0],[-444,-515,0],[-448,-535,0],[-466,-634,0],[-612,-737,0],[-609,-719,0],[-604,-691,0],[-599,-667,0],[-518,-642,0],[-527,-640,0],[-530,-660,0],[-516,-663,0],[-553,-656,0],[-568,-633,0],[-579,-631,0],[-481,-529,0],[-468,-514,0],[-485,-511,0],[-501,-525,0],[-510,-523,0],[-531,-519,0],[-558,-478,0],[-557,-469,0],[-548,-422,0],[-544,-399,0],[-556,-392,0],[-560,-410,0],[-564,-434,0],[174,-758,0],[177,-740,0],[181,-718,0],[185,-695,0],[162,-715,0],[172,-662,0],[286,-673,0],[268,-669,0],[210,-658,0],[228,-661,0],[163,-649,0],[146,-646,0],[103,-638,0],[91,-636,0],[74,-614,0],[82,-615,0],[102,-619,0],[130,-624,0],[58,-645,0],[20,-623,0],[-43,-611,0],[-18,-597,0],[36,-606,0],[-223,-671,0],[-216,-634,0],[-201,-625,0],[-201,-551,0],[-184,-527,0],[-183,-520,0],[-178,-498,0],[-174,-472,0],[-184,-459,0],[306,-538,0],[288,-534,0],[180,-617,0],[176,-514,0],[157,-510,0],[96,-499,0],[53,-491,0],[33,-487,0],[1,-481,0],[207,-470,0],[212,-444,0],[-144,-454,0],[-265,-431,0],[-248,-435,0],[-222,-439,0],[-353,-415,0],[-394,-408,0],[-412,-405,0],[-456,-396,0],[-478,-392,0],[-613,-367,0],[-627,-365,0],[-685,-355,0],[-701,-351,0],[-712,-349,0],[-734,-345,0],[-766,-339,0],[-782,-336,0],[-851,-323,0],[-1012,-665,0],[-1009,-648,0],[-1004,-621,0],[-998,-592,0],[-988,-536,0],[-983,-514,0],[-980,-491,0],[-959,-487,0],[-977,-473,0],[-975,-463,0],[-964,-401,0],[-961,-391,0],[-957,-367,0],[-939,-365,0],[-936,-350,0],[-954,-347,0],[79,-453,0],[88,-401,0],[90,-394,0],[35,-358,0],[-54,-426,0],[-164,-419,0],[-178,-420,0],[-173,-396,0],[-153,-360,0],[-150,-341,0],[-163,-343,0],[-291,-399,0],[-281,-348,0],[-301,-351,0],[-276,-319,0],[-238,-318,0],[-419,-378,0],[-417,-368,0],[-414,-350,0],[-431,-367,0],[-427,-347,0],[-406,-309,0],[-403,-293,0],[-539,-359,0],[-536,-345,0],[-556,-349,0],[-548,-304,0],[-546,-295,0],[-544,-269,0],[-797,-302,0],[-794,-286,0],[-792,-273,0],[-785,-234,0],[-774,-225,0],[-783,-222,0],[-895,-190,0],[-922,-273,0],[-940,-275,0],[-937,-259,0],[-935,-245,0],[-931,-224,0],[-912,-215,0],[250,-347,0],[251,-338,0],[259,-293,0],[367,-284,0],[109,-287,0],[112,-272,0],[96,-234,0],[74,-230,0],[48,-224,0],[-139,-283,0],[-152,-281,0],[-136,-267,0],[-129,-232,0],[-139,-209,0],[-124,-204,0],[-112,-195,0],[-92,-198,0],[-66,-203,0],[-31,-210,0],[-147,-189,0],[-157,-187,0],[-184,-182,0],[-211,-177,0],[-228,-174,0],[-265,-255,0],[-281,-266,0],[-276,-239,0],[-274,-230,0],[-255,-204,0],[-252,-187,0],[-406,-231,0],[-392,-235,0],[-390,-218,0],[-404,-223,0],[-396,-180,0],[-395,-173,0],[-518,-209,0],[-513,-183,0],[-508,-156,0],[-507,-147,0],[-648,-203,0],[-648,-197,0],[-660,-187,0],[-643,-171,0],[-633,-119,0],[-787,-164,0],[-783,-145,0],[-769,-150,0],[-764,-122,0],[-758,-89,0],[402,-74,0],[392,-72,0],[354,-65,0],[336,-62,0],[322,-59,0],[356,-50,0],[338,-47,0],[284,-157,0],[269,-146,0],[273,-121,0],[290,-118,0],[278,-97,0],[283,-70,0],[374,-188,0],[348,-183,0],[321,-178,0],[251,-165,0],[244,-164,0],[194,-155,0],[214,-157,0],[268,-50,0],[242,-45,0],[224,-42,0],[195,-36,0],[213,-24,0],[198,-21,0],[152,-135,0],[145,-99,0],[152,-56,0],[124,-141,0],[100,-137,0],[72,-131,0],[46,-126,0],[144,-27,0],[133,-25,0],[119,-22,0],[92,-17,0],[74,-14,0],[79,1,0],[-102,-86,0],[-99,-70,0],[-104,-24,0],[-91,-24,0],[-86,4,0],[-130,-95,0],[-161,-89,0],[-180,-86,0],[-214,-80,0],[-231,5,0],[-254,-71,0],[-290,-65,0],[-303,-63,0],[-332,-57,0],[-111,-130,0],[-126,-138,0],[-114,-150,0],[-130,-159,0],[-234,-93,0],[-238,-110,0],[-361,-71,0],[-377,-87,0],[-368,-103,0],[-381,-108,0],[-355,-30,0],[-365,-11,0],[-346,19,0],[-359,21,0],[-356,35,0],[-339,50,0],[-382,-48,0],[-401,-44,0],[-442,-37,0],[-454,-34,0],[-466,74,0],[-870,-16,0],[-509,-24,0],[-540,-18,0],[-558,-15,0],[-578,-11,0],[-603,-7,0],[-635,-1,0],[-644,1,0],[-659,4,0],[-681,8,0],[-718,15,0],[-728,16,0],[-763,23,0],[-773,25,0],[-781,27,0],[-801,30,0],[-832,36,0],[-854,40,0],[-540,19,0],[-529,29,0],[-610,10,0],[-606,27,0],[-597,76,0],[-609,88,0],[-618,64,0],[-719,124,0],[-739,101,0],[-741,90,0],[-735,34,0],[-731,61,0]];
+var OSM_TREES=[[238,737,0],[273,713,0],[283,708,0],[-997,-560,0],[-1005,-559,0],[-697,-1223,0],[-704,-1240,0],[-339.5,761,0],[-153,-1220,0],[-89,-1246,0],[-74,-1241,0],[-69,-1211,0],[-145,-1160,0],[-249,-1241,0],[-255,-1240,0],[-280,-1236,0],[-301,-1232,0],[-176,-1224,0],[-319,-591,0],[-288,-584,0],[-321,-608,0],[-330,-602,0],[-288,-571,0],[-282,-539,0],[-295,-521,0],[-302,-517,0],[-305,-492,0],[-305,-474,0],[-296,-434,0],[-309,-429,0],[-331,-425,0],[-334,-513,0],[-351,-538,0],[-351,-556,0],[-347,-551,0],[-358,-584,0],[-365,-604,0],[-348,-666,0],[-270,-551,0],[-306,-569,0],[-329,-588,0],[-349,-530,0],[-299,-497,0],[-101,-598,0],[-128,-593,0],[-153,-589,0],[-178,-584,0],[-97,-582,0],[-149,-573,0],[-154,-572,0],[-181,-567,0],[-126,-114,0],[-253,-90,0],[277.7,633.8,0],[282.2,659.6,0],[-743,-44,0],[-359,-86,0],[-245.8,-61.9,0],[187,943.3,0],[234,911.2,0],[-260,-107,0],[-468,-57,0],[-1022,8,0],[-1018,35,0],[389.3,-399,0],[-842,940,0],[464,65,0],[478,135,0],[484,170,0],[468,-845,0],[476,-846,0],[430,-837,0],[411,-833,0],[397,-831,0],[467.5,-799,0],[497,-710,0],[504,-712,0],[554,-722,0],[630,-736,0],[650,-740,0],[681,-745,0],[706,-750,0],[152,-402,0],[156,-395,0],[142,-413,0],[125,-410,0],[110,-399,0],[128,-381,0],[400.4,-966.1,0],[392.3,-964.6,0],[361,-958,0],[344,-955,0],[320.9,-951.4,0],[-493,-125,0],[-526,-118,0],[-566,-111,0],[-579,-108,0],[-609,-103,0],[-654,-94,0],[-712,-84,0],[-731,-80,0],[-699,-86,0],[-784,-70,0],[-806,-66,0],[-830,-62,0],[-852,-58,0],[452,-1,0],[-103,-934,0],[-97,-934,0],[-106,-953,0],[-95,-955,0],[-73,-968,0],[-34,-919,1],[-19,-922,1],[-31,-945,1],[-24,-946,1],[-87,-915,0],[-102,-901,0],[-101,-895,0],[1087,798,0],[1096,800.8,0],[-439,-377,1],[273,-249,0],[-382,-66,0],[-703,-742,0],[-967,-691,0],[-129.6,396.6,0],[958,1019,0],[954,1030,0],[-27,-186,0],[-544,66,0],[-529,85,0],[243,-277,0],[205,-254,0],[180,-249,0],[171,-248,0],[234,-325,0],[228.8,-350.1,0],[131.5,-257,0],[128,-276.7,0],[121.8,-312,0],[118.4,-329.6,0],[352.8,592.8,0],[355,607,0],[-442,-406,1],[151,-219,0],[315,-237,0],[319,-219,0],[298,-223,0],[1070,-365,0],[1068,-377,0],[1030,-339,0],[1020,-337,0],[985,-331,0],[974,-329,0],[340,-420,0],[344,-428,0],[325,-417,0],[295,-412,0],[275,-408,0],[243,-411,0],[240,-427,0],[231.3,-457,0],[224.5,-493,0],[242,-526,0],[212,-551,0],[207,-578,0],[204,-628,0],[228,-638,0],[261,-642,0],[287,-647,0],[119,-375.7,0],[294,-283,0],[306,-305,0],[296,-307,0],[274,-312,0],[299,-271,0],[231,-260,0],[66,399,0],[46,403,0],[53,402,0],[19,408,0],[3,373,0],[29,368,0],[52,364,0],[238,629,0],[253,627,0],[192,637,0],[212,634,0],[300.9,602.6,0],[331.1,596.9,0],[383,602,0],[336,611,0],[271,-808,0],[236,-801,0],[220,-798,0],[187,-792,0],[606.8,-758,0],[600.3,-793,0],[528,-855,0],[554,-860,0],[596,-868,0],[607,-878,0],[614,-871,0],[632,-874,0],[649,-877,0],[658,-879,0],[686,-884,0],[451.8,-888,0],[445.3,-923,0],[423.5,-1037,0],[416.1,-978.9,0],[445,-973,0],[450,-974,0],[485.4,-981.1,0],[513.4,-987.1,0],[534.6,-990.9,0],[580,-998,0],[602,-1002,0],[630,-1007,0],[657,-1012,0],[567.8,-876.1,0],[562,-911,0],[553.6,-951.9,0],[576.3,-929,0],[824,-771,0],[829,-772,0],[858,-778,0],[878,-782,0],[763.7,-739.4,0],[783.8,-743.2,0],[855.7,-756.4,0],[890.6,-762.8,0],[930.4,-770.2,0],[1056.7,-793.4,0],[1096.9,-800.9,0],[981,-801,0],[971,-799,0],[1100,-690,0],[1089,-723,0],[1083,-755,0],[644.9,-717.5,0],[580.9,-705.8,0],[443,-700,0],[395,-691,0],[405,-693,0],[359,-699,0],[484.7,-613,0],[427,-560,0],[401,-555,0],[391,-554,0],[529,-579,0],[644,-600,0],[679,-607,0],[701,-611,0],[729,-617,0],[802.1,-631.2,0],[831.4,-636.8,0],[889.8,-648.2,0],[905.1,-651.1,0],[911.9,-652.4,0],[935.5,-656.9,0],[948.6,-659.4,0],[999.1,-667.2,0],[1035.9,-674.4,0],[1057.1,-678.2,0],[618.3,-695,0],[606.3,-665.3,0],[744.7,-723.5,0],[735.3,-675,0],[753,-679,0],[754.7,-669.5,0],[739.8,-650.7,0],[741.7,-640.3,0],[624.4,-569.3,0],[628.8,-545.5,0],[639.2,-490.4,0],[665,-482,0],[767,-594.2,0],[786,-592,0],[776,-547,0],[794,-556,0],[799,-525,0],[801,-515,0],[160,-923,0],[172,-925,0],[196,-930,0],[205,-932,0],[244,-939,0],[463,-235,0],[480,-238,0],[490,-209,0],[473,-206,0],[522,-214,0],[541.8,-216.2,0],[508,-243,0],[531,-247,0],[584,-257,0],[611,-263,0],[614.2,-229.4,0],[662.7,-238.4,0],[712,-281,0],[764,-290,0],[777.4,-293.1,0],[738,-271,0],[752,-273,0],[885,-314,0],[903,-317,0],[927,-321,0],[838,-289,0],[859,-293,0],[875,-296,0],[847,-272.7,0],[911.6,-284.6,0],[971.4,-295.6,0],[985.1,-298.1,0],[998.2,-300.4,0],[1020,-324,0],[1096,-337,0],[692,-292,0],[668.8,-328.1,0],[655.8,-395.4,0],[651.1,-420.9,0],[689.3,-378.6,0],[709.5,-382.2,0],[749,-389,0],[767,-392,0],[774.5,-394.2,0],[648,-372.5,0],[582,-357,0],[567,-355,0],[566,-273,0],[526.8,-380.1,0],[611,-373,0],[652,-374,0],[649,-385,0],[647,-403,0],[648,-431,0],[152,-879,0],[130.8,-877.7,0],[133.6,-861.9,0],[155.3,-864,0],[158.3,-847,0],[167.3,-797,0],[143.3,-809,0],[102.3,-1041.3,0],[131,-781,0],[103,-778,0],[90,-775,0],[74,-773,0],[50,-768,0],[900,-939,0],[899,-944,0],[899,-951,0],[895,-980,0],[888,-1002,0],[889,-1039,0],[929,-911,0],[956,-915,0],[909,-904,0],[910,-887,0],[912,-873,0],[918,-843,0],[922,-817,0],[945,-802,0],[285,-898,0],[290,-874,0],[295,-847,0],[308,-780,0],[309,-774,0],[323.2,-744.2,0],[324.5,-737.1,0],[327.1,-722.9,0],[319,-722,0],[331.6,-696.4,0],[324,-694,0],[332,-647,0],[347.1,-621.5,0],[350,-607,0],[341,-598,0],[352,-599,0],[345,-573,0],[356,-574,0],[556.3,-1033,0],[-1031,-269,0],[711,-807,0],[662.4,-1043.3,0],[371,-825,0],[506.7,-494,0],[1028.8,-306,0],[443.6,-104.4,0],[439,-129.2,0],[434.6,-153.6,0],[418,-189,0],[494,-75,0],[543,-84,0],[556,-86,0],[564.4,-185.3,0],[617,-116,0],[690,-221,0],[705.3,-224,0],[696,-189,0],[701,-161,0],[660,-123,0],[675,-126,0],[738,-138,0],[823.5,-135.1,0],[817,-242,0],[822,-211.2,0],[847.9,-169.8,0],[857,-160,0],[892,-148,0],[919.9,-152.8,0],[954.3,-159,0],[952,-220,0],[994,-167,0],[1008.5,-169.1,0],[458,14,0],[460,27,0],[512.2,36.2,0],[525.8,33.8,0],[594,-36,0],[579.5,24.1,0],[726.1,-23.6,0],[721,-52,0],[714,-92,0],[712,-104,0],[730,-107,0],[756,-117,0],[733,-96,0],[753.1,-9.2,0],[789.5,-15.9,0],[776,4.7,0],[810.2,-19.8,0],[938.9,-43.9,0],[975.8,-32.2,0],[977,-82.2,0],[1010.8,-58.2,0],[1065.8,-68.2,0],[1081.9,-70.9,0],[1099,-137,0],[1094,-164,0],[496,231,0],[499,204,0],[500,212,0],[504,230,0],[500,257,0],[562.4,174.9,0],[551,177,0],[542,178,0],[589.3,152.7,0],[610,53,0],[629,58,0],[621,115,0],[623,128.8,0],[686,27,0],[690,55,0],[650.6,141.2,0],[665.9,156.2,0],[691.1,151.4,0],[707.1,130.5,0],[727,144,0],[733.6,19.4,0],[740,50,0],[725,17,0],[742.2,65.6,0],[746,85.8,0],[838.4,105.6,0],[916.9,91.6,0],[1003,55,0],[1001,45,0],[996,21,0],[637,201,0],[641.3,227.7,0],[758,148,0],[762,167,0],[766,188,0],[844,173,0],[853,202,0],[819.4,225.8,0],[901,217.8,0],[895.2,185.6,0],[890.8,161.5,0],[889,147,0],[539,423,0],[522,321,0],[523,326,0],[525,341,0],[527,351,0],[533,383,0],[519,361,0],[568.8,459,0],[573.8,486,0],[577,514,0],[547,456,0],[561.3,546,0],[556.5,518.9,0],[528,523,0],[569,590,0],[570,604,0],[619,647,0],[627,649,0],[632,650,0],[587,434,0],[606,430,0],[632,425,0],[660.6,421.4,0],[658.7,325.8,0],[-261,-958,0],[-259,-944,0],[-254,-920,0],[-250,-894,0],[-246,-874,0],[-263,-872,0],[-264,-879,0],[-275,-942,0],[706,412,0],[776,399,0],[822.4,374.9,0],[837.5,372.1,0],[854.2,369,0],[866,276,0],[877,280,0],[900.7,294,0],[912.5,302.7,0],[519,578,0],[500.2,565.2,0],[492.1,566.8,0],[499,581,0],[461.3,572.7,0],[444.7,575.8,0],[468,588,0],[682,446,0],[684,456,0],[688,479,0],[693,508,0],[-280,-842,0],[-305,-838,0],[-353,-832,0],[-341,-806.3,0],[-322.2,-810.2,0],[-292.6,-816.2,0],[-269.4,-820.9,0],[-400.3,-913.3,0],[-396,-891,0],[-392,-872,0],[-395,-821,0],[-403,-820,0],[-436,-814,0],[-454,-810,0],[-481,-805,0],[-476,-784,0],[-468,-785,0],[-439,-791,0],[-413,-796,0],[-391,-800,0],[-494,-831,0],[-502,-832,0],[-507,-854,0],[-513,-887,0],[-516,-904,0],[-530.3,-902,0],[-529.2,-896.1,0],[-527,-866,0],[-513.1,-808.4,0],[-529,-795,0],[-553,-790,0],[-586,-784,0],[-604,-781,0],[-603,-762,0],[-593,-764,0],[-567,-769,0],[-550,-772,0],[-522,-777,0],[-636,-756,0],[-659,-752,0],[-671,-750,0],[-678,-749,0],[-726,-740,0],[-755,-735,0],[-778,-730,0],[-806,-725,0],[-820,-722,0],[-834,-720,0],[-871,-713,0],[-884,-710,0],[-912,-705,0],[-935,-701,0],[-946,-699,0],[-676,-766,0],[-703,-761,0],[-729,-756,0],[-835,-738,0],[-875,-730,0],[-955,-715,0],[-791.6,-855.8,0],[-906.4,-840.9,0],[-935.7,-840.6,0],[-1051,-698,0],[-1086,-691,0],[-1080,-673,0],[-1031.3,-904,0],[-177,-725,0],[-223,-740,0],[-225,-750,0],[-232,-789,0],[-250.9,-812.1,0],[-238.4,-743.4,0],[-363,-792,0],[-354,-741,0],[-351,-722,0],[-348,-703,0],[-327,-698,0],[-318,-700,0],[-290,-705,0],[-245,-714,0],[-241.3,-692.3,0],[-249.1,-690.8,0],[-279,-685.3,0],[-303.5,-680.8,0],[-378,-669,0],[-410,-663,0],[-442,-656,0],[-384,-688,0],[-407,-683,0],[-439,-677,0],[-453,-675,0],[-503.8,-759.2,0],[-499.1,-736.4,0],[-488,-754,0],[-494.8,-713.4,0],[-477.5,-699,0],[-481.3,-636.3,0],[-475.2,-603.5,0],[-470.6,-579.3,0],[-469.2,-571.7,0],[-464.3,-545.3,0],[-453,-483.7,0],[-451.2,-474.1,0],[-446.4,-448.4,0],[-436,-477,0],[-444,-515,0],[-448,-535,0],[-466,-634,0],[-610.8,-737,0],[-607.3,-719,0],[-602,-691,0],[-597.8,-667,0],[-518,-642,0],[-527,-640,0],[-530,-660,0],[-516,-663,0],[-553,-656,0],[-568,-633,0],[-579,-631,0],[-481,-529,0],[-467.3,-512.4,0],[-483.9,-509.1,0],[-501,-525,0],[-510,-523,0],[-531,-519,0],[-558,-478,0],[-557,-469,0],[-548,-422,0],[-544,-399,0],[-556,-392,0],[-560,-410,0],[-564,-434,0],[174,-758,0],[178,-740,0],[182,-718,0],[186.5,-695,0],[160.8,-714.1,0],[170.6,-661.4,0],[286,-673,0],[268,-669,0],[210,-658,0],[228,-661,0],[163,-649,0],[146,-646,0],[103,-638,0],[91,-636,0],[74.4,-612.6,0],[82.8,-614,0],[102.6,-617.6,0],[130.8,-622.7,0],[58,-645,0],[20,-623,0],[-43,-611,0],[-17,-594.7,0],[36,-606,0],[-224.8,-670.2,0],[-217.9,-632.9,0],[-201,-625,0],[-202.4,-549.9,0],[-184,-527,0],[-182,-520,0],[-178,-498,0],[-174,-472,0],[-185.5,-458.1,0],[306,-538,0],[287.1,-534.9,0],[180,-617,0],[176,-514,0],[157,-510,0],[96,-499,0],[53,-491,0],[33,-487,0],[1,-481,0],[207,-470,0],[212,-444,0],[-145.3,-456.2,0],[-266.4,-433.4,0],[-248.7,-436.6,0],[-223,-441.3,0],[-353.7,-416.6,0],[-394.8,-409,0],[-412,-405,0],[-457.1,-397.4,0],[-478.4,-393.4,0],[-613.9,-367.9,0],[-627,-365,0],[-685,-355,0],[-701,-351,0],[-712,-349,0],[-734,-345,0],[-766,-339,0],[-782,-336,0],[-852,-324.7,0],[-1013,-664.2,0],[-1009,-648,0],[-1004,-621,0],[-999.4,-591.4,0],[-989.2,-535.1,0],[-985.2,-513.4,0],[-981,-490.7,0],[-959,-487,0],[-977,-473,0],[-975.7,-462.3,0],[-964,-401,0],[-962.3,-390.3,0],[-957.9,-366.5,0],[-939,-365,0],[-936,-350,0],[-954,-347,0],[77.1,-452.5,0],[86.6,-400.4,0],[87.9,-393.1,0],[35,-358,0],[-54,-426,0],[-161.8,-419,0],[-178,-420,0],[-173,-396,0],[-150.8,-360,0],[-147.3,-341,0],[-163,-343,0],[-290,-399.3,0],[-281,-348,0],[-301,-351,0],[-275,-319,0],[-238,-318,0],[-419,-378,0],[-417,-368,0],[-413,-350,0],[-431,-367,0],[-427,-347,0],[-406,-309,0],[-403,-293,0],[-539,-359,0],[-536,-345,0],[-556,-349,0],[-548,-304,0],[-546,-295,0],[-544,-269,0],[-795,-302,0],[-792.3,-286,0],[-789.8,-273,0],[-782.8,-234,0],[-774,-225,0],[-780.5,-222,0],[-895,-190,0],[-922,-273,0],[-940.7,-274.3,0],[-937.8,-258.4,0],[-935,-245,0],[-931,-224,0],[-912,-215,0],[251.5,-347,0],[253,-338,0],[261.2,-293.6,0],[367,-284,0],[108,-286.2,0],[110.7,-271.3,0],[96,-234,0],[74,-230,0],[48,-224,0],[-138,-283,0],[-152,-281,0],[-135,-267,0],[-129,-232,0],[-139,-209,0],[-124,-204,0],[-112,-195,0],[-92,-198,0],[-66,-203,0],[-31,-210,0],[-147,-189,0],[-157,-187,0],[-184,-182,0],[-211,-177,0],[-228,-174,0],[-262.8,-255.6,0],[-282.9,-264.9,0],[-278,-238.7,0],[-276.2,-228.8,0],[-253.3,-204.5,0],[-250,-187,0],[-406,-231,0],[-392,-235,0],[-388.5,-218,0],[-404,-223,0],[-396,-180,0],[-395,-173,0],[-516.5,-209,0],[-512,-183,0],[-508,-156,0],[-505.5,-147,0],[-648,-203,0],[-648,-197,0],[-660,-187,0],[-643,-171,0],[-633,-119,0],[-788.7,-163,0],[-785.2,-143.8,0],[-768,-150.3,0],[-762.8,-122,0],[-756.8,-89.3,0],[400.8,-75.6,0],[391.7,-74,0],[352.9,-66.9,0],[334.9,-63.4,0],[321.5,-60.7,0],[356.6,-49.2,0],[338.8,-45.7,0],[284,-157,0],[269,-146,0],[273,-121,0],[291,-118,0],[276.7,-96.3,0],[281.8,-69.7,0],[374,-188,0],[348,-183,0],[321,-178,0],[251,-165,0],[244,-164,0],[194,-155,0],[214,-157,0],[268,-50,0],[241.6,-45.9,0],[224,-42,0],[194.1,-37.2,0],[213.7,-22.4,0],[198.4,-19.6,0],[152,-135,0],[145,-99,0],[150.7,-55.3,0],[124,-141,0],[100,-137,0],[72,-131,0],[46,-126,0],[144,-27,0],[133,-25,0],[118.1,-22.9,0],[91.5,-17.9,0],[74,-14,0],[80,2.7,0],[-102,-86,0],[-99,-70,0],[-104.7,-23.3,0],[-90,-24,0],[-85,4,0],[-130,-95,0],[-161,-89,0],[-180,-86,0],[-214,-80,0],[-233.1,5.9,0],[-254,-71,0],[-290,-65,0],[-303,-63,0],[-332,-57,0],[-109.5,-130,0],[-126,-138,0],[-114,-150,0],[-130,-159,0],[-232.5,-93,0],[-235.8,-110,0],[-361,-71,0],[-379.3,-86,0],[-368,-103,0],[-383.2,-107.4,0],[-354,-30,0],[-365,-11,0],[-345,19,0],[-359,21,0],[-356.9,35.5,0],[-339,50,0],[-382,-48,0],[-401,-44,0],[-442,-37,0],[-454,-34,0],[-466,74,0],[-868,-16,0],[-509,-24,0],[-540,-18,0],[-558,-15,0],[-578,-11,0],[-603,-7,0],[-635,-1,0],[-644,1,0],[-659,4,0],[-681,8,0],[-718,15,0],[-728,16,0],[-763,23,0],[-773,25,0],[-781,27,0],[-801,30,0],[-832,36,0],[-854,40,0],[-540,19,0],[-529,29,0],[-606.8,10,0],[-603.8,27,0],[-595.1,75.5,0],[-610.8,88.8,0],[-618,64,0],[-717.6,123.6,0],[-739,101,0],[-741,90,0],[-733.8,34,0],[-728.8,61,0]];
 OSM_TREES.forEach(function(t){winterTree(scene,t[0],t[1],8+((t[0]*7+t[1]*13)%4),t[0]+t[1],t[2]===1);});
 flushBatches(); // trees, median, lamps, park furniture -> instanced
 
@@ -16011,6 +16142,8 @@ function fxApplyLight(){
   m.color.copy(m.userData.baseColor).multiplyScalar(0.55+0.45*(fxState.light?day:0.5));});
  var dayEff=fxState.light?day:0.55;fxDayEff=dayEff;
  buildingMats.forEach(function(m){if(m.uniforms.uDay)m.uniforms.uDay.value=dayEff;});
+ WALL_NIGHT.value=Math.max(0,Math.min(1,(0.45-dayEff)/0.4));
+ NIGHT_ONLY.forEach(function(m){m.visible=WALL_NIGHT.value>0;m.material.opacity=0.95*WALL_NIGHT.value;});
  wallMats.forEach(function(m){var f=0.34+0.66*dayEff,n=1-dayEff;
   m.color.copy(m.userData.baseColor).multiplyScalar(f);
   m.color.b*=1+0.18*n;m.color.r*=1-0.08*n;}); // night facade: dark, slightly blue; day factor 1

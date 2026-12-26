@@ -14,16 +14,10 @@
    "reason": "工事クレーンは浮いて見えるのが実物（Claude判定23:56）"
   },
   {
-   "key": "FLOAT | (名前なし) | lmBox < daibiruSite < landmarks | -35,95",
+   "key": "FLOAT | (名前なし) | lmBox < daibiruSite < landmarks | -35,90",
    "building": "札幌ダイビル工事現場",
    "part": "クレーン・吊り荷",
    "reason": "工事クレーンは浮いて見えるのが実物（Claude判定23:56）"
-  },
-  {
-   "key": "FLOAT | ブラック・スライド・マントラ | lmBox < touristFacilities < landmarks | -680,-175",
-   "building": "ブラック・スライド・マントラ",
-   "part": "彫刻",
-   "reason": "彫刻は建物ではない（Claude判定23:56）"
   },
   {
    "key": "OVERHANG | (名前なし) | hut < munichMarket < landmarks | 150,-210",
@@ -56,7 +50,7 @@
    "reason": "工事クレーンは浮いて見えるのが実物（Claude判定23:56）"
   },
   {
-   "key": "OVERHANG | (名前なし) | lmBox < daibiruSite < landmarks | -35,95",
+   "key": "OVERHANG | (名前なし) | lmBox < daibiruSite < landmarks | -35,90",
    "building": "札幌ダイビル工事現場",
    "part": "クレーン・吊り荷",
    "reason": "工事クレーンは浮いて見えるのが実物（Claude判定23:56）"
@@ -90,24 +84,6 @@
    "building": "テレビ塔",
    "part": "展望デッキの円筒",
    "reason": "円筒デッキは塔の脚より張り出す形が実物（Claude判定23:56）"
-  },
-  {
-   "key": "OVERHANG | ブラック・スライド・マントラ | lmBox < touristFacilities < landmarks | -685,-180",
-   "building": "ブラック・スライド・マントラ",
-   "part": "彫刻",
-   "reason": "彫刻は建物ではない（Claude判定23:56）"
-  },
-  {
-   "key": "OVERHANG | 二条市場 | lmBox < nijoMarket < landmarks | 605,160",
-   "building": "二条市場",
-   "part": "キャノピー",
-   "reason": "歩道上のキャノピーは張り出す（Claude判定23:56）"
-  },
-  {
-   "key": "OVERHANG | 二条市場 | nijoMarket < landmarks < ? | 605,165",
-   "building": "二条市場",
-   "part": "キャノピー",
-   "reason": "歩道上のキャノピーは張り出す（Claude判定23:56）"
   },
   {
    "key": "OVERHANG | 南三条交番 | ? < koban < landmarks | -295,350",
@@ -246,6 +222,54 @@
    "building": "大丸",
    "part": "丸い角の入口の看板",
    "reason": "南東の丸い角に沿って斜め45度に付く看板。四角い下の棟で測っている（v230）"
+  },
+  {
+   "key": "OVERHANG | フェアフィールド・バイ・マリオット札幌 | lmBox < ? < nijoMarket | 555,175",
+   "building": "二条市場",
+   "part": "ひさしの先の梁",
+   "reason": "歩道の上のひさし。柱で支えている。車道には出ない（Claude判定 2026-12-26）"
+  },
+  {
+   "key": "OVERHANG | 二条市場 | lmBox < ? < nijoMarket | 605,165",
+   "building": "二条市場",
+   "part": "ひさしの先の梁",
+   "reason": "歩道の上のひさし。柱で支えている。車道には出ない（Claude判定 2026-12-26）"
+  },
+  {
+   "key": "OVERHANG | (名前なし) | lmBox < ? < nijoMarket | 660,155",
+   "building": "二条市場",
+   "part": "ひさしの先の梁",
+   "reason": "歩道の上のひさし。柱で支えている。車道には出ない（Claude判定 2026-12-26）"
+  },
+  {
+   "key": "OVERHANG | フェアフィールド・バイ・マリオット札幌 | ? < nijoMarket < landmarks | 555,175",
+   "building": "二条市場",
+   "part": "ガラスのひさし",
+   "reason": "歩道の上のひさし。柱で支えている。車道には出ない（Claude判定 2026-12-26）"
+  },
+  {
+   "key": "OVERHANG | 二条市場 | ? < nijoMarket < landmarks | 605,170",
+   "building": "二条市場",
+   "part": "ガラスのひさし",
+   "reason": "歩道の上のひさし。柱で支えている。車道には出ない（Claude判定 2026-12-26）"
+  },
+  {
+   "key": "OVERHANG | (名前なし) | ? < nijoMarket < landmarks | 660,160",
+   "building": "二条市場",
+   "part": "ガラスのひさし",
+   "reason": "歩道の上のひさし。柱で支えている。車道には出ない（Claude判定 2026-12-26）"
+  },
+  {
+   "key": "OVERHANG | (名前なし) | ? < signPlane < wallText | -65,-640",
+   "building": "チ・カ・ホの入口の小屋",
+   "part": "小屋の看板",
+   "reason": "看板は歩道の小屋の物。隣のビルのひさしの物ではない（Claude判定 2026-12-26）"
+  },
+  {
+   "key": "OVERHANG | (名前なし) | lmBox < front < ekimaeBuildings | -60,-630",
+   "building": "ミレド",
+   "part": "入口のひさし",
+   "reason": "歩道の上の入口のひさし。車道には出ない（Claude判定 2026-12-26）"
   }
  ]
 }

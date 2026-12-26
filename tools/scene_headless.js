@@ -35,13 +35,14 @@ function load(lang,opts){
  if(src.indexOf(anchor)<0)throw new Error('scene anchor not found');
  src=src.replace(anchor,anchor+'window.__G=function(){return{tour:tour,camera:camera,target:target,orbit:orbit};};window.__SCENE=scene;window.__F={inHotelPerm:inHotelPerm,inHandGround:inHandGround,inSusuFoot:inSusuFoot,'+
   'roadClearance:function(x,z){return roadClearance(x,z);},DESTS:DESTS,FACILITY_LABELS:FACILITY_LABELS,HOTEL_PERM:HOTEL_PERM,LANDMARK_HOTEL:LANDMARK_HOTEL,HAND_GROUND:HAND_GROUND,'+
+  'STREET:function(){return typeof STREET===\'undefined\'?null:STREET;},'+
   'ui:function(){return{labels:labels,orbit:orbit,target:target,camera:camera,updateLabels:updateLabels,labelTextW:typeof labelTextW===\'function\'?labelTextW:null,STARTS:STARTS,N:N,ugW:ugW,AZ0:AZ0};}};');
  const byId={};
  const document={getElementById(id){return byId[id]||(byId[id]=el('div'))},createElement:el,
   createElementNS:(ns,t)=>el(t),createTextNode(t){return{textContent:String(t)}},querySelector(){return null},
   querySelectorAll(){return[]},addEventListener(){},body:el('body'),documentElement:el('html')};
  const timers=[],rafs=[];
- const files={'/sky/city2.json':'dist/sky/city2.json','/underground/fill_buildings.json':'dist/underground/fill_buildings.json',
+ const files={'/sky/city2.json':'dist/sky/city2.json','/underground/street_fit.json':'dist/underground/street_fit.json','/underground/fill_buildings.json':'dist/underground/fill_buildings.json',
   '/underground/buildings3.bin.gz':'dist/underground/buildings3.bin.gz','/sky/plateau2.bin':'dist/sky/plateau2.bin'};
  const ctx={document,console,Math,Date,JSON,Object,Array,String,Number,Boolean,Error,TypeError,
   Uint8Array,Uint8ClampedArray,Uint16Array,Uint32Array,Int8Array,Int16Array,Int32Array,Float32Array,Float64Array,ArrayBuffer,DataView,
