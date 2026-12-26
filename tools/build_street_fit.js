@@ -21,6 +21,11 @@ const PL=GD.readPlateau(),BOX=[-1149,-1199,1149,1099],cut=[],inCut=new Set();{co
  const b=[1e9,1e9,-1e9,-1e9];g.forEach(q=>PL.roofs[q].tris.forEach(t=>{for(let v=0;v<6;v+=2){b[0]=Math.min(b[0],t[v]);b[1]=Math.min(b[1],t[v+1]);b[2]=Math.max(b[2],t[v]);b[3]=Math.max(b[3],t[v+1]);}}));
  const T=g.flatMap(q=>PL.roofs[q].tris),rc=GD.minRect(T.flatMap(t=>[[t[0],t[1]],[t[2],t[3]],[t[4],t[5]]])),whole=T.reduce((s,t)=>s+Math.abs((t[2]-t[0])*(t[5]-t[1])-(t[4]-t[0])*(t[3]-t[1]))/2,0)>(OSMC.some(q=>q[0]>b[0]&&q[0]<b[2]&&q[1]>b[1]&&q[1]<b[3])?0.78:0.6)*rc.w*rc.d; // still a (nearly) full rectangle; stricter where an OSM house can take its place
  if(!whole&&(b[0]<BOX[0]||b[1]<BOX[1]||b[2]>BOX[2]||b[3]>BOX[3])){g.forEach(q=>inCut.add(q));cut.push([Math.floor(b[0]),Math.floor(b[1]),Math.ceil(b[2]),Math.ceil(b[3])]);}});}
+// Pulled down since the survey: the yard north of the JR line (Kita 5 Higashi 6-7), warehouses and sheds. Satellite photo 2026-12-26:
+// bare ground, and the new street Naebo-eki Renraku-dori (1175) runs through where they stood. The gas company's warehouse (947,-1148) is still there.
+const GONE=[[880,-1195,930,-1084],[930,-1118,968,-1084],[968,-1195,1146,-1084]];
+{const seen=new Set();PL.roofs.forEach((_,k)=>{if(seen.has(k))return;const b=[1e9,1e9,-1e9,-1e9];PL.roofs[k].tris.forEach(t=>{for(let v=0;v<6;v+=2){b[0]=Math.min(b[0],t[v]);b[1]=Math.min(b[1],t[v+1]);b[2]=Math.max(b[2],t[v]);b[3]=Math.max(b[3],t[v+1]);}});
+ const x=(b[0]+b[2])/2,z=(b[1]+b[3])/2;if(GONE.some(g=>x>g[0]&&x<g[2]&&z>g[1]&&z<g[3]))inCut.add(k);});cut.push(...GONE);}
 const ROOFS=PL.roofs.filter((_,k)=>!inCut.has(k));console.log('survey houses cut in half at the edge of the data',cut.length);
 // OSM outlines (west part 2-2.5 m east of the survey) of houses that PLATEAU has too: drawn as well, they stood half beside the
 // survey's house and reached into the lane. Left out by the page (index in city2.buildings + fill_buildings, as differences).
@@ -86,9 +91,7 @@ city.roads.forEach((r,ri)=>{const h=W.half(r),A=[[],[]],S=[[],[]];for(let i=1;i<
 // 3. the city as it is really drawn (a few buildings are left out or added there): where something still stands on the
 // asphalt, that stretch moves aside and narrows until the street runs through the gap
 const D=new Uint8Array(N*N),dat=(x,z)=>x>-O&&x<O&&z>-O&&z<O?D[ix(z)*N+ix(x)]:0;
-// the free strip beside the JR line: the OSM line of this street runs 5-10 m inside the works along it (PLATEAU survey), nothing stands south of them
-const PUT={1175:[[1135.7,-1090],[1094.5,-1088.5],[992.8,-1088],[967.1,-1088.5],[942.3,-1089.5],[885.7,-1094],[878.9,-1095]],
- 1302:[[-147.4,-939.1],[-147.4,-939.1]]}; // the walk through the station building itself: starts at its south wall
+const PUT={1302:[[-147.4,-939.1],[-147.4,-939.1]]}; // the walk through the station building itself: starts at its south wall
 
 // the Sosei tunnel (city page: South 5 to North 3, 4 lanes below, 4 above): OSM draws its two tubes too; up here only the surface lanes 1189 and 72 exist
 const hide=[167,169];
@@ -135,6 +138,7 @@ async function repair(){save();
    }});console.log('repair round',round,'stretches changed',n,'lanes cut',cut,'left',left.length);if(!n&&!cut)break;}
  if(process.argv.includes('--left'))left.forEach(l=>console.log('  ',l.join(' ')));}
 await repair();
+for(const q of [14,15])w[745][0][q]=Math.min(w[745][0][q],44); // a stub of 0.5 m at a bend: its round end touched the house on the corner (11 cm)
 save();
 console.log(`streets ${city.roads.length}, stretches ${seg}: narrowed ${narrow}, under a building ${under}, gap under 3 m ${tight}; corners ${Object.keys(node).length}, moved ${Object.keys(moved).length}`);
 

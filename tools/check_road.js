@@ -6,7 +6,8 @@
 //    why it belongs there (bridges, tram, median, tree crowns ...); a trunk may not stand on it at all;
 //  - hand-made buildings: a body that stands on the ground may take at most 2.5 m of the sidewalk;
 //  - the park along the Sosei river: nothing on the streets that cross it;
-//  - city buildings: none may reach over the asphalt. There is no list of known places any more
+//  - city buildings: none may reach over the asphalt, not by 5 cm (it was 30 cm until 2026-12-27: a warehouse corner 11 cm
+//    over it slipped through). There is no list of known places any more
 //    (75 were left on 2026-12-26, アニキ: 「先に直す所がある」; all put right). Only what really hangs over a street, named
 //    in tools/road_real_over.json with where it was seen, may stay, and nothing of it below 4.5 m.
 //    A new place = fit the streets again (tools/build_street_fit.js) or put the building right.
@@ -18,7 +19,7 @@ const {run,intended}=require('./road_over');
 const src=fs.readFileSync(path.join(__dirname,'../dist/underground/underground.js'),'utf8');
 const CROSS=eval((src.match(/var CROSS=(\[\[[\s\S]*?\]\]);/)||[0,'[]'])[1]);
 const real=(x,z)=>REAL.find(r=>r.at?Math.hypot(x-r.at[0],z-r.at[1])<r.r:x>r.x[0]&&x<r.x[1]&&Math.abs(z-r.line[0]-r.line[1]*x)<r.half);
-function places(items){const P=[];items.filter(i=>i.kind==='city'&&i.dRoad>0.3&&i.seg&&i.seg.c!=='pedestrian').sort((a,b)=>b.dRoad-a.dRoad).forEach(i=>{
+function places(items){const P=[];items.filter(i=>i.kind==='city'&&i.dRoad>0.05&&i.seg&&i.seg.c!=='pedestrian').sort((a,b)=>b.dRoad-a.dRoad).forEach(i=>{
   if(P.some(p=>Math.hypot(p.x-i.at[0],p.z-i.at[1])<12&&(p.low>0.3||!(i.dLow>0.3))&&(!p.real||real(i.at[0],i.at[1]))))return;P.push({x:i.at[0],z:i.at[1],d:i.dRoad,m2:i.road,low:i.dLow,real:(real(i.at[0],i.at[1])||{}).name});});return P;}
 (async()=>{
  const R=await run();
