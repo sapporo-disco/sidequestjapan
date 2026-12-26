@@ -225,13 +225,14 @@ let THREE_V=null;const LOWB={on:true};
     if(d>4*Math.PI/180){(angleOff[mk]=angleOff[mk]||[]).push([+cx.toFixed(1),+cz.toFixed(1),+(d*180/Math.PI).toFixed(1),lineOf(st)]);pts.push({x:+cx.toFixed(1),z:+cz.toFixed(1),y:+y1.toFixed(1),kind:'angle',maker:mk,deg:+(d*180/Math.PI).toFixed(1)});}}}
   if(big){const fr=inr/(N*N),fb=inb/(N*N);
    // stands on real buildings but rises well above their real (PLATEAU / OSM) roofs: a stray block
-   if(fb>=0.5&&maxRH>3&&y1>maxRH*1.15+4&&!(officialTop(cx,cz)>=y1)){(tooTall[mk]=tooTall[mk]||[]).push([+cx.toFixed(1),+cz.toFixed(1),+(y1-maxRH).toFixed(1),lineOf(st)]);pts.push({x:+cx.toFixed(1),z:+cz.toFixed(1),y:+y1.toFixed(1),kind:'height',maker:mk,over:+(y1-maxRH).toFixed(1)});}
+   if(!/standBoard/.test(st)&&fb>=0.5&&maxRH>3&&y1>maxRH*1.15+4&&!(officialTop(cx,cz)>=y1)){(tooTall[mk]=tooTall[mk]||[]).push([+cx.toFixed(1),+cz.toFixed(1),+(y1-maxRH).toFixed(1),lineOf(st)]);pts.push({x:+cx.toFixed(1),z:+cz.toFixed(1),y:+y1.toFixed(1),kind:'height',maker:mk,over:+(y1-maxRH).toFixed(1)});}
    if(fr>=0.15&&fr<0.5){(overRoad[mk]=overRoad[mk]||[]).push([+cx.toFixed(1),+cz.toFixed(1),Math.round(fr*100),lineOf(st)]);pts.push({x:+cx.toFixed(1),z:+cz.toFixed(1),y:+y1.toFixed(1),kind:'over',maker:mk,pct:Math.round(fr*100)});}
    if(fb<0.3&&fr<0.5&&!(y1<25&&inGreen(cx,cz))){(noBldg[mk]=noBldg[mk]||[]).push([+cx.toFixed(1),+cz.toFixed(1),Math.round(fb*100),lineOf(st)]);pts.push({x:+cx.toFixed(1),z:+cz.toFixed(1),y:+y1.toFixed(1),kind:'bldg',maker:mk,pct:Math.round(fb*100)});}}
   const isSign=/signPlane|texPlane/.test(mk);
   // a tree counts once, by its trunk (winterTree|Cylinder): its limbs and skirts stand where the trunk stands
   if(inr/(N*N)>=0.5&&!/Tram/.test(mk)&&!/^batchLimb|^winterTree.*\|Cone$/.test(mk)&&!(/ekimaeDori/.test(mk)&&(x1-x0)*(z1-z0)<40&&onMedian(cx,cz))){(onRoad[mk]=onRoad[mk]||[]).push([+cx.toFixed(1),+cz.toFixed(1),lineOf(st)]);pts.push({x:+cx.toFixed(1),z:+cz.toFixed(1),y:+y1.toFixed(1),kind:'road',maker:mk,line:lineOf(st)});}
-  if(isSign)signs.push({mk,cx,cz,y0,y1,yc:(y0+y1)/2,st});
+  // a board on its own posts is no wall sign: tools/check_signs.js looks after those
+  if(isSign&&!/standBoard|buildTram/.test(st))signs.push({mk,cx,cz,y0,y1,yc:(y0+y1)/2,st});
   else if(y1-y0>5&&(x1-x0)*(z1-z0)>40&&!/Tree|tree|Tram/.test(mk)){const inv=new THREE.Matrix4().copy(mw).invert();const s3=new THREE.Vector3();mw.decompose(new THREE.Vector3(),new THREE.Quaternion(),s3);
    const so={mk,fb:inb/(N*N),bb:bb.clone(),inv,sc:Math.min(Math.abs(s3.x),Math.abs(s3.z))||1,y0,y1};for(let gx=Math.floor(x0/CELL);gx<=Math.floor(x1/CELL);gx++)for(let gz=Math.floor(z0/CELL);gz<=Math.floor(z1/CELL);gz++)(solids[gx+','+gz]=solids[gx+','+gz]||[]).push(so);}}
  (function walk(o){if(!o.visible)return;o.children.forEach(walk);if(!o.isMesh)return;const mt=[].concat(o.material)[0];if(mt&&mt.type==='ShaderMaterial')return;

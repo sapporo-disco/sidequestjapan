@@ -3324,8 +3324,9 @@ fetch('/sky/city2.json').then(function(r){return r.json();}).then(function(city)
    [1,-1].forEach(function(sd){var d=(off[bi]+2.3)*sd,x=c0[0]+n[0]*d,z=c0[1]+n[1]*d;
     batchAdd('box',bMat(0x9aa2a8,0.97,true),7,null,x,0.45,z,2.2,0.3,18,0,a+Math.PI/2,0);
     batchAdd('box',shelterRoof,7,null,x+n[0]*sd*0.6,3.3,z+n[1]*sd*0.6,2.0,0.25,9,0,a+Math.PI/2,0);
-    batchAdd('box',shelterGlass,8,null,x+n[0]*sd*1.4,1.7,z+n[1]*sd*1.4,0.1,2.8,8,0,a+Math.PI/2,0);});
-   signPlane(L3(st[2],st[3]),CFG.lang==='ja'?8:12,1.6,c0[0],4.6,c0[1],a,'#1e7a4c','#ffffff');});
+    batchAdd('box',shelterGlass,8,null,x+n[0]*sd*1.4,1.7,z+n[1]*sd*1.4,0.1,2.8,8,0,a+Math.PI/2,0);
+    // the name stands on each shelter roof (it hung over the middle of the street)
+    signPlane(L3(st[2],st[3]),CFG.lang==='ja'?5:7.5,1,x+n[0]*sd*0.2,3.95,z+n[1]*sd*0.2,a,'#1e7a4c','#ffffff');});});
   flushBatches();
   // the cars: low-floor body, white with a green band, one per track,
   // running opposite ways and stopping at each stop
@@ -3472,6 +3473,21 @@ function signPlane(text,w,h,x,y,z,ry,bg,fg){
    new THREE.MeshBasicMaterial({map:tex,transparent:true,depthWrite:false,side:THREE.FrontSide}));
   m.position.set(x,y,z);m.rotation.y=r;m.renderOrder=9;scene.add(m);SURFACE_HIDE.push(m);});
  return m;}
+// A sign that stands by itself (v231): a real board with a back, on steel posts
+// that reach what is under it (ground or roof, height base), braced from behind
+// on a roof. A bare plane in the air reads as a bug; tools/check_signs.js finds them.
+// o: tex, or text+bg+fg; w,h; x,z; y = middle; ry; base; both = letters on the back too
+function standBoard(o){
+ var nx=Math.sin(o.ry),nz=Math.cos(o.ry),ux=Math.cos(o.ry),uz=-Math.sin(o.ry),tex=o.tex||signTexture(o.text,o.bg,o.fg);
+ var steel=bMat(0x3a3f45,1,true),bot=o.y-o.h/2,top=o.y+o.h/2;
+ batchAdd('box',bMat(0x24282d,1,true),7,null,o.x,o.y,o.z,o.w+0.5,o.h+0.5,0.5,0,o.ry,0);
+ [1].concat(o.both?[-1]:[]).forEach(function(s){
+  texPlane(tex,o.w,o.h,o.x+nx*0.3*s,o.y,o.z+nz*0.3*s,o.ry+(s<0?Math.PI:0));});
+ var n=o.w<4?1:Math.max(2,Math.ceil(o.w/9)+1),th=o.w<4?0.3:0.45;
+ for(var i=0;i<n;i++){
+  var f=n===1?0:(i/(n-1)-0.5)*o.w*0.84,x=o.x+ux*f,z=o.z+uz*f;
+  if(bot-o.base>0.3)batchAdd('box',steel,7,null,x,(o.base+bot)/2,z,th,bot-o.base+0.3,th,0,o.ry,0);
+  if(o.brace)beam([x-nx*0.3,o.y+o.h*0.25,z-nz*0.3],[x-nx*o.brace,o.base,z-nz*o.brace],0.18,0x3a3f45);}}
 // Canvas texture from a draw callback (landmark facades/signs).
 function canvasTex(w,h,draw){
  var cv=document.createElement('canvas');cv.width=w;cv.height=h;
@@ -3750,7 +3766,7 @@ var LOVE_FACADE={
  lovePharaoh:{wall:'#e8e4da',win:'few',winC:'#3a3f4a',band:'#d8cbb2',bandH:0.22,tex:'stripedBand',signYF:0.30,signW:11,sign:['#14181f','#e8c96a',"Pharaoh's Hotel"]},
  loveA1:{wall:'#8a7364',win:'grid',winC:'#3e342c',sign:['#ffffff','#d22630','ホテル A-1']},
  loveEs:{wall:'#8fa8b8',win:'slit',winC:'#46525f',band:'#5a4a72',bandH:0.18,stripe:'#2e6fd8',signYF:0.24,sign:['#2e3440','#ff5040',"e' HOTEL"]},
- loveWatergate:{wall:'#c9ccd0',win:'grid',winC:'#5a646e',band:'#2b2622',bandH:0.35,tex:'louver',signYF:0.30,sign:['#23201d','#ffffff','HOTEL WATER GATE']},
+ loveWatergate:{wall:'#c9ccd0',win:'grid',winC:'#5a646e',band:'#2b2622',bandH:0.35,tex:'louver',signYF:0.17,sign:['#23201d','#ffffff','HOTEL WATER GATE']},
  loveSjuprim:{wall:'#c9b299',win:'band',winC:'#2e3a44',band:'#2a2624',bandH:0.20,vert:1,signYF:0.48,sign:['#c9b299','#1e5fd8','Blue Hotel']},
  loveAffetto:{wall:'#e8e6e1',win:'few',winC:'#46545e',band:'#8a8d90',bandH:0.16,stripe:'#4a5568',signYF:0.62,sign:['#e8e6e1','#3fae8a','a affetto']},
  loveZ:{wall:'#cbb8ac',win:'few',winC:'#6a554c',band:'#3a3436',bandH:0.16,signYF:0.15,signW:4.5,sign:['#f2ecec','#d81b7a','Z']},
@@ -3957,7 +3973,7 @@ function loveFacade(id,f){
   if(!edges.length)return;
   var e=edges.reduce(function(a,x){return north?(x.mz<a.mz?x:a):(x.mz>a.mz?x:a);},edges[0]);
   signPlane(OV?OV.text:chain[key][0],Math.max(7,Math.min(e.len*0.4,9)),3.2,
-   e.mx+e.nx*0.3,y,e.mz+e.nz*0.3,e.ry,OV?OV.bg:(f.color||'#333a40'),OV?OV.fg:fg);
+   e.mx+e.nx*(id==='drugSatudoraTanuki5'?-6.8:0.3),y,e.mz+e.nz*(id==='drugSatudoraTanuki5'?-6.8:0.3),e.ry,OV?OV.bg:(f.color||'#333a40'),OV?OV.fg:fg);
   if(id==='drugTsuruhaMinami8'){
    // Photo audit: white board (black letters) and yellow
    // prescription board beside/below the red main sign.
@@ -3976,7 +3992,7 @@ function loveFacade(id,f){
 // Kaikatsu CLUB signs on the host buildings' south faces
 // (label positions in FACILITY_LABELS; tenants, no second building).
 [[44,20,193,'快活CLUB 狸小路店'],[303,20,145,'快活CLUB 狸小路2号店'],
-].forEach(function(a){signPlane(a[3],20,3.6,a[0],a[1],a[2],0.184,'#26221f','#ffffff');});
+].forEach(function(a){signPlane(a[3],20,3.6,a[0]-0.183*1.9,a[1],a[2]-0.983*1.9,0.184,'#26221f','#ffffff');});
 wallText(BLD({cx:90,cz:-842,w:96,d:92,h:42}),'S',32,16,20,3.6,'快活CLUB 札幌駅南口店','#26221f','#ffffff');
 // ---------- Sapporo Station, baked (v230, tools/station) ----------
 // Station building / Stellar Place, JR Tower, Daimaru, the Apia dome:
@@ -5754,9 +5770,7 @@ STN.frame=function(day,hour){
   faceBox(rbw,rbh,rbd,rp[0],h+rbh/2,rp[1],
    plainTex,plainTex,roofSignTex,plainTex,0xaab2ba);
   var bp=P(-w/2+7,-2);
-  texPlane(parcoSignTex('#26221f','#e8e6e0'),20,5,bp[0],h+4.5,bp[1],-Math.PI/2+0.184);
-  texPlane(parcoSignTex('#26221f','#e8e6e0'),20,5,bp[0],h+4.5,bp[1],Math.PI/2+0.184);
-  lmBox(0.6,5,0.6,bp[0],h+1,bp[1],0x3a3f45,0.97);
+  standBoard({tex:parcoSignTex('#26221f','#e8e6e0'),w:20,h:5,x:bp[0],y:h+4.5,z:bp[1],ry:-Math.PI/2+0.184,base:h,both:1});
   var ph=P(w/2-9,-d/2+8);
   lmBox(13,4,11,ph[0],h+2,ph[1],0xe4e1d8,0.97);
   roofBox(BLD('parco'),12,-12,14,2.6,8,0x6a727c);
@@ -6053,7 +6067,7 @@ STN.frame=function(day,hour){
   texBox(w,h,d,x,h/2,z,donkiTex(donkiRatio),0x4c5864);
   lmBox(w+2,1.4,d+2,x,h+0.7,z,0xc4d0dc,0.88);         // snow roof
   var sy=h*donkiRatio+3;
-  var dN=gridP(x,z,0,-d/2-1.6),dE=gridP(x,z,w/2+0.5,8),dW=gridP(x,z,-w/2-1.6,0);
+  var dN=gridP(x,z,0,-d/2-1.25),dE=gridP(x,z,w/2+0.5,8),dW=gridP(x,z,-w/2-1.25,0); // just clear of the snow roof edge
   if(west){ // front on the west face (Ekimae-dori): big signs + entrance there
    // Photo audit: black band, yellow letters, red frame; purple
    // Welcome oval above; red-framed glass doors.
@@ -6168,11 +6182,9 @@ STN.frame=function(day,hour){
    g.font='700 64px sans-serif';g.fillText('驚安の殿堂',512,130);
    g.font='900 118px sans-serif';g.fillText('MEGAドンキ',512,268);
    g.fillRect(182,300,660,10);});
-  var rb=P(10,-6);
-  texPlane(roofTex,32,12,rb[0],h+8.5,rb[1],Math.PI/2+0.184);
-  texPlane(roofTex,32,12,rb[0],h+8.5,rb[1],-Math.PI/2+0.184);
-  [-18,6].forEach(function(lz){
-   var sp=P(10,lz);lmBox(0.8,7,0.8,sp[0],h+3.2,sp[1],0x3a3f45,0.97);});
+  // a real board with a back, at the avenue edge of the roof, on posts with braces behind
+  var rb=P(w/2-1.6,-6);
+  standBoard({tex:roofTex,w:24,h:9,x:rb[0],y:h+5.5,z:rb[1],ry:Math.PI/2+0.184,base:h,brace:6});
  })();
  // Susukino store: B1+1F only, under the 8F Mimatsu Building,
  // facing Ekimae-dori (west). Footprint from the registry (OSM, on the
@@ -6295,7 +6307,7 @@ STN.frame=function(day,hour){
    fl.position.set(fp[0],6.8,fp[1]);fl.renderOrder=9;scene.add(fl);
    if(fx%24===0)lmBox(4.5,1.6,2.2,fp[0],0.8,fp[1]-3.4,0xd96a2a,0.97);}
   // the ultramarine noren at the west entrance, facing the street
-  var n1=gridP(cx,cz,-52,-4.2),n2=gridP(cx,cz,-30,-4.2);
+  var n1=gridP(cx,cz,-52,-4.35),n2=gridP(cx,cz,-30,-4.35); // hung from the canopy beam
   signPlane('二条市場',16,6.5,n1[0],4.8,n1[1],Math.PI+0.184,'#1d2f7a','#ffffff');
   signPlane('Welcome',16,6.5,n2[0],4.8,n2[1],Math.PI+0.184,'#1d2f7a','#ffffff');
  })();
@@ -6427,8 +6439,7 @@ STN.frame=function(day,hour){
  (function touristFacilities(){
   var S=Math.PI+0.184;
   signPlane('AOAO SAPPORO',34,6,124,34,128,S,'#0b3d5c','#bfeaff');
-  signPlane('T38',16,7,-40,168,-1018,S,'#24303c','#ffffff');
-  signPlane('TOHOシネマズ',30,6,25,52,398,S,'#1a1a22','#ffffff');
+  // T38, TOHO cinemas and the Ainu Center: boards in the air removed (v231), the map labels stay
   signPlane('札幌シネマフロンティア',18,6,80,42,-1018,S,'#24303c','#ffffff');
   // 道新ホール: its name board floated 30 m up over Odori Park (sweep
   // 2026-12-20); removed, the label stays
@@ -6442,7 +6453,6 @@ STN.frame=function(day,hour){
   texBox(13.2,12,11.1,kc[0],6,kc[1],facadeTex(13,12,'#8a7f74','rgba(255,214,150,0.9)',4,3,0.5),0x5a5048);
   var kn=gridP(-192.3,253.3,0,-4.9);
   signPlane('シアターキノ',13,4.5,kn[0],13,kn[1],S,'#3a2c20','#ffe9c4');
-  signPlane('アイヌ総合センター',30,6,-560,32,-496,S,'#2c3a2e','#ffffff');
   // Museum of Literature: low concrete block in the park, sunken garden
   lmBox(48,11,32,-70,5.5,1750,0xb9b2a4,0.97);
   lmBox(50,1,34,-70,11.5,1750,0xe8eef2,0.92);
@@ -6451,12 +6461,12 @@ STN.frame=function(day,hour){
   lmBox(70,0.8,50,170,1.2,1330,0x9db8a4,0.9);              // garden ground
   lmBox(14,6,11,170,3,1330,0xd8cbb2,0.97);
   lmBox(15,2.2,12,170,7.1,1330,0x333a40,0.98);             // roof
-  signPlane('八窓庵',16,5,170,5,1318,S,'#33302a','#ffffff');
+  standBoard({text:'八窓庵',bg:'#33302a',fg:'#ffffff',w:5,h:1.6,x:170,y:2.9,z:1318,ry:S,base:0});
   // Botanic Garden: green ground, museum house, winter trees
   lmBox(240,0.8,300,-980,1.2,-520,0xa9c2ae,0.9);
   lmBox(26,10,18,-940,5,-560,0xcbbfa8,0.97);
   lmBox(26,2.4,18,-940,11.2,-560,0x4a4238,0.98);
-  signPlane('北海道大学植物園',36,7,-900,9,-430,S,'#2c4632','#ffffff');
+  standBoard({text:'北海道大学植物園',bg:'#2c4632',fg:'#ffffff',w:11,h:2.2,x:-900,y:3.4,z:-430,ry:S,base:0,both:1});
   for(var i=0;i<14;i++)winterTree(scene,-1060+(i%5)*42,-640+Math.floor(i/5)*95,
    12+(i%3),i*37,false);
   // Black Slide Mantra: black spiral slide mound in Odori Park
@@ -6531,7 +6541,8 @@ STN.frame=function(day,hour){
    lmBox(3,7,3,cx-84,3.5,cz+6+gt*18,0x8a948c,0.98);
    lmBox(4,1.2,4,cx-84,7.6,cz+6+gt*18,0xdfe7ef,0.95);}
   signPlane(L3('札幌パークホテル','SAPPORO PARK HOTEL'),
-   34,5,cx-86,5.5,cz+6,-Math.PI/2,'#24303c','#ffd76a');
+   33,2.6,cx-84.35,6.2,cz+6,-Math.PI/2,'#24303c','#ffd76a');
+  lmBoxMesh(33.2,3,0.6,cx-84,6.2,cz+6,0x24303c,1).rotation.y=Math.PI/2; // beam between the pillars
   // entrance canopy on columns, glowing glass behind (west front)
   lmBox(13,1.6,36,cx-45,7.2,cz+6,0x2e3944);
   for(var px=-15;px<=15;px+=7.5)lmBox(1.1,7.2,1.1,cx-50,3.6,cz+6+px,0x5a6672,0.95);
@@ -6577,8 +6588,10 @@ STN.frame=function(day,hour){
   lmBox(56,1.4,36,cx,59.7,cz,0xdfe7ef,0.92);
   // vertical fins on the park-facing west wall
   for(var fz=-17;fz<=17;fz+=5)lmBox(1.2,46,1.2,cx-31,36,cz+fz,0xe4e8ec,0.95);
-  signPlane('INTERCONTINENTAL',52,7,cx,54,cz-22.6,Math.PI,'#1d2733','#ffffff');
-  signPlane(L3('ライラックスクエア','LILAC SQUARE'),40,6,cx,10,cz-27.6,Math.PI,'#24303c','#ffd76a');
+  var icS=bFace(BLD({cx:cx,cz:cz,w:54,d:34,h:59}),'N',0);
+  signPlane('INTERCONTINENTAL',42,6,icS.x,54,icS.z,icS.ry,'#1d2733','#ffffff');
+  icS=bFace(BLD({cx:cx,cz:cz,w:64,d:42,h:13}),'N',0);
+  signPlane(L3('ライラックスクエア','LILAC SQUARE'),36,5,icS.x,9.5,icS.z,icS.ry,'#24303c','#ffd76a');
   // entrance canopy + glass on the west (park) side
   // snow on the canopy: the bare dark slate read as a black hole across
   // the screen on the walk in at night (v222)
@@ -7603,12 +7616,9 @@ STN.frame=function(day,hour){
     g.fillText('KANI SHOGUN',512,472);});}
   var bt=boardTex();
   var bs=P(0,d/2-4);
-  texPlane(bt,w,15,bs[0],h+8.6,bs[1],0.184);
-  texPlane(bt,w,15,bs[0],h+8.6,bs[1],Math.PI+0.184);
+  standBoard({tex:bt,w:w-1,h:14.5,x:bs[0],y:h+8.3,z:bs[1],ry:0.184,base:h,both:1});
   var be=P(w/2-4,0);
-  texPlane(bt,d,15,be[0],h+8.6,be[1],Math.PI/2+0.184);
-  [-12,0,12].forEach(function(lx){
-   var sp=P(lx,d/2-4);lmBox(0.8,4,0.8,sp[0],h+1.6,sp[1],0x3a3f45,0.97);});
+  standBoard({tex:bt,w:d-9,h:14.5*(d-9)/d,x:be[0],y:h+1+7.25*(d-9)/d,z:be[1],ry:Math.PI/2+0.184,base:h,brace:5});
   // white vertical sign, east face at the south end
   var vTex=canvasTex(160,900,function(g){
    g.fillStyle='#f4f1e8';g.fillRect(0,0,160,900);
@@ -7992,12 +8002,8 @@ STN.frame=function(day,hour){
    '中央バス'.split('').forEach(function(ch,i){g.fillText(ch,128,150+i*150);});
    g.save();g.translate(128,880);g.rotate(-Math.PI/2);
    g.font='700 58px sans-serif';g.fillText('札幌ターミナル',0,20);g.restore();});
-  var vs=P(-40,34.8);texPlane(vTex,7,25,vs[0],34,vs[1],0.184);
-  texPlane(vTex,7,25,vs[0],34,vs[1],Math.PI+0.184);
-  var vw=P(-52.8,18);texPlane(vTex,7,25,vw[0],34,vw[1],-Math.PI/2+0.184);
-  texPlane(vTex,7,25,vw[0],34,vw[1],Math.PI/2+0.184);
-  [-46,-34].forEach(function(lx){
-   var q=P(lx,32);lmBox(0.9,12,0.9,q[0],27,q[1],0x3a3f45,0.97);});
+  var vs=P(-40,32.4);standBoard({tex:vTex,w:7,h:24,x:vs[0],y:35.4,z:vs[1],ry:0.184,base:22,both:1});
+  var vw=P(-50.4,18);standBoard({tex:vTex,w:7,h:24,x:vw[0],y:35.4,z:vw[1],ry:-Math.PI/2+0.184,base:22,both:1});
   // big red horizontal roof sign over the east wing, on a steel frame
   var hTex=canvasTex(1024,192,function(g){
    g.fillStyle='#c0272d';g.fillRect(0,0,1024,192);
@@ -8110,8 +8116,6 @@ STN.frame=function(day,hour){
  // water. Do not add another copy.
  // Kanamoto Hall / Sapporo Citizens Hall (Kita 1 Nishi 1, 4F, 1500 seats)
  lmBuilding(70,20,57,288,-351,'#b8a894','rgba(255,226,180,0.95)',14,4,L3('カナモトホール','KANAMOTO HALL'),'#5a4632','#f4ead8');
- // InterContinental Sapporo sign detail (building drawn above)
- signPlane(L3('インターコンチネンタル札幌','INTERCONTINENTAL'),44,7,412,54,1202,Math.PI+0.184,'#1c2a3a','#d8b25c');
  // Kyosai Hall (Kita 4 Nishi 1, Kyosai Building 6F, 650 seats, 1967)
  lmBuilding(31,28,29,244,-812,'#b0a89c','rgba(44,58,72,0.92)',12,7,L3('共済ホール','KYOSAI HALL'),'#24303c','#ffffff');
  // Hotel Monterey Edelhof Sapporo / Maruito Sapporo Building
@@ -8320,8 +8324,7 @@ STN.frame=function(day,hour){
    lamp.position.set(lp[0],9.3,lp[1]);lamp.renderOrder=9;scene.add(lamp);
    box(7,1,2.2,lx+22,0.9,98,0x6b5a48,0.95);}
   var tp=P(108,100);
-  signPlane(L3('タクシー乗り場','TAXI'),26,4,
-   tp[0],7,tp[1],Math.PI+0.184,'#24303c','#ffd76a');
+  standBoard({text:L3('タクシー乗り場','TAXI'),bg:'#24303c',fg:'#ffd76a',w:7,h:1.5,x:tp[0],y:3.6,z:tp[1],ry:Math.PI+0.184,base:0.5,both:1});
  })();
  // --- Sapporo Station north exit plaza ---
  // Official (Sapporo City): plaza about 19,500m2, bus bays 15, taxi
@@ -8375,11 +8378,12 @@ STN.frame=function(day,hour){
    taxi.position.set(tp2[0],1.25,tp2[1]);
    taxi.rotation.y=0.184-tang;taxi.renderOrder=7;scene.add(taxi);}
   // subway exit numbers around the plaza, as on the aerial photo
-  [[-150,-196,'2'],[-150,-140,'3'],[150,-196,'9'],[70,-200,'10'],[-21,-202,'11']]
+  [[-150,-196,'2'],[-150,-140,'3'],[150,-196,'9'],[60,-172,'10'],[-21,-186,'11']]
   .forEach(function(ex){
    var ep=P(ex[0],ex[1]);
-   signPlane(ex[2],7,7,ep[0],6,ep[1],Math.PI+0.184,'#f5c400','#1d2733');
-   lmBox(0.5,6,0.5,ep[0],3,ep[1],0x39424e,0.95);});
+   var et=canvasTex(128,128,function(g){g.fillStyle='#f5c400';g.fillRect(0,0,128,128);g.fillStyle='#1d2733';
+    g.font='800 84px sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillText(ex[2],64,68);});
+   standBoard({tex:et,w:3.2,h:3.2,x:ep[0],y:5.4,z:ep[1],ry:Math.PI+0.184,base:0,both:1});});
   for(var sh=-126;sh<=126;sh+=42){                        // shelters
    box(26,0.7,5,sh,5.2,-172,0x2e3944,0.97);
    box(26.4,0.5,5.4,sh,5.8,-172,0xdfe7ef,0.9);
@@ -8405,9 +8409,9 @@ STN.frame=function(day,hour){
    var cap=new THREE.Mesh(new THREE.CylinderGeometry(4.6,4.6,0.7,14),
     new THREE.MeshLambertMaterial({color:0x2e3944,transparent:true,opacity:0.97,depthWrite:false}));
    cap.position.set(gp[0],4.9,gp[1]);cap.renderOrder=8;scene.add(cap);});
-  var np=P(0,-168);
-  signPlane(L3('札幌駅北口','SAPPORO STATION NORTH EXIT'),64,7,
-   np[0],12,np[1],0.184,'#24303c','#ffffff');
+  var np=[-74,-1200]; // open snow by the street; P(0,-168) stood in the canopy
+  standBoard({text:L3('札幌駅北口','SAPPORO STATION NORTH EXIT'),bg:'#24303c',fg:'#ffffff',w:14,h:2.4,
+   x:np[0],y:6.9,z:np[1],ry:0.184,base:0,both:1});
   // Yodobashi Camera (west, Kita 6 Nishi 5). Measured building
   // (PLATEAU roof data): north face at local lz=-108, roof about
   // 30m, facade span lx -340..-220. From photos it is an exposed
@@ -8491,8 +8495,7 @@ STN.frame=function(day,hour){
   var el=P(140,-300);
   var elTex=facadeTex(90,30,'#e6e0d2','rgba(52,64,78,0.9)',20,7,0.4);
   texBox(90,30,38,el[0],15,el[1],elTex,0x5a4a3c);
-  signPlane(L3('L・PLAZA','L-PLAZA'),54,7,
-   el[0],25,el[1]+21,0.184,'#e6e0d2','#39434e');
+  wallText(BLD({cx:el[0],cz:el[1],w:90,d:38,h:30}),'S',0,25,54,7,L3('L・PLAZA','L-PLAZA'),'#e6e0d2','#39434e');
  })();
  // --- Shiseikan Elementary School (Minami 3 Nishi 7) ---
  // Official (Sapporo City education data / city pages): site 9,138m2,
@@ -8700,12 +8703,10 @@ STN.frame=function(day,hour){
    board(aveX(zW)-21,11+((i+2)%4)*3.5,zW,2.0,9,Math.PI/2+0.184,neon[(i+3)%neon.length]);}
   // taxi stand row east of the crossing
   for(var tx=0;tx<5;tx++)lmBox(7,2,3,150+tx*11,1.25,404,0x2e3944,0.95);
-  signPlane(L3('タクシー乗り場','TAXI'),18,3.4,172,6.4,404,Math.PI,'#24303c','#ffd76a');
+  standBoard({text:L3('タクシー乗り場','TAXI'),bg:'#24303c',fg:'#ffd76a',w:6,h:1.4,x:172,y:3.6,z:400.5,ry:Math.PI+0.184,base:0,both:1});
  })();
- // underground mall entrances (sign pylons at the concourse nodes)
- signPlane('APIA',34,8,100,13,-752,Math.PI,'#24303c','#ffd76a');
- signPlane(L3('オーロラタウン','AURORA TOWN'),16,8,300,13,-120,Math.PI+0.184,'#24303c','#ffd76a');
- signPlane(L3('ポールタウン','POLE TOWN'),44,8,100,13,172,Math.PI,'#24303c','#ffd76a');
+ // (v231: the name slabs of APIA, Aurora Town and Pole Town are gone. They were map
+ // captions, not real signs: up to 44 m wide, 13 m up in the air, one through the arcade roof.)
  // Sapporo Clock Tower (Kita 1 Nishi 2, north of Odori Park): white
  // wooden hall, red roof, 19.825m to the finial. Label when close.
  (function clockTower(){
@@ -15938,35 +15939,10 @@ var fxWinMat,fxSnow;
  var sg=new THREE.BufferGeometry();sg.setAttribute('position',new THREE.BufferAttribute(sp,3));
  fxSnow=new THREE.Points(sg,snowFlakeMat(new THREE.PointsMaterial({color:0xffffff,size:2.4,transparent:true,opacity:0.85})));
  fxSnow.userData.pointsOk='falling snow';fxGroups.night.add(fxSnow);})();
-// 3 window rows + colour signs (place names only, no shop names/logos).
-// Attached to registry buildings with BLD/bFace so they sit on the wall,
-// turned like the building (check_attach: no floating/turned pieces).
-(function(){
- var c=document.createElement('canvas');c.width=128;c.height=128;var g=c.getContext('2d');
- g.fillStyle='#2c3542';g.fillRect(0,0,128,128);
- for(var y=0;y<8;y++)for(var x=0;x<6;x++){g.fillStyle=fxR()<0.35?'#ffd98a':'#9fb6c9';g.fillRect(8+x*20,8+y*15,13,9);}
- var tex=new THREE.CanvasTexture(c);
- function fxWall(b,face,along,yy,w,h,material){
-  var q=bFace(b,face,along,0.18);
-  var m=new THREE.Mesh(new THREE.PlaneGeometry(w,h),material);
-  m.position.set(q.x,yy,q.z);m.rotation.y=q.ry;m.renderOrder=4;fxGroups.sign.add(m);return m;}
- ['parco','mitsukoshi','maruiImai','pivotCross','meijiYasuda','linkTower',
-  'cityHall','megaDonki','norbesa','rokkatei'].forEach(function(id){
-  var b;try{b=BLD(id);}catch(e){return;}
-  ['S','E'].forEach(function(face){
-   var fw=face==='S'?b.w:b.d;
-   fxWall(b,face,0,Math.max(8,b.h*0.55),Math.min(42,Math.max(8,fw-6)),Math.min(36,Math.max(8,b.h*0.62)),
-    new THREE.MeshBasicMaterial({map:tex}));});});
- var cols=['#e63a6e','#2a9df4','#f4a62a','#37c978','#e63a6e','#2a9df4'];
- var spots=[['megaDonki','S'],['yodobashi','S'],['mitsukoshi','N'],
-  ['parco','W'],['norbesa','S'],['rokkatei','S']];
- fxTxt.words.forEach(function(word,i){
-  var cv=document.createElement('canvas');cv.width=256;cv.height=80;var gg=cv.getContext('2d');
-  gg.fillStyle=cols[i];gg.fillRect(0,0,256,80);gg.fillStyle='#fff';gg.font='700 40px sans-serif';
-  gg.textAlign='center';gg.fillText(word,128,54);
-  var b;try{b=BLD(spots[i][0]);}catch(e){return;}
-  fxWall(b,spots[i][1],0,Math.max(12,b.h-6),Math.min(30,(spots[i][1]==='S'||spots[i][1]==='N'?b.w:b.d)-4),9.4,
-   new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(cv)}));});})();
+// 3 window rows + colour signs: removed 2026-12-26. They were flat sheets hung
+// at the registry height: ten of the 26 stood in the air beside or above the
+// drawn building (Donki, Link Tower, City Hall, Norbesa, Yodobashi) and the
+// words were place names no real building carries. The facades draw their own.
 // 4 cars + people dots: removed 2026-12-16 (アニキ 「いらないぞ」「本番も外して」).
 var fxCars,fxPeople,fxCarData=[];
 false&&(function(){
@@ -16094,7 +16070,7 @@ if(!qp.get('embed')){
  fxPanel.style.cssText='display:none;position:fixed;right:10px;top:220px;z-index:12;color:#efe9df;'+
   'background:rgba(10,17,29,.88);border:1px solid rgba(239,233,223,.3);border-radius:14px;'+
   'padding:10px 14px;font-size:13px;line-height:2;backdrop-filter:blur(5px)';
- ['light','night','sign','cut'].forEach(function(k){
+ ['light','night','cut'].forEach(function(k){
   var lab=document.createElement('label');lab.style.cssText='display:block;cursor:pointer;white-space:nowrap';
   var cb=document.createElement('input');cb.type='checkbox';cb.checked=fxState[k];cb.id='fx-'+k;
   cb.addEventListener('change',function(){fxState[k]=cb.checked;fxApplyToggles();});
