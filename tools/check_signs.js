@@ -8,7 +8,7 @@
 const fs=require('fs'),path=require('path'),{load}=require('./scene_headless.js');
 const SELF=process.argv.includes('--selftest');
 (async()=>{
- const {scene,THREE,uZones}=await load('ja',{stacks:true,search:'?wi=20261220'});
+ const {scene,THREE}=await load('ja',{stacks:true,search:'?wi=20261220'});
  const C=12,grid=new Map(),v=[0,1,2].map(()=>new THREE.Vector3()),m4=new THREE.Matrix4(),mw=new THREE.Matrix4(),signs=[];
  const key=(a,b)=>a*100003+b,q=new THREE.Quaternion(),p=new THREE.Vector3(),s=new THREE.Vector3(),n=new THREE.Vector3();
  const line=st=>(String(st).match(/underground\.js:(\d+)/g)||[]).map(a=>+a.split(':')[1]);

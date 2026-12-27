@@ -27,7 +27,7 @@
 //  (c) PIN     a hotel / spot pin or a facility label whose anchor is in the
 //              middle of a road (>= 2 m inside the carriageway).
 // What PLATEAU / fill pieces are hidden is taken from the code itself
-// (dropSusuBlocks, tryFillBuildings, the uZones and Odori Park discards),
+// (dropSusuBlocks, tryFillBuildings, the STN_CUT and Odori Park discards),
 // so the result is what the phone draws. Bodies under 6 m tall or under
 // 60 m2, underground meshes and flat planes are ignored.
 // Written 2026-12-11 (Claude) after the TV Tower base and two hotels
@@ -70,7 +70,7 @@ function margin(h,x,z){let m=1e9;for(let i=0;i<h.length;i++){const a=h[i],b=h[(i
  const ex=b[0]-a[0],ez=b[1]-a[1],L=Math.hypot(ex,ez)||1;const d=(ex*(z-a[1])-ez*(x-a[0]))/L;if(d<m)m=d;}return m;}
 (async()=>{
  const r=await load('ja',{stacks:true});
- const {scene,THREE,F,uZones}=r;
+ const {scene,THREE,F,stationCut}=r;
  const city=JSON.parse(require('fs').readFileSync(path.join(__dirname,'../dist/sky/city2.json')));
  require('./street').fit(city.roads); // the streets as drawn (v231)
  const REAL=JSON.parse(require('fs').readFileSync(path.join(__dirname,'road_real_over.json'))),realOver=(x,z)=>REAL.some(r=>r.at?Math.hypot(x-r.at[0],z-r.at[1])<r.r:x>r.x[0]&&x<r.x[1]&&Math.abs(z-r.line[0]-r.line[1]*x)<r.half);
@@ -106,7 +106,7 @@ function margin(h,x,z){let m=1e9;for(let i=0;i<h.length;i++){const a=h[i],b=h[(i
  function hidden(x,y,z){
   const plx=0.9831*x-0.1830*(z+176),plz=0.1830*x+0.9831*(z+176);
   if(plx>-1190&&plx<322&&Math.abs(plz)<37)return true;
-  for(const zn of uZones)if(y<zn[3]+2&&Math.hypot(x-zn[0],z-zn[1])<zn[2])return true;return false;}
+  return stationCut(x,z);}
  const comps=[null];
  function raster(ax,az,bx,bz,qx,qz,y,id){
   const mnx=Math.max(0,Math.floor(Math.min(ax,bx,qx)-X0)),mxx=Math.min(NX-1,Math.ceil(Math.max(ax,bx,qx)-X0));

@@ -15,15 +15,13 @@ const SAME=[ // [x,z,what it is]
  [-806,1100,'もう1つの地図の形で同じ家を描いてある（衛星写真の紫の屋根の家）'],[-331,-1071,'ヨドバシカメラの建物の端（手作り）'],[-304,-1061,'ヨドバシカメラの建物の端（手作り）'],
  [266,-68,'丸井今井の建物の端（手作りの壁のすぐ内側）'],[26,59,'4丁目プレイスの裏側の段。2026年の衛星写真では青いシートがかかり、工事中']];
 const KF=path.join(__dirname,'lost_known.json'),KNOWN=fs.existsSync(KF)?JSON.parse(fs.readFileSync(KF)):null;
-const Z_N=+(fs.readFileSync(process.env.UG_FILE||path.join(__dirname,'../dist/underground/underground.js'),'utf8').match(/uniform vec4 uZones\[(\d+)\]/)||[0,0])[1];
 const SELF=process.argv.includes('--selftest'),C=20,S=2;
 (async()=>{
-// the page's shader cuts round holes (uZones) out of the city buildings: a roof in there is drawn but not seen (2026-12-27)
-const Z=(await require('./scene_headless').load('ja',{})).uZones.slice(0,Z_N);
+// the page's shader leaves the survey's station out (STN_CUT): a roof in there is drawn but not seen (2026-12-27)
+const {stationCut}=await require('./scene_headless').load('ja',{});
 const items=(await require('./road_over').run({keep:true})).items.filter(i=>i.y1>2.5&&i.tris.length&&!(SELF&&Math.hypot(i.x-1130,i.z+750)<60)),g=new Map();
 items.forEach(i=>i.tris.forEach(t=>{for(let a=Math.floor(Math.min(t[0],t[2],t[4])/C);a<=Math.floor(Math.max(t[0],t[2],t[4])/C);a++)for(let b=Math.floor(Math.min(t[1],t[3],t[5])/C);b<=Math.floor(Math.max(t[1],t[3],t[5])/C);b++){const k=a+','+b;let l=g.get(k);if(!l)g.set(k,l=[]);l.push(i.kind==='city'?[...t,i.y1]:t);}}));
-const hole=(x,z,y)=>Z.some(q=>y<q[3]+2&&Math.hypot(x-q[0],z-q[1])<q[2]);
-const at=(x,z)=>(g.get(Math.floor(x/C)+','+Math.floor(z/C))||[]).some(q=>G.inTri(q,x,z)&&!(q.length>6&&hole(x,z,q[6])));
+const at=(x,z)=>(g.get(Math.floor(x/C)+','+Math.floor(z/C))||[]).some(q=>G.inTri(q,x,z)&&!(q.length>6&&stationCut(x,z)));
 let all=0,gone=0,same=0;const bad=[];
 G.readPlateau().roofs.forEach(r=>{if(r.h<=3)return;let n=0,h=0,sx=0,sz=0;const seen=new Set();
  r.tris.forEach(t=>{for(let x=Math.ceil(Math.min(t[0],t[2],t[4])/S)*S;x<=Math.max(t[0],t[2],t[4]);x+=S)for(let z=Math.ceil(Math.min(t[1],t[3],t[5])/S)*S;z<=Math.max(t[1],t[3],t[5]);z+=S){const k=x+','+z;if(seen.has(k)||!G.inTri(t,x,z))continue;seen.add(k);n++;sx+=x;sz+=z;if(at(x,z))h++;}});

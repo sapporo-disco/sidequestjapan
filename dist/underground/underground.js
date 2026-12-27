@@ -2491,11 +2491,10 @@ function buildingMaterial(isRoof){var m=buildingMaterial0(isRoof);if(UGR&&UGR.bl
 function buildingMaterial0(isRoof){
  return new THREE.ShaderMaterial({
   transparent:true,depthWrite:false,extensions:{derivatives:true},
-  // Round holes: no survey building is drawn there up to that height. Only the station keeps them (its hall
-  // and tracks are hand-made all over). There were 79, one round each landmark: they also cut circles out of
-  // the neighbours and hid some 90 houses (2026-12-27). LM_ZONE + handDropPlateau now pick house by house.
-  uniforms:{uOpacity:{value:buildOpacity},uRoof:{value:isRoof?1:0},uDetail:{value:1},uDay:{value:1},uHotel:{value:new THREE.Vector4(0,0,0,0)},uZones:{value:[[-182,-974,85,62],[-50,-999,85,62],[55,-1013,48,62],[27,-1026,40,180]].map(function(z){return new THREE.Vector4(z[0],z[1],z[2],z[3]);})},
-   uFogNear:{value:2200},uFogFar:{value:5600}},
+  // The survey's own station building is not drawn where the baked one stands (STN_CUT, in the station's grid:
+  // STN.W). The roof over the platforms north of it is the survey's. Round holes (79, one round each landmark,
+  // then 4 at the station) cut circles out of the neighbours and of that roof (2026-12-27).
+  uniforms:{uOpacity:{value:buildOpacity},uRoof:{value:isRoof?1:0},uDetail:{value:1},uDay:{value:1},uHotel:{value:new THREE.Vector4(0,0,0,0)},uFogNear:{value:2200},uFogFar:{value:5600}},
   vertexShader:[
    'attribute vec3 aCol;',
    'varying vec3 vW;varying vec3 vC;varying float vDepth;',
@@ -2505,7 +2504,7 @@ function buildingMaterial0(isRoof){
    ' gl_Position=projectionMatrix*mv;}'].join('\n'),
   fragmentShader:[
    'precision highp float;',
-   'uniform float uOpacity;uniform float uRoof;uniform float uDetail;uniform float uDay;uniform float uFogNear;uniform float uFogFar;uniform vec4 uHotel;uniform vec4 uZones[4];',
+   'uniform float uOpacity;uniform float uRoof;uniform float uDetail;uniform float uDay;uniform float uFogNear;uniform float uFogFar;uniform vec4 uHotel;',
    'varying vec3 vW;varying vec3 vC;varying float vDepth;',
    'float hash(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}',
    'void main(){',
@@ -2513,8 +2512,8 @@ function buildingMaterial0(isRoof){
    ' float plx=0.9831*vW.x-0.1830*(vW.z+176.0);',
    ' float plz=0.1830*vW.x+0.9831*(vW.z+176.0);',
    ' if(plx>-1190.0&&plx<322.0&&abs(plz)<37.0)discard;', // Odori Park: no buildings in the park (TV Tower at plx~360 kept)
-   ' for(int zi=0;zi<4;zi++){vec4 zn=uZones[zi];',
-   '  if(vW.y<zn.w+2.0&&distance(vW.xz,zn.xy)<zn.z)discard;}',
+   ' vec2 stq=vW.xz-vec2(110.5,380.5);stq=vec2(0.98312*stq.x-0.18296*stq.y,0.18296*stq.x+0.98312*stq.y);',
+   ' if(stq.x>-109.0&&stq.x<250.0&&stq.y<(stq.x>120.0?-1356.0:-1329.0)&&stq.y>(stq.x>140.0?-1421.0:-1413.0))discard;', // STN_CUT
    ' vec3 n=normalize(cross(dFdx(vW),dFdy(vW)));',
    ' if(dot(n,cameraPosition-vW)<0.0)n=-n;',
    ' vec3 base=clamp((vC-0.55)*1.55+0.60,0.05,1.0);',
@@ -2549,6 +2548,7 @@ function buildingMaterial0(isRoof){
    '  if(plant>0.93)col*=0.66;', // rooftop plant / dark units
    '  float gravel=hash(floor(vW.xz/2.3));',
    '  col*=0.97+0.05*gravel;',
+   '  if(stq.y<=-1413.0&&stq.y>-1520.0&&stq.x>-150.0&&stq.x<176.0&&vW.y>10.0&&vW.y<30.0)col=vec3(0.80,0.82,0.83)*(1.0-0.10*step(fract(stq.x/12.0),0.035)-0.06*step(fract(stq.y/16.5),0.03));', // the one big roof over the platforms: plain metal under snow, no patches
    '  col*=hemi+vec3(1.0,0.82,0.62)*dif*0.55;',
    ' }else if(vC.r>1.4){', // thin boards and screens on a roof (plainBoards): a panel in a frame, not a slice of house with windows
    '  col=vec3(0.60,0.64,0.68)*(hemi+vec3(1.0,0.80,0.58)*dif*0.75);',
@@ -4224,7 +4224,7 @@ STN.W=function(a,s){var C=Math.cos(0.184),S=Math.sin(0.184);return[110.5+C*a+S*s
 STN.uni={tD:{value:null},tN:{value:null},uD:{value:0},uL:{value:1},gD:{value:null},gN:{value:null},mN:{value:null},uG:{value:0},
  fogColor:{value:new THREE.Color()},fogNear:{value:1},fogFar:{value:2}};
 STN.load=function(name,cb){var k=name;if(STN.want[k])return;STN.want[k]=1;
- new THREE.TextureLoader().load('/underground/station/'+name+'.webp?v=1',function(t){
+ new THREE.TextureLoader().load('/underground/station/'+name+'.webp?v=2',function(t){
   t.anisotropy=4;t.wrapS=t.wrapT=THREE.ClampToEdgeWrapping;STN.tex[k]=t;if(cb)cb(t);},undefined,function(){STN.want[k]=0;STN.fail=(STN.fail||0)+1;});};
 STN.near=function(){ // the station is in the picture and not far away
  var c=STN.c||(STN.c=(function(){var w=STN.W(60,-1385);return new THREE.Vector3(w[0],45,w[1]);})());
@@ -4623,24 +4623,56 @@ STN.frame=function(day,hour){
   [4.5,108.5].forEach(function(a){plate(nameTex(L3('JR 札幌駅','JR SAPPORO STATION'),'#1d2733','#ffffff'),10.4,1.9,a,-1369.1,7.2);});
   [20.5,92.5].forEach(function(a){plate(nameTex('STELLAR PLACE','#8a7058','#ffffff'),6,1.5,a,-1369.3,21);});
  })(STN.old);
- // elevated platforms, canopies, tracks and trains (north side)
- var platZ=[-1046,-1064,-1082,-1100];
- platZ.forEach(function(z,pi){
-  lmBox(620,2.4,9,-90,7,z,0x7c8794,0.95);              // platform deck
-  lmBox(620,0.8,11,-90,14.5,z,0x46525e,0.95);          // canopy roof
-  lmBox(620,0.5,11.4,-90,15.1,z,0xdfe7ef,0.85);        // snow line
-  for(var cx=-380;cx<=210;cx+=42)lmBox(1.6,7,1.6,cx,10.5,z,0x5a6672,0.95);
- });
+ // The railway either side of the platform roof: a raised track bed on the lines of the OSM map (edges
+ // north N / south S, x,z), open where a road or the river passes under. Until 2026-12-27 four 620 m
+ // canopies stood here, askew to the tracks, through houses, hotels and over the roads.
+ var RAIL=[{N:[[-644,-909],[-526,-938],[-406,-973],[-339,-1006],[-276,-1049]],S:[[-644,-894],[-526,-923.6],[-406,-955],[-330,-977],[-265,-993]],
+   gap:[[[-540,-522],[-533,-519]],[[-412,-399],[-409,-395]],[[-294,-279],[-284,-269]]]},
+  {N:[[6,-1131],[58,-1120.5],[85,-1120.5],[120,-1118],[150,-1115],[177,-1107],[238,-1103.5],[395,-1103],[504,-1102],[760,-1098]],
+   S:[[18,-1062],[63,-1070],[111,-1075],[181,-1081],[238,-1086],[395,-1087],[504,-1086],[760,-1083]],
+   gap:[[[84,105],[95,115]],[[222,290],[226,288]],[[394,412],[396,416]],[[525,545],[528,548]],[[652,672],[655,675]]]}];
+ function railZ(P,x){for(var i=0;i<P.length-2&&x>P[i+1][0];i++);var a=P[i],b=P[i+1];return a[1]+(b[1]-a[1])*(x-a[0])/(b[0]-a[0]);}
+ function railAt(R,k,u){var n=R.N,s=R.S,xn=n[0][0]+(n[n.length-1][0]-n[0][0])*u,xs=s[0][0]+(s[s.length-1][0]-s[0][0])*u;
+  return[xn+(xs-xn)*k,railZ(n,xn)*(1-k)+railZ(s,xs)*k];}
  var trackPos=[];
- [-1037,-1055,-1073,-1091,-1109].forEach(function(z){
-  trackPos.push(-560,6.4,z-1.5,760,6.4,z-1.5,-560,6.4,z+1.5,760,6.4,z+1.5);});
+ (function(){var bed=[],wall=[],bay=[];
+  function q(A,a,b,c,d){[a,b,c,a,c,d].forEach(function(v){A.push(v[0],v[1],v[2]);});}
+  RAIL.forEach(function(R){var n=R.N,L=n[n.length-1][0]-n[0][0],m=Math.ceil(L/10),i,k;
+   var u=[];for(i=0;i<=m;i++)u.push(i/m);
+   function up(p,y){return[p[0],y,p[1]];}
+   for(i=0;i<m;i++){var a=railAt(R,0,u[i]),b=railAt(R,0,u[i+1]),c=railAt(R,1,u[i+1]),d=railAt(R,1,u[i]);
+    q(bed,up(a,6.6),up(d,6.6),up(c,6.6),up(b,6.6));q(wall,up(a,5),up(b,5),up(c,5),up(d,5));
+    q(wall,up(b,5),up(a,5),up(a,7.7),up(b,7.7));q(wall,up(d,5),up(c,5),up(c,7.7),up(d,7.7));
+    q(wall,up(a,6.6),up(b,6.6),up(b,7.7),up(a,7.7));q(wall,up(c,6.6),up(d,6.6),up(d,7.7),up(c,7.7));
+    for(k=1;k<9;k++){var e=railAt(R,k/9,u[i]),f=railAt(R,k/9,u[i+1]);
+     [-0.55,0.55].forEach(function(o){trackPos.push(e[0],6.72,e[1]+o,f[0],6.72,f[1]+o);});}}
+   // walls down to the ground between the openings
+   var from=[n[0][0],R.S[0][0]];R.gap.concat([[[n[n.length-1][0]],[R.S[R.S.length-1][0]]]]).forEach(function(g){
+    var to=[g[0][0],g[1][0]];if(to[0]-from[0]>1){
+     [[R.N,0],[R.S,1]].forEach(function(w){var x0=from[w[1]],x1=to[w[1]],c=Math.ceil((x1-x0)/20);
+      for(var j=0;j<c;j++){var xa=x0+(x1-x0)*j/c,xb=x0+(x1-x0)*(j+1)/c,A=[xa,0,railZ(w[0],xa)],B=[xb,0,railZ(w[0],xb)];
+       if(!w[1]){var t=A;A=B;B=t;}q(wall,A,B,[B[0],5,B[2]],[A[0],5,A[2]]);
+       var len=Math.hypot(B[0]-A[0],B[2]-A[2]),nb=Math.floor(len/6.4),dx=(B[0]-A[0])/len,dz=(B[2]-A[2])/len; // the arches: shutters and store rooms under the tracks
+       for(var b=0;b<nb;b++){var c0=len*(b+0.5)/nb,qx=A[0]-dz*0.06,qz=A[2]+dx*0.06;
+        q(bay,[qx+dx*(c0-2.4),0.3,qz+dz*(c0-2.4)],[qx+dx*(c0+2.4),0.3,qz+dz*(c0+2.4)],[qx+dx*(c0+2.4),3.7,qz+dz*(c0+2.4)],[qx+dx*(c0-2.4),3.7,qz+dz*(c0-2.4)]);}}});
+     [from,to].forEach(function(e,ei){var A=[e[0],0,railZ(R.N,e[0])],B=[e[1],0,railZ(R.S,e[1])];if(ei){var t=A;A=B;B=t;}
+      q(wall,A,B,[B[0],5,B[2]],[A[0],5,A[2]]);});}
+    from=[g[0][1],g[1][1]];});});
+  [[bed,0xd3dae2],[wall,0xb4b6b6],[bay,0x7b848c]].forEach(function(o){var g=new THREE.BufferGeometry();
+   g.setAttribute('position',new THREE.Float32BufferAttribute(o[0],3));g.computeVertexNormals();
+   var me=new THREE.Mesh(g,new THREE.MeshLambertMaterial({color:o[1],transparent:true,opacity:1,depthWrite:true,side:THREE.DoubleSide}));
+   me.renderOrder=7;me.name='railway';scene.add(me);SURFACE_HIDE.push(me);});
+ })();
+ // the ends of two platforms, east of the big roof
+ [[44,-1094],[46,-1077]].forEach(function(p){
+  lmBox(44,1.1,7,p[0],7.15,p[1],0x8b949e,0.95);lmBox(46,0.6,7.6,p[0],11.6,p[1],0xdfe7ef,0.95);
+  for(var i=-2;i<=2;i++)lmBox(0.5,3.7,0.5,p[0]+i*9.8,9.5,p[1]-i*1.8,0x5a6672,0.95);});
  var tg=new THREE.BufferGeometry();
  tg.setAttribute('position',new THREE.Float32BufferAttribute(trackPos,3));
- var tracks=new THREE.LineSegments(tg,new THREE.LineBasicMaterial(
-  {color:0xd4dde6,transparent:true,opacity:0.7,depthWrite:false}));
- tracks.renderOrder=4;scene.add(tracks);
+ var tracks=new THREE.LineSegments(tg,new THREE.LineBasicMaterial({color:0x6d7680,transparent:true,opacity:0.8,depthWrite:false}));
+ tracks.renderOrder=8;scene.add(tracks);SURFACE_HIDE.push(tracks);
  // trains: silver bodies, window band, green stripe (JR Hokkaido colours)
- function train(x,z,len){
+ function train(x,z,len,ry){
   var g=new THREE.Group();
   var body=new THREE.Mesh(new THREE.BoxGeometry(len,4.6,4.4),
    new THREE.MeshLambertMaterial({color:0xc9d2da,transparent:true,opacity:0.98,depthWrite:false}));
@@ -4654,8 +4686,8 @@ STN.frame=function(day,hour){
   var roof=new THREE.Mesh(new THREE.BoxGeometry(len,0.7,4.0),
    new THREE.MeshLambertMaterial({color:0xe6edf4,transparent:true,opacity:0.98,depthWrite:false}));
   roof.position.y=13;roof.renderOrder=8;g.add(roof);
-  g.position.set(x,0,z);scene.add(g);}
- train(-200,-1055,190);train(60,-1073,150);train(-120,-1091,220);
+  g.position.set(x,-0.9,z);g.rotation.y=ry||0;scene.add(g);}
+ train(330,-1097,120,-0.004);train(560,-1091,90,-0.012);train(-466,-948.5,96,0.28);
  // --- Odori Station: entrances + TV Tower at the east end of the park ---
  // (a 54x18m tan block at 100,-82 was removed: it stood on the
  // street north of Mitsukoshi and was not a real building)
@@ -8836,16 +8868,24 @@ STN.frame=function(day,hour){
    var side=yodoTex(6,[
     [40,20,420,70,'#c0272d','ヨドバシ'],[560,20,420,70,'#2456a8',''],
     [80,120,360,110,'#e8e4da','','#333333'],[560,120,360,110,'#1e7a4c','']]);
-   // Footprint from PLATEAU (whole block, 100x64m, centre -354,-1034).
-   // The old box sat 16m too far west and stood on the street.
-   var yc=P(-255,-72);
-   faceBox(98,30,62,yc[0],15,yc[1],side,side,north,north,0x6a727a);
-   // steel columns standing proud of the north face
-   for(var lx=-296;lx<=-214;lx+=13.67){
-    var cp=P(lx,-103.7);lmBox(1.1,30,1.1,cp[0],15,cp[1],0xc9d2da,0.97);}
-   [8,16,24,29.6].forEach(function(by){
-    var bp=P(-255,-103.7);lmBox(98,1.1,1.1,bp[0],by,bp[1],0xc9d2da,0.97);});
-   lmBox(92,0.8,56,yc[0],30.4,yc[1],0xdfe7ef,0.7);         // snow on roof
+   // The survey's outline: the south side runs slantwise along the railway. A 98 x 62 m box stood here until
+   // 2026-12-27 and its corner hung over the tracks.
+   var O=[[-305,-1075.5],[-299,-1041.5],[-396.5,-985.5],[-410,-1060],[-357.5,-1069]],pos={n:[],s:[]},uv={n:[],s:[]};
+   O.forEach(function(p,i){var q=O[(i+1)%O.length],dx=q[0]-p[0],dz=q[1]-p[1],L=Math.hypot(dx,dz),nx=-dz/L,nz=dx/L; // outward (clockwise from above is this order's winding)
+    var cx=(p[0]+q[0])/2+353,cz=(p[1]+q[1])/2+1033;if(nx*cx+nz*cz<0){nx=-nx;nz=-nz;}
+    var A=p,B=q;if((q[0]-p[0])*nz-(q[1]-p[1])*nx<0){A=q;B=p;} // A is on the left, seen from the street
+    var k=(i===1||L>50&&i!==2)?'n':'s',u0=i===4?0.5:0,u1=i===3?0.5:1;
+    [[A,0,u0],[B,0,u1],[B,30,u1],[A,0,u0],[B,30,u1],[A,30,u0]].forEach(function(v){pos[k].push(v[0][0],v[1],v[0][1]);uv[k].push(v[2],v[1]/30);});
+    var n=Math.max(2,Math.round(L/13.7)),ry=Math.atan2(-(q[1]-p[1]),q[0]-p[0]); // the steel frame standing proud of the wall
+    for(var j=0;j<=n;j++)batchAdd('box',bMat(0xc9d2da,solidOp(0.97),true),7,null,p[0]+dx*j/n+nx*0.4,15,p[1]+dz*j/n+nz*0.4,1,30,1,0,ry,0);
+    [8,16,24,29.6].forEach(function(y){batchAdd('box',bMat(0xc9d2da,solidOp(0.97),true),7,null,(p[0]+q[0])/2+nx*0.35,y,(p[1]+q[1])/2+nz*0.35,L,1,0.9,0,ry,0);});});
+   [['n',north],['s',side]].forEach(function(w){var g=new THREE.BufferGeometry();
+    g.setAttribute('position',new THREE.Float32BufferAttribute(pos[w[0]],3));g.setAttribute('uv',new THREE.Float32BufferAttribute(uv[w[0]],2));g.computeVertexNormals();
+    var m=new THREE.Mesh(g,wallMat(new THREE.MeshBasicMaterial({map:w[1],color:0xe8edf2,transparent:true,opacity:1,depthWrite:true})));m.renderOrder=7;scene.add(m);});
+   [[0.998,30,0x6a727a,30],[0.95,30.5,0xdfe7ef,0.6]].forEach(function(r){var sh=new THREE.Shape(); // roof, and the snow inside its edge
+    O.forEach(function(p,i){sh[i?'lineTo':'moveTo']((p[0]+353)*r[0],-(p[1]+1033)*r[0]);});
+    var g=new THREE.ExtrudeGeometry(sh,{depth:r[3],bevelEnabled:false});g.rotateX(-Math.PI/2);
+    var m=new THREE.Mesh(g,new THREE.MeshLambertMaterial({color:r[2]}));m.position.set(-353,r[1]-r[3],-1033);m.renderOrder=7;scene.add(m);});
    // red name board on the roof, inside the facade span
    var boardTex=canvasTex(1024,192,function(g){
     g.fillStyle='#174a30';g.fillRect(0,0,1024,192);

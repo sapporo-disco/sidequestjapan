@@ -5,7 +5,7 @@
 // Used by tools/check_overlap.js. Written 2026-12-11 (Claude).
 //   const {load}=require('./scene_headless'); const r=await load('ja');
 //   r.scene, r.THREE, r.F (inHotelPerm, inHandGround, inSusuFoot, roadClearance,
-//   DESTS, FACILITY_LABELS, HOTEL_PERM, LANDMARK_HOTEL, ui()), r.uZones
+//   DESTS, FACILITY_LABELS, HOTEL_PERM, LANDMARK_HOTEL, ui()), r.stationCut(x,z)
 const fs=require('fs'),path=require('path'),vm=require('vm');
 const ROOT=path.join(__dirname,'..');
 function canvasStub(){
@@ -91,12 +91,13 @@ function load(lang,opts){
    const t=timers.splice(0);t.forEach(f=>{try{f()}catch(e){}});
    if(opts.drive&&round>=3)continue; // keep the animate loop alive for step()
    const r=rafs.splice(0);if(round<3)r.forEach(f=>{try{f(performance.now())}catch(e){}});}
-  const uz=src.match(/uZones:\{value:\[([\s\S]*?)\]\.map/);
-  const uZones=JSON.parse('['+uz[1].replace(/\s/g,'')+']');
+  // where the page's shader leaves the survey's station out (STN_CUT): the baked station stands there
+  const stationCut=(x,z)=>{const p=x-110.5,q=z-380.5,a=.98312*p-.18296*q,s=.18296*p+.98312*q;return a>-109&&a<250&&s<(a>120?-1356:-1329)&&s>(a>140?-1421:-1413);};
+  if(!/stq\.x>-109\.0&&stq\.x<250\.0&&stq\.y<\(stq\.x>120\.0\?-1356\.0:-1329\.0\)&&stq\.y>\(stq\.x>140\.0\?-1421\.0:-1413\.0\)/.test(src))throw new Error('STN_CUT in underground.js changed: update stationCut here');
   ctx.__SCENE.updateMatrixWorld(true);
   // opts.drive: step(dt) advances the page clock by dt seconds and runs
   // one animation frame, so a check can watch the real tour camera
   const step=dt=>{ctx.__now+=dt*1000;const r=rafs.splice(0);r.forEach(f=>f(ctx.__now));};
-  return{scene:ctx.__SCENE,THREE:T,F:ctx.__F,uZones,ctx,step};})();}
+  return{scene:ctx.__SCENE,THREE:T,F:ctx.__F,stationCut,ctx,step};})();}
 module.exports={load};
 if(require.main===module)load('ja').then(r=>{let n=0;r.scene.traverse(()=>n++);console.log('objects',n);});

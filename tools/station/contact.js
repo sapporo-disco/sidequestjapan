@@ -7,11 +7,11 @@ const C=Math.cos(.184),S=Math.sin(.184);
 // street grid metres (see build.py): a = east of Ekimae-dori, s = south of the Susukino crossing
 const A0=-330,A1=406.4,S0=-1560,S1=-968,N=1472,M=1184,PX=(A1-A0)/N; // 0.5003 m a pixel
 (async()=>{
- const {scene,THREE,uZones}=await load('ja',{stacks:true,search:'?wi=20261226'}); // station trees up, no Christmas market
+ const {scene,THREE,stationCut}=await load('ja',{stacks:true,search:'?wi=20261226'}); // station trees up, no Christmas market
  const v=[0,1,2].map(()=>new THREE.Vector3()),im=new THREE.Matrix4(),mw=new THREE.Matrix4();
  const g=new Float32Array(N*M),st=new Float32Array(N*M),by={};
  const L=(x,z)=>{const u=x-110.5,w=z-380.5;return[C*u-S*w,S*u+C*w];};
- const cut=(x,y,z)=>uZones.some(q=>y<q[3]+2&&Math.hypot(x-q[0],z-q[1])<q[2]);
+ const cut=(x,y,z)=>stationCut(x,z);
  function seg(p,q,h,out){const n=Math.max(1,Math.ceil(Math.hypot(q[0]-p[0],q[1]-p[1])/PX*2));
   for(let i=0;i<=n;i++){const a=p[0]+(q[0]-p[0])*i/n,s=p[1]+(q[1]-p[1])*i/n,x=Math.floor((a-A0)/PX),y=Math.floor((s-S0)/PX);
    if(x>=0&&x<N&&y>=0&&y<M){const k=y*N+x;if(h>out[k])out[k]=h;}}}
@@ -26,7 +26,7 @@ const A0=-330,A1=406.4,S0=-1560,S1=-968,N=1472,M=1184,PX=(A1-A0)/N; // 0.5003 m 
   const mt=[].concat(o.material)[0];if(mt&&mt.userData&&mt.userData.surface)return; // exit dots: a map sign, not a thing
   if(mt&&mt.opacity!==undefined&&mt.opacity<0.3&&!mt.isShaderMaterial)return;
   const S_=(o.userData.st||'');station=/sapporoStation/.test(S_);if(/makeDestPin|destPin|startMarker|startBeam/i.test(S_))return;
-  const P=o.geometry.attributes.position,I=o.geometry.index,n=I?I.count:P.count,K=o.isInstancedMesh?o.count:1,isB=!!(mt&&mt.uniforms&&mt.uniforms.uZones);
+  const P=o.geometry.attributes.position,I=o.geometry.index,n=I?I.count:P.count,K=o.isInstancedMesh?o.count:1,isB=!!(mt&&mt.uniforms&&mt.uniforms.uHotel);
   let c=0;for(let k=0;k<K;k++){mw.copy(o.matrixWorld);if(o.isInstancedMesh){o.getMatrixAt(k,im);mw.multiply(im);}
    for(let i=0;i+2<n;i+=3){for(let j=0;j<3;j++)v[j].fromBufferAttribute(P,I?I.getX(i+j):i+j).applyMatrix4(mw);
     const q=L(v[0].x,v[0].z);if(q[0]<A0-60||q[0]>A1+60||q[1]<S0-60||q[1]>S1+60)continue;c+=tri(v,isB,station?st:g);}}
