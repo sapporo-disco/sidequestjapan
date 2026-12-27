@@ -1390,7 +1390,6 @@ var HOTEL_PERM=[
  ['nets',121,747,15,28,34,'balc','#e3d5c0','#b07a4a','NETS','#ffffff','#b03a3a',0],
  ['androoms',535,651,26,14,46,'dark','#3d4249','#a67c52','androoms','#22262c','#e8dcc8',5],
  ['ibis',257,970,49,41,54,'grid','#eef0ee','#7ab648','ibis styles','#7ab648','#ffffff',8],
- ['oriental',141.5,985,13.6,23.6,34,'grid','#dcdad2','#1f6fb2','オリエンタル','#1f6fb2','#ffffff',5],
  ['classe',370,922,36,10,34,'grid','#9a9da0','#c8a87a','CLASSE STAY','#eceae6','#555555',5],
  ['livemax',287,1021,21,19,32,'glass','#a8bcc8','#2456a6','LIVEMAX','#2456a6','#ffffff',6],
  ['vistaNakajima',67.2,1177.3,10,22,44,'grid','#f0efec','#3a3f45','HOTEL VISTA','#ffffff','#333333',5],
@@ -1459,7 +1458,7 @@ var LANDMARK_HOTEL={stream:{h:79,w:66,d:54},parkHotel:{h:42,w:84,d:96},
  intercontinental:{h:60,w:72,d:44},holidayExpress:{h:44,w:18,d:35,real:1},pearl:{h:31.2,w:30,d:11,real:1},grand:{h:58.4,w:34,d:44,real:1},
  monterey:{h:94,w:58,d:52},newotani:{h:46,w:50,d:70},fairfield:{h:46,w:56,d:44},tokurei:{h:50,w:90,d:43},nikko:{h:173,w:60,d:50,real:1},cross:{h:66,w:35,d:22},resol:{h:46,w:46,d:34},mercure:{h:64.7,w:37,d:40,real:1},granbell:{h:58.85,w:29,d:19,real:1},gracery:{h:69.8,w:43,d:39.1,real:1},mitsui:{h:46,w:28,d:36},mitsuiWest:{h:44,w:28,d:36},keio:{h:85,w:64,d:48},forza:{h:62,w:34,d:34},ana:{h:88.5,w:14,d:62},
  richEkimae:{h:43.1,w:29,d:20,real:1},gate:{h:72,w:52,d:44},tokyuStaySapporo:{h:48,w:36,d:34},royalCanvas:{h:40,w:44,d:36},richmond:{h:40,w:42,d:34},tokyuStayOdori:{h:46,w:38,d:34},gardenpalace:{h:49.5,w:49,d:44,real:1},sotetsu:{h:46,w:24,d:20,real:1},anaHoliday:{h:34.3,w:20,d:40,real:1},super:{h:52,w:24,d:30},vessel:{h:48,w:34,d:22,real:1},polestar:{h:27.6,w:52,d:45},prince:{h:107,w:50,d:50},solaria:{h:50,w:44,d:36},
- dormy:{h:30,w:42,d:34},lagent:{h:48,w:44,d:36},viainn:{h:48,w:15,d:45,real:1},knot:{h:45,w:26,d:34},vista:{h:43.6,w:8,d:17},mystaysPremier:{h:85,w:17,d:50},sangran:{h:34,w:24,d:70,real:1},northcity:{h:29.4,w:40,d:60,real:1},apa:{h:34,w:46,d:36},daiwa:{h:44,w:44,d:36},comfort:{h:42,w:40,d:34},routeinn:{h:48,w:46,d:38},quintessa:{h:47,w:40,d:34},jasmac:{h:38,w:56,d:44},jalcity:{h:44,w:42,d:36},excel:{h:82,w:48,d:40},courtyard:{h:44,w:30,d:54,real:1},sosei:{h:20,w:29,d:104},hyattCentric:{h:111,w:58,d:42}};
+ dormy:{h:30,w:42,d:34},lagent:{h:48,w:44,d:36},viainn:{h:48,w:15,d:45,real:1},oriental:{h:38.6,w:18,d:42,real:1},knot:{h:45,w:26,d:34},vista:{h:43.6,w:8,d:17},mystaysPremier:{h:85,w:17,d:50},sangran:{h:34,w:24,d:70,real:1},northcity:{h:29.4,w:40,d:60,real:1},apa:{h:34,w:46,d:36},daiwa:{h:44,w:44,d:36},comfort:{h:42,w:40,d:34},routeinn:{h:48,w:46,d:38},quintessa:{h:47,w:40,d:34},jasmac:{h:38,w:56,d:44},jalcity:{h:44,w:42,d:36},excel:{h:82,w:48,d:40},courtyard:{h:44,w:30,d:54,real:1},sosei:{h:20,w:29,d:104},hyattCentric:{h:111,w:58,d:42}};
 HOTEL_PERM.forEach(function(p){LANDMARK_HOTEL[p[0]]={h:p[5],w:p[3],d:p[4],pod:p[12]||0};});
 // Hand-drawn ground landmarks that replace generic city/PLATEAU bodies:
 // [cx,cz,w,d] on the street grid, sized from dist/sky/city2.json
@@ -4071,9 +4070,7 @@ function loveFacade(id,f){
  var edges=outlineEdges(f,5);
  if(!edges.length)edges=[{mx:f.cx,mz:f.cz+f.d/2,len:f.w,ry:-f.rot,nx:0,nz:1,h:f.h}];
  var front=edges.reduce(function(a,e){return e.mz>a.mz?e:a;},edges[0]);
- // loveRimaLuxe sits inside the oriental hotel block; wall planes
- // there would be buried in that box, so it keeps only the roof sign.
- if(id!=='loveRimaLuxe')edges.forEach(function(e){
+ edges.forEach(function(e){
   texPlane(loveFacadeTex(st,e.len,e.h,e===front),e.len,e.h,
    e.mx+e.nx*0.18,e.h/2,e.mz+e.nz*0.18,e.ry);});
  var sw=st.signW||Math.max(9,Math.min(front.len,32));
@@ -7678,6 +7675,8 @@ STN.frame=function(day,hour){
  // Hotel Sapporo Garden Palace (Kita 1 Nishi 6, north side of the block): low part and the slab along Kita 1.5-jo
  hotelPoly([[-365.8,-389.8],[-364.8,-386.3],[-362.3,-386.8],[-354.8,-345.3],[-407.8,-336.3],[-415.8,-378.8],[-413.8,-380.8]],24.6,'grid','#c9b797','#5a4632');
  hotelPoly([[-365.8,-389.8],[-362.8,-375.3],[-410.3,-366.8],[-411.8,-367.8],[-413.8,-380.8]],49.5,'grid','#c9b797','#5a4632',L3('札幌ガーデンパレス','SAPPORO GARDEN PALACE'),'#5a4632','#ffffff',24.6);
+ // Minami 8 Nishi 4: turned 35 degrees off the street grid, as the survey has it (a square box stood here, set to the grid)
+ hotelPoly([[141.4,972.3],[155,971.4],[160.5,973.7],[154.9,986.3],[149.7,984],[139.1,1007.6],[131.1,1007.1],[127,1004.9]],38.6,'grid','#dcdad2','#1f6fb2','オリエンタル','#1f6fb2','#ffffff',0,12);
  // Courtyard by Marriott (Minami 10 Nishi 1, 13F): a white slab with square windows over glass (Street View 2024-08)
  hotelPoly([[419.8,1134.8],[446.3,1143.8],[441.3,1158.3],[430.8,1156.3],[417.3,1193.3],[400.8,1187.3]],9,'glass','#8a6a4a','#8a6a4a');
  hotelPoly([[419.8,1134.8],[446.3,1143.8],[441.3,1158.3],[430.8,1156.3],[417.3,1193.3],[400.8,1187.3]],44,'grid','#f0ece4','#8a6a4a','COURTYARD by Marriott','#3a3128','#ffffff',9);
