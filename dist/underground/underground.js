@@ -6919,8 +6919,9 @@ STN.frame=function(day,hour){
  (function fourPla(){
   // From photos: blue glass tower with white vertical fins, a
   // black glass podium with a warm light band, small 4PLA letters.
-  var cx=3,cz=39;
-  function P(lx,lz){return gridP(cx,cz,lx,lz);}
+  // Its own lot: the old 4-chome Plaza's (survey, and OSM's outline of 4PLA). Boxes stood 8 m too far west and
+  // swallowed half of the 32 m house next door until 2026-12-27.
+  var O=[[-2.8,21.8],[17.6,18.2],[23.9,22],[32.3,62.4],[-2.1,68.9],[-8.4,50],[2.6,47.9]];
   var podTex=canvasTex(1024,320,function(g){
    g.fillStyle='#161c22';g.fillRect(0,0,1024,320);
    for(var c=0;c<12;c++){
@@ -6928,7 +6929,7 @@ STN.frame=function(day,hour){
     g.fillRect(c*86+10,90,66,210);}
    g.fillStyle='#e8b45a';g.fillRect(0,64,1024,14);       // warm light band
    g.fillStyle='rgba(255,240,210,0.95)';g.fillRect(0,40,1024,10);});
-  var pq=P(-0.5,1);faceBox(51,14,42,pq[0],7,pq[1],podTex,podTex,podTex,podTex,0x39434e);
+  podTex.tileW=51;hotelPoly(O,14,podTex);
   var offTex=canvasTex(1024,768,function(g){
    var gr=g.createLinearGradient(0,0,0,768);
    gr.addColorStop(0,'#8fb8cc');gr.addColorStop(1,'#4a7a9c');
@@ -6939,17 +6940,14 @@ STN.frame=function(day,hour){
    g.fillStyle='#f4f6f8';                                // white fins
    for(var f=0;f<=14;f++)g.fillRect(f*74-7,0,14,768);
    g.fillStyle='rgba(255,255,255,0.85)';g.fillRect(0,0,1024,16);});
-  faceBox(46,34,38,cx,31,cz,offTex,offTex,offTex,offTex,0x6a8a9c);
-  lmBox(48,1.4,40,cx,48.7,cz,0xdfe7ef,0.9);
+  offTex.tileW=46;hotelPoly(O.map(function(p){return[11+(p[0]-11)*0.94,44+(p[1]-44)*0.94];}),48,offTex,0,0,0,0,0,13.9);
   // small white 4PLA letters at the podium corner, east and north
   var signTex=canvasTex(512,160,function(g){
    g.fillStyle='#161c22';g.fillRect(0,0,512,160);
    g.fillStyle='#ffffff';g.textAlign='center';
    g.font='300 104px sans-serif';g.fillText('4PLA',256,118);});
-  var se=P(25.4,-10);
-  texPlane(signTex,16,5,se[0],6,se[1],Math.PI/2+0.184);
-  var sn=P(10,-20.4);
-  texPlane(signTex,16,5,sn[0],6,sn[1],Math.PI+0.184);
+  texPlane(signTex,16,5,26.6,6,32,Math.PI/2+0.184);
+  texPlane(signTex,16,5,7.3,6,19.5,Math.PI+0.184);
  })();
  // --- Sapporo Daibiru site (Minami 2 Nishi 4): PIVOT closed
  // 2023-05 and was demolished; the 19-storey, 98.3m replacement
@@ -7640,14 +7638,14 @@ STN.frame=function(day,hour){
    var a=Q(q[0],q[1]);signPlane('MYSTAYS PREMIER',q[3],4.5,a[0],79,a[1],q[2],'#333333','#ffffff');});})();
  // A hotel whose building is no rectangle: the survey outline with the hotel's own walls and its name on every long side.
  function hotelPoly(pts,h,kind,base,accent,sign,signBg,signFg,y0,smin){
-  y0=y0||0;var tex=hotelTex(kind,base,accent),cx=0,cz=0;tex.wrapS=THREE.RepeatWrapping;
+  y0=y0||0;var tex=kind.isTexture?kind:hotelTex(kind,base,accent),cx=0,cz=0;tex.wrapS=THREE.RepeatWrapping;
   pts.forEach(function(p){cx+=p[0]/pts.length;cz+=p[1]/pts.length;});
   var sh=new THREE.Shape();pts.forEach(function(p,i){sh[i?'lineTo':'moveTo'](p[0]-cx,cz-p[1]);});
   function V(a,i){return[a[i*3],a[i*3+1],a[i*3+2]];}
-  var top=Math.min(1,Math.max(0.2,(h-y0)/44)); // low parts show fewer floors, not squashed ones
+  var top=tex.tileW?1:Math.min(1,Math.max(0.2,(h-y0)/44)); // low parts show fewer floors, not squashed ones
   var g=new THREE.ExtrudeGeometry(sh,{depth:h-y0,bevelEnabled:false,UVGenerator:{
    generateTopUV:function(){return[new THREE.Vector2(0,0),new THREE.Vector2(0,0),new THREE.Vector2(0,0)];},
-   generateSideWallUV:function(ge,v,a,b){var P=V(v,a),Q=V(v,b),n=Math.max(0.25,Math.round(Math.hypot(P[0]-Q[0],P[1]-Q[1])/24*4)/4);
+   generateSideWallUV:function(ge,v,a,b){var P=V(v,a),Q=V(v,b),n=Math.max(0.25,Math.round(Math.hypot(P[0]-Q[0],P[1]-Q[1])/(tex.tileW||24)*4)/4);
     return[new THREE.Vector2(0,0),new THREE.Vector2(n,0),new THREE.Vector2(n,top),new THREE.Vector2(0,top)];}}});
   g.rotateX(-Math.PI/2);
   var m=new THREE.Mesh(g,[new THREE.MeshLambertMaterial({color:0xa9b6bf}),wallMat(new THREE.MeshBasicMaterial({map:tex}))]);
@@ -9064,7 +9062,13 @@ STN.frame=function(day,hour){
  // 1-2F). on-chan terrace at the HTB entrance: yellow sphere monument.
  (function soseiSquare(){
   // Survey outlines (2026-12-27; the old tower was 62 m wide and the front 30 m short): tower 32x68 m, theatre and
-  // library 61x98 m right down to Kita-1-jo, the fly tower on it. The garden terrace between them is the survey's own.
+  // library 61x98 m right down to Kita-1-jo, the fly tower on it. The low parts round the
+  // tower and the front hall (survey outlines, 36 / 46 / 28 m) are glass like the rest: the survey's own had flat windows.
+  var lowTex=facadeTex(24,44,'#93a9b6','rgba(34,54,72,0.94)',8,12,0.5);
+  hotelPoly([[229.2,-498.9],[232.8,-499.5],[234,-492.3],[230.3,-491.3]],15.4,lowTex);
+  hotelPoly([[230.5,-491.9],[266.3,-498],[278.3,-428.1],[242.5,-421.9]],36,lowTex);
+  hotelPoly([[232.2,-499.7],[263.1,-505.7],[264.5,-498.2],[233.5,-492.6]],46.1,lowTex);
+  hotelPoly([[263.6,-408.4],[285.1,-412.4],[280,-442.9],[276.2,-442.2],[278.8,-428.1],[260.5,-424.7]],28,lowTex);
   var cx=290,cz=-450,tp=gridP(cx,cz,-32,-18.3),tx0=tp[0],tz0=tp[1],lp=gridP(cx,cz,19.5,-13),up=gridP(cx,cz,17.2,-22);
   var towerTex=facadeTex(48,124,'#aebfc9','rgba(34,54,72,0.94)',12,27,0.5);
   texBox(32,124,68,tx0,62,tz0,towerTex,0x39434e);
@@ -9084,13 +9088,13 @@ STN.frame=function(day,hour){
   signPlane(L3('札幌市図書・情報館 / SCARTS','LIBRARY / SCARTS'),
    38,6.5,ssH[0],12,ssH[1],0.184,'#ffffff','#24303c');
   // entrance canopy + on-chan terrace yellow sphere (generic form)
-  var ca=gridP(lp[0],lp[1],0,51),gl=gridP(tx0,tz0,0,34.8),bl=gridP(cx,cz,-41,27);
+  var ca=gridP(lp[0],lp[1],0,51),gl=gridP(tx0,tz0,0,34.8),bl=[246.2,-417.8];
   lmBox(58,1.2,4,ca[0],7.5,ca[1],0x2e3944,0.97);
   lmBox(26,6.4,1.4,gl[0],3.2,gl[1],0xffd9a0,0.85);
-  var ball=new THREE.Mesh(new THREE.SphereGeometry(3.2,18,14),
+  var ball=new THREE.Mesh(new THREE.SphereGeometry(2.4,18,14),
    new THREE.MeshLambertMaterial({color:0xffd23c}));
-  ball.position.set(bl[0],3.4,bl[1]);scene.add(ball);
-  lmBox(7,0.8,7,bl[0],0.4,bl[1],0x8a949e,0.95);
+  ball.position.set(bl[0],2.9,bl[1]);scene.add(ball);
+  lmBox(5,0.8,5,bl[0],0.4,bl[1],0x8a949e,0.95);
  })();
  // --- Susukino detail: neon sign rows along the crossing streets,
  // tram stop platform, taxi stand. Generic boards only, no invented
