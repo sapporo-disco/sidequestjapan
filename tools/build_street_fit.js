@@ -30,10 +30,15 @@ const PL=GD.readPlateau(),BOX=[-1149,-1199,1149,1099],cut=[],inCut=new Set();{co
 //   Google satellite photo (looked at 2026-12-26) and on OpenStreetMap (edited 2026-06). Naebo-eki Renraku-dori (1175, open since 2023-03-16)
 //   runs through where they stood. Still standing there: Hokkaido Gas building 6 (947,-1148) and the low shed beside it (972,-1118).
 //   New there: a two-storey site building, added to fill_buildings.json (now:1).
+// - Odori Higashi 1, beside the bus terminal: a car park with chargers on the Google satellite photo (c 2026, looked at 2026-12-27).
+// - Kita 5 Nishi 5: the Century Royal Hotel, being pulled down under sheets in Street View of 2025-08; the page draws the lot.
+// - Kita 4 Nishi 3: the whole block (1.7 ha) is one building site since 2025-03 (sapporo.jp n4w3); the page draws the site.
+// - Odori Nishi 4 south: the whole block is fenced and dug up in Street View of 2025-08; the page draws the site.
+//   NB the Google satellite photo still shows these three standing: it is older than Street View, whatever its copyright year.
 // - Kita 1 Nishi 12: Sapporo Geibunkan (pulled down by the city, sapporo.jp kita1nishi12), an excavated lot on the satellite photo.
 // - Kita 6 Higashi 2: the wholesale centre; the new buildings are going up on the satellite photo, OSM has the hotel tower.
 const GONE=[[1016,-1204,1131,-1090],[888,-1172,929,-1095],[972.6,-1150,1014,-1090],[966,-1182,984,-1147],[932,-1110,952,-1092],
- [-1165,-262,-1060,-141],[398,-1219,506,-1165]];
+ [-1165,-262,-1060,-141],[398,-1219,506,-1165],[505,-327,540,-306],[-338,-890,-255,-836],[-105,-870,12,-748],[-105,-114,14,-49]];
 {const seen=new Set();PL.roofs.forEach((_,k)=>{if(seen.has(k))return;const b=[1e9,1e9,-1e9,-1e9];PL.roofs[k].tris.forEach(t=>{for(let v=0;v<6;v+=2){b[0]=Math.min(b[0],t[v]);b[1]=Math.min(b[1],t[v+1]);b[2]=Math.max(b[2],t[v]);b[3]=Math.max(b[3],t[v+1]);}});
  const x=(b[0]+b[2])/2,z=(b[1]+b[3])/2;if(GONE.some(g=>x>g[0]&&x<g[2]&&z>g[1]&&z<g[3]))inCut.add(k);});cut.push(...GONE);}
 const ROOFS=PL.roofs.filter((_,k)=>!inCut.has(k));console.log('survey houses cut in half at the edge of the data',cut.length);

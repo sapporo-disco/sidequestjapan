@@ -908,7 +908,7 @@ var FACILITY_LABELS=[ // [x,y,z,text] shown only when zoomed in; real positions
  [167,10,392,'薄野交番'],[346,10,-255,'大通交番'],[-173,10,-863,'札幌駅前交番'],[-307,10,343,'南三条交番'],
  [46,24,1411,'豊平館'],[606,16,165,'二条市場'],[24,34,1628,'Kitara'],[36,22,1520,'札幌市天文台'],[196,16,1433,'菖蒲池'],
  [293,40,115,'ベガスベガス'],[36,38,160,'ベガスベガス狸小路店'],[244,44,-885,'ベガスベガス札幌店'],
- [32,60,-859,'ひまわりタワー'],[95,52,-845,'東急百貨店'],[240,56,-600,'ニューオータニイン札幌'],
+ [32,60,-859,'ひまわりタワー'],[64,52,-822,'東急百貨店'],[240,56,-600,'ニューオータニイン札幌'],
  [-136,110,-545,'赤れんがテラス'],[-165,110,-666,'日本生命札幌ビル'],[-149,16,-604,'北3条広場'],[-309,38,-925,'紀伊國屋書店'],[-297,18,-854,'旧住友生命札幌ビル跡地'],
  [-306,80,-784,'アスティ45'],[-78,58,-372,'札幌グランドホテル'],[-185,36,-350,'中央警察署'],
  [-75,24,-65,'道銀ビル跡地（再開発中）'],[165,42,530,'ラウンドワンすすきの'],[254,48,311,'かに将軍 札幌本店'],[561,56,197,'フェアフィールド・バイ・マリオット札幌'],[254,124,-438,'さっぽろ創世スクエア・hitaru'],[288,30,-363,'カナモトホール'],[428,70,1232,'インターコンチネンタル札幌'],[244,38,-812,'共済ホール'],[290,104,-603,'ホテルモントレエーデルホフ札幌'],[194,88,-337,'札幌市役所'],[488,36,-282,'中央バス札幌ターミナル'],[855,50,-693,'サッポロファクトリー'],
@@ -957,7 +957,7 @@ var DESTS=[
  {id:'kokoOdori',area:'odori',node:'odoriW',pos:[-289,97],addr:'南1条西6丁目8-1',exJa:'大通駅1番出口',exZh:'大通站1號出口',wJa:'徒歩約4分',wZh:'步行約4分鐘'},
  {id:'tokyuStaySapporo',area:'odori',via:'aurora',node:'aurora1',pos:[411,-25],addr:'南1条西1-13-4',exJa:'大通駅34番出口',exZh:'大通站34號出口',wJa:'徒歩約1分',wZh:'步行約1分鐘'},
  {id:'royalCanvas',area:'odori',via:'aurora',node:'aurora1',pos:[314,-148],addr:'大通西1-12',exJa:'オーロラタウン東端・大通駅23番出口',exZh:'極光城（Aurora Town）東端・大通站23號出口',wJa:'徒歩約1分',wZh:'步行約1分鐘'},
- {id:'wbfChuo',area:'odori',via:'aurora',node:'aurora1',pos:[364,48],addr:'南2条西1丁目2-2',exJa:'オーロラタウン東端・大通駅35番出口',exZh:'極光城（Aurora Town）東端・大通站35號出口',wJa:'徒歩約2分',wZh:'步行約2分鐘'},
+ {id:'wbfChuo',area:'odori',via:'aurora',node:'aurora1',pos:[368.4,47.3],addr:'南2条西1丁目2-2',exJa:'オーロラタウン東端・大通駅35番出口',exZh:'極光城（Aurora Town）東端・大通站35號出口',wJa:'徒歩約2分',wZh:'步行約2分鐘'},
  {id:'hashimoto',area:'odori',via:'aurora',node:'aurora1',pos:[568,-22],addr:'南2条東2丁目4',exJa:'オーロラタウン34番出口',exZh:'極光城（Aurora Town） 34號出口',wJa:'徒歩約3分',wZh:'步行約3分鐘'},
  {id:'sosei',area:'odori',via:'aurora',node:'bcSta',pos:[702,-667],entrance:[683,-661],addr:'北2条東3丁目 サッポロファクトリー西館',exJa:'バスセンター前駅8番出口',exZh:'巴士中心前站8號出口',wJa:'徒歩約5分',wZh:'步行約5分鐘'},
  {id:'richmond',area:'odori',via:'pole',node:'tanuki',pos:[17,171],addr:'南2条西4丁目4-1',exJa:'ポールタウン狸小路4丁目出口',exZh:'北極城（Pole Town）狸小路4丁目出口',wJa:'徒歩約1分',wZh:'步行約1分鐘'},
@@ -965,12 +965,12 @@ var DESTS=[
  {id:'lagent',area:'odori',via:'pole',node:'nan2',pos:[-101,122],addr:'南2条西5丁目26-5',exJa:'ポールタウン南2条西4丁目（ピヴォ）出口',exZh:'北極城（Pole Town）南2條西4丁目（PIVOT）出口',wJa:'交差点を右折して直進',wZh:'路口右轉直走'},
  {id:'dormy',area:'odori',via:'pole',node:'tanuki',pos:[-250,220],addr:'南2条西6丁目4-1',exJa:'ポールタウン狸小路4丁目出口',exZh:'北極城（Pole Town）狸小路4丁目出口',wJa:'狸小路を西へ徒歩約6分',wZh:'沿狸小路向西步行約6分鐘'},
  {id:'stream',area:'susukino',node:'susukino',pos:[25,425],addr:'南4条西4丁目1-1',exJa:'すすきの駅5番出口直結（COCONO SUSUKINO）',exZh:'薄野站5號出口直達（COCONO SUSUKINO）',wJa:'館内エレベーターでロビーへ',wZh:'搭館內電梯到大廳'},
- {id:'tokurei',area:'susukino',node:'susukino',pos:[-77,445],addr:'南4条西5-1',exJa:'すすきの駅4番出口',exZh:'薄野站4號出口',wJa:'徒歩約1分',wZh:'步行約1分鐘'},
+ {id:'tokurei',area:'susukino',node:'susukino',pos:[-66,448.4],addr:'南4条西5-1',exJa:'すすきの駅4番出口',exZh:'薄野站4號出口',wJa:'徒歩約1分',wZh:'步行約1分鐘'},
  {id:'apa',area:'susukino',node:'susukino',pos:[347,372],addr:'南4条西2丁目2-5',exJa:'すすきの駅3番出口',exZh:'薄野站3號出口',wJa:'東へ徒歩約3分',wZh:'向東步行約3分鐘'},
  {id:'daiwa',area:'susukino',node:'susukino',pos:[406,347],addr:'南4条西1丁目2-1',exJa:'すすきの駅3番出口',exZh:'薄野站3號出口',wJa:'右方向へ徒歩約4分',wZh:'向右步行約4分鐘'},
  {id:'kokoSusukino',area:'susukino',node:'susukino',pos:[-140,712],addr:'南6条西6丁目2-2',exJa:'すすきの駅4番出口',exZh:'薄野站4號出口',wJa:'徒歩約6分',wZh:'步行約6分鐘'},
- {id:'ana',area:'sapporo',node:'sapporoSta',pos:[270,-731],addr:'北3条西1丁目2-9',exJa:'さっぽろ駅21番出口',exZh:'札幌站（地鐵）21號出口',wJa:'徒歩約1分',wZh:'步行約1分鐘'},
- {id:'pearl',area:'sapporo',node:'k3',pos:[73,-665],addr:'北3条西2丁目1-26',exJa:'地下出口13番',exZh:'地下出口13號',wJa:'徒歩約1分',wZh:'步行約1分鐘'},
+ {id:'ana',area:'sapporo',node:'sapporoSta',pos:[250.3,-745.7],addr:'北3条西1丁目2-9',exJa:'さっぽろ駅21番出口',exZh:'札幌站（地鐵）21號出口',wJa:'徒歩約1分',wZh:'步行約1分鐘'},
+ {id:'pearl',area:'sapporo',node:'k3',pos:[77.4,-670.6],addr:'北3条西2丁目1-26',exJa:'地下出口13番',exZh:'地下出口13號',wJa:'徒歩約1分',wZh:'步行約1分鐘'},
  {id:'rb',area:'sapporo',node:'k3',pos:[74,-644],addr:'北3条西2丁目1-30',exJa:'さっぽろ駅13番出口',exZh:'札幌站（地鐵）13號出口',wJa:'徒歩約2分',wZh:'步行約2分鐘'},
  {id:'regionia',area:'sapporo',node:'k2',pos:[150,-556],addr:'北2条西2丁目9',exJa:'さっぽろ駅3番出口',exZh:'札幌站（地鐵）3號出口',wJa:'徒歩約3分',wZh:'步行約3分鐘'},
  {id:'newotani',area:'sapporo',node:'sapporoSta',pos:[231,-598],addr:'北2条西1丁目1-1',exJa:'さっぽろ駅22番出口',exZh:'札幌站（地鐵）22號出口',wJa:'徒歩約1分',wZh:'步行約1分鐘'},
@@ -981,13 +981,13 @@ var DESTS=[
  {id:'toyokoSouth',area:'sapporo',node:'sapporoSta',pos:[213,-738],addr:'北3条西1丁目1-16',exJa:'さっぽろ駅（東豊線）',exZh:'札幌站（東豐線）',wJa:'徒歩約1分',wZh:'步行約1分鐘'},
  {id:'jrinn',area:'sapporo',node:'jr',pos:[-432,-917],addr:'北5条西6丁目',exJa:'JR札幌駅西改札口',exZh:'JR札幌站西剪票口',wJa:'徒歩約4分',wZh:'步行約4分鐘'},
  {id:'mitsuiWest',area:'sapporo',node:'apia',pos:[-435,-834],addr:'北5条西6丁目2-4',exJa:'さっぽろ駅',exZh:'札幌站（地鐵）',wJa:'徒歩約4分',wZh:'步行約4分鐘'},
- {id:'polestar',area:'sapporo',node:'apia',pos:[-419,-707],addr:'北4条西6丁目2',exJa:'JR札幌駅南口',exZh:'JR札幌站南口',wJa:'徒歩約5分',wZh:'步行約5分鐘'},
+ {id:'polestar',area:'sapporo',node:'apia',pos:[-448.6,-705.5],addr:'北4条西6丁目2',exJa:'JR札幌駅南口',exZh:'JR札幌站南口',wJa:'徒歩約5分',wZh:'步行約5分鐘'},
  {id:'nakatono',area:'odori',node:'odoriW',pos:[-403,34],addr:'南1条西7丁目',exJa:'大通駅1番出口',exZh:'大通站1號出口',wJa:'大通駅より徒歩約3分',wZh:'大通站步行約3分鐘'},
  {id:'abest',area:'odori',via:'pole',node:'tanuki',pos:[-215,212],addr:'南2条西6丁目1-1',exJa:'ポールタウン狸小路4丁目出口',exZh:'北極城（Pole Town）狸小路4丁目出口',wJa:'徒歩約3分',wZh:'步行約3分鐘'},
  {id:'lamplight',area:'odori',via:'pole',node:'tanuki',pos:[-399,250],addr:'南2条西7丁目5-1',exJa:'ポールタウン狸小路4丁目出口',exZh:'北極城（Pole Town）狸小路4丁目出口',wJa:'徒歩約5分',wZh:'步行約5分鐘'},
  {id:'viainn',area:'odori',via:'pole',node:'nan3',pos:[269,200],addr:'南3条西2丁目10-1',exJa:'ポールタウン狸小路3丁目出口',exZh:'北極城（Pole Town）狸小路3丁目出口',wJa:'徒歩約3分',wZh:'步行約3分鐘'},
  {id:'knot',area:'odori',via:'pole',node:'nan3',pos:[109,224],addr:'南3条西3丁目16-2',exJa:'すすきの駅1番出口',exZh:'薄野站1號出口',wJa:'徒歩約3分',wZh:'步行約3分鐘'},
- {id:'vista',area:'odori',via:'pole',node:'tanuki',pos:[-90,257],addr:'南3条西5丁目16',exJa:'ポールタウン経由（狸小路4丁目方面）',exZh:'經北極城（Pole Town）（狸小路4丁目方向）',wJa:'すすきの駅から徒歩約4分',wZh:'薄野站步行約4分鐘'},
+ {id:'vista',area:'odori',via:'pole',node:'tanuki',pos:[-120.4,271.4],addr:'南3条西5丁目16',exJa:'ポールタウン経由（狸小路4丁目方面）',exZh:'經北極城（Pole Town）（狸小路4丁目方向）',wJa:'すすきの駅から徒歩約4分',wZh:'薄野站步行約4分鐘'},
  {id:'theb',area:'susukino',via:'pole',node:'nan3',pos:[229,207],addr:'南3条西2丁目17-17',exJa:'すすきの駅1番出口',exZh:'薄野站1號出口',wJa:'徒歩約3分',wZh:'步行約3分鐘'},
  {id:'karaksa',area:'susukino',via:'pole',node:'nan3',pos:[-142,262],addr:'南3条西5丁目24',exJa:'すすきの駅4番出口方向',exZh:'薄野站4號出口方向',wJa:'徒歩約5分',wZh:'步行約5分鐘'},
  {id:'newbudget',area:'susukino',via:'pole',node:'nan3',pos:[-272,346],addr:'南3条西6丁目7-1',exJa:'すすきの駅2番出口',exZh:'薄野站2號出口',wJa:'徒歩約5分',wZh:'步行約5分鐘'},
@@ -1026,8 +1026,8 @@ var DESTS=[
  {id:'quintessaNakajima',area:'nakajima',node:'nakajima',pos:[-11,1009],addr:'南8条西5丁目289-103',exJa:'中島公園駅',exZh:'中島公園站',wJa:'徒歩約4分',wZh:'步行約4分鐘'},
  {id:'unwind',area:'nakajima',node:'nakajima',pos:[32,1020],addr:'南8条西5丁目289-111',exJa:'中島公園駅',exZh:'中島公園站',wJa:'徒歩約4分',wZh:'步行約4分鐘'},
  {id:'classe',area:'nakajima',node:'nakajima',pos:[370,922],addr:'南8条西2丁目5-90',exJa:'中島公園駅',exZh:'中島公園站',wJa:'徒歩約2分',wZh:'步行約2分鐘'},
- {id:'northcity',area:'nakajima',node:'nakajima',pos:[456,1050],addr:'南9条西1丁目',exJa:'中島公園駅1番出口',exZh:'中島公園站1號出口',wJa:'徒歩約3分',wZh:'步行約3分鐘'},
- {id:'mystaysPremier',area:'nakajima',node:'nakajima',pos:[407,1047],addr:'南9条西2丁目2-10',exJa:'中島公園駅',exZh:'中島公園站',wJa:'徒歩約2分',wZh:'步行約2分鐘'},
+ {id:'northcity',area:'nakajima',node:'nakajima',pos:[457,1055],addr:'南9条西1丁目',exJa:'中島公園駅1番出口',exZh:'中島公園站1號出口',wJa:'徒歩約3分',wZh:'步行約3分鐘'},
+ {id:'mystaysPremier',area:'nakajima',node:'nakajima',pos:[415.6,1046.2],addr:'南9条西2丁目2-10',exJa:'中島公園駅',exZh:'中島公園站',wJa:'徒歩約2分',wZh:'步行約2分鐘'},
  {id:'livemax',area:'nakajima',node:'nakajima',pos:[287,1021],addr:'南9条西3丁目1-26',exJa:'中島公園駅1番出口',exZh:'中島公園站1號出口',wJa:'徒歩約2分',wZh:'步行約2分鐘'},
  {id:'vesselInn',area:'nakajima',node:'nakajima',pos:[207,1041],addr:'南9条西4丁目1-2',exJa:'中島公園駅2番出口',exZh:'中島公園站2號出口',wJa:'徒歩約1分',wZh:'步行約1分鐘'},
  {id:'resolNakajima',area:'nakajima',node:'nakajima',pos:[88,1127],addr:'南9条西4丁目4-10',exJa:'中島公園駅2番出口',exZh:'中島公園站2號出口',wJa:'徒歩約1分',wZh:'步行約1分鐘'},
@@ -1365,7 +1365,6 @@ var HOTEL_PERM=[
  ['smileSouth',563,778,20,24,27,'fins','#e6e2d8','#d9232e','Smile Hotel','#222222','#ffffff',9],
  ['tiara',213,818,19,9,32,'grid','#ddd3c0','#6b3a44','ティアラホテル','#6b3a44','#ffffff',4],
  ['unwind',32,1020,16,22,32,'dark','#4a3b30','#d94f30','Unwind','#3a2a20','#ff6a4a',4],
- ['mystaysPremier',406,1047.2,27,21,85,'grid','#c9b18c','#333333','MYSTAYS PREMIER','#333333','#ffffff',8],
  ['resolNakajima',88.6,1124.9,33,18,40,'grid','#d8d2c4','#8a4a3a','HOTEL RESOL','#5a3428','#4a90ff',11],
  ['lifort',410,1324,40,26,56,'grid','#cbb99e','#2a5a8a','ホテルライフォート札幌','#2a5a8a','#ffffff',6],
  ['keihan',-470,-970,36,23,46,'brick','#c4a08e','#8c3a2e','HOTEL KEIHAN','#e8e8e8','#333333',7],
@@ -1409,8 +1408,8 @@ var HOTEL_PERM=[
  ['livemaxSusukino',-147,805,10,17,32,'darkgrid','#8f9296','#c96a2e','LIVEMAX','#ffffff','#333333',6],
  ['mystaysAnnex',427,1445,18,15,34,'glass','#ccd2d6','#2c3e50','MYSTAYS','#1c2126','#ffffff',5],
  ['hokke',42,-562,25,20,32,'grid','#cfc4ae','#2456a6','法華クラブ','#1e4f9c','#ffffff',4],
- ['wbfChuo',364,48,22,26,29,'grid','#d8cbb8','#4a423c','WBF','#3a332e','#ffffff',7],
- ['pearl',73,-665,22,22,29,'grid','#cfc4b0','#3f7a5a','パールシティ','#2456a6','#ffffff',4],
+ ['wbfChuo',368.4,47.3,13.7,25.6,33.7,'grid','#d8cbb8','#4a423c','WBF','#3a332e','#ffffff',7],
+ ['pearl',77.4,-670.6,41,22,31.2,'grid','#cfc4b0','#3f7a5a','パールシティ','#2456a6','#ffffff',4],
  ['sangran',-60,-261,30,36,26,'brick','#8a5a4a','#3a4a52','SAN GRAN','#ffffff','#5a3a6a',12],
  ['toyokoSouth',213,-738,20,20,32,'balc','#e3d5bd','#0058a8','toyoko inn','#ffffff','#0058a8',4],
  ['abest',-215,212,34,28,34,'brick','#d9c3a5','#4f7a68','HOTEL ABEST','#222222','#ffffff',5],
@@ -1422,7 +1421,6 @@ var HOTEL_PERM=[
  ['apaSouth',463.3,732.5,22,17,32,'grid','#e8d9c8','#ff7a00','APA HOTEL','#1c1c1c','#f2c14e',5],
  ['relief',282,906,13,35,30,'stripes','#c9bda6','#c0272d','HOTEL RELIEF','#3a3d40','#ffffff',5],
  ['quintessaNakajima',-11,1009,45,32,36,'grid','#d8cfba','#4a382c','QUINTESSA','#3a2e26','#ffffff',9],
- ['northcity',457.1,1050.3,18,17,30,'grid','#d6c6a8','#4a3a2a','HOTEL NORTH CITY','#3a332c','#ffffff',5],
  ['vesselInn',207,1041,23,43,42,'balc','#d9d9d6','#009444','VESSEL INN','#e8e8e6','#009444',4],
  ['daiwaNakajima',21.7,1176.3,50,22,36,'grid','#eceae4','#2a3a5a','Daiwa Roynet','#3a3d40','#ffffff',6],
  ['keikyu',-259,-1076,37,20,42,'brick','#b99b78','#5a4632','KEIKYU EX HOTEL','#5a4632','#ffffff',5],
@@ -1460,9 +1458,9 @@ function inHotelPerm(x,z){
 // the pin sits on the landmark. h = height, w/d = landmark footprint.
 var LANDMARK_HOTEL={stream:{h:79,w:66,d:54},parkHotel:{h:42,w:84,d:96},
  intercontinental:{h:60,w:72,d:44},grand:{h:58,w:44,d:40},
- monterey:{h:94,w:58,d:52},newotani:{h:46,w:50,d:70},fairfield:{h:46,w:56,d:44},tokurei:{h:50,w:112,d:48},nikko:{h:173,w:60,d:60},cross:{h:66,w:35,d:22},resol:{h:46,w:46,d:34},mercure:{h:52,w:52,d:40},granbell:{h:33,w:15,d:21,real:1},gracery:{h:39,w:20,d:27,real:1},mitsui:{h:46,w:28,d:36},mitsuiWest:{h:44,w:28,d:36},keio:{h:85,w:64,d:48},forza:{h:62,w:34,d:34},ana:{h:86,w:44,d:40},
- richEkimae:{h:48,w:38,d:34},gate:{h:72,w:52,d:44},tokyuStaySapporo:{h:48,w:36,d:34},royalCanvas:{h:40,w:44,d:36},richmond:{h:40,w:42,d:34},tokyuStayOdori:{h:46,w:38,d:34},gardenpalace:{h:50,w:48,d:38},sotetsu:{h:46,w:42,d:36},anaHoliday:{h:34,w:46,d:36},super:{h:52,w:24,d:30},vessel:{h:48,w:42,d:36},polestar:{h:46,w:64,d:58},prince:{h:107,w:50,d:50},solaria:{h:50,w:44,d:36},
- dormy:{h:30,w:42,d:34},lagent:{h:48,w:44,d:36},viainn:{h:48,w:40,d:34},knot:{h:45,w:26,d:34},vista:{h:44,w:34,d:32},apa:{h:34,w:46,d:36},daiwa:{h:44,w:44,d:36},comfort:{h:42,w:40,d:34},routeinn:{h:48,w:46,d:38},quintessa:{h:47,w:40,d:34},jasmac:{h:38,w:56,d:44},jalcity:{h:44,w:42,d:36},excel:{h:82,w:48,d:40},courtyard:{h:44,w:52,d:40},sosei:{h:20,w:29,d:104},hyattCentric:{h:111,w:58,d:42}};
+ monterey:{h:94,w:58,d:52},newotani:{h:46,w:50,d:70},fairfield:{h:46,w:56,d:44},tokurei:{h:50,w:90,d:43},nikko:{h:173,w:60,d:60},cross:{h:66,w:35,d:22},resol:{h:46,w:46,d:34},mercure:{h:52,w:52,d:40},granbell:{h:33,w:15,d:21,real:1},gracery:{h:39,w:20,d:27,real:1},mitsui:{h:46,w:28,d:36},mitsuiWest:{h:44,w:28,d:36},keio:{h:85,w:64,d:48},forza:{h:62,w:34,d:34},ana:{h:88.5,w:14,d:62},
+ richEkimae:{h:48,w:38,d:34},gate:{h:72,w:52,d:44},tokyuStaySapporo:{h:48,w:36,d:34},royalCanvas:{h:40,w:44,d:36},richmond:{h:40,w:42,d:34},tokyuStayOdori:{h:46,w:38,d:34},gardenpalace:{h:50,w:48,d:38},sotetsu:{h:46,w:42,d:36},anaHoliday:{h:34,w:46,d:36},super:{h:52,w:24,d:30},vessel:{h:48,w:42,d:36},polestar:{h:27.6,w:52,d:45},prince:{h:107,w:50,d:50},solaria:{h:50,w:44,d:36},
+ dormy:{h:30,w:42,d:34},lagent:{h:48,w:44,d:36},viainn:{h:48,w:40,d:34},knot:{h:45,w:26,d:34},vista:{h:43.6,w:8,d:17},mystaysPremier:{h:85,w:17,d:50},northcity:{h:29.4,w:40,d:60,real:1},apa:{h:34,w:46,d:36},daiwa:{h:44,w:44,d:36},comfort:{h:42,w:40,d:34},routeinn:{h:48,w:46,d:38},quintessa:{h:47,w:40,d:34},jasmac:{h:38,w:56,d:44},jalcity:{h:44,w:42,d:36},excel:{h:82,w:48,d:40},courtyard:{h:44,w:52,d:40},sosei:{h:20,w:29,d:104},hyattCentric:{h:111,w:58,d:42}};
 HOTEL_PERM.forEach(function(p){LANDMARK_HOTEL[p[0]]={h:p[5],w:p[3],d:p[4],pod:p[12]||0};});
 // Hand-drawn ground landmarks that replace generic city/PLATEAU bodies:
 // [cx,cz,w,d] on the street grid, sized from dist/sky/city2.json
@@ -1486,6 +1484,35 @@ function inHandGround(x,z){
 // is hidden when at least half of its roof lies inside such bodies.
 // tools/check_overlap.js reports what is left.
 var HAND_BODIES=null;
+// Footprints of the hotels drawn by hotelBlock (a tower on a low podium: neither box alone counts as a
+// body below), filled in while they are built: [cx,cz,w,d] on the street grid. Until 2026-12-27 a
+// survey house near a hotel was dropped when its middle fell inside the hotel's box + 3 m (inHotelPerm)
+// or a HAND_GROUND box: slim neighbours and whole corners went with it (57 empty lots, アニキ
+// 「先に57か所を直して」). Now a roof goes, with its
+// own walls, only when half of it or more stands inside what is really drawn (handDropPlateau).
+var HOTEL_FOOT=[];
+// Around hand-made landmarks [x,z,radius,up to height]: survey roofs in here are looked at one by one.
+var LM_ZONE=[
+ [52,433,58,82],[136.9,409.1,13,45],[45,228,30,40],[94,27,40,40],[83,-44,42,46],[245,-74,42,48],[124,152,46,115],[358,-230,30,160],
+ [-327,-546,40,38],[-419,-586,58,58],[-80,320,22,84],[345,1235,64,46],[412,1232,54,64],[132,-394,27,26],[297,119,30,34],[38,167,28,32],
+ [244,-885,42,38],[32,-859,26,56],[90,-842,62,46],[231,-598,42,50],[-136,-545,58,104],[-151,-669,62,104],[-313,-924,54,34],[-297,-854,50,95],
+ [-77,445,64,52],[105,-563,24,68],[-168,-60,38,48],[279,388,10,54],[326.6,509,23,57],[-420,-834,52,52],[-571,-823,51,87],[72.3,-714.3,23,72],
+ [250.3,-745.7,40,92],[-306,-784,58,74],[-100,-355,52,62],[-195,-349,34,30],[697,-692,32,24],[707,-642,32,24],[-75,-65,48,30],[165,530,32,36],
+ [251,307,17,36],[548,201,32,50],[290,-470,72,135],[288,-351,45,24],[244,-812,21,32],[292,-595,45,98],[194,-337,26,80],[-37,-633,34,62],
+ [488,-282,58,27],[855,-693,108,46],[880,-578,108,34],[-25,-564,36,61],[-132,-692,34,62],[-204,-809,28,72],[0,-805,82,70],[206,-702,29,50],
+ [-49,-699,35,74],[411,-25,13,50],[314,-148,33,42],[17,171,26,42],[-139,122,18,48],[-350,-339,19,52],[303,378,30,48],[343,571,32,54],
+ [-191,539,19,50],[-449,-705,45,48],[-912,350,26,109],[-289,-730,32,52],[-250,220,26,34],[-101,122,32,52],[269,200,11,52],[103,217,36,49],
+ [-126,261,28,48]];
+// the landmark itself as surveyed, though its hand-made body covers less than half of it (centre of the roof)
+var LM_SAME=[[872,-608],[-305,-799],[408,1043.8],[398,1062],[-10,-620],[772.5,445]];
+function inLmZone(x,z,y){
+ for(var i=0;i<LM_ZONE.length;i++){var q=LM_ZONE[i];if(y<q[3]+2&&Math.hypot(x-q[0],z-q[1])<q[2])return true;}
+ return false;}
+// 0.9 m of play: the survey's parapet runs right along the drawn wall
+function inDrawn(x,z,top){top=top||0;
+ for(var i=0;i<HOTEL_FOOT.length;i++){var f=HOTEL_FOOT[i],dx=x-f[0],dz=z-f[1];
+  if(f[4]>=top&&Math.abs(0.9831*dx-0.1830*dz)<=f[2]/2+0.9&&Math.abs(0.1830*dx+0.9831*dz)<=f[3]/2+0.9)return true;}
+ return inHandBody(x,z,true,0.9,top);}
 function collectHandBodies(){
  if(HAND_BODIES)return HAND_BODIES;
  var list=[],grid={},v=new THREE.Vector3(),m4=new THREE.Matrix4();
@@ -1500,12 +1527,17 @@ function collectHandBodies(){
   var pts=[],y0=1e9,y1=-1e9,xs=[bb.min.x,bb.max.x],ys=[bb.min.y,bb.max.y],zs=[bb.min.z,bb.max.z];
   for(var a=0;a<2;a++)for(var b=0;b<2;b++)for(var c=0;c<2;c++){
    v.set(xs[a],ys[b],zs[c]).applyMatrix4(mw);pts.push([v.x,v.z]);if(v.y<y0)y0=v.y;if(v.y>y1)y1=v.y;}
-  if(y0<-1||y0>1.5||y1-y0<8)return;
-  var h=hullOf(pts),ar=0,mnx=1e9,mxx=-1e9,mnz=1e9,mxz=-1e9;
+  var cap=null;if(g.type==='ExtrudeGeometry'){pts=[];cap=[]; // an outline pulled up: its own shape, not the box round it (that box took the neighbours)
+   var gp=g.attributes.position,gt=[];for(var gi=0;gi<gp.count;gi++){v.fromBufferAttribute(gp,gi).applyMatrix4(mw);pts.push([v.x,v.z]);gt.push(v.x,v.z);
+    if(Math.abs(v.y-y1)>0.05)gt.bad=1;if(gi%3===2){if(!gt.bad)cap.push(gt);gt=[];}}}
+  if(g.type==='CylinderGeometry'){pts=[];var cy=g.attributes.position;for(var ci=0;ci<cy.count;ci++){v.fromBufferAttribute(cy,ci).applyMatrix4(mw);pts.push([v.x,v.z]);}}
+  var h=hullOf(pts),low=y0>-1&&y0<=1.5&&y1-y0>=8;
+  if(!low&&!(y0<20&&y1>5&&y1-y0>=3))return;
+  var ar=0,mnx=1e9,mxx=-1e9,mnz=1e9,mxz=-1e9;
   for(var i=0;i<h.length;i++){var p=h[i],q=h[(i+1)%h.length];ar+=p[0]*q[1]-q[0]*p[1];
    mnx=Math.min(mnx,p[0]);mxx=Math.max(mxx,p[0]);mnz=Math.min(mnz,p[1]);mxz=Math.max(mxz,p[1]);}
-  if(Math.abs(ar)/2<60)return;
-  var bi=list.length;list.push(h);
+  if(Math.abs(ar)/2<(low?60:40))return;
+  var bi=list.length;list.push(h);h.cap=cap;h.top=y1;if(!low)h.high=1; // a podium, or a tower on one: counts beside a landmark only (inDrawn)
   for(var gx=Math.floor(mnx/50);gx<=Math.floor(mxx/50);gx++)for(var gz=Math.floor(mnz/50);gz<=Math.floor(mxz/50);gz++)
    (grid[gx+','+gz]=grid[gx+','+gz]||[]).push(bi);}
  (function walk(o){
@@ -1519,24 +1551,28 @@ function collectHandBodies(){
     else add(o,o.matrixWorld);}}
   for(var k=0;k<o.children.length;k++)walk(o.children[k]);})(scene.updateMatrixWorld(true)||scene);
  return HAND_BODIES={list:list,grid:grid};}
-function inHandBody(x,z){
+function inHandBody(x,z,any,m,top){m=m||0;
  var hb=collectHandBodies(),lst=hb.grid[Math.floor(x/50)+','+Math.floor(z/50)];
  if(!lst)return false;
- for(var i=0;i<lst.length;i++){var h=hb.list[lst[i]],inside=true;
+ for(var i=0;i<lst.length;i++){var h=hb.list[lst[i]],inside=(any||!h.high)&&!(top&&h.top<top);
   for(var j=0;j<h.length&&inside;j++){var p=h[j],q=h[(j+1)%h.length];
-   if((q[0]-p[0])*(z-p[1])-(q[1]-p[1])*(x-p[0])<0)inside=false;}
+   if((q[0]-p[0])*(z-p[1])-(q[1]-p[1])*(x-p[0])<(m?-m*Math.hypot(q[0]-p[0],q[1]-p[1]):0))inside=false;}
+  for(var c=0,o=h.cap;inside&&o;c++){if(c===o.length){inside=false;break;}
+   var t=o[c],s1=(t[2]-t[0])*(z-t[1])-(t[3]-t[1])*(x-t[0]),s2=(t[4]-t[2])*(z-t[3])-(t[5]-t[3])*(x-t[2]),s3=(t[0]-t[4])*(z-t[5])-(t[1]-t[5])*(x-t[4]);
+   if(s1>=0&&s2>=0&&s3>=0||s1<=0&&s2<=0&&s3<=0)break;}
   if(inside)return true;}
  return false;}
 // share (0..1) of a flat roof given as triangles [ax,az,bx,bz,cx,cz,...]
 // that lies inside hand-drawn bodies, by area
-function handShare(tris){
+function handShare(tris,inside){
+ inside=inside||inHandBody;
  var tot=0,inn=0;
  for(var i=0;i<tris.length;i+=6){
   var a=Math.abs((tris[i+2]-tris[i])*(tris[i+5]-tris[i+1])-(tris[i+4]-tris[i])*(tris[i+3]-tris[i+1]))/2;
   if(a<=0)continue;tot+=a;
   var gx=(tris[i]+tris[i+2]+tris[i+4])/3,gz=(tris[i+1]+tris[i+3]+tris[i+5])/3;
-  if(inHandBody(gx,gz))inn+=a/4;
-  for(var k=0;k<6;k+=2)if(inHandBody((tris[i+k]+gx)/2,(tris[i+k+1]+gz)/2))inn+=a/4;}
+  if(inside(gx,gz))inn+=a/4;
+  for(var k=0;k<6;k+=2)if(inside((tris[i+k]+gx)/2,(tris[i+k+1]+gz)/2))inn+=a/4;}
  return tot>0?inn/tot:0;}
 function makeHotelBuilding(dest){
  // Drawn permanently as part of a landmark: no second body.
@@ -2456,20 +2492,10 @@ function buildingMaterial(isRoof){var m=buildingMaterial0(isRoof);if(UGR&&UGR.bl
 function buildingMaterial0(isRoof){
  return new THREE.ShaderMaterial({
   transparent:true,depthWrite:false,extensions:{derivatives:true},
-  // [0,0,0,-99]: was [190,468,34,38], the old Don Quijote box; the store moved to Ekimae-dori on 2026-12-16 but its cut stayed and carved a circle out of the buildings beside ANA Holiday Inn (owner 2026-12-19 「半分崩れたビル」). Kept as a no-op so the count stays 79. Same for [190,475,27,36] (ANA Holiday Inn): its PLATEAU body is already dropped at load (inHotelPerm), the 27 m circle only cut the neighbours (v217).
-  uniforms:{uOpacity:{value:buildOpacity},uRoof:{value:isRoof?1:0},uDetail:{value:1},uDay:{value:1},uHotel:{value:new THREE.Vector4(0,0,0,0)},uZones:{value:[
-    [52,433,58,82],[136.9,409.1,13,45],[45,228,30,40],[0,0,0,-99],
-    [94,27,40,40],[83,-44,42,46],[245,-74,42,48],[124,152,46,115],
-    [-182,-974,85,62],[-50,-999,85,62],[55,-1013,48,62],[27,-1026,40,180],[358,-230,30,160],
-    [-327,-546,40,38],[-419,-586,58,58],[-80,320,22,84],
-    [345,1235,64,46],[412,1232,54,64],[132,-394,27,26],
-    [297,119,30,34],[38,167,28,32],[244,-885,42,38],[32,-859,26,56],
-    [90,-842,62,46],[231,-598,42,50],[-136,-545,58,104],[-151,-669,62,104],
-    [-313,-924,54,34],[-297,-854,50,95],[-77,445,64,52],[105,-563,24,68],[-168,-60,38,48],[279,388,10,54],[326.6,509,23,57],[-420,-834,52,52],[-571,-823,51,87],[72.3,-714.3,23,72],[270,-731,38,88],[-306,-784,58,74],[-100,-355,52,62],[-195,-349,34,30],
-    [697,-692,32,24],[707,-642,32,24],[-75,-65,48,30],[165,530,32,36],[251,307,17,36],[548,201,32,50],[290,-470,72,135],[288,-351,45,24],[244,-812,21,32],[292,-595,45,98],[194,-337,26,80],
-    [-37,-633,34,62],[488,-282,58,27],[855,-693,108,46],[880,-578,108,34],[-25,-564,36,61],[-132,-692,34,62],[-204,-809,28,72],[0,-805,82,70],
-    [206,-702,29,50],[-49,-699,35,74],[411,-25,13,50],[314,-148,33,42],[17,171,26,42],[-139,122,18,48],[-350,-339,19,52],[303,378,30,48],[0,0,0,-99],[343,571,32,54],[-191,539,19,50],[-419,-707,40,48],[-912,350,26,109],[-289,-730,32,52],
-    [-250,220,26,34],[-101,122,32,52],[269,200,11,52],[103,217,36,49],[-90,257,21,48],[347,372,27,38],[406,347,26,48],[409,396,18,46],[-56,507,32,52],[96,681,26,48],[286,803,36,42],[305,967,22,48],[8,1072,40,86],[539,1020,21,48],[42,-270,48,100],[-371,275,56,24]].map(function(z){return new THREE.Vector4(z[0],z[1],z[2],z[3]);})},
+  // Round holes: no survey building is drawn there up to that height. Only the station keeps them (its hall
+  // and tracks are hand-made all over). There were 79, one round each landmark: they also cut circles out of
+  // the neighbours and hid some 90 houses (2026-12-27). LM_ZONE + handDropPlateau now pick house by house.
+  uniforms:{uOpacity:{value:buildOpacity},uRoof:{value:isRoof?1:0},uDetail:{value:1},uDay:{value:1},uHotel:{value:new THREE.Vector4(0,0,0,0)},uZones:{value:[[-182,-974,85,62],[-50,-999,85,62],[55,-1013,48,62],[27,-1026,40,180]].map(function(z){return new THREE.Vector4(z[0],z[1],z[2],z[3]);})},
    uFogNear:{value:2200},uFogFar:{value:5600}},
   vertexShader:[
    'attribute vec3 aCol;',
@@ -2480,7 +2506,7 @@ function buildingMaterial0(isRoof){
    ' gl_Position=projectionMatrix*mv;}'].join('\n'),
   fragmentShader:[
    'precision highp float;',
-   'uniform float uOpacity;uniform float uRoof;uniform float uDetail;uniform float uDay;uniform float uFogNear;uniform float uFogFar;uniform vec4 uHotel;uniform vec4 uZones[79];',
+   'uniform float uOpacity;uniform float uRoof;uniform float uDetail;uniform float uDay;uniform float uFogNear;uniform float uFogFar;uniform vec4 uHotel;uniform vec4 uZones[4];',
    'varying vec3 vW;varying vec3 vC;varying float vDepth;',
    'float hash(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}',
    'void main(){',
@@ -2488,7 +2514,7 @@ function buildingMaterial0(isRoof){
    ' float plx=0.9831*vW.x-0.1830*(vW.z+176.0);',
    ' float plz=0.1830*vW.x+0.9831*(vW.z+176.0);',
    ' if(plx>-1190.0&&plx<322.0&&abs(plz)<37.0)discard;', // Odori Park: no buildings in the park (TV Tower at plx~360 kept)
-   ' for(int zi=0;zi<79;zi++){vec4 zn=uZones[zi];',
+   ' for(int zi=0;zi<4;zi++){vec4 zn=uZones[zi];',
    '  if(vW.y<zn.w+2.0&&distance(vW.xz,zn.xy)<zn.z)discard;}',
    ' vec3 n=normalize(cross(dFdx(vW),dFdy(vW)));',
    ' if(dot(n,cameraPosition-vW)<0.0)n=-n;',
@@ -2821,10 +2847,11 @@ function roadClearance(x,z){
   if(d<best)best=d;}
  return best;}
 // What really hangs over a street, seen on satellite photos (2026-12-26): the Tanukikoji
-// arcade roof runs on over the crossings, and a bridge joins the two buildings at Kita 4 Nishi 4.
+// arcade roof runs on over the crossings, and a bridge joins the two buildings at Kita 4 Nishi 4,
+// another one the two houses of Marui Imai at Minami 1 Nishi 1/2 (Street View 2025-08).
 // Everything else whose middle is on a street is dropped below.
 function realOver(x,z,y0){
- return y0>8&&(x>-440&&x<460&&Math.abs(z-tanukiMid(x))<9||Math.hypot(x+146.7,z+790.2)<6);}
+ return y0>8&&(x>-440&&x<460&&Math.abs(z-tanukiMid(x))<9||Math.hypot(x+146.7,z+790.2)<6||Math.hypot(x-242.5,z+102.4)<6);}
 function tanukiMid(x){return 205.7-0.186*x;}
 // Remove whole data buildings (connected vertex groups) whose middle is
 // inside a hand-built corner, so no half walls are left behind.
@@ -2839,7 +2866,7 @@ function dropSusuBlocks(pos,idx){
   if(x<mnx[r])mnx[r]=x;if(x>mxx[r])mxx[r]=x;if(z<mnz[r])mnz[r]=z;if(z>mxz[r])mxz[r]=z;}
  var drop={},any=false;
  for(var k in n){var cx=(mnx[k]+mxx[k])/2,cz=(mnz[k]+mxz[k])/2;
-  if(inCut(cx,cz)||mxx[k]-mnx[k]<90&&mxz[k]-mnz[k]<90&&(inSusuFoot(cx,cz,0)||inHotelPerm(cx,cz)||inHandGround(cx,cz)||(roadClearance(cx,cz)<-2&&!realOver(cx,cz,mny[k])))){drop[k]=1;any=true;}}
+  if(inCut(cx,cz)||mxx[k]-mnx[k]<90&&mxz[k]-mnz[k]<90&&(inSusuFoot(cx,cz,0)||(roadClearance(cx,cz)<-2&&!realOver(cx,cz,mny[k])))){drop[k]=1;any=true;}}
  if(!any)return idx;
  var out=[];
  for(var t2=0;t2<idx.length;t2+=3)if(!drop[f(idx[t2])])out.push(idx[t2],idx[t2+1],idx[t2+2]);
@@ -2907,10 +2934,11 @@ function handDropPlateau(wPos,wIdx,rPos,rIdx){
   var wi=W.length;W.push({k:k,b:b,tot:0,inn:0,roofs:[]});
   for(var vi=0;vi<wg[k].length;vi++)for(var vq=0;vq<3;vq++){var wv0=wIdx[wg[k][vi]+vq]*3,vkey=Math.round(wPos[wv0]*10)+','+Math.round(wPos[wv0+2]*10),vl=VX[vkey]||(VX[vkey]=[]);if(vl[vl.length-1]!==wi)vl.push(wi);}
   for(var gx=Math.floor(b[0]/50);gx<=Math.floor(b[2]/50);gx++)for(var gz=Math.floor(b[1]/50);gz<=Math.floor(b[3]/50);gz++)(G[gx+','+gz]=G[gx+','+gz]||[]).push(wi);}
- var lone=[],wTouch={};
+ var lone=[],wTouch={},foot={},corner={};
  for(var rk in rg){var tl=rg[rk],rb=groupBox(rPos,rIdx,tl),cx=(rb[0]+rb[2])/2,cz=(rb[1]+rb[3])/2;
   var tris=[];for(var i=0;i<tl.length;i++)for(var q=0;q<3;q++){var v=rIdx[tl[i]+q]*3;tris.push(rPos[v],rPos[v+2]);}
   var ar=0;for(var t=0;t<tris.length;t+=6)ar+=Math.abs((tris[t+2]-tris[t])*(tris[t+5]-tris[t+1])-(tris[t+4]-tris[t])*(tris[t+3]-tris[t+1]))/2;
+  corner[rk]=tris;if(LM_SAME.some(function(q){return Math.hypot(cx-q[0],cz-q[1])<3;})||(inHotelPerm(cx,cz)||inHandGround(cx,cz)||inLmZone(cx,cz,rPos[rIdx[tl[0]]*3+1]))&&handShare(tris,inDrawn)>=0.5)foot[rk]=1;
   var sh=handShare(tris),best=-1,ba=1e18,votes={},bv=0;
   // the roof outline sits on its own walls' top corners
   for(var i2=0;i2<tris.length;i2+=2){var wl=VX[Math.round(tris[i2]*10)+','+Math.round(tris[i2+1]*10)];
@@ -2919,12 +2947,13 @@ function handDropPlateau(wPos,wIdx,rPos,rIdx){
   if(best<0){var cand=G[Math.floor(cx/50)+','+Math.floor(cz/50)]||[];
    for(var c=0;c<cand.length;c++){var w=W[cand[c]],bb=w.b;
     if(cx>=bb[0]-0.5&&cx<=bb[2]+0.5&&cz>=bb[1]-0.5&&cz<=bb[3]+0.5){var a2=(bb[2]-bb[0])*(bb[3]-bb[1]);if(a2<ba){ba=a2;best=cand[c];}}}}
-  if(best>=0){W[best].tot+=ar;W[best].inn+=ar*sh;W[best].roofs.push(rk);}
+  if(best>=0){if(!foot[rk]){W[best].tot+=ar;W[best].inn+=ar*sh;}W[best].roofs.push(rk);}
   else if(sh>=0.5&&rb[2]-rb[0]<=150&&rb[3]-rb[1]<=150)lone.push(rk);}
  var wDrop={},rDrop={};
  W.forEach(function(w){
   var share;
   if(w.tot>0)share=w.inn/w.tot;
+  else if(w.roofs.length)share=1; // nothing but the hotel
   else{ // walls with no roof of their own (stacked tiers share corners): wall corners, pulled 0.6 m inward
    var tl=wg[w.k],n=0,inn=0,mx=(w.b[0]+w.b[2])/2,mz=(w.b[1]+w.b[3])/2;
    for(var i=0;i<tl.length;i++)for(var q=0;q<3;q++){var v=wIdx[tl[i]+q]*3,dx=mx-wPos[v],dz=mz-wPos[v+2],L=Math.hypot(dx,dz)||1;
@@ -2932,14 +2961,32 @@ function handDropPlateau(wPos,wIdx,rPos,rIdx){
    share=n?inn/n:0;}
   if(share>=0.5){wDrop[w.k]=1;w.roofs.forEach(function(r){rDrop[r]=1;});}});
  lone.forEach(function(r){rDrop[r]=1;});
+ // roofs inside a hand-made hotel, one by one: a survey house is often one shell with its neighbours
+ var tDrop={};
+ W.forEach(function(w,wi){if(wDrop[w.k])return;
+  var all=w.roofs.concat(wTouch[wi]||[]),cd={},ck={},any=false;
+  function key(x,z){return Math.round(x*10)+','+Math.round(z*10);}
+  all.forEach(function(r){var t=corner[r],m=foot[r]?cd:ck;if(rDrop[r])return;if(foot[r])any=true;var ry=rPos[rIdx[rg[r][0]]*3+1];for(var i=0;i<t.length;i+=2){var kk=key(t[i],t[i+1]);m[kk]=Math.max(m[kk]||-99,ry);}});
+  if(!any)return;
+  wg[w.k].forEach(function(t){var d=0,kp=0,top=-99;for(var q=0;q<3;q++)top=Math.max(top,wPos[wIdx[t+q]*3+1]); // a tower on a low part shares its corners: the wall goes with the roof it reaches
+   for(q=0;q<3;q++){var v=wIdx[t+q]*3,c=key(wPos[v],wPos[v+2]);if(cd[c]>top-1)d++;if(ck[c]>top-1)kp++;}
+   if(d===3&&kp<3)tDrop[t]=1;});});
+ // ... and the walls that run along or inside what is drawn by hand, up to its top (the survey's skin showed through)
+ W.forEach(function(w){if(wDrop[w.k])return;var b=w.b,near=false,i,q;
+  for(i=0;i<LM_ZONE.length&&!near;i++){q=LM_ZONE[i];near=q[0]+q[2]>b[0]&&q[0]-q[2]<b[2]&&q[1]+q[2]>b[1]&&q[1]-q[2]<b[3];}
+  for(i=0;i<HOTEL_FOOT.length&&!near;i++){q=HOTEL_FOOT[i];var rr=(q[2]+q[3])/2;near=q[0]+rr>b[0]&&q[0]-rr<b[2]&&q[1]+rr>b[1]&&q[1]-rr<b[3];}
+  if(!near)return;
+  wg[w.k].forEach(function(t){if(tDrop[t])return;var x=0,z=0,y=-99,k;for(k=0;k<3;k++){var v=wIdx[t+k]*3;x+=wPos[v]/3;z+=wPos[v+2]/3;y=Math.max(y,wPos[v+1]);}
+   if(y>2&&inLmZone(x,z,y)&&inDrawn(x,z,y-1.5)||inHotelPerm(x,z)&&inDrawn(x,z,y-1.5)){for(k=0;k<3;k++){v=wIdx[t+k]*3;if(!inDrawn(x*.4+wPos[v]*.6,z*.4+wPos[v+2]*.6,y-1.5))return;}tDrop[t]=1;}});});
+ for(var fr in foot)rDrop[fr]=1;
  // walls whose every touching roof was dropped would stand as an open
  // shell: drop them too
  W.forEach(function(w,wi){var tr=wTouch[wi];
   if(wDrop[w.k]||!tr||!tr.length)return;
   for(var i=0;i<tr.length;i++)if(!rDrop[tr[i]])return;
   wDrop[w.k]=1;});
- function keep(idx,grp,drop){var out=[];for(var r in grp)if(!drop[r])grp[r].forEach(function(t){out.push(idx[t],idx[t+1],idx[t+2]);});return new Uint32Array(out);}
- return{walls:keep(wIdx,wg,wDrop),roofs:keep(rIdx,rg,rDrop)};}
+ function keep(idx,grp,drop,one){var out=[];for(var r in grp)if(!drop[r])grp[r].forEach(function(t){if(!one||!one[t])out.push(idx[t],idx[t+1],idx[t+2]);});return new Uint32Array(out);}
+ return{walls:keep(wIdx,wg,wDrop,tDrop),roofs:keep(rIdx,rg,rDrop)};}
 function tryFillBuildings(){
  if(fillDone||!plateauOcc||!cityBuildings||!fillExtra)return;fillDone=true;
  cityBuildings=cityBuildings.concat(fillExtra);
@@ -2956,10 +3003,10 @@ function tryFillBuildings(){
   if(plx>-1190&&plx<322&&Math.abs(plz)<42)return;          // Odori Park (diagonal band)
   if(cx>-520&&cx<-160&&cz>-720&&cz<-400)return;          // Akarenga garden
   if(inSusuFoot(cx,cz,2))return;                          // hand-built corners
-  if(inHotelPerm(cx,cz))return;                           // permanent hotels
+  if(inHotelPerm(cx,cz)||LM_SAME.some(function(q){return Math.hypot(cx-q[0],cz-q[1])<8;}))return; // permanent hotels
   if(inHandGround(cx,cz))return;                          // hand-drawn landmarks
   var ftris=[];for(var fi=0;fi<poly.length;fi++){var fa=poly[fi],fc=poly[(fi+1)%poly.length];ftris.push(cx,cz,fa[0],fa[1],fc[0],fc[1]);}
-  if(handShare(ftris)>=0.5)return;                       // inside a hand-drawn body
+  if(handShare(ftris)>=0.5||inLmZone(cx,cz,b.h||12)&&handShare(ftris,inDrawn)>=0.5)return; // inside a hand-drawn body
   // Chuo Bus Sapporo Terminal (Odori Higashi 1): buses drive through its
   // ground floor, so OSM has a lane under it. It is a real building.
   var busTerm=Math.hypot(cx-485,cz+283)<12;
@@ -6934,7 +6981,7 @@ STN.frame=function(day,hour){
  // 'Himawari Tower', vertical teal letters on the west glass.
  (function himawari(){
   // height: PLATEAU roof 35.9m (6 storeys, official); was 52
-  var cx=32.9,cz=-857.1,w=23,h=35.9,d=36; // 4 m off the north street (it stood on it)
+  var cx=32.3,cz=-854.1,w=19,h=35.9,d=40.8; // survey outline
   function P(lx,lz){return gridP(cx,cz,lx,lz);}
   var glassTex=canvasTex(512,1024,function(g){
    var gr=g.createLinearGradient(0,0,512,1024);
@@ -6982,7 +7029,7 @@ STN.frame=function(day,hour){
  // a slim west tower with blue glass strips and the silver clock
  // needle, and the big blue vertical TOKYU sign.
  (function tokyu(){
-  var cx=88.8,cz=-840.3,w=93,h=42,d=89;
+  var cx=64.4,cz=-821.9,w=57,h=43.4,d=80.6; // survey outline of the main block (the old 93x89 box, 30 m north-east, also covered its neighbours)
   function P(lx,lz){return gridP(cx,cz,lx,lz);}
   function finTex(cols){
    return canvasTex(1024,640,function(g){
@@ -7005,7 +7052,7 @@ STN.frame=function(day,hour){
      g.fillRect(e*102+14,560,74,68);}});}
   faceBox(w,h,d,cx,h/2,cz,finTex(18),finTex(18),finTex(20),finTex(20),0x8a8478);
   lmBox(w-8,0.8,d-8,cx,h+0.4,cz,0xdfe7ef,0.75);
-  var ph=P(24,10);lmBox(20,6,18,ph[0],h+3,ph[1],0xd8d2c4,0.97);
+  var ph=P(14,8);lmBox(18,4,16,ph[0],h+2,ph[1],0xd8d2c4,0.97);
   // slim west tower, taller than the block, blue glass strips
   var towerTex=canvasTex(256,1024,function(g){
    g.fillStyle='#d5cfc0';g.fillRect(0,0,256,1024);
@@ -7117,8 +7164,12 @@ STN.frame=function(day,hour){
  // windows above on the south face, horizontal strip windows on
  // the east face, dark horizontal bands on the west face, blue
  // name letters at the top corner.
+ // Low fronts of two hand-made buildings, on their survey outline (they were left out): Odori BISSE toward the park, and the
+ // ledge along Yodobashi's south wall.
+ lmBuilding(28.4,13.1,4.1,59.7,-237.5,'#b8b2a6','rgba(255,232,190,0.92)',10,3);
+ lmBox(23.7,14.2,3.4,-378.7,7.1,-1063.5,0x565e66,1);
  (function kinokuniya(){
-  var cx=-314.5,cz=-923.7,w=85,d=46;
+  var cx=-302.8,cz=-920.8,w=45,d=65; // survey outline, 24.6 m; the old 85 m wide box also covered the 31 m house to the west
   function P(lx,lz){return gridP(cx,cz,lx,lz);}
   var glassTex=canvasTex(1024,256,function(g){
    var gr=g.createLinearGradient(0,0,0,256);
@@ -7153,18 +7204,18 @@ STN.frame=function(day,hour){
      for(var r2=0;r2<3;r2++)for(var c2=0;c2<9;c2++){
       g.fillStyle=((r2*3+c2)%5===0)?'rgba(255,226,170,0.97)':'rgba(58,72,86,0.94)';
       g.fillRect(70+c2*104,56+r2*132,42,52);}}});}
-  faceBox(w,19,d,cx,11+9.5,cz,upperTex('strip'),upperTex('band'),
+  faceBox(w,13.6,d,cx,11+6.8,cz,upperTex('strip'),upperTex('band'),
    upperTex('square'),upperTex('square'),0x8a959e);
-  lmBox(w+2,1.2,d+2,cx,30.6,cz,0xdfe7ef,0.9);
+  lmBox(w+1,1.2,d+1,cx,25.2,cz,0xdfe7ef,0.9);
   // blue name letters, top of the south and east faces
-  var sp=P(-16,d/2+0.5);
-  signPlane(L3('紀伊國屋書店','KINOKUNIYA'),34,6,sp[0],27,sp[1],0.184,'#eef0ee','#1c3f9e');
+  var sp=P(-4,d/2+0.5);
+  signPlane(L3('紀伊國屋書店','KINOKUNIYA'),30,5,sp[0],21.4,sp[1],0.184,'#eef0ee','#1c3f9e');
   var sp2=P(w/2+0.5,-6);
-  signPlane(L3('紀伊國屋書店','KINOKUNIYA'),30,6,sp2[0],27,sp2[1],Math.PI/2+0.184,'#eef0ee','#1c3f9e');
-  var sp3=P(18,d/2+0.5);
+  signPlane(L3('紀伊國屋書店','KINOKUNIYA'),30,5,sp2[0],21.4,sp2[1],Math.PI/2+0.184,'#eef0ee','#1c3f9e');
+  var sp3=P(9,d/2+0.5);
   signPlane('sapporo55',22,4.5,sp3[0],12.6,sp3[1],0.184,'#f2f0e8','#39434e');
   // entrance canopy, south-east corner
-  var cp=P(26,d/2+3);
+  var cp=P(10,d/2+3);
   lmBox(24,0.7,7,cp[0],5.6,cp[1],0xe8e4da,0.97);
  })();
  // Old Sumitomo Life Sapporo Building site (Kita 5 Nishi 5-2,
@@ -7187,7 +7238,7 @@ STN.frame=function(day,hour){
  // both ends and the corner, small square windows, and a
  // red-brown pleated podium with the entrance and a screen.
  (function tokyuRei(){
-  var cx=-77,cz=445;
+  var cx=-66,cz=448.4; // survey outline 90x43 m (was 111x47: it covered the 23 m house to the west)
   function P(lx,lz){return gridP(cx,cz,lx,lz);}
   var podTex=canvasTex(1024,256,function(g){
    g.fillStyle='#9c4a3c';g.fillRect(0,0,1024,256);
@@ -7198,8 +7249,8 @@ STN.frame=function(day,hour){
     g.fillRect(40+c*84,66,34,52);}
    g.fillStyle='rgba(255,232,190,0.97)';g.fillRect(412,150,200,106);
    g.fillStyle='#5c2c24';g.fillRect(0,0,1024,18);});
-  var pq=P(0.5,0.5);faceBox(111,13,47,pq[0],6.5,pq[1],podTex,podTex,podTex,podTex,0x7c3c32);
-  lmBox(111,1.1,47,pq[0],13.6,pq[1],0xdfe7ef,0.88);
+  var pq=P(0,0);faceBox(90,13,43,pq[0],6.5,pq[1],podTex,podTex,podTex,podTex,0x7c3c32);
+  lmBox(90.4,1.1,43.4,pq[0],13.6,pq[1],0xdfe7ef,0.88);
   var whiteTex=canvasTex(1024,640,function(g){
    g.fillStyle='#f2f0ea';g.fillRect(0,0,1024,640);
    for(var r=0;r<9;r++)for(var c=0;c<20;c++){
@@ -7207,14 +7258,14 @@ STN.frame=function(day,hour){
     g.fillRect(28+c*50,34+r*66,26,34);}
    g.strokeStyle='rgba(160,152,140,0.45)';g.lineWidth=2;
    for(var y=0;y<=640;y+=66){g.beginPath();g.moveTo(0,y);g.lineTo(1024,y);g.stroke();}});
-  var a=P(-18,-9);
-  faceBox(74,34,22,a[0],13+17,a[1],whiteTex,whiteTex,whiteTex,whiteTex,0x9aa6ae);
-  lmBox(76,1.2,24,a[0],47.6,a[1],0xdfe7ef,0.9);
-  var b=P(36,3);
-  faceBox(40,34,38,b[0],13+17,b[1],whiteTex,whiteTex,whiteTex,whiteTex,0x9aa6ae);
-  lmBox(42,1.2,40,b[0],47.6,b[1],0xdfe7ef,0.9);
+  var a=P(-14.6,-8.2);
+  faceBox(60,34,20,a[0],13+17,a[1],whiteTex,whiteTex,whiteTex,whiteTex,0x9aa6ae);
+  lmBox(61,1.2,21,a[0],47.6,a[1],0xdfe7ef,0.9);
+  var b=P(29,2.7);
+  faceBox(32,34,35,b[0],13+17,b[1],whiteTex,whiteTex,whiteTex,whiteTex,0x9aa6ae);
+  lmBox(33,1.2,36,b[0],47.6,b[1],0xdfe7ef,0.9);
   // red-brown towers: west end, corner, east end
-  [[-52.2,-9,5.4,24],[17,-9,10,26],[53.1,3,7.2,40]].forEach(function(t){
+  [[-42.4,-8.2,5,22],[13.8,-8.2,8,24],[42.2,2.7,5,37]].forEach(function(t){
    var tp=P(t[0],t[1]);
    lmBox(t[2],50,t[3],tp[0],25,tp[1],0xa04a3a,0.97);
    lmBox(t[2]+0.6,1.2,t[3]+1.4,tp[0],50.6,tp[1],0xdfe7ef,0.9);});
@@ -7224,9 +7275,9 @@ STN.frame=function(day,hour){
    g.font='900 84px sans-serif';
    var word=L3('札幌東急REIホテル','TOKYU REI');
    for(var k=0;k<word.length;k++)g.fillText(word[k],96,110+k*96);});
-  var sp=P(17,-22.6);
+  var sp=P(13.8,-20.8);
   texPlane(signTex,6,34,sp[0],30,sp[1],Math.PI+0.184);
-  var sp2=P(-18,-23.2);
+  var sp2=P(-16,-22);
   signPlane(L3('札幌東急REIホテル','SAPPORO TOKYU REI HOTEL'),40,6,sp2[0],10.5,sp2[1],Math.PI+0.184,'#5c2c24','#ffffff');
  })();
  // Prominent hotels redrawn as permanent landmarks from photo
@@ -7303,6 +7354,7 @@ STN.frame=function(day,hour){
   hotelTexCache[key]=tex;return tex;}
  function hotelBlock(cx,cz,w,d,h,kind,base,accent,sign,signBg,signFg,podH){
   function P(lx,lz){return gridP(cx,cz,lx,lz);}
+  HOTEL_FOOT.push([cx,cz,w,d,h]);
   var tex=hotelTex(kind,base,accent);
   if(podH){
    var podKey='pod|'+accent;
@@ -7369,8 +7421,10 @@ STN.frame=function(day,hour){
   L3('ホテルフォルツァ札幌駅前','HOTEL FORZA'),'#2b2b2b','#ffffff',8);
  // ANA Crowne Plaza Sapporo (Kita 3 Nishi 1, 26F): white panel
  // slab, small square windows, red-brick podium, ANA sign.
- hotelBlock(270,-731,44,40,86,'grid','#e8e8e6','#c8102e',
-  'ANA CROWNE PLAZA','#f2f2f0','#26303a',10);
+ // Tower as surveyed (14x62 m, 88.5 m) over the survey's own low podium; the old 44x40 box stood on
+ // the podium's east half (Street View 2025-09: a slab, long side to the river).
+ hotelBlock(250.3,-745.7,14,62,88.5,'grid','#dfe4ea','#c8102e',
+  'ANA CROWNE PLAZA','#f2f2f0','#26303a',0);
  // --- Batch 2 (2026-12-10): Ekimae / Odori / Susukino hotels,
  // each checked against exterior photos before drawing. ---
  // Richmond Hotel Sapporo Ekimae (Kita 3 Nishi 1, 14F): beige
@@ -7446,8 +7500,11 @@ STN.frame=function(day,hour){
   'THE KNOT SAPPORO','#2b2b2b','#ffffff',8);
  // Hotel Vista Sapporo Odori (Minami 3 Nishi 5, 13F): slim white
  // tower, vertical glass strip and stacked white balconies.
- hotelBlock(-90,257,30,28,44,'balc','#eceae6','#222222',
+ // Street View 2024-08: 8 m wide front, seven houses west of the old box (-90,257), which stood on a
+ // car park; the wider rear part goes 25 m back. Outline and height from the survey.
+ hotelBlock(-120.4,271.4,7.9,17.3,43.6,'balc','#eceae6','#222222',
   'HOTEL VISTA','#222222','#ffffff',6);
+ hotelBlock(-128.1,251.2,15.6,25.3,43.6,'grid','#eceae6','#8a8f94',null,null,null,0);
  // APA Hotel Sapporo Susukino Ekimae (Minami 4 Nishi 2, 10F):
  // brown brick-tile upper floors over an orange low-rise.
  hotelBlock(347,372,25,48,34,'brick','#8a6a58','#ff7a00',
@@ -7488,6 +7545,22 @@ STN.frame=function(day,hour){
  // checked against exterior photos and its map position, drawn
  // permanently like the batches above. All 135 hotels are now
  // permanent buildings; none is a generic selected-only body.
+ // MYSTAYS Premier Sapporo Park (Minami 9 Nishi 2): the 85 m slab stands along the slanting street, with a
+ // low wing and a round banquet hall round it (outline from the survey, heights from satellite 2026).
+ (function mystaysPremier(){
+  var pts=[[389.7,1081.4],[392.8,1082.8],[395.9,1083.7],[399,1084],[402.3,1083.5],[404.6,1082.7],[406.6,1081.9],[409,1080.2],[411.2,1077.9],[412.7,1075.9],[414.5,1072.6],[438.3,1009.6],[422.8,1003.7],[411.9,1032.6],[379,1037.8],[381.2,1052.5],[378.5,1052.9],[379.3,1058.7],[389.6,1056.9],[391.7,1067.9],[381.8,1069.5],[382.9,1073.4],[384.6,1076.6],[386.9,1079.3]];
+  var sh=new THREE.Shape();pts.forEach(function(p,i){sh[i?'lineTo':'moveTo'](p[0]-405,1045-p[1]);});
+  var lowG=new THREE.ExtrudeGeometry(sh,{depth:7.9,bevelEnabled:false});lowG.rotateX(-Math.PI/2);
+  var low=new THREE.Mesh(lowG,[new THREE.MeshLambertMaterial({color:0xc9ced4}),wallMat(new THREE.MeshBasicMaterial({color:0xcbbfa8}))]);
+  low.position.set(405,0,1045);low.renderOrder=7;scene.add(low);
+  var t=hotelTex('grid','#d8cdb8','#333333'),ry=-0.3614,cx=415.6,cz=1046.2;
+  function Q(lx,lz){return[cx+Math.cos(ry)*lx+Math.sin(ry)*lz,cz-Math.sin(ry)*lx+Math.cos(ry)*lz];}
+  var tw=faceBox(16.6,85,50,cx,42.5,cz,t,t,t,t,0xb8b0a0);tw.rotation.y=ry;
+  var top=lmBoxMesh(12,4,18,cx,87,cz,0xb9b2a4,1);top.rotation.y=ry;
+  [[0,25.5,ry,12],[8.8,0,ry+Math.PI/2,18],[-8.8,0,ry-Math.PI/2,18]].forEach(function(q){
+   var a=Q(q[0],q[1]);signPlane('MYSTAYS PREMIER',q[3],4.5,a[0],79,a[1],q[2],'#333333','#ffffff');});})();
+ // Hotel North City (Minami 9 Nishi 1): the survey's own building; only its name on the street wall.
+ signPlane('HOTEL NORTH CITY',16,3.4,445.8,24,1051.5,-1.921,'#3a332c','#ffffff');
  HOTEL_PERM.forEach(function(p){
   hotelBlock(p[1],p[2],p[3],p[4],p[5],p[6],p[7],p[8],p[9],p[10],p[11],p[12]);});
  // Hotel Sosei Sapporo MGallery (Kita 2 Higashi 3, Sapporo Factory
@@ -7548,7 +7621,7 @@ STN.frame=function(day,hour){
  // tower behind a windowless red-brown low-rise, with the
  // green glass pyramid of the atrium on its roof.
  (function polestar(){
-  var cx=-419,cz=-707;
+  var cx=-448.6,cz=-705.5; // survey outline 52x45 m, 27.6 m; the old box (-419,-707) lay across it and its two neighbours
   function P(lx,lz){return gridP(cx,cz,lx,lz);}
   var lowTex=canvasTex(512,256,function(g){
    g.fillStyle='#7a4034';g.fillRect(0,0,512,256);
@@ -7556,21 +7629,21 @@ STN.frame=function(day,hour){
    for(var y=0;y<256;y+=18){g.beginPath();g.moveTo(0,y);g.lineTo(512,y);g.stroke();}
    g.fillStyle='#8a8d90';g.fillRect(196,30,120,196);
    g.fillStyle='rgba(255,232,190,0.95)';g.fillRect(216,170,80,56);});
-  var lp=P(0,14);
-  faceBox(64,16,30,lp[0],8,lp[1],lowTex,lowTex,lowTex,lowTex,0x6a4a40);
+  var lp=P(0,11);
+  faceBox(50,13.7,21,lp[0],6.85,lp[1],lowTex,lowTex,lowTex,lowTex,0x6a4a40);
   var towerTex=hotelTex('grid','#eeece8','#6e4a3a');
-  var tp=P(0,-12);
-  faceBox(58,46,30,tp[0],23,tp[1],towerTex,towerTex,towerTex,towerTex,0x9aa2a8);
-  lmBox(60,1.3,32,tp[0],46.7,tp[1],0xdfe7ef,0.9);
-  var pyr=new THREE.Mesh(new THREE.ConeGeometry(15,18,4),
+  var tp=P(0,-10.4);
+  faceBox(52,27.6,24,tp[0],13.8,tp[1],towerTex,towerTex,towerTex,towerTex,0x9aa2a8);
+  lmBox(52.6,1.3,24.6,tp[0],28.2,tp[1],0xdfe7ef,0.9);
+  var pyr=new THREE.Mesh(new THREE.ConeGeometry(7,8,4),
    new THREE.MeshBasicMaterial({color:0x4d8a7a,transparent:true,opacity:0.82,depthWrite:true}));
-  var pp=P(-20,12);
-  pyr.position.set(pp[0],16+9,pp[1]);pyr.rotation.y=0.184+Math.PI/4;
+  var pp=P(-15,11);
+  pyr.position.set(pp[0],13.7+4,pp[1]);pyr.rotation.y=0.184+Math.PI/4;
   pyr.renderOrder=8;scene.add(pyr);
-  var sp=P(0,28.9);
-  signPlane('HOTEL POLESTAR SAPPORO',44,5,sp[0],13,sp[1],0.184,'#4a3430','#f4ead8');
-  var sp2=P(0,3.4);
-  signPlane('POLESTAR',30,5,sp2[0],42,sp2[1],0.184,'#eeece8','#8a6d2f');
+  var sp=P(0,21.8);
+  signPlane('HOTEL POLESTAR SAPPORO',34,3.6,sp[0],10.6,sp[1],0.184,'#4a3430','#f4ead8');
+  var sp2=P(0,1.9);
+  signPlane('POLESTAR',26,4.4,sp2[0],23.4,sp2[1],0.184,'#eeece8','#8a6d2f');
  })();
  // Sapporo Prince Hotel (Minami 2 Nishi 11, 28F, about 107m):
  // a white cylindrical tower, small windows wrapping the drum,
@@ -7579,7 +7652,7 @@ STN.frame=function(day,hour){
   // Position and size from PLATEAU: round tower 41m across, 106m,
   // centre -912,350 (Minami 2 Nishi 11). The old drum stood on
   // Minami-2-jo street 45m north.
-  var cx=-912,cz=350;
+  var cx=-912,cz=350; // the low part and the canopy round the tower are the survey's own (13.5 m)
   var drumTex=canvasTex(1024,1024,function(g){
    g.fillStyle='#f2f0ea';g.fillRect(0,0,1024,1024);
    for(var r=0;r<26;r++)for(var c=0;c<28;c++){
@@ -7588,18 +7661,15 @@ STN.frame=function(day,hour){
    g.fillStyle='rgba(0,0,0,0.14)';
    for(var y=0;y<1024;y+=36)g.fillRect(0,y,1024,2);});
   drumTex.wrapS=THREE.RepeatWrapping;
-  var drum=new THREE.Mesh(new THREE.CylinderGeometry(20.5,20.5,100,36,1,true),
+  var drum=new THREE.Mesh(new THREE.CylinderGeometry(20.5,20.5,107,36,1,true),
    new THREE.MeshBasicMaterial({map:drumTex,transparent:true,opacity:1,depthWrite:true}));
-  drum.position.set(cx,7+50,cz);drum.renderOrder=7;scene.add(drum);
+  drum.position.set(cx,53.5,cz);drum.renderOrder=7;scene.add(drum);
   var crown=new THREE.Mesh(new THREE.CylinderGeometry(21,21,7,36,1,true),
    new THREE.MeshBasicMaterial({color:0x22262c,transparent:true,opacity:1,depthWrite:true}));
   crown.position.set(cx,103.5,cz);crown.renderOrder=7;scene.add(crown);
   var cap=new THREE.Mesh(new THREE.CylinderGeometry(21,21,1.4,36),
    new THREE.MeshLambertMaterial({color:0xdfe7ef,transparent:true,opacity:1,depthWrite:true}));
   cap.position.set(cx,107.7,cz);cap.renderOrder=7;scene.add(cap);
-  var pod=new THREE.Mesh(new THREE.CylinderGeometry(24,25,7,36),
-   new THREE.MeshBasicMaterial({color:0x5d8a94,transparent:true,opacity:1,depthWrite:true}));
-  pod.position.set(cx,3.5,cz);pod.renderOrder=7;scene.add(pod);
   signPlane('Prince Hotel',30,6,cx,103.5,cz+21.6,0.184,'#22262c','#ffffff');
   signPlane('Prince Hotel',30,6,cx,103.5,cz-21.6,Math.PI+0.184,'#22262c','#ffffff');
  })();
@@ -7681,9 +7751,9 @@ STN.frame=function(day,hour){
  // Dogin Building site (Odori Nishi 4): demolished from autumn
  // 2024, redevelopment tower under construction (185m, due 2028).
  (function doginSite(){
-  var cx=-68.8,cz=-72.8,fN=gridP(cx,cz,0,-22.1);
-  lmBox(57,0.6,43,cx,0.3,cz,0x8a929a,0.95);
-  siteFence(cx,cz,57,43,4);
+  var cx=-44,cz=-80.4,fN=gridP(cx,cz,0,-24.6); // the whole block, down to Ekimae-dori (Street View 2025-08)
+  lmBox(98,0.6,48,cx,0.3,cz,0x8a929a,0.95);
+  siteFence(cx,cz,98,48,4);
   signPlane(L3('道銀ビル跡地（再開発中）','DOGIN SITE (REDEVELOPMENT)'),48,6,fN[0],5.5,fN[1],Math.PI+0.184,'#24303c','#ffd76a');
   for(var fl=0;fl<4;fl++)lmBox(46,1.2,34,cx,4+fl*5.2,cz,0xb9c4ce,0.95);
   for(var gx=-20;gx<=20;gx+=10)for(var gz=-14;gz<=14;gz+=14){
@@ -7700,7 +7770,7 @@ STN.frame=function(day,hour){
  // ROUND1 sign wrapping the south-east corner, tenant boards below
  // it, a dark ground floor, and a bowling pin on the roof corner.
  (function roundOne(){
-  var cx=165,cz=530,w=34,h=32,d=44;
+  var cx=169.7,cz=535.5,w=33,h=47.3,d=41.4; // outline and height from the survey (was 165,530, 32 m)
   function P(lx,lz){return gridP(cx,cz,lx,lz);}
   function bandTex(screen){
    return canvasTex(640,640,function(g){
@@ -8322,7 +8392,7 @@ STN.frame=function(day,hour){
  // Kanamoto Hall / Sapporo Citizens Hall (Kita 1 Nishi 1, 4F, 1500 seats)
  lmBuilding(70,20,57,288,-351,'#b8a894','rgba(255,226,180,0.95)',14,4,L3('カナモトホール','KANAMOTO HALL'),'#5a4632','#f4ead8');
  // Kyosai Hall (Kita 4 Nishi 1, Kyosai Building 6F, 650 seats, 1967)
- lmBuilding(31,28,25,243.6,-814,'#b0a89c','rgba(44,58,72,0.92)',12,7,L3('共済ホール','KYOSAI HALL'),'#24303c','#ffffff');
+ lmBuilding(57,32.4,32.8,242.7,-824.6,'#b0a89c','rgba(44,58,72,0.92)',12,7,L3('共済ホール','KYOSAI HALL'),'#24303c','#ffffff');
  // Hotel Monterey Edelhof Sapporo / Maruito Sapporo Building
  // (Kita 2 Nishi 1, 22F, 93.81m, hotel 12-22F, Vienna theme)
  lmBuilding(37,48,81,292,-595,'#cfc8ba','rgba(44,58,72,0.92)',12,11,null,'#3c3430','#f4ead8');
@@ -8458,11 +8528,11 @@ STN.frame=function(day,hour){
   // Sapporo Fukoku Seimei Koshiyama Building / sitatte sapporo
   // (Kita 2 Nishi 3, 13F, 59m, 2017): snow-white large windows,
   // step garden stair rising from the avenue into the building.
-  front(-25.5,-563.9,47,44,59,'snowwin',-1,
+  front(-24.9,-568.3,42,42.4,59,'snowwin',-1, // survey outline (47x44 reached into the house to the south)
    L3('札幌フコク生命越山ビル','FUKOKU SEIMEI BLDG'),'#24303c','#ffffff',{can:2.4});
-  var sit=gridP(-25.5,-563.9,-24.6,0);signPlane('sitatte sapporo',30,5,sit[0],12,sit[1],-Math.PI/2+0.184,
+  var sit=gridP(-24.9,-568.3,-22.1,0);signPlane('sitatte sapporo',30,5,sit[0],12,sit[1],-Math.PI/2+0.184,
    '#7a5c44','#ffffff');
-  for(var st=0;st<5;st++){var sq=gridP(-25.5,-563.9,-23.6,8+st*2.4); // along the wall, not out over the lane
+  for(var st=0;st<5;st++){var sq=gridP(-24.9,-568.3,-21.1,8+st*2.4); // along the wall, not out over the lane
    lmBox(1.8,1.1+st*1.5,2.4,sq[0],0.6+st*0.75,sq[1],0xc8a878,0.95);}
   // Kita 4 Nishi 3 redevelopment site (ex-Seibu): under
   // construction since 2025-03, due 2028-07. Hoarding, concrete
@@ -8907,7 +8977,7 @@ STN.frame=function(day,hour){
   for(var i=0;i<14;i++){
    var zE=448+i*12,zW=478+i*11;
    // (none on the Don Quijote front, z 440-480: it carries its own signs)
-   if(i!==5&&(i<6||i>8)&&!(zE>440&&zE<480))board(aveX(zE)+21,12+(i%4)*3.5,zE,2.0,10,-Math.PI/2+0.184,neon[i%neon.length]);
+   if(i!==5&&(i<6||i>9)&&!(zE>440&&zE<480))board(aveX(zE)+21,12+(i%4)*3.5,zE,2.0,10,-Math.PI/2+0.184,neon[i%neon.length]);
    if(i!==3&&i!==8)board(aveX(zW)-21,11+((i+2)%4)*3.5,zW,2.0,9,Math.PI/2+0.184,neon[(i+3)%neon.length]);}
   // taxi stand row east of the crossing
   for(var tx=0;tx<5;tx++)lmBox(7,2,3,150+tx*11,1.25,404,0x2e3944,0.95);

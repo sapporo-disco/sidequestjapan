@@ -43,6 +43,7 @@ const ALLOW_ROAD=[
  [488,-282,45,'Chuo Bus Sapporo Terminal: buses drive through the ground floor'],
 ];
 const ALLOW_DOUBLE=[
+ [-913,349,4,'プリンスホテル：丸い塔のまわりを測量どおりの低い階が囲む（実物も同じ形）'],
  [-995,-219,30,'未確認 Grand Mercure: PLATEAU has a 25m block over the whole site, the hotel is drawn 68m'],
  [-421,235,12,'未確認 Shiseikan school position vs PLATEAU (small overlap)'],
  [-409,247,8,'未確認 Shiseikan school position vs PLATEAU (small overlap)'],
@@ -82,16 +83,16 @@ function margin(h,x,z){let m=1e9;for(let i=0;i<h.length;i++){const a=h[i],b=h[(i
    v.set(x,y,z).applyMatrix4(mw);pts.push([v.x,v.z]);y0=Math.min(y0,v.y);y1=Math.max(y1,v.y);}
   // an outline body (ExtrudeGeometry, e.g. an L-shaped school) is its own
   // corners, not its bounding box: the box covered the yard and the street
-  // (ROAD only; DOUBLE keeps the box hull, which the page itself uses)
-  let rp=null;if(g.type==='ExtrudeGeometry'&&g.attributes.position){const pa=g.attributes.position;rp=[];
-   for(let i=0;i<pa.count;i++){v.fromBufferAttribute(pa,i).applyMatrix4(mw);rp.push([v.x,v.z]);}}
+  // (DOUBLE looks at the flat top itself, cap, as the page does since 2026-12-27)
+  let rp=null,cap=null;if(g.type==='ExtrudeGeometry'&&g.attributes.position){const pa=g.attributes.position;rp=[];cap=[];let t=[],flat=true;
+   for(let i=0;i<pa.count;i++){v.fromBufferAttribute(pa,i).applyMatrix4(mw);rp.push([v.x,v.z]);t.push(v.x,v.z);if(Math.abs(v.y-y1)>0.05)flat=false;if(i%3===2){if(flat)cap.push(t);t=[];flat=true;}}}
   if(y1<=0.5||y1-y0<6||y0<-1||y0>1.5)return; // standing on the ground
   const hl=hull(pts),a=area(hl);if(a<60)return;
   const mats=[].concat(o.material);const op=Math.max(...mats.map(mm=>mm.transparent?mm.opacity:1));
   if(op<0.8)return;
   if(mats.some(mm=>mm.depthTest===false))seeThrough.push({cx:(Math.min(...pts.map(p=>p[0]))+Math.max(...pts.map(p=>p[0])))/2,cz:(Math.min(...pts.map(p=>p[1]))+Math.max(...pts.map(p=>p[1])))/2,st:frames(st)});
   let cx=0,cz=0;hl.forEach(p=>{cx+=p[0];cz+=p[1];});cx/=hl.length;cz/=hl.length;
-  bodies.push({h:hl,hr:rp?hull(rp):hl,a,y0,y1,cx,cz,st:frames(st),geo:g.type});}
+  bodies.push({cap,h:hl,hr:rp?hull(rp):hl,a,y0,y1,cx,cz,st:frames(st),geo:g.type});}
  (function walk(o){if(!o.visible)return;o.children.forEach(walk);
   if(!o.isMesh||o.material.type==='ShaderMaterial')return;
   const g=o.geometry,t=g&&g.type;
@@ -151,7 +152,7 @@ function margin(h,x,z){let m=1e9;for(let i=0;i<h.length;i++){const a=h[i],b=h[(i
   const mnx=Math.min(...b.h.map(p=>p[0])),mxx=Math.max(...b.h.map(p=>p[0])),mnz=Math.min(...b.h.map(p=>p[1])),mxz=Math.max(...b.h.map(p=>p[1]));
   const cnt=new Map();
   for(let z=Math.floor(mnz)+0.5;z<mxz;z++)for(let x=Math.floor(mnx)+0.5;x<mxx;x++){
-   if(margin(b.h,x,z)<1)continue;const id=cellAt(x,z);if(id)cnt.set(id,(cnt.get(id)||0)+1);}
+   if(margin(b.h,x,z)<1||b.cap&&!b.cap.some(t=>{const s1=(t[2]-t[0])*(z-t[1])-(t[3]-t[1])*(x-t[0]),s2=(t[4]-t[2])*(z-t[3])-(t[5]-t[3])*(x-t[2]),s3=(t[0]-t[4])*(z-t[5])-(t[1]-t[5])*(x-t[4]);return s1>=0&&s2>=0&&s3>=0||s1<=0&&s2<=0&&s3<=0;}))continue;const id=cellAt(x,z);if(id)cnt.set(id,(cnt.get(id)||0)+1);}
   cnt.forEach((n,id)=>{const c=comps[id];if(n<25||n<0.3*Math.min(c.cells,b.a))return;
    if(ALLOW_DOUBLE.some(a=>Math.hypot(a[0]-c.cx,a[1]-c.cz)<a[2]))return;
    const k=id;const prev=dbl.get(k);if(prev&&prev.n>=n)return;
