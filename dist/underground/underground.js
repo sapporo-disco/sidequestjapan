@@ -8459,6 +8459,9 @@ STN.frame=function(day,hour){
   faceBox(34,13,85,RX,6.5,RZ,brickTex(false),brickTex(false),
    brickTex(true),brickTex(true),0x4a3a34);
   lmBox(5,2,85,RX,18.2,RZ,0xdfe7ef,0.9);
+  (function(){var sh=new THREE.Shape();sh.moveTo(-16.6,0);sh.lineTo(16.6,0);sh.lineTo(0,6.7); // brick gables: the ends were open under the roof
+   var g=new THREE.ExtrudeGeometry(sh,{depth:84.6,bevelEnabled:false});g.translate(0,0,-42.3);
+   var m=new THREE.Mesh(g,new THREE.MeshLambertMaterial({color:0x6b3d2f}));m.position.set(RX,12.9,RZ);m.rotation.y=0.184;m.renderOrder=7;scene.add(m);})();
   [-9,9].forEach(function(off){
    var roof=lmBoxMesh(19,1,85,RX+off*0.9,16.2,RZ-off*0.168,0x5f6a66,0.97);
    roof.rotation.z=off<0?0.42:-0.42;});
@@ -8483,14 +8486,14 @@ STN.frame=function(day,hour){
     if(prev)beam(prev,pt,0.35,0xe8eef2);
     prev=pt;}}
   // black chimney with the white Sapporo Beer lettering, brick base
-  var chim=new THREE.Mesh(new THREE.CylinderGeometry(2.2,4.6,58,14),
+  var chim=new THREE.Mesh(new THREE.CylinderGeometry(2.1,3.6,58,14),
    new THREE.MeshLambertMaterial({color:0x22262c,transparent:true,
     opacity:1,depthWrite:true}));
-  chim.position.set(833,36,-702);chim.renderOrder=8;scene.add(chim);
-  var base=new THREE.Mesh(new THREE.CylinderGeometry(8,9,8,14),
+  chim.position.set(823.8,36,-705.9);chim.renderOrder=8;scene.add(chim);
+  var base=new THREE.Mesh(new THREE.CylinderGeometry(4.1,4.4,8,14),
    new THREE.MeshLambertMaterial({color:0x5a3428,transparent:true,
     opacity:1,depthWrite:true}));
-  base.position.set(833,4,-702);base.renderOrder=8;scene.add(base);
+  base.position.set(823.8,4,-705.9);base.renderOrder=8;scene.add(base);
   var chimTex=canvasTex(256,1024,function(g){
    g.fillStyle='#22262c';g.fillRect(0,0,256,1024);
    g.fillStyle='#c0272d';g.save();g.translate(128,84);g.beginPath();
@@ -8501,8 +8504,8 @@ STN.frame=function(day,hour){
    g.fillStyle='#ffffff';g.textAlign='center';g.font='900 104px sans-serif';
    'サッポロビール'.split('').forEach(function(ch,i){
     g.fillText(ch,128,300+i*104);});});
-  texPlane(chimTex,6,42,833-0.183*4,38,-702+0.983*4,0.184);
-  texPlane(chimTex,6,42,833+0.183*4,38,-702-0.983*4,Math.PI+0.184);
+  texPlane(chimTex,6,42,823.8-0.183*3.4,38,-705.9+0.983*3.4,0.184);
+  texPlane(chimTex,6,42,823.8+0.183*3.4,38,-705.9-0.983*3.4,Math.PI+0.184);
   // south of Kita-2-jo: 1-jo-kan, Frontier-kan and the cinema block,
   hotelPoly([[811.4,-585.7],[793.4,-582],[789.7,-603.7],[808.2,-607.3],[807.4,-611.3],[947.3,-632.6],[952.1,-606.9],[812.3,-580.9]],21.9,mall,0,0,FS,FB,FF,0,90);
   hotelPoly([[861.9,-576.8],[870,-534.2],[853.8,-531.1],[855.4,-523],[847.4,-521.5],[848.6,-515.2],[806.6,-507.2],[795.8,-564.3]],32.9,mall);
