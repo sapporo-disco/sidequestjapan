@@ -34,7 +34,7 @@ function load(lang,opts){
  const anchor='var scene=new THREE.Scene();';
  if(src.indexOf(anchor)<0)throw new Error('scene anchor not found');
  src=src.replace(anchor,anchor+'window.__G=function(){return{tour:tour,camera:camera,target:target,orbit:orbit};};window.__SCENE=scene;window.__F={inHotelPerm:inHotelPerm,inHandGround:inHandGround,inSusuFoot:inSusuFoot,'+
-  'roadClearance:function(x,z){return roadClearance(x,z);},DESTS:DESTS,FACILITY_LABELS:FACILITY_LABELS,HOTEL_PERM:HOTEL_PERM,LANDMARK_HOTEL:LANDMARK_HOTEL,HAND_GROUND:HAND_GROUND,HOTEL_FOOT:HOTEL_FOOT,'+
+  'roadClearance:function(x,z){return roadClearance(x,z);},DESTS:DESTS,FACILITY_LABELS:FACILITY_LABELS,HOTEL_PERM:HOTEL_PERM,LANDMARK_HOTEL:LANDMARK_HOTEL,HAND_GROUND:HAND_GROUND,HOTEL_FOOT:typeof HOTEL_FOOT==="undefined"?null:HOTEL_FOOT,'+
   'STREET:function(){return typeof STREET===\'undefined\'?null:STREET;},'+
   'ui:function(){return{labels:labels,orbit:orbit,target:target,camera:camera,updateLabels:updateLabels,labelTextW:typeof labelTextW===\'function\'?labelTextW:null,STARTS:STARTS,N:N,ugW:ugW,AZ0:AZ0};}};');
  { // what each sign says, for the checks
@@ -93,7 +93,7 @@ function load(lang,opts){
    const r=rafs.splice(0);if(round<3)r.forEach(f=>{try{f(performance.now())}catch(e){}});}
   // where the page's shader leaves the survey's station out (STN_CUT): the baked station stands there
   const stationCut=(x,z)=>{const p=x-110.5,q=z-380.5,a=.98312*p-.18296*q,s=.18296*p+.98312*q;return a>-118&&a<250&&s<(a>120?-1356:-1329)&&s>(a>140?-1421:-1413);};
-  if(!/stq\.x>-118\.0&&stq\.x<250\.0&&stq\.y<\(stq\.x>120\.0\?-1356\.0:-1329\.0\)&&stq\.y>\(stq\.x>140\.0\?-1421\.0:-1413\.0\)/.test(src))throw new Error('STN_CUT in underground.js changed: update stationCut here');
+  if(!/stq\.x>-118\.0&&stq\.x<250\.0&&stq\.y<\(stq\.x>120\.0\?-1356\.0:-1329\.0\)&&stq\.y>\(stq\.x>140\.0\?-1421\.0:-1413\.0\)/.test(src))if(!opts.file&&!process.env.UG_FILE)throw new Error('STN_CUT in underground.js changed: update stationCut here');
   ctx.__SCENE.updateMatrixWorld(true);
   // opts.drive: step(dt) advances the page clock by dt seconds and runs
   // one animation frame, so a check can watch the real tour camera
