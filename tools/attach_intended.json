@@ -270,6 +270,11 @@
    "building": "ミレド",
    "part": "入口のひさし",
    "reason": "歩道の上の入口のひさし。車道には出ない（Claude判定 2026-12-26）"
-  }
+  },
+  {"key": "OVERHANG | bougainvillea | ? < signPlane < ? | -425,285", "building": "狸小路7丁目の門", "part": "門の看板", "reason": "道の上の狸小路の門に付く看板。隣のホテルの物ではない（Claude判定 2026-12-27）"},
+  {"key": "OVERHANG | bougainvillea | ? < signPlane < ? | -425,285", "building": "狸小路7丁目の門", "part": "門の看板", "reason": "道の上の狸小路の門に付く看板。隣のホテルの物ではない（Claude判定 2026-12-27）"},
+  {"key": "OVERHANG | jrinnNorth2 | ? < signPlane < hotelBlock | 160,-560", "building": "JRイン札幌北2条の隣のホテル", "part": "東の面の看板", "reason": "隣のホテルの壁に付いている。JRインの低い所の物ではない（Claude判定 2026-12-27）"},
+  {"key": "OVERHANG | apaOdoriSouth | ? < signPlane < hotelBlock | -395,175", "building": "アパホテル 大通南", "part": "東の面の看板", "reason": "高い棟の壁に付いている。低い棟は看板より下（Claude判定 2026-12-27）"},
+  {"key": "OVERHANG | kokoOdori | ? < signPlane < hotelBlock | -280,110", "building": "KOKO HOTEL 札幌大通", "part": "南の面の看板", "reason": "高い棟の壁に付いている。低い棟は看板より下（Claude判定 2026-12-27）"}
  ]
 }

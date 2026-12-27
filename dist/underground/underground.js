@@ -4142,9 +4142,8 @@ function loveFacade(id,f){
     g.fillText(L3('元祖 さっぽろ','GANSO SAPPORO'),512,112);
     g.fillStyle='#c8102e';g.font='900 118px sans-serif';
     g.fillText(L3('ラーメン横丁','RAMEN YOKOCHO'),512,262);});
-   var rp=lmP(f,5,f.d/2+0.75); // clear of the Holiday Inn podium face next door
-   texPlane(rTex,22,6.9,rp[0],7.5,rp[1],f.rot);
-   texPlane(rTex,22,6.9,rp[0],7.5,rp[1],Math.PI+f.rot);}
+   var rw=Math.min(22,southE.len*0.94); // on the wall over the alley mouth (it reached 8 m past the corner while the Holiday Inn box stood there)
+   texPlane(rTex,rw,rw*0.314,southE.mx+southE.nx*0.42,4.7+rw*0.157,southE.mz+southE.nz*0.42,southE.ry);}
  });})();
 // Drugstores (2026-12-11): tenants in buildings already drawn, so
 // no second building. Each row of tools/landmarks.json (id drug*,
