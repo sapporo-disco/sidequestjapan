@@ -7427,7 +7427,7 @@ STN.frame=function(day,hour){
   '409,396':[[405.8,400.7,24,12,44.5]],'-56,507':[[-55.3,516,44,36,59.5],[-48.9,490.4,22,12,59]],'96,681':[[97.8,682.7,21,46,47]],
   '286,803':[[289.2,803.9,36,73,41.1],[270.6,813,6,18,41]],'16,-450':[[16.2,-451.6,23,23,41]],'568,-22':[[570.5,-22.5,39,16,22]],
   '74,-644':[[74.5,-644.1,25,14,38.4]],'260,-687':[[259.6,-689,20,36,34]],'-432,-917':[[-431.6,-917.6,51,11,33.7]],'-272,346':[[-273.2,347.7,13,29,38]],
-  '-302,483':[[-291.6,487.2,23,36,34.9]],'196,673':[[197,674.2,22.4,25.8,35.2]],'-199,717':[[-198.7,721.5,21,11,38.3]],
+  '-289,97':[[-281,90.9,15.2,33.1,32.4],[-287.4,97.9,20.5,44.4,8.8]],'-302,483':[[-291.6,487.2,23,36,34.9],[-323.3,505.4,43,9.6,34.9]],'196,673':[[197,674.2,22.4,25.8,35.2]],'-199,717':[[-198.7,721.5,21,11,38.3]],
   '582,384':[[583.9,385.5,46,11.5,34.3],[597.9,390.4,19.4,8.7,32]],'213,818':[[215.5,818,17,9,34.6]],'32,1020':[[32.8,1016.3,15,13,35.6]],'-470,-970':[[-470.9,-971.9,29,12,46]],
   '175,-1149':[[173.8,-1158.4,25,13,45],[169.9,-1143.5,12,15,49]],'-407,179':[[-408.1,178.7,28,43,37.8],[-392.4,180.5,4.1,15.8,18.4]],'-597,357':[[-597,359.5,17,25,33]],
   '-343,642':[[-341.2,646.2,28,21,35.7]],'-377,707':[[-376.1,709.4,15,29,36.2]],'2,823':[[4.1,826.2,21,29,35.8]],'23,-547':[[25.1,-549.4,15,10,27.6]],
@@ -7682,7 +7682,8 @@ STN.frame=function(day,hour){
  hotelPoly([[419.8,1134.8],[446.3,1143.8],[441.3,1158.3],[430.8,1156.3],[417.3,1193.3],[400.8,1187.3]],9,'glass','#8a6a4a','#8a6a4a');
  hotelPoly([[419.8,1134.8],[446.3,1143.8],[441.3,1158.3],[430.8,1156.3],[417.3,1193.3],[400.8,1187.3]],44,'grid','#f0ece4','#8a6a4a','COURTYARD by Marriott','#3a3128','#ffffff',9);
  // San Gran Hotel (Kita 1 Nishi 4, 4F and up): the survey's own 34 m building; a 26 m box had stood in the middle of it
- polySigns([[-59,-297.5],[-47.3,-235.3],[-68.3,-231.3],[-82.3,-302.3],[-60.3,-306.3]],33.5,'SAN GRAN HOTEL','#ffffff','#5a3a6a');
+ signPlane('SAN GRAN HOTEL',15,4.2,-71.4,31,-304.8,Math.PI+0.184,'#ffffff','#5a3a6a'); // its two street fronts; the long sides stand against the neighbours
+ signPlane('SAN GRAN HOTEL',15,4.2,-58.9,35.4,-232.4,0.184,'#ffffff','#5a3a6a');
  // Sapporo Grand Hotel: the survey's own building with its name on the 58 m tower (it hung on the bank's building, Kita 1 Nishi 4 SE)
  polySigns([[-66.3,-449.8],[-57.8,-406.8],[-89.8,-400.3],[-99.3,-443.3]],58.4,L3('札幌グランドホテル','SAPPORO GRAND HOTEL'),'#f4ead8','#3c3430');
  // Hotel North City (Minami 9 Nishi 1; open, guests' reviews of November 2026)
@@ -8454,41 +8455,43 @@ STN.frame=function(day,hour){
      g.closePath();g.fill();g.restore();}});}
   var mall=mallTex(false),mallSign=mallTex(true);
   // Renga-kan: brick, gabled, red star on the south gable
-  faceBox(32,19,85,794.5,9.5,-692.7,brickTex(false),brickTex(false),
+  // All of it on the survey's outlines since 2026-12-27: the boxes stood 10-20 m too far south-west and left bare yards.
+  var RX=793.2,RZ=-698.8;mall.tileW=124;
+  faceBox(34,13,85,RX,6.5,RZ,brickTex(false),brickTex(false),
    brickTex(true),brickTex(true),0x4a3a34);
-  lmBox(5,2,85,794.5,21,-692.7,0xdfe7ef,0.9);
+  lmBox(5,2,85,RX,18.2,RZ,0xdfe7ef,0.9);
   [-9,9].forEach(function(off){
-   var roof=lmBoxMesh(19,1,85,794.5+off*0.9,20.2,-692.7-off*0.168,0x5f6a66,0.97);
+   var roof=lmBoxMesh(19,1,85,RX+off*0.9,16.2,RZ-off*0.168,0x5f6a66,0.97);
    roof.rotation.z=off<0?0.42:-0.42;});
+  hotelPoly([[807.6,-733.6],[805.5,-744.4],[834,-748.8],[836.8,-733.7],[848.2,-731.5],[847.9,-725.5],[826.2,-726.8],[829,-712],[814,-709.5]],13.4,mall);
   // 2-jo-kan (south) and 3-jo-kan (north) of the atrium
-  faceBox(124,20,30,877.6,10,-662,mall,mall,mallSign,mall,0x8a929a);
-  faceBox(134,20,42,884,10,-736,mall,mall,mall,mallSign,0x8a929a);
-  lmBox(118,1,26,877.6,20.5,-662,0xcbd6df,0.82);
-  lmBox(126,1,38,884,20.5,-736,0xcbd6df,0.82);
+  var FS='SAPPORO FACTORY',FB='#e3dccb',FF='#7a2a1e';
+  hotelPoly([[872.9,-678.2],[917.3,-686.4],[914.9,-699.2],[955.8,-706.8],[963.5,-665.4],[831.2,-640.8],[823.4,-682.6],[870.5,-691.4]],19.7,mall,0,0,FS,FB,FF,0,90);
+  hotelPoly([[952.6,-757.3],[956,-744.3],[950,-739.6],[850.4,-720.7],[845.1,-748.4],[944.6,-767.4]],20.4,mall,0,0,FS,FB,FF,0,90);
   // Atrium: glass barrel vault running east-west between them
-  faceBox(104,13,34,882,6.5,-693,mall,mall,mall,mall,0x9fb4bc);
+  hotelPoly([[945.2,-738.7],[951.3,-706],[914.9,-699.2],[917.3,-686.4],[872.9,-678.2],[870.5,-691.4],[860.6,-689.6],[852.7,-721.1]],13,mall);
   var vault=new THREE.Mesh(
-   new THREE.CylinderGeometry(17,17,104,24,1,true),
+   new THREE.CylinderGeometry(16,16,94,24,1,true),
    new THREE.MeshLambertMaterial({color:0xa8c8d4,transparent:true,
     opacity:0.45,depthWrite:false,side:THREE.DoubleSide}));
   vault.rotation.z=Math.PI/2;vault.rotation.y=0.184;
-  vault.position.set(882,13,-693);vault.renderOrder=8;scene.add(vault);
+  vault.position.set(901.6,13.4,-713.2);vault.renderOrder=8;scene.add(vault);
   for(var rx=-48;rx<=48;rx+=12){
    var prev=null;
    for(var a=0;a<=6;a++){
-    var lx=rx,ly=13+17*Math.sin(a*Math.PI/6),lz=-17*Math.cos(a*Math.PI/6);
-    var q=gridP(882,-693,lx,lz),pt=[q[0],ly,q[1]];
+    var lx=rx*0.97,ly=13.4+16*Math.sin(a*Math.PI/6),lz=-16*Math.cos(a*Math.PI/6);
+    var q=gridP(901.6,-713.2,lx,lz),pt=[q[0],ly,q[1]];
     if(prev)beam(prev,pt,0.35,0xe8eef2);
     prev=pt;}}
   // black chimney with the white Sapporo Beer lettering, brick base
   var chim=new THREE.Mesh(new THREE.CylinderGeometry(2.2,4.6,58,14),
    new THREE.MeshLambertMaterial({color:0x22262c,transparent:true,
     opacity:1,depthWrite:true}));
-  chim.position.set(826,36,-684);chim.renderOrder=8;scene.add(chim);
+  chim.position.set(833,36,-702);chim.renderOrder=8;scene.add(chim);
   var base=new THREE.Mesh(new THREE.CylinderGeometry(8,9,8,14),
    new THREE.MeshLambertMaterial({color:0x5a3428,transparent:true,
     opacity:1,depthWrite:true}));
-  base.position.set(826,4,-684);base.renderOrder=8;scene.add(base);
+  base.position.set(833,4,-702);base.renderOrder=8;scene.add(base);
   var chimTex=canvasTex(256,1024,function(g){
    g.fillStyle='#22262c';g.fillRect(0,0,256,1024);
    g.fillStyle='#c0272d';g.save();g.translate(128,84);g.beginPath();
@@ -8499,16 +8502,12 @@ STN.frame=function(day,hour){
    g.fillStyle='#ffffff';g.textAlign='center';g.font='900 104px sans-serif';
    'サッポロビール'.split('').forEach(function(ch,i){
     g.fillText(ch,128,300+i*104);});});
-  texPlane(chimTex,6,42,826-0.183*4,38,-684+0.983*4,0.184);
-  texPlane(chimTex,6,42,826+0.183*4,38,-684-0.983*4,Math.PI+0.184);
+  texPlane(chimTex,6,42,833-0.183*4,38,-702+0.983*4,0.184);
+  texPlane(chimTex,6,42,833+0.183*4,38,-702-0.983*4,Math.PI+0.184);
   // south of Kita-2-jo: 1-jo-kan, Frontier-kan and the cinema block,
-  // on the city2.json footprints centred 845,-541 and 901,-578
-  faceBox(170,16,36,880,8,-590,mall,mall,mallSign,mall,0x8a929a);
-  faceBox(67,25,58,845,12.5,-541,mall,mall,mallSign,mall,0x8a929a);
-  faceBox(82,16,62,912,8,-562,mall,mall,mall,mall,0x8a929a);
-  lmBox(162,1,32,880,16.5,-590,0xcbd6df,0.82);
-  lmBox(61,1,52,845,25.5,-541,0xcbd6df,0.82);
-  lmBox(76,1,56,912,16.5,-562,0xcbd6df,0.82);
+  hotelPoly([[811.4,-585.7],[793.4,-582],[789.7,-603.7],[808.2,-607.3],[807.4,-611.3],[947.3,-632.6],[952.1,-606.9],[812.3,-580.9]],21.9,mall,0,0,FS,FB,FF,0,90);
+  hotelPoly([[861.9,-576.8],[870,-534.2],[853.8,-531.1],[855.4,-523],[847.4,-521.5],[848.6,-515.2],[806.6,-507.2],[795.8,-564.3]],32.9,mall);
+  hotelPoly([[884.3,-574.4],[875.2,-592.6],[950.8,-606.2],[964.1,-592.3],[968.8,-570.7],[960.9,-559.1],[955.4,-562.8],[935.8,-533.7],[921.6,-543.3],[912.3,-529.4],[883.6,-548.7],[896.2,-567.5]],23.8,mall);
  })();
  // Sapporo Sosei Square is drawn once, in the detailed block below
  // (soseiSquare). An older second copy stood here as well; the two

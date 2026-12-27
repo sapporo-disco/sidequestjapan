@@ -19,6 +19,8 @@
 // check_signs (2026-12-26: no sign or picture sheet hangs in the air without a wall, posts or a roof; --selftest),
 // check_road (2026-12-26: nothing sticks out into a street as it is drawn -- bodies, canopies, signs, huts, fences,
 //   tree trunks, the river park at the crossings, and the city's own buildings; --selftest),
+// check_remnant (2026-12-27: a hand-made building that is too wide or beside its place takes the neighbour's roof away: bare lot, lone wall,
+//   a house stuck half in it; --selftest), check_dests (every destination stands at its own building and its sign can be seen),
 // check_world --selftest and check_underground --selftest (deliberately misplaced samples of every kind must all be caught),
 // check_ceiling LIVE (2026-12-17: the tour camera never comes up through or over a passage ceiling; the exit climb is a stairway with a stair ceiling).
 // check_camera (2026-12-16: every Points cloud tagged userData.pointsOk, nothing floats; pinch zoom never puts the camera inside a building or makes it jump).
@@ -29,7 +31,7 @@
 const cp=require('child_process'),path=require('path');
 const NOSCREEN=process.argv.includes('--no-screen');
 let bad=0;
-for(const t of ['check_gates','check_station','check_ground','check_underground','check_overlap','check_attach','test_attach_helpers','check_tour_walls','check_tour_gates','check_tour_screen','check_tour_screen LIVE','check_ceiling LIVE','check_ug_plan','check_plateau_ug','check_plateau_ug --selftest','check_exit_list','check_world','check_camera','check_world --selftest','check_signs','check_road','check_road --selftest','check_lost','check_lost --selftest','check_signs --selftest','check_underground --selftest','world_regress']){
+for(const t of ['check_gates','check_station','check_ground','check_underground','check_overlap','check_attach','test_attach_helpers','check_tour_walls','check_tour_gates','check_tour_screen','check_tour_screen LIVE','check_ceiling LIVE','check_ug_plan','check_plateau_ug','check_plateau_ug --selftest','check_exit_list','check_world','check_camera','check_world --selftest','check_signs','check_road','check_road --selftest','check_lost','check_lost --selftest','check_remnant','check_remnant --selftest','check_dests','check_signs --selftest','check_underground --selftest','world_regress']){
  const [name,arg]=t.split(' '),live=arg==='LIVE';
  if(NOSCREEN&&(name==='check_tour_screen'||name==='check_ceiling')){console.log('== '+t+' (skipped: --no-screen)');continue;}
  console.log('== '+t);

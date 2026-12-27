@@ -45,6 +45,7 @@ const OUTI=args.indexOf('--out'),EXPI=args.indexOf('--export'),EXPORT=[],SELFTES
 const REALH=(()=>{try{return JSON.parse(fs.readFileSync(path.join(__dirname,'real_heights.json'),'utf8')).rows;}catch(e){return [];}})();
 function officialTop(x,z){let t=0;for(const r of REALH){if(Math.hypot(x-r.x,z-r.z)>(r.r||15))continue;
  const v=r.h?r.h*1.05+2:r.floors?r.floors*3.6+6:0;if(v>t)t=v;}return t;}
+const GONE=JSON.parse('['+fs.readFileSync(path.join(__dirname,'build_street_fit.js'),'utf8').match(/const GONE=\[([\s\S]*?)\];/)[1].replace(/\/\/.*$/gm,'')+']'); // lots cleared since the survey: a yard there is right
 const KNOWN=path.join(__dirname,'world_known.json'),SNAP=path.join(__dirname,'world_snapshot.json'),MOVES=path.join(__dirname,'world_moves_ok.json');
 const city=JSON.parse(fs.readFileSync(path.join(ROOT,'dist/sky/city2.json')));
 const lined=city.roads.map(r=>({c:r.c,p:r.p.map(q=>q.slice())})); // the street as mapped: which way it runs (a fitted lane bends a little round houses)
@@ -206,7 +207,7 @@ let THREE_V=null;const LOWB={on:true};
    if(off)riverOff[mk0]=(riverOff[mk0]||0)+off;}
   // a ground surface (park lawn, plaza, snow) lying across a real road: the park closes the street
   if(y1<2.5&&y0>-0.5&&(x1-x0)*(z1-z0)>80&&x1-x0<500&&z1-z0<500&&!blue&&!/Tram|tram|road|Road|crosswalk|zebra|asphalt|ekimaeDori|bridge|Bridge/.test(maker(st))&&waterDist((x0+x1)/2,(z0+z1)/2)>6){let n=0,k=0;footSamples(bb,mw,8,(x,z)=>{k++;if(inRoad(x,z))n++;});
-   if(LOWB.on&&(x1-x0)*(z1-z0)>300){let nb=0;footSamples(bb,mw,8,(x,z)=>{if(realAt(x,z,0))nb++;});if(nb/k>=0.3){const yk=maker(st)+'|'+g.type.replace('BufferGeometry','').replace('Geometry','');(onBldg[yk]=onBldg[yk]||[]).push([+((x0+x1)/2).toFixed(1),+((z0+z1)/2).toFixed(1),Math.round(nb/k*100),lineOf(st)]);pts.push({x:+((x0+x1)/2).toFixed(1),z:+((z0+z1)/2).toFixed(1),y:0.5,kind:'yard',maker:yk,pct:Math.round(nb/k*100)});}}
+   if(LOWB.on&&(x1-x0)*(z1-z0)>300&&!GONE.some(b=>(x0+x1)/2>b[0]&&(x0+x1)/2<b[2]&&(z0+z1)/2>b[1]&&(z0+z1)/2<b[3])){let nb=0;footSamples(bb,mw,8,(x,z)=>{if(realAt(x,z,0))nb++;});if(nb/k>=0.3){const yk=maker(st)+'|'+g.type.replace('BufferGeometry','').replace('Geometry','');(onBldg[yk]=onBldg[yk]||[]).push([+((x0+x1)/2).toFixed(1),+((z0+z1)/2).toFixed(1),Math.round(nb/k*100),lineOf(st)]);pts.push({x:+((x0+x1)/2).toFixed(1),z:+((z0+z1)/2).toFixed(1),y:0.5,kind:'yard',maker:yk,pct:Math.round(nb/k*100)});}}
    if(n/k>=0.12){const gk2=maker(st)+'|'+g.type.replace('BufferGeometry','').replace('Geometry','');(onGround[gk2]=onGround[gk2]||[]).push([+((x0+x1)/2).toFixed(1),+((z0+z1)/2).toFixed(1),Math.round(n/k*100),lineOf(st)]);pts.push({x:+((x0+x1)/2).toFixed(1),z:+((z0+z1)/2).toFixed(1),y:0.5,kind:'ground',maker:gk2,pct:Math.round(n/k*100)});}}
   if(y1<0.6||y0<-1.5||y0>80)return;if(x1-x0>500||z1-z0>500)return;
   const mk=maker(st)+'|'+g.type.replace('BufferGeometry','').replace('Geometry','');const cx=(x0+x1)/2,cz=(z0+z1)/2;
