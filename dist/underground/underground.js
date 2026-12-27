@@ -910,10 +910,10 @@ var FACILITY_LABELS=[ // [x,y,z,text] shown only when zoomed in; real positions
  [293,40,115,'ベガスベガス'],[36,38,160,'ベガスベガス狸小路店'],[244,44,-885,'ベガスベガス札幌店'],
  [32,60,-859,'ひまわりタワー'],[64,52,-822,'東急百貨店'],[240,56,-600,'ニューオータニイン札幌'],
  [-136,110,-545,'赤れんがテラス'],[-165,110,-666,'日本生命札幌ビル'],[-149,16,-604,'北3条広場'],[-309,38,-925,'紀伊國屋書店'],[-297,18,-854,'旧住友生命札幌ビル跡地'],
- [-306,80,-784,'アスティ45'],[-78,58,-372,'札幌グランドホテル'],[-185,36,-350,'中央警察署'],
+ [-306,80,-784,'アスティ45'],[-78,60,-425,'札幌グランドホテル'],[-185,36,-350,'中央警察署'],
  [-75,24,-65,'道銀ビル跡地（再開発中）'],[165,42,530,'ラウンドワンすすきの'],[254,48,311,'かに将軍 札幌本店'],[561,56,197,'フェアフィールド・バイ・マリオット札幌'],[255,124,-462,'さっぽろ創世スクエア・hitaru'],[288,30,-363,'カナモトホール'],[428,70,1232,'インターコンチネンタル札幌'],[244,38,-812,'共済ホール'],[290,104,-603,'ホテルモントレエーデルホフ札幌'],[194,88,-337,'札幌市役所'],[488,36,-282,'中央バス札幌ターミナル'],[855,50,-693,'サッポロファクトリー'],
  [97,26,1074,'Zepp Sapporo'],[300,16,880,'鴨々川'],
- [124,44,152,'AOAO SAPPORO'],[-40,182,-990,'JRタワー展望室T38'],
+ [124,44,152,'AOAO SAPPORO'],[29,182,-1026,'JRタワー展望室T38'],
  [-70,24,1750,'北海道立文学館'],[170,20,1330,'八窓庵・日本庭園'],
  [-776,24,-534,'北海道大学植物園'],[-554,42,-470,'北海道立アイヌ総合センター'],
  [55,40,-170,'道新ホール'],[-190,30,270,'シアターキノ'],
@@ -938,16 +938,16 @@ var AREA_LABELS=[ // [x,z,key]
 
 // destinations: node = nearest underground node; pos = surface position
 var DESTS=[
- {id:'nikko',area:'sapporo',node:'jr',pos:[-63,-1002],addr:'北5条西2丁目5',exJa:'JR札幌駅南口・東改札から直結',exZh:'JR札幌站南口・東剪票口直達',wJa:'徒歩約3分',wZh:'步行約3分鐘'},
- {id:'gracery',area:'sapporo',node:'apia',pos:[-165,-754],addr:'北4条西4-1',exJa:'アピアから直結',exZh:'從APIA地下街直達',wJa:'地下街通行は23時頃まで',wZh:'地下街通行至23點左右'},
- {id:'solaria',area:'sapporo',node:'sapporoSta',pos:[-305,-796],addr:'北4条西5丁目1-2',exJa:'さっぽろ駅10番出口',exZh:'札幌站（地鐵）10號出口',wJa:'徒歩約2分',wZh:'步行約2分鐘'},
+ {id:'nikko',area:'sapporo',node:'jr',pos:[29,-1026],addr:'北5条西2丁目5',exJa:'JR札幌駅南口・東改札から直結',exZh:'JR札幌站南口・東剪票口直達',wJa:'徒歩約3分',wZh:'步行約3分鐘'},
+ {id:'gracery',area:'sapporo',node:'apia',pos:[-203.8,-809],addr:'北4条西4-1',exJa:'アピアから直結',exZh:'從APIA地下街直達',wJa:'地下街通行は23時頃まで',wZh:'地下街通行至23點左右'},
+ {id:'solaria',area:'sapporo',node:'sapporoSta',pos:[-289,-730],addr:'北4条西5丁目1-2',exJa:'さっぽろ駅10番出口',exZh:'札幌站（地鐵）10號出口',wJa:'徒歩約2分',wZh:'步行約2分鐘'},
  {id:'mitsui',area:'sapporo',node:'apia',pos:[-407,-838],addr:'北5条西6-18-3',exJa:'アピア西側の階段から地上へ',exZh:'從APIA西側樓梯上地面',wJa:'駅から徒歩約4分',wZh:'距車站步行約4分鐘'},
  {id:'keio',area:'sapporo',node:'jr',pos:[-571,-823],addr:'北5条西7丁目2-1',exJa:'JR札幌駅南口',exZh:'JR札幌站南口',wJa:'西へ徒歩約5分',wZh:'向西步行約5分鐘'},
- {id:'forza',area:'sapporo',node:'sapporoSta',pos:[68,-694],addr:'北3条西2-1-1',exJa:'さっぽろ駅24番出口',exZh:'札幌站（地鐵）24號出口',wJa:'徒歩約2分',wZh:'步行約2分鐘'},
- {id:'richEkimae',area:'sapporo',node:'sapporoSta',pos:[206,-702],addr:'北3条西1-1-7',exJa:'さっぽろ駅22番出口（荷物は23番）',exZh:'札幌站（地鐵）22號出口（行李多用23號）',wJa:'徒歩約1分',wZh:'步行約1分鐘'},
+ {id:'forza',area:'sapporo',node:'sapporoSta',pos:[72.3,-714.3],addr:'北3条西2-1-1',exJa:'さっぽろ駅24番出口',exZh:'札幌站（地鐵）24號出口',wJa:'徒歩約2分',wZh:'步行約2分鐘'},
+ {id:'richEkimae',area:'sapporo',node:'sapporoSta',pos:[207,-673],addr:'北3条西1-1-7',exJa:'さっぽろ駅22番出口（荷物は23番）',exZh:'札幌站（地鐵）22號出口（行李多用23號）',wJa:'徒歩約1分',wZh:'步行約1分鐘'},
  {id:'monterey',area:'sapporo',node:'sapporoSta',pos:[292,-595],addr:'北2条西1丁目1',exJa:'さっぽろ駅22番出口',exZh:'札幌站（地鐵）22號出口',wJa:'徒歩約2分',wZh:'步行約2分鐘'},
  {id:'cross',area:'odori',via:'chikaho',node:'k2',pos:[105,-563],addr:'北2条西2丁目23',exJa:'チ・カ・ホ3番出口',exZh:'札幌站前大道地下步行街（Chi-Ka-Ho）3號出口',wJa:'徒歩約3分',wZh:'步行約3分鐘'},
- {id:'grand',area:'odori',via:'chikaho',node:'k1',pos:[-67,-367],addr:'北1条西4丁目',exJa:'チ・カ・ホ8番出口横の専用口',exZh:'札幌站前大道地下步行街（Chi-Ka-Ho）8號出口旁專用入口',wJa:'直結（雪なし）',wZh:'直達（不用走雪地）'},
+ {id:'grand',area:'odori',via:'chikaho',node:'k1',pos:[-78,-425],addr:'北1条西4丁目',exJa:'チ・カ・ホ8番出口横の専用口',exZh:'札幌站前大道地下步行街（Chi-Ka-Ho）8號出口旁專用入口',wJa:'直結（雪なし）',wZh:'直達（不用走雪地）'},
  {id:'kokoEkimae',area:'odori',via:'chikaho',node:'k1',pos:[16,-450],addr:'北1条西3丁目3-10',exJa:'チ・カ・ホ7番出口',exZh:'札幌站前大道地下步行街（Chi-Ka-Ho）7號出口',wJa:'徒歩1分',wZh:'步行1分鐘'},
  {id:'tokeidai',area:'odori',via:'chikaho',node:'k2',pos:[23,-547],addr:'北2条西3丁目1-35',exJa:'チ・カ・ホ3番出入口',exZh:'札幌站前大道地下步行街（Chi-Ka-Ho）3號出入口',wJa:'出てすぐ',wZh:'出口旁邊'},
  {id:'hokke',area:'odori',via:'chikaho',node:'k2',pos:[42,-562],addr:'北2条西3丁目',exJa:'チ・カ・ホ3番出口',exZh:'札幌站前大道地下步行街（Chi-Ka-Ho）3號出口',wJa:'シタッテ札幌経由',wZh:'經Sitatte Sapporo'},
@@ -970,12 +970,12 @@ var DESTS=[
  {id:'daiwa',area:'susukino',node:'susukino',pos:[406,347],addr:'南4条西1丁目2-1',exJa:'すすきの駅3番出口',exZh:'薄野站3號出口',wJa:'右方向へ徒歩約4分',wZh:'向右步行約4分鐘'},
  {id:'kokoSusukino',area:'susukino',node:'susukino',pos:[-140,712],addr:'南6条西6丁目2-2',exJa:'すすきの駅4番出口',exZh:'薄野站4號出口',wJa:'徒歩約6分',wZh:'步行約6分鐘'},
  {id:'ana',area:'sapporo',node:'sapporoSta',pos:[250.3,-745.7],addr:'北3条西1丁目2-9',exJa:'さっぽろ駅21番出口',exZh:'札幌站（地鐵）21號出口',wJa:'徒歩約1分',wZh:'步行約1分鐘'},
- {id:'pearl',area:'sapporo',node:'k3',pos:[77.4,-670.6],addr:'北3条西2丁目1-26',exJa:'地下出口13番',exZh:'地下出口13號',wJa:'徒歩約1分',wZh:'步行約1分鐘'},
+ {id:'pearl',area:'sapporo',node:'k3',pos:[68,-697],addr:'北3条西2丁目1-26',exJa:'地下出口13番',exZh:'地下出口13號',wJa:'徒歩約1分',wZh:'步行約1分鐘'},
  {id:'rb',area:'sapporo',node:'k3',pos:[74,-644],addr:'北3条西2丁目1-30',exJa:'さっぽろ駅13番出口',exZh:'札幌站（地鐵）13號出口',wJa:'徒歩約2分',wZh:'步行約2分鐘'},
  {id:'regionia',area:'sapporo',node:'k2',pos:[150,-556],addr:'北2条西2丁目9',exJa:'さっぽろ駅3番出口',exZh:'札幌站（地鐵）3號出口',wJa:'徒歩約3分',wZh:'步行約3分鐘'},
  {id:'newotani',area:'sapporo',node:'sapporoSta',pos:[231,-598],addr:'北2条西1丁目1-1',exJa:'さっぽろ駅22番出口',exZh:'札幌站（地鐵）22號出口',wJa:'徒歩約1分',wZh:'步行約1分鐘'},
  {id:'sangran',area:'odori',via:'chikaho',node:'odori',pos:[-60,-261],addr:'北1条西4丁目1-1',exJa:'チ・カ・ホ12番出口',exZh:'札幌站前大道地下步行街（Chi-Ka-Ho）12號出口',wJa:'大通駅より徒歩約2分',wZh:'大通站步行約2分鐘'},
- {id:'gardenpalace',area:'odori',via:'chikaho',node:'k1',pos:[-350,-339],addr:'北1条西6丁目3-1',exJa:'チ・カ・ホ8番出口',exZh:'札幌站前大道地下步行街（Chi-Ka-Ho）8號出口',wJa:'徒歩約3分',wZh:'步行約3分鐘'},
+ {id:'gardenpalace',area:'odori',via:'chikaho',node:'k1',pos:[-385,-362],addr:'北1条西6丁目3-1',exJa:'チ・カ・ホ8番出口',exZh:'札幌站前大道地下步行街（Chi-Ka-Ho）8號出口',wJa:'徒歩約3分',wZh:'步行約3分鐘'},
  {id:'jrinnSouth',area:'sapporo',node:'sapporoSta',pos:[260,-687],addr:'北3条西1丁目10',exJa:'地下から23番出口（JA北農ビル入口）',exZh:'地下23號出口（JA北農大樓入口）',wJa:'徒歩分は公式記載なし',wZh:'官方未載步行分鐘'},
  {id:'jrinnNorth2',area:'sapporo',node:'k2',pos:[172,-574],addr:'北2条西2丁目8-1',exJa:'地下から24番出口',exZh:'地下24號出口',wJa:'徒歩分は公式記載なし',wZh:'官方未載步行分鐘'},
  {id:'toyokoSouth',area:'sapporo',node:'sapporoSta',pos:[213,-738],addr:'北3条西1丁目1-16',exJa:'さっぽろ駅（東豊線）',exZh:'札幌站（東豐線）',wJa:'徒歩約1分',wZh:'步行約1分鐘'},
@@ -985,23 +985,23 @@ var DESTS=[
  {id:'nakatono',area:'odori',node:'odoriW',pos:[-403,34],addr:'南1条西7丁目',exJa:'大通駅1番出口',exZh:'大通站1號出口',wJa:'大通駅より徒歩約3分',wZh:'大通站步行約3分鐘'},
  {id:'abest',area:'odori',via:'pole',node:'tanuki',pos:[-215,212],addr:'南2条西6丁目1-1',exJa:'ポールタウン狸小路4丁目出口',exZh:'北極城（Pole Town）狸小路4丁目出口',wJa:'徒歩約3分',wZh:'步行約3分鐘'},
  {id:'lamplight',area:'odori',via:'pole',node:'tanuki',pos:[-399,250],addr:'南2条西7丁目5-1',exJa:'ポールタウン狸小路4丁目出口',exZh:'北極城（Pole Town）狸小路4丁目出口',wJa:'徒歩約5分',wZh:'步行約5分鐘'},
- {id:'viainn',area:'odori',via:'pole',node:'nan3',pos:[269,200],addr:'南3条西2丁目10-1',exJa:'ポールタウン狸小路3丁目出口',exZh:'北極城（Pole Town）狸小路3丁目出口',wJa:'徒歩約3分',wZh:'步行約3分鐘'},
+ {id:'viainn',area:'odori',via:'pole',node:'nan3',pos:[316,178],addr:'南3条西2丁目10-1',exJa:'ポールタウン狸小路3丁目出口',exZh:'北極城（Pole Town）狸小路3丁目出口',wJa:'徒歩約3分',wZh:'步行約3分鐘'},
  {id:'knot',area:'odori',via:'pole',node:'nan3',pos:[109,224],addr:'南3条西3丁目16-2',exJa:'すすきの駅1番出口',exZh:'薄野站1號出口',wJa:'徒歩約3分',wZh:'步行約3分鐘'},
  {id:'vista',area:'odori',via:'pole',node:'tanuki',pos:[-120.4,271.4],addr:'南3条西5丁目16',exJa:'ポールタウン経由（狸小路4丁目方面）',exZh:'經北極城（Pole Town）（狸小路4丁目方向）',wJa:'すすきの駅から徒歩約4分',wZh:'薄野站步行約4分鐘'},
  {id:'theb',area:'susukino',via:'pole',node:'nan3',pos:[229,207],addr:'南3条西2丁目17-17',exJa:'すすきの駅1番出口',exZh:'薄野站1號出口',wJa:'徒歩約3分',wZh:'步行約3分鐘'},
  {id:'karaksa',area:'susukino',via:'pole',node:'nan3',pos:[-142,262],addr:'南3条西5丁目24',exJa:'すすきの駅4番出口方向',exZh:'薄野站4號出口方向',wJa:'徒歩約5分',wZh:'步行約5分鐘'},
  {id:'newbudget',area:'susukino',via:'pole',node:'nan3',pos:[-272,346],addr:'南3条西6丁目7-1',exJa:'すすきの駅2番出口',exZh:'薄野站2號出口',wJa:'徒歩約5分',wZh:'步行約5分鐘'},
  {id:'smilePremium',area:'susukino',node:'susukino',pos:[447,269],addr:'南4条西1丁目13-1',exJa:'すすきの駅3番出口',exZh:'薄野站3號出口',wJa:'徒歩約4分',wZh:'步行約4分鐘'},
- {id:'mercure',area:'susukino',node:'susukino',pos:[279,388],addr:'南4条西2丁目2-4',exJa:'すすきの駅3番出口',exZh:'薄野站3號出口',wJa:'徒歩約3分',wZh:'步行約3分鐘'},
+ {id:'mercure',area:'susukino',node:'susukino',pos:[309,376],addr:'南4条西2丁目2-4',exJa:'すすきの駅3番出口',exZh:'薄野站3號出口',wJa:'徒歩約3分',wZh:'步行約3分鐘'},
  {id:'toyokoSusukino',area:'susukino',node:'susukino',pos:[202,315],addr:'南4条西3丁目4-1',exJa:'すすきの駅3番出口',exZh:'薄野站3號出口',wJa:'徒歩約1分',wZh:'步行約1分鐘'},
  {id:'apaWest',area:'susukino',node:'susukino',pos:[-302,483],addr:'南4条西7丁目1-1',exJa:'すすきの駅4番出口',exZh:'薄野站4號出口',wJa:'徒歩約5分',wZh:'步行約5分鐘'},
  {id:'comfort',area:'susukino',node:'susukino',pos:[409,396],addr:'南5条西1丁目2-10',exJa:'すすきの駅3番出口',exZh:'薄野站3號出口',wJa:'徒歩約4分',wZh:'步行約4分鐘'},
- {id:'granbell',area:'susukino',node:'susukino',pos:[322,450],addr:'南5条西2丁目6-2',exJa:'すすきの駅4番出口',exZh:'薄野站4號出口',wJa:'徒歩約3分',wZh:'步行約3分鐘'},
- {id:'sotetsu',area:'susukino',node:'susukino',pos:[303,378],addr:'南5条西2丁目6-1',exJa:'すすきの駅3番出口',exZh:'薄野站3號出口',wJa:'徒歩約4分',wZh:'步行約4分鐘'},
- {id:'anaHoliday',area:'susukino',node:'susukino',pos:[190,475],addr:'南5条西3丁目7',exJa:'すすきの駅3番出口',exZh:'薄野站3號出口',wJa:'徒歩約2分',wZh:'步行約2分鐘'},
+ {id:'granbell',area:'susukino',node:'susukino',pos:[357,444],addr:'南5条西2丁目6-2',exJa:'すすきの駅4番出口',exZh:'薄野站4號出口',wJa:'徒歩約3分',wZh:'步行約3分鐘'},
+ {id:'sotetsu',area:'susukino',node:'susukino',pos:[358,419],addr:'南5条西2丁目6-1',exJa:'すすきの駅3番出口',exZh:'薄野站3號出口',wJa:'徒歩約4分',wZh:'步行約4分鐘'},
+ {id:'anaHoliday',area:'susukino',node:'susukino',pos:[229,460],addr:'南5条西3丁目7',exJa:'すすきの駅3番出口',exZh:'薄野站3號出口',wJa:'徒歩約2分',wZh:'步行約2分鐘'},
  {id:'routeinn',area:'susukino',node:'susukino',pos:[-56,507],addr:'南5条西5丁目13-1',exJa:'すすきの駅4番出口',exZh:'薄野站4號出口',wJa:'徒歩約3分',wZh:'步行約3分鐘'},
- {id:'vessel',area:'susukino',node:'susukino',pos:[-191,539],addr:'南5条西6丁目16-1',exJa:'すすきの駅4番出口',exZh:'薄野站4號出口',wJa:'徒歩約4分',wZh:'步行約4分鐘'},
- {id:'holidayExpress',area:'susukino',node:'susukino',pos:[-232,535],addr:'南5条西6丁目14-1',exJa:'すすきの駅4番出口方向',exZh:'薄野站4號出口方向',wJa:'徒歩約5分',wZh:'步行約5分鐘'},
+ {id:'vessel',area:'susukino',node:'susukino',pos:[-224,532],addr:'南5条西6丁目16-1',exJa:'すすきの駅4番出口',exZh:'薄野站4號出口',wJa:'徒歩約4分',wZh:'步行約4分鐘'},
+ {id:'holidayExpress',area:'susukino',node:'susukino',pos:[-190.6,542.5],addr:'南5条西6丁目14-1',exJa:'すすきの駅4番出口方向',exZh:'薄野站4號出口方向',wJa:'徒歩約5分',wZh:'步行約5分鐘'},
  {id:'frame',area:'susukino',node:'susukino',pos:[-302,547],addr:'南5条西7丁目8-1',exJa:'すすきの駅4番出口方向',exZh:'薄野站4號出口方向',wJa:'徒歩約5分',wZh:'步行約5分鐘'},
  {id:'super',area:'susukino',node:'susukino',pos:[343,571],addr:'南6条西2丁目8-1',exJa:'すすきの駅3番出口',exZh:'薄野站3號出口',wJa:'徒歩約3分',wZh:'步行約3分鐘'},
  {id:'quintessa63',area:'susukino',node:'susukino',pos:[196,673],addr:'南6条西3丁目1-11',exJa:'すすきの駅3番出口方向',exZh:'薄野站3號出口方向',wJa:'徒歩約5分',wZh:'步行約5分鐘'},
@@ -1014,7 +1014,6 @@ var DESTS=[
  {id:'fairfield',area:'susukino',node:'hosui',pos:[548,201],addr:'南4条東1丁目',exJa:'豊水すすきの駅3番出口',exZh:'豐水薄野站3號出口',wJa:'徒歩約3分',wZh:'步行約3分鐘'},
  {id:'ronshan',area:'susukino',node:'hosui',pos:[582,384],addr:'南5条東1丁目',exJa:'豊水すすきの駅5番出口',exZh:'豐水薄野站5號出口',wJa:'徒歩約3分',wZh:'步行約3分鐘'},
  {id:'androoms',area:'susukino',node:'hosui',pos:[535,651],addr:'南7条西1丁目1-9',exJa:'豊水すすきの駅6番出口',exZh:'豐水薄野站6號出口',wJa:'徒歩約2分',wZh:'步行約2分鐘'},
- {id:'apaSouth',area:'susukino',node:'hosui',pos:[463,731],addr:'南7条西1丁目19-1',exJa:'豊水すすきの駅6番出口',exZh:'豐水薄野站6號出口',wJa:'徒歩約2分',wZh:'步行約2分鐘'},
  {id:'smileSouth',area:'susukino',node:'hosui',pos:[563,778],addr:'南7条西1丁目13-7',exJa:'豊水すすきの駅6番出口',exZh:'豐水薄野站6號出口',wJa:'徒歩約3分',wZh:'步行約3分鐘'},
  {id:'jasmac',area:'nakajima',node:'hosui',pos:[286,803],addr:'南7条西3丁目425',exJa:'豊水すすきの駅6・7番出口',exZh:'豐水薄野站6・7號出口',wJa:'徒歩約4分',wZh:'步行約4分鐘'},
  {id:'jalcity',area:'nakajima',node:'nakajima',pos:[305,967],addr:'南8条西3丁目1-25',exJa:'中島公園駅',exZh:'中島公園站',wJa:'徒歩約3分',wZh:'步行約3分鐘'},
@@ -1034,7 +1033,7 @@ var DESTS=[
  {id:'vistaNakajima',area:'nakajima',node:'nakajima',pos:[65,1177],addr:'南9条西4丁目5',exJa:'中島公園駅1番出口',exZh:'中島公園站1號出口',wJa:'徒歩約3分',wZh:'步行約3分鐘'},
  {id:'daiwaNakajima',area:'nakajima',node:'nakajima',pos:[23,1175],addr:'南9条西5丁目1-1',exJa:'中島公園駅1番出口',exZh:'中島公園站1號出口',wJa:'徒歩約3分',wZh:'步行約3分鐘'},
  {id:'lifort',area:'nakajima',node:'nakajima',pos:[410,1324],addr:'南10条西1丁目',exJa:'中島公園駅3番出口',exZh:'中島公園站3號出口',wJa:'徒歩約3分',wZh:'步行約3分鐘'},
- {id:'courtyard',area:'nakajima',node:'nakajima',pos:[539,1020],addr:'南10条西1丁目1-57',exJa:'中島公園駅',exZh:'中島公園站',wJa:'徒歩約3分',wZh:'步行約3分鐘'},
+ {id:'courtyard',area:'nakajima',node:'nakajima',pos:[420,1162],addr:'南10条西1丁目1-57',exJa:'中島公園駅',exZh:'中島公園站',wJa:'徒歩約3分',wZh:'步行約3分鐘'},
  {id:'parkHotel',area:'nakajima',node:'nakajima',pos:[345,1235],addr:'南10条西3丁目1-1',exJa:'中島公園駅1番出口',exZh:'中島公園站1號出口',wJa:'徒歩約1分',wZh:'步行約1分鐘'},
  {id:'premierNakajima',area:'nakajima',node:'nakajima',pos:[-7,1255],addr:'南10条西6丁目1-21',exJa:'中島公園駅3番出口',exZh:'中島公園站3號出口',wJa:'徒歩約3〜4分',wZh:'步行約3〜4分鐘'},
  {id:'keikyu',area:'sapporo',node:'jr',pos:[-259,-1076],addr:'北6条西4丁目2-6',exJa:'JR札幌駅北口（西改札）',exZh:'JR札幌站北口（西剪票口）',wJa:'徒歩約1分',wZh:'步行約1分鐘'},
@@ -1383,10 +1382,10 @@ var HOTEL_PERM=[
  ['kokoSusukino',-140,712,34,20,40,'grid','#e9e7e1','#22262c','KOKO HOTEL','#22262c','#ffffff',5],
  ['regionia',150,-556,22,35,38,'grid','#d6d3ce','#20242a','REGIONIA','#20242a','#e8dcc8',7],
  ['jrinnNorth2',172,-574,24,25,44,'vfin','#c9ccd0','#1f5fa8','JR INN','#ffffff','#1f5fa8',8],
- ['nakatono',-403,34,16,16,18,'grid','#8d857c','#5a534c','','#3a3632','#e8dcc8',0],
+ ['nakatono',-403,34,16,16,18,'grid','#8d857c','#5a534c','中殿ホテル','#3a3632','#e8dcc8',0],
  ['theb',229,207,18,19,38,'stripes','#e8e4dc','#8a6a52','the b','#222222','#ffffff',5],
  ['smilePremium',447,269,37,29,44,'stripes','#e9e6e0','#7a5a5e','Smile Hotel PREMIUM','#1e1e22','#ffffff',9],
- ['holidayExpress',-231,534.8,26,22,44,'grid','#cdb2a2','#0057a8','Holiday Inn Express','#0057a8','#ffffff',6],
+ 
  ['axia',-76.3,700.9,13,18,31,'grid','#c9b8a2','#c0392b','アクシアイン','#c0392b','#ffffff',6],
  ['nets',121,747,15,28,34,'balc','#e3d5c0','#b07a4a','NETS','#ffffff','#b03a3a',0],
  ['androoms',535,651,26,14,46,'dark','#3d4249','#a67c52','androoms','#22262c','#e8dcc8',5],
@@ -1409,8 +1408,8 @@ var HOTEL_PERM=[
  ['mystaysAnnex',427,1445,18,15,34,'glass','#ccd2d6','#2c3e50','MYSTAYS','#1c2126','#ffffff',5],
  ['hokke',42,-562,25,20,32,'grid','#cfc4ae','#2456a6','法華クラブ','#1e4f9c','#ffffff',4],
  ['wbfChuo',368.4,47.3,13.7,25.6,33.7,'grid','#d8cbb8','#4a423c','WBF','#3a332e','#ffffff',7],
- ['pearl',77.4,-670.6,41,22,31.2,'grid','#cfc4b0','#3f7a5a','パールシティ','#2456a6','#ffffff',4],
- ['sangran',-60,-261,30,36,26,'brick','#8a5a4a','#3a4a52','SAN GRAN','#ffffff','#5a3a6a',12],
+ 
+ 
  ['toyokoSouth',213,-738,20,20,32,'balc','#e3d5bd','#0058a8','toyoko inn','#ffffff','#0058a8',4],
  ['abest',-215,212,34,28,34,'brick','#d9c3a5','#4f7a68','HOTEL ABEST','#222222','#ffffff',5],
  ['karaksa',-142,262,13,48,42,'fins','#e8e8e6','#2e9e5b','karaksa hotel','#6a6d70','#ffffff',10],
@@ -1418,7 +1417,7 @@ var HOTEL_PERM=[
  ['frame',-302,547,18,31,24,'dark','#555a5e','#c0272d','FRAME HOTEL','#b02020','#f2c14e',4],
  ['koko2nd',-7,630,12,46,45,'fins','#9a8d7c','#3f444b','KOKO HOTEL','#2e3238','#ffffff',9],
  ['dormyAnnex',-239,279,17,48,30,'brick','#8a5f4d','#2e7a4a','dormy inn ANNEX','#4a382c','#ffffff',5],
- ['apaSouth',463.3,732.5,22,17,32,'grid','#e8d9c8','#ff7a00','APA HOTEL','#1c1c1c','#f2c14e',5],
+ 
  ['relief',282,906,13,35,30,'stripes','#c9bda6','#c0272d','HOTEL RELIEF','#3a3d40','#ffffff',5],
  ['quintessaNakajima',-11,1009,45,32,36,'grid','#d8cfba','#4a382c','QUINTESSA','#3a2e26','#ffffff',9],
  ['vesselInn',207,1041,23,43,42,'balc','#d9d9d6','#009444','VESSEL INN','#e8e8e6','#009444',4],
@@ -1457,10 +1456,10 @@ function inHotelPerm(x,z){
 // Hotels that are already drawn as detailed landmarks: no second body,
 // the pin sits on the landmark. h = height, w/d = landmark footprint.
 var LANDMARK_HOTEL={stream:{h:79,w:66,d:54},parkHotel:{h:42,w:84,d:96},
- intercontinental:{h:60,w:72,d:44},grand:{h:58,w:44,d:40},
- monterey:{h:94,w:58,d:52},newotani:{h:46,w:50,d:70},fairfield:{h:46,w:56,d:44},tokurei:{h:50,w:90,d:43},nikko:{h:173,w:60,d:60},cross:{h:66,w:35,d:22},resol:{h:46,w:46,d:34},mercure:{h:52,w:52,d:40},granbell:{h:33,w:15,d:21,real:1},gracery:{h:39,w:20,d:27,real:1},mitsui:{h:46,w:28,d:36},mitsuiWest:{h:44,w:28,d:36},keio:{h:85,w:64,d:48},forza:{h:62,w:34,d:34},ana:{h:88.5,w:14,d:62},
- richEkimae:{h:48,w:38,d:34},gate:{h:72,w:52,d:44},tokyuStaySapporo:{h:48,w:36,d:34},royalCanvas:{h:40,w:44,d:36},richmond:{h:40,w:42,d:34},tokyuStayOdori:{h:46,w:38,d:34},gardenpalace:{h:50,w:48,d:38},sotetsu:{h:46,w:42,d:36},anaHoliday:{h:34,w:46,d:36},super:{h:52,w:24,d:30},vessel:{h:48,w:42,d:36},polestar:{h:27.6,w:52,d:45},prince:{h:107,w:50,d:50},solaria:{h:50,w:44,d:36},
- dormy:{h:30,w:42,d:34},lagent:{h:48,w:44,d:36},viainn:{h:48,w:40,d:34},knot:{h:45,w:26,d:34},vista:{h:43.6,w:8,d:17},mystaysPremier:{h:85,w:17,d:50},northcity:{h:29.4,w:40,d:60,real:1},apa:{h:34,w:46,d:36},daiwa:{h:44,w:44,d:36},comfort:{h:42,w:40,d:34},routeinn:{h:48,w:46,d:38},quintessa:{h:47,w:40,d:34},jasmac:{h:38,w:56,d:44},jalcity:{h:44,w:42,d:36},excel:{h:82,w:48,d:40},courtyard:{h:44,w:52,d:40},sosei:{h:20,w:29,d:104},hyattCentric:{h:111,w:58,d:42}};
+ intercontinental:{h:60,w:72,d:44},holidayExpress:{h:44,w:18,d:35,real:1},pearl:{h:31.2,w:30,d:11,real:1},grand:{h:58.4,w:34,d:44,real:1},
+ monterey:{h:94,w:58,d:52},newotani:{h:46,w:50,d:70},fairfield:{h:46,w:56,d:44},tokurei:{h:50,w:90,d:43},nikko:{h:173,w:60,d:50,real:1},cross:{h:66,w:35,d:22},resol:{h:46,w:46,d:34},mercure:{h:64.7,w:37,d:40,real:1},granbell:{h:58.85,w:29,d:19,real:1},gracery:{h:69.8,w:43,d:39.1,real:1},mitsui:{h:46,w:28,d:36},mitsuiWest:{h:44,w:28,d:36},keio:{h:85,w:64,d:48},forza:{h:62,w:34,d:34},ana:{h:88.5,w:14,d:62},
+ richEkimae:{h:43.1,w:29,d:20,real:1},gate:{h:72,w:52,d:44},tokyuStaySapporo:{h:48,w:36,d:34},royalCanvas:{h:40,w:44,d:36},richmond:{h:40,w:42,d:34},tokyuStayOdori:{h:46,w:38,d:34},gardenpalace:{h:49.5,w:49,d:44,real:1},sotetsu:{h:46,w:24,d:20,real:1},anaHoliday:{h:34.3,w:20,d:40,real:1},super:{h:52,w:24,d:30},vessel:{h:48,w:34,d:22,real:1},polestar:{h:27.6,w:52,d:45},prince:{h:107,w:50,d:50},solaria:{h:50,w:44,d:36},
+ dormy:{h:30,w:42,d:34},lagent:{h:48,w:44,d:36},viainn:{h:48,w:15,d:45,real:1},knot:{h:45,w:26,d:34},vista:{h:43.6,w:8,d:17},mystaysPremier:{h:85,w:17,d:50},sangran:{h:34,w:24,d:70,real:1},northcity:{h:29.4,w:40,d:60,real:1},apa:{h:34,w:46,d:36},daiwa:{h:44,w:44,d:36},comfort:{h:42,w:40,d:34},routeinn:{h:48,w:46,d:38},quintessa:{h:47,w:40,d:34},jasmac:{h:38,w:56,d:44},jalcity:{h:44,w:42,d:36},excel:{h:82,w:48,d:40},courtyard:{h:44,w:30,d:54,real:1},sosei:{h:20,w:29,d:104},hyattCentric:{h:111,w:58,d:42}};
 HOTEL_PERM.forEach(function(p){LANDMARK_HOTEL[p[0]]={h:p[5],w:p[3],d:p[4],pod:p[12]||0};});
 // Hand-drawn ground landmarks that replace generic city/PLATEAU bodies:
 // [cx,cz,w,d] on the street grid, sized from dist/sky/city2.json
@@ -1496,15 +1495,15 @@ var LM_ZONE=[
  [52,433,58,82],[136.9,409.1,13,45],[45,228,30,40],[94,27,40,40],[83,-44,42,46],[245,-74,42,48],[124,152,46,115],[358,-230,30,160],
  [-327,-546,40,38],[-419,-586,58,58],[-80,320,22,84],[345,1235,64,46],[412,1232,54,64],[132,-394,27,26],[297,119,30,34],[38,167,28,32],
  [244,-885,42,38],[32,-859,26,56],[90,-842,62,46],[231,-598,42,50],[-136,-545,58,104],[-151,-669,62,104],[-313,-924,54,34],[-297,-854,50,95],
- [-77,445,64,52],[105,-563,24,68],[-168,-60,38,48],[279,388,10,54],[326.6,509,23,57],[-420,-834,52,52],[-571,-823,51,87],[72.3,-714.3,23,72],
+ [-77,445,64,52],[105,-563,24,68],[-168,-60,38,48],[-420,-834,52,52],[-571,-823,51,87],[72.3,-714.3,23,72],
  [250.3,-745.7,40,92],[-306,-784,58,74],[-100,-355,52,62],[-195,-349,34,30],[697,-692,32,24],[707,-642,32,24],[-75,-65,48,30],[165,530,32,36],
  [251,307,17,36],[548,201,32,50],[290,-470,72,135],[288,-351,45,24],[244,-812,21,32],[292,-595,45,98],[194,-337,26,80],[-37,-633,34,62],
- [488,-282,58,27],[855,-693,108,46],[880,-578,108,34],[-25,-564,36,61],[-132,-692,34,62],[-204,-809,28,72],[0,-805,82,70],[206,-702,29,50],
- [-49,-699,35,74],[411,-25,13,50],[314,-148,33,42],[17,171,26,42],[-139,122,18,48],[-350,-339,19,52],[303,378,30,48],[343,571,32,54],
- [-191,539,19,50],[-449,-705,45,48],[-912,350,26,109],[-289,-730,32,52],[-250,220,26,34],[-101,122,32,52],[269,200,11,52],[103,217,36,49],
+ [488,-282,58,27],[855,-693,108,46],[880,-578,108,34],[-25,-564,36,61],[-132,-692,34,62],[-204,-809,28,72],[0,-805,82,70],
+ [-49,-699,35,74],[411,-25,13,50],[314,-148,33,42],[17,171,26,42],[-139,122,18,48],[343,571,32,54],
+ [-449,-705,45,48],[-912,350,26,109],[-289,-730,32,52],[-250,220,26,34],[-101,122,32,52],[103,217,36,49],
  [-126,261,28,48]];
 // the landmark itself as surveyed, though its hand-made body covers less than half of it (centre of the roof)
-var LM_SAME=[[137.2,409.4],[872,-608],[-305,-799],[408,1043.8],[398,1062],[-10,-620],[772.5,445]];
+var LM_SAME=[[457.9,1057.4],[137.2,409.4],[872,-608],[-305,-799],[408,1043.8],[398,1062],[-10,-620],[772.5,445]];
 function inLmZone(x,z,y){
  for(var i=0;i<LM_ZONE.length;i++){var q=LM_ZONE[i];if(y<q[3]+2&&Math.hypot(x-q[0],z-q[1])<q[2])return true;}
  return false;}
@@ -3001,6 +3000,14 @@ function handDropPlateau(wPos,wIdx,rPos,rIdx){
    if(kp)return;if(d||hi&&!hk){tDrop[t]=1;return;}
    if(!hk){var mx=0,mz=0,lo=1e9;for(k=0;k<3;k++){v=wIdx[t+k]*3;mx+=wPos[v]/3;mz+=wPos[v+2]/3;lo=Math.min(lo,wPos[v+1]);} // no roof claims it and it sticks out of the hand-made roof
     if(lo>2&&inLmZone(mx,mz,lo)&&inDrawn(mx,mz,lo))tDrop[t]=1;}});});
+ // A wall with nothing behind its upper half on either side is a screen: a house whose roof went, or lies outside the
+ // survey (the edge of the data). tools/check_remnant.js looks for the same thing on the finished page.
+ function backed(x,z,y){var l=RG[Math.floor(x/25)+','+Math.floor(z/25)]||[];for(var i=0;i<l.length;i++)if(!l[i].d&&l[i].y>=y&&onRoof(l[i],x,z))return true;return inHotelPerm(x,z)&&inDrawn(x,z,y)||inHandBody(x,z,true,0,y);}
+ W.forEach(function(w){if(wDrop[w.k])return;
+  wg[w.k].forEach(function(t){if(tDrop[t])return;var a=wIdx[t]*3,b=wIdx[t+1]*3,c=wIdx[t+2]*3,top=Math.max(wPos[a+1],wPos[b+1],wPos[c+1]);if(top<4)return;
+   var ux=wPos[b]-wPos[a],uy=wPos[b+1]-wPos[a+1],uz=wPos[b+2]-wPos[a+2],vx=wPos[c]-wPos[a],vy=wPos[c+1]-wPos[a+1],vz=wPos[c+2]-wPos[a+2],nx=uy*vz-uz*vy,nz=ux*vy-uy*vx,L=Math.hypot(nx,nz);if(L<8)return;nx/=L;nz/=L;
+   var x=(wPos[a]+wPos[b]+wPos[c])/3,z=(wPos[a+2]+wPos[b+2]+wPos[c+2])/3,y=top*0.6;
+   if(!backed(x+nx*1.3,z+nz*1.3,y)&&!backed(x-nx*1.3,z-nz*1.3,y)&&!backed(x+nx*2.5,z+nz*2.5,y)&&!backed(x-nx*2.5,z-nz*2.5,y))tDrop[t]=1;});});
  // walls whose every touching roof was dropped would stand as an open
  // shell: drop them too
  W.forEach(function(w,wi){var tr=wTouch[wi];
@@ -6935,6 +6942,10 @@ STN.frame=function(day,hour){
   lmBox(0.4,26,0.4,cx-18,60,cz-18,0x39424e,0.95);
   lmBox(6,3,4,cx-18,45.5,cz-18,0x8a929a,0.95);
  })();
+ // APA Hotel Susukino Eki-minami (Minami 7 Nishi 1) closed in March 2024 and is torn down: white hoarding round an
+ // empty lot (Street View 2025-08). It was on the list of places until 2026-12-27.
+ (function apaSouthSite(){var cx=464.5,cz=734.4;
+  lmBox(22,0.5,26,cx,0.25,cz,0xb9c1c8,0.95);siteFence(cx,cz,22,26,3);})();
  // --- Landmarks requested 2026-12-10, positions/sizes from OSM
  // footprints, heights/floors from official and reference pages.
  function lmBuilding(w,h,d,x,z,base,win,cols,rows,sign,signBg,signFg,y0,lit){
@@ -7051,7 +7062,9 @@ STN.frame=function(day,hour){
  // a slim west tower with blue glass strips and the silver clock
  // needle, and the big blue vertical TOKYU sign.
  (function tokyu(){
-  var cx=64.4,cz=-821.9,w=57,h=43.4,d=80.6; // survey outline of the main block (the old 93x89 box, 30 m north-east, also covered its neighbours)
+  // Survey outline: main block 35x81 m and a wing at its south-east corner (the old 93x89 box, 30 m north-east, covered
+  // the neighbours; 57 m still covered most of the 45 m house on the south-west corner, whose edge stuck out as a screen).
+  var cx=67.4,cz=-822.6,w=35,h=43.4,d=81;
   function P(lx,lz){return gridP(cx,cz,lx,lz);}
   function finTex(cols){
    return canvasTex(1024,640,function(g){
@@ -7074,7 +7087,8 @@ STN.frame=function(day,hour){
      g.fillRect(e*102+14,560,74,68);}});}
   faceBox(w,h,d,cx,h/2,cz,finTex(18),finTex(18),finTex(20),finTex(20),0x8a8478);
   lmBox(w-8,0.8,d-8,cx,h+0.4,cz,0xdfe7ef,0.75);
-  var ph=P(14,8);lmBox(18,4,16,ph[0],h+2,ph[1],0xd8d2c4,0.97);
+  var wg=P(w/2+4,26);faceBox(8,h,28,wg[0],h/2,wg[1],finTex(4),finTex(4),finTex(6),finTex(6),0x8a8478);
+  var ph=P(3,-4);lmBox(20,4,18,ph[0],h+2,ph[1],0xd8d2c4,0.97);
   // slim west tower, taller than the block, blue glass strips
   var towerTex=canvasTex(256,1024,function(g){
    g.fillStyle='#d5cfc0';g.fillRect(0,0,256,1024);
@@ -7374,7 +7388,39 @@ STN.frame=function(day,hour){
     for(var y2=0;y2<=1024;y2+=62){g.beginPath();g.moveTo(0,y2);g.lineTo(512,y2);g.stroke();}}
    g.fillStyle=accent;g.fillRect(0,0,512,14);});
   hotelTexCache[key]=tex;return tex;}
+ // Hotels fitted to the outline the survey gives them (2026-12-27): by hand most boxes were a few metres too wide or
+ // beside their building, so the edge of a swallowed neighbour stuck out as a bare screen. Key: the place in the
+ // list below; [x,z,width,depth,height], the first one carries the sign, the others are wings of the same building.
+ var HOTEL_FIT={
+  '107,-594':[[108,-597.2,24,36,34]],
+  '105,-563':[[105.1,-560,33,16,67.1]],'-168,-60':[[-163.5,-74.1,52,10,46],[-150.6,-59.2,14,24,47]],
+  '-407,-838':[[-402,-841,15,30,46],[-412.8,-830.8,10,14,46]],'-435,-834':[[-438.5,-833.9,19,33,46.9],[-423.4,-829,9,16,45]],
+  '250.3,-745.7':[[250.9,-745.3,15,61,93.6]],
+  '314,-148':[[303.1,-146.5,24,45,40],[323.9,-135.6,13,16,32]],
+  '343,571':[[337.7,569.9,20,46,52]],'-250,220':[[-249.5,219.9,17,44,31.7]],'-101,122':[[-97.2,137.1,42,17,54.3]],
+  '109,224':[[106.2,225.5,16,34,46.7],[119.1,234.3,6,14,49]],'-120.4,271.4':[[-119.6,270.2,8,20,43.6]],'-128.1,251.2':[[-129.8,250.5,11,20,43.6]],
+  '347,372':[[354.8,373.1,9,45,37.1],[341.9,358.2,19,13,37],[346.1,391.5,15,10,37]],'406,347':[[407.6,347.2,47,15,49.3]],
+  '409,396':[[405.8,400.7,24,12,44.5]],'-56,507':[[-55.3,516,44,36,59.5],[-48.9,490.4,22,12,59]],'96,681':[[97.8,682.7,21,46,47]],
+  '286,803':[[289.2,803.9,36,73,41.1],[270.6,813,6,18,41]],'16,-450':[[16.2,-451.6,23,23,41]],'568,-22':[[570.5,-22.5,39,16,22]],
+  '74,-644':[[74.5,-644.1,25,14,38.4]],'260,-687':[[259.6,-689,20,36,34]],'-432,-917':[[-431.6,-917.6,51,11,33.7]],'-272,346':[[-273.2,347.7,13,29,38]],
+  '-302,483':[[-291.6,487.2,23,36,34.9]],'196,673':[[197,674.2,22.4,25.8,35.2]],'-199,717':[[-198.7,721.5,21,11,38.3]],
+  '582,384':[[583.9,385.5,46,11.5,34.3],[597.9,390.4,19.4,8.7,32]],'213,818':[[215.5,818,17,9,34.6]],'32,1020':[[32.8,1016.3,15,13,35.6]],'-470,-970':[[-470.9,-971.9,29,12,46]],
+  '175,-1149':[[173.8,-1158.4,25,13,45],[169.9,-1143.5,12,15,49]],'-407,179':[[-408.1,178.7,28,43,37.8],[-392.4,180.5,4.1,15.8,18.4]],'-597,357':[[-597,359.5,17,25,33]],
+  '-343,642':[[-341.2,646.2,28,21,35.7]],'-377,707':[[-376.1,709.4,15,29,36.2]],'2,823':[[4.1,826.2,21,29,35.8]],'23,-547':[[25.1,-549.4,15,10,27.6]],
+  '150,-556':[[155.5,-559.1,12,36,38]],'-403,34':[[-403.1,31,15,14,19.7]],'229,207':[[230.4,209.3,18,23,38.6]],
+  '447,269':[[442.6,275.4,23,19,44],[460,262.5,12,16,44]],'121,747':[[119.5,755.4,18,14,40.6]],'257,970':[[253.3,969.2,41,21,62.9]],
+  '370,922':[[380.3,925.2,17,20,34]],'287,1021':[[289.2,1022.1,22,19,42.2]],'-572,16':[[-572.5,16.1,61,38,55.7],[-563.7,35.8,43,5.3,7.4]],'-418,269':[[-418.2,270.6,17,15,33.3]],
+  '-521,271':[[-522.7,264.7,33,25,40.1]],'-669,347':[[-669.5,344.1,16,14,22]],'664,490':[[668.7,493.2,40,26,42]],
+  '18,768':[[11.8,772.7,16,23,38],[26.3,763.4,16,10,29]],'-147,805':[[-148.9,805.1,12.6,16.9,33.2]],'42,-562':[[40.8,-568.4,28,27,32]],
+  '368.4,47.3':[[369.5,47.6,14,27,33.7]],'-60,-261':[[-63.4,-260.4,17,56,34.3]],'-215,212':[[-204.7,212.6,14,43,34]],'-142,262':[[-141.9,265,11,44,46.6]],
+  '202,315':[[203.1,318.3,33,23,45]],'-302,547':[[-298.5,549.4,10,30,27.2],[-306.6,552.4,7,11,27]],'463.3,732.5':[[464.8,735.3,16,22,37]],
+  '282,906':[[284.2,907.1,12,31,37.6]],'-11,1009':[[-13.4,1009.9,35,33,44.4]],'207,1041':[[207.5,1043.9,20,40,51.2]],
+  '-259,-1076':[[-258.7,-1077.1,35,16,42]],'-62,771':[[-62.9,766.1,14,32,43.2]],'-79.6,906.4':[[-79.6,906.4,18,10,20]]};
  function hotelBlock(cx,cz,w,d,h,kind,base,accent,sign,signBg,signFg,podH){
+  var fit=HOTEL_FIT[cx+','+cz];
+  if(fit){for(var fi=1;fi<fit.length;fi++){var q=fit[fi],qt=hotelTex(kind,base,accent);HOTEL_FOOT.push(q.slice());
+    faceBox(q[2],q[4],q[3],q[0],q[4]/2,q[1],qt,qt,qt,qt,0x8a959e);}
+   cx=fit[0][0];cz=fit[0][1];w=fit[0][2];d=fit[0][3];h=fit[0][4];}
   function P(lx,lz){return gridP(cx,cz,lx,lz);}
   HOTEL_FOOT.push([cx,cz,w,d,h]);
   var tex=hotelTex(kind,base,accent);
@@ -7390,7 +7436,7 @@ STN.frame=function(day,hour){
    lmBox(w+1.4,1.1,d+1.4,cx,podH+0.6,cz,0xdfe7ef,0.88);} // (the slab hung 1.5 m out over narrow sidewalks)
   var y0=podH||0;
   faceBox(w,h-y0,d,cx,y0+(h-y0)/2,cz,tex,tex,tex,tex,0x8a959e);
-  lmBox(w-8,1.3,d-8,cx,h+0.7,cz,0xdfe7ef,0.9);
+  lmBox(w<16?w*0.5:w-8,1.3,d<16?d*0.5:d-8,cx,h+0.7,cz,0xdfe7ef,0.9);
   if(!sign)return;
   var sp=P(0,d/2+0.5);
   signPlane(sign,Math.min(w*0.55,15),6,sp[0],h-6,sp[1],0.184,signBg,signFg);
@@ -7411,15 +7457,11 @@ STN.frame=function(day,hour){
   L3('ホテルリソルトリニティ札幌','HOTEL RESOL TRINITY'),'#4a3430','#ffffff',9);
  // Mercure Sapporo (Minami 4 Nishi 2, 15F): dark wall with a
  // white grid, pink mercure sign, pale glass podium.
- hotelBlock(279,388,17,11,52,'darkgrid','#3a3230','#d81e7a',
-  'mercure HOTEL','#2c2624','#ff4fa0',9);
  // Susukino Granbell Hotel (Minami 5 Nishi 2, 17F, 58.85m, 2021):
  // pale piers and dark window bands over a black podium. Footprint
  // from PLATEAU (20x44m, roof 54.9m, centre 326.6,509), height
  // official (Muse, skyskysky). The old box (322,450) stood on a 33m
  // neighbour 59m north.
- hotelBlock(326.6,509,20,44,58.85,'fins','#d8d2c6','#2e3238',
-  'GRANBELL HOTEL','#1e2226','#cfe4ff',8);
  // Mitsui Garden Hotel Sapporo (Kita 5 Nishi 6-18-3, 14F) and
  // its West annex (Kita 5 Nishi 6-2-4, 13F): two towers side by
  // side on the south side of Kita-5-jo-dori, West on the west.
@@ -7451,8 +7493,6 @@ STN.frame=function(day,hour){
  // each checked against exterior photos before drawing. ---
  // Richmond Hotel Sapporo Ekimae (Kita 3 Nishi 1, 14F): beige
  // tile slab, small square windows, dark green ground floor.
- hotelBlock(206,-702,39,42,48,'grid','#cfc0a8','#234038',
-  'Richmond Hotel','#1e2e28','#ffffff',6);
  // THE GATE HOTEL Sapporo by HULIC (Kita 3 Nishi 3, 20F, hotel
  // 10-20F): white vertical fins and blue glass, wide podium.
  hotelBlock(-49,-699,50,50,72,'vfin','#e8ecee','#5a7a94',
@@ -7476,23 +7516,14 @@ STN.frame=function(day,hour){
   'TOKYU STAY','#005bac','#ffffff',7);
  // Hotel Sapporo Garden Palace (Kita 1 Nishi 6, 14F): beige
  // upper facade, small square windows, curved roofline.
- hotelBlock(-350,-339,36,10,50,'grid','#c9b797','#5a4632',
-  L3('札幌ガーデンパレス','SAPPORO GARDEN PALACE'),'#5a4632','#ffffff',16);
- (function gardenCyl(){
-  var cyl=new THREE.Mesh(new THREE.CylinderGeometry(9,9,20,20),
-   new THREE.MeshBasicMaterial({color:0x7a5a44,transparent:true,opacity:1,depthWrite:true}));
-  cyl.position.set(-378,10,-330);cyl.renderOrder=7;scene.add(cyl);})();
+ 
  // Sotetsu Fresa Inn Sapporo Susukino (Minami 5 Nishi 2, 13F):
  // grey panels in varying shades, geometric block pattern.
- hotelBlock(303,378,39,45,46,'dark','#8b9298','#7fb3d5',
-  'FRESA INN','#2c3438','#ffffff',7);
  // ANA Holiday Inn Sapporo Susukino (Minami 5 Nishi 3, 9F):
  // pink-beige slab, uniform windows, green Holiday Inn sign.
  // Footprint and height from PLATEAU (202.1,465.2, 27.8 x 39.2 m, roof
  // 24.4 m = 9 storeys; tools/real_near.js). The old 43 x 34 box also
  // covered the N-Grande building of Ramen Yokocho to the west.
- hotelBlock(202,465,28,39,24.4,'grid','#e0c8b8','#5aa13c',
-  'Holiday Inn','#1e6b34','#ffffff',7);
  // Super Hotel Sapporo Susukino (Minami 6 Nishi 2, 15F):
  // a narrow dark pencil tower, white balconies stacked in a
  // single column, blue-and-yellow sign (official photo).
@@ -7500,8 +7531,6 @@ STN.frame=function(day,hour){
   'SUPER HOTEL','#1f4e79','#ffd76a',6);
  // Vessel Hotel Campana Susukino (Minami 5 Nishi 6, 13F):
  // light grey-white facade over dark lower floors.
- hotelBlock(-191,539,17,35,48,'balc','#d9d9d6','#3f4448',
-  'VESSEL HOTEL CAMPANA','#2c3438','#ffffff',10);
  // --- Batch 3 (2026-12-10): Odori / Susukino / Nakajima hotels,
  // each checked against exterior photos and map positions. ---
  // Dormy Inn Premium Sapporo (Minami 2 Nishi 6, 9F): dark brown
@@ -7514,8 +7543,6 @@ STN.frame=function(day,hour){
   "La'gent Stay",'#f2f2f0','#c8102e',12);
  // Via Inn Prime Sapporo Odori (Minami 3 Nishi 2, 14F): cream
  // panels with dark vertical stripes over a red-brick base.
- hotelBlock(269,200,10,19,48,'vfin','#d9cfc0','#8a4a38',
-  'VIA INN PRIME','#4a3a30','#ffffff',8);
  // The Knot Sapporo (Minami 3 Nishi 3, 13F, 45.44m): off-white
  // panels, slit windows, glass corner, red-brick low-rise.
  hotelBlock(109,224,20,32,45,'vfin','#e3e0da','#2b2b2b',
@@ -7561,8 +7588,6 @@ STN.frame=function(day,hour){
   'EXCEL HOTEL TOKYU','#4a3430','#ffffff',9);
  // Courtyard by Marriott Sapporo (Minami 10 Nishi 1, 13F):
  // white wide slab over a podium, brown Courtyard sign.
- hotelBlock(538.5,1020.1,29,28,44,'grid','#f0ece4','#8a6a4a',
-  'COURTYARD by Marriott','#3a3128','#ffffff',9);
  // --- Final batch (2026-12-10): the remaining 88 hotels, each
  // checked against exterior photos and its map position, drawn
  // permanently like the batches above. All 135 hotels are now
@@ -7581,8 +7606,64 @@ STN.frame=function(day,hour){
   var top=lmBoxMesh(12,4,18,cx,87,cz,0xb9b2a4,1);top.rotation.y=ry;
   [[0,25.5,ry,12],[8.8,0,ry+Math.PI/2,18],[-8.8,0,ry-Math.PI/2,18]].forEach(function(q){
    var a=Q(q[0],q[1]);signPlane('MYSTAYS PREMIER',q[3],4.5,a[0],79,a[1],q[2],'#333333','#ffffff');});})();
- // Hotel North City (Minami 9 Nishi 1): the survey's own building; only its name on the street wall.
- signPlane('HOTEL NORTH CITY',16,3.4,445.8,24,1051.5,-1.921,'#3a332c','#ffffff');
+ // A hotel whose building is no rectangle: the survey outline with the hotel's own walls and its name on every long side.
+ function hotelPoly(pts,h,kind,base,accent,sign,signBg,signFg,y0,smin){
+  y0=y0||0;var tex=hotelTex(kind,base,accent),cx=0,cz=0;tex.wrapS=THREE.RepeatWrapping;
+  pts.forEach(function(p){cx+=p[0]/pts.length;cz+=p[1]/pts.length;});
+  var sh=new THREE.Shape();pts.forEach(function(p,i){sh[i?'lineTo':'moveTo'](p[0]-cx,cz-p[1]);});
+  function V(a,i){return[a[i*3],a[i*3+1],a[i*3+2]];}
+  var top=Math.min(1,Math.max(0.2,(h-y0)/44)); // low parts show fewer floors, not squashed ones
+  var g=new THREE.ExtrudeGeometry(sh,{depth:h-y0,bevelEnabled:false,UVGenerator:{
+   generateTopUV:function(){return[new THREE.Vector2(0,0),new THREE.Vector2(0,0),new THREE.Vector2(0,0)];},
+   generateSideWallUV:function(ge,v,a,b){var P=V(v,a),Q=V(v,b),n=Math.max(0.25,Math.round(Math.hypot(P[0]-Q[0],P[1]-Q[1])/24*4)/4);
+    return[new THREE.Vector2(0,0),new THREE.Vector2(n,0),new THREE.Vector2(n,top),new THREE.Vector2(0,top)];}}});
+  g.rotateX(-Math.PI/2);
+  var m=new THREE.Mesh(g,[new THREE.MeshLambertMaterial({color:0xa9b6bf}),wallMat(new THREE.MeshBasicMaterial({map:tex}))]);
+  m.position.set(cx,y0,cz);m.renderOrder=7;scene.add(m);
+  // the lighter deck inside the parapet, as on the box hotels
+  var dk=new THREE.Shape();pts.forEach(function(p,i){dk[i?'lineTo':'moveTo']((p[0]-cx)*0.8,(cz-p[1])*0.8);});
+  var dg=new THREE.ExtrudeGeometry(dk,{depth:0.7,bevelEnabled:false});dg.rotateX(-Math.PI/2);
+  var dm=new THREE.Mesh(dg,new THREE.MeshLambertMaterial({color:0xdfe7ef}));dm.position.set(cx,h,cz);dm.renderOrder=7;scene.add(dm);
+  if(sign)polySigns(pts,h,sign,signBg,signFg,smin);}
+ // the name on every long side of an outline, just under its top
+ function polySigns(pts,h,sign,signBg,signFg,min){
+  var A=0;pts.forEach(function(p,i){var q=pts[(i+1)%pts.length];A+=p[0]*q[1]-q[0]*p[1];});
+  pts.forEach(function(p,i){var q=pts[(i+1)%pts.length],dx=q[0]-p[0],dz=q[1]-p[1],L=Math.hypot(dx,dz);if(L<(min||15))return;
+   var s=A>0?1:-1,nx=s*dz/L,nz=-s*dx/L;
+   signPlane(sign,Math.min(L*0.75,22),Math.min(L*0.75,22)*0.28,(p[0]+q[0])/2+nx*0.4,h-4.4,(p[1]+q[1])/2+nz*0.4,Math.atan2(nx,nz),signBg,signFg);});}
+ // Hotels put back on their own building (2026-12-27). All 142 places were laid over OpenStreetMap's and Google's
+ // hotel points: these had stood on a neighbour. Outlines: the survey's roofs, or OSM where the hotel is newer.
+ // Mercure (Minami 4 Nishi 2, 15F): the 64.7 m building that carried the Fresa Inn sign
+ hotelPoly([[317.8,354.8],[319.3,355.3],[327.3,400.8],[305.8,404.8],[302.8,388.3],[300.3,388.3],[290.8,390.3],[289.3,381.3],[281.3,382.8],[277.3,362.8]],32.1,'darkgrid','#3a3230','#d81e7a');
+ hotelPoly([[313.3,359.3],[315.3,360.8],[321.8,397.3],[304.8,400.3],[301.8,384.3],[300.8,379.3],[283.3,382.3],[280.3,365.8]],64.7,'darkgrid','#3a3230','#d81e7a','mercure HOTEL','#2c2624','#ff4fa0',32.1);
+ // Sotetsu Fresa Inn (Minami 5 Nishi 2, 13F), beside exit 4 of Hosui-Susukino
+ hotelPoly([[350.4,411.5],[365.2,408],[369.1,427],[359.5,428.9],[360.3,431.4],[345.6,433.3],[343.8,420.9],[352.1,419.1]],46,'dark','#8b9298','#7fb3d5','FRESA INN','#2c3438','#ffffff');
+ // Susukino Granbell Hotel (Minami 5 Nishi 2, 17F, 58.85 m, 2021), next door
+ hotelPoly([[341.3,436.8],[364.8,432.3],[370.8,433.3],[373.3,450.3],[370.8,450.3],[371.3,452.3],[349.8,456.3],[344.3,454.8]],58.85,'fins','#d8d2c6','#2e3238','GRANBELL HOTEL','#1e2226','#cfe4ff');
+ // ANA Holiday Inn (Minami 5 Nishi 3): the 34.3 m slab east of the N-Grande building
+ hotelPoly([[233.3,438.3],[235.3,440.3],[242.3,478.3],[224.8,481.8],[222.8,480.8],[215.8,441.8]],34.3,'grid','#e0c8b8','#5aa13c','Holiday Inn','#1e6b34','#ffffff');
+ // Holiday Inn Express (Minami 5 Nishi 6-14) and Vessel Campana (6-16) west of it (Street View 2024-08)
+ hotelPoly([[-202.2,526.4],[-185.2,523.4],[-179.3,557.6],[-196.1,560.5]],44,'grid','#cdb2a2','#0057a8','Holiday Inn Express','#0057a8','#ffffff');
+ hotelPoly([[-241,520.5],[-207.6,514.3],[-203.6,535.9],[-237,542.1]],48,'balc','#d9d9d6','#3f4448','VESSEL HOTEL CAMPANA','#2c3438','#ffffff');
+ // Via Inn Prime (Minami 3 Nishi 2-10, 14F): cream panels with dark stripes over red brick (Street View 2025-08)
+ hotelPoly([[304.8,156],[321.8,152.3],[330.6,199.8],[312.3,202.3]],10,'brick','#8a3a2e','#4a2a22');
+ hotelPoly([[307.3,157],[321.3,153.5],[330,199.2],[315.6,201.4]],48,'vfin','#d9cfc0','#8a4a38','VIA INN PRIME','#4a3a30','#ffffff',10);
+ // Hotel Pearl City (Kita 3 Nishi 2) and Richmond Hotel Sapporo Ekimae (Kita 3 Nishi 1)
+ hotelPoly([[80.3,-704.8],[82.3,-704.8],[84.3,-694.3],[55.3,-688.8],[52.8,-689.3],[51.3,-699.8]],31.2,'grid','#cfc4b0','#3f7a5a','パールシティ','#2456a6','#ffffff',0,9);
+ hotelPoly([[214.6,-682.3],[215.8,-676.8],[221.8,-676.3],[223.3,-665.3],[201.3,-661.3],[194.8,-664.3],[192.3,-678.4]],43.1,'grid','#cfc0a8','#234038','Richmond Hotel','#1e2e28','#ffffff');
+ // Hotel Sapporo Garden Palace (Kita 1 Nishi 6, north side of the block): low part and the slab along Kita 1.5-jo
+ hotelPoly([[-365.8,-389.8],[-364.8,-386.3],[-362.3,-386.8],[-354.8,-345.3],[-407.8,-336.3],[-415.8,-378.8],[-413.8,-380.8]],24.6,'grid','#c9b797','#5a4632');
+ hotelPoly([[-365.8,-389.8],[-362.8,-375.3],[-410.3,-366.8],[-411.8,-367.8],[-413.8,-380.8]],49.5,'grid','#c9b797','#5a4632',L3('札幌ガーデンパレス','SAPPORO GARDEN PALACE'),'#5a4632','#ffffff',24.6);
+ // Courtyard by Marriott (Minami 10 Nishi 1, 13F): a white slab with square windows over glass (Street View 2024-08)
+ hotelPoly([[419.8,1134.8],[446.3,1143.8],[441.3,1158.3],[430.8,1156.3],[417.3,1193.3],[400.8,1187.3]],9,'glass','#8a6a4a','#8a6a4a');
+ hotelPoly([[419.8,1134.8],[446.3,1143.8],[441.3,1158.3],[430.8,1156.3],[417.3,1193.3],[400.8,1187.3]],44,'grid','#f0ece4','#8a6a4a','COURTYARD by Marriott','#3a3128','#ffffff',9);
+ // San Gran Hotel (Kita 1 Nishi 4, 4F and up): the survey's own 34 m building; a 26 m box had stood in the middle of it
+ polySigns([[-59,-297.5],[-47.3,-235.3],[-68.3,-231.3],[-82.3,-302.3],[-60.3,-306.3]],33.5,'SAN GRAN HOTEL','#ffffff','#5a3a6a');
+ // Sapporo Grand Hotel: the survey's own building with its name on the 58 m tower (it hung on the bank's building, Kita 1 Nishi 4 SE)
+ polySigns([[-66.3,-449.8],[-57.8,-406.8],[-89.8,-400.3],[-99.3,-443.3]],58.4,L3('札幌グランドホテル','SAPPORO GRAND HOTEL'),'#f4ead8','#3c3430');
+ // Hotel North City (Minami 9 Nishi 1; open, guests' reviews of November 2026)
+ hotelPoly([[457.3,1021.8],[473.3,1027.3],[477.8,1049.8],[476.3,1061.8],[469.8,1062.3],[468.3,1070.3],[456.3,1089.8],[437.3,1086.8],[438.3,1082.8],[435.8,1080.3]],
+  29.4,'grid','#d6c6a8','#4a3a2a','HOTEL NORTH CITY','#3a332c','#ffffff');
  HOTEL_PERM.forEach(function(p){
   hotelBlock(p[1],p[2],p[3],p[4],p[5],p[6],p[7],p[8],p[9],p[10],p[11],p[12]);});
  // Hotel Sosei Sapporo MGallery (Kita 2 Higashi 3, Sapporo Factory
@@ -7764,8 +7845,7 @@ STN.frame=function(day,hour){
   'SOLARIA HOTEL','#3a2e26','#ffffff',7);
  // Sapporo Grand Hotel (Kita 1 Nishi 4, 1934): east tower 17F,
  // main building 8F brown tile, 1934 tapestry at the entrance.
- lmBuilding(36,58,38,-67,-367,'#c4b8a4','rgba(44,58,72,0.92)',10,17,L3('札幌グランドホテル','SAPPORO GRAND HOTEL'),'#3c3430','#f4ead8');
- lmBuilding(50,28,30,-122,-353,'#7a5c44','rgba(255,226,180,0.95)',12,8,'1934','#8a4a38','#f4ead8');
+ lmBuilding(50,36,28,-124,-349.6,'#7a5c44','rgba(255,226,180,0.95)',12,8,'1934','#8a4a38','#f4ead8');
  // Chuo Police Station (Kita 1 Nishi 5, 7F, 1998, old facade image)
  lmBuilding(51,26,45,-195,-349,'#c9bda6','rgba(44,58,72,0.92)',12,7,L3('中央警察署','CHUO POLICE'),'#24303c','#ffffff');
  // (a 16x16m box at the SE corner was removed: it stood on the

@@ -34,9 +34,11 @@ function load(lang,opts){
  const anchor='var scene=new THREE.Scene();';
  if(src.indexOf(anchor)<0)throw new Error('scene anchor not found');
  src=src.replace(anchor,anchor+'window.__G=function(){return{tour:tour,camera:camera,target:target,orbit:orbit};};window.__SCENE=scene;window.__F={inHotelPerm:inHotelPerm,inHandGround:inHandGround,inSusuFoot:inSusuFoot,'+
-  'roadClearance:function(x,z){return roadClearance(x,z);},DESTS:DESTS,FACILITY_LABELS:FACILITY_LABELS,HOTEL_PERM:HOTEL_PERM,LANDMARK_HOTEL:LANDMARK_HOTEL,HAND_GROUND:HAND_GROUND,'+
+  'roadClearance:function(x,z){return roadClearance(x,z);},DESTS:DESTS,FACILITY_LABELS:FACILITY_LABELS,HOTEL_PERM:HOTEL_PERM,LANDMARK_HOTEL:LANDMARK_HOTEL,HAND_GROUND:HAND_GROUND,HOTEL_FOOT:HOTEL_FOOT,'+
   'STREET:function(){return typeof STREET===\'undefined\'?null:STREET;},'+
   'ui:function(){return{labels:labels,orbit:orbit,target:target,camera:camera,updateLabels:updateLabels,labelTextW:typeof labelTextW===\'function\'?labelTextW:null,STARTS:STARTS,N:N,ugW:ugW,AZ0:AZ0};}};');
+ { // what each sign says, for the checks
+  const k='m.rotation.y=r;m.renderOrder=9;scene.add(m);';if(src.indexOf(k)>0)src=src.replace(k,k+'m.userData.text=text;');}
  const byId={};
  const document={getElementById(id){return byId[id]||(byId[id]=el('div'))},createElement:el,
   createElementNS:(ns,t)=>el(t),createTextNode(t){return{textContent:String(t)}},querySelector(){return null},
