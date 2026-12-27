@@ -13,7 +13,7 @@ const ROOT=path.join(__dirname,'..'),{street:W}=require('./street');
 const city=JSON.parse(fs.readFileSync(path.join(ROOT,'dist/sky/city2.json')));
 (async()=>{const {run,intended}=require('./road_over');
 const O=2200,R=0.25,N=O*2/R,M=new Uint8Array(N*N),ix=v=>Math.round((v+O)/R);
-const OUT=[3763]; // the station's platforms (drawn by hand as a viaduct; the outline stood as a 12 m block across the street under them)
+const OUT=[3532,3763]; // the station's platforms (drawn by hand as a viaduct; the outline stood as a 12 m block across the street under them) 3532: the shops under the tracks west of Nishi 5, a 12 m block where the railway runs (the page draws the viaduct)
 // The survey was cut to a box, triangle by triangle: the houses on its edge lost half their roof and walls. The page leaves
 // them out (cut = [x0,z0,x1,z1] in metres, whole house), the OSM house stands there instead.
 const OSMC=[...city.buildings,...GD.fill()].filter(b=>b.p&&b.p.length>2).map(b=>[0,1].map(k=>b.p.reduce((s,q)=>s+q[k],0)/b.p.length));
@@ -39,6 +39,7 @@ const PL=GD.readPlateau(),BOX=[-1149,-1199,1149,1099],cut=[],inCut=new Set();{co
 // - Kita 6 Higashi 2: the wholesale centre; the new buildings are going up on the satellite photo, OSM has the hotel tower.
 const GONE=[[1016,-1204,1131,-1090],[888,-1172,929,-1095],[972.6,-1150,1014,-1090],[966,-1182,984,-1147],[932,-1110,952,-1092],
  [-1165,-262,-1060,-141],[398,-1219,506,-1165],[505,-327,540,-306],[-338,-890,-255,-836],[-105,-870,12,-748],[-105,-114,14,-49],
+ [-12.5,74,42,114],[0,113,42,130],[-17,81,-12,93.9], // PIVOT and its neighbours (Minami 2 Nishi 4): the Sapporo Daibiru site, fenced and dug up in Street View 2025-08
  [450,720,479,749]]; // APA Susukino Eki-minami: closed 2024-03, torn down (hoarding in Street View 2025-08)
 {const seen=new Set();PL.roofs.forEach((_,k)=>{if(seen.has(k))return;const b=[1e9,1e9,-1e9,-1e9];PL.roofs[k].tris.forEach(t=>{for(let v=0;v<6;v+=2){b[0]=Math.min(b[0],t[v]);b[1]=Math.min(b[1],t[v+1]);b[2]=Math.max(b[2],t[v]);b[3]=Math.max(b[3],t[v+1]);}});
  const x=(b[0]+b[2])/2,z=(b[1]+b[3])/2;if(GONE.some(g=>x>g[0]&&x<g[2]&&z>g[1]&&z<g[3]))inCut.add(k);});cut.push(...GONE);}

@@ -6954,23 +6954,17 @@ STN.frame=function(day,hour){
  // has been under construction since 2024-06, due 2027 (Daibiru).
  // Drawn as a construction site, not a finished building.
  (function daibiruSite(){
-  var cx=-18.4,cz=110,fE=gridP(cx,cz,31.6,0);
-  lmBox(62,0.6,48,cx,0.3,cz,0x8a929a,0.95);              // site ground
-  // hoarding around the site
-  siteFence(cx,cz,62,48,4);
+  // The east half of the block, on Ekimae-dori: OSM's empty lot, fenced and dug in Street View of 2025-08. It was drawn
+  // 36 m too far west until 2026-12-27, over seven houses that still stand, with pieces of PIVOT sticking out of it.
+  var cx=17.5,cz=100,fE=gridP(cx,cz,22.6,0);
+  lmBox(44,0.6,46,cx,0.3,cz,0x8a929a,0.95);              // site ground
+  siteFence(cx,cz,44,46,4);
   signPlane(L3('札幌ダイビル（工事中）','SAPPORO DAIBIRU (CONSTRUCTION)'),
-   44,6,fE[0],5.5,fE[1],Math.PI/2+0.184,'#24303c','#ffd76a');
+   36,5,fE[0],5.5,fE[1],Math.PI/2+0.184,'#24303c','#ffd76a');
   // rising frame: columns and floor slabs, part-built
-  for(var fl=0;fl<7;fl++)lmBox(46,1.2,38,cx,4+fl*5.2,cz,0xb9c4ce,0.95);
-  for(var gx=-20;gx<=20;gx+=10)for(var gz=-16;gz<=16;gz+=16){
-   var gq=gridP(cx,cz,gx,gz);lmBox(1.4,38,1.4,gq[0],19,gq[1],0x7c8794,0.95);}
-  lmBox(46,2,38,cx,39,cz,0x9aa6b2,0.9);
-  // tower crane
-  // (tower crane removed 2026-12-20: a bare pole and bar with no jib,
-  // cab or lights read as a giant T-post over the station plaza; the
-  // number and place of real cranes are not checked)
-  lmBox(0.4,26,0.4,cx-18,60,cz-18,0x39424e,0.95);
-  lmBox(6,3,4,cx-18,45.5,cz-18,0x8a929a,0.95);
+  for(var fl=0;fl<7;fl++)lmBox(36,1.2,38,cx,4+fl*5.2,cz,0xb9c4ce,0.95);
+  for(var gx=-16;gx<=16;gx+=8)for(var gz=-17;gz<=17;gz+=8.5){
+   var gq=gridP(cx,cz,gx,gz);lmBox(1.1,38,1.1,gq[0],19,gq[1],0x7c8794,0.95);}
  })();
  // APA Hotel Susukino Eki-minami (Minami 7 Nishi 1) closed in March 2024 and is torn down: white hoarding round an
  // empty lot (Street View 2025-08). It was on the list of places until 2026-12-27.
@@ -7251,7 +7245,7 @@ STN.frame=function(day,hour){
    g.fillRect(0,124,1024,7);
    g.fillStyle='#f2f0e8';g.fillRect(0,0,1024,26);
    g.fillStyle='rgba(40,52,64,0.92)';g.fillRect(452,150,120,106);});
-  faceBox(w,11,d,cx,5.5,cz,glassTex,glassTex,glassTex,glassTex,0x9aa6ae);
+  var lo=P(1.1,-1.3);faceBox(w+2.2,11,d+2.6,lo[0],5.5,lo[1],glassTex,glassTex,glassTex,glassTex,0x9aa6ae); // with the 2 m wide glass front along the street
   function upperTex(kind){
    return canvasTex(1024,448,function(g){
     g.fillStyle='#eef0ee';g.fillRect(0,0,1024,448);
