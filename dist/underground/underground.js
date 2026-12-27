@@ -2512,7 +2512,7 @@ function buildingMaterial0(isRoof){
    ' float plz=0.1830*vW.x+0.9831*(vW.z+176.0);',
    ' if(plx>-1190.0&&plx<322.0&&abs(plz)<37.0)discard;', // Odori Park: no buildings in the park (TV Tower at plx~360 kept)
    ' vec2 stq=vW.xz-vec2(110.5,380.5);stq=vec2(0.98312*stq.x-0.18296*stq.y,0.18296*stq.x+0.98312*stq.y);',
-   ' if(stq.x>-109.0&&stq.x<250.0&&stq.y<(stq.x>120.0?-1356.0:-1329.0)&&stq.y>(stq.x>140.0?-1421.0:-1413.0))discard;', // STN_CUT
+   ' if(stq.x>-118.0&&stq.x<250.0&&stq.y<(stq.x>120.0?-1356.0:-1329.0)&&stq.y>(stq.x>140.0?-1421.0:-1413.0))discard;', // STN_CUT
    ' vec3 n=normalize(cross(dFdx(vW),dFdy(vW)));',
    ' if(dot(n,cameraPosition-vW)<0.0)n=-n;',
    ' vec3 base=clamp((vC-0.55)*1.55+0.60,0.05,1.0);',
@@ -7686,7 +7686,7 @@ STN.frame=function(day,hour){
  polySigns([[-66.3,-449.8],[-57.8,-406.8],[-89.8,-400.3],[-99.3,-443.3]],58.4,L3('札幌グランドホテル','SAPPORO GRAND HOTEL'),'#f4ead8','#3c3430');
  // Hotel North City (Minami 9 Nishi 1; open, guests' reviews of November 2026)
  hotelPoly([[457.3,1021.8],[473.3,1027.3],[477.8,1049.8],[476.3,1061.8],[469.8,1062.3],[468.3,1070.3],[456.3,1089.8],[437.3,1086.8],[438.3,1082.8],[435.8,1080.3]],
-  29.4,'grid','#d6c6a8','#4a3a2a','HOTEL NORTH CITY','#3a332c','#ffffff');
+  29.4,'grid','#d6c6a8','#4a3a2a','HOTEL NORTH CITY','#ffffff','#5a2a1e');
  HOTEL_PERM.forEach(function(p){
   hotelBlock(p[1],p[2],p[3],p[4],p[5],p[6],p[7],p[8],p[9],p[10],p[11],p[12]);});
  // Hotel Sosei Sapporo MGallery (Kita 2 Higashi 3, Sapporo Factory

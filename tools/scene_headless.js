@@ -92,8 +92,8 @@ function load(lang,opts){
    if(opts.drive&&round>=3)continue; // keep the animate loop alive for step()
    const r=rafs.splice(0);if(round<3)r.forEach(f=>{try{f(performance.now())}catch(e){}});}
   // where the page's shader leaves the survey's station out (STN_CUT): the baked station stands there
-  const stationCut=(x,z)=>{const p=x-110.5,q=z-380.5,a=.98312*p-.18296*q,s=.18296*p+.98312*q;return a>-109&&a<250&&s<(a>120?-1356:-1329)&&s>(a>140?-1421:-1413);};
-  if(!/stq\.x>-109\.0&&stq\.x<250\.0&&stq\.y<\(stq\.x>120\.0\?-1356\.0:-1329\.0\)&&stq\.y>\(stq\.x>140\.0\?-1421\.0:-1413\.0\)/.test(src))throw new Error('STN_CUT in underground.js changed: update stationCut here');
+  const stationCut=(x,z)=>{const p=x-110.5,q=z-380.5,a=.98312*p-.18296*q,s=.18296*p+.98312*q;return a>-118&&a<250&&s<(a>120?-1356:-1329)&&s>(a>140?-1421:-1413);};
+  if(!/stq\.x>-118\.0&&stq\.x<250\.0&&stq\.y<\(stq\.x>120\.0\?-1356\.0:-1329\.0\)&&stq\.y>\(stq\.x>140\.0\?-1421\.0:-1413\.0\)/.test(src))throw new Error('STN_CUT in underground.js changed: update stationCut here');
   ctx.__SCENE.updateMatrixWorld(true);
   // opts.drive: step(dt) advances the page clock by dt seconds and runs
   // one animation frame, so a check can watch the real tour camera
