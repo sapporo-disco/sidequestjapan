@@ -911,7 +911,7 @@ var FACILITY_LABELS=[ // [x,y,z,text] shown only when zoomed in; real positions
  [32,60,-859,'ひまわりタワー'],[64,52,-822,'東急百貨店'],[240,56,-600,'ニューオータニイン札幌'],
  [-136,110,-545,'赤れんがテラス'],[-165,110,-666,'日本生命札幌ビル'],[-149,16,-604,'北3条広場'],[-309,38,-925,'紀伊國屋書店'],[-297,18,-854,'旧住友生命札幌ビル跡地'],
  [-306,80,-784,'アスティ45'],[-78,58,-372,'札幌グランドホテル'],[-185,36,-350,'中央警察署'],
- [-75,24,-65,'道銀ビル跡地（再開発中）'],[165,42,530,'ラウンドワンすすきの'],[254,48,311,'かに将軍 札幌本店'],[561,56,197,'フェアフィールド・バイ・マリオット札幌'],[254,124,-438,'さっぽろ創世スクエア・hitaru'],[288,30,-363,'カナモトホール'],[428,70,1232,'インターコンチネンタル札幌'],[244,38,-812,'共済ホール'],[290,104,-603,'ホテルモントレエーデルホフ札幌'],[194,88,-337,'札幌市役所'],[488,36,-282,'中央バス札幌ターミナル'],[855,50,-693,'サッポロファクトリー'],
+ [-75,24,-65,'道銀ビル跡地（再開発中）'],[165,42,530,'ラウンドワンすすきの'],[254,48,311,'かに将軍 札幌本店'],[561,56,197,'フェアフィールド・バイ・マリオット札幌'],[255,124,-462,'さっぽろ創世スクエア・hitaru'],[288,30,-363,'カナモトホール'],[428,70,1232,'インターコンチネンタル札幌'],[244,38,-812,'共済ホール'],[290,104,-603,'ホテルモントレエーデルホフ札幌'],[194,88,-337,'札幌市役所'],[488,36,-282,'中央バス札幌ターミナル'],[855,50,-693,'サッポロファクトリー'],
  [97,26,1074,'Zepp Sapporo'],[300,16,880,'鴨々川'],
  [124,44,152,'AOAO SAPPORO'],[-40,182,-990,'JRタワー展望室T38'],
  [-70,24,1750,'北海道立文学館'],[170,20,1330,'八窓庵・日本庭園'],
@@ -1504,7 +1504,7 @@ var LM_ZONE=[
  [-191,539,19,50],[-449,-705,45,48],[-912,350,26,109],[-289,-730,32,52],[-250,220,26,34],[-101,122,32,52],[269,200,11,52],[103,217,36,49],
  [-126,261,28,48]];
 // the landmark itself as surveyed, though its hand-made body covers less than half of it (centre of the roof)
-var LM_SAME=[[872,-608],[-305,-799],[408,1043.8],[398,1062],[-10,-620],[772.5,445]];
+var LM_SAME=[[137.2,409.4],[872,-608],[-305,-799],[408,1043.8],[398,1062],[-10,-620],[772.5,445]];
 function inLmZone(x,z,y){
  for(var i=0;i<LM_ZONE.length;i++){var q=LM_ZONE[i];if(y<q[3]+2&&Math.hypot(x-q[0],z-q[1])<q[2])return true;}
  return false;}
@@ -2930,7 +2930,7 @@ function groupBox(pos,idx,tl){
 // often several), so both are decided together here.
 function handDropPlateau(wPos,wIdx,rPos,rIdx){
  var wg=meshGroups(wPos,wIdx),rg=meshGroups(rPos,rIdx),W=[],G={},VX={};
- for(var k in wg){var b=groupBox(wPos,wIdx,wg[k]);if(b[2]-b[0]>150||b[3]-b[1]>150)continue;
+ for(var k in wg){var b=groupBox(wPos,wIdx,wg[k]);if(b[2]-b[0]>150||b[3]-b[1]>150){W.push({k:k,b:b,big:1,roofs:[]});continue;} // a whole block: only its single walls can go, below
   var wi=W.length;W.push({k:k,b:b,tot:0,inn:0,roofs:[]});
   for(var vi=0;vi<wg[k].length;vi++)for(var vq=0;vq<3;vq++){var wv0=wIdx[wg[k][vi]+vq]*3,vkey=Math.round(wPos[wv0]*10)+','+Math.round(wPos[wv0+2]*10),vl=VX[vkey]||(VX[vkey]=[]);if(vl[vl.length-1]!==wi)vl.push(wi);}
   for(var gx=Math.floor(b[0]/50);gx<=Math.floor(b[2]/50);gx++)for(var gz=Math.floor(b[1]/50);gz<=Math.floor(b[3]/50);gz++)(G[gx+','+gz]=G[gx+','+gz]||[]).push(wi);}
@@ -2950,7 +2950,7 @@ function handDropPlateau(wPos,wIdx,rPos,rIdx){
   if(best>=0){if(!foot[rk]){W[best].tot+=ar;W[best].inn+=ar*sh;}W[best].roofs.push(rk);}
   else if(sh>=0.5&&rb[2]-rb[0]<=150&&rb[3]-rb[1]<=150)lone.push(rk);}
  var wDrop={},rDrop={};
- W.forEach(function(w){
+ W.forEach(function(w){if(w.big)return;
   var share;
   if(w.tot>0)share=w.inn/w.tot;
   else if(w.roofs.length)share=1; // nothing but the hotel
@@ -2975,10 +2975,32 @@ function handDropPlateau(wPos,wIdx,rPos,rIdx){
  W.forEach(function(w){if(wDrop[w.k])return;var b=w.b,near=false,i,q;
   for(i=0;i<LM_ZONE.length&&!near;i++){q=LM_ZONE[i];near=q[0]+q[2]>b[0]&&q[0]-q[2]<b[2]&&q[1]+q[2]>b[1]&&q[1]-q[2]<b[3];}
   for(i=0;i<HOTEL_FOOT.length&&!near;i++){q=HOTEL_FOOT[i];var rr=(q[2]+q[3])/2;near=q[0]+rr>b[0]&&q[0]-rr<b[2]&&q[1]+rr>b[1]&&q[1]-rr<b[3];}
-  if(!near)return;
+  if(!near)return;w.near=1;
   wg[w.k].forEach(function(t){if(tDrop[t])return;var x=0,z=0,y=-99,k;for(k=0;k<3;k++){var v=wIdx[t+k]*3;x+=wPos[v]/3;z+=wPos[v+2]/3;y=Math.max(y,wPos[v+1]);}
    if(y>2&&inLmZone(x,z,y)&&inDrawn(x,z,y-1.5)||inHotelPerm(x,z)&&inDrawn(x,z,y-1.5)){for(k=0;k<3;k++){v=wIdx[t+k]*3;if(!inDrawn(x*.4+wPos[v]*.6,z*.4+wPos[v+2]*.6,y-1.5))return;}tDrop[t]=1;}});});
  for(var fr in foot)rDrop[fr]=1;
+ // A wall belongs to the roof at its top edge. Near the landmarks every wall left is asked for its roof: walls whose
+ // roof is gone went on standing as bare screens in front of the hand-made building (the survey splits one wall in
+ // several groups, and the corners of a roof do not always sit on the corners of its wall).
+ var RG={};for(var rr in rg){var rb2=[1e9,1e9,-1e9,-1e9],ct=corner[rr];for(var ci=0;ci<ct.length;ci+=2){rb2[0]=Math.min(rb2[0],ct[ci]);rb2[1]=Math.min(rb2[1],ct[ci+1]);rb2[2]=Math.max(rb2[2],ct[ci]);rb2[3]=Math.max(rb2[3],ct[ci+1]);}
+  var ro={y:rPos[rIdx[rg[rr][0]]*3+1],b:rb2,t:ct,d:!!rDrop[rr]};
+  for(var gx2=Math.floor((rb2[0]-1)/25);gx2<=Math.floor((rb2[2]+1)/25);gx2++)for(var gz2=Math.floor((rb2[1]-1)/25);gz2<=Math.floor((rb2[3]+1)/25);gz2++)(RG[gx2+','+gz2]=RG[gx2+','+gz2]||[]).push(ro);}
+ function onRoof(o,x,z){var t=o.t,m=0.6;if(x<o.b[0]-m||x>o.b[2]+m||z<o.b[1]-m||z>o.b[3]+m)return false;
+  for(var i=0;i<t.length;i+=6){var s1=(t[i+2]-t[i])*(z-t[i+1])-(t[i+3]-t[i+1])*(x-t[i]),s2=(t[i+4]-t[i+2])*(z-t[i+3])-(t[i+5]-t[i+3])*(x-t[i+2]),s3=(t[i]-t[i+4])*(z-t[i+5])-(t[i+1]-t[i+5])*(x-t[i+4]);
+   if(s1>=0&&s2>=0&&s3>=0||s1<=0&&s2<=0&&s3<=0)return true;
+   for(var e=0;e<6;e+=2){var ax=t[i+e],az=t[i+e+1],dx=t[i+(e+2)%6]-ax,dz=t[i+(e+2)%6+1]-az,l=dx*dx+dz*dz||1,u=Math.max(0,Math.min(1,((x-ax)*dx+(z-az)*dz)/l));if(Math.hypot(x-ax-u*dx,z-az-u*dz)<m)return true;}}
+  return false;}
+ W.forEach(function(w){if(wDrop[w.k]||!w.near)return;
+  wg[w.k].forEach(function(t){if(tDrop[t])return;var top=-99,k,v,d=0,kp=0,hi=0,hk=0;
+   for(k=0;k<3;k++)top=Math.max(top,wPos[wIdx[t+k]*3+1]);
+   for(k=0;k<3;k++){v=wIdx[t+k]*3;if(wPos[v+1]<top-0.3)continue;
+    var l=RG[Math.floor(wPos[v]/25)+','+Math.floor(wPos[v+2]/25)]||[],vd=0,vk=0;
+    for(var i=0;i<l.length;i++){if(l[i].y<top-1||!onRoof(l[i],wPos[v],wPos[v+2]))continue;
+     if(l[i].y>top+1){if(l[i].d)hi++;else hk++;}else if(l[i].d)vd=1;else vk=1;}
+    if(vk&&!vd)kp++;else if(vd&&!vk)d++;}
+   if(kp)return;if(d||hi&&!hk){tDrop[t]=1;return;}
+   if(!hk){var mx=0,mz=0,lo=1e9;for(k=0;k<3;k++){v=wIdx[t+k]*3;mx+=wPos[v]/3;mz+=wPos[v+2]/3;lo=Math.min(lo,wPos[v+1]);} // no roof claims it and it sticks out of the hand-made roof
+    if(lo>2&&inLmZone(mx,mz,lo)&&inDrawn(mx,mz,lo))tDrop[t]=1;}});});
  // walls whose every touching roof was dropped would stand as an open
  // shell: drop them too
  W.forEach(function(w,wi){var tr=wTouch[wi];
@@ -4159,7 +4181,7 @@ function loveFacade(id,f){
   if(!edges.length)return;
   var e=edges.reduce(function(a,x){return north?(x.mz<a.mz?x:a):(x.mz>a.mz?x:a);},edges[0]);
   signPlane(OV?OV.text:chain[key][0],Math.max(7,Math.min(e.len*0.4,9)),3.2,
-   e.mx+e.nx*(id==='drugSatudoraTanuki5'?-6.8:0.3),y,e.mz+e.nz*(id==='drugSatudoraTanuki5'?-6.8:0.3),e.ry,OV?OV.bg:(f.color||'#333a40'),OV?OV.fg:fg);
+   e.mx+e.nx*0.3,y,e.mz+e.nz*0.3,e.ry,OV?OV.bg:(f.color||'#333a40'),OV?OV.fg:fg);
   if(id==='drugTsuruhaMinami8'){
    // Photo audit: white board (black letters) and yellow
    // prescription board beside/below the red main sign.
@@ -4179,7 +4201,7 @@ function loveFacade(id,f){
 // (label positions in FACILITY_LABELS; tenants, no second building).
 [[44,20,193,'快活CLUB 狸小路店'],[303,20,145,'快活CLUB 狸小路2号店'],
 ].forEach(function(a){signPlane(a[3],20,3.6,a[0]-0.183*1.9,a[1],a[2]-0.983*1.9,0.184,'#26221f','#ffffff');});
-wallText(BLD({cx:90,cz:-842,w:96,d:92,h:42}),'S',32,16,20,3.6,'快活CLUB 札幌駅南口店','#26221f','#ffffff');
+wallText(BLD({cx:119.2,cz:-875.6,w:20.4,d:31.6,h:31}),'N',0,25,16,3,'快活CLUB 札幌駅南口店','#26221f','#ffffff');
 // ---------- Sapporo Station, baked (v230, tools/station) ----------
 // Station building / Stellar Place, JR Tower, Daimaru, the Apia dome:
 // modelled in Blender from the PLATEAU massing and photos, light and shade
@@ -4730,7 +4752,7 @@ STN.frame=function(day,hour){
   // street grid; NW corner at about (128,392) in map coordinates.
   var grp=new THREE.Group();grp.position.set(136.9,0,409.1);
   grp.rotation.y=0.184;scene.add(grp);
-  var BH=34,fp=[[7.9,-14.4],[7.8,13.6],[-7.7,14.7],[-7.4,-9.1],[-2.8,-9.3],[-2.7,-14.9]]; // PLATEAU outline, NW notch
+  var BH=43.4,fp=[[7.9,-14.4],[7.8,13.6],[-7.7,14.7],[-7.4,-9.1],[-2.8,-9.3],[-2.7,-14.9]]; // PLATEAU outline, NW notch
   // facade texture: bronze bays, pointed-arch windows, 8 floors
   var fcv=document.createElement('canvas');fcv.width=512;fcv.height=512;
   var fg=fcv.getContext('2d');
@@ -4768,7 +4790,7 @@ STN.frame=function(day,hour){
   sGeo.setAttribute('uv',new THREE.Float32BufferAttribute(sUv,2));
   sGeo.computeVertexNormals();
   var sides=new THREE.Mesh(sGeo,wallMat(new THREE.MeshBasicMaterial(
-   {map:fTex,color:0xd8e0e8,transparent:true,opacity:1,depthWrite:true})));
+   {map:fTex,color:0xd8e0e8,transparent:true,opacity:1,depthWrite:true,side:THREE.DoubleSide}))); // the outline runs the other way round: one-sided, half the walls were missing
   sides.renderOrder=7;grp.add(sides);
   var rPos=[];
   for(var ri2=1;ri2<fp.length-1;ri2++)
@@ -4989,12 +5011,12 @@ STN.frame=function(day,hour){
   band.position.set(0,5.2,0.45);band.renderOrder=10;boardG.add(band);
   grp.add(boardG);
   // roof: red KIRIN box + building name board (attach helpers)
-  var bs=BLD({cx:136.9,cz:409.1,w:16,d:29,h:34});
-  roofBox(bs,0,-4,11,3.4,2.4,0xd81f26);
+  var bs=BLD({cx:136.9,cz:409.1,w:16,d:29,h:43.4});
+  roofBox(bs,0,-4,11,6.4,2.4,0xd81f26);
   var kpN=bAt(bs,0,-5.35),kpS=bAt(bs,0,-2.65);
-  signPlane('KIRIN 一番搾り',11,3.4,kpN[0],35.4,kpN[1],bs.rot+Math.PI,'#d81f26','#ffffff');
-  signPlane('KIRIN 一番搾り',11,3.4,kpS[0],35.4,kpS[1],bs.rot,'#d81f26','#ffffff');
-  wallText(bs,'N',2.6,31.5,10,2.6,'すすきのビル','#2c2822','#e8e2d2');
+  signPlane('KIRIN 一番搾り',11,3.4,kpN[0],48,kpN[1],bs.rot+Math.PI,'#d81f26','#ffffff');
+  signPlane('KIRIN 一番搾り',11,3.4,kpS[0],48,kpS[1],bs.rot,'#d81f26','#ffffff');
+  wallText(BLD({cx:136.9,cz:409.1,w:16,d:30.4,h:43.4}),'N',2.6,40.5,10,2.6,'すすきのビル','#2c2822','#e8e2d2');
  })();
  var wheel=new THREE.Group();wheel.position.set(-89,55.75,323);wheel.rotation.y=0.184; // nORIA: diameter 44.5m, top 78m, on Norbesa roof
  var rim=new THREE.Mesh(new THREE.TorusGeometry(22.25,0.85,8,56),
@@ -8921,43 +8943,34 @@ STN.frame=function(day,hour){
  // whose south face is full-height glass (hitaru 4-9F, library/SCARTS
  // 1-2F). on-chan terrace at the HTB entrance: yellow sphere monument.
  (function soseiSquare(){
-  // Centre of the Kita 1 Nishi 1 block. The low block's east face
-  // (cx+34+29 = 345) stays about 31m west of the river centre
-  // (x about 376 here): park, roadway and sidewalk lie between
-  // the building and the water, as in the real cross-section.
-  var cx=290,cz=-463;
-  var towerTex=facadeTex(64,124,'#aebfc9','rgba(34,54,72,0.94)',16,27,0.5);
-  var tx0=cx-27,tz0=cz-0.2;texBox(62,124,58,tx0,62,tz0,towerTex,0x39434e);
-  for(var i=0;i<9;i++){var fq=gridP(tx0,tz0,-29+i*7.25,29.6);lmBox(1.4,124,1.4,fq[0],62,fq[1],0xd8e2ea,0.95);}
-  lmBox(61,3,57,tx0,125.5,tz0,0x39434e,0.97);
-  lmBox(61,0.8,57,tx0,127.4,tz0,0x9aa4ac,0.92); // Sosei Square tower roof (aerial: pale, helipad side)
-  var ssT=gridP(cx-28,cz,0,29.5);signPlane('HTB',30,10,ssT[0],112,ssT[1],0.184,'#ffffff','#e8384f');
+  // Survey outlines (2026-12-27; the old tower was 62 m wide and the front 30 m short): tower 32x68 m, theatre and
+  // library 61x98 m right down to Kita-1-jo, the fly tower on it. The garden terrace between them is the survey's own.
+  var cx=290,cz=-450,tp=gridP(cx,cz,-32,-18.3),tx0=tp[0],tz0=tp[1],lp=gridP(cx,cz,19.5,-13),up=gridP(cx,cz,17.2,-22);
+  var towerTex=facadeTex(48,124,'#aebfc9','rgba(34,54,72,0.94)',12,27,0.5);
+  texBox(32,124,68,tx0,62,tz0,towerTex,0x39434e);
+  for(var i=0;i<5;i++){var fq=gridP(tx0,tz0,-14.5+i*7.25,34.6);lmBox(1.4,124,1.4,fq[0],62,fq[1],0xd8e2ea,0.95);}
+  lmBox(31,3,67,tx0,125.5,tz0,0x39434e,0.97);
+  lmBox(31,0.8,67,tx0,127.4,tz0,0x9aa4ac,0.92); // tower roof (aerial: pale, helipad side)
+  var ssT=gridP(tx0,tz0,0,35.5);signPlane('HTB',20,7,ssT[0],114,ssT[1],0.184,'#ffffff','#e8384f');
   signPlane(L3('さっぽろ創世スクエア','SAPPORO SOSEI SQUARE'),
-   40,7,ssT[0],18,ssT[1],0.184,'#24303c','#ffffff');
-  // low-rise plaza: full glass south face, warm interior glow
-  var plazaTex=facadeTex(58,66,'#7d97a8','rgba(255,220,170,0.95)',14,9,0.72);
-  texBox(40,66,54,cx+25,33,cz+2,plazaTex,0x4a5a66);
-  for(var j=0;j<8;j++){var jq=gridP(cx+25,cz+2,-19+j*5.4,27.6);lmBox(1.6,66,1.6,jq[0],33,jq[1],0xe8eef4,0.95);}
-  lmBox(36,2.6,44,cx+25,67.3,cz+2,0x4a5a66,0.97);
-  lmBox(36,0.8,44,cx+25,69,cz+2,0x8a949c,0.92); // Sosei Square low roof: grey (aerial)
-  var ssH=gridP(cx+25,cz+2,0,27.5);signPlane('hitaru',34,9,ssH[0],54,ssH[1],0.184,'#1c2c3c','#ffffff');
+   28,5,ssT[0],54,ssT[1],0.184,'#24303c','#ffffff');
+  // theatre and library: full glass south face, warm interior glow
+  var plazaTex=facadeTex(80,57,'#7d97a8','rgba(255,220,170,0.95)',18,9,0.72);
+  texBox(61,57.4,98,lp[0],28.7,lp[1],plazaTex,0x4a5a66);
+  for(var j=0;j<11;j++){var jq=gridP(lp[0],lp[1],-29+j*5.8,49.6);lmBox(1.4,57.4,1.4,jq[0],28.7,jq[1],0xe8eef4,0.95);}
+  lmBox(60,0.8,97,lp[0],57.8,lp[1],0x8a949c,0.95); // roof: grey (aerial)
+  lmBox(38,8.6,36,up[0],62.3,up[1],0xaab2b8,1);
+  var ssH=gridP(lp[0],lp[1],0,50.5);signPlane('hitaru',34,9,ssH[0],46,ssH[1],0.184,'#1c2c3c','#ffffff');
   signPlane(L3('札幌市図書・情報館 / SCARTS','LIBRARY / SCARTS'),
    38,6.5,ssH[0],12,ssH[1],0.184,'#ffffff','#24303c');
   // entrance canopy + on-chan terrace yellow sphere (generic form)
-  var ca=gridP(cx,cz,0,33),gl=gridP(tx0,tz0,0,29.8),bl=gridP(cx,cz,-46,38);
-  lmBox(70,1.4,8,ca[0],7.5,ca[1],0x2e3944,0.97);
-  lmBox(50,6.4,1.4,gl[0],3.2,gl[1],0xffd9a0,0.85);
+  var ca=gridP(lp[0],lp[1],0,51),gl=gridP(tx0,tz0,0,34.8),bl=gridP(cx,cz,-41,27);
+  lmBox(58,1.2,4,ca[0],7.5,ca[1],0x2e3944,0.97);
+  lmBox(26,6.4,1.4,gl[0],3.2,gl[1],0xffd9a0,0.85);
   var ball=new THREE.Mesh(new THREE.SphereGeometry(3.2,18,14),
    new THREE.MeshLambertMaterial({color:0xffd23c}));
   ball.position.set(bl[0],3.4,bl[1]);scene.add(ball);
   lmBox(7,0.8,7,bl[0],0.4,bl[1],0x8a949e,0.95);
-  // plaza paving, trees, lamps in front
-  var pv=gridP(cx,cz,0,38);lmBox(110,0.25,14,pv[0],0.13,pv[1],0xc9cfd6,0.95);
-  for(var k=0;k<7;k++){var tq=gridP(cx,cz,-51+k*15,43);
-   lmBox(0.5,5,0.5,tq[0],2.5,tq[1],0x5a4a3c,0.95);
-   var crown=new THREE.Mesh(new THREE.SphereGeometry(2.6,10,8),
-    new THREE.MeshLambertMaterial({color:0x5a4f42})); // bare winter crown, not a snow ball
-   crown.position.set(tq[0],6.4,tq[1]);scene.add(crown);}
  })();
  // --- Susukino detail: neon sign rows along the crossing streets,
  // tram stop platform, taxi stand. Generic boards only, no invented

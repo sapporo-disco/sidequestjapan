@@ -141,7 +141,7 @@ function plantSelftest(scene,THREE){ST.spots=[];
  // building where there is no real building
  add('selfTestNoBldg'+n,new THREE.BoxGeometry(16,20,16),0x999999,O.x,10,O.z,0,'bldg');
  // sign floating away from any building
- add(['signPlane','selfTestSign'+n],new THREE.PlaneGeometry(6,2),0xffffff,O.x,8,O.z+8,0,'sign');
+ add(['signPlane','selfTestSign'+n],new THREE.PlaneGeometry(6,2),0xffffff,O.x,8,O.z,0,'sign') /* the middle of the open spot: at its edge it could hang on a survey house */;
  // building turned 10 degrees off its street
  add('selfTestAngle'+n,new THREE.BoxGeometry(20,B.h,20),0x999999,B.x,B.h/2,B.z,-(B.ra+10*Math.PI/180),'angle');
  // block far taller than the real roof
@@ -241,7 +241,15 @@ let THREE_V=null;const LOWB={on:true};
   if(isSign&&!/standBoard|buildTram/.test(st))signs.push({mk,cx,cz,y0,y1,yc:(y0+y1)/2,st});
   else if(y1-y0>5&&(x1-x0)*(z1-z0)>40&&!/Tree|tree|Tram/.test(mk)){const inv=new THREE.Matrix4().copy(mw).invert();const s3=new THREE.Vector3();mw.decompose(new THREE.Vector3(),new THREE.Quaternion(),s3);
    const so={mk,fb:inb/(N*N),bb:bb.clone(),inv,sc:Math.min(Math.abs(s3.x),Math.abs(s3.z))||1,y0,y1};for(let gx=Math.floor(x0/CELL);gx<=Math.floor(x1/CELL);gx++)for(let gz=Math.floor(z0/CELL);gz<=Math.floor(z1/CELL);gz++)(solids[gx+','+gz]=solids[gx+','+gz]||[]).push(so);}}
- (function walk(o){if(!o.visible)return;o.children.forEach(walk);if(!o.isMesh)return;const mt=[].concat(o.material)[0];if(mt&&mt.type==='ShaderMaterial')return;
+ // the houses of the survey as they are drawn now (upright faces): a sign may hang on one of those too
+ const cw=new Map(),cv=new THREE.Vector3();
+ function cityWalls(o){const P=o.geometry.attributes.position;if(!P||o.geometry.type==='SphereGeometry')return;const I=o.geometry.index?o.geometry.index.array:null,n=I?I.length:P.count;
+  for(let t=0;t<n;t+=3){const p=[];let hi=-1e9;for(let q=0;q<3;q++){cv.fromBufferAttribute(P,I?I[t+q]:t+q).applyMatrix4(o.matrixWorld);p.push([cv.x,cv.z]);hi=Math.max(hi,cv.y);}
+   let L=0,e=null;for(const [a,b] of [[0,1],[1,2],[2,0]]){const l=Math.hypot(p[a][0]-p[b][0],p[a][1]-p[b][1]);if(l>L){L=l;e=[...p[a],...p[b]];}}
+   if(L<1.5||Math.abs((p[1][0]-p[0][0])*(p[2][1]-p[0][1])-(p[2][0]-p[0][0])*(p[1][1]-p[0][1]))>0.05*L)continue;
+   for(let gx=Math.floor(Math.min(e[0],e[2])/20);gx<=Math.floor(Math.max(e[0],e[2])/20);gx++)for(let gz=Math.floor(Math.min(e[1],e[3])/20);gz<=Math.floor(Math.max(e[1],e[3])/20);gz++){const k=gx+','+gz;let l=cw.get(k);if(!l)cw.set(k,l=[]);l.push([e,hi]);}}}
+ function onCity(g){for(let dx=-1;dx<=1;dx++)for(let dz=-1;dz<=1;dz++)for(const [e,hi] of cw.get((Math.floor(g.cx/20)+dx)+','+(Math.floor(g.cz/20)+dz))||[]){if(hi<g.yc)continue;const ax=e[2]-e[0],az=e[3]-e[1],u=Math.max(0,Math.min(1,((g.cx-e[0])*ax+(g.cz-e[1])*az)/(ax*ax+az*az)));if(Math.hypot(g.cx-e[0]-u*ax,g.cz-e[1]-u*az)<1.5)return true;}return false;}
+ (function walk(o){if(!o.visible)return;o.children.forEach(walk);if(!o.isMesh)return;const mt=[].concat(o.material)[0];if(mt&&mt.type==='ShaderMaterial'){cityWalls(o);return;}
   if(o.isInstancedMesh){for(let i=0;i<o.count;i++){o.getMatrixAt(i,m4);m4.premultiply(o.matrixWorld);visit(o,m4,o.userData.stList&&o.userData.stList[i]);}}
   else visit(o,o.matrixWorld,o.userData.st);})(scene);
  // signs: must touch a drawn building (box) at the sign's own height
@@ -250,7 +258,7 @@ let THREE_V=null;const LOWB={on:true};
   for(let dx=-1;dx<=1;dx++)for(let dz=-1;dz<=1;dz++)for(const so of solids[(gx+dx)+','+(gz+dz)]||[]){if(g.yc<so.y0-1||g.yc>so.y1+1.5)continue;if(so.fb<0.3)continue; // a sign on a drawn thing that has no real building under it is itself adrift
    lv.set(g.cx,g.yc,g.cz).applyMatrix4(so.inv);const b=so.bb;const ddx=Math.max(b.min.x-lv.x,0,lv.x-b.max.x),ddz=Math.max(b.min.z-lv.z,0,lv.z-b.max.z);
    const dd=Math.hypot(ddx,ddz)*so.sc;if(WHY>=0&&Math.hypot(g.cx-+args[WHY+1],g.cz-+args[WHY+2])<2&&dd<5)console.log('  why',g.mk,'near',so.mk,dd.toFixed(1),so.y0.toFixed(1),so.y1.toFixed(1));best=Math.min(best,dd);}
-  if(best>3){const d=best>1e8?99:best;(signOff[g.mk]=signOff[g.mk]||[]).push([+g.cx.toFixed(1),+g.cz.toFixed(1),+d.toFixed(1),lineOf(g.st)]);pts.push({x:+g.cx.toFixed(1),z:+g.cz.toFixed(1),y:+g.y1.toFixed(1),kind:'sign',maker:g.mk,d:+d.toFixed(1)});}}
+  if(best>3&&!onCity(g)){const d=best>1e8?99:best;(signOff[g.mk]=signOff[g.mk]||[]).push([+g.cx.toFixed(1),+g.cz.toFixed(1),+d.toFixed(1),lineOf(g.st)]);pts.push({x:+g.cx.toFixed(1),z:+g.cz.toFixed(1),y:+g.y1.toFixed(1),kind:'sign',maker:g.mk,d:+d.toFixed(1)});}}
  // plain box: a landmark building (userData.lm extrude) whose outer walls carry windows / signs on
  // less than 30% of their area, so it shows as a blank grey box (Ramen Yokocho, 2026-12-16; idea from Muse's audit)
  const plainBox={};{const lms=[],planes=[],bx=new THREE.Box3();

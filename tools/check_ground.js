@@ -24,11 +24,13 @@ const MAJOR=new Set(['trunk','primary','secondary','tertiary','motorway']);
 const G=20,idx={};city.roads.filter(r=>MAJOR.has(r.c)).forEach(r=>{for(let i=1;i<r.p.length;i++){const a=r.p[i-1],b=r.p[i];
  for(let x=Math.floor(Math.min(a[0],b[0])/G)-1;x<=Math.floor(Math.max(a[0],b[0])/G)+1;x++)for(let z=Math.floor(Math.min(a[1],b[1])/G)-1;z<=Math.floor(Math.max(a[1],b[1])/G)+1;z++)(idx[x+','+z]=idx[x+','+z]||[]).push([a,b,r.w||8,r.c]);}});
 function on(x,z){for(const [a,b,w,c] of (idx[Math.floor(x/G)+','+Math.floor(z/G)]||[])){const dx=b[0]-a[0],dz=b[1]-a[1],l2=dx*dx+dz*dz||1;let t=((x-a[0])*dx+(z-a[1])*dz)/l2;t=Math.max(0,Math.min(1,t));if(Math.hypot(x-a[0]-t*dx,z-a[1]-t*dz)<w/2-2)return c+' '+w;}return null;}
-const CS=Math.cos(0.184),SN=Math.sin(0.184);
 // allowed exceptions (none at the moment; the station complex is built from
 // PLATEAU massing and stays off the roads)
 const ALLOW=[];
+// boxes that the code turns off the street grid after drawing them: tested at their real angle
+const TURNED=[[415.6,1046.2,-0.3614]]; // MYSTAYS Premier (survey outline)
 const bad=[];B.forEach(([k,w,h,d,x,y,z,st])=>{if(h<5||y-h/2<-1)return;if(ALLOW.some(a=>Math.hypot(a[0]-x,a[1]-z)<3))return;
+ const tr=TURNED.find(a=>Math.hypot(a[0]-x,a[1]-z)<1),CS=Math.cos(tr?tr[2]:0.184),SN=Math.sin(tr?tr[2]:0.184);
  let n=0,road='';for(let lx=-w/2+1.5;lx<w/2;lx+=3)for(let lz=-d/2+1.5;lz<d/2;lz+=3){const r=on(x+CS*lx+SN*lz,z-SN*lx+CS*lz);if(r){n++;road=r;}}
  if(n*9>=90)bad.push([n*9,k,w+'x'+d+' h'+h,Math.round(x)+','+Math.round(z),road,st]);});
 bad.sort((a,b)=>b[0]-a[0]);
