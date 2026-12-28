@@ -184,7 +184,8 @@ let THREE_V=null;const LOWB={on:true};
 (async()=>{
  // ?wi=: a fixed day inside the illumination season. With the real date the market and the light arches
  // vanish on 12-26 (and more in Feb and Mar) and every publish stopped on "MOVED" (2026-12-26).
- const t0=Date.now();const r=await load(process.env.CW_LANG||'ja',{stacks:true,search:process.env.CW_SEARCH||'?wi=20261220'});const {scene,THREE}=r;THREE_V=THREE.Vector3;if(SELFTEST)plantSelftest(scene,THREE);scene.updateMatrixWorld(true);
+ // fxTime: a fixed evening hour too: some lights are only shown at night, so by day one read as gone (2026-12-28).
+ const t0=Date.now();const r=await load(process.env.CW_LANG||'ja',{stacks:true,search:process.env.CW_SEARCH||'?wi=20261220&fxTime=20'});const {scene,THREE}=r;THREE_V=THREE.Vector3;if(SELFTEST)plantSelftest(scene,THREE);scene.updateMatrixWorld(true);
  const v=new THREE.Vector3(),m4=new THREE.Matrix4();
  const onRoad={},signOff={},overRoad={},noBldg={},angleOff={},tooTall={},onGround={},onBldg={},pts=[],snap={},signs=[],solids={},riverOff={};
  // the planted median of Ekimae-dori: the strip between the two carriageways, whose drawn widths
