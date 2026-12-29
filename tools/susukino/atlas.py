@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""One picture sheet for the three buildings at the Susukino crossing.
+"""One picture sheet for the five buildings at the Susukino crossing.
 Everything is drawn here from scratch (no photo pixels; shop names are set in
 plain lettering, not the brands' own marks).
   python3 tools/susukino/atlas.py  ->  dist/underground/susukino/face.webp, tools/susukino/atlas.json"""
@@ -358,29 +358,217 @@ def _(im,d,w,h): put(im,'DAISO',(12,5,w-12,h-5),(255,70,150),'k')
 def _(im,d,w,h):
     for x in range(4,w,16): d.rounded_rectangle((x,3,x+10,h-4),4,fill=(255,250,236))
 
+# ---- Dai-1 and Dai-3 Green Buildings (2026-12-29) ----------------------------
+@tile('tan',96,96,(206,172,138))               # tan tile cladding of the corner stair, 2.4 x 2.4 m
+def _(im,d,w,h):
+    r=random.Random(21)
+    for j in range(4):
+        for i in range(2): d.rectangle((i*48,j*24,i*48+46,j*24+22),fill=sc((206,172,138),r.uniform(.965,1.03)))
+    for j in range(4): d.line((0,j*24+23,w,j*24+23),fill=(176,142,112))
+    for i in range(2): d.line((i*48+47,0,i*48+47,h),fill=(182,148,118))
+    return noise(im,3,.6,22)
+@tile('granite',64,64,(112,50,40))
+def _(im,d,w,h):
+    im=noise(noise(im,7,0,23),4,1.4,24); d=ImageDraw.Draw(im); d.line((0,0,w,0),fill=(70,30,26)); d.line((0,0,0,h),fill=(70,30,26)); return im
+@tile('ribv',96,64,(74,78,86))                 # upright metal ribs, 2.2 m wide
+def _(im,d,w,h):
+    for x in range(0,w,12): d.rectangle((x,0,x+5,h),fill=(112,117,126)); d.line((x,0,x,h),fill=(150,155,163)); d.rectangle((x+6,0,x+11,h),fill=(40,43,49))
+    return noise(im,3,.8,25)
+@tile('gtile',96,96,(70,110,88))               # green tile behind the balconies
+def _(im,d,w,h):
+    r=random.Random(26)
+    for y in range(0,h,8):
+        for x in range(0,w,16): d.rectangle((x,y,x+14,y+6),fill=sc((70,112,88),r.uniform(.86,1.12)))
+    return noise(im,3,0,27)
+@tile('grail',128,64,(56,92,72))               # green pipe railing of the outside stair
+def _(im,d,w,h):
+    for x in range(0,w,10): d.rectangle((x,0,x+6,h),fill=(126,162,138)); d.line((x+1,0,x+1,h),fill=(178,206,186)); d.rectangle((x+7,0,x+9,h),fill=(40,66,52))
+    d.rectangle((0,0,w,7),fill=(150,184,162)); d.rectangle((0,h-9,w,h),fill=(104,138,116)); 
+@tile('pan',128,112,(214,206,208))             # pale metal panels, 4 x 3.5 m
+def _(im,d,w,h):
+    r=random.Random(28)
+    for i in range(4): d.rectangle((i*32,0,i*32+31,h),fill=sc((214,206,208),r.uniform(.965,1.02))); d.line((i*32,0,i*32,h),fill=(168,160,164))
+    for y in (0,56): d.line((0,y,w,y),fill=(158,150,154))
+    return noise(im,3,.8,29)
+def strip(name,night):                         # one long window band, 6 x 1.7 m
+    im=Image.new('RGB',(192,52),(52,58,64)); d=ImageDraw.Draw(im); r=random.Random(31)
+    for i in range(6):
+        x=i*32
+        if night:
+            c=r.choice([(255,226,176),(255,206,140),(18,21,28),(18,21,28),(96,80,62),(150,120,96),(255,232,196)]); vgrad(im,c,sc(c,.66),(x,0,x+31,52))
+        else:
+            vgrad(im,(94,110,120),(50,58,64),(x,0,x+31,52))
+            if r.random()<.5: d.rectangle((x+4,3,x+28,30),fill=(150,152,148))
+        d.line((x,0,x,52),fill=(40,42,44),width=3)
+    d.line((0,0,192,0),fill=(40,42,44),width=4); d.line((0,51,192,51),fill=(196,194,196),width=3); T[name]=im
+strip('strip',0); strip('stripn',1)
+@tile('t_beer',704,184,(238,240,243))
+def _(im,d,w,h):
+    vgrad(im,(246,247,249),(222,226,232)); q=[]
+    for i in range(10): a=-math.pi/2+i*math.pi/5; k=56 if i%2==0 else 23; q.append((92+k*math.cos(a),76+k*math.sin(a)))
+    d.polygon(q,fill=(240,178,30)); put(im,'SAPPORO',(30,142,154,166),(40,52,96),'t'); put(im,'北海道は',(212,16,452,84),(40,50,92),'k'); put(im,'サッポロビール',(196,92,w-24,168),(40,50,92),'k','fill'); rim(d,w,h,(206,208,212),3)
+@tile('t_can',320,176,(244,206,92))            # the can beside it: gold body, plain word (goes once round)
+def _(im,d,w,h):
+    for x in range(w): k=.92+.12*math.sin(x/w*math.pi*6); d.line((x,0,x,h),fill=sc((246,204,84),k))
+    d.rectangle((0,0,w,9),fill=(214,216,220)); d.rectangle((0,h-9,w,h),fill=(200,202,206))
+    for x0 in (0,160): d.ellipse((x0+18,26,x0+142,150),fill=(250,246,234)); put(im,'CLASSIC',(x0+28,58,x0+132,88),(190,40,36),'k'); put(im,'BEER',(x0+54,98,x0+106,118),(60,60,70),'b')
+@tile('t_mane',448,136,(248,246,246))
+def _(im,d,w,h): rim(d,w,h,(210,206,206),3); d.ellipse((26,20,122,116),fill=(250,214,60)); put(im,'招',(46,36,102,100),(196,36,48),'s'); put(im,'カラオケ',(166,12,400,58),(222,44,60),'k',edge=(120,20,36),ew=10); put(im,'まねきねこ',(140,64,432,126),(222,44,60),'k',edge=(120,20,36),ew=10)
+@tile('t_koro',150,140,(38,42,74))
+def _(im,d,w,h): rim(d,w,h,(200,198,196),3); d.ellipse((48,12,102,66),fill=(244,242,236)); put(im,'炉',(56,20,94,58),(38,42,74),'s'); put(im,'炉端とおでん',(12,76,w-12,98),(246,120,90),'t'); put(im,'KORONAGIRAI',(16,106,w-16,122),(236,234,228),'t')
+@tile('t_seico',336,116,(224,62,54))
+def _(im,d,w,h): rim(d,w,h,(240,236,232),3); put(im,'北海道は',(70,14,266,56),W,'k'); put(im,'Seicomart',(26,60,310,104),W,'k')
+@tile('t_prom',304,180,(250,212,44))
+def _(im,d,w,h): rim(d,w,h,(240,238,226),3); put(im,'プロミス',(24,54,w-24,126),(30,60,176),'k')
+@tile('t_tori',204,60,(244,170,62))
+def _(im,d,w,h): rim(d,w,h,(248,240,226),2); put(im,'鳥貴族',(44,5,w-44,38),(120,50,20),'s'); put(im,'TORIKIZOKU',(34,42,w-34,54),(120,50,20),'b')
+@tile('t_ushi',164,60,(240,238,234))
+def _(im,d,w,h): d.polygon([(0,h),(0,20),(40,h)],fill=(90,90,92)); put(im,'牛角',(48,6,w-24,42),(24,24,26),'s'); put(im,'地下1階',(44,46,w-40,56),(40,40,42),'b'); rim(d,w,h,(200,198,194),2)
+@tile('t_nama',220,72,(244,243,240))
+def _(im,d,w,h): rim(d,w,h,(200,198,194),2); put(im,'炭火居酒屋',(42,6,170,28),(26,26,28),'s'); put(im,'生つくね',(10,32,146,66),(20,20,22),'s'); put(im,'炎',(150,10,212,66),(214,58,30),'s')
+@tile('t_nico',88,72,(246,244,242))
+def _(im,d,w,h): rim(d,w,h,(200,198,194),2); put(im,'5F',(58,5,82,18),(40,40,44),'b'); d.polygon([(28,10),(52,10),(40,26)],fill=(196,40,70)); d.line((40,26,40,36),fill=(196,40,70),width=2); put(im,'nicobar.',(8,38,w-8,56),(50,40,44),'t'); put(im,'飲み放題',(16,59,w-16,68),(196,40,70),'b')
+@tile('t_wata',272,72,(206,44,50))
+def _(im,d,w,h): rim(d,w,h,(240,236,232),2); put(im,'業務用酒類食品卸販売',(74,6,214,20),W,'b'); put(im,'ワタショウ',(66,24,w-14,64),W,'k'); d.rectangle((10,14,54,58),fill=(244,240,232)); put(im,'酒',(16,18,48,54),(206,44,50),'s')
+@tile('t_mash',188,72,(246,245,242))
+def _(im,d,w,h): rim(d,w,h,(200,198,194),2); put(im,'北海道',(8,6,84,28),(214,48,44),'s'); put(im,'増毛町',(110,6,182,28),(214,48,44),'s'); d.polygon([(74,34),(92,26),(110,34),(116,44),(100,50),(84,52),(78,44)],fill=(70,160,84)); put(im,'1F',(8,36,40,66),(24,24,26),'k'); put(im,'魚鮮水産',(98,48,182,68),(24,24,26),'s')
+@tile('t_nikka',200,44,(48,42,48))
+def _(im,d,w,h): rim(d,w,h,(150,60,60),2); put(im,'THE NIKKA BAR',(26,11,150,33),(246,242,234),'t'); put(im,'2F',(160,10,190,34),(232,60,60),'k')
+@tile('t_nikka2',224,32,(62,64,70))
+def _(im,d,w,h): put(im,'THE NIKKA BAR',(22,5,w-22,h-5),(250,248,242),'s')
+@tile('t_leik',208,40,(84,176,72))
+def _(im,d,w,h): put(im,'レイク',(58,6,150,h-6),W,'k'); put(im,'B1',(172,10,200,30),W,'b')
+@tile('t_hath',112,464,(26,36,84))
+def _(im,d,w,h):
+    vgrad(im,(18,24,58),(24,50,130)); r=random.Random(33)
+    for i in range(300): x,y=int(r.gauss(28,20)),int(r.gauss(270,90)); k=r.choice([1,1,2]); d.ellipse((x-k,y-k,x+k,y+k),fill=r.choice([(250,214,110),(255,244,200),(200,160,70)]))
+    put(im,'HATHYR',(8,96,w-8,122),(238,198,120),'t'); put(im,'Cuvée',(34,128,78,144),(244,220,160),'t',shear=.2); put(im,'Capella',(26,148,86,168),(244,220,160),'t',shear=.2)
+    d.rounded_rectangle((52,196,74,290),6,fill=(16,22,34)); d.polygon([(52,260),(74,260),(100,320),(100,430),(26,430),(26,320)],fill=(18,30,42)); d.rectangle((50,196,76,232),fill=(60,70,120)); d.rectangle((26,336,100,398),fill=(206,212,222)); put(im,'HATHYR',(32,350,94,364),(40,44,60),'t'); put(im,'CHAMPAGNE',(38,372,88,380),(90,94,110),'b'); rim(d,w,h,(236,236,240),4)
+@tile('t_v3',56,340,(240,240,238))
+def _(im,d,w,h): rim(d,w,h,(176,178,180),3); vput(im,'第3グリーンビル',(9,12,w-9,h-12),(24,92,80),'b')
+@tile('t_misd',224,48,(70,72,78))
+def _(im,d,w,h): put(im,'mister Donut',(14,9,w-14,h-9),(236,60,84),'k',edge=(250,240,236),ew=12)
+@tile('t_misd2',72,56,(206,44,56))
+def _(im,d,w,h): put(im,'mister',(12,8,60,26),W,'k'); put(im,'Donut',(12,30,60,48),W,'k')
+@tile('t_matsu1',264,40,(236,230,212))
+def _(im,d,w,h): put(im,'マイカリー食堂',(18,9,132,h-9),(34,30,28),'s'); d.ellipse((146,10,166,30),fill=(206,50,56)); put(im,'松のや',(176,7,248,h-7),(34,30,28),'s')
+@tile('t_matsu2',176,40,(250,176,42))
+def _(im,d,w,h): d.ellipse((42,7,68,33),fill=(214,62,48)); d.ellipse((50,12,66,28),fill=(60,60,150)); put(im,'松屋',(80,5,140,h-5),(46,48,140),'k')
+@tile('t_fami',240,36,(248,248,248))
+def _(im,d,w,h): d.rectangle((0,0,w,10),fill=(38,158,84)); d.rectangle((0,h-7,w,h),fill=(60,150,214)); put(im,'FamilyMart',(72,12,168,h-8),(40,120,190),'k')
+@tile('t_ramen',136,92,(246,244,236))
+def _(im,d,w,h): rim(d,w,h,(48,150,84),7); put(im,'さっぽろ名所',(16,12,w-16,34),(214,56,44),'k'); put(im,'新ラーメン横丁',(14,40,w-14,66),(214,56,44),'k'); put(im,'No.3グリーンビル',(28,72,w-28,82),(40,110,70),'b')
+@tile('t_mill',176,28,(30,28,28))
+def _(im,d,w,h): put(im,'MILLION',(20,5,w-20,h-5),(248,246,240),'k')
+@tile('n_teal',168,184,(120,96,84))            # big picture board, colours only
+def _(im,d,w,h):
+    vgrad(im,(226,170,122),(60,96,96)); r=random.Random(35); b=Image.new('RGB',(w,h)); b.paste(im); bd=ImageDraw.Draw(b)
+    for i in range(26): x,y,q=r.randint(0,w),r.randint(0,h),r.randint(6,26); bd.ellipse((x-q,y-q,x+q,y+q),fill=r.choice([(250,200,140),(210,130,100),(244,226,200),(30,96,96),(20,70,78)]))
+    im.paste(b.filter(ImageFilter.GaussianBlur(7))); vput(im,'美しい',(16,26,52,140),W,'t'); rim(ImageDraw.Draw(im),w,h,(214,212,208),3)
+@tile('n_dark',168,160,(34,34,38))
+def _(im,d,w,h):
+    vgrad(im,(66,64,70),(24,24,28)); G=(222,172,84); r=random.Random(36)
+    for i in range(14): x=int(w*.35+i*9); d.line((x,h,x+70,0),fill=sc((66,64,70),1.0+.18*math.sin(i)),width=5)
+    im.paste(im.filter(ImageFilter.GaussianBlur(5))); d=ImageDraw.Draw(im)
+    for k in range(7): a=math.pi*(1+k/6); d.ellipse((36+15*math.cos(a)-5,34+15*math.sin(a)-5,36+15*math.cos(a)+5,34+15*math.sin(a)+5),fill=G)
+    d.polygon([(34,34),(38,34),(40,52),(32,52)],fill=G); d.line((24,54,48,54),fill=G,width=2)
+    put(im,'LOUNGE',(34,92,w-20,128),(196,150,84),'t'); rim(d,w,h,(224,224,226),3)
+@tile('n_kai',136,368,(240,116,34))
+def _(im,d,w,h):
+    d.rectangle((12,10,w-13,104),fill=(38,38,50)); put(im,'快活',(30,18,w-30,58),W,'m'); put(im,'CLUB',(30,64,w-30,96),W,'m')
+    put(im,'Work & Life CAFE',(26,110,w-26,120),(60,30,20),'b'); put(im,'ビジネス&リラックス',(10,124,w-10,138),W,'k')
+    for i,(t,c,f) in enumerate((('コミック',None,(38,38,50)),('インターネット',None,(38,38,50)),('鍵付個室',(36,78,176),W),('シャワー',(36,78,176),W),('ダーツ',(250,226,70),(38,38,50)),('カラオケ',(250,226,70),(38,38,50)))):
+        y=146+i*28
+        if c: d.rectangle((8,y,w-9,y+25),fill=c)
+        put(im,t,(16,y+3,w-16,y+22),f,'k'); d.line((8,y+27,w-9,y+27),fill=(200,86,20))
+    put(im,'24',(34,322,78,354),W,'k'); put(im,'時間',(82,332,108,352),W,'k')
+@tile('n_v',40,208,(240,104,36))
+def _(im,d,w,h): rim(d,w,h,(236,236,234),2); vput(im,'第1グリーンビル',(8,8,w-8,h-8),W,'b')
+@tile('n_mou1',104,168,(50,38,92))
+def _(im,d,w,h):
+    vgrad(im,(46,30,74),(60,48,130)); r=random.Random(37)
+    for i in range(60): x,y=r.randint(2,w-3),r.randint(2,100); d.ellipse((x-1,y-1,x+1,y+1),fill=r.choice([(255,220,140),(255,150,120),(200,160,255)]))
+    d.polygon([(44,52),(62,52),(70,96),(36,96)],fill=(150,44,48)); [d.line((53,48,53+38*math.cos(a),48+38*math.sin(a)),fill=(250,240,220),width=5) for a in (.5,.5+math.pi/2,.5+math.pi,.5+1.5*math.pi)]
+    put(im,'MOULIN',(10,108,w-22,132),(255,214,110),'k',edge=(150,40,60),ew=16); put(im,'ROUGE',(26,134,w-8,158),(255,214,110),'k',edge=(150,40,60),ew=16); rim(d,w,h,(206,40,60),3)
+@tile('n_mou2',104,184,(40,34,48))
+def _(im,d,w,h):
+    vgrad(im,(120,28,36),(30,30,60)); [d.arc((-10,8+i*14,w+10,60+i*14),200,340,fill=(236,150,90),width=3) for i in range(4)]; put(im,'メインフロア',(14,92,w-14,106),W,'t'); put(im,'250坪',(14,108,w-14,132),(170,210,250),'s'); d.ellipse((52,150,96,174),fill=(214,40,50)); put(im,'3F',(62,154,86,170),W,'k'); rim(d,w,h,(206,40,60),3)
+@tile('n_aji',304,80,(246,244,238))
+def _(im,d,w,h):
+    c=(120,150,200)
+    for y in range(-6,h,13):
+        for x in range(-10,120,26):
+            for q in (12,8,4): d.arc((x+(y//13%2)*13-q,y-q+12,x+(y//13%2)*13+q,y+q+12),180,360,fill=c)
+    d.polygon([(214,h),(236,44),(270,30),(304,34),(304,h)],fill=(60,82,160)); d.ellipse((234,50,284,100),fill=(214,50,60)); d.arc((224,40,304,110),190,300,fill=W,width=4)
+    d.ellipse((34,8,98,72),fill=(214,40,36)); d.ellipse((42,16,90,64),fill=(246,244,238)); put(im,'回転',(48,22,84,40),(24,24,28),'s'); put(im,'寿司',(48,42,84,60),(24,24,28),'s')
+    put(im,'あじこう',(108,22,232,62),(20,20,24),'s'); put(im,'当ビル1F',(222,6,284,20),(24,24,28),'b'); rim(d,w,h,(196,150,96),4)
+@tile('n_row',208,26,(30,30,32))
+def _(im,d,w,h):
+    for i,(t,c,f) in enumerate((('快活CLUB',(240,116,34),(30,30,40)),('',(170,60,46),W),('',(226,216,196),W),('',(70,46,40),W),('',(96,120,130),W),('',(196,206,210),W),('STADIUM',(40,160,96),W))):
+        x=i*30; d.rectangle((x+1,1,x+28,h-2),fill=c); 
+        if t: put(im,t,(x+3,8,x+27,18),f,'k')
+        else: d.rectangle((x+5,5,x+24,8),fill=sc(c,1.4)); d.rectangle((x+5,14,x+18,17),fill=sc(c,.6))
+@tile('n_aft',144,26,(36,34,36))
+def _(im,d,w,h): put(im,'After 5',(14,4,64,h-4),(120,220,140),'k'); d.rectangle((74,4,w-6,h-5),fill=(76,56,34)); put(im,'2F・3F',(86,7,w-18,h-8),(250,214,110),'k'); rim(d,w,h,(200,60,60),2)
+@tile('n_art',160,26,(168,176,180))
+def _(im,d,w,h): put(im,'CLUB',(12,7,46,h-7),(40,44,48),'t'); put(im,'HI ART',(58,4,146,h-4),(30,34,38),'t')
+@tile('n_sub',200,14,(150,32,48))
+def _(im,d,w,h): d.rectangle((84,0,w,h),fill=(28,28,30)); d.rectangle((84,1,116,h-2),fill=(236,236,232)); put(im,'地下1階',(88,3,112,11),(30,30,32),'k')
+@tile('n_g1',152,26,(214,206,208))
+def _(im,d,w,h): put(im,'No.1 G ビル',(6,4,w-6,h-4),(20,110,84),'k')
+@tile('n_g1b',120,24,(196,196,190))
+def _(im,d,w,h): put(im,'No.1 グリーンビル',(6,6,w-6,h-6),(20,100,80),'b')
+@tile('n_menu',56,96,(246,246,244))
+def _(im,d,w,h):
+    d.rectangle((0,0,w,34),fill=(240,116,34)); d.rectangle((14,3,42,28),fill=(38,38,50)); put(im,'快活',(17,6,39,16),W,'b'); put(im,'CLUB',(17,18,39,26),W,'b')
+    for y in range(42,92,6): d.line((6,y,30,y),fill=(120,120,124)); d.line((36,y,50,y),fill=(60,60,64))
+@tile('n_lamer',96,104,(44,36,40))
+def _(im,d,w,h): vgrad(im,(66,60,66),(24,20,24)); [d.line((8,8+i*6,w-8,8+i*6),fill=(130,110,90)) for i in range(4)]; put(im,'LOUNGE',(22,38,w-22,48),(240,234,220),'t'); put(im,'La mer',(10,52,w-10,78),(230,70,90),'t',shear=.25); put(im,'6F',(36,84,w-36,96),W,'k'); rim(d,w,h,(60,90,190),3)
+@tile('n_dream',136,120,(22,22,24))
+def _(im,d,w,h):
+    vgrad(im,(120,40,90),(230,130,70),(6,6,w-6,62)); [d.rectangle((12+i*16,20,22+i*16,56),fill=c) for i,c in enumerate([(250,190,90),(200,70,60),(255,220,150),(120,40,60),(240,160,80),(180,70,110),(250,206,130)])]; put(im,'DreamVision',(12,76,w-12,100),(214,216,220),'t',shear=.2); rim(d,w,h,(60,60,64),3)
+@tile('n_cafe',120,60,(104,68,50))
+def _(im,d,w,h):
+    r=random.Random(41); [d.rectangle((x,y,x+29,y+14),fill=sc((112,72,52),r.uniform(.7,1.25))) for x in range(0,w,30) for y in range(0,h,15)]; put(im,'cafe',(34,14,86,44),(244,240,232),'t')
+# large boards read from far away: a little smaller on the sheet
+for n,k in (('c_usen',.72),('c_usenv',.76),('kirinw',.62),('ichiban',.82),('g_maru',.80),('stad',.86),('c_liste',.80),('c_listn',.84),('kirin',.74),('su_v',.84),('g_v',.84),('t_can',.80),('t_hath',.88),('t_prom',.84),('t_beer',.93),('n_kai',.90),('c_stream',.80),('c_canopy',.90),('t_v3',.88),('n_teal',.88),('n_dark',.88),('atrium',.9),('g_city',.86),('g_sapp',.92)):
+    T[n]=T[n].resize((round(T[n].width*k),round(T[n].height*k)),Image.LANCZOS)
+
 # ---- pack -------------------------------------------------------------------
-PAD=6; items=sorted(T.items(),key=lambda kv:(-kv[1].height,-kv[1].width)); sky=[(0,0,S)]
-A=Image.new('RGB',(S,S),(128,128,128)); J={}
-def place(w,h):
-    best=None
-    for i in range(len(sky)):
-        x=sky[i][0]
-        if x+w>S: continue
-        y=0;j=i;rem=w
-        while rem>0: y=max(y,sky[j][1]); rem-=sky[j][2] if j>i else sky[j][2]; j+=1
-        if y+h<=S and (best is None or (y,x)<best[:2]): best=(y,x,i)
-    if not best: raise SystemExit('sheet is full')
-    y,x,i=best; new=[];
-    for (sx,sy,sw) in sky:
-        if sx+sw<=x or sx>=x+w: new.append((sx,sy,sw)); continue
-        if sx<x: new.append((sx,sy,x-sx))
-        if sx+sw>x+w: new.append((x+w,sy,sx+sw-x-w))
-    new.append((x,y+h,w)); new.sort(); sky[:]=new; return x,y
+PAD=6; print('area rows',sum((im.width+2*PAD)*(im.height+2*PAD) for im in T.values())/S)
+def pack(items):
+    sky=[(0,0,S)]; at={}
+    for n,im in items:
+        w,h=im.width+2*PAD,im.height+2*PAD; best=None
+        for i in range(len(sky)):
+            x=sky[i][0]
+            if x+w>S: continue
+            y=0;j=i;rem=w;under=0
+            while rem>0: y=max(y,sky[j][1]); rem-=sky[j][2]; j+=1
+            j=i;rem=w
+            while rem>0: under+=min(rem,sky[j][2])*(y-sky[j][1]); rem-=sky[j][2]; j+=1
+            c=(y+h+under/w*WASTE,y,x)
+            if best is None or c<best: best=c
+        if not best: return None
+        _,y,x=best; new=[]
+        for (sx,sy,sw) in sky:
+            if sx+sw<=x or sx>=x+w: new.append((sx,sy,sw)); continue
+            if sx<x: new.append((sx,sy,x-sx))
+            if sx+sw>x+w: new.append((x+w,sy,sx+sw-x-w))
+        new.append((x,y+h,w)); new.sort(); sky=new; at[n]=(x,y)
+    return max(q[1] for q in sky),at
+best=None; R=random.Random(1)
+for k in range(900):                            # try several orders, keep the flattest
+    WASTE=R.choice([0,.5,1,2]); f=R.choice([lambda i:-i.height,lambda i:-i.height*i.width,lambda i:-max(i.height,i.width)]); z=R.uniform(0,.25)
+    q=pack(sorted(T.items(),key=lambda kv:(f(kv[1])*(1+R.uniform(-z,z)),-kv[1].width)))
+    if q and (best is None or q[0]<best[0]): best=q
+if best[0]>S: raise SystemExit('sheet is full: %d rows'%best[0])
+A=Image.new('RGB',(S,S),(128,128,128)); J={}; items=T.items()
 for n,im in items:
-    w,h=im.size; x,y=place(w+2*PAD,h+2*PAD); E=np.pad(np.asarray(im),((PAD,PAD),(PAD,PAD),(0,0)),'edge')
-    if n in ('stone','bronze','louvre','brick','beige','conc','roof','tilep','floor','curt','curtn','soffit'): E=np.pad(np.asarray(im),((PAD,PAD),(PAD,PAD),(0,0)),'wrap')
+    w,h=im.size; x,y=best[1][n]; E=np.pad(np.asarray(im),((PAD,PAD),(PAD,PAD),(0,0)),'edge')
+    if n in ('stone','bronze','louvre','brick','beige','conc','roof','tilep','floor','curt','curtn','soffit','tan','granite','ribv','gtile','grail','pan','strip','stripn'): E=np.pad(np.asarray(im),((PAD,PAD),(PAD,PAD),(0,0)),'wrap')
     A.paste(Image.fromarray(E),(x,y)); a=(np.asarray(im)/255.0)**2.2
     J[n]=dict(x=x+PAD,y=y+PAD,w=w,h=h,m=[round(float(v),4) for v in a.mean((0,1))])
-print('used rows',max(s[1] for s in sky),'tiles',len(J))
-os.makedirs(OUT,exist_ok=True); A.save(OUT+'/face.webp',quality=86,method=6); json.dump(dict(size=S,t=J),open(HERE+'/atlas.json','w')); A.save('/tmp/s/atlas.png')
+print('used rows',best[0],'tiles',len(J))
+os.makedirs(OUT,exist_ok=True); A.save(OUT+'/face.webp',quality=82,method=6); json.dump(dict(size=S,t=J),open(HERE+'/atlas.json','w')); A.save('/tmp/s/atlas.png')
 print(os.path.getsize(OUT+'/face.webp'))
