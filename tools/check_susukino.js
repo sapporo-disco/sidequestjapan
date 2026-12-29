@@ -12,7 +12,7 @@ function parse(gz){const b=zlib.gunzipSync(gz),hl=b.readUInt32LE(0),H=JSON.parse
 // lots: [outline a,b], how far signs and canopies may stand out below 4 m / above it
 const LOT={su:[[[28.6,18],[17.6,18],[12.64,24.28],[12.8,47.6],[28.6,47.6]],1.0,2.2],g2:[[[48.9,17.75],[28.95,17.75],[28.95,44.2],[48.9,44.2]],.8,1.9],
  co:[[[-14.6,18.2],[-50,18.2],[-50,18.9],[-119.4,18.9],[-119.4,64.6],[-14.95,64.6]],.9,1.9],
- g3:[[[108,17.3],[61.7,17.3],[61.7,52.6],[114,52.6],[114,23.6]],1.1,2.0],g1:[[[40.2,44.2],[28.7,44.2],[28.7,47.7],[14.2,47.7],[14.2,67.7],[40.2,67.7]],.7,1.8]};
+ g3:[[[107.5,17.5],[61,17.5],[61,52.6],[114.4,52.6],[114.4,25.4]],1.1,2.0],g1:[[[40.3,44.2],[28.7,44.2],[28.7,47.7],[13.3,47.7],[13.3,67.4],[40.3,67.4]],.7,1.8]};
 function dist(P,a,b){let c=false,d=1e9;for(let i=0,j=P.length-1;i<P.length;j=i++){const p=P[j],q=P[i];if((p[1]>b)!==(q[1]>b)&&a<(q[0]-p[0])*(b-p[1])/(q[1]-p[1])+p[0])c=!c;
   const l=(q[0]-p[0])**2+(q[1]-p[1])**2,t=Math.max(0,Math.min(1,((a-p[0])*(q[0]-p[0])+(b-p[1])*(q[1]-p[1]))/l));d=Math.min(d,Math.hypot(a-p[0]-t*(q[0]-p[0]),b-p[1]-t*(q[1]-p[1])));}return c?0:d;}
 function check(D,src){const bad=[],{H,P,U,I}=D,n=H.nv;if(!D.end)bad.push('face.bin.gz does not end where it should');
@@ -25,7 +25,7 @@ function check(D,src){const bad=[],{H,P,U,I}=D,n=H.nv;if(!D.end)bad.push('face.b
    if(s){seen.add(s[0]);const e=(q,c)=>U[v[q]*2+c]-U[v[0]*2+c],det=e(1,0)*e(2,1)-e(1,1)*e(2,0);if(det<-1e-6){bad.push('mirrored sign '+s[0]);break;}}}
   if(fly)bad.push(k+': '+fly+' corners below ground or in the sky');if(worst)bad.push(k+': a piece stands '+worst[0].toFixed(1)+' m off its lot at a='+worst[1].toFixed(1)+' y='+worst[2].toFixed(1)+' b='+worst[3].toFixed(1));}
  const un=SIGN.map(q=>q[0]).filter(q=>!seen.has(q)&&q!=='c_logon');if(un.length)bad.push('signs drawn but not hung: '+un.join(', '));
- for(const q of ['[[28.6,18],[17.6,18],[12.64,24.28],[12.8,47.6],[28.6,47.6]],33.2','[[48.9,17.75],[28.95,17.75],[28.95,44.2],[48.9,44.2]],31.4','[[108,17.3],[61.7,17.3],[61.7,52.6],[114,52.6],[114,23.6]],31','[[37.4,47.7],[14.2,47.7],[14.2,67.7],[37.4,67.7]],34.4'])if(!src.includes('FACE.block('+q))bad.push('stand-in block differs from the built outline: '+q);
+ for(const q of ['[[28.6,18],[17.6,18],[12.64,24.28],[12.8,47.6],[28.6,47.6]],33.2','[[48.9,17.75],[28.95,17.75],[28.95,44.2],[48.9,44.2]],31.4','[[107.5,17.5],[61,17.5],[61,52.6],[114.4,52.6],[114.4,25.4]],31','[[37.4,47.7],[13.3,47.7],[13.3,67.4],[37.4,67.4]],34.4'])if(!src.includes('FACE.block('+q))bad.push('stand-in block differs from the built outline: '+q);
  return bad;}
 const names=['face.bin.gz','face.webp','ground.webp','mirror.webp'],bad=[];let sum=0;
 names.forEach(n=>{const f=path.join(DIR,n);if(!fs.existsSync(f))bad.push(n+' missing');else sum+=fs.statSync(f).size;if(!src.includes('/underground/susukino/'+n))bad.push(n+' is not used by underground.js');});

@@ -4405,10 +4405,10 @@ FACE.block([[-27.8,22.2],[-119.2,22.2],[-119.2,43.2],[-27.8,43.2]],78,0x5a4f48);
 FACE.block([[-50,18.9],[-119.4,18.9],[-119.4,22.2],[-50,22.2]],20.6,0x4c4644);
 FACE.block([[-14.95,38.9],[-27.8,38.9],[-27.8,43.2],[-73,43.2],[-73,64.6],[-14.95,64.6]],43.4,0xab9d8a);
 FACE.block([[-73,43.2],[-119.3,43.2],[-119.3,64.6],[-73,64.6]],26.4,0x7d7368);
-FACE.block([[108,17.3],[61.7,17.3],[61.7,52.6],[114,52.6],[114,23.6]],31,0x77715f);
-FACE.block([[37.4,47.7],[14.2,47.7],[14.2,67.7],[37.4,67.7]],34.4,0x9a9698);
+FACE.block([[107.5,17.5],[61,17.5],[61,52.6],[114.4,52.6],[114.4,25.4]],31,0x77715f);
+FACE.block([[37.4,47.7],[13.3,47.7],[13.3,67.4],[37.4,67.4]],34.4,0x9a9698);
 FACE.block([[37.4,44.25],[28.7,44.25],[28.7,47.7],[37.4,47.7]],30.7,0x8d8b88);
-FACE.block([[40.2,46],[37.4,46],[37.4,67.4],[40.2,67.4]],22,0x50545a);
+FACE.block([[40.3,44.2],[37.4,44.2],[37.4,67.1],[40.3,67.1]],22,0x50545a);
 // a painted board on the cut corner of the Susukino Building
 FACE.board=function(cv,w,h,y){var c=FACE.W(14.457,21.010),t=new THREE.CanvasTexture(cv);t.anisotropy=8; // 0.05 m in front of its case
  var m=new THREE.Mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshBasicMaterial({map:t,transparent:true,depthWrite:false}));
@@ -5419,7 +5419,7 @@ FACE.frame=function(day,time){
  // --- Green Buildings 1-3 (SE of the crossing) are FACE buildings
  // (tools/susukino/, Street View 2025-08); HAND_GROUND drops the data
  // duplicates underneath. Only the big screen of Dai-1 is hung here.
- (function greenScreen(){var c=FACE.W(13.78,51.6);visionPlane(7.16,7.9,c[0],8.74,c[1],-Math.PI/2+0.184,3.4);})();
+ (function greenScreen(){var c=FACE.W(12.88,51.6);visionPlane(7.16,7.9,c[0],8.74,c[1],-Math.PI/2+0.184,3.4);})();
  // --- Susukino at night, Minami 4 to Minami 7 along Ekimae-dori ---
  // Claude 14:00 item 1. The crossing itself (NIKKA on the Susukino
  // Building, the big screen on Dai-1 Green Building, COCONO) is drawn
