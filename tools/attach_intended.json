@@ -74,18 +74,6 @@
    "reason": "円錐屋根は張り出す形（Claude判定23:56）"
   },
   {
-   "key": "OVERHANG | tvtower |  | 360,-215",
-   "building": "テレビ塔",
-   "part": "展望デッキの円筒",
-   "reason": "円筒デッキは塔の脚より張り出す形が実物（Claude判定23:56）"
-  },
-  {
-   "key": "OVERHANG | tvtower | tvTower < landmarks < ? | 360,-230",
-   "building": "テレビ塔",
-   "part": "展望デッキの円筒",
-   "reason": "円筒デッキは塔の脚より張り出す形が実物（Claude判定23:56）"
-  },
-  {
    "key": "OVERHANG | 南三条交番 | ? < koban < landmarks | -295,350",
    "building": "交番",
    "part": "赤灯のグロー球",

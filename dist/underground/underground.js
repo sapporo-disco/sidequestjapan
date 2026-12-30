@@ -905,7 +905,7 @@ var FACILITY_LABELS=[ // [x,y,z,text] shown only when zoomed in; real positions
  [132,26,-394,'時計台'],[-83,46,-982,'ステラプレイス'],[-204,50,-959,'大丸'],[25,88,425,'COCONO SUSUKINO'],
  [34,46,236,'MEGAドン・キホーテ狸小路本店'],[151,40,463,'ドン・キホーテすすきの店'],
  [-327,42,-546,'赤れんが庁舎'],[-419,62,-586,'北海道庁'],[41,14,-172,'大通公園 噴水'],[423,16,-176,'創成川公園'],[-1071,16,-380,'大通公園西12丁目 バラ園'],
- [167,19,392,'薄野交番'],[346,10,-255,'大通交番'],[-173,10,-863,'札幌駅前交番'],[-307,10,343,'南三条交番'],
+ [167,19,392,'薄野交番'],[346.4,10,-257.7,'大通交番'],[-173,10,-863,'札幌駅前交番'],[-307,10,343,'南三条交番'],
  [46,24,1411,'豊平館'],[606,16,165,'二条市場'],[24,34,1628,'Kitara'],[36,22,1520,'札幌市天文台'],[196,16,1433,'菖蒲池'],
  [293,40,115,'ベガスベガス'],[36,38,160,'ベガスベガス狸小路店'],[244,44,-885,'ベガスベガス札幌店'],
  [32,60,-859,'ひまわりタワー'],[64,52,-822,'東急百貨店'],[240,56,-600,'ニューオータニイン札幌'],
@@ -1503,7 +1503,8 @@ var LM_ZONE=[
  [-126,261,28,48]];
 // the landmark itself as surveyed, though its hand-made body covers less than half of it (centre of the roof)
 var LM_SAME=[[457.9,1057.4],[137.2,409.4],[872,-608],[-305,-799],[408,1043.8],[398,1062],[-10,-620],[772.5,445],
- [62.4,384],[55.8,376.7],[73,359.1],[80,358],[88.8,341.4],[90.3,347.5],[115,337.5],[115.7,342.9],[80.8,394]]; // last nine: tram stop and station stairs at the Susukino crossing (FACE)
+ [62.4,384],[55.8,376.7],[73,359.1],[80,358],[88.8,341.4],[90.3,347.5],[115,337.5],[115.7,342.9],[80.8,394],
+ [347.4,-214.5],[342,-247.2],[379.9,-220.4],[374.3,-254.2],[357.6,-251.6],[359.7,-255.8],[353.4,-254.7],[356.6,-255.3],[346,-257]]; // last nine: the TV Tower's feet and hall (TVT), the Odori koban; before them the tram stop and station stairs at the Susukino crossing (FACE)
 function inLmZone(x,z,y){
  for(var i=0;i<LM_ZONE.length;i++){var q=LM_ZONE[i];if(y<q[3]+2&&Math.hypot(x-q[0],z-q[1])<q[2])return true;}
  return false;}
@@ -4521,6 +4522,374 @@ FACE.frame=function(day,time){
  U.uD.value=d;U.uL.value=0.72+0.28*Math.min(1,day*1.3);U.uT.value=time;
  U.fogColor.value.copy(scene.fog.color);U.fogNear.value=scene.fog.near;U.fogFar.value=scene.fog.far;
  var C=0.983120,S=0.182964,x=camera.position.x-110.5,z=camera.position.z-380.5;U.cam.value.set(C*x-S*z,camera.position.y,S*x+C*z);};
+/*TVT BEGIN*/
+// --- Sapporo TV Tower (v236) -------------------------------------------------
+// The real steel frame, member by member: four splayed legs, the teal two-storey
+// house on them, K-braced shaft with the pale lift tower inside, clock on four
+// sides, octagonal deck at 90 m, upper lattice, mast to 144 m. Sizes measured off
+// Street View 2025-08 and dated photos (tools/tvtower/README.md); the four feet
+// are the ones in the city survey (PLATEAU). a = metres east, b = metres south
+// of the tower's centre along the street grid. No light sums while drawing: day
+// and night colours are worked out once here. ?tower=led = the winter lamps.
+var TVT={X:360.9,Z:-234.1,root:new THREE.Group(),led:qp.get('tower')==='led'?1:0,
+ uni:{uD:{value:1},uL:{value:1},uG:{value:0},uT:{value:0},px:{value:0.001},pp:{value:900},cam:{value:new THREE.Vector3()},fogColor:{value:new THREE.Color()},fogNear:{value:1},fogFar:{value:2}}};
+TVT.build=function(){
+ var R=TVT.root,P=[],O=[],D=[],N=[],G=[],I=[],NODES=[];
+ R.name='tvtower';R.position.set(TVT.X,0,TVT.Z);R.rotation.y=0.184;scene.add(R);
+ var rnd=mulberry(1957);
+ var RED=[0.745,0.25,0.205],PALE=[0.84,0.83,0.80],DKRED=[0.52,0.17,0.145],TEAL=[0.10,0.40,0.385],SNOW=[0.97,0.98,1.0],GREY=[0.62,0.63,0.64];
+ var SX=0.10,SY=0.80,SZ=0.59; // the sun at midday, over the south
+ function cl(v){return Math.max(0,Math.min(255,Math.round(v*127.5)));} // 1.0 = 127.5: room for lit steel
+ // colours of a face: k = colour, n = normal, y = height, at = where it stands, kind of night light
+ function shade(k,n,a,y,b,mode,occ){
+  var s=Math.max(0,n[0]*SX+n[1]*SY+n[2]*SZ),o=occ===undefined?1:occ,l=(0.60+0.16*n[1])*o+0.56*s*(o>0.8?1:o*0.25);
+  var d=[k[0]*l*1.0,k[1]*l,k[2]*l*1.04];
+  // the town around at night: a little cold light from above, warm from the streets
+  var e=0.23+0.05*n[1],q=[k[0]*e*0.95,k[1]*e,k[2]*e*1.35],g=q.slice(),r=Math.hypot(a,b);
+  if(mode==='steel'||mode==='shaft'||mode==='deck'){
+   // floodlights stand on the roof of the house (26.7 m) and shine up
+   var out=r>0.5?(n[0]*a+n[2]*b)/r:0,up=y<27?Math.max(0,(y-22)/5)*0.3:1,f=(0.40+0.42*Math.max(0,-n[1])+0.58*Math.max(0,out)+0.10*Math.max(0,-out))*up*(y>92?1.22:1.18-0.30*Math.min(1,Math.max(0,y-27)/62))*(0.88+0.24*rnd());
+   var hot=mode==='shaft'?1.35:mode==='deck'?0.80:1.0;f*=hot;
+   if(mode==='shaft'){g=[f*1.02,f*0.70,f*0.20];q=[f*0.86,f*0.47,f*0.075];}
+   else{g=[f*0.98,f*(mode==='deck'?0.40:0.50+0.10*Math.min(1,f)),f*(mode==='deck'?0.09:0.05+0.07*Math.min(1,f))];
+    var c=Math.exp(-r/5)*up;q=[q[0]+0.34*c,q[1]+0.16*c,q[2]+0.03*c];}
+   if(y<27){var w=Math.max(0,1-Math.hypot(Math.abs(a)-6,Math.abs(b)-6,(y-16)*0.6)/23)*(0.62+0.5*Math.max(0,-n[1]));g=[g[0]+k[0]*w*1.0,g[1]+k[1]*w*1.35,g[2]+k[2]*w*0.65];q=[q[0]+k[0]*w*0.85,q[1]+k[1]*w*1.1,q[2]+k[2]*w*0.6];}}
+  else if(mode==='mast'){g=[0.80,0.92,1.25];q=[1.15,1.18,1.28];var m=0.55+0.35*Math.max(0,1-(y-121)/20);g=g.map(function(v){return v*m*0.8;});q=q.map(function(v){return v*m;});}
+  else if(mode==='lamp'){g=k.slice();q=k.slice();}
+  return[d,q,g];}
+ function vert(p,o,c){P.push(p[0],p[1],p[2]);O.push(o[0],o[1],o[2]);D.push(cl(c[0][0]),cl(c[0][1]),cl(c[0][2]),255);N.push(cl(c[1][0]),cl(c[1][1]),cl(c[1][2]),255);G.push(cl(c[2][0]),cl(c[2][1]),cl(c[2][2]),255);return P.length/3-1;}
+ // one steel member: a square bar whose thickness is kept apart from its line, so that
+ // the picture can hold it at a full dot's width far away instead of letting it flicker
+ function bar(p,q,r,k,mode,occ,r2){
+  var d=[q[0]-p[0],q[1]-p[1],q[2]-p[2]],L=Math.hypot(d[0],d[1],d[2]);if(L<0.02)return;d=[d[0]/L,d[1]/L,d[2]/L];
+  var u=Math.abs(d[1])>0.8?[1,0,0]:[0,1,0],x=[d[1]*u[2]-d[2]*u[1],d[2]*u[0]-d[0]*u[2],d[0]*u[1]-d[1]*u[0]],l=Math.hypot(x[0],x[1],x[2]);x=[x[0]/l,x[1]/l,x[2]/l];
+  var z=[x[1]*d[2]-x[2]*d[1],x[2]*d[0]-x[0]*d[2],x[0]*d[1]-x[1]*d[0]],C=[[-1,-1],[1,-1],[1,1],[-1,1]];r2=r2||r;
+  for(var i=0;i<4;i++){var A=C[i],B=C[(i+1)%4],n=[x[0]*(A[0]+B[0])/2+z[0]*(A[1]+B[1])/2,x[1]*(A[0]+B[0])/2+z[1]*(A[1]+B[1])/2,x[2]*(A[0]+B[0])/2+z[2]*(A[1]+B[1])/2];
+   var f=function(c,s){return[(x[0]*c[0]+z[0]*c[1])*s,(x[1]*c[0]+z[1]*c[1])*s,(x[2]*c[0]+z[2]*c[1])*s];};
+   var o0=occ,c0=shade(k,n,p[0],p[1],p[2],mode||'steel',o0),c1=shade(k,n,q[0],q[1],q[2],mode||'steel',o0);
+   var v=vert(p,f(A,r),c0);vert(q,f(A,r2),c1);vert(q,f(B,r2),c1);vert(p,f(B,r),c0);I.push(v,v+1,v+2,v,v+2,v+3);}}
+ // face k of the square tower: lateral t (to the right seen from outside), height y, distance w from the axis
+ var DIR=[[0,1],[1,0],[0,-1],[-1,0]]; // south, east, north, west (outward a,b)
+ function F(k,t,y,w){var o=DIR[k];return[o[0]*w+o[1]*t,y,o[1]*w-o[0]*t];}
+ var HW=[[26.7,9.95],[33.9,9.25],[41.9,7.95],[48.9,7.0],[55.1,6.1],[60.7,5.35],[70.6,4.55],[75.5,4.2],[83.7,3.72],[89.2,3.46],[92.4,3.3],[99.6,2.98],[106.8,2.62],[113.4,2.28],[119.8,2.0]];
+ function hw(y){for(var i=1;i<HW.length;i++)if(y<=HW[i][0]||i===HW.length-1){var A=HW[i-1],B=HW[i],t=(y-A[0])/(B[0]-A[0]);return A[1]+(B[1]-A[1])*t;}}
+ function node(k,t,y,w,big){if(k===3)NODES.push([F(k,t,y,w+0.35),big?1:0]);}
+ function seg(k,t0,y0,t1,y1,r,c,m,o){bar(F(k,t0,y0,hw(y0)),F(k,t1,y1,hw(y1)),r,c||RED,m,o);}
+ var k,i,s,y;
+ // corner posts of the lattice, thinner toward the top
+ [[-1,-1],[1,-1],[1,1],[-1,1]].forEach(function(c){for(var j=0;j<HW.length-1;j++){if(j===9)continue;var A=HW[j],B=HW[j+1],r=0.42-0.27*(A[0]-27)/93,r2=0.42-0.27*(B[0]-27)/93;
+  bar([c[0]*A[1],A[0],c[1]*A[1]],[c[0]*B[1],B[0],c[1]*B[1]],r*(j===0?1.2:1),RED,'steel',undefined,r2);}
+  bar([c[0]*3.46,89.2,c[1]*3.46],[c[0]*3.3,92.4,c[1]*3.3],0.2,RED);
+  bar([c[0]*9.32,33.0,c[1]*9.32],[c[0]*9.18,34.6,c[1]*9.18],0.62,RED);}); // the big joint
+ for(k=0;k<4;k++){
+  // on the roof: braces down from the joint, the heavy beam round the tower, a light truss under it
+  seg(k,-9.25,33.9,9.25,33.9,0.42);
+  [-1,1].forEach(function(s){bar(F(k,s*8.9,33.6,9.25),F(k,s*6.3,26.7,9.9),0.32,RED);
+   seg(k,s*8.4,32.2,s*2.6,32.2,0.09);for(var j=0;j<4;j++)seg(k,s*(8.2-j*1.5),j%2?33.6:32.2,s*(6.7-j*1.5),j%2?32.2:33.6,0.08);});
+  // two tall panels: a V from the corners down to the middle, each side strutted
+  [[33.9,48.9,6],[48.9,60.7,5]].forEach(function(q){var y0=q[0],y1=q[1],n=q[2],w1=hw(y1);
+   [-1,1].forEach(function(s){seg(k,s*w1,y1,0,y0,0.23);
+    for(var j=1;j<n;j++){var t=j/n,yy=y1+(y0-y1)*t,td=w1*(1-t),tl=hw(yy),yn=y1+(y0-y1)*(j+1)/n,tm=(td+tl)/2;
+     seg(k,s*td,yy,s*tl,yy,0.10);node(k,s*td,yy,hw(yy),0);node(k,s*tl,yy,hw(yy),j%3===0);
+     if(tl-td>2.4){node(k,s*tm,yy,hw(yy),0);}
+     // zigzag down to the next strut
+     if(j<n-1){var td2=w1*(1-(j+1)/n),tl2=hw(yn);if(tl-td>2.4){seg(k,s*tm,yy,s*td2,yn,0.085);seg(k,s*tm,yy,s*tl2,yn,0.085);}else seg(k,s*tl,yy,s*td2,yn,0.085);}
+     else{seg(k,s*tm,yy,s*hw(y0)*0.33,y0,0.085);seg(k,s*tm,yy,s*hw(y0)*0.66,y0,0.085);seg(k,s*tl,yy,s*hw(y0)*0.66,y0,0.085);node(k,s*hw(y0)*0.33,y0,hw(y0),0);node(k,s*hw(y0)*0.66,y0,hw(y0),0);}
+     // light steel across the middle, behind the V
+     if(j>1&&j%2===0&&s>0)seg(k,-td*0.98,yy,td*0.98,yy,0.055);}
+    seg(k,s*hw(y1),y1,s*w1*(1-1/n),y1+(y0-y1)/n,0.09);node(k,s*w1,y1,w1,1);});node(k,0,y0,hw(y0),1);});
+  node(k,-9.25,33.9,9.25,1);node(k,9.25,33.9,9.25,1);
+  // the truss ring at 48.9 m
+  seg(k,-7.0,48.9,7.0,48.9,0.17);var wr=hw(46.7);seg(k,-wr,46.7,wr,46.7,0.13);
+  for(i=0;i<8;i++){var a0=-wr+2*wr*i/8,a1=-wr+2*wr*(i+1)/8;seg(k,a0*0.98,i%2?48.9:46.7,a1*0.98,i%2?46.7:48.9,0.075);}
+  // ring under the clock and its cage walk
+  [58.9,60.7].forEach(function(yy){seg(k,-hw(yy),yy,hw(yy),yy,0.17);});
+  for(i=0;i<8;i++){var wc=hw(59.8);seg(k,(-1+i/4)*wc,i%2?60.7:58.9,(-1+(i+1)/4)*wc,i%2?58.9:60.7,0.07);}
+  [59.0,59.55,60.1].forEach(function(yy,j){bar(F(k,-6.7,yy,6.7),F(k,6.7,yy,6.7),j?0.035:0.09,j?GREY:RED);});
+  for(i=0;i<=8;i++){bar(F(k,-6.7+i*1.675,59,6.7),F(k,-6.7+i*1.675,60.1,6.7),0.035,GREY);if(i%2===0)bar(F(k,-6.7+i*1.675,59,6.7),F(k,(-6.7+i*1.675)*0.79,58.9,5.4),0.07,RED);}
+  // crossed panels: behind the clock, up to the deck, and above it
+  [[60.7,70.6,0.13],[70.6,75.5,0.12],[75.5,83.7,0.15],[83.7,89.2,0.13],[92.4,99.6,0.13],[99.6,106.8,0.12],[106.8,113.4,0.11],[113.4,119.8,0.10]].forEach(function(q,qi){
+   var y0=q[0],y1=q[1],w0=hw(y0),w1=hw(y1),t=w0/(w0+w1),yc=y0+(y1-y0)*t,r=q[2];
+   seg(k,-w1,y1,w1,y1,r*0.85);if(qi===4)seg(k,-w0,y0,w0,y0,r);
+   [-1,1].forEach(function(s){seg(k,s*w0,y0,0,yc,r);seg(k,0,yc,s*w1,y1,r);
+    if(qi){node(k,s*w1,y1,w1,qi!==1);
+     var ya=(y0+yc)/2,yb=(yc+y1)/2;[[ya,w0/2],[yb,w1/2]].forEach(function(h,hi){seg(k,s*h[1],h[0],s*hw(h[0]),h[0],r*0.55);node(k,s*h[1],h[0],hw(h[0]),0);node(k,s*hw(h[0]),h[0],hw(h[0]),0);
+      seg(k,s*h[1],h[0],s*hw(yc),yc,r*0.5);seg(k,s*h[1],h[0],s*hw(hi?y1:y0)*0.5,hi?y1:y0,r*0.5);});
+     node(k,s*hw(yc),yc,hw(yc),0);if(w1>2.4)node(k,s*w1*0.5,y1,w1,0);}});
+   if(qi)node(k,0,yc,hw(yc),1);});
+ }
+ node(3,0,120.4,2.4,1);
+ // plan bracing that is seen from below and above
+ [33.9,48.9,60.7,70.6,75.5,99.6,106.8,113.4].forEach(function(y){var w=hw(y);bar([-w,y,-w],[w,y,w],0.07,RED);bar([-w,y,w],[w,y,-w],0.07,RED);});
+ // the pale lift tower: posts, rungs, crosses, the stair that winds up inside
+ var S=2.42,n=25,dy=(89.2-27)/n;
+ [[-1,-1],[1,-1],[1,1],[-1,1]].forEach(function(c){bar([c[0]*S,26.7,c[1]*S],[c[0]*S,89.2,c[1]*S],0.13,PALE,'shaft');bar([c[0]*0.95,26.7,c[1]*1.0],[c[0]*0.95,89.2,c[1]*1.0],0.07,PALE,'shaft');});
+ for(i=0;i<n;i++){y=27+i*dy;for(k=0;k<4;k++){
+   bar(F(k,-S,y,S),F(k,S,y,S),0.075,PALE,'shaft');
+   bar(F(k,-S,y+dy/2,S),F(k,S,y+dy/2,S),0.05,PALE,'shaft');bar(F(k,-S,y,S),F(k,S,y+dy,S),0.055,PALE,'shaft');bar(F(k,S,y,S),F(k,-S,y+dy,S),0.055,PALE,'shaft');
+   bar(F(k,-0.8,y,1.0),F(k,0.8,y,1.0),0.05,PALE,'shaft',0.85);}
+  var e=i%2?1:-1; // stair flights along west and east
+  bar([-1.75,y,-1.7*e],[-1.75,y+dy,1.7*e],0.13,PALE,'shaft',0.8);bar([1.75,y,1.7*e],[1.75,y+dy,-1.7*e],0.13,PALE,'shaft',0.8);
+  bar([-1.75,y+0.95,-1.7*e],[-1.75,y+dy+0.95,1.7*e],0.04,PALE,'shaft',0.8);}
+ // legs under the house: on each side two long struts from the middle of the girder down to the feet
+ function leg(y){return 12.55+(18.2-y)*(17.0-12.55)/18.2;}
+ function lf(k,t,y){return F(k,t,y,leg(y));}
+ [[-1,-1],[1,-1],[1,1],[-1,1]].forEach(function(c){bar([c[0]*12.55,18.4,c[1]*12.55],[c[0]*17,0.2,c[1]*17],0.50,RED,'steel',0.86,0.62);
+  bar([c[0]*17,0,c[1]*17],[c[0]*17.1,1.5,c[1]*17.1],1.15,GREY,'none',0.8);
+  // tie that closes the leg on the inside
+  var m=5.45*0.98,L=leg(12.3);bar([c[0]*L,12.3,c[1]*m],[c[0]*m,12.3,c[1]*L],0.20,RED,'steel',0.6);
+  bar([c[0]*L,12.3,c[1]*m],[c[0]*12.8,5.4,c[1]*12.8],0.17,RED,'steel',0.6);bar([c[0]*m,12.3,c[1]*L],[c[0]*12.8,5.4,c[1]*12.8],0.17,RED,'steel',0.6);
+  bar([c[0]*9.2,18,c[1]*9.2],[c[0]*13.6,8.8,c[1]*13.6],0.24,RED,'steel',0.6);});
+ for(k=0;k<4;k++){bar(F(k,-12.6,18.15,12.55),F(k,12.6,18.15,12.55),0.46,RED,'steel',0.62);
+  [-1,1].forEach(function(s){bar(lf(k,0,17.9),lf(k,s*17,0.4),0.46,RED,'steel',0.84);
+   bar(lf(k,s*12.0,17.9),lf(k,s*5.5,12.3),0.31,RED,'steel',0.7);bar(lf(k,s*5.9,17.9),lf(k,s*5.5,12.3),0.26,RED,'steel',0.62);
+   bar(lf(k,s*5.5,12.2),lf(k,s*leg(11.7),11.7),0.27,RED,'steel',0.86);
+   bar(lf(k,s*13.5,11.5),lf(k,s*13.0,4.3),0.27,RED,'steel',0.9);bar(lf(k,s*12.0,5.2),lf(k,s*leg(5.0),5.0),0.24,RED,'steel',0.9);});
+  // beams under the floor
+  [2.6,6.2,9.6].forEach(function(w){bar(F(k,-12.4,18.05,w),F(k,12.4,18.05,w),0.20,DKRED,'steel',0.42);});}
+ for(i=-3;i<=3;i++){bar([i*3.1,17.2,-9.6],[i*3.1,17.2,9.6],0.07,DKRED,'steel',0.4);}
+ // rails: pale fence on the house roof, deck roof, top platform
+ for(k=0;k<4;k++){for(i=0;i<5;i++)bar(F(k,-11.4,27.5+i*0.48,11.4),F(k,11.4,27.5+i*0.48,11.4),0.045,PALE,'none');
+  for(i=0;i<=12;i++)bar(F(k,-11.4+i*1.9,26.8,11.4),F(k,-11.4+i*1.9,29.5,11.4),0.05,PALE,'none');
+  [27.05,27.5].forEach(function(yy){bar(F(k,-12.2,yy,14.75),F(k,12.2,yy,14.75),0.035,TEAL,'none');bar(F(k,12.2,yy,14.75),F((k+3)%4,-12.2,yy,14.75),0.035,TEAL,'none');});
+  for(i=0;i<=8;i++)bar(F(k,-12.2+i*3.05,26.7,14.75),F(k,-12.2+i*3.05,27.5,14.75),0.035,TEAL,'none');
+  [92.9,93.4].forEach(function(yy){bar(F(k,-3.4,yy,6.9),F(k,3.4,yy,6.9),0.04,DKRED);bar(F(k,3.4,yy,6.9),F((k+3)%4,-3.4,yy,6.9),0.04,DKRED);});
+  for(i=0;i<=3;i++)bar(F(k,-3.4+i*2.27,92.4,6.9),F(k,-3.4+i*2.27,93.4,6.9),0.04,DKRED);
+  [121.2,121.8].forEach(function(yy){bar(F(k,-1.35,yy,2.72),F(k,1.35,yy,2.72),0.03,RED);bar(F(k,1.35,yy,2.72),F((k+3)%4,-1.35,yy,2.72),0.03,RED);});
+  bar(F(k,-1.35,120.7,2.72),F(k,-1.35,121.8,2.72),0.03,RED);bar(F(k,1.35,120.7,2.72),F(k,1.35,121.8,2.72),0.03,RED);
+  // ribs under the deck
+  for(i=-3;i<=3;i++)bar(F(k,i*0.98,88.95,3.4),F(k,i*0.98,88.95,6.9),0.07,DKRED,'deck');
+  bar(F(k,3.3,88.95,3.3),F(k,5.1,88.95,5.1),0.09,DKRED,'deck');
+  // lamps and dishes on the corners of the fence
+  bar(F(k,11.4,29.4,11.4),F(k,11.4,30.4,11.4),0.05,PALE,'none');}
+ // mast: a white pole with cross aerials, then the thin rod
+ bar([0,108,0],[0,121,0],0.28,PALE);
+ bar([0,120.8,0],[0,135.4,0],0.36,[0.92,0.93,0.95],'mast',undefined,0.30);bar([0,135.4,0],[0,144,0],0.14,[0.85,0.86,0.88],'mast',undefined,0.08);
+ for(i=0;i<13;i++){y=122+i*1.06;var q=i%2?1:0.8;bar([-0.95*q,y,-0.95*q],[0.95*q,y+0.35,0.95*q],0.045,PALE,'mast');bar([-0.95*q,y+0.35,0.95*q],[0.95*q,y,-0.95*q],0.045,PALE,'mast');}
+ for(i=0;i<12;i++){y=136+i*0.62;bar([-0.32,y,0],[0.32,y,0],0.03,PALE,'mast');bar([0,y+0.3,-0.32],[0,y+0.3,0.32],0.03,PALE,'mast');}
+ var g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(P,3));g.setAttribute('off',new THREE.Float32BufferAttribute(O,3));
+ g.setAttribute('cd',new THREE.BufferAttribute(new Uint8Array(D),4,true));g.setAttribute('cn',new THREE.BufferAttribute(new Uint8Array(N),4,true));g.setAttribute('cg',new THREE.BufferAttribute(new Uint8Array(G),4,true));g.setIndex(I);
+ var fogF='uniform vec3 fogColor;uniform float fogNear;uniform float fogFar;varying float vF;';
+ var steel=new THREE.Mesh(g,new THREE.ShaderMaterial({uniforms:TVT.uni,alphaToCoverage:true,
+  vertexShader:'attribute vec3 off;attribute vec4 cd;attribute vec4 cn;attribute vec4 cg;uniform float px;uniform float uD;uniform float uL;uniform float uG;varying vec4 c;varying float vF;'+
+   'void main(){vec4 m=modelViewMatrix*vec4(position,1.0);float r=length(off)*0.72,w=0.62*px*max(1.0,-m.z),s=max(1.0,w/max(r,0.001));'+
+   'vec4 mv=modelViewMatrix*vec4(position+off*s,1.0);vF=-mv.z;c=vec4(mix(mix(cn.rgb,cg.rgb,uG),cd.rgb*uL,uD)*2.0,1.0/s);gl_Position=projectionMatrix*mv;}',
+  fragmentShader:fogF+'varying vec4 c;void main(){gl_FragColor=vec4(mix(c.rgb,fogColor,smoothstep(fogNear,fogFar,vF)),min(1.0,c.a*1.1));}'}));
+ steel.name='tvt_steel';steel.renderOrder=7;steel.userData.tvt=1;R.add(steel);
+ TVT.solid({F:F,hw:hw,RED:RED,DKRED:DKRED,PALE:PALE,TEAL:TEAL,SNOW:SNOW,GREY:GREY,shade:shade,cl:cl,rnd:rnd,fogF:fogF});
+ TVT.clock(F,fogF);TVT.lamps(NODES,F,rnd,fogF);TVT.ground();
+ TVT.tris=I.length/3;};
+// the house on the legs, the deck, the core, the hall at the foot: flat pieces with a
+// small sheet of pictures drawn here (windows by day / by night, ribbed panels, joints)
+TVT.sheet=function(rnd){var cv=document.createElement('canvas');cv.width=1024;cv.height=1024;var g=cv.getContext('2d');
+ g.fillStyle='#ffffff';g.fillRect(0,0,1024,1024);
+ var T={};function cell(n,x,y,w,h,f){T[n]=[x+1,y+1,w-2,h-2];g.save();g.beginPath();g.rect(x,y,w,h);g.clip();g.translate(x,y);f(w,h);g.restore();}
+ function grad(a,b,h){var q=g.createLinearGradient(0,0,0,h);q.addColorStop(0,a);q.addColorStop(1,b);return q;}
+ // a run of 20 panes; what stands behind each pane is the same by day and by night
+ function run(name,y,h,kind){var W=[];for(var i=0;i<20;i++)W.push([rnd(),rnd(),rnd(),rnd()]);
+  [0,1].forEach(function(night){cell(name+(night?'n':'d'),0,y+night*h,1024,h,function(w,hh){
+   g.fillStyle=night?'#1a2426':'#e4e6e2';g.fillRect(0,0,w,hh);
+   for(var i=0;i<20;i++){var x=i*51.2+4,q=W[i],pw=43.2,ph=hh-9;g.save();g.beginPath();g.rect(x,4,pw,ph);g.clip();
+    if(!night){g.fillStyle=grad(kind==='hall'?'#39454a':'#2c373c','#59666a',hh);g.fillRect(x,4,pw,ph);
+     if(q[0]<(kind==='hall'?0.72:0.22)){g.fillStyle=grad('#c9cbc2','#a9aca4',hh);g.fillRect(x+(q[1]<0.4?pw*0.45:0),4,pw*(q[1]<0.4?0.55:1),ph);for(var c=0;c<9;c++){g.fillStyle='rgba(70,75,72,.22)';g.fillRect(x+c*5+2,4,1.6,ph);}}
+     else if(kind==='shop'&&q[2]<0.55){g.fillStyle=['#8a3a30','#b08d5a','#4d6a58','#7a7d84'][Math.floor(q[3]*4)];g.fillRect(x+4,ph*0.55,pw*0.5,ph*0.5);g.fillStyle='rgba(255,236,190,.5)';g.fillRect(x+8,9,pw-16,3);}
+     g.fillStyle='rgba(205,222,236,.20)';g.beginPath();g.moveTo(x,4);g.lineTo(x+pw,4);g.lineTo(x,ph*0.9);g.fill();}
+    else{var on=kind==='hall'?q[2]<0.30:q[2]<0.86;
+     if(on){g.fillStyle=grad(kind==='hall'?'#c9a35e':'#ffe6b4',kind==='hall'?'#8a6a3a':'#c58f4c',hh);g.fillRect(x,4,pw,ph);
+      g.fillStyle='rgba(255,250,232,.95)';g.fillRect(x+5,8,pw*0.36,2.6);g.fillRect(x+pw*0.55,12,pw*0.34,2.2);
+      if(kind==='shop'){g.fillStyle='rgba(70,36,20,.62)';g.fillRect(x+pw*q[1]*0.6,ph*(0.45+0.25*q[3]),pw*0.42,ph);g.fillStyle='rgba(40,24,18,.55)';if(q[3]<0.4)g.fillRect(x+pw*0.7,ph*0.34,pw*0.14,ph);}
+      if(q[0]<0.25){for(var c2=0;c2<9;c2++){g.fillStyle='rgba(90,60,26,.30)';g.fillRect(x+c2*5+2,4,2,ph);}}}
+     else{g.fillStyle=grad('#141c22','#222c30',hh);g.fillRect(x,4,pw,ph);if(kind==='hall'){for(var c3=0;c3<9;c3++){g.fillStyle='rgba(120,130,128,.12)';g.fillRect(x+c3*5+2,4,2,ph);}}}}
+    g.restore();}});});}
+ run('shop',0,72,'shop');run('hall',148,68,'hall');
+ // deck windows: wide panes in white frames, people-height sill, visitors' lamps inside
+ [0,1].forEach(function(night){cell('deck'+(night?'n':'d'),0,290+night*76,1024,76,function(w,h){g.fillStyle=night?'#8b8a80':'#eceeea';g.fillRect(0,0,w,h);
+  for(var i=0;i<12;i++){var x=i*85.33+6,pw=73;g.fillStyle=night?grad('#d9bd7c','#8a6c3c',h):grad('#7f97a6','#4a5c68',h);g.fillRect(x,6,pw,h-12);
+   if(night){g.fillStyle='rgba(255,246,214,.9)';g.fillRect(x+8,10,24,3);g.fillStyle='rgba(38,28,24,.8)';if(rnd()<0.6){var px=x+12+rnd()*44;g.beginPath();g.arc(px,h*0.52,5,0,7);g.fill();g.fillRect(px-7,h*0.58,14,h);}}
+   else{g.fillStyle='rgba(225,238,246,.35)';g.beginPath();g.moveTo(x,6);g.lineTo(x+pw*0.7,6);g.lineTo(x,h*0.8);g.fill();}}});});
+ cell('rib',0,446,512,96,function(w,h){g.fillStyle='#f2f2f2';g.fillRect(0,0,w,h);for(var i=0;i<10;i++){var x=i*51.2;g.fillStyle='rgba(0,0,0,.30)';g.fillRect(x,0,2.5,h);g.fillStyle='rgba(255,255,255,.9)';g.fillRect(x+2.5,0,2,h);g.fillStyle='rgba(0,0,0,.05)';g.fillRect(x+26,0,1.5,h);}
+  for(var s=0;s<150;s++){g.fillStyle='rgba(0,0,0,'+(0.02+0.05*rnd())+')';g.fillRect(rnd()*w,0,1+rnd()*2,h*rnd());}
+  g.fillStyle='rgba(0,0,0,.28)';g.fillRect(0,h-3,w,3);});
+ cell('conc',512,446,256,256,function(w,h){g.fillStyle='#d9d4ca';g.fillRect(0,0,w,h);for(var s=0;s<700;s++){g.fillStyle='rgba('+(rnd()<0.5?'70,66,60':'255,252,246')+','+(0.02+0.03*rnd())+')';g.fillRect(rnd()*w,rnd()*h,4+rnd()*26,2+rnd()*10);}
+  g.fillStyle='rgba(60,56,50,.20)';for(var i=0;i<5;i++)g.fillRect(0,i*51.2,w,1.6);for(var j=0;j<3;j++)g.fillRect(j*85.3,0,1.4,h);
+  for(var d=0;d<26;d++){g.fillStyle='rgba(58,54,48,.07)';g.fillRect(rnd()*w,0,2+rnd()*5,h*(0.3+0.7*rnd()));}});
+ cell('plain',768,446,64,64,function(w,h){g.fillStyle='#fff';g.fillRect(0,0,w,h);});
+ cell('snow',832,446,192,192,function(w,h){g.fillStyle='#fbfcff';g.fillRect(0,0,w,h);for(var s=0;s<260;s++){g.fillStyle='rgba('+(rnd()<0.55?'150,166,196':'255,255,255')+','+(0.04+0.06*rnd())+')';g.beginPath();g.ellipse(rnd()*w,rnd()*h,6+rnd()*22,3+rnd()*9,rnd()*3,0,7);g.fill();}});
+ // glass front of the ground-floor hall
+ [0,1].forEach(function(night){cell('front'+(night?'n':'d'),0,680+night*100,768,100,function(w,h){g.fillStyle=night?'#2a2b2c':'#c9ccca';g.fillRect(0,0,w,h);
+  for(var i=0;i<12;i++){var x=i*64+3;g.fillStyle=night?grad('#ffedc6','#d8a564',h):grad('#5b6a72','#39444a',h);g.fillRect(x,4,58,h-8);
+   if(night){g.fillStyle='rgba(120,72,40,.5)';g.fillRect(x+6,h*0.55,20+rnd()*24,h*0.4);g.fillStyle='rgba(255,255,244,.95)';g.fillRect(x+10,9,36,3);}
+   else{g.fillStyle='rgba(255,232,186,.35)';g.fillRect(x+10,9,36,3);g.fillStyle='rgba(215,228,238,.22)';g.beginPath();g.moveTo(x,4);g.lineTo(x+46,4);g.lineTo(x,h);g.fill();}
+   g.fillStyle=night?'#2a2b2c':'#c9ccca';g.fillRect(x,h*0.33,58,3);}});});
+ var t=new THREE.CanvasTexture(cv);t.image=cv;t.anisotropy=8;TVT.T=T;return t;};
+TVT.solid=function(K){
+ var P=[],U=[],D=[],N=[],G=[],I=[],F=K.F,cl=K.cl,tex=TVT.sheet(K.rnd),T=TVT.T;
+ // p0 lower left, p1 lower right, p2 upper right, p3 upper left, seen from outside.
+ // o: d,n = day / night picture, u = part of it, k = colour, m = night light, occ, em = own light at night
+ function quad(p,o){var a=[p[1][0]-p[0][0],p[1][1]-p[0][1],p[1][2]-p[0][2]],b=[p[3][0]-p[0][0],p[3][1]-p[0][1],p[3][2]-p[0][2]];
+  if(Math.hypot(a[0],a[1],a[2])<0.01){a=[p[2][0]-p[0][0],p[2][1]-p[0][1],p[2][2]-p[0][2]];}
+  var n=[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]],l=Math.hypot(n[0],n[1],n[2])||1;n=[n[0]/l,n[1]/l,n[2]/l];
+  var d=T[o.d||'plain'],q=T[o.n||o.d||'plain'],u=o.u||[0,0,1,1],i0=P.length/3,uv=[[u[0],u[1]],[u[2],u[1]],[u[2],u[3]],[u[0],u[3]]];
+  for(var i=0;i<4;i++){var w=p[i],c=K.shade(o.k||[1,1,1],n,w[0],w[1],w[2],o.m||'none',o.oc?o.oc[i]:o.occ);
+   if(o.em){c[1]=[o.em,o.em,o.em];c[2]=c[1];}if(o.add){c[1]=c[1].map(function(v,j){return v+o.add[j];});c[2]=c[2].map(function(v,j){return v+o.add[j];});}
+   P.push(w[0],w[1],w[2]);
+   U.push((d[0]+d[2]*uv[i][0])/1024,1-(d[1]+d[3]*(1-uv[i][1]))/1024,(q[0]+q[2]*uv[i][0])/1024,1-(q[1]+q[3]*(1-uv[i][1]))/1024);
+   D.push(cl(c[0][0]),cl(c[0][1]),cl(c[0][2]),Math.round(255*(o.g||0)));N.push(cl(c[1][0]),cl(c[1][1]),cl(c[1][2]),Math.round(((Math.atan2(n[0],n[2])/6.283185+1)%1)*255));G.push(cl(c[2][0]),cl(c[2][1]),cl(c[2][2]),255);}
+  I.push(i0,i0+1,i0+2,i0,i0+2,i0+3);}
+ // eight-sided ring: apothem at the foot / head, corner cut; f(side, left end, right end, foot, head)
+ function oct(w,c){var a=w-c;return[[a,w],[w,a],[w,-a],[a,-w],[-a,-w],[-w,-a],[-w,a],[-a,w]];} // walks east from the south face
+ function band(w0,c0,y0,w1,c1,y1,f){var A=oct(w0,c0),B=oct(w1,c1);for(var i=0;i<8;i++){var l=(i+7)%8,L=[A[l],A[i]],H=[B[l],B[i]];
+   f(i%2===0,[[L[0][0],y0,L[0][1]],[L[1][0],y0,L[1][1]],[H[1][0],y1,H[1][1]],[H[0][0],y1,H[0][1]]],i);}}
+ function lid(w,c,y,o,down){var A=oct(w,c);for(var i=0;i<8;i++){var p=A[(i+7)%8],q=A[i];if(down)quad([[q[0],y,q[1]],[p[0],y,p[1]],[0,y,0],[0,y,0]],o);else quad([[p[0],y,p[1]],[q[0],y,q[1]],[0,y,0],[0,y,0]],o);}}
+ function box(x0,y0,z0,x1,y1,z1,o,skip){skip=skip||'';
+  if(skip.indexOf('s')<0)quad([[x0,y0,z1],[x1,y0,z1],[x1,y1,z1],[x0,y1,z1]],o);if(skip.indexOf('n')<0)quad([[x1,y0,z0],[x0,y0,z0],[x0,y1,z0],[x1,y1,z0]],o);
+  if(skip.indexOf('e')<0)quad([[x1,y0,z1],[x1,y0,z0],[x1,y1,z0],[x1,y1,z1]],o);if(skip.indexOf('w')<0)quad([[x0,y0,z0],[x0,y0,z1],[x0,y1,z1],[x0,y1,z0]],o);
+  if(skip.indexOf('t')<0)quad([[x0,y1,z1],[x1,y1,z1],[x1,y1,z0],[x0,y1,z0]],o.top||o);if(skip.indexOf('u')<0)quad([[x0,y0,z0],[x1,y0,z0],[x1,y0,z1],[x0,y0,z1]],o);}
+ var TE=K.TEAL,h=0,W0=14.3,W1=14.85,CH=2.5,wy=function(y){return W0+(W1-W0)*(y-18.6)/8.1;};
+ // --- the teal house: two rows of windows, ribbed panels, thin ledges ---
+ [[18.6,20.0,'rib'],[20.0,21.55,'hall'],[21.55,24.1,'rib'],[24.1,25.7,'shop'],[25.7,26.75,'rib']].forEach(function(b){
+  var win=b[2]!=='rib',in_=win?0.10:0;
+  band(wy(b[0])-in_,CH,b[0],wy(b[1])-in_,CH,b[1],function(big,p,i){h=(h*7+3)%17;
+   if(win){var n=big?20:3,o=big?0:(h%16),u=[o/20,0,(o+n)/20,1];if(big&&i%4===0)u=[1,0,0,1];
+    quad(p,{d:b[2]+'d',n:b[2]+'n',u:u,em:0.98,g:0.42,occ:0.95});}
+   else quad(p,{d:'rib',u:[0,0,big?1:0.18,1],k:TE,occ:b[0]<19?0.88:1,add:[0.012,0.040,0.050]});});});
+ [18.6,19.98,21.52,22.8,24.08,25.68,26.72].forEach(function(y,j){var w=wy(y),t=j===0||j===6?0.16:0.09,e=j===0||j===6?0.22:0.13;
+  band(w+e,CH,y-t/2,w+e,CH,y+t/2,function(big,p){quad(p,{k:[TE[0]*1.12,TE[1]*1.12,TE[2]*1.12]});});
+  var A=oct(w+e,CH),B=oct(w-0.12,CH);for(var i=0;i<8;i++){var l=(i+7)%8;quad([[A[l][0],y+t/2,A[l][1]],[A[i][0],y+t/2,A[i][1]],[B[i][0],y+t/2,B[i][1]],[B[l][0],y+t/2,B[l][1]]],{k:j===6?K.SNOW:TE});
+   quad([[B[l][0],y-t/2,B[l][1]],[B[i][0],y-t/2,B[i][1]],[A[i][0],y-t/2,A[i][1]],[A[l][0],y-t/2,A[l][1]]],{k:TE,occ:0.5});}});
+ lid(W1-0.1,CH,26.74,{d:'snow',k:K.SNOW,occ:0.97,add:[0.10,0.055,0.01]});
+ lid(W0,CH,18.6,{k:[0.24,0.20,0.19],occ:0.40,m:'steel'},true);
+ // sloped teal hoods on the roof edge, the silver dome, machine boxes
+ for(var k=0;k<4;k++){var H=function(t,y,w){return F(k,t,y,w);};
+  quad([H(-4.6,26.74,13.2),H(4.6,26.74,13.2),H(4.0,28.5,11.9),H(-4.0,28.5,11.9)],{d:'rib',u:[0,0,0.9,1],k:TE});
+  quad([H(4.6,26.74,13.2),H(4.6,26.74,11.7),H(4.0,28.5,11.7),H(4.0,28.5,11.9)],{k:TE});quad([H(-4.6,26.74,11.7),H(-4.6,26.74,13.2),H(-4.0,28.5,11.9),H(-4.0,28.5,11.7)],{k:TE});
+  quad([H(-4.0,28.5,11.9),H(4.0,28.5,11.9),H(4.0,28.5,11.7),H(-4.0,28.5,11.7)],{k:K.SNOW});}
+ (function(){var x=5.6,z=6.6,r=3.1,n=18;for(var i=0;i<n;i++)for(var j=0;j<5;j++){var a=i/n*6.2832,b=(i+1)/n*6.2832,u=j/5*1.5708,v=(j+1)/5*1.5708,f=function(q,e){return[x+Math.cos(q)*Math.cos(e)*r,27.4+Math.sin(e)*r*0.82,z-Math.sin(q)*Math.cos(e)*r];};
+   quad([f(a,u),f(b,u),f(b,v),f(a,v)],{k:i%2?[0.74,0.75,0.80]:[0.70,0.71,0.77],add:[0.10,0.05,0.01]});}
+  for(i=0;i<n;i++){a=i/n*6.2832;b=(i+1)/n*6.2832;quad([[x+Math.cos(a)*r,26.7,z-Math.sin(a)*r],[x+Math.cos(b)*r,26.7,z-Math.sin(b)*r],[x+Math.cos(b)*r,27.4,z-Math.sin(b)*r],[x+Math.cos(a)*r,27.4,z-Math.sin(a)*r]],{k:K.GREY});}
+  box(5.1,29.8,6.1,6.1,30.4,7.1,{k:K.GREY});var a,b;})();
+ box(-3.3,26.7,-3.3,3.3,28.6,3.3,{d:'conc',k:[0.86,0.86,0.88],top:{d:'snow',k:K.SNOW},m:'steel'});
+ box(-9.2,26.7,-8.6,-6.4,28.3,-5.4,{k:K.GREY,top:{d:'snow',k:K.SNOW}});
+ // --- the deck: red floor seen from below, teal band, windows, teal band, flat roof ---
+ lid(6.95,3.45,89.1,{k:K.DKRED,occ:0.55,m:'deck'},true);
+ band(7.0,3.5,89.1,7.05,3.5,89.95,function(big,p){quad(p,{d:'rib',u:[0,0,big?0.5:0.4,1],k:TE,add:[0.05,0.03,0.0]});});
+ band(7.0,3.5,89.95,7.12,3.5,91.6,function(big,p,i){quad(p,{d:'deckd',n:'deckn',u:big?[0,0,0.5,1]:[0.5,0,0.917,1],em:1.0,g:0.45});});
+ band(7.18,3.5,91.6,7.18,3.5,92.42,function(big,p){quad(p,{d:'rib',u:[0,0,big?0.5:0.4,1],k:TE,add:[0.03,0.018,0.0]});});
+ lid(7.18,3.5,92.42,{d:'snow',k:K.SNOW,add:[0.55,0.33,0.06]});
+ box(-2.5,92.42,-2.5,2.5,94.9,2.5,{k:[0.72,0.73,0.75],m:'steel',top:{k:K.SNOW}});box(2.9,92.42,-1.2,4.6,93.6,1.0,{k:K.GREY,m:'steel'});
+ // top platform of the upper lattice
+ band(2.75,1.4,120.45,2.75,1.4,120.75,function(big,p){quad(p,{k:K.RED,m:'steel'});});lid(2.75,1.4,120.75,{k:K.DKRED});lid(2.75,1.4,120.45,{k:K.DKRED,occ:0.6,m:'deck'},true);
+ // --- concrete core with the lifts, windows on its north side ---
+ var CO={d:'conc',k:[0.90,0.87,0.82],add:[0.10,0.075,0.04]};
+ [[-5.2,-5.1,4.2,-5.1],[4.2,-5.1,4.2,-11],[4.2,-11,-5.2,-11],[-5.2,-11,-5.2,-5.1]].forEach(function(q){for(var j=0;j<4;j++){var y0=1.2+j*4.35,y1=y0+4.35,o0=0.92-j*0.13,o1=0.92-(j+1)*0.13;
+   quad([[q[0],y0,q[1]],[q[2],y0,q[3]],[q[2],y1,q[3]],[q[0],y1,q[1]]],{d:'conc',k:CO.k,oc:[o0,o0,o1,o1],add:[0.20-j*0.035,0.15-j*0.028,0.085-j*0.017]});}});
+ [8.4,12.6].forEach(function(y){quad([[1.6,y,-11.05],[-0.6,y,-11.05],[-0.6,y+1.3,-11.05],[1.6,y+1.3,-11.05]],{k:[0.16,0.18,0.20],g:0.4,occ:0.9});});
+ // --- the ground-floor hall (survey: 6.5 m high, north side) on the raised lawn (its snow is at 2.1 m) ---
+ // hall: glass front to the west and south, white fascia all round, snow on the roof
+ var X0=-8.2,X1=8.2,Z0=-19.6,Z1=-11;
+ [[X0,Z1,X1,Z1],[X1,Z1,X1,Z0],[X1,Z0,X0,Z0],[X0,Z0,X0,Z1]].forEach(function(q,i){var L=Math.hypot(q[2]-q[0],q[3]-q[1]);
+  quad([[q[0],2.0,q[1]],[q[2],2.0,q[3]],[q[2],4.8,q[3]],[q[0],4.8,q[1]]],i===1?{d:'conc',k:CO.k,add:CO.add}:{d:'frontd',n:'frontn',u:[0,0,Math.min(1,L/14),1],em:0.95,g:0.35});
+ });
+ box(X0-1.1,4.8,Z0-0.4,X1+0.6,6.4,Z1+0.8,{k:[0.90,0.89,0.86],add:[0.07,0.055,0.03],top:{d:'snow',k:K.SNOW}});
+ var g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(P,3));g.setAttribute('u4',new THREE.Float32BufferAttribute(U,4));
+ g.setAttribute('cd',new THREE.BufferAttribute(new Uint8Array(D),4,true));g.setAttribute('cn',new THREE.BufferAttribute(new Uint8Array(N),4,true));g.setAttribute('cg',new THREE.BufferAttribute(new Uint8Array(G),4,true));g.setIndex(I);
+ TVT.uni.t={value:tex};
+ var m=new THREE.Mesh(g,new THREE.ShaderMaterial({uniforms:TVT.uni,
+  vertexShader:'attribute vec4 u4;attribute vec4 cd;attribute vec4 cn;attribute vec4 cg;uniform vec3 cam;uniform float uG;varying vec4 vU;varying vec4 vD;varying vec4 vN;varying vec3 vV;varying float vF;'+
+   'void main(){vU=u4;vD=cd;vN=vec4(mix(cn.rgb,cg.rgb,uG),cn.a);vV=position-cam;vec4 mv=modelViewMatrix*vec4(position,1.0);vF=-mv.z;gl_Position=projectionMatrix*mv;}',
+  fragmentShader:'uniform sampler2D t;uniform float uD;uniform float uL;varying vec4 vU;varying vec4 vD;varying vec4 vN;varying vec3 vV;'+K.fogF+FACE.SKY+
+   'void main(){vec3 d=texture2D(t,vU.xy).rgb*vD.rgb*2.0,n=texture2D(t,vU.zw).rgb*vN.rgb*2.0;'+
+   'if(vD.a>0.03){float a=vN.a*6.283185;vec3 M=vec3(sin(a),0.0,cos(a)),V=normalize(vV),R=reflect(V,M);float c=abs(dot(V,M)),f=vD.a*(0.30+0.70*pow(1.0-c,3.0));d=mix(d,mirror(R,1.0),f);n+=mirror(R,0.0)*f*0.4;}'+
+   'gl_FragColor=vec4(mix(mix(n,d*uL,uD),fogColor,smoothstep(fogNear,fogFar,vF)),1.0);}'}));
+ m.name='tvt_solid';m.renderOrder=7;m.userData.tvt=1;TVT.root.add(m);TVT.tris2=I.length/3;};
+// the clock: amber figures over a white name on black, four sides, Sapporo time,
+// twelve-hour figures as on the real one. Left half of the picture = day, right half = night.
+TVT.DIG={0:[[[0,.35],[.35,0],[.65,0],[1,.35],[1,1.65],[.65,2],[.35,2],[0,1.65],[0,.35]]],1:[[[.2,.3],[.55,0],[.55,2]]],2:[[[0,.45],[0,.35],[.35,0],[.65,0],[1,.35],[1,.7],[0,2],[1,2]]],
+ 3:[[[0,.35],[.35,0],[.65,0],[1,.35],[1,.7],[.65,.95],[.4,.95]],[[.65,.95],[1,1.2],[1,1.65],[.65,2],[.35,2],[0,1.65]]],4:[[[.75,2],[.75,0],[0,1.35],[1,1.35]]],5:[[[1,0],[.1,0],[0,.9],[.35,.72],[.65,.72],[1,1.05],[1,1.65],[.65,2],[.35,2],[0,1.65]]],
+ 6:[[[.95,.3],[.65,0],[.35,0],[0,.35],[0,1.65],[.35,2],[.65,2],[1,1.65],[1,1.15],[.65,.85],[.35,.85],[0,1.1]]],7:[[[0,0],[1,0],[.35,2]]],8:[[[.35,.93],[0,.65],[0,.35],[.35,0],[.65,0],[1,.35],[1,.65],[.65,.93],[.35,.93],[0,1.25],[0,1.65],[.35,2],[.65,2],[1,1.65],[1,1.25],[.65,.93]]],
+ 9:[[[1,.9],[.65,1.15],[.35,1.15],[0,.85],[0,.35],[.35,0],[.65,0],[1,.35],[1,1.65],[.65,2],[.35,2],[.05,1.7]]]};
+TVT.clock=function(F,fogF){var cv=document.createElement('canvas');cv.width=1024;cv.height=512;var g=cv.getContext('2d'),tex=new THREE.CanvasTexture(cv);tex.image=cv;tex.anisotropy=8;TVT.shown='';
+ TVT.draw=function(txt){TVT.shown=txt;
+  [0,1].forEach(function(night){g.save();g.translate(night*512,0);g.beginPath();g.rect(0,0,512,512);g.clip();
+   g.fillStyle=night?'#0b0705':'#17191d';g.fillRect(0,0,512,288);g.fillStyle=night?'#04102e':'#12141a';g.fillRect(0,288,512,224);
+   if(!night){g.strokeStyle='rgba(120,126,134,.35)';g.lineWidth=2;for(var i=1;i<6;i++){g.beginPath();g.moveTo(i*85,0);g.lineTo(i*85,288);g.stroke();}g.beginPath();g.moveTo(0,144);g.lineTo(512,144);g.stroke();}
+   var n=txt.length,w=70,gap=34,tot=0,x;for(var c=0;c<n;c++)tot+=(txt[c]===':'?14:w)+(c<n-1?gap:0);
+   function figures(col,lw,dash){g.strokeStyle=col;g.fillStyle=col;g.lineWidth=lw;g.lineCap='round';g.lineJoin='round';g.setLineDash(dash||[]);x=256-tot/2;
+    for(var c=0;c<n;c++){if(txt[c]===':'){[108,192].forEach(function(y){g.beginPath();g.arc(x+7,y,lw*0.62,0,7);g.fill();});x+=14+gap;continue;}
+     TVT.DIG[txt[c]].forEach(function(L){g.beginPath();L.forEach(function(p,i){g[i?'lineTo':'moveTo'](x+p[0]*w,48+p[1]*100);});g.stroke();});x+=w+gap;}g.setLineDash([]);}
+   if(night){g.shadowColor='#ff8a10';g.shadowBlur=34;figures('#ff9a1c',22);g.shadowBlur=16;figures('#ffb63a',17);g.shadowBlur=0;figures('#ffedb4',9);}
+   else{figures('#7a3c10',20);figures('#ff9d2a',15,[1,16]);figures('#ff8a1c',10);}
+   g.textAlign='center';g.textBaseline='middle';g.font='900 92px "Helvetica Neue",Arial,"Noto Sans CJK JP",sans-serif';
+   if(night){g.shadowColor='#2f7dff';g.shadowBlur=46;g.fillStyle='#8fc4ff';g.fillText('Panasonic',256,404,440);g.shadowBlur=24;g.fillText('Panasonic',256,404,440);g.shadowBlur=0;g.fillStyle='#f2faff';g.fillText('Panasonic',256,404,440);}
+   else{g.fillStyle='#f4f5f6';g.fillText('Panasonic',256,404,440);}
+   g.restore();});
+  tex.needsUpdate=true;};
+ TVT.draw('12:00');
+ var P=[],U=[],C=[],I=[];
+ function q(a,b,c,d,u,k){var i=P.length/3;[a,b,c,d].forEach(function(p){P.push(p[0],p[1],p[2]);});U.push(u[0],u[1],u[2],u[1],u[2],u[3],u[0],u[3]);for(var j=0;j<4;j++)C.push(k);I.push(i,i+1,i+2,i,i+2,i+3);}
+ for(var k=0;k<4;k++){var f=function(t,y,w){return F(k,t,y,w);},B=[0.004,0.02,0.006,0.03];
+  // figures: upright case; name: a longer case that leans out over the street
+  q(f(-5.35,65.35,5.95),f(5.35,65.35,5.95),f(5.35,70.75,5.95),f(-5.35,70.75,5.95),[0,0.4375,0.5,1],1);
+  q(f(-5.9,60.95,6.15),f(5.9,60.95,6.15),f(5.9,65.2,6.55),f(-5.9,65.2,6.55),[0,0,0.5,0.4375],1);
+  [[5.35,65.35,70.75,5.95,5.95,5.1],[5.9,60.95,65.2,6.15,6.55,5.2]].forEach(function(b){
+   q(f(b[0],b[1],b[3]),f(b[0],b[1],b[5]),f(b[0],b[2],b[5]),f(b[0],b[2],b[4]),B,0);q(f(-b[0],b[1],b[5]),f(-b[0],b[1],b[3]),f(-b[0],b[2],b[4]),f(-b[0],b[2],b[5]),B,0);
+   q(f(-b[0],b[2],b[4]),f(b[0],b[2],b[4]),f(b[0],b[2],b[5]),f(-b[0],b[2],b[5]),B,0);q(f(-b[0],b[1],b[5]),f(b[0],b[1],b[5]),f(b[0],b[1],b[3]),f(-b[0],b[1],b[3]),B,0);
+   q(f(b[0],b[1],b[5]),f(-b[0],b[1],b[5]),f(-b[0],b[2],b[5]),f(b[0],b[2],b[5]),B,0);});}
+ var gm=new THREE.BufferGeometry();gm.setAttribute('position',new THREE.Float32BufferAttribute(P,3));gm.setAttribute('uv',new THREE.Float32BufferAttribute(U,2));gm.setAttribute('k',new THREE.Float32BufferAttribute(C,1));gm.setIndex(I);
+ TVT.uni.ck={value:tex};
+ var m=new THREE.Mesh(gm,new THREE.ShaderMaterial({uniforms:TVT.uni,
+  vertexShader:'attribute float k;varying vec2 vU;varying float vK;varying float vF;void main(){vU=uv;vK=k;vec4 mv=modelViewMatrix*vec4(position,1.0);vF=-mv.z;gl_Position=projectionMatrix*mv;}',
+  fragmentShader:'uniform sampler2D ck;uniform float uD;uniform float uL;varying vec2 vU;varying float vK;'+fogF+
+   'void main(){vec3 d=texture2D(ck,vU).rgb*uL,n=texture2D(ck,vU+vec2(0.5,0.0)).rgb*1.12;vec3 c=mix(vec3(0.055,0.06,0.07)*(0.4+0.6*uD),mix(n,d,uD),vK);gl_FragColor=vec4(mix(c,fogColor,smoothstep(fogNear,fogFar,vF)),1.0);}'}));
+ m.name='tvt_clock';m.renderOrder=7;m.userData.tvt=1;TVT.root.add(m);};
+// every lamp in one draw: red warning lights, glow round the clock, lights under the
+// deck and in the lift tower, and the winter lamps on the park side (?tower=led)
+TVT.lamps=function(NODES,F,rnd,fogF){
+ var P=[],C=[],A=[],B=[];function add(p,size,col,mode,nrm,ph){P.push(p[0],p[1],p[2]);C.push(col[0],col[1],col[2]);A.push(size,mode,ph===undefined?rnd():ph);B.push(nrm?nrm[0]:0,nrm?nrm[1]:0,nrm?1:0);}
+ // mode 0 always at night, 1 gold only, 2 winter lamps only, 3 slow red
+ add([0,144.3,0],5,[1,0.10,0.05],3,null,0);
+ [[-1,-1],[1,-1],[1,1],[-1,1]].forEach(function(c){add([c[0]*7.4,49.2,c[1]*7.4],2.6,[1,0.16,0.03],3,null,0.5);add([c[0]*3.4,99.8,c[1]*3.4],1.8,[1,0.16,0.03],3,null,0.5);});
+ for(var k=0;k<4;k++){var o=[[0,1],[1,0],[0,-1],[-1,0]][k];
+  add(F(k,0,68,6.6),26,[0.62,0.29,0.055],0,o);add(F(k,-3,68,6.6),15,[0.34,0.16,0.03],0,o);add(F(k,3,68,6.6),15,[0.34,0.16,0.03],0,o);
+  add(F(k,0,62.9,7.4),27,[0.035,0.16,0.68],0,o);add(F(k,-3.6,62.9,7.4),16,[0.02,0.10,0.42],0,o);add(F(k,3.6,62.9,7.4),16,[0.02,0.10,0.42],0,o);
+  for(var i=-1;i<=1;i++)add(F(k,i*2.4,88.6,6.2),2.0,[1,0.62,0.22],1);
+  [-1,1].forEach(function(s){add(F(k,s*6.4,28.2,10.4),4.2,[1,0.70,0.30],1);add(F(k,s*4,17.2,11.6),3.0,[1,0.72,0.42],0);});}
+ for(var y=30,j=0;y<89;y+=4.98,j++){if(y>60&&y<71)continue;add([j%2?1.5:-1.5,y,j%2?-1.2:1.2],3.6,[1,0.74,0.30],0);add([j%2?-1.2:1.2,y+2.2,j%2?1.5:-1.5],2.6,[1,0.66,0.22],0);}
+ [[32,34],[44,30],[56,26],[78,24],[102,22],[114,18]].forEach(function(q){add([0,q[0],0],q[1],[0.15,0.075,0.012],1);});
+ add([0,34,0],20,[0.20,0.10,0.015],1);add([0,46,0],18,[0.16,0.08,0.012],1);
+ var RD=[1,0.10,0.13],OR=[1,0.25,0.10],VI=[0.55,0.24,1],BL=[0.16,0.24,1];
+ NODES.forEach(function(q){var u=rnd(),big=q[1];add(q[0],big?3.6:2.3,big?(u<0.7?RD:u<0.86?VI:BL):(u<0.44?RD:u<0.62?OR:u<0.82?VI:BL),2);});
+ var g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(P,3));g.setAttribute('c',new THREE.Float32BufferAttribute(C,3));g.setAttribute('s',new THREE.Float32BufferAttribute(A,3));g.setAttribute('nr',new THREE.Float32BufferAttribute(B,3));
+ var m=new THREE.Points(g,new THREE.ShaderMaterial({uniforms:TVT.uni,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,
+  vertexShader:'attribute vec3 c;attribute vec3 s;attribute vec3 nr;uniform float uD;uniform float uG;uniform float uT;uniform float pp;uniform vec3 cam;uniform float fogNear;uniform float fogFar;varying vec4 vC;varying float vH;'+
+   'void main(){vec4 mv=modelViewMatrix*vec4(position,1.0);float z=max(1.0,-mv.z),w=1.0-smoothstep(0.0,0.75,uD);'+
+   'if(s.y>0.5&&s.y<1.5)w*=uG;if(s.y>1.5&&s.y<2.5)w*=(1.0-uG)*(0.80+0.20*sin(uT*1.1+s.z*40.0));if(s.y>2.5)w*=0.30+0.70*smoothstep(-0.2,0.6,sin(uT*1.7+s.z*3.0));'+
+   'if(nr.z>0.5){vec3 v=normalize(cam-position);w*=smoothstep(-0.05,0.55,v.x*nr.x+v.z*nr.y);}'+
+   // far away a small lamp keeps two dots of width and dims instead
+   'if(s.x>10.0)mv.xyz*=1.0-min(0.5,11.0/z);float px=s.x*pp/z,lo=3.0;w*=px<lo?max(0.42,px/lo):1.0;w*=1.0-smoothstep(fogNear,fogFar,z)*0.8;vH=step(10.0,s.x);vC=vec4(c*w,1.0);gl_PointSize=w<0.004?0.0:clamp(px,lo,480.0);gl_Position=projectionMatrix*mv;if(w<0.004)gl_Position=vec4(2.0,2.0,2.0,1.0);}',
+  fragmentShader:'varying vec4 vC;varying float vH;void main(){float r=length(gl_PointCoord-0.5)*2.0;if(r>1.0)discard;float g=pow(1.0-r,2.4),k=smoothstep(0.30,0.12,r);vec3 q=vC.rgb*mix(g*0.75,g*g*0.9+g*0.35,vH)+(vC.rgb*0.9+vec3(0.34,0.20,0.10)*length(vC.rgb))*k*(1.0-vH);gl_FragColor=vec4(q,1.0);}'}));
+ m.name='tvt_lamps';m.renderOrder=9;m.userData.tvt=1;m.userData.pointsOk='lamps on the TV Tower';m.material.userData.ptsFix=1;m.frustumCulled=false;TVT.root.add(m);TVT.pts=m;};
+// shade under the house and round the feet; at night the light that falls out from it
+TVT.ground=function(){var cv=document.createElement('canvas');cv.width=cv.height=256;var g=cv.getContext('2d'),K=256/64,c=128;
+ function blob(x,z,rx,rz,a){g.save();g.translate(c+x*K,c+z*K);g.scale(rx*K,rz*K);var q=g.createRadialGradient(0,0,0,0,0,1);q.addColorStop(0,'rgba(0,0,0,'+a+')');q.addColorStop(0.55,'rgba(0,0,0,'+a*0.62+')');q.addColorStop(1,'rgba(0,0,0,0)');g.fillStyle=q;g.beginPath();g.arc(0,0,1,0,7);g.fill();g.restore();}
+ blob(0,-1,31,31,0.62);[[-17.6,-17.6],[17.6,-17.6],[17.6,17.6],[-17.6,17.6]].forEach(function(p){blob(p[0],p[1],4.5,4.5,0.55);});blob(0,-20,14,6,0.4);
+ var t=new THREE.CanvasTexture(cv);TVT.uni.gr={value:t};
+ // the lawn block under the tower ends 23.7 m east of its axis
+ var p=new THREE.PlaneGeometry(55.7,64);p.rotateX(-Math.PI/2);p.translate(-4.15,0,0);
+ var m=new THREE.Mesh(p,new THREE.ShaderMaterial({uniforms:TVT.uni,transparent:true,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-2,
+  blending:THREE.CustomBlending,blendEquation:THREE.AddEquation,blendSrc:THREE.OneFactor,blendDst:THREE.OneMinusSrcAlphaFactor,
+  vertexShader:'varying vec2 vU;varying vec2 p;varying float vF;void main(){p=position.xz;vU=vec2(p.x/64.0+0.5,0.5-p.y/64.0);vec4 mv=modelViewMatrix*vec4(position,1.0);vF=-mv.z;gl_Position=projectionMatrix*mv;}',
+  fragmentShader:'uniform sampler2D gr;uniform float uD;uniform float uG;varying vec2 vU;varying vec2 p;varying float vF;void main(){float a=texture2D(gr,vU).a,r=length(p),f=smoothstep(900.0,300.0,vF);'+
+   'vec3 w=mix(vec3(0.16,0.10,0.05),vec3(0.26,0.155,0.055),uG)*exp(-r*r/420.0)*(1.0-smoothstep(0.0,0.75,uD));gl_FragColor=vec4(w*f,a*mix(0.30,0.62,uD)*f);}'}));
+ m.position.set(0,2.42,0);m.renderOrder=6.1;m.name='tvt_ground';m.userData.tvt=1;TVT.root.add(m);};
+TVT.frame=function(day,time){if(!TVT.pts)return;var U=TVT.uni,d=Math.max(0,Math.min(1,(day-0.04)/0.40));d=d*d*(3-2*d);
+ var h=(typeof fxSliderEl!=='undefined'&&(fxSliderEl&&fxSliderEl.dataset.moved)||qp.get('fxTime')!==null)?fxHour:((Date.now()/36e5+9)%24),H=Math.floor(h)%12||12,M=Math.floor((h%1)*60),s=H+':'+(M<10?'0':'')+M;
+ if(s!==TVT.shown)TVT.draw(s);
+ U.uD.value=d;U.uL.value=0.72+0.28*Math.min(1,day*1.3);U.uT.value=time%6283;U.uG.value=TVT.led?0:1;
+ var k=2*Math.tan(camera.fov*Math.PI/360),H2=renderer.domElement.height||900;U.px.value=k/H2;U.pp.value=H2/k;
+ U.fogColor.value.copy(scene.fog.color);U.fogNear.value=scene.fog.near;U.fogFar.value=scene.fog.far;
+ var C=0.983120,S=0.182964,x=camera.position.x-TVT.X,z=camera.position.z-TVT.Z;U.cam.value.set(C*x-S*z,camera.position.y,S*x+C*z);};
+/*TVT END*/
 (function landmarks(){
  // --- Sapporo Station: station shed, elevated platforms + trains to the
  // north, JR Tower (173m) at the east end, Stellar Place / Daimaru podium.
@@ -4828,92 +5197,7 @@ FACE.frame=function(day,time){
  // (a 54x18m tan block at 100,-82 was removed: it stood on the
  // street north of Mitsukoshi and was not a real building)
  lmBox(24,8,24,-170,4,-45,0xb8a888,0.85);
- // Sapporo TV Tower: 144m red steel lattice (147.2m before 2005), observatory at 90m with
- // clock, antenna mast, 3-storey base building in Odori Park 1-chome.
- (function tvTower(){
-  var cx=358,cz=-230,RED=0xe63a1e,TEAL=0x0e8fa3;
-  // Base building: teal 3-storey block carried on splayed red legs,
-  // white annex underneath (real form from the user's photo).
-  var signs=[[1,1],[1,-1],[-1,-1],[-1,1]];
-  signs.forEach(function(sg){
-   beam([cx+sg[0]*21,0,cz+sg[1]*19],[cx+sg[0]*13,30,cz+sg[1]*12],2.2,RED);
-   beam([cx+sg[0]*21,0,cz+sg[1]*19],[cx+sg[0]*6,17,cz+sg[1]*17],1.1,RED);});
-  signs.forEach(function(sg,i){var sg2=signs[(i+1)%4];
-   beam([cx+sg[0]*17,12,cz+sg[1]*15.5],[cx+sg2[0]*17,12,cz+sg2[1]*15.5],0.8,RED);
-   beam([cx+sg[0]*21,1,cz+sg[1]*19],[cx+sg2[0]*14,26,cz+sg2[1]*13],0.7,RED);});
-  lmBox(20,9,16,cx,4.5,cz,0xeef0ee,0.97);                 // white annex
-  var baseTex=facadeTex(52,15,'#0e8fa3','rgba(225,242,245,0.95)',14,3,0.75);
-  texBox(42,13,34,cx,23.5,cz,baseTex,0x0f5a66);           // teal base block
-  lmBox(44,1.6,36,cx,30.6,cz,0x0f5a66,0.97);
-  lmBox(44,1.2,36,cx,17.2,cz,0xdfe7ef,0.9);               // snow line under block
-  var tvS=gridP(cx,cz,0,17.4),tvN=gridP(cx,cz,0,-17.4);
-  signPlane(L3('さっぽろテレビ塔','SAPPORO TV TOWER'),30,6,tvS[0],23.5,tvS[1],Math.PI+0.184,'#0f5a66','#ffffff');
-  signPlane(L3('さっぽろテレビ塔','SAPPORO TV TOWER'),30,6,tvN[0],23.5,tvN[1],0.184,'#0f5a66','#ffffff');
-  // red lattice from the base roof to the observatory
-  var levels=7,yBot=30,topY=84;
-  function halfW(y){return 12-(12-5)*((y-yBot)/(topY-yBot));}
-  function corner(y,sx,sz){var hw=halfW(y);return[cx+sx*hw,y,cz+sz*hw];}
-  for(var li=0;li<levels;li++){
-   var y0=yBot+(topY-yBot)*li/levels,y1=yBot+(topY-yBot)*(li+1)/levels;
-   signs.forEach(function(sg,i){
-    var sg2=signs[(i+1)%4];
-    beam(corner(y0,sg[0],sg[1]),corner(y1,sg[0],sg[1]),1.7,RED);
-    beam(corner(y0,sg[0],sg[1]),corner(y0,sg2[0],sg2[1]),0.65,RED);
-    beam(corner(y0,sg[0],sg[1]),corner(y1,sg2[0],sg2[1]),0.55,RED);
-    beam(corner(y0,sg2[0],sg2[1]),corner(y1,sg[0],sg[1]),0.55,RED);});
-  }
-  // central shaft (lift core) visible through the lattice
-  lmBox(4.5,54,4.5,cx,57,cz,0xd8d2c8,0.9);
-  // digital clock panel (yellow digits on black) on both faces
-  function clockPanel(z,ry){
-   var cv=document.createElement('canvas');cv.width=384;cv.height=224;
-   var g=cv.getContext('2d');
-   function draw(){g.fillStyle='#101216';g.fillRect(0,0,384,224);
-    var now=new Date(),hh=now.getHours(),mm=('0'+now.getMinutes()).slice(-2);
-    g.fillStyle='#ffb400';g.font='700 118px "Courier New",monospace';
-    g.textAlign='center';g.fillText(hh+':'+mm,192,128);
-    g.fillStyle='#ffffff';g.font='700 54px sans-serif';
-    g.fillText('Panasonic',192,198);}
-   draw();var ctex=new THREE.CanvasTexture(cv);ctex.image=cv;LIVE_CLOCKS.push({draw:draw,tex:ctex});
-   var m=new THREE.Mesh(new THREE.PlaneGeometry(17,10),
-    new THREE.MeshBasicMaterial({map:ctex,
-     transparent:true,opacity:0.99,depthWrite:false}));
-   var cp=gridP(cx,cz,0,z-cz);m.position.set(cp[0],63,cp[1]);m.rotation.y=ry+0.184;m.renderOrder=10;scene.add(m);
-   lmBox(17.6,10.6,0.8,cx,63,z+(ry?0.5:-0.5),0x24282e,0.97);}
-  // each face looks outward (south panel to the south, north panel to the north) and is
-  // drawn from the front only: before, both faced into the tower and showed their
-  // mirrored backs (アニキ 2026-12-16 「テレビ塔の時計が変」)
-  clockPanel(cz+8.6,0);clockPanel(cz-8.6,Math.PI);
-  // observatory: teal octagonal deck at 90.38m with a glass band
-  var obs=new THREE.Mesh(new THREE.CylinderGeometry(11.5,10,7.5,8),
-   new THREE.MeshLambertMaterial({color:TEAL,transparent:true,opacity:0.98,depthWrite:false}));
-  obs.position.set(cx,90.38,cz);obs.rotation.y=Math.PI/8;obs.renderOrder=8;scene.add(obs);
-  var glass=new THREE.Mesh(new THREE.CylinderGeometry(11.7,11.7,3,8),
-   new THREE.MeshBasicMaterial({color:0xbfe0e8,transparent:true,opacity:0.95,depthWrite:false}));
-  glass.position.set(cx,91.6,cz);glass.rotation.y=Math.PI/8;glass.renderOrder=9;scene.add(glass);
-  var roof=new THREE.Mesh(new THREE.CylinderGeometry(12.6,12.6,1.8,8),
-   new THREE.MeshLambertMaterial({color:0x0f5a66,transparent:true,opacity:0.98,depthWrite:false}));
-  roof.position.set(cx,95,cz);roof.rotation.y=Math.PI/8;roof.renderOrder=8;scene.add(roof);
-  lmBox(24,2.4,24,cx,85.2,cz,RED);                        // deck underside
-  // lattice spire above the observatory, tapering to the antenna
-  var spireLevels=5;
-  function spireHalf(y){return 4.6-(4.6-0.9)*((y-96)/42);}
-  for(var si=0;si<spireLevels;si++){
-   var sy0=96+42*si/spireLevels,sy1=96+42*(si+1)/spireLevels;
-   signs.forEach(function(sg,i){
-    var sg2=signs[(i+1)%4];
-    beam([cx+sg[0]*spireHalf(sy0),sy0,cz+sg[1]*spireHalf(sy0)],
-         [cx+sg[0]*spireHalf(sy1),sy1,cz+sg[1]*spireHalf(sy1)],0.85,RED);
-    beam([cx+sg[0]*spireHalf(sy0),sy0,cz+sg[1]*spireHalf(sy0)],
-         [cx+sg2[0]*spireHalf(sy0),sy0,cz+sg2[1]*spireHalf(sy0)],0.4,RED);
-    beam([cx+sg[0]*spireHalf(sy0),sy0,cz+sg[1]*spireHalf(sy0)],
-         [cx+sg2[0]*spireHalf(sy1),sy1,cz+sg2[1]*spireHalf(sy1)],0.35,RED);});
-  }
-  beam([cx,138,cz],[cx,144,cz],0.5,RED);                  // antenna to 144m
-  var beacon=new THREE.Mesh(new THREE.SphereGeometry(1.3,10,8),
-   new THREE.MeshBasicMaterial({color:0xff5a3c,transparent:true,opacity:0.95,depthWrite:false}));
-  beacon.position.set(cx,144.4,cz);beacon.renderOrder=9;scene.add(beacon);
- })();
+ TVT.build(); // Sapporo TV Tower, Odori Park 1-chome
  // --- Susukino Station: NIKKA sign + ferris wheel ---
  // NIKKA sign (Susukino crossing): pale board, red cap and beard,
  // wheat sheaf and glass, red NIKKA letters, ad panel below.
@@ -9601,38 +9885,38 @@ FACE.frame=function(day,time){
  (function koban(){
   var KOBAN=[
    // 薄野交番 is a real building in FACE (tools/susukino, koban())
-   [346,-255,'大通交番','ODORI KOBAN'],
+   [346.4,-257.7,'大通交番','ODORI KOBAN',9.3,9.8,0.68,1.9], // size and place of the city survey: at 16 x 12 m it stood in the TV Tower's leg; 1.9 = up onto the park's snow (v236)
    [-173.5,-865.9,'札幌駅前交番','SAPPORO EKIMAE KOBAN',16.4,6.6,0.62],
    [-309,344,'南三条交番','MINAMI-SANJO KOBAN',7.8,5.4]];
   KOBAN.forEach(function(k){
    // 0.6 m wider than the data outline: drawn flush, its walls and signs
    // shared a plane with the PLATEAU body there and showed ragged
    // patches (owner 2026-12-19 「これが交番か？」)
-   var f=k[6]||1,x=k[0],z=k[1],kw=(k[4]||16)+0.6,kd=(k[5]||12)+0.6;
+   var f=k[6]||1,y0=k[7]||0,x=k[0],z=k[1],kw=(k[4]||16)+0.6,kd=(k[5]||12)+0.6;
    var tex=facadeTex(kw,8,'#e8ecf0','rgba(40,58,84,0.95)',4,2,0.55);
    // Drawn with normal depth testing: with depthTest off the koban
    // showed through the TV tower (and every other building) from far
    // away. The data building under each koban is hidden by
    // handDropPlateau instead.
-   texBox(kw,8.5*f,kd,x,4.25*f,z,tex,0x2c3a4a);
-   lmBoxMesh(kw+0.5,1.1*f,kd+0.5,x,9.05*f,z,0x2c3a4a,0.97); // roof
-   lmBox(kw+0.5,0.7*f,kd+0.5,x,9.95*f,z,0xdfe7ef,0.9);           // snow
+   texBox(kw,8.5*f,kd,x,y0+4.25*f,z,tex,0x2c3a4a);
+   lmBoxMesh(kw+0.5,1.1*f,kd+0.5,x,y0+9.05*f,z,0x2c3a4a,0.97); // roof
+   lmBox(kw+0.5,0.7*f,kd+0.5,x,y0+9.95*f,z,0xdfe7ef,0.9);           // snow
    // glass front + entrance light (south face)
    var glass=new THREE.Mesh(new THREE.PlaneGeometry(kw-4,5.5*f),
     new THREE.MeshBasicMaterial({color:0xffe2b0,transparent:true,opacity:0.85,depthWrite:false}));
    var kS=gridP(x,z,0,kd/2+0.15),kN=gridP(x,z,0,-kd/2-0.15),kT=gridP(x,z,0,Math.min(4,kd/2-0.6));
-   glass.position.set(kS[0],3.2*f,kS[1]);glass.rotation.y=0.184;glass.renderOrder=9;scene.add(glass);
+   glass.position.set(kS[0],y0+3.2*f,kS[1]);glass.rotation.y=0.184;glass.renderOrder=9;scene.add(glass);
    // sign band: 交番 / POLICE, both faces
-   signPlane(L3('交番','POLICE'),(kw-1)*f,3.4*f,kS[0],7.6*f,kS[1],0.184,'#123a6e','#ffffff');
-   signPlane(L3('交番','POLICE'),(kw-1)*f,3.4*f,kN[0],7.6*f,kN[1],Math.PI+0.184,'#123a6e','#ffffff');
-   signPlane(L3(k[2],k[3]),kw*f,3.2*f,kT[0],11.7*f,kT[1],0.184,'#ffffff','#123a6e');
+   signPlane(L3('交番','POLICE'),(kw-1)*f,3.4*f,kS[0],y0+7.6*f,kS[1],0.184,'#123a6e','#ffffff');
+   signPlane(L3('交番','POLICE'),(kw-1)*f,3.4*f,kN[0],y0+7.6*f,kN[1],Math.PI+0.184,'#123a6e','#ffffff');
+   signPlane(L3(k[2],k[3]),kw*f,3.2*f,kT[0],y0+11.7*f,kT[1],0.184,'#ffffff','#123a6e');
    // red lamp on a pole at the corner, with glow
    var kw0=kw-0.6,kd0=kd-0.6; // lamp stays where it was (data outline)
    var small=kw<10||kd<8,lp=small?gridP(x,z,kw0/2-1,kd0/2-1):gridP(x,z,kw0/2+1.5,kd0/2+1),lampX=lp[0],lampZ=lp[1];
-   lmBox(0.5,11*f,0.5,lampX,5.5*f,lampZ,0x3a444e,0.95);
+   lmBox(0.5,11*f,0.5,lampX,y0+5.5*f,lampZ,0x3a444e,0.95);
    var lamp=new THREE.Mesh(new THREE.SphereGeometry(small?1.0:1.7,14,10),
     new THREE.MeshBasicMaterial({color:0xff2a22,transparent:true,opacity:0.98,depthWrite:false}));
-   lamp.position.set(lampX,11.6*f,lampZ);lamp.renderOrder=10;scene.add(lamp);
+   lamp.position.set(lampX,y0+11.6*f,lampZ);lamp.renderOrder=10;scene.add(lamp);
    var glow=new THREE.Mesh(new THREE.SphereGeometry(small?1.8:3.6,14,10),
     new THREE.MeshBasicMaterial({color:0xff5040,transparent:true,opacity:0.28,
      blending:THREE.AdditiveBlending,depthWrite:false}));
@@ -14220,7 +14504,7 @@ function osmCard(el,jaName){
   osmPop.style.display='block';osmPop.dataset.open=jaName;});
  return el;}
 
-osmCard(addLabel(358,152,-230,L3('さっぽろテレビ塔','札幌電視塔','Sapporo TV Tower'),'facility towerlab',90),'さっぽろテレビ塔');
+osmCard(addLabel(TVT.X,152,TVT.Z,L3('さっぽろテレビ塔','札幌電視塔','Sapporo TV Tower'),'facility towerlab',90),'さっぽろテレビ塔');
 FACILITY_LABELS.forEach(function(a){
  // anchor on the building body: a label floating above the roof
  // projects onto the building behind it at an oblique angle and
@@ -16156,6 +16440,7 @@ function fxFrame(dt,t){
  fxApplyLight();
  STN.frame(fxDayEff,fxHour);
  FACE.frame(fxDayEff,t);
+ TVT.frame(fxDayEff,t);
  // large visions: screen texture stays readable by day (near-full
  // opacity, true colours); at night brightness goes above 1 so the
  // screens glow against the dark facades. Colour only, no lights,
@@ -16215,7 +16500,7 @@ if(!qp.get('embed')){
    fxSliderEl.min='0';fxSliderEl.max='24';fxSliderEl.step='0.5';fxSliderEl.value=String(fxHour);
    fxSliderEl.style.cssText='width:110px';
    fxSliderEl.setAttribute('aria-label',fxTxt.light);
-   fxSliderEl.addEventListener('input',function(){fxHour=parseFloat(fxSliderEl.value);});
+   fxSliderEl.addEventListener('input',function(){fxSliderEl.dataset.moved='1';fxHour=parseFloat(fxSliderEl.value);});
    fxClockEl=document.createElement('span');fxClockEl.id='fx-clock';
    fxClockEl.textContent=fxClockText(fxHour);
    row.appendChild(fxSliderEl);row.appendChild(fxClockEl);fxPanel.appendChild(row);}});
