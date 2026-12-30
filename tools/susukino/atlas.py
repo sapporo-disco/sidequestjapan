@@ -530,6 +530,17 @@ def _(im,d,w,h):
 @tile('n_cafe',120,60,(104,68,50))
 def _(im,d,w,h):
     r=random.Random(41); [d.rectangle((x,y,x+29,y+14),fill=sc((112,72,52),r.uniform(.7,1.25))) for x in range(0,w,30) for y in range(0,h,15)]; put(im,'cafe',(34,14,86,44),(244,240,232),'t')
+# ---- tram stop and station stairs at the crossing ----------------------------
+@tile('st_tram',200,20,(250,248,240))
+def _(im,d,w,h): put(im,'市電',(6,4,34,h-4),(40,60,90),'k'); put(im,'すすきの',(44,3,112,h-3),(24,26,30),'k'); put(im,'SUSUKINO',(122,5,w-8,h-5),(40,60,90),'b')
+def sta(im,w,h,no):
+    d=ImageDraw.Draw(im); r=w-28 if no else w-4; put(im,'すすきの駅',(5,5,r,h//2+3),(24,26,30),'k'); put(im,'Susukino Sta.',(5,h//2+6,r,h-5),(60,64,70),'b')
+    if no: d.rectangle((w-25,5,w-6,24),fill=(30,130,90)); put(im,no,(w-22,8,w-9,21),W,'k')
+    rim(d,w,h,(170,174,176),1)
+@tile('st_sta',88,34,(246,247,246))
+def _(im,d,w,h): sta(im,w,h,'')
+@tile('st_sta2',104,40,(246,247,246))
+def _(im,d,w,h): sta(im,w,h,'2')
 # large boards read from far away: a little smaller on the sheet
 for n,k in (('c_usen',.72),('c_usenv',.76),('kirinw',.62),('ichiban',.82),('g_maru',.80),('stad',.86),('c_liste',.80),('c_listn',.84),('kirin',.74),('su_v',.84),('g_v',.84),('t_can',.80),('t_hath',.88),('t_prom',.84),('t_beer',.93),('n_kai',.90),('c_stream',.80),('c_canopy',.90),('t_v3',.88),('n_teal',.88),('n_dark',.88),('atrium',.9),('g_city',.86),('g_sapp',.92)):
     T[n]=T[n].resize((round(T[n].width*k),round(T[n].height*k)),Image.LANCZOS)

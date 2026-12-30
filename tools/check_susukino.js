@@ -3,7 +3,7 @@
 // no sign is mirrored, and the plain blocks that stand in for them while loading have the same outline.
 // Usage: node tools/check_susukino.js [--selftest]   Written 2026-12-28, Dai-1 and Dai-3 added 2026-12-29.
 const fs=require('fs'),path=require('path'),zlib=require('zlib');
-const ROOT=path.join(__dirname,'..'),DIR=path.join(ROOT,'dist/underground/susukino'),LIMIT=760*1024;
+const ROOT=path.join(__dirname,'..'),DIR=path.join(ROOT,'dist/underground/susukino'),LIMIT=800*1024;
 const src=fs.readFileSync(path.join(ROOT,'dist/underground/underground.js'),'utf8'),AT=JSON.parse(fs.readFileSync(path.join(__dirname,'susukino/atlas.json')));
 function parse(gz){const b=zlib.gunzipSync(gz),hl=b.readUInt32LE(0),H=JSON.parse(b.slice(4,4+hl)),n=H.nv;let o=4+hl,L=n*3;const P=new Float64Array(n*3),U=new Float64Array(n*2),I=[];
  for(let c=0;c<3;c++){let pr=0;for(let i=0;i<n;i++){const k=c*n+i;pr=(pr+(b[o+k]|b[o+L+k]<<8))<<16>>16;P[i*3+c]=pr/200;}}o+=L*2;L=n*4;
@@ -12,20 +12,22 @@ function parse(gz){const b=zlib.gunzipSync(gz),hl=b.readUInt32LE(0),H=JSON.parse
 // lots: [outline a,b], how far signs and canopies may stand out below 4 m / above it
 const LOT={su:[[[28.6,18],[17.6,18],[12.64,24.28],[12.8,47.6],[28.6,47.6]],1.0,2.2],g2:[[[48.9,17.75],[28.95,17.75],[28.95,44.2],[48.9,44.2]],.8,1.9],
  co:[[[-14.6,18.2],[-50,18.2],[-50,18.9],[-119.4,18.9],[-119.4,64.6],[-14.95,64.6]],.9,1.9],
- g3:[[[107.5,17.5],[61,17.5],[61,52.6],[114.4,52.6],[114.4,25.4]],1.1,2.0],g1:[[[40.3,44.2],[28.7,44.2],[28.7,47.7],[13.3,47.7],[13.3,67.4],[40.3,67.4]],.7,1.8]};
+ g3:[[[107.5,17.5],[61,17.5],[61,52.6],[114.4,52.6],[114.4,25.4]],1.1,2.0],
+ // tram stop (with its ramps) and the four station stairs
+ st:[[[-24.6,-6.4],[-64.55,-6.4],[-64.55,-4.4],[-24.6,-4.4]],.45,.55,[[[-36,-14.75],[-64.5,-14.75],[-64.5,-12.65],[-36,-12.65]],[[-23.7,-29.55],[-37.7,-29.55],[-37.7,-26.45],[-23.7,-26.45]],[[-25.3,5.8],[-38.2,5.8],[-38.2,9.8],[-25.3,9.8]],[[-13.15,-49.55],[-15.25,-49.55],[-15.25,-35.25],[-13.15,-35.25]],[[13.4,-46.6],[11.2,-46.6],[11.2,-35.2],[13.4,-35.2]]]],g1:[[[40.3,44.2],[28.7,44.2],[28.7,47.7],[13.3,47.7],[13.3,67.4],[40.3,67.4]],.7,1.8]};
 function dist(P,a,b){let c=false,d=1e9;for(let i=0,j=P.length-1;i<P.length;j=i++){const p=P[j],q=P[i];if((p[1]>b)!==(q[1]>b)&&a<(q[0]-p[0])*(b-p[1])/(q[1]-p[1])+p[0])c=!c;
   const l=(q[0]-p[0])**2+(q[1]-p[1])**2,t=Math.max(0,Math.min(1,((a-p[0])*(q[0]-p[0])+(b-p[1])*(q[1]-p[1]))/l));d=Math.min(d,Math.hypot(a-p[0]-t*(q[0]-p[0]),b-p[1]-t*(q[1]-p[1])));}return c?0:d;}
 function check(D,src){const bad=[],{H,P,U,I}=D,n=H.nv;if(!D.end)bad.push('face.bin.gz does not end where it should');
- if(I.length%3||I.some(k=>!(k>=0&&k<n)))bad.push('bad index');if(I.length/3>42000)bad.push(I.length/3+' triangles: too heavy');
- const SIGN=Object.keys(AT.t).filter(k=>/^(su_|otaru|kirin|ichiban|lawson|izaka|g_|stad|c_|t_|n_)/.test(k)&&k!=='c_lan').map(k=>[k,AT.t[k]]);let seen=new Set();
+ if(I.length%3||I.some(k=>!(k>=0&&k<n)))bad.push('bad index');if(I.length/3>45000)bad.push(I.length/3+' triangles: too heavy');
+ const SIGN=Object.keys(AT.t).filter(k=>/^(su_|st_|otaru|kirin|ichiban|lawson|izaka|g_|stad|c_|t_|n_)/.test(k)&&k!=='c_lan').map(k=>[k,AT.t[k]]);let seen=new Set();
  for(const k in LOT){const r=H.parts[k];if(!r){bad.push(k+' missing');continue;}let worst=null,fly=0;
   for(let t=r[0];t<r[0]+r[1];t+=3){const v=[I[t],I[t+1],I[t+2]];
-   for(const i of v){const a=P[i*3],y=P[i*3+1],b=P[i*3+2];if(y<-.3||y>84)fly++;const lamp=k==='co'&&a>-10.7&&a<-6.3&&b>26&&b<60;if(lamp)continue;const d=dist(LOT[k][0],a,b),m=y<4?LOT[k][1]:LOT[k][2];if(d>m&&(!worst||d>worst[0]))worst=[d,a,y,b];}
+   for(const i of v){const a=P[i*3],y=P[i*3+1],b=P[i*3+2];if(y<-.3||y>84)fly++;const lamp=k==='co'&&a>-10.7&&a<-6.3&&b>26&&b<60;if(lamp)continue;const d=Math.min(dist(LOT[k][0],a,b),...(LOT[k][3]||[]).map(o=>dist(o,a,b))),m=y<4?LOT[k][1]:LOT[k][2];if(d>m&&(!worst||d>worst[0]))worst=[d,a,y,b];}
    const cu=(U[v[0]*2]+U[v[1]*2]+U[v[2]*2])/3,cv=AT.size-(U[v[0]*2+1]+U[v[1]*2+1]+U[v[2]*2+1])/3,s=SIGN.find(q=>cu>q[1].x&&cu<q[1].x+q[1].w&&cv>q[1].y&&cv<q[1].y+q[1].h);
    if(s){seen.add(s[0]);const e=(q,c)=>U[v[q]*2+c]-U[v[0]*2+c],det=e(1,0)*e(2,1)-e(1,1)*e(2,0);if(det<-1e-6){bad.push('mirrored sign '+s[0]);break;}}}
   if(fly)bad.push(k+': '+fly+' corners below ground or in the sky');if(worst)bad.push(k+': a piece stands '+worst[0].toFixed(1)+' m off its lot at a='+worst[1].toFixed(1)+' y='+worst[2].toFixed(1)+' b='+worst[3].toFixed(1));}
  const un=SIGN.map(q=>q[0]).filter(q=>!seen.has(q)&&q!=='c_logon');if(un.length)bad.push('signs drawn but not hung: '+un.join(', '));
- for(const q of ['[[28.6,18],[17.6,18],[12.64,24.28],[12.8,47.6],[28.6,47.6]],33.2','[[48.9,17.75],[28.95,17.75],[28.95,44.2],[48.9,44.2]],31.4','[[107.5,17.5],[61,17.5],[61,52.6],[114.4,52.6],[114.4,25.4]],31','[[37.4,47.7],[13.3,47.7],[13.3,67.4],[37.4,67.4]],34.4'])if(!src.includes('FACE.block('+q))bad.push('stand-in block differs from the built outline: '+q);
+ for(const q of ['[[-31.25,-6.4],[-64.55,-6.4],[-64.55,-4.4],[-31.25,-4.4]],3.7','[[-41.7,-14.75],[-64.5,-14.75],[-64.5,-12.65],[-41.7,-12.65]],3.7','[[28.6,18],[17.6,18],[12.64,24.28],[12.8,47.6],[28.6,47.6]],33.2','[[48.9,17.75],[28.95,17.75],[28.95,44.2],[48.9,44.2]],31.4','[[107.5,17.5],[61,17.5],[61,52.6],[114.4,52.6],[114.4,25.4]],31','[[37.4,47.7],[13.3,47.7],[13.3,67.4],[37.4,67.4]],34.4'])if(!src.includes('FACE.block('+q))bad.push('stand-in block differs from the built outline: '+q);
  return bad;}
 const names=['face.bin.gz','face.webp','ground.webp','mirror.webp'],bad=[];let sum=0;
 names.forEach(n=>{const f=path.join(DIR,n);if(!fs.existsSync(f))bad.push(n+' missing');else sum+=fs.statSync(f).size;if(!src.includes('/underground/susukino/'+n))bad.push(n+' is not used by underground.js');});

@@ -89,8 +89,10 @@ function shop(f,s0,s1,y0,y1,dep,t,o){o=o||{};const em=o.em||1.0,d=o.d||0,W=s1-s0
  for(let i=0;i<n;i++)f.r(s0+W*i/n,s0+W*(i+1)/n,y0,y1,back,M(t,{em,emD:.50,max:9,uv:i%2?[1,0,0,1]:[0,0,1,1]}));
  f.flat(s0,s1,y0+.06,back,d,M('floor',{rep:[1.5,1.5],em:.42,emD:.12}));
  f.flat(s0,s1,y1,back,d,M('ceil',{rep:[4,2.2],em:.95,emD:.35}),true);
- quad(f.P(s0,y0,d),f.P(s0,y0,back),f.P(s0,y1,back),f.P(s0,y1,d),M('white',{c:[.72,.66,.58],em:.5,emD:.15}));
- quad(f.P(s1,y0,back),f.P(s1,y0,d),f.P(s1,y1,d),f.P(s1,y1,back),M('white',{c:[.72,.66,.58],em:.5,emD:.15}));
+ // side walls 1.5 cm inside the opening: in one plane with the pillar's own side the two showed through each other in black teeth
+ const i0=s0+.015,i1=s1-.015;
+ quad(f.P(i0,y0,d),f.P(i0,y0,back),f.P(i0,y1,back),f.P(i0,y1,d),M('white',{c:[.72,.66,.58],em:.5,emD:.15}));
+ quad(f.P(i1,y0,back),f.P(i1,y0,d),f.P(i1,y1,d),f.P(i1,y1,back),M('white',{c:[.72,.66,.58],em:.5,emD:.15}));
  if(SHELF[t]&&dep>=2.5&&!o.bare){const sp=2.35,m=Math.floor((W-1.2)/sp),h=Math.min(1.5,H*.5);for(let i=0;i<m;i++){const s=s0+(W-(m-1)*sp)/2+i*sp;if((o.door||[]).some(q=>Math.abs(q-s)<1.0))continue;const u=(i*.37)%.6;
    const A=M(SHELF[t],{em:.92*em,emD:.40,max:9,uv:[u,0,u+.2,1]}),B=M(SHELF[t],{em:.80*em,emD:.30,max:9,uv:[0,0,.62,1]});f.box(s-.38,s+.38,y0+.06,y0+.06+h,back+.5,d-.9,A,B,'u');}}
  const fr=o.frame||DARK,k=Math.max(1,Math.round(W/(o.m||1.7)));
@@ -195,7 +197,7 @@ function green(){PART='g2';
  shop(N,.35,8.6,0,2.5,3.0,'inconv',{m:1.65,door:[2.4],w:6.6});N.sign(.1,8.7,2.5,3.45,-.1,.35,'g_seven',1.15);
  N.box(8.6,9.0,0,3.6,-.6,.1,FR,FR,'t');
  N.r(9.0,12.9,0,2.6,-2.6,M('stairs',{em:.95,emD:.4,max:9}));N.flat(9,12.9,.06,-2.6,0,M('floor',{rep:[1.5,1.5],em:.45}));N.flat(9,12.9,2.6,-2.6,0,M('ceil',{rep:[4,2.6],em:.9,emD:.3}),true);
- quad(N.P(9,0,0),N.P(9,0,-2.6),N.P(9,2.6,-2.6),N.P(9,2.6,0),M('white',{c:[.62,.36,.26],em:.5}));quad(N.P(12.9,0,-2.6),N.P(12.9,0,0),N.P(12.9,2.6,0),N.P(12.9,2.6,-2.6),M('white',{c:[.62,.36,.26],em:.5}));
+ quad(N.P(9.015,0,0),N.P(9.015,0,-2.6),N.P(9.015,2.6,-2.6),N.P(9.015,2.6,0),M('white',{c:[.62,.36,.26],em:.5}));quad(N.P(12.885,0,-2.6),N.P(12.885,0,0),N.P(12.885,2.6,0),N.P(12.885,2.6,-2.6),M('white',{c:[.62,.36,.26],em:.5}));
  N.box(9.35,10.35,.75,2.3,-1.5,-1.35,M('post2',{em:1.0,emD:.2,max:9}),FR);N.sign(9.0,12.9,2.6,3.45,-.1,.3,'g_sapp1',1.0);
  N.box(12.9,13.3,0,3.6,-.6,.1,FR,FR,'t');
  shop(N,13.3,19.6,0,2.55,3.0,'indrug',{m:1.55,door:[16.6],w:5});N.sign(13.3,19.7,2.55,3.45,-.1,.4,'g_happy',1.1);N.box(19.6,L,0,3.6,-.6,.05,FR,FR,'t');
@@ -468,7 +470,68 @@ function lamps(){PART='co';const P=M('white',{c:[.40,.31,.24],max:9}),L=M('white
   for(let i=0;i<5;i++)beam(pt[i],pt[i+1],i<1?.13:.085,P);beam([a,4.4,b],[a+1.3,8.25,b],.04,P);
   const f=new Fac(a+3.0,b-.27,a+3.54,b-.27),x=a+3.27;beam([x,8.2,b],[x,7.75,b],.03,P);
   const c=[[x+.26,b-.26],[x-.26,b-.26],[x-.26,b+.26],[x+.26,b+.26]];sides(c).forEach(k=>k.r(0,k.L,7.05,7.65,0,L));lid(c,7.05,L,true);const c2=off(c,.10);sides(c2).forEach(k=>k.r(0,k.L,7.65,7.78,0,P));lid(c2,7.78,P);lid(c2,7.65,P,true);});}
-const info=susukino();green();cocono();lamps();green3();green1();
+/* ===================== tram stop and station stairs round the crossing =====================
+   Street View 2024-08 / 2025-08: the thin survey boxes on the island west of the crossing are the two
+   shelters of the Susukino tram stop; the ones on the pavements are the stairs of Susukino Station. */
+function street(){PART='st';
+ const CR=M('white',{c:[.85,.84,.79]}),STO=M('conc',{rep:[3,3],c:[.60,.56,.52]}),FL=M('floor',{rep:[2,2],em:.30}),CEI=M('ceil',{rep:[4,2.2],em:.90,emD:.30}),YE=M('white',{c:[.85,.68,.20],em:.12});
+ const back=(R,d)=>{const p=R.P(R.L,0,-d),q=R.P(0,0,-d);return new Fac(p[0],p[2],q[0],q[2]);};
+ const pane=(f,s0,s1,y0,y1,d)=>{GLASS.push([f.P(s0,y0,d),f.P(s1,y0,d),f.P(s1,y1,d),f.P(s0,y1,d),f.n]);};
+ // tram shelter: R = wall along the road, D deep, open to the track; win = glass bays of the wall
+ function tram(R,D,win,tint,post){const L=R.L,T=back(R,D),I=back(R,.13),SI=.95,GT=3.1,H=3.7,PF=.26;
+  R.box(0,L,0,SI,-.18,0,STO,STO,'uB');
+  let s=0;win.concat([[L,L]]).forEach(w=>{if(w[0]-s>.05){R.box(s,w[0],SI,GT,-.12,0,CR,CR,'tuB');const n=Math.floor((w[0]-s)/1.3);for(let i=0;i<n&&w[0]-s<4;i++){const c=(s+w[0])/2+(i-(n-1)/2)*1.25;I.r(L-c-.5,L-c+.5,1.05,2.6,.02,M('post'+((post+i)%3),{em:.8,emD:.1,max:9}));}}
+   if(w[1]>w[0]){const n=Math.round((w[1]-w[0])/1.6);for(let i=1;i<n;i++){const x=w[0]+(w[1]-w[0])*i/n;R.box(x-.035,x+.035,SI,GT,-.09,-.02,STEEL,STEEL,'tuB');}R.box(w[0],w[1],SI,SI+.07,-.1,.02,CR,CR,'lruB');pane(R,w[0],w[1],SI,GT,-.03);pane(I,L-w[1],L-w[0],SI,GT,-.04);}s=w[1];});
+  R.box(-.12,L+.12,GT,H,-D-.30,.06,CR,CR,'u');R.box(-.14,L+.14,H,H+.07,-D-.32,.08,M('white',{c:[.66,.66,.63]}),CR,'u');R.flat(-.12,L+.12,GT,-D-.30,.06,CEI,true);
+  R.box(0,L,0,PF,-D,-.18,FL,STO,'fu'+'B');R.flat(0,L,PF+.012,-D+.25,-D+.55,YE);
+  for(let i=0,n=Math.round(L/4.6);i<=n;i++){const x=Math.min(L-.07,Math.max(.07,L*i/n));T.box(x-.07,x+.07,PF,GT,-.18,-.04,CR,CR,'tuB');}
+  win.forEach((w,k)=>{const x=(w[0]+w[1])/2;if(w[1]-w[0]<2.6)return;R.box(x-1.1,x+1.1,PF+.40,PF+.47,-.72,-.28,M('white',{c:[.52,.38,.26]}),DARK,'B');[-.9,.9].forEach(o=>R.box(x+o-.04,x+o+.04,PF,PF+.4,-.66,-.34,DARK,DARK,'tuB'));});
+  T.sign(L/2-3.4,L/2+3.4,GT+.08,GT+.60,.30,.36,'st_tram',1.05,{m:{c:tint},side:CR});return{T,H,PF};}
+ const A=new Fac(-64.55,-4.40,-31.25,-4.40),a=tram(A,2.0,[[1.4,10.4],[13.4,19.6],[21.2,27.0],[28.6,32.4]],[1,.80,.52],0);
+ const B=new Fac(-41.70,-14.75,-64.50,-14.75),b=tram(B,2.1,[[1.3,4.0],[6.8,18.2],[19.6,21.7]],[.72,.90,1],1);
+ // name over the end that faces the crossing, ramp down to the crossing with its rails
+ [[A,-31.25,-4.34,-6.70,[1,.80,.52]],[B,-41.70,-12.35,-14.81,[.72,.90,1]]].forEach(q=>{const f=new Fac(q[1]+.12,q[2],q[1]+.12,q[3]);f.sign(.18,f.L-.18,3.2,3.58,.0,.06,'st_tram',1.05,{m:{c:q[4],uv:[.20,0,.58,1]},side:CR});});
+ {const x0=-31.25,x1=-24.6,G=M('white',{c:[.20,.34,.29]});quad([x0,.26,-4.58],[x1,.03,-4.58],[x1,.03,-6.4],[x0,.26,-6.4],FL);quad([x0,0,-4.58],[x1,0,-4.58],[x1,.03,-4.58],[x0,.26,-4.58],STO);quad([x1,0,-6.4],[x0,0,-6.4],[x0,.26,-6.4],[x1,.03,-6.4],STO);
+  [-4.64,-6.34].forEach(z=>{for(let i=0;i<=4;i++){const x=x0+(x1-x0)*i/4,y=.26-.23*i/4;beam([x,y,z],[x,y+.95,z],.03,G);}[.5,.95].forEach(h=>beam([x0,.26+h,z],[x1,.03+h,z],.028,G));});}
+ {const x0=-41.70,x1=-36.0,G=M('white',{c:[.20,.34,.29]});quad([x0,.26,-12.7],[x1,.03,-12.7],[x1,.03,-14.5],[x0,.26,-14.5],FL);quad([x0,0,-12.7],[x1,0,-12.7],[x1,.03,-12.7],[x0,.26,-12.7],STO);quad([x1,0,-14.5],[x0,0,-14.5],[x0,.26,-14.5],[x1,.03,-14.5],STO);
+  [-12.76,-14.44].forEach(z=>{for(let i=0;i<=3;i++){const x=x0+(x1-x0)*i/3,y=.26-.23*i/3;beam([x,y,z],[x,y+.95,z],.03,G);}[.5,.95].forEach(h=>beam([x0,.26+h,z],[x1,.03+h,z],.028,G));});}
+ // stairs down to the station: R = wall along the road, D deep; body s0..s1 glazed on both long sides, open at the end 'open'
+ function hut(R,D,s0,s1,o){const L=R.L,K=back(R,D),C=o.c,SI=o.sill,GT=o.gt,H=o.H,ov=o.ov||0,n=Math.max(2,Math.round((s1-s0)/(o.m||2.4)));
+  [[R,s0,s1],[K,L-s1,L-s0]].forEach(q=>{const f=q[0],u=q[1],v=q[2];f.box(u,v,0,SI,-.16,0,C,C,'uB');for(let i=0;i<=n;i++){const x=Math.min(v-.06,Math.max(u+.06,u+(v-u)*i/n));f.box(x-.06,x+.06,SI,GT,-.14,-.01,o.fr||C,o.fr||C,'tuB');}pane(f,u,v,SI,GT,-.04);});
+  if(o.gap){R.box(s0-ov,s1+ov,GT,GT+.52,-D-ov,ov,C,C,'u');R.box(s0-ov+.1,s1+ov-.1,GT+.52,GT+.62,-D-ov+.1,ov-.1,DARK,DARK,'tu');R.box(s0-ov,s1+ov,GT+.62,H,-D-ov+.05,ov-.05,C,C,'u');}else R.box(s0-ov,s1+ov,GT,H,-D-ov,ov,C,C,'u');
+  R.flat(s0-ov,s1+ov,GT,-D-ov,ov,CEI,true);R.flat(s0,s1,.06,-D+.16,-.16,FL);
+  // the stair well: low wall round a dark opening, lit picture at its end
+  const w0=o.open==='l'?s0+2.0:s0+.1,w1=o.open==='l'?s1-.1:s1-2.0,W=M('brick',{rep:[3.2,3.2],em:.30,c:[.86,.84,.84]});
+  R.box(w0,w1,.06,1.0,-.42,-.26,W,W,'uB');R.box(w0,w1,.06,1.0,-D+.26,-D+.42,W,W,'uB');R.flat(w0,w1,.09,-D+.42,-.42,M('white',{c:[.13,.12,.12],em:.15}));
+  const e=o.open==='l'?s1-.05:s0+.05,E=o.open==='l'?new Fac(...[R.P(e,0,-D),R.P(e,0,0)].flatMap(p=>[p[0],p[2]])):new Fac(...[R.P(e,0,0),R.P(e,0,-D)].flatMap(p=>[p[0],p[2]]));
+  E.r(.16,E.L-.16,.06,GT,0,M('stairs',{em:.85,emD:.30,max:9}));}
+ // Exit 2 on the north-west corner: white panels and glass, dark tiled air shaft at the crossing end
+ const WH=M('white',{c:[.88,.86,.85]}),GT=M('conc',{rep:[2,2],c:[.42,.43,.45]}),LV=M('shutter',{rep:[2.6,1.7],c:[.74,.74,.70]});
+ {const R=new Fac(-37.70,-26.45,-23.70,-26.45),D=3.1;hut(R,D,0,11.2,{c:WH,sill:1.1,gt:3.3,H:4.45,gap:1,open:'l',m:2.8});
+  R.box(11.2,14,0,5.9,-D,0,GT,GT,'uB');R.r(11.9,13.8,1.3,5.6,.03,LV);const e=new Fac(-23.70,-26.45,-23.70,-29.55);e.r(1.05,2.95,1.3,5.6,.03,LV);const k=back(R,D);k.r(.2,2.1,1.3,5.6,.03,LV);
+  e.sign(.08,.98,3.3,3.75,.02,.12,'st_sta2',1.0,{side:DARK});R.sign(1.0,3.4,4.5,5.4,-.5,-.35,'st_sta2',1.0,{side:DARK,back:1});}
+ // stairs in front of COCONO: white panels and glass, plant room with a slatted screen at the west end
+ {const R=new Fac(-25.30,5.80,-38.20,5.80),D=4.0;hut(R,D,0,8.6,{c:WH,sill:1.1,gt:3.4,H:4.3,open:'l',m:2.9});
+  R.box(8.6,12.9,0,4.0,-D,0,GT,GT,'uB');R.box(8.65,12.85,4.0,6.0,-D+.05,-.05,M('louvre',{rep:[2.4,.8],c:[.80,.72,.68]}),M('louvre',{rep:[2.4,.8],c:[.80,.72,.68]}),'uB');R.r(10.4,11.5,2.2,3.5,.03,LV);R.r(9.9,11.7,.8,1.6,.03,M('white',{c:[.62,.60,.58]}));}
+ // the pair on Ekimae-dori north of the crossing: low, pinkish eaves standing out, air box at the crossing end
+ const PK=M('white',{c:[.80,.70,.68]}),GO=M('white',{c:[.62,.54,.36]});
+ [[new Fac(-13.15,-35.25,-13.15,-49.55),2.1,2.9,'r'],[new Fac(11.20,-46.60,11.20,-35.20),2.2,2.5,'l']].forEach((q,i)=>{const R=q[0],D=q[1],L=R.L,t=q[2],r=q[3]==='r';
+  hut(R,D,r?t:0,r?L:L-t,{c:PK,fr:i?GO:PK,sill:.6,gt:2.9,H:3.45,ov:.32,open:q[3],m:1.9});const u=r?0:L-t,v=r?t:L;R.box(u,v,0,3.45,-D,0,PK,PK,'uB');R.box(u-.0,v+.0,3.45,5.2,-D+.15,-.15,LV,LV,'uB');
+  const g=r?[L-3.0,L-.3]:[.3,3.0];R.sign(g[0],g[1],3.5,4.35,-.35,-.2,'st_sta',1.0,{side:DARK,back:1});});}
+const info=susukino();green();cocono();lamps();green3();green1();street();
+
+/* ---------- no two faces in one plane ----------
+   where two different surfaces lie in the same plane and overlap they show through each other in black teeth:
+   the lit one (or the smaller one) comes 1.2 cm forward */
+{const B=new Map(),area=P=>{let a=0;for(let i=0;i<P.length;i++){const p=P[i],q=P[(i+1)%P.length];a+=p[0]*q[1]-q[0]*p[1];}return a/2;};
+ const clip=(S,C)=>{if(area(C)<0)C=C.slice().reverse();let o=S;for(let i=0;i<C.length&&o.length;i++){const a=C[i],b=C[(i+1)%C.length],s=p=>(b[0]-a[0])*(p[1]-a[1])-(b[1]-a[1])*(p[0]-a[0]),n=[];
+  for(let j=0;j<o.length;j++){const p=o[j],q=o[(j+1)%o.length],sp=s(p),sq=s(q);if(sp>=0)n.push(p);if(sp*sq<0){const t=sp/(sp-sq);n.push([p[0]+(q[0]-p[0])*t,p[1]+(q[1]-p[1])*t]);}}o=n;}return o;};
+ const I=Q.map(q=>{const p=q.p;let n=cross(sub(p[1],p[0]),sub(p[2],p[0]));const l=len(n);if(l<1e-6)return null;n=n.map(x=>x/l);return{n,d:n[0]*p[0][0]+n[1]*p[0][1]+n[2]*p[0][2]};});
+ I.forEach((e,i)=>{if(!e)return;const h=e.n.map(x=>Math.round(x*50)).join();[Math.floor(e.d*50),Math.floor(e.d*50)+1].forEach(c=>{const k=h+','+c;(B.get(k)||B.set(k,[]).get(k)).push(i);});});
+ const out=new Set();let cnt=0;for(const L of B.values())for(let i=0;i<L.length;i++)for(let j=i+1;j<L.length;j++){const a=Q[L[i]],b=Q[L[j]];if(a.m===b.m||Math.abs(I[L[i]].d-I[L[j]].d)>.006)continue;
+  const n=I[L[i]].n,ax=[0,1,2].sort((x,y)=>Math.abs(n[x])-Math.abs(n[y])).slice(0,2),f=q=>q.p.map(p=>[p[ax[0]],p[ax[1]]]),P=f(a),R=f(b);if(Math.abs(area(clip(P,R)))<.004)continue;
+  const e=(a.m.em||0)-(b.m.em||0),w=e>.05?L[i]:e<-.05?L[j]:Math.abs(area(P))<=Math.abs(area(R))?L[i]:L[j];out.add(w);cnt++;}
+ out.forEach(i=>{const n=I[i].n;Q[i].p=Q[i].p.map(p=>p.map((v,c)=>v+n[c]*.012));});console.log('faces in one plane',cnt,'moved',out.size);}
 
 /* ---------- ray casting ---------- */
 const NT=Q.length*2,V=new Float32Array(NT*9),TN=new Float32Array(NT*3);

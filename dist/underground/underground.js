@@ -1502,7 +1502,8 @@ var LM_ZONE=[
  [-449,-705,45,48],[-912,350,26,109],[-289,-730,32,52],[-250,220,26,34],[-101,122,32,52],[103,217,36,49],
  [-126,261,28,48]];
 // the landmark itself as surveyed, though its hand-made body covers less than half of it (centre of the roof)
-var LM_SAME=[[457.9,1057.4],[137.2,409.4],[872,-608],[-305,-799],[408,1043.8],[398,1062],[-10,-620],[772.5,445]];
+var LM_SAME=[[457.9,1057.4],[137.2,409.4],[872,-608],[-305,-799],[408,1043.8],[398,1062],[-10,-620],[772.5,445],
+ [62.4,384],[55.8,376.7],[73,359.1],[80,358],[88.8,341.4],[90.3,347.5],[115,337.5],[115.7,342.9],[80.8,394]]; // last nine: tram stop and station stairs at the Susukino crossing (FACE)
 function inLmZone(x,z,y){
  for(var i=0;i<LM_ZONE.length;i++){var q=LM_ZONE[i];if(y<q[3]+2&&Math.hypot(x-q[0],z-q[1])<q[2])return true;}
  return false;}
@@ -3452,19 +3453,27 @@ cityReady.then(function(city){
     if(d<bd){bd=d;best={q:q,w:sg.w};}});
    return best;}
   var path=[];
-  function leg(from,dir,len,side){
+  function leg(from,dir,len,side,mid){
    for(var s=(path.length?4:0);s<=len;s+=4){
-    var p=[from[0]+dir[0]*s,from[1]+dir[1]*s],sn=snap(p,dir);
+    var p=[from[0]+dir[0]*s,from[1]+dir[1]*s],sn=mid?{q:mid(p),w:30}:snap(p,dir);
     // beside both pavements of the whole street; snapping took one carriageway
     // for the street and put a track in its middle (v231)
     if(side&&p[1]<362)sn={q:EKI.at(p[1]),w:24.8};
     // no jump onto another street at the end of a leg: carry straight on
-    var pv=path[path.length-1];if(pv&&s>8&&pv.side===side){var cq=[pv.p[0]+dir[0]*4,pv.p[1]+dir[1]*4],nq=sn?sn.q:p;
+    var pv=path[path.length-1];if(!mid&&pv&&s>8&&pv.side===side){var cq=[pv.p[0]+dir[0]*4,pv.p[1]+dir[1]*4],nq=sn?sn.q:p;
      if(Math.hypot(nq[0]-cq[0],nq[1]-cq[1])>9)sn={q:cq,w:pv.w};}
     path.push({p:sn?sn.q:p,w:sn?Math.max(14,sn.w):30,side:side});}}
   leg([J[0]+Wd[0]*700,J[1]+Wd[1]*700],E,700,false); // Minami 1-jo, eastbound
   leg(J,Sd,387,true);                                // Ekimae-dori, southbound
-  leg(C,Wd,760,false);                               // Tsukisamu-dori, westbound
+  // Tsukisamu-dori, westbound: on the island between the two carriageways, between the shelters of the
+  // Susukino stop (it ran in the south traffic lane, outside its own stop; Street View 2024-08, 2026-12-30)
+  var S0=Math.sin(0.184),C0=Math.cos(0.184),IS=[S0,C0];
+  leg(C,Wd,760,false,function(p){var lo=1e9,hi=-1e9,s=(C[0]-p[0])*C0-(C[1]-p[1])*S0;major.forEach(function(sg){
+    var vx=sg.b[0]-sg.a[0],vz=sg.b[1]-sg.a[1],L=Math.hypot(vx,vz);if(L<1||Math.abs((vx*C0-vz*S0)/L)<0.85)return;
+    var u=((p[0]-sg.a[0])*C0-(p[1]-sg.a[1])*S0)/(vx*C0-vz*S0);if(u<0||u>1)return;
+    var d=(sg.a[0]+vx*u-C[0])*S0+(sg.a[1]+vz*u-C[1])*C0;if(Math.abs(d-(p[0]-C[0])*S0-(p[1]-C[1])*C0)>40)return;if(d<lo)lo=d;if(d>hi)hi=d;});
+   var m=hi-lo>12&&hi-lo<30?(lo+hi)/2:-11.3,k=Math.max(0,Math.min(1,(s-90)/60));m=-9.52+(m+9.52)*k;
+   var o=m-(p[0]-C[0])*S0-(p[1]-C[1])*C0;return [p[0]+IS[0]*o,p[1]+IS[1]*o];});
   function normalAt(pts,i){
    var a=pts[Math.max(0,i-1)],b=pts[Math.min(pts.length-1,i+1)];
    var dx=b[0]-a[0],dz=b[1]-a[1],L=Math.hypot(dx,dz)||1;return[-dz/L,dx/L];}
@@ -3473,10 +3482,10 @@ cityReady.then(function(city){
   var legs=[[],[],[]],li=0;
   path.forEach(function(o,i){if(i&&((li===0&&o.side)||(li===1&&!o.side)))li++;legs[li].push(o);});
   function trackLine(sd){
-   var L=legs.map(function(lg){var ps=lg.map(function(o){return o.p;});
+   var L=legs.map(function(lg,li){var ps=lg.map(function(o){return o.p;});
     for(var it=0;it<4;it++)ps=ps.map(function(q,i){if(i<2||i>ps.length-3)return q;
      var x=0,z=0;for(var k=-2;k<=2;k++){x+=ps[i+k][0];z+=ps[i+k][1];}return [x/5,z/5];});
-    return ps.map(function(q,i){var n=normalAt(ps,i),d=sd*(lg[i].side?Math.max(2.6,lg[i].w/2-3.0):2.6);return [q[0]+n[0]*d,q[1]+n[1]*d];});});
+    return ps.map(function(q,i){var n=normalAt(ps,i),d=sd*(lg[i].side?Math.max(2.6,lg[i].w/2-3.0):li===2?1.75:2.6);return [q[0]+n[0]*d,q[1]+n[1]*d];});});
    for(var c=0;c<2;c++){
     var A=L[c],B=L[c+1],a1=A[A.length-12],a2=A[A.length-16],b1=B[14],b2=B[18];
     var ux=a1[0]-a2[0],uz=a1[1]-a2[1],vx=b2[0]-b1[0],vz=b2[1]-b1[1],ul=Math.hypot(ux,uz),vl=Math.hypot(vx,vz);ux/=ul;uz/=ul;vx/=vl;vz/=vl;
@@ -3505,7 +3514,8 @@ cityReady.then(function(city){
   // section, between the tracks where the line runs in the road centre
   for(var pi=0;pi<centre.length;pi+=10){
    var n=normalAt(centre,pi),c0=centre[pi];
-   if(path[pi].side){if(off[pi]>8.8)[1,-1].forEach(function(sd){var d=(off[pi]+2.4)*sd;
+   if(path[pi].side){if(off[pi]>8.8)[1,-1].forEach(function(sd){var d=(off[pi]+2.4)*sd,pb=(c0[0]+n[0]*d-C[0])*0.1830+(c0[1]+n[1]*d-C[1])*0.9831;
+    if(pb>-51&&pb<-34)return; // the station stairs stand there
     batchAdd('box',poleMat,7,null,c0[0]+n[0]*d,3.6,c0[1]+n[1]*d,0.4,7.2,0.4);});}
    else if(off[pi]<3)batchAdd('box',poleMat,7,null,c0[0],3.6,c0[1],0.45,7.2,0.45);} // none in the middle of a corner
   // stops (names and blocks from the City): shelters on both sides
@@ -3518,6 +3528,7 @@ cityReady.then(function(city){
   STOPS.forEach(function(st){
    var bi=0,bd=1e9;centre.forEach(function(p,i){var d=Math.hypot(p[0]-st[0],p[1]-st[1]);if(d<bd){bd=d;bi=i;}});
    stopArcs.push(bi);
+   if(st[3]==='SUSUKINO')return; // its shelters are real shapes (FACE, tools/susukino/)
    var n=normalAt(centre,bi),c0=centre[bi],a=Math.atan2(n[0],n[1]);
    [1,-1].forEach(function(sd){var d=(off[bi]+2.3)*sd,x=c0[0]+n[0]*d,z=c0[1]+n[1]*d;
     batchAdd('box',bMat(0x9aa2a8,0.97,true),7,null,x,0.45,z,2.2,0.3,18,0,a+Math.PI/2,0);
@@ -4409,6 +4420,14 @@ FACE.block([[107.5,17.5],[61,17.5],[61,52.6],[114.4,52.6],[114.4,25.4]],31,0x777
 FACE.block([[37.4,47.7],[13.3,47.7],[13.3,67.4],[37.4,67.4]],34.4,0x9a9698);
 FACE.block([[37.4,44.25],[28.7,44.25],[28.7,47.7],[37.4,47.7]],30.7,0x8d8b88);
 FACE.block([[40.3,44.2],[37.4,44.2],[37.4,67.1],[40.3,67.1]],22,0x50545a);
+// the two shelters of the Susukino tram stop on the island, and the stairs of Susukino Station on the pavements
+// (thin survey boxes that the shop pattern of the town shader had turned into red, yellow and green shops)
+FACE.block([[-31.25,-6.4],[-64.55,-6.4],[-64.55,-4.4],[-31.25,-4.4]],3.7,0xb9b7ac);
+FACE.block([[-41.7,-14.75],[-64.5,-14.75],[-64.5,-12.65],[-41.7,-12.65]],3.7,0xb9b7ac);
+FACE.block([[-23.7,-29.55],[-37.7,-29.55],[-37.7,-26.45],[-23.7,-26.45]],4.45,0xc2bfba);
+FACE.block([[-25.3,5.8],[-38.2,5.8],[-38.2,9.8],[-25.3,9.8]],4.3,0xc2bfba);
+FACE.block([[-13.15,-49.55],[-15.25,-49.55],[-15.25,-35.25],[-13.15,-35.25]],3.45,0xae9c98);
+FACE.block([[13.4,-46.6],[11.2,-46.6],[11.2,-35.2],[13.4,-35.2]],3.45,0xae9c98);
 // a painted board on the cut corner of the Susukino Building
 FACE.board=function(cv,w,h,y){var c=FACE.W(14.457,21.010),t=new THREE.CanvasTexture(cv);t.anisotropy=8; // 0.05 m in front of its case
  var m=new THREE.Mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshBasicMaterial({map:t,transparent:true,depthWrite:false}));
@@ -4487,10 +4506,10 @@ FACE.frame=function(day,time){
   if(now-FACE.t0<1800||now<(FACE.tn||0)||!HAND_BODIES)return;FACE.tn=now+250;if(!FACE.near())return;
   if(typeof DecompressionStream==='undefined'){FACE.state=9;return;}
   FACE.state=1;
-  fetch('/underground/susukino/face.bin.gz?v=2').then(function(r){if(!r.ok)throw 0;return new Response(r.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();})
+  fetch('/underground/susukino/face.bin.gz?v=3').then(function(r){if(!r.ok)throw 0;return new Response(r.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();})
    .then(function(b){FACE.data=FACE.parse(b);}).catch(function(){FACE.state=9;});
-  new THREE.TextureLoader().load('/underground/susukino/face.webp?v=2',function(t){t.anisotropy=8;FACE.uni.t.value=t;},undefined,function(){FACE.state=9;});
-  var TL=new THREE.TextureLoader();TL.load('/underground/susukino/ground.webp?v=2',function(g){TL.load('/underground/susukino/mirror.webp?v=2',function(r){FACE.ground(g,r);});});}
+  new THREE.TextureLoader().load('/underground/susukino/face.webp?v=3',function(t){t.anisotropy=8;FACE.uni.t.value=t;},undefined,function(){FACE.state=9;});
+  var TL=new THREE.TextureLoader();TL.load('/underground/susukino/ground.webp?v=3',function(g){TL.load('/underground/susukino/mirror.webp?v=3',function(r){FACE.ground(g,r);});});}
  var U=FACE.uni;
  if(FACE.state===1){if(!FACE.data||!U.t.value)return;
   FACE.build();FACE.data=null;FACE.state=2;FACE.old.visible=false;
