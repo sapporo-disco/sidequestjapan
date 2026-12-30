@@ -905,7 +905,7 @@ var FACILITY_LABELS=[ // [x,y,z,text] shown only when zoomed in; real positions
  [132,26,-394,'時計台'],[-83,46,-982,'ステラプレイス'],[-204,50,-959,'大丸'],[25,88,425,'COCONO SUSUKINO'],
  [34,46,236,'MEGAドン・キホーテ狸小路本店'],[151,40,463,'ドン・キホーテすすきの店'],
  [-327,42,-546,'赤れんが庁舎'],[-419,62,-586,'北海道庁'],[41,14,-172,'大通公園 噴水'],[423,16,-176,'創成川公園'],[-1071,16,-380,'大通公園西12丁目 バラ園'],
- [167,10,392,'薄野交番'],[346,10,-255,'大通交番'],[-173,10,-863,'札幌駅前交番'],[-307,10,343,'南三条交番'],
+ [167,19,392,'薄野交番'],[346,10,-255,'大通交番'],[-173,10,-863,'札幌駅前交番'],[-307,10,343,'南三条交番'],
  [46,24,1411,'豊平館'],[606,16,165,'二条市場'],[24,34,1628,'Kitara'],[36,22,1520,'札幌市天文台'],[196,16,1433,'菖蒲池'],
  [293,40,115,'ベガスベガス'],[36,38,160,'ベガスベガス狸小路店'],[244,44,-885,'ベガスベガス札幌店'],
  [32,60,-859,'ひまわりタワー'],[64,52,-822,'東急百貨店'],[240,56,-600,'ニューオータニイン札幌'],
@@ -3420,6 +3420,7 @@ cityReady.then(function(city){
       if(Math.abs(x)>950||z<-1200||z>1650)return;
       if(roadClearance(x,z)<1.3)return; // never on a carriageway / crossing
       if(Math.hypot(x+659,z+174)<22)return; // Odori W8 sculpture plaza
+      if(Math.hypot(x-163.8,z-384.8)<11)return; // way into the Susukino police box
       var hv=Math.sin(x*12.9898+z*78.233+sd*37.7)*43758.5453,h=hv-Math.floor(hv);
       if(h<0.14)return; // gap: crossing, entrance, bus stop
       var hh=0.78+h*0.55;
@@ -4428,6 +4429,8 @@ FACE.block([[-23.7,-29.55],[-37.7,-29.55],[-37.7,-26.45],[-23.7,-26.45]],4.45,0x
 FACE.block([[-25.3,5.8],[-38.2,5.8],[-38.2,9.8],[-25.3,9.8]],4.3,0xc2bfba);
 FACE.block([[-13.15,-49.55],[-15.25,-49.55],[-15.25,-35.25],[-13.15,-35.25]],3.45,0xae9c98);
 FACE.block([[13.4,-46.6],[11.2,-46.6],[11.2,-35.2],[13.4,-35.2]],3.45,0xae9c98);
+// the Susukino police box between Dai-2 and Dai-3
+FACE.block([[57.3,17.6],[49.9,17.6],[49.9,25.9],[57.3,25.9]],15.5,0x9c9ca0);
 // a painted board on the cut corner of the Susukino Building
 FACE.board=function(cv,w,h,y){var c=FACE.W(14.457,21.010),t=new THREE.CanvasTexture(cv);t.anisotropy=8; // 0.05 m in front of its case
  var m=new THREE.Mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshBasicMaterial({map:t,transparent:true,depthWrite:false}));
@@ -4506,10 +4509,10 @@ FACE.frame=function(day,time){
   if(now-FACE.t0<1800||now<(FACE.tn||0)||!HAND_BODIES)return;FACE.tn=now+250;if(!FACE.near())return;
   if(typeof DecompressionStream==='undefined'){FACE.state=9;return;}
   FACE.state=1;
-  fetch('/underground/susukino/face.bin.gz?v=3').then(function(r){if(!r.ok)throw 0;return new Response(r.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();})
+  fetch('/underground/susukino/face.bin.gz?v=4').then(function(r){if(!r.ok)throw 0;return new Response(r.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();})
    .then(function(b){FACE.data=FACE.parse(b);}).catch(function(){FACE.state=9;});
-  new THREE.TextureLoader().load('/underground/susukino/face.webp?v=3',function(t){t.anisotropy=8;FACE.uni.t.value=t;},undefined,function(){FACE.state=9;});
-  var TL=new THREE.TextureLoader();TL.load('/underground/susukino/ground.webp?v=3',function(g){TL.load('/underground/susukino/mirror.webp?v=3',function(r){FACE.ground(g,r);});});}
+  new THREE.TextureLoader().load('/underground/susukino/face.webp?v=4',function(t){t.anisotropy=8;FACE.uni.t.value=t;},undefined,function(){FACE.state=9;});
+  var TL=new THREE.TextureLoader();TL.load('/underground/susukino/ground.webp?v=4',function(g){TL.load('/underground/susukino/mirror.webp?v=4',function(r){FACE.ground(g,r);});});}
  var U=FACE.uni;
  if(FACE.state===1){if(!FACE.data||!U.t.value)return;
   FACE.build();FACE.data=null;FACE.state=2;FACE.old.visible=false;
@@ -9597,7 +9600,7 @@ FACE.frame=function(day,time){
  // Police Station) official list; positions from OSM. Red lamp + sign.
  (function koban(){
   var KOBAN=[
-   [167.1,391.9,'薄野交番','SUSUKINO KOBAN',7.2,8.3],
+   // 薄野交番 is a real building in FACE (tools/susukino, koban())
    [346,-255,'大通交番','ODORI KOBAN'],
    [-173.5,-865.9,'札幌駅前交番','SAPPORO EKIMAE KOBAN',16.4,6.6,0.62],
    [-309,344,'南三条交番','MINAMI-SANJO KOBAN',7.8,5.4]];

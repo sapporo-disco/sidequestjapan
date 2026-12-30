@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-/* The five buildings at the Susukino crossing, as real shapes with their
+/* The five buildings and the police box at the Susukino crossing, as real shapes with their
    daylight and their night light worked out beforehand.
      python3 tools/susukino/atlas.py && node tools/susukino/build.js
    Out: dist/underground/susukino/face.bin.gz (shapes), ground.webp (via ground.py)
@@ -224,7 +224,7 @@ function green(){PART='g2';
  lid(P,H,ROOF);sides(P).forEach(f=>f.box(0,f.L,H,H+.7,-.25,.04,GREY,GREY,'u'+'B'));
  {const p=[[45,28],[36,28],[36,39],[45,39]];sides(p).forEach(f=>f.r(0,f.L,H,H+4,0,CONC));lid(p,H+4,ROOF);}
  [[33,24],[33,31],[41,24.5]].forEach(q=>{const p=[[q[0]+1.6,q[1]],[q[0],q[1]],[q[0],q[1]+1.2],[q[0]+1.6,q[1]+1.2]];sides(p).forEach(f=>f.r(0,f.L,H,H+1.5,0,STEEL));lid(p,H+1.5,STEEL);});
- E.vert(E.L-.5,11.6,18.2,1.0,.36,.45,'g_v',1.05);}
+ E.vert(E.L-.35,13.6,19.2,.78,.30,.08,'g_v',1.05);} // in the narrow gap beside the police box
 
 /* ===================== Dai-3 Green Building ===================== */
 function green3(){PART='g3';
@@ -518,7 +518,65 @@ function street(){PART='st';
  [[new Fac(-13.15,-35.25,-13.15,-49.55),2.1,2.9,'r'],[new Fac(11.20,-46.60,11.20,-35.20),2.2,2.5,'l']].forEach((q,i)=>{const R=q[0],D=q[1],L=R.L,t=q[2],r=q[3]==='r';
   hut(R,D,r?t:0,r?L:L-t,{c:PK,fr:i?GO:PK,sill:.6,gt:2.9,H:3.45,ov:.32,open:q[3],m:1.9});const u=r?0:L-t,v=r?t:L;R.box(u,v,0,3.45,-D,0,PK,PK,'uB');R.box(u-.0,v+.0,3.45,5.2,-D+.15,-.15,LV,LV,'uB');
   const g=r?[L-3.0,L-.3]:[.3,3.0];R.sign(g[0],g[1],3.5,4.35,-.35,-.2,'st_sta',1.0,{side:DARK,back:1});});}
-const info=susukino();green();cocono();lamps();green3();green1();street();
+/* ===================== Susukino police box (between Dai-2 and Dai-3) =====================
+   sizes read off three Street View pictures of 2025-08 against the signs of Dai-2; lot from the survey */
+function koban(){PART='kb';
+ const K=[[57.3,17.6],[49.9,17.6],[49.9,25.9],[57.3,25.9]],[N,W,S,E]=sides(K),H=15.5,HR=14.0,RP=1.65,J0=3.85;
+ const PA=M('kb_pan'),SI=M('kb_side'),FR=M('white',{c:[.60,.57,.50]}),MUL=M('white',{c:[.80,.80,.78]}),CAP=M('white',{c:[.74,.74,.74]}),RED=M('white',{c:[.90,.08,.07],em:2.1,emD:.22}),BRK=M('kb_brick',{rep:[1.2,.9],c:[.66,.35,.24]}),BRW=M('kb_brick',{rep:[1.2,.9],c:[.93,.93,.92]});
+ const mod=(a,r)=>{const v=((a%r)+r)%r;return v<1e-6||r-v<1e-6?0:v;};
+ // panel wall with holes; joints keep one grid over the whole wall
+ function wall(f,s0,s1,y0,y1,d,m,rs,off,holes){holes=holes||[];const sc=[s0,s1],yc=[y0,y1];holes.forEach(h=>{[h[0],h[1]].forEach(v=>v>s0&&v<s1&&sc.push(v));});sc.sort((a,b)=>a-b);
+  for(let i=0;i<sc.length-1;i++){const a=sc[i],b=sc[i+1];if(b-a<.01)continue;let y=y0;const hs=holes.filter(h=>h[0]<b-.005&&h[1]>a+.005).sort((p,q)=>p[2]-q[2]);
+   hs.concat([[0,0,y1,y1]]).forEach(h=>{if(h[2]-y>.01)f.r(a,b,y,h[2],d,Object.assign({},m,{rep:[rs,RP],ou:mod(a-off,rs),ov:mod(y-J0,RP)}));y=h[3];});}}
+ function win(f,h,mid,on,mark){const q=-.17,[a,b,y0,y1]=h;f.box(a,b,y0,y0+.06,q,.05,CAP,CAP,'');quad(f.P(a,y0,0),f.P(a,y0,q),f.P(a,y1,q),f.P(a,y1,0),FR);quad(f.P(b,y0,q),f.P(b,y0,0),f.P(b,y1,0),f.P(b,y1,q),FR);f.flat(a,b,y1,q,0,FR,true);
+  const L=on?{n:'wl1',em:.85}:{n:'wn',em:.10};[[y0+.06,mid-.05],[mid+.05,y1]].forEach(v=>f.r(a,b,v[0],v[1],q,M(glassDay(),Object.assign({g:.5,max:9,win:1},L))));f.box(a,b,mid-.05,mid+.05,q,q+.07,FR,FR,'lr');[a,b-.07].forEach(x=>f.box(x,x+.07,y0+.06,y1,q,q+.07,FR,FR,'tu'));f.box(a,b,y1-.07,y1,q,q+.07,FR,FR,'lrt');
+  if(mark){const c=(a+b)/2,y=mid+(y1-mid)*.5;quad(f.P(c,y-.09,q+.02),f.P(c,y-.09,q+.02),f.P(c+.10,y+.08,q+.02),f.P(c-.10,y+.08,q+.02),M('white',{c:[.85,.12,.12]}));}}
+ // ---- front: end wall, glass wall with the running letters, tower ----
+ const g0=.75,g1=3.88,L=N.L,G=-.14;
+ wall(N,0,g0,.0,H,0,PA,g0,0);
+ const w1=[5.72,6.60,10.50,12.85],w2=[4.80,5.68,7.25,9.60];
+ N.r(g1,L,J0,J0+RP,0,M('kb_name',{max:9,em:.34}));wall(N,g1,L,J0+RP,H,0,PA,(L-g1)/4,g1,[w1,w2]);win(N,w1,11.42,false,1);win(N,w2,8.22,true,1);
+ const rows=[.96,2.89,3.95,6.35,7.40,9.65,10.70,12.90,13.95],cols=[g0,1.45,2.24,3.03,g1],on=[1,1,1,0,0,1,1,0];
+ N.box(g0,g1,0,.96,-.3,-.04,BRW,BRW,'lru');
+ for(let j=0;j<rows.length-1;j++){const y0=rows[j],y1=rows[j+1],l=on[j];
+  N.r(cols[0],cols[1],y0,y1,G,M('kb_led',{em:1.7,emD:.24,g:.10,max:9,uv:[0,(y0-.96)/12.99,1,(y1-.96)/12.99]}));
+  for(let i=1;i<4;i++)N.r(cols[i],cols[i+1],y0,y1,G,M(glassDay(),{n:l?'wl'+(i%4):'wn',em:l?1.1:.30,g:.62,max:9,c:[.80,.86,.92],win:1}));
+  N.box(g0,g1,y0-.035,y0+.035,G,G+.09,MUL,MUL,'lr');}
+ cols.forEach(x=>N.box(Math.max(g0,x-.035),Math.min(g1,x+.035),.96,13.95,G,G+.10,MUL,MUL,'tu'));
+ [[g0,1],[g1,0]].forEach(([x,l])=>{const a=l?-.5:0,b=l?0:-.5;quad(N.P(x,.0,b),N.P(x,.0,a),N.P(x,H,a),N.P(x,H,b),CAP);});
+ // slats over the glass
+ N.box(g0,g1,13.95,14.10,-.5,-.02,MUL,MUL,'lr');N.r(g0,g1,14.10,H-.05,-.5,M('white',{c:[.30,.29,.28]}));
+ for(let k=0;k<8;k++){const y=14.17+k*.162;N.box(g0,g1,y,y+.095,-.40,-.10,M('white',{c:[.70,.67,.63]}),M('white',{c:[.60,.57,.54]}),'lr');}
+ N.box(g0,g1,H-.08,H,-.5,-.04,CAP,CAP,'lr');quad(N.P(g1,13.95,-.5),N.P(g0,13.95,-.5),N.P(g0,H,-.5),N.P(g1,H,-.5),CAP);
+ // red letters, each one a solid stroke
+ {const Y0=14.40,h=.56,w=.125,d0=.05,d1=.17,RL=M('white',{c:[.88,.09,.10],em:1.7,emD:.08,max:9});
+  const stroke=(pts,closed)=>{const n=pts.length,q=w/2,V=pts.map((p,i)=>{const a=pts[closed?(i+n-1)%n:Math.max(0,i-1)],b=pts[closed?(i+1)%n:Math.min(n-1,i+1)],u=(x,y)=>{const l=Math.hypot(y[0]-x[0],y[1]-x[1])||1;return[(y[0]-x[0])/l,(y[1]-x[1])/l];};let t0=u(a,p),t1=u(p,b);if(!closed&&i===0)t0=t1;if(!closed&&i===n-1)t1=t0;const n0=[-t0[1],t0[0]],n1=[-t1[1],t1[0]],k=1+n0[0]*n1[0]+n0[1]*n1[1],o=[(n0[0]+n1[0])/k*q,(n0[1]+n1[1])/k*q];return{l:[p[0]+o[0],p[1]+o[1]],r:[p[0]-o[0],p[1]-o[1]]};});
+   const at=(v,d)=>N.P(v[0],v[1],d),m=closed?n:n-1;for(let i=0;i<m;i++){const a=V[i],b=V[(i+1)%n];quad(at(a.r,d1),at(b.r,d1),at(b.l,d1),at(a.l,d1),RL);quad(at(a.r,d0),at(b.r,d0),at(b.r,d1),at(a.r,d1),RL);quad(at(a.l,d1),at(b.l,d1),at(b.l,d0),at(a.l,d0),RL);}
+   if(!closed){const a=V[0],b=V[n-1];quad(at(a.r,d0),at(a.r,d1),at(a.l,d1),at(a.l,d0),RL);quad(at(b.r,d1),at(b.r,d0),at(b.l,d0),at(b.l,d1),RL);}};
+  const q=w/2,B=Y0+q,T=Y0+h-q,mY=(B+T)/2;let x=4.26;const X=W=>{const a=x+q,b=x+W-q;x+=W+.115;return[a,b];};
+  let[a,b]=X(.42);stroke([[a,Y0],[a,T],[b-.10,T],[b,T-.09],[b,mY+.03],[b-.10,mY-.06],[a+q,mY-.06]]);
+  [a,b]=X(.50);const c=.11;stroke([[a+c,B],[b-c,B],[b,B+c],[b,T-c],[b-c,T],[a+c,T],[a,T-c],[a,B+c]],1);
+  [a,b]=X(.38);stroke([[a,Y0+h],[a,B],[b+q,B]]);[a]=X(.125);stroke([[a,Y0],[a,Y0+h]]);
+  [a,b]=X(.46);stroke([[b,B+c+.02],[b,B+.08],[b-c,B],[a+c,B],[a,B+c],[a,T-c],[a+c,T],[b-c,T],[b,T-.08],[b,T-c-.02]]);
+  [a,b]=X(.38);stroke([[b+q,B],[a,B],[a,T],[b+q,T]]);stroke([[a+q,mY],[b+q*.6,mY]]);}
+ // brick foot of the tower: way in, red boxes on both corners, plate with a plain gold disc
+ {const a=4.95,b=6.55,D=-.70,F=.06;N.box(g1,L,3.78,J0,-.1,.10,CAP,CAP,'');N.box(g1,a,0,3.78,-.3,F,BRK,BRK,'tu');N.box(b,L,0,3.78,-.3,F,BRK,BRK,'tu');N.r(a,b,3.12,3.78,F,BRK);
+  quad(N.P(a,0,F),N.P(a,0,D),N.P(a,3.12,D),N.P(a,3.12,F),BRK);quad(N.P(b,0,D),N.P(b,0,F),N.P(b,3.12,F),N.P(b,3.12,D),BRK);
+  N.box(a-.10,b+.05,2.62,3.12,D,F+.05,CAP,CAP,'');N.flat(a,b,2.615,D,F,M('ceil',{rep:[1.6,1.6],em:1.0,emD:.35}),true);N.flat(a,b,.05,D,F+.2,M('floor',{rep:[1.5,1.5],em:.35}));
+  shop(N,a,b,.05,2.60,1.9,'stairs',{d:D,m:.8,w:1.7,frame:FR,transom:2.1});N.box(a+.10,a+.17,.3,2.2,D+.03,D+.09,M('white',{c:[1,.98,.92],em:1.4,emD:.6}),FR,'');
+  N.box(g1+.08,a-.10,2.64,3.10,F,F+.13,RED,RED,'');N.box(b+.05,L+.02,2.64,3.10,F,F+.13,RED,RED,'');
+  const c=[(a+b)/2,2.88],r=.13,GO=M('white',{c:[.80,.60,.20],em:.4});for(let i=0;i<8;i++){const u=t=>N.P(c[0]+r*Math.cos(t*Math.PI/4),c[1]+r*Math.sin(t*Math.PI/4),F+.075),o=N.P(c[0],c[1],F+.085);quad(o,u(i),u(i+1),o,GO);}
+  N.r(4.12,4.62,1.05,1.80,F+.02,M('post1',{em:.35,max:9}));N.r(6.80,7.24,1.05,1.75,F+.02,M('post0',{em:.35,max:9}));}
+ // ---- east side: dark panels, windows, hoods; it steps down behind the front ----
+ const Z=E.L,dp=(d0,d1,y0,y1)=>[Z-d1,Z-d0,y0,y1],wn=[dp(2.75,3.85,11.15,12.7),dp(2.75,3.85,7.9,9.45),dp(.97,2.10,4.55,6.1),dp(6.4,7.0,11.3,12.6),dp(6.4,7.0,7.9,9.2)];
+ wall(E,Z-2.6,Z,0,H,0,SI,.867,Z,wn);wall(E,0,Z-2.6,0,HR,0,SI,.95,0,wn);wn.forEach((h,i)=>win(E,h,h[2]+(h[3]-h[2])*.36,i===2||i===3));wall(E,0,2.9,HR,17,0,SI,.95,0);
+ [13.05,9.85,6.6].forEach(y=>[2.1,3.75].forEach(d=>E.box(Z-d-.11,Z-d+.11,y-.13,y+.13,0,.20,CAP,CAP,'')));
+ wall(W,0,2.6,0,H,0,SI,.867,0);wall(W,2.6,W.L,0,HR,0,SI,.95,0);S.r(0,S.L,0,HR,0,CONC);
+ // ---- roof ----
+ N.box(0,g0,HR-.1,H,-2.6,0,CAP,PA,'flu'+'B');N.box(g1,L,HR-.1,H,-2.6,0,CAP,PA,'fru'+'B');
+ lid(K,HR-.02,ROOF);{const f=new Fac(57.3,23.0,54.9,23.0),k=new Fac(54.9,25.9,57.3,25.9),q=new Fac(54.9,23.0,54.9,25.9);f.r(0,2.4,HR,17,0,CONC);k.r(0,2.4,HR,17,0,CONC);q.r(0,2.9,HR,17,0,CONC);lid([[57.3,23.0],[54.9,23.0],[54.9,25.9],[57.3,25.9]],17,ROOF);}
+ E.box(2.9,Z-2.6,HR,HR+.35,-.2,.03,CAP,SI,'u'+'B');beam([53.2,HR,20.6],[53.2,17.4,20.6],.03,STEEL);[56.2,56.7].forEach(a=>beam([a,HR,22.9],[a,18,22.9],.03,STEEL));for(let y=14.4;y<18;y+=.45)beam([56.2,y,22.9],[56.7,y,22.9],.02,STEEL);}
+const info=susukino();green();cocono();lamps();green3();green1();street();koban();
 
 /* ---------- no two faces in one plane ----------
    where two different surfaces lie in the same plane and overlap they show through each other in black teeth:
@@ -618,7 +676,7 @@ console.log('vertices',nv,'triangles',IDX.length/3,'raw',raw.length,'gz',gz.leng
 const G={a0:-126,a1:130,b0:4,b1:78,step:.5},gw=(G.a1-G.a0)/G.step,gh=(G.b1-G.b0)/G.step,gb=Buffer.alloc(gw*gh*4);
 const D2=DIR.filter((_,i)=>i%2==0);
 const OUTL=[[[28.6,18],[17.6,18],[12.64,24.28],[12.8,47.6],[28.6,47.6]],[[48.9,17.75],[28.6,17.75],[28.6,44.2],[48.9,44.2]],[[-14.6,20],[-14.95,64.6],[-119.3,64.6],[-119.4,18.9],[-50,18.9],[-50,23.2],[-27.8,23.2],[-27.8,20]],
- [[107.5,17.5],[61,17.5],[61,52.6],[114.4,52.6],[114.4,25.4]],[[40.3,44.2],[28.7,44.2],[28.7,47.7],[13.3,47.7],[13.3,67.4],[40.3,67.1]]];
+ [[107.5,17.5],[61,17.5],[61,52.6],[114.4,52.6],[114.4,25.4]],[[40.3,44.2],[28.7,44.2],[28.7,47.7],[13.3,47.7],[13.3,67.4],[40.3,67.1]],[[57.3,17.6],[49.9,17.6],[49.9,25.9],[57.3,25.9]]];
 const inside=(a,b)=>OUTL.some(P=>{let c=false;for(let i=0,j=P.length-1;i<P.length;j=i++){const p=P[i],q=P[j];if((p[1]>b)!==(q[1]>b)&&a<(q[0]-p[0])*(b-p[1])/(q[1]-p[1])+p[0])c=!c;}return c;});
 for(let j=0;j<gh;j++)for(let i=0;i<gw;i++){const a=G.a0+(i+.5)*G.step,b=G.b0+(j+.5)*G.step;let sky=0;const n=[0,0,0];
  for(const d of D2){const h=cast(a,.05,b,d[0],d[2],d[1],300);if(h<0){sky++;continue;}const q=Q[h>>1];if(q.n[0]*d[0]+q.n[1]*d[2]+q.n[2]*d[1]>0)continue;for(let c=0;c<3;c++)n[c]+=q.rN[c];}

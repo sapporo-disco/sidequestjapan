@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""One picture sheet for the five buildings at the Susukino crossing.
+"""One picture sheet for the five buildings and the police box at the Susukino crossing.
 Everything is drawn here from scratch (no photo pixels; shop names are set in
 plain lettering, not the brands' own marks).
   python3 tools/susukino/atlas.py  ->  dist/underground/susukino/face.webp, tools/susukino/atlas.json"""
@@ -541,8 +541,32 @@ def sta(im,w,h,no):
 def _(im,d,w,h): sta(im,w,h,'')
 @tile('st_sta2',104,40,(246,247,246))
 def _(im,d,w,h): sta(im,w,h,'2')
+# ---- Susukino police box, between Dai-2 and Dai-3 -----------------------------
+KP=(178,179,185)
+@tile('kb_pan',72,128,KP)                         # pale metal panel, .875 x 1.66 m, one joint each way
+def _(im,d,w,h): im=noise(im,2.0,1.2,71); d=ImageDraw.Draw(im); d.line((0,0,w,0),fill=(122,122,127)); d.line((0,0,0,h),fill=(122,122,127)); d.line((1,1,w,1),fill=(194,195,200)); return im
+@tile('kb_side',72,128,(84,79,76))                # the darker panel of the east side, pale joints
+def _(im,d,w,h): im=noise(im,2.4,1.2,72); d=ImageDraw.Draw(im); d.line((0,0,w,0),fill=(140,132,120)); d.line((0,0,0,h),fill=(140,132,120)); return im
+@tile('kb_brick',96,72,(206,206,206))             # long thin bricks, 1.2 x .9 m, tinted where used
+def _(im,d,w,h):
+    r=random.Random(51); k=9
+    for j in range(h//k):
+        for i in range(-1,5): x=i*24+(j%2)*12; d.rectangle((x,j*k,x+22,j*k+k-2),fill=sc((222,222,222),r.uniform(.84,1.08)))
+        d.line((0,j*k+k-1,w,j*k+k-1),fill=(150,150,150)); d.line((0,j*k,w,j*k),fill=(240,240,240))
+@tile('kb_name',224,106,KP)                       # panel row that carries the metal letters
+def _(im,d,w,h):
+    im=noise(im,2.0,1.2,73); d=ImageDraw.Draw(im)
+    for i in range(4): d.line((i*w//4,0,i*w//4,h),fill=(122,122,127))
+    d.line((0,0,w,0),fill=(122,122,127)); sh=Image.new('RGB',(w,h),(0,0,0)); m=Image.new('RGB',(w,h),(0,0,0))
+    def words(t,col,ox,oy):
+        put(t,'すすきの',(28+ox,16+oy,92+ox,30+oy),col,'b')
+        for i,c in enumerate('薄野交番'): put(t,c,(24+i*49+ox,36+oy,57+i*49+ox,68+oy),col,'b')
+        for i,c in enumerate('POLICE'): put(t,c,(26+i*32+ox,76+oy,38+i*32+ox,89+oy),col,'b')
+    words(im,(206,207,211),-1,-1); words(im,(128,128,134),2,2); words(im,(58,58,64),0,0); return im
+@tile('kb_led',30,540,(20,28,40))                 # white letters running down the first row of panes
+def _(im,d,w,h): vput(im,'飲酒運転は絶対にやめましょう',(4,8,w-4,h-6),(236,246,255),'m')
 # large boards read from far away: a little smaller on the sheet
-for n,k in (('c_usen',.72),('c_usenv',.76),('kirinw',.62),('ichiban',.82),('g_maru',.80),('stad',.86),('c_liste',.80),('c_listn',.84),('kirin',.74),('su_v',.84),('g_v',.84),('t_can',.80),('t_hath',.88),('t_prom',.84),('t_beer',.93),('n_kai',.90),('c_stream',.80),('c_canopy',.90),('t_v3',.88),('n_teal',.88),('n_dark',.88),('atrium',.9),('g_city',.86),('g_sapp',.92)):
+for n,k in (('c_usen',.69),('c_usenv',.72),('kirinw',.62),('ichiban',.82),('g_maru',.77),('stad',.83),('c_liste',.78),('c_listn',.82),('kirin',.74),('su_v',.84),('g_v',.84),('t_can',.80),('t_hath',.88),('t_prom',.84),('t_beer',.90),('n_kai',.90),('c_stream',.78),('c_canopy',.90),('t_v3',.88),('n_teal',.88),('n_dark',.88),('atrium',.87),('g_city',.86),('g_sapp',.92)):
     T[n]=T[n].resize((round(T[n].width*k),round(T[n].height*k)),Image.LANCZOS)
 
 # ---- pack -------------------------------------------------------------------
@@ -569,7 +593,7 @@ def pack(items):
         new.append((x,y+h,w)); new.sort(); sky=new; at[n]=(x,y)
     return max(q[1] for q in sky),at
 best=None; R=random.Random(1)
-for k in range(900):                            # try several orders, keep the flattest
+for k in range(4000):                           # try several orders, keep the flattest
     WASTE=R.choice([0,.5,1,2]); f=R.choice([lambda i:-i.height,lambda i:-i.height*i.width,lambda i:-max(i.height,i.width)]); z=R.uniform(0,.25)
     q=pack(sorted(T.items(),key=lambda kv:(f(kv[1])*(1+R.uniform(-z,z)),-kv[1].width)))
     if q and (best is None or q[0]<best[0]): best=q
@@ -577,7 +601,7 @@ if best[0]>S: raise SystemExit('sheet is full: %d rows'%best[0])
 A=Image.new('RGB',(S,S),(128,128,128)); J={}; items=T.items()
 for n,im in items:
     w,h=im.size; x,y=best[1][n]; E=np.pad(np.asarray(im),((PAD,PAD),(PAD,PAD),(0,0)),'edge')
-    if n in ('stone','bronze','louvre','brick','beige','conc','roof','tilep','floor','curt','curtn','soffit','tan','granite','ribv','gtile','grail','pan','strip','stripn'): E=np.pad(np.asarray(im),((PAD,PAD),(PAD,PAD),(0,0)),'wrap')
+    if n in ('stone','bronze','louvre','brick','beige','conc','roof','tilep','floor','curt','curtn','soffit','tan','granite','ribv','gtile','grail','pan','strip','stripn','kb_pan','kb_side','kb_brick'): E=np.pad(np.asarray(im),((PAD,PAD),(PAD,PAD),(0,0)),'wrap')
     A.paste(Image.fromarray(E),(x,y)); a=(np.asarray(im)/255.0)**2.2
     J[n]=dict(x=x+PAD,y=y+PAD,w=w,h=h,m=[round(float(v),4) for v in a.mean((0,1))])
 print('used rows',best[0],'tiles',len(J))

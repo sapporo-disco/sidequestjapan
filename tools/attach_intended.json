@@ -110,12 +110,6 @@
    "reason": "光の球は建物より大きく描く（Claude判定23:56）"
   },
   {
-   "key": "OVERHANG | 薄野交番 | ? < koban < landmarks | 170,400",
-   "building": "交番",
-   "part": "赤灯のグロー球",
-   "reason": "光の球は建物より大きく描く（Claude判定23:56）"
-  },
-  {
    "key": "OVERHANG | 豊平館 | ? < nakajimaPark < landmarks | 30,1410",
    "building": "豊平館",
    "part": "円錐屋根（hip）",
