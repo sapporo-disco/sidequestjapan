@@ -564,7 +564,12 @@ def _(im,d,w,h):
         for i,c in enumerate('POLICE'): put(t,c,(26+i*32+ox,76+oy,38+i*32+ox,89+oy),col,'b')
     words(im,(206,207,211),-1,-1); words(im,(128,128,134),2,2); words(im,(58,58,64),0,0); return im
 @tile('kb_led',30,540,(20,28,40))                 # white letters running down the first row of panes
-def _(im,d,w,h): vput(im,'飲酒運転は絶対にやめましょう',(4,8,w-4,h-6),(236,246,255),'m')
+def _(im,d,w,h):                                  # each letter sits inside one pane: heights of the cross bars as in build.js koban()
+    B=[13.95,12.90,10.70,9.65,7.40,6.35,3.95,2.89,.96]; Y=lambda v:(13.95-v)/12.99*h
+    for i,t in enumerate(['飲','酒運','転','は絶対','に','やめま','し','ょう']):
+        y0,y1=Y(B[i])+2,Y(B[i+1])-2; st=(y1-y0)/len(t)
+        for j,c in enumerate(t):
+            m=y0+st*(j+.5); r=8.5 if c=='ょ' else 12.5; x=w/2+(3 if c=='ょ' else 0); put(im,c,(x-r,m-r,x+r,m+r),(236,246,255),'m')
 # large boards read from far away: a little smaller on the sheet
 for n,k in (('c_usen',.69),('c_usenv',.72),('kirinw',.62),('ichiban',.82),('g_maru',.77),('stad',.83),('c_liste',.78),('c_listn',.82),('kirin',.74),('su_v',.84),('g_v',.84),('t_can',.80),('t_hath',.88),('t_prom',.84),('t_beer',.90),('n_kai',.90),('c_stream',.78),('c_canopy',.90),('t_v3',.88),('n_teal',.88),('n_dark',.88),('atrium',.87),('g_city',.86),('g_sapp',.92)):
     T[n]=T[n].resize((round(T[n].width*k),round(T[n].height*k)),Image.LANCZOS)
