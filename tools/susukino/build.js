@@ -8,7 +8,9 @@
 'use strict';
 const fs=require('fs'),path=require('path'),zlib=require('zlib');
 const OUT=path.join(__dirname,'../../dist/underground/susukino');
-const AT=JSON.parse(fs.readFileSync(path.join(__dirname,'atlas.json')));
+// two sheets, two files: face (first) and face2 (the north side in build2.js, the police box and Dai-1); the light is worked out over all of them together
+const SHEET=['atlas.json','atlas2.json'].map(f=>JSON.parse(fs.readFileSync(path.join(__dirname,f)))),SET2=new Set(['ke','ck','ne','kb','g1']);
+const setOf=p=>SET2.has(p)?1:0,TI=(part,t)=>SHEET[setOf(part)].t[t];
 const RAYS=+(process.env.RAYS||96);
 let seed=7;const rnd=()=>{seed=(seed*1103515245+12345)&0x7fffffff;return seed/0x7fffffff;};
 const pick=a=>a[Math.floor(rnd()*a.length)];
@@ -83,7 +85,7 @@ const lit=(p,dim)=>{const x=rnd();return x<p?{n:'wl'+Math.floor(rnd()*4),em:.92}
 
 /* shop glass at the foot of a wall: a real recess with a lit back wall,
    floor and ceiling, frames in front, and a thin reflecting pane */
-const GLASS=[],SHELF={inconv:'shelfc',indrug:'shelfc',indaiso:'shelfc',infood:'shelff'};
+const GLASS=[];GLASS.push=function(g){g.part=PART;return Array.prototype.push.call(this,g);};const SHELF={inconv:'shelfc',indrug:'shelfc',indaiso:'shelfc',infood:'shelff'};
 function shop(f,s0,s1,y0,y1,dep,t,o){o=o||{};const em=o.em||1.0,d=o.d||0,W=s1-s0,H=y1-y0,back=d-dep;
  const wPer=o.w||H*2.4,n=Math.max(1,Math.round(W/wPer));
  for(let i=0;i<n;i++)f.r(s0+W*i/n,s0+W*(i+1)/n,y0,y1,back,M(t,{em,emD:.50,max:9,uv:i%2?[1,0,0,1]:[0,0,1,1]}));
@@ -522,7 +524,7 @@ function street(){PART='st';
    sizes read off three Street View pictures of 2025-08 against the signs of Dai-2; lot from the survey */
 function koban(){PART='kb';
  const K=[[57.3,17.6],[49.9,17.6],[49.9,25.9],[57.3,25.9]],[N,W,S,E]=sides(K),H=15.5,HR=14.0,RP=1.65,J0=3.85;
- const PA=M('kb_pan'),SI=M('kb_side'),FR=M('white',{c:[.60,.57,.50]}),MUL=M('white',{c:[.80,.80,.78]}),CAP=M('white',{c:[.74,.74,.74]}),RED=M('white',{c:[.90,.08,.07],em:2.1,emD:.22}),BRK=M('kb_brick',{rep:[1.2,.9],c:[.66,.35,.24]}),BRW=M('kb_brick',{rep:[1.2,.9],c:[.93,.93,.92]});
+ const PA=M('kb_pan'),SI=M('kb_side'),FR=M('white',{c:[.60,.57,.50]}),MUL=M('white',{c:[.80,.80,.78]}),CAP=M('white',{c:[.74,.74,.74]}),RED=M('white',{c:[.95,.05,.13],em:1.1,emD:.22,glow:[.30,.02,.04]}),BRK=M('kb_brick',{rep:[1.2,.9],c:[.58,.34,.24]}),BRW=M('kb_brick',{rep:[1.2,.9],c:[.93,.93,.92]});
  const mod=(a,r)=>{const v=((a%r)+r)%r;return v<1e-6||r-v<1e-6?0:v;};
  // panel wall with holes; joints keep one grid over the whole wall
  function wall(f,s0,s1,y0,y1,d,m,rs,off,holes){holes=holes||[];const sc=[s0,s1],yc=[y0,y1];holes.forEach(h=>{[h[0],h[1]].forEach(v=>v>s0&&v<s1&&sc.push(v));});sc.sort((a,b)=>a-b);
@@ -535,15 +537,15 @@ function koban(){PART='kb';
  const g0=.75,g1=3.88,L=N.L,G=-.14;
  wall(N,0,g0,.0,H,0,PA,g0,0);
  const w1=[5.72,6.60,10.50,12.85],w2=[4.80,5.68,7.25,9.60];
- N.r(g1,L,J0,J0+RP,0,M('kb_name',{max:9,em:.34}));wall(N,g1,L,J0+RP,H,0,PA,(L-g1)/4,g1,[w1,w2]);win(N,w1,11.42,false,1);win(N,w2,8.22,true,1);
- const rows=[.96,2.89,3.95,6.35,7.40,9.65,10.70,12.90,13.95],cols=[g0,1.45,2.24,3.03,g1],on=[1,1,1,0,0,1,1,0];
+ N.r(g1,L,J0,J0+RP,0,M('kb_name',{n:'kb_namen',max:9,em:1.15}));wall(N,g1,L,J0+RP,H,0,PA,(L-g1)/4,g1,[w1,w2]);win(N,w1,11.42,false,1);win(N,w2,8.22,false,1);
+ const rows=[.96,2.89,3.95,6.35,7.40,9.65,10.70,12.90,13.95],cols=[g0,1.45,2.24,3.03,g1],on=[1,0,1,0,1,0,0,0]; // three rows of frosted panes are lit, the top is dark (photo 2026-12-31, 22:20)
  N.box(g0,g1,0,.96,-.3,-.04,BRW,BRW,'lru');
  for(let j=0;j<rows.length-1;j++){const y0=rows[j],y1=rows[j+1],l=on[j];
   N.r(cols[0],cols[1],y0,y1,G,M('kb_led',{em:1.7,emD:.24,g:.10,max:9,uv:[0,(y0-.96)/12.99,1,(y1-.96)/12.99]}));
-  for(let i=1;i<4;i++)N.r(cols[i],cols[i+1],y0,y1,G,M(glassDay(),{n:l?'wl'+(i%4):'wn',em:l?1.1:.30,g:.62,max:9,c:[.80,.86,.92],win:1}));
+  for(let i=1;i<4;i++)N.r(cols[i],cols[i+1],y0,y1,G,M(glassDay(),{n:l?'kb_fr':'wn',em:l?.80:.30,g:l?.35:.62,max:9,c:[.80,.86,.92],win:1}));
   N.box(g0,g1,y0-.035,y0+.035,G,G+.09,MUL,MUL,'lr');}
  cols.forEach(x=>N.box(Math.max(g0,x-.035),Math.min(g1,x+.035),.96,13.95,G,G+.10,MUL,MUL,'tu'));
- [[g0,1],[g1,0]].forEach(([x,l])=>{const a=l?-.5:0,b=l?0:-.5;quad(N.P(x,.0,b),N.P(x,.0,a),N.P(x,H,a),N.P(x,H,b),CAP);});
+ [[g0,1],[g1,0]].forEach(([x,l])=>{const a=l?-.5:0,b=l?0:-.5;quad(N.P(x,.0,b),N.P(x,.0,a),N.P(x,H,a),N.P(x,H,b),CAP);if(!l)quad(N.P(x-.004,.96,G),N.P(x-.004,.96,.01),N.P(x-.004,13.95,.01),N.P(x-.004,13.95,G),M('white',{c:[.90,.95,1],em:1.15}));}); // the edge of the pillar glows with the letters
  // slats over the glass
  N.box(g0,g1,13.95,14.10,-.5,-.02,MUL,MUL,'lr');N.r(g0,g1,14.10,H-.05,-.5,M('white',{c:[.30,.29,.28]}));
  for(let k=0;k<8;k++){const y=14.17+k*.162;N.box(g0,g1,y,y+.095,-.40,-.10,M('white',{c:[.70,.67,.63]}),M('white',{c:[.60,.57,.54]}),'lr');}
@@ -563,10 +565,10 @@ function koban(){PART='kb';
  {const a=4.95,b=6.55,D=-.70,F=.06;N.box(g1,L,3.78,J0,-.1,.10,CAP,CAP,'');N.box(g1,a,0,3.78,-.3,F,BRK,BRK,'tu');N.box(b,L,0,3.78,-.3,F,BRK,BRK,'tu');N.r(a,b,3.12,3.78,F,BRK);
   quad(N.P(a,0,F),N.P(a,0,D),N.P(a,3.12,D),N.P(a,3.12,F),BRK);quad(N.P(b,0,D),N.P(b,0,F),N.P(b,3.12,F),N.P(b,3.12,D),BRK);
   N.box(a-.10,b+.05,2.62,3.12,D,F+.05,CAP,CAP,'');N.flat(a,b,2.615,D,F,M('ceil',{rep:[1.6,1.6],em:1.0,emD:.35}),true);N.flat(a,b,.05,D,F+.2,M('floor',{rep:[1.5,1.5],em:.35}));
-  shop(N,a,b,.05,2.60,1.9,'stairs',{d:D,m:.8,w:1.7,frame:FR,transom:2.1});N.box(a+.10,a+.17,.3,2.2,D+.03,D+.09,M('white',{c:[1,.98,.92],em:1.4,emD:.6}),FR,'');
+  shop(N,a,b,.05,2.60,1.9,'kb_in',{d:D,m:.8,w:1.7,frame:FR,em:1.25});N.sign(a+.02,b-.02,2.36,2.60,D+.02,D+.06,'kb_lint',.75,{side:CAP});N.box(a+.10,a+.17,.3,2.2,D+.03,D+.09,M('white',{c:[1,.98,.92],em:1.4,emD:.6}),FR,'');
   N.box(g1+.08,a-.10,2.64,3.10,F,F+.13,RED,RED,'');N.box(b+.05,L+.02,2.64,3.10,F,F+.13,RED,RED,'');
   const c=[(a+b)/2,2.88],r=.13,GO=M('white',{c:[.80,.60,.20],em:.4});for(let i=0;i<8;i++){const u=t=>N.P(c[0]+r*Math.cos(t*Math.PI/4),c[1]+r*Math.sin(t*Math.PI/4),F+.075),o=N.P(c[0],c[1],F+.085);quad(o,u(i),u(i+1),o,GO);}
-  N.r(4.12,4.62,1.05,1.80,F+.02,M('post1',{em:.35,max:9}));N.r(6.80,7.24,1.05,1.75,F+.02,M('post0',{em:.35,max:9}));}
+  }
  // ---- east side: dark panels, windows, hoods; it steps down behind the front ----
  const Z=E.L,dp=(d0,d1,y0,y1)=>[Z-d1,Z-d0,y0,y1],wn=[dp(2.75,3.85,11.15,12.7),dp(2.75,3.85,7.9,9.45),dp(.97,2.10,4.55,6.1),dp(6.4,7.0,11.3,12.6),dp(6.4,7.0,7.9,9.2)];
  wall(E,Z-2.6,Z,0,H,0,SI,.867,Z,wn);wall(E,0,Z-2.6,0,HR,0,SI,.95,0,wn);wn.forEach((h,i)=>win(E,h,h[2]+(h[3]-h[2])*.36,i===2||i===3));wall(E,0,2.9,HR,17,0,SI,.95,0);
@@ -577,6 +579,7 @@ function koban(){PART='kb';
  lid(K,HR-.02,ROOF);{const f=new Fac(57.3,23.0,54.9,23.0),k=new Fac(54.9,25.9,57.3,25.9),q=new Fac(54.9,23.0,54.9,25.9);f.r(0,2.4,HR,17,0,CONC);k.r(0,2.4,HR,17,0,CONC);q.r(0,2.9,HR,17,0,CONC);lid([[57.3,23.0],[54.9,23.0],[54.9,25.9],[57.3,25.9]],17,ROOF);}
  E.box(2.9,Z-2.6,HR,HR+.35,-.2,.03,CAP,SI,'u'+'B');beam([53.2,HR,20.6],[53.2,17.4,20.6],.03,STEEL);[56.2,56.7].forEach(a=>beam([a,HR,22.9],[a,18,22.9],.03,STEEL));for(let y=14.4;y<18;y+=.45)beam([56.2,y,22.9],[56.7,y,22.9],.02,STEEL);}
 const info=susukino();green();cocono();lamps();green3();green1();street();koban();
+const LOTS=require('./build2.js')({part:p=>{PART=p;},M,Fac,quad,sides,off,lid,ring,beam,shop,lit,glassDay,rnd,GLASS,WHITE,RIM,DARK,BLK,GREY,STEEL,ROOF,CONC});
 
 /* ---------- no two faces in one plane ----------
    where two different surfaces lie in the same plane and overlap they show through each other in black teeth:
@@ -612,7 +615,8 @@ function cast(ox,oy,oz,dx,dy,dz,max){const ix=1/dx,iy=1/dy,iz=1/dz;let best=max,
  hitT=best;return hit;}
 /* ---------- light ---------- */
 const lin=v=>Math.pow(Math.max(0,v),2.2);
-Q.forEach(q=>{const m=q.m,a=AT.t[m.t].m,b=AT.t[m.n||m.t].m;q.alb=a.map((v,i)=>Math.min(.85,v*lin(m.c[i])));q.albN=b.map((v,i)=>Math.min(.85,v*lin(m.c[i])));q.emN=b.map((v,i)=>v*lin(m.c[i])*lin(m.em)*(m.win?.8:1.35));if(m.glow)q.emN=m.glow;q.emDy=a.map((v,i)=>v*lin(m.c[i])*lin(m.emD));q.rD=[0,0,0];q.rN=[0,0,0];});
+{const no=new Set();Q.forEach(q=>[q.m.t,q.m.n].forEach(t=>t&&!TI(q.part,t)&&no.add(q.part+':'+t)));if(no.size){console.log('no such picture:',[...no].join(' '));process.exit(1);}}
+Q.forEach(q=>{const m=q.m,a=TI(q.part,m.t).m,b=TI(q.part,m.n||m.t).m;q.alb=a.map((v,i)=>Math.min(.85,v*lin(m.c[i])));q.albN=b.map((v,i)=>Math.min(.85,v*lin(m.c[i])));q.emN=b.map((v,i)=>v*lin(m.c[i])*lin(m.em)*(m.win?.8:1.35));if(m.glow)q.emN=m.glow;q.emDy=a.map((v,i)=>v*lin(m.c[i])*lin(m.emD));q.rD=[0,0,0];q.rN=[0,0,0];});
 const SUN=(()=>{const v=[-.42,.62,.66],l=len(v);return v.map(x=>x/l);})(); // early afternoon, from the south-south-west
 const DIR=[];for(let i=0;i<RAYS;i++){const u=(i+.5)/RAYS,v=(i*.6180339887)%1,r=Math.sqrt(u),p=2*Math.PI*v;DIR.push([r*Math.cos(p),r*Math.sin(p),Math.sqrt(1-u)]);}
 // the open ground and the town across the street, for rays that leave the three buildings
@@ -636,11 +640,12 @@ for(let r=0;r<2;r++){const nr=[];for(const q of Q){const c=q.p[0].map((_,k)=>(q.
 console.log('bounce',((Date.now()-t0)/1000).toFixed(1)+'s','quads',Q.length);
 
 /* ---------- vertices ---------- */
-const S=AT.size,vm=new Map(),VP=[],VU=[],VN=[],CD=[],CN=[],IDX=[],PARTS={},cache=new Map();
+const cache=new Map();
 const EXD=1.62,EXN=2.6,enc=v=>Math.max(0,Math.min(255,Math.round(Math.pow(Math.max(0,v),1/2.2)*127.5)));
-let lastPart=null;
-Q.forEach((q,qi)=>{const m=q.m,T=AT.t[m.t],T2=AT.t[m.n||m.t],cc=[0,1,2].map(k=>(q.p[0][k]+q.p[1][k]+q.p[2][k]+q.p[3][k])/4),[u0,v0,u1,v1]=q.uv;
- if(q.part!==lastPart){lastPart=q.part;PARTS[q.part]=[IDX.length,0];}
+fs.mkdirSync(OUT,{recursive:true});
+['face','face2'].forEach((NAME,SI)=>{const AT=SHEET[SI],S=AT.size,vm=new Map(),VP=[],VU=[],CD=[],CN=[],IDX=[],PARTS={};let lastPart=null;
+Q.forEach((q,qi)=>{if(setOf(q.part)!==SI)return;const m=q.m,T=AT.t[m.t],T2=AT.t[m.n||m.t],cc=[0,1,2].map(k=>(q.p[0][k]+q.p[1][k]+q.p[2][k]+q.p[3][k])/4),[u0,v0,u1,v1]=q.uv;
+ if(q.part!==lastPart){lastPart=q.part;if(PARTS[q.part])throw new Error('part '+q.part+' is built in two places');PARTS[q.part]=[IDX.length,0];}
  const uvs=[[u0,v0],[u1,v0],[u1,v1],[u0,v1]],id=[];
  const cr=m.n&&m.uv&&T2!==T?null:0; // cropped picture whose night twin is whole
  q.p.forEach((p,k)=>{let g;
@@ -658,8 +663,8 @@ Q.forEach((q,qi)=>{const m=q.m,T=AT.t[m.t],T2=AT.t[m.n||m.t],cc=[0,1,2].map(k=>(
  if(same(2,3))IDX.push(id[0],id[1],id[2]);else if(Math.abs(L(0)-L(2))<=Math.abs(L(1)-L(3)))IDX.push(id[0],id[1],id[2],id[0],id[2],id[3]);else IDX.push(id[0],id[1],id[3],id[1],id[2],id[3]);
  PARTS[q.part][1]=IDX.length-PARTS[q.part][0];});
 const nv=VP.length/3;
-const gl=[];GLASS.forEach(g=>{for(let k=0;k<4;k++)gl.push(...g[k]);const az=Math.atan2(g[4][0],g[4][1]);gl.push(az);});
-const head=Buffer.from(JSON.stringify({v:1,nv,ni:IDX.length,parts:PARTS,glass:gl.map(v=>+v.toFixed(3)),board:{p:info.board.P(4.31,0,.60).map(v=>+v.toFixed(3)),ry:+(Math.atan2(info.board.n[0],info.board.n[1])).toFixed(4),w:8.0}}));
+const gl=[];GLASS.forEach(g=>{if(setOf(g.part)!==SI)return;for(let k=0;k<4;k++)gl.push(...g[k]);const az=Math.atan2(g[4][0],g[4][1]);gl.push(az);});
+const head=Buffer.from(JSON.stringify({v:1,nv,ni:IDX.length,parts:PARTS,glass:gl.map(v=>+v.toFixed(3)),board:SI?undefined:{p:info.board.P(4.31,0,.60).map(v=>+v.toFixed(3)),ry:+(Math.atan2(info.board.n[0],info.board.n[1])).toFixed(4),w:8.0}}));
 const pad=Buffer.alloc((4-(head.length+4)%4)%4,32),hl=Buffer.alloc(4);hl.writeUInt32LE(head.length+pad.length);
 // planes of bytes pack far better than mixed records
 const i16=new Int16Array(nv*3);for(let c=0;c<3;c++){let pr=0;for(let i=0;i<nv;i++){const v=VP[i*3+c];i16[c*nv+i]=v-pr;pr=v;}}
@@ -669,23 +674,23 @@ const di=new Int32Array(IDX.length);let pr=0;IDX.forEach((v,i)=>{di[i]=v-pr;pr=v
 const bv=[];di.forEach(v=>{let z=v>=0?v*2:-v*2-1;while(z>127){bv.push(z&127|128);z=Math.floor(z/128);}bv.push(z);});
 const split=(b,w)=>{const o=Buffer.alloc(b.length),n=b.length/w;for(let i=0;i<n;i++)for(let k=0;k<w;k++)o[k*n+i]=b[i*w+k];return o;};
 const raw=Buffer.concat([hl,head,pad,split(Buffer.from(i16.buffer),2),split(Buffer.from(u16.buffer),2),Buffer.from(c8.buffer),Buffer.from(bv)]);
-fs.mkdirSync(OUT,{recursive:true});const gz=zlib.gzipSync(raw,{level:9});fs.writeFileSync(path.join(OUT,'face.bin.gz'),gz);
-console.log('vertices',nv,'triangles',IDX.length/3,'raw',raw.length,'gz',gz.length,JSON.stringify(Object.fromEntries(Object.entries(PARTS).map(([k,v])=>[k,v[1]/3]))),((Date.now()-t0)/1000).toFixed(1)+'s');
+const gz=zlib.gzipSync(raw,{level:9});fs.writeFileSync(path.join(OUT,NAME+'.bin.gz'),gz);
+console.log(NAME,'vertices',nv,'triangles',IDX.length/3,'raw',raw.length,'gz',gz.length,JSON.stringify(Object.fromEntries(Object.entries(PARTS).map(([k,v])=>[k,v[1]/3]))),((Date.now()-t0)/1000).toFixed(1)+'s');});
 
 /* ---------- light and shade on the pavement round them ---------- */
-const G={a0:-126,a1:130,b0:4,b1:78,step:.5},gw=(G.a1-G.a0)/G.step,gh=(G.b1-G.b0)/G.step,gb=Buffer.alloc(gw*gh*4);
 const D2=DIR.filter((_,i)=>i%2==0);
 const OUTL=[[[28.6,18],[17.6,18],[12.64,24.28],[12.8,47.6],[28.6,47.6]],[[48.9,17.75],[28.6,17.75],[28.6,44.2],[48.9,44.2]],[[-14.6,20],[-14.95,64.6],[-119.3,64.6],[-119.4,18.9],[-50,18.9],[-50,23.2],[-27.8,23.2],[-27.8,20]],
- [[107.5,17.5],[61,17.5],[61,52.6],[114.4,52.6],[114.4,25.4]],[[40.3,44.2],[28.7,44.2],[28.7,47.7],[13.3,47.7],[13.3,67.4],[40.3,67.1]],[[57.3,17.6],[49.9,17.6],[49.9,25.9],[57.3,25.9]]];
+ [[107.5,17.5],[61,17.5],[61,52.6],[114.4,52.6],[114.4,25.4]],[[40.3,44.2],[28.7,44.2],[28.7,47.7],[13.3,47.7],[13.3,67.4],[40.3,67.1]],[[57.3,17.6],[49.9,17.6],[49.9,25.9],[57.3,25.9]]].concat(LOTS);
 const inside=(a,b)=>OUTL.some(P=>{let c=false;for(let i=0,j=P.length-1;i<P.length;j=i++){const p=P[i],q=P[j];if((p[1]>b)!==(q[1]>b)&&a<(q[0]-p[0])*(b-p[1])/(q[1]-p[1])+p[0])c=!c;}return c;});
+[['face',4,78],['face2',-92,-18]].forEach(([NAME,b0,b1])=>{const G={a0:-126,a1:130,b0,b1,step:.5},gw=(G.a1-G.a0)/G.step,gh=(G.b1-G.b0)/G.step,gb=Buffer.alloc(gw*gh*4);
 for(let j=0;j<gh;j++)for(let i=0;i<gw;i++){const a=G.a0+(i+.5)*G.step,b=G.b0+(j+.5)*G.step;let sky=0;const n=[0,0,0];
  for(const d of D2){const h=cast(a,.05,b,d[0],d[2],d[1],300);if(h<0){sky++;continue;}const q=Q[h>>1];if(q.n[0]*d[0]+q.n[1]*d[2]+q.n[2]*d[1]>0)continue;for(let c=0;c<3;c++)n[c]+=q.rN[c];}
  const o=(j*gw+i)*4;if(inside(a,b)){gb[o]=gb[o+1]=gb[o+2]=0;gb[o+3]=255;continue;}for(let c=0;c<3;c++)gb[o+c]=Math.min(255,Math.round(Math.pow(n[c]/D2.length*.45*EXN,1/2.2)*255));gb[o+3]=Math.round(255*sky/D2.length);}
-fs.writeFileSync(path.join(__dirname,'ground.raw'),gb);fs.writeFileSync(path.join(__dirname,'ground.json'),JSON.stringify(Object.assign(G,{w:gw,h:gh})));
+fs.writeFileSync(path.join(__dirname,NAME+'_ground.raw'),gb);fs.writeFileSync(path.join(__dirname,NAME+'_ground.json'),JSON.stringify(Object.assign(G,{w:gw,h:gh})));});
 console.log('done',((Date.now()-t0)/1000).toFixed(1)+'s');
 
 /* ---------- the north fronts at night, small, for the wet street to mirror ---------- */
-const EL={a0:-126,a1:130,y1:64,step:.5},ew=(EL.a1-EL.a0)/EL.step,eh=EL.y1/EL.step,eb=Buffer.alloc(ew*eh*3);
-for(let j=0;j<eh;j++)for(let i=0;i<ew;i++){const a=EL.a0+(i+.5)*EL.step,y=EL.y1-(j+.5)*EL.step,h=cast(a,y,10,1e-7,1e-7,1,60);if(h<0)continue;const q=Q[h>>1];
+[['face',10,1],['face2',-20,-1]].forEach(([NAME,from,dir])=>{const EL={a0:-126,a1:130,y1:64,step:.5},ew=(EL.a1-EL.a0)/EL.step,eh=EL.y1/EL.step,eb=Buffer.alloc(ew*eh*3);
+for(let j=0;j<eh;j++)for(let i=0;i<ew;i++){const a=EL.a0+(i+.5)*EL.step,y=EL.y1-(j+.5)*EL.step,h=cast(a,y,from,1e-7,1e-7,dir,60);if(h<0)continue;const q=Q[h>>1];
  for(let c=0;c<3;c++)eb[(j*ew+i)*3+c]=Math.min(255,Math.round(Math.pow(q.rN[c]*(q.m.glow?1:.85),1/2.2)*255));}
-fs.writeFileSync(path.join(__dirname,'mirror.raw'),eb);fs.writeFileSync(path.join(__dirname,'mirror.json'),JSON.stringify({w:ew,h:eh}));
+fs.writeFileSync(path.join(__dirname,NAME+'_mirror.raw'),eb);fs.writeFileSync(path.join(__dirname,NAME+'_mirror.json'),JSON.stringify({w:ew,h:eh}));});

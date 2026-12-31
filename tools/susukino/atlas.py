@@ -565,18 +565,37 @@ def _(im,d,w,h):
     words(im,(206,207,211),-1,-1); words(im,(128,128,134),2,2); words(im,(58,58,64),0,0); return im
 @tile('kb_led',30,540,(20,28,40))                 # white letters running down the first row of panes
 def _(im,d,w,h):                                  # each letter sits inside one pane: heights of the cross bars as in build.js koban()
-    B=[13.95,12.90,10.70,9.65,7.40,6.35,3.95,2.89,.96]; Y=lambda v:(13.95-v)/12.99*h
-    for i,t in enumerate(['飲','酒運','転','は絶対','に','やめま','し','ょう']):
+    B=[13.95,12.90,10.70,9.65,7.40,6.35,3.95,2.89,.96]; Y=lambda v:(13.95-v)/12.99*h   # the words as they stood on 2026-12-31, two short panes empty
+    for i,t in enumerate(['・メ','ール・SN','','S等を利','','用する際は','よく','気を']):
+        if not t: continue
         y0,y1=Y(B[i])+2,Y(B[i+1])-2; st=(y1-y0)/len(t)
         for j,c in enumerate(t):
-            m=y0+st*(j+.5); r=8.5 if c=='ょ' else 12.5; x=w/2+(3 if c=='ょ' else 0); put(im,c,(x-r,m-r,x+r,m+r),(236,246,255),'m')
+            m=y0+st*(j+.5); r=min(12.5,st*.46); x=w/2
+            if c=='ー': q=glyphs('ー','m').rotate(90,expand=True).resize((max(3,round(r*.42)),round(r*1.7))); im.paste((236,246,255),(round(x-q.width/2),round(m-q.height/2)),q)
+            elif c=='・': d.ellipse((x-2,m-2,x+2,m+2),fill=(236,246,255))
+            else: put(im,c,(x-r,m-r,x+r,m+r),(236,246,255),'m')
+@tile('kb_namen',224,106,(66,66,70))              # at night: black letters, yellow light behind them
+def _(im,d,w,h):
+    m=Image.new('L',(w,h),0)
+    for t,b in [('すすきの',(28,16,92,30))]+[(c,(24+i*49,36,57+i*49,68)) for i,c in enumerate('薄野交番')]+[(c,(26+i*32,76,38+i*32,89)) for i,c in enumerate('POLICE')]: put(m,t,b,255,'b')
+    A=np.asarray(m.filter(ImageFilter.MaxFilter(3))).astype('f')/255; g=lambda r:np.asarray(Image.fromarray((A*255).astype('uint8')).filter(ImageFilter.GaussianBlur(r))).astype('f')/255
+    k=np.clip(g(2.2)*1.7,0,1)*.95+np.clip(g(6)*1.2,0,1)*.35; o=np.asarray(im).astype('f')+k[...,None]*np.array((190,190,-20)); s=np.asarray(m).astype('f')[...,None]/255; return Image.fromarray(np.clip(o*(1-s)+np.array((16,16,14))*s,0,255).astype('uint8'))
+@tile('kb_fr',64,96,(210,216,218))                # frosted pane lit from behind
+def _(im,d,w,h): vgrad(im,(226,232,234),(168,176,178)); d.rectangle((0,0,3,h),fill=(150,158,160)); return im.filter(ImageFilter.GaussianBlur(3))
+@tile('kb_in',128,176,(236,238,236))              # behind the glass doors: frosted panel with notices, white room, blue bench
+def _(im,d,w,h):
+    vgrad(im,(250,252,250),(222,226,224)); d.rectangle((0,int(h*.82),w,h),fill=(150,152,152)); d.rectangle((0,0,60,h),fill=(240,244,240)); d.rectangle((60,0,66,h),fill=(130,132,132)); r=random.Random(60)
+    for i,(x,y,c) in enumerate(((5,36,(222,150,50)),(22,34,(90,160,200)),(41,33,(226,80,60)),(5,62,(70,140,200)),(30,64,(240,170,190)),(5,86,(90,100,150)),(74,40,(244,200,90)),(88,40,(80,70,110)),(74,64,(230,120,150)),(88,64,(250,220,80)))): W2=24 if i==4 else 15; H2=34 if i==4 else 22; d.rectangle((x,y,x+W2,y+H2),fill=c); [d.line((x+2,y+4+k*4,x+W2-3,y+4+k*4),fill=sc(c,1.35 if k%2 else .7)) for k in range(int(H2/4)-1)]
+    d.ellipse((96,14,112,28),fill=(190,196,198)); d.polygon([(100,112),(124,122),(124,130),(100,119)],fill=(110,140,170)); d.line((104,120,104,142),fill=(90,90,92),width=2); d.line((121,129,121,152),fill=(90,90,92),width=2)
+@tile('kb_lint',170,20,(190,190,186))
+def _(im,d,w,h): put(im,'中央警察署薄野交番',(8,3,w-8,h-3),(34,34,36),'b')
 # large boards read from far away: a little smaller on the sheet
 for n,k in (('c_usen',.69),('c_usenv',.72),('kirinw',.62),('ichiban',.82),('g_maru',.77),('stad',.83),('c_liste',.78),('c_listn',.82),('kirin',.74),('su_v',.84),('g_v',.84),('t_can',.80),('t_hath',.88),('t_prom',.84),('t_beer',.90),('n_kai',.90),('c_stream',.78),('c_canopy',.90),('t_v3',.88),('n_teal',.88),('n_dark',.88),('atrium',.87),('g_city',.86),('g_sapp',.92)):
     T[n]=T[n].resize((round(T[n].width*k),round(T[n].height*k)),Image.LANCZOS)
 
 # ---- pack -------------------------------------------------------------------
-PAD=6; print('area rows',sum((im.width+2*PAD)*(im.height+2*PAD) for im in T.values())/S)
-def pack(items):
+PAD=6; WRAP=set()
+def pack(items,WASTE):
     sky=[(0,0,S)]; at={}
     for n,im in items:
         w,h=im.width+2*PAD,im.height+2*PAD; best=None
@@ -597,18 +616,26 @@ def pack(items):
             if sx+sw>x+w: new.append((x+w,sy,sx+sw-x-w))
         new.append((x,y+h,w)); new.sort(); sky=new; at[n]=(x,y)
     return max(q[1] for q in sky),at
-best=None; R=random.Random(1)
-for k in range(4000):                           # try several orders, keep the flattest
-    WASTE=R.choice([0,.5,1,2]); f=R.choice([lambda i:-i.height,lambda i:-i.height*i.width,lambda i:-max(i.height,i.width)]); z=R.uniform(0,.25)
-    q=pack(sorted(T.items(),key=lambda kv:(f(kv[1])*(1+R.uniform(-z,z)),-kv[1].width)))
-    if q and (best is None or q[0]<best[0]): best=q
-if best[0]>S: raise SystemExit('sheet is full: %d rows'%best[0])
-A=Image.new('RGB',(S,S),(128,128,128)); J={}; items=T.items()
-for n,im in items:
-    w,h=im.size; x,y=best[1][n]; E=np.pad(np.asarray(im),((PAD,PAD),(PAD,PAD),(0,0)),'edge')
-    if n in ('stone','bronze','louvre','brick','beige','conc','roof','tilep','floor','curt','curtn','soffit','tan','granite','ribv','gtile','grail','pan','strip','stripn','kb_pan','kb_side','kb_brick'): E=np.pad(np.asarray(im),((PAD,PAD),(PAD,PAD),(0,0)),'wrap')
-    A.paste(Image.fromarray(E),(x,y)); a=(np.asarray(im)/255.0)**2.2
-    J[n]=dict(x=x+PAD,y=y+PAD,w=w,h=h,m=[round(float(v),4) for v in a.mean((0,1))])
-print('used rows',best[0],'tiles',len(J))
-os.makedirs(OUT,exist_ok=True); A.save(OUT+'/face.webp',quality=82,method=6); json.dump(dict(size=S,t=J),open(HERE+'/atlas.json','w')); A.save('/tmp/s/atlas.png')
-print(os.path.getsize(OUT+'/face.webp'))
+def write(T,name,js,tries=4000):
+    """put all tiles on one sheet: <name>.webp and the list of places <js>"""
+    print('area rows',sum((im.width+2*PAD)*(im.height+2*PAD) for im in T.values())/S)
+    best=None; R=random.Random(1)
+    for k in range(tries):                           # try several orders, keep the flattest
+        WASTE=R.choice([0,.5,1,2]); f=R.choice([lambda i:-i.height,lambda i:-i.height*i.width,lambda i:-max(i.height,i.width)]); z=R.uniform(0,.25)
+        q=pack(sorted(T.items(),key=lambda kv:(f(kv[1])*(1+R.uniform(-z,z)),-kv[1].width)),WASTE)
+        if q and (best is None or q[0]<best[0]): best=q
+    if best[0]>S: raise SystemExit('sheet is full: %d rows'%best[0])
+    A=Image.new('RGB',(S,S),(128,128,128)); J={}; items=T.items()
+    for n,im in items:
+        w,h=im.size; x,y=best[1][n]; E=np.pad(np.asarray(im),((PAD,PAD),(PAD,PAD),(0,0)),'edge')
+        if n in WRAP or n in ('stone','bronze','louvre','brick','beige','conc','roof','tilep','floor','curt','curtn','soffit','tan','granite','ribv','gtile','grail','pan','strip','stripn','kb_pan','kb_side','kb_brick'): E=np.pad(np.asarray(im),((PAD,PAD),(PAD,PAD),(0,0)),'wrap')
+        A.paste(Image.fromarray(E),(x,y)); a=(np.asarray(im)/255.0)**2.2
+        J[n]=dict(x=x+PAD,y=y+PAD,w=w,h=h,m=[round(float(v),4) for v in a.mean((0,1))])
+    print('used rows',best[0],'tiles',len(J))
+    os.makedirs(OUT,exist_ok=True); A.save(OUT+'/'+name+'.webp',quality=82,method=6); json.dump(dict(size=S,t=J),open(HERE+'/'+js,'w')); A.save('/tmp/s/'+js[:-5]+'.png')
+    print(os.path.getsize(OUT+'/'+name+'.webp'))
+SECOND=[n for n in T if n.startswith(('n_','kb_')) or n in ('strip','stripn','pan')]    # Dai-1 and the police box hang on the second sheet (atlas2.py)
+if __name__=='__main__':
+    for n in SECOND:
+        if n!='pan': del T[n]
+    write(T,'face','atlas.json',400)

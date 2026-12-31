@@ -13,5 +13,6 @@
  {"chain":"^nakajimaDetail<landmarks$","y1":10.6,"max":2.4,"why":"中島公園の園路の街灯"},
  {"chain":"^clockTower<landmarks$","max":2.4,"why":"時計台の庭の木の枝"},
  {"chain":"^koban<landmarks$","geo":"Sphere","max":1.6,"why":"交番の赤色灯の光のにじみ"},
+ {"chain":"^susukinoClock<landmarks$","y1":9.5,"max":8,"why":"すすきの交差点の時計塔。実物も交差点の北側、駅前通の真ん中の島に立っている（2026-12-31のアニキの写真3枚で確認）"},
  {"chain":"^winterRoads$","y1":2.6,"why":"道の端の雪山"}
 ]
