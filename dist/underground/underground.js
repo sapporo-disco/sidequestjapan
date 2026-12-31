@@ -4403,7 +4403,7 @@ STN.frame=function(day,hour){
 function mulberry(a){return function(){a=a+0x6D2B79F5|0;var t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
 var FACE={old:new THREE.Group(),root:new THREE.Group(),state:0,t0:0,off:qp.get('face')==='0'};
 FACE.old.name='faceBlocks';scene.add(FACE.old);scene.add(FACE.root);
-FACE.W=STN.W; // metres east / south of the crossing along the street grid
+FACE.o=[110.5,380.5];FACE.W=STN.W; // metres east / south of the crossing along the street grid
 FACE.uni={t:{value:null},uD:{value:1},uL:{value:1},uT:{value:0},fogColor:{value:new THREE.Color()},fogNear:{value:1},fogFar:{value:2},
  cam:{value:new THREE.Vector3()}};
 FACE.block=function(P,h,color){var sh=new THREE.Shape();
@@ -4458,11 +4458,11 @@ FACE.SKY='float h1(vec2 p){return fract(sin(dot(p,vec2(12.98,78.23)))*43758.5);}
  // signs across the street at night: small soft spots, not squares
  'vec2 g=vec2(az*3.4,el*24.0),gi=floor(g);float r=h1(gi);vec2 gf=g-gi-0.5-(vec2(h1(gi+7.0),h1(gi+3.0))-0.5)*0.5;vec3 col=mix(vec3(1.0,0.80,0.52),0.55+0.45*cos(6.28*(r*3.0+vec3(0.0,0.33,0.67))),0.55);'+
  'vec3 ngt=mix(vec3(0.05,0.055,0.09)+vec3(0.10,0.075,0.05)*ns(vec2(az*0.9,el*5.0))+col*step(0.55,r)*exp(-dot(gf,gf)*26.0)*0.55,vec3(0.030,0.040,0.085),smoothstep(top-0.02,top+0.06,el));return mix(ngt,day,d);}';
-FACE.build=function(){var Z=FACE.data,H=Z.H,g0=FACE.root;
- g0.position.set(110.5,0,380.5);g0.rotation.y=0.184;g0.updateMatrixWorld(true);
+FACE.build=function(S){S=S||FACE;var Z=S.data,H=Z.H,g0=S.root;
+ g0.position.set((S.o||FACE.o)[0],0,(S.o||FACE.o)[1]);g0.rotation.y=0.184;g0.updateMatrixWorld(true);
  var aP=new THREE.BufferAttribute(Z.P,4),aU=new THREE.BufferAttribute(Z.U,4,true),aD=new THREE.BufferAttribute(Z.D,4,true),aN=new THREE.BufferAttribute(Z.N,4,true);
  var fogF='uniform vec3 fogColor;uniform float fogNear;uniform float fogFar;varying float vF;';
- var mat=new THREE.ShaderMaterial({uniforms:FACE.uni,
+ var mat=new THREE.ShaderMaterial({uniforms:S.uni,
   vertexShader:'attribute vec4 q;attribute vec4 u4;attribute vec4 cd;attribute vec4 cn;uniform vec3 cam;varying vec4 vU;varying vec4 vD;varying vec4 vN;varying vec3 vV;varying float vF;'+
    'void main(){vec3 p=q.xyz*0.005;vU=u4;vD=cd;vN=cn;vV=p-cam;vec4 mv=modelViewMatrix*vec4(p,1.0);vF=-mv.z;gl_Position=projectionMatrix*mv;}',
   fragmentShader:'uniform sampler2D t;uniform float uD;uniform float uL;varying vec4 vU;varying vec4 vD;varying vec4 vN;varying vec3 vV;'+fogF+FACE.SKY+
@@ -4479,13 +4479,13 @@ FACE.build=function(){var Z=FACE.data,H=Z.H,g0=FACE.root;
  // thin panes in front of the lit shops
  var gp=[],gn=[],gi=[],G=H.glass;for(var i=0;i<G.length;i+=13){var b=gp.length/3;for(var k=0;k<4;k++){gp.push(G[i+k*3],G[i+k*3+1],G[i+k*3+2]);gn.push(G[i+12]);}gi.push(b,b+1,b+2,b,b+2,b+3);}
  var gg=new THREE.BufferGeometry();gg.setAttribute('position',new THREE.Float32BufferAttribute(gp,3));gg.setAttribute('az',new THREE.Float32BufferAttribute(gn,1));gg.setIndex(gi);
- var gm=new THREE.Mesh(gg,new THREE.ShaderMaterial({uniforms:FACE.uni,transparent:true,depthWrite:false,
+ var gm=new THREE.Mesh(gg,new THREE.ShaderMaterial({uniforms:S.uni,transparent:true,depthWrite:false,
   vertexShader:'attribute float az;uniform vec3 cam;varying vec3 vV;varying float vA;varying float vF;void main(){vV=position-cam;vA=az;vec4 mv=modelViewMatrix*vec4(position,1.0);vF=-mv.z;gl_Position=projectionMatrix*mv;}',
   fragmentShader:'uniform float uD;uniform float uL;varying vec3 vV;varying float vA;'+fogF+FACE.SKY+
    'void main(){vec3 N=vec3(sin(vA),0.0,cos(vA)),V=normalize(vV),R=reflect(V,N);float f=pow(1.0-abs(dot(V,N)),3.0);'+
    'vec3 c=mix(mirror(R,0.0),mirror(R,1.0)*uL,uD);gl_FragColor=vec4(mix(c,fogColor,smoothstep(fogNear,fogFar,vF)),mix(0.05+0.45*f,0.20+0.65*f,uD));}'}));
  gm.renderOrder=8;gm.name='face_glass';g0.add(gm);
- FACE.root.children.forEach(function(o){o.userData.face=1;});};
+ g0.children.forEach(function(o){o.userData.face=1;});};
 // foot shade by day; at night the light of the signs on the pavement, and
 // their mirror image in the wet road of the crossing
 FACE.ground=function(tex,mir){tex.anisotropy=4;var g=new THREE.PlaneGeometry(256,120);g.rotateX(-Math.PI/2);
@@ -4521,6 +4521,71 @@ FACE.frame=function(day,time){
  U.uD.value=d;U.uL.value=0.72+0.28*Math.min(1,day*1.3);U.uT.value=time;
  U.fogColor.value.copy(scene.fog.color);U.fogNear.value=scene.fog.near;U.fogFar.value=scene.fog.far;
  var C=0.983120,S=0.182964,x=camera.position.x-110.5,z=camera.position.z-380.5;U.cam.value.set(C*x-S*z,camera.position.y,S*x+C*z);};
+// --- The corners of Minami-5 x Ekimae-dori and the avenue up to them: Nanko Building, Kikura Building, Prince 5.4,
+// Round One, and the Mimatsu Building with Don Quijote. Same way as FACE (tools/minami5/build.js), a set of its own
+// so that it comes later and only when it is near.
+var FACE5={old:new THREE.Group(),root:new THREE.Group(),state:0,t0:0,off:FACE.off,V:'1'};
+FACE5.old.name='face5Blocks';scene.add(FACE5.old);scene.add(FACE5.root);
+FACE5.o=FACE.W(0,131); // its file counts from the crossing with Minami-5
+FACE5.uni=Object.assign({},FACE.uni,{t:{value:null},cam:{value:new THREE.Vector3()}});
+(function(){var B=FACE.old;FACE.old=FACE5.old; // the same blocks, hung on this set
+ FACE.block([[-14.1,93.8],[-34.8,93.7],[-34.9,100.8],[-36.2,100.9],[-36.2,120.7],[-17.9,120.8],[-14.1,117.4]],29.7,0xb9b4aa);
+ FACE.block([[-14.3,79.3],[-36.7,79.4],[-36.6,90],[-35.7,90.1],[-35.7,93.6],[-14.2,93.5]],22.3,0xc4c3c4);
+ FACE.block([[-15.8,142.2],[-24.1,142.2],[-24.2,173.8],[-12.8,173.8],[-12.7,145.7]],27.9,0x8e8078);
+ FACE.block([[46.3,142.6],[18.5,142.5],[13.5,149.8],[13.3,183.7],[36.7,183.9],[36.8,164.8],[46.2,164.9]],44,0x7b7d82);
+ FACE.block([[37.3,78.5],[20.3,78.5],[20.3,85.9],[13.3,86],[13.3,99.7],[18.8,99.7],[18.7,100.6],[37.3,100.6]],32,0x8e8c8c);
+ FACE.old=B;})();
+FACE5.near=function(){var c=FACE5.c||(FACE5.c=new THREE.Vector3(133,22,506)),d=camera.position.distanceTo(c);
+ if(d>1300)return false;if(d<230)return true;
+ var f=FACE5.f||(FACE5.f=new THREE.Frustum()),m=FACE5.m||(FACE5.m=new THREE.Matrix4());
+ m.multiplyMatrices(camera.projectionMatrix,camera.matrixWorldInverse);f.setFromProjectionMatrix(m);
+ return f.intersectsSphere(FACE5.sp||(FACE5.sp=new THREE.Sphere(c,78)));};
+// the few faces that move, in one drawing: big screens (plain colour and light, 0 and 1), the letters of Prince that
+// change colour (2), fireworks that glow and fade on the round board (3)
+FACE5.live=function(L){if(!L||!L.length)return;var p=[],u=[],k=[],ix=[];
+ L.forEach(function(q,n){var b=n*4;for(var c=0;c<4;c++){p.push(q[1+c*3],q[2+c*3],q[3+c*3]);k.push(q[0],n,c===1||c===2?1:0,c>1?1:0);u.push(c===1||c===2?q[15]:q[13],c>1?q[16]:q[14]);}ix.push(b,b+1,b+2,b,b+2,b+3);});
+ var g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(p,3));g.setAttribute('uv',new THREE.Float32BufferAttribute(u,2));g.setAttribute('k',new THREE.Float32BufferAttribute(k,4));g.setIndex(ix);
+ var m=new THREE.Mesh(g,new THREE.ShaderMaterial({uniforms:FACE5.uni,transparent:true,depthWrite:false,blending:THREE.CustomBlending,blendEquation:THREE.AddEquation,blendSrc:THREE.OneFactor,blendDst:THREE.OneMinusSrcAlphaFactor,
+  vertexShader:'attribute vec4 k;varying vec2 vT;varying vec4 vK;varying float vF;void main(){vT=uv;vK=k;vec4 mv=modelViewMatrix*vec4(position,1.0);vF=-mv.z;gl_Position=projectionMatrix*mv;}',
+  fragmentShader:'uniform sampler2D t;uniform float uD;uniform float uL;uniform float uT;uniform vec3 fogColor;uniform float fogNear;uniform float fogFar;varying vec2 vT;varying vec4 vK;varying float vF;'+
+   'float bl(vec2 p,vec2 c,float r){return exp(-dot(p-c,p-c)/r);}'+
+   'void main(){vec3 c;float a=1.0,T=uT;vec2 q=vK.zw;'+
+   'if(vK.x<1.5){vec2 p=(q-0.5)*vec2(2.0,1.6);float s=T*0.22+vK.x*2.1,w=sin(p.x*2.2+s*2.0+sin(p.y*2.0-s)*1.2);'+
+    'c=vK.x<0.5?mix(vec3(0.90,0.10,0.34),vec3(1.0,0.55,0.12),0.5+0.5*w):mix(vec3(0.62,0.08,0.62),vec3(1.0,0.22,0.50),0.5+0.5*w);'+
+    'c+=vec3(1.0,0.85,0.55)*bl(p,vec2(sin(s*1.3)*0.7,cos(s*1.7)*0.4),0.05)+vec3(0.55,0.35,1.0)*bl(p,vec2(cos(s)*0.8,sin(s*1.9)*0.5),0.12)*0.8;'+
+    'c+=vec3(1.0)*smoothstep(0.03,0.0,abs(p.x*0.6+p.y-sin(s*2.0)*1.4))*0.35;c*=mix(1.05,0.80,uD);}'+
+   'else if(vK.x<2.5){float l=texture2D(t,vT).g,h=0.5+0.5*sin(T*0.45+q.y*3.0);c=mix(vec3(1.0,0.62,0.16),vec3(0.24,1.0,0.36),smoothstep(0.25,0.75,h))*l*1.25;a=l*0.96;c=mix(c,vec3(0.99,0.98,0.95)*l,uD*0.7);}'+
+   'else{vec3 x=texture2D(t,vT).rgb;float h=T*0.5+vK.y*2.1,b=pow(max(0.0,sin(h)),1.6);c=x*x*b*1.5*(1.0-uD*0.75);a=0.0;}'+
+   'float f=smoothstep(fogNear,fogFar,vF);gl_FragColor=vec4(mix(c,fogColor*a,f),a);}'}));
+ m.renderOrder=8.2;m.name='face5_live';m.userData.face=1;FACE5.root.add(m);};
+// shade at the foot by day, the light of the signs on the pavement at night
+FACE5.ground=function(tex){tex.anisotropy=4;var g=new THREE.PlaneGeometry(100,124);g.rotateX(-Math.PI/2);
+ var m=new THREE.Mesh(g,new THREE.ShaderMaterial({uniforms:Object.assign({s:{value:tex}},FACE5.uni),transparent:true,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-2,
+  blending:THREE.CustomBlending,blendEquation:THREE.AddEquation,blendSrc:THREE.OneFactor,blendDst:THREE.OneMinusSrcAlphaFactor,
+  vertexShader:'varying vec2 v;varying vec2 p;varying float vF;void main(){v=uv;p=position.xz;vec4 mv=modelViewMatrix*vec4(position,1.0);vF=-mv.z;gl_Position=projectionMatrix*mv;}',
+  fragmentShader:'uniform sampler2D s;uniform float uD;varying vec2 v;varying vec2 p;varying float vF;'+
+   'float h(vec2 q){return fract(sin(dot(q,vec2(12.98,78.23)))*43758.5);}float ns(vec2 q){vec2 i=floor(q),f=fract(q);f=f*f*(3.0-2.0*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}'+
+   'void main(){float f=smoothstep(800.0,280.0,vF);vec2 q=vec2(v.x,clamp(v.y,0.004,0.996)*0.5);vec3 n=texture2D(s,q+vec2(0.0,0.5)).rgb;float k=texture2D(s,q).r;'+
+   'vec2 z=smoothstep(vec2(0.0),vec2(0.05),v)*smoothstep(vec2(1.0),vec2(0.95),v);float w=z.x*z.y;n*=n*(0.82+0.36*ns(p*1.7))*1.05;n=n/(1.0+0.35*n);'+
+   'gl_FragColor=vec4(n*(1.0-uD)*f*w,(1.0-k)*mix(0.40,0.62,uD)*w);}'}));
+ m.position.set(6,0.47,1);m.renderOrder=6.1;m.name='face5_ground';m.userData.face=1;FACE5.root.add(m);};
+FACE5.frame=function(day,time){var S=FACE5,U=S.uni;
+ if(S.off||S.state===9)return;
+ if(S.state===0){var now=performance.now();if(!S.t0)S.t0=now;
+  if(now-S.t0<2200||now<(S.tn||0)||!HAND_BODIES)return;S.tn=now+250;if(!S.near())return;
+  if(typeof DecompressionStream==='undefined'){S.state=9;return;}
+  S.state=1;var D='/underground/minami5/',V='?v='+S.V;
+  fetch(D+'face.bin.gz'+V).then(function(r){if(!r.ok)throw 0;return new Response(r.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();})
+   .then(function(b){S.data=FACE.parse(b);}).catch(function(){S.state=9;});
+  new THREE.TextureLoader().load(D+'face.webp'+V,function(t){t.anisotropy=8;U.t.value=t;},undefined,function(){S.state=9;});
+  new THREE.TextureLoader().load(D+'ground.webp'+V,S.ground);}
+ if(S.state===1){if(!S.data||!U.t.value)return;
+  var L=S.data.H.live;FACE.build(S);S.live(L);S.data=null;S.state=2;S.old.visible=false;
+  S.old.children.slice().forEach(function(o){o.geometry.dispose();o.material.dispose();S.old.remove(o);});}
+ var C=0.983120,Sn=0.182964,x=camera.position.x-S.o[0],z=camera.position.z-S.o[1];U.cam.value.set(C*x-Sn*z,camera.position.y,Sn*x+C*z);
+ if(FACE.state!==9)return; // light and fog are the same values as FACE's, set in FACE.frame
+ var d=Math.max(0,Math.min(1,(day-0.04)/0.40));U.uD.value=d*d*(3-2*d);U.uL.value=0.72+0.28*Math.min(1,day*1.3);U.uT.value=time;
+ U.fogColor.value.copy(scene.fog.color);U.fogNear.value=scene.fog.near;U.fogFar.value=scene.fog.far;};
 (function landmarks(){
  // --- Sapporo Station: station shed, elevated platforms + trains to the
  // north, JR Tower (173m) at the east end, Stellar Place / Daimaru podium.
@@ -5630,15 +5695,8 @@ FACE.frame=function(day,time){
   });
   // (the red JOYSOUND north wall was removed 2026-12-19: no source
   // shows it; the vision source names the building 日劇ビル only)
-  var nb=BLD({cx:105.4,cz:490.5,w:22.1,d:27,h:36.5,rot:0.1826});
-  // Large visions (glowing colour planes, slow colour change in
-  // fxFrame; no photo pasted, no light added). Positions/sizes follow
-  // the drawn sign faces checked against exterior photos (Street
-  // View cannot be fetched directly here):
-  //  - PRINCE 5.4 BLD (formal name on the building; Minami 5 Nishi 4):
-  //    two stacked pink LED screens on the Ekimae-dori face.
-  //    https://oogatavision-navi.jp/vision/sapporo/v01006/
-  var pv=bFace(nb,'E',0,0.55);visionPlane(20,12,pv.x,17,pv.z,pv.ry,1.7);
+  // The two screens of PRINCE 5.4 BLD hang on its corner in FACE5 (tools/minami5) since 2026-12-31;
+  // here they were on the wall of the Nanko Building, across Minami-5.
  })();
  // --- large commercial facilities reachable from the underground ---
  // Direct connections confirmed on official pages: PARCO (Odori Sta.),
@@ -6217,12 +6275,7 @@ FACE.frame=function(day,time){
   var rb=P(w/2-1.6,-6);
   standBoard({tex:roofTex,w:24,h:9,x:rb[0],y:h+5.5,z:rb[1],ry:Math.PI/2+0.184,base:h,brace:6});
  })();
- // Susukino store: B1+1F only, under the 8F Mimatsu Building,
- // facing Ekimae-dori (west). Footprint from the registry (OSM, on the
- // avenue's east frontage); it was a 48x40 box at 190,468, 50 m east,
- // mid-block (アニキ 2026-12-16 「駅前通りに面してるはずだ」).
- (function(){var f=LM('donkiSusukino');
-  donkiBuilding(f.w,f.h,f.d,f.cx,f.cz,0.12,L3('ドン・キホーテ','DON QUIJOTE'),true);})();
+ // Susukino store (B1+1F of the Mimatsu Building, on Ekimae-dori): FACE5 (tools/minami5) since 2026-12-31.
  // Tanukikoji arcade: rounded translucent roof over the shopping
  // street, as in the photos (barrel vault, warm light inside).
  // Centreline measured on the map data (dist/sky/city2.json): the
@@ -7609,70 +7662,7 @@ FACE.frame=function(day,time){
   // number and place of real cranes are not checked)
   lmBox(0.4,22,0.4,cx-20,52,cz-16,0x39424e,0.95);
  })();
- // Round One Sapporo Susukino (Minami 5 Nishi 3-6-1, 9F). From the
- // photos: a near-windowless grey block with staggered red/white
- // horizontal bands, a huge screen on the Minami-5 (south) face, a
- // blue ROUND1 board at the top of that face, a tall red vertical
- // ROUND1 sign wrapping the south-east corner, tenant boards below
- // it, a dark ground floor, and a bowling pin on the roof corner.
- (function roundOne(){
-  var cx=169.7,cz=535.5,w=33,h=47.3,d=41.4; // outline and height from the survey (was 165,530, 32 m)
-  function P(lx,lz){return gridP(cx,cz,lx,lz);}
-  function bandTex(screen){
-   return canvasTex(640,640,function(g){
-    g.fillStyle='#565b63';g.fillRect(0,0,640,640);
-    var bands=['#6d727b','#9aa0a8','#c8102e','#7d838d','#e8eaed','#5d626b',
-     '#a8adb5','#c8102e','#767c86','#dfe2e6','#62676f','#8f959e'];
-    for(var i=0;i<12;i++){
-     g.fillStyle=bands[i];
-     var y=18+i*44,off=(i%3)*150-120;
-     g.fillRect(off,y,640,20);
-     g.fillRect(off+640,y,640,20);}
-    g.fillStyle='#26282d';g.fillRect(0,556,640,84);   // dark ground floor
-    g.fillStyle='rgba(255,232,190,0.95)';
-    for(var e=0;e<6;e++)g.fillRect(36+e*102,586,72,54);
-    if(screen){                                       // big south screen
-     var gr=g.createLinearGradient(150,90,490,520);
-     gr.addColorStop(0,'#7fc4e8');gr.addColorStop(0.45,'#f4f7fa');
-     gr.addColorStop(1,'#e86a92');
-     g.fillStyle='#101216';g.fillRect(138,78,364,452);
-     g.fillStyle=gr;g.fillRect(150,90,340,400);
-     g.fillStyle='#1c4a8a';g.font='900 92px sans-serif';g.textAlign='center';
-     g.fillText('ROUND1',320,250);
-     g.fillStyle='#c8102e';g.font='900 54px sans-serif';
-     g.fillText(L3('ラウンドワン','BOWLING'),320,330);
-     g.fillStyle='#ffd76a';g.beginPath();g.arc(320,420,44,0,Math.PI*2);g.fill();
-     g.fillStyle='#101216';g.fillRect(150,490,340,40);
-     g.fillStyle='#ffffff';g.font='700 30px sans-serif';
-     g.fillText('SPORTS ENTERTAINMENT',320,520);}});}
-  faceBox(w,h,d,cx,h/2,cz,bandTex(false),bandTex(false),
-   bandTex(true),bandTex(false),0x4c5158);
-  lmBox(w-6,0.8,d-6,cx,h+0.4,cz,0xdfe7ef,0.7);        // snow on roof
-  // blue board at the top of the south face
-  var bb=P(6,d/2+0.4);
-  signPlane('ROUND1',17,6,bb[0],h-3.4,bb[1],0.184,'#1c6ab8','#ffffff');
-  // tall red vertical sign on the east face at the south corner
-  var vTex=canvasTex(192,768,function(g){
-   g.fillStyle='#c8102e';g.fillRect(0,0,192,768);
-   g.fillStyle='#ffffff';g.textAlign='center';
-   g.save();g.translate(96,384);g.rotate(Math.PI/2);
-   g.font='900 118px sans-serif';g.fillText('ROUND1',0,42);g.restore();
-   g.font='700 30px sans-serif';g.fillText('SPORTS',96,52);});
-  var vs=P(w/2+0.4,d/2-4);
-  texPlane(vTex,7.5,21,vs[0],h-11,vs[1],Math.PI/2+0.184);
-  var vs2=P(w/2-3.4,d/2+0.6); // in front of the ROUND1 board, not in its plane
-  texPlane(vTex,6.5,21,vs2[0],h-11,vs2[1],0.184);
-  // tenant boards under the vertical sign, east face
-  ['#3a2a4a','#f5c400','#7a1f2b'].forEach(function(col,i){
-   var tb=P(w/2+0.4,d/2-4);
-   lmBox(0.5,3.4,6.4,tb[0],8.6-i*3.8,tb[1],new THREE.Color(col).getHex(),0.97);});
-  // bowling pin on the roof's south-east corner
-  var pp=P(w/2-3,d/2-3);
-  var pin=new THREE.Mesh(new THREE.SphereGeometry(1.7,14,12),
-   new THREE.MeshBasicMaterial({color:0xf4f6f8}));
-  pin.position.set(pp[0],h+3.4,pp[1]);pin.scale.y=1.7;pin.renderOrder=9;scene.add(pin);
-  lmBox(2.6,0.8,2.6,pp[0],h+0.8,pp[1],0xc8102e,0.97);
- })();
+ // Round One Sapporo Susukino: FACE5 (tools/minami5) since 2026-12-31.
  // Kani Shogun Sapporo Honten (Minami 4 Nishi 2-14-6; mapped
  // 43.0562,141.3551 = 254,311, south face on Minami-4). From the
  // photos: a black Japanese-style block, white lattice windows under
@@ -8830,7 +8820,8 @@ FACE.frame=function(day,time){
    var zE=448+i*12,zW=478+i*11;
    // (none on the Don Quijote front, z 440-480: it carries its own signs)
    if(i!==5&&(i<6||i>9)&&!(zE>440&&zE<480))board(aveX(zE)+21,12+(i%4)*3.5,zE,2.0,10,-Math.PI/2+0.184,neon[i%neon.length]);
-   if(i!==3&&i!==8)board(aveX(zW)-21,11+((i+2)%4)*3.5,zW,2.0,9,Math.PI/2+0.184,neon[(i+3)%neon.length]);}
+   // (none up to z 560 on the west side: the Nanko and Prince 5.4 buildings there carry their own signs, FACE5)
+   if(i!==8&&zW>560)board(aveX(zW)-21,11+((i+2)%4)*3.5,zW,2.0,9,Math.PI/2+0.184,neon[(i+3)%neon.length]);}
   // taxi stand row east of the crossing
   for(var tx=0;tx<5;tx++)lmBox(7,2,3,150+tx*11,1.25,404,0x2e3944,0.95);
   standBoard({text:L3('タクシー乗り場','TAXI'),bg:'#24303c',fg:'#ffd76a',w:6,h:1.4,x:172,y:3.6,z:400.5,ry:Math.PI+0.184,base:0,both:1});
@@ -16155,7 +16146,7 @@ var fxDummy=new THREE.Object3D();
 function fxFrame(dt,t){
  fxApplyLight();
  STN.frame(fxDayEff,fxHour);
- FACE.frame(fxDayEff,t);
+ FACE.frame(fxDayEff,t);FACE5.frame(fxDayEff,t);
  // large visions: screen texture stays readable by day (near-full
  // opacity, true colours); at night brightness goes above 1 so the
  // screens glow against the dark facades. Colour only, no lights,
