@@ -905,7 +905,7 @@ var FACILITY_LABELS=[ // [x,y,z,text] shown only when zoomed in; real positions
  [132,26,-394,'時計台'],[-83,46,-982,'ステラプレイス'],[-204,50,-959,'大丸'],[25,88,425,'COCONO SUSUKINO'],
  [34,46,236,'MEGAドン・キホーテ狸小路本店'],[151,40,463,'ドン・キホーテすすきの店'],
  [-327,42,-546,'赤れんが庁舎'],[-419,62,-586,'北海道庁'],[41,14,-172,'大通公園 噴水'],[423,16,-176,'創成川公園'],[-1071,16,-380,'大通公園西12丁目 バラ園'],
- [167,19,392,'薄野交番'],[346.4,10,-257.7,'大通交番'],[-173,10,-863,'札幌駅前交番'],[-307,10,343,'南三条交番'],
+ [167,19,392,'薄野交番'],[346.4,11,-257.7,'大通交番'],[-173,10,-863,'札幌駅前交番'],[-307,10,343,'南三条交番'],
  [46,24,1411,'豊平館'],[606,16,165,'二条市場'],[24,34,1628,'Kitara'],[36,22,1520,'札幌市天文台'],[196,16,1433,'菖蒲池'],
  [293,40,115,'ベガスベガス'],[36,38,160,'ベガスベガス狸小路店'],[244,44,-885,'ベガスベガス札幌店'],
  [32,60,-859,'ひまわりタワー'],[64,52,-822,'東急百貨店'],[240,56,-600,'ニューオータニイン札幌'],
@@ -4710,11 +4710,36 @@ TVT.sheet=function(rnd){var cv=document.createElement('canvas');cv.width=1024;cv
  cell('rib',0,446,512,96,function(w,h){g.fillStyle='#f2f2f2';g.fillRect(0,0,w,h);for(var i=0;i<10;i++){var x=i*51.2;g.fillStyle='rgba(0,0,0,.30)';g.fillRect(x,0,2.5,h);g.fillStyle='rgba(255,255,255,.9)';g.fillRect(x+2.5,0,2,h);g.fillStyle='rgba(0,0,0,.05)';g.fillRect(x+26,0,1.5,h);}
   for(var s=0;s<150;s++){g.fillStyle='rgba(0,0,0,'+(0.02+0.05*rnd())+')';g.fillRect(rnd()*w,0,1+rnd()*2,h*rnd());}
   g.fillStyle='rgba(0,0,0,.28)';g.fillRect(0,h-3,w,3);});
- cell('conc',512,446,256,256,function(w,h){g.fillStyle='#d9d4ca';g.fillRect(0,0,w,h);for(var s=0;s<700;s++){g.fillStyle='rgba('+(rnd()<0.5?'70,66,60':'255,252,246')+','+(0.02+0.03*rnd())+')';g.fillRect(rnd()*w,rnd()*h,4+rnd()*26,2+rnd()*10);}
+ cell('conc',512,446,256,232,function(w,h){g.fillStyle='#d9d4ca';g.fillRect(0,0,w,h);for(var s=0;s<700;s++){g.fillStyle='rgba('+(rnd()<0.5?'70,66,60':'255,252,246')+','+(0.02+0.03*rnd())+')';g.fillRect(rnd()*w,rnd()*h,4+rnd()*26,2+rnd()*10);}
   g.fillStyle='rgba(60,56,50,.20)';for(var i=0;i<5;i++)g.fillRect(0,i*51.2,w,1.6);for(var j=0;j<3;j++)g.fillRect(j*85.3,0,1.4,h);
   for(var d=0;d<26;d++){g.fillStyle='rgba(58,54,48,.07)';g.fillRect(rnd()*w,0,2+rnd()*5,h*(0.3+0.7*rnd()));}});
  cell('plain',768,446,64,64,function(w,h){g.fillStyle='#fff';g.fillRect(0,0,w,h);});
  cell('snow',832,446,192,192,function(w,h){g.fillStyle='#fbfcff';g.fillRect(0,0,w,h);for(var s=0;s<260;s++){g.fillStyle='rgba('+(rnd()<0.55?'150,166,196':'255,255,255')+','+(0.04+0.06*rnd())+')';g.beginPath();g.ellipse(rnd()*w,rnd()*h,6+rnd()*22,3+rnd()*9,rnd()*3,0,7);g.fill();}});
+ // the police box at the north-west foot: grid window, sliding door, louvre with the name, tiles, side window
+ [0,1].forEach(function(night){
+  cell('kwin'+(night?'n':'d'),night*138,542,138,138,function(w,h){g.fillStyle=night?'#7d8488':'#d3d5d3';g.fillRect(0,0,w,h);
+   var R=[[4,32],[40,32],[77,22],[104,30]];
+   for(var r=0;r<4;r++)for(var c=0;c<3;c++){var x=4+c*44.7,y=R[r][0],ph=R[r][1],pw=40.6;
+    g.fillStyle=night?grad(r<2?'#dfeae2':'#f4fbf0',r<2?'#c3d2c8':'#cfdccc',h):grad('#4d5a5e','#333d41',h);g.fillRect(x,y,pw,ph);
+    if(r<2){g.fillStyle=night?'rgba(110,128,122,.30)':'rgba(196,200,194,.55)';for(var b=0;b<ph;b+=3)g.fillRect(x,y+b,pw,1.8);}
+    else if(night){g.fillStyle='rgba(66,78,84,.72)';if(r===3)g.fillRect(x+(c*13)%17,y+7,22,ph);else g.fillRect(x+6+(c*17)%20,y+8,9,ph);}
+    else{g.fillStyle='rgba(20,26,30,.5)';g.fillRect(x+(c*13)%17,y+(r===3?8:10),22,ph);}
+    if(!night){g.fillStyle='rgba(214,226,236,.20)';g.beginPath();g.moveTo(x,y);g.lineTo(x+pw,y);g.lineTo(x,y+ph);g.fill();}
+    if(r===2){g.strokeStyle=night?'#9aa1a4':'#eceeec';g.lineWidth=2.4;g.strokeRect(x+0.6,y+0.4,pw-1.2,ph-0.8);}}});
+  cell('ksw'+(night?'n':'d'),276+night*100,542,100,122,function(w,h){g.fillStyle=night?'#6d7275':'#c9ccca';g.fillRect(0,0,w,h);
+   [[5,56],[65,30]].forEach(function(q,i){g.fillStyle=night?grad(i?'#aebcb4':'#e3ede4',i?'#8c9a94':'#c0cec4',h):grad(i?'#39444a':'#8b979b',i?'#2a3338':'#6a777b',h);g.fillRect(q[0],5,q[1],h-10);});
+   g.fillStyle=night?'rgba(90,108,104,.35)':'rgba(214,218,212,.5)';for(var b=5;b<h*0.62;b+=4)g.fillRect(5,b,56,2.2);});
+  cell('kdoor'+(night?'n':'d'),768+night*128,814,128,150,function(w,h){g.fillStyle=night?'#83898a':'#c4c8c8';g.fillRect(0,0,w,h);
+   [[6,54],[66,56]].forEach(function(q,i){g.fillStyle=night?grad('#f3faf0','#c6d3c6',h):grad('#5f6b6e','#39444a',h);g.fillRect(q[0],5,q[1],h-9);
+    if(night){g.fillStyle='rgba(70,82,88,.55)';g.fillRect(q[0]+(i?8:26),h*0.52,i?34:22,h*0.44);g.fillStyle='rgba(255,255,255,.95)';g.fillRect(q[0]+8,12,q[1]-20,4);}
+    else{g.fillStyle='rgba(18,24,28,.45)';g.fillRect(q[0]+(i?8:26),h*0.5,i?34:22,h*0.46);g.fillStyle='rgba(214,226,236,.22)';g.beginPath();g.moveTo(q[0],5);g.lineTo(q[0]+q[1],5);g.lineTo(q[0],h*0.7);g.fill();}});
+   g.fillStyle=night?'#eef4ee':'#e6ebe8';g.fillRect(17,46,38,36);g.fillStyle='#16303c';g.textAlign='center';g.textBaseline='middle';g.font='700 11px Arial,sans-serif';g.fillText('KOBAN',36,57,34);g.fillText('POLICE',36,71,34);
+   g.fillStyle='#d8dada';g.fillRect(114,70,3,34);});});
+ cell('klou',768,712,256,100,function(w,h){g.fillStyle='#b4b7b6';g.fillRect(0,0,w,h);for(var i=0;i<14;i++){g.fillStyle='rgba(40,44,46,.62)';g.fillRect(0,i*7.2+4.4,w,2.6);g.fillStyle='rgba(255,255,255,.35)';g.fillRect(0,i*7.2,w,1.4);}
+  g.textAlign='center';g.textBaseline='middle';g.fillStyle='#202427';g.font='700 27px "Hiragino Sans","Noto Sans CJK JP",sans-serif';g.fillText('中央警察署 大通交番',w/2,35,186);g.font='700 24px Arial,"Noto Sans CJK JP",sans-serif';g.fillText('ODORI KOBAN',w/2,68,150);});
+ function tiles(w,h,tw,th){g.fillStyle='#6a5049';g.fillRect(0,0,w,h);for(var y=0,j=0;y<h;y+=th,j++)for(var x=-(j%2)*tw/2;x<w;x+=tw){var v=rnd();g.fillStyle='rgb('+Math.round(112+v*30)+','+Math.round(84+v*24)+','+Math.round(76+v*20)+')';g.fillRect(x+0.8,y+0.8,tw-1.6,th-1.6);}}
+ cell('ktile',0,882,256,140,function(w,h){tiles(w,h,32,17.5);});
+ cell('kword',768,640,256,70,function(w,h){tiles(w,h,64,35);g.textAlign='center';g.textBaseline='middle';g.fillStyle='#0d0c0d';g.font='900 56px Arial,"Noto Sans CJK JP",sans-serif';g.fillText('KOBAN',w*0.5,h*0.54,140);});
  // glass front of the ground-floor hall
  [0,1].forEach(function(night){cell('front'+(night?'n':'d'),0,680+night*100,768,100,function(w,h){g.fillStyle=night?'#2a2b2c':'#c9ccca';g.fillRect(0,0,w,h);
   for(var i=0;i<12;i++){var x=i*64+3;g.fillStyle=night?grad('#ffedc6','#d8a564',h):grad('#5b6a72','#39444a',h);g.fillRect(x,4,58,h-8);
@@ -4791,6 +4816,7 @@ TVT.solid=function(K){
   quad([[q[0],2.0,q[1]],[q[2],2.0,q[3]],[q[2],4.8,q[3]],[q[0],4.8,q[1]]],i===1?{d:'conc',k:CO.k,add:CO.add}:{d:'frontd',n:'frontn',u:[0,0,Math.min(1,L/14),1],em:0.95,g:0.35});
  });
  box(X0-1.1,4.8,Z0-0.4,X1+0.6,6.4,Z1+0.8,{k:[0.90,0.89,0.86],add:[0.07,0.055,0.03],top:{d:'snow',k:K.SNOW}});
+ TVT.koban(quad,box,K);
  var g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(P,3));g.setAttribute('u4',new THREE.Float32BufferAttribute(U,4));
  g.setAttribute('cd',new THREE.BufferAttribute(new Uint8Array(D),4,true));g.setAttribute('cn',new THREE.BufferAttribute(new Uint8Array(N),4,true));g.setAttribute('cg',new THREE.BufferAttribute(new Uint8Array(G),4,true));g.setIndex(I);
  TVT.uni.t={value:tex};
@@ -4802,6 +4828,59 @@ TVT.solid=function(K){
    'if(vD.a>0.03){float a=vN.a*6.283185;vec3 M=vec3(sin(a),0.0,cos(a)),V=normalize(vV),R=reflect(V,M);float c=abs(dot(V,M)),f=vD.a*(0.30+0.70*pow(1.0-c,3.0));d=mix(d,mirror(R,1.0),f);n+=mirror(R,0.0)*f*0.4;}'+
    'gl_FragColor=vec4(mix(mix(n,d*uL,uD),fogColor,smoothstep(fogNear,fogFar,vF)),1.0);}'}));
  m.name='tvt_solid';m.renderOrder=7;m.userData.tvt=1;TVT.root.add(m);TVT.tris2=I.length/3;};
+// 大通交番, the police box in front of the tower's north-west foot (Street View 2025-08,
+// four views from the street; outline from the city survey): a low white front with a deep
+// canopy, door bay in the middle, grid windows both sides, brown tiled end walls with
+// KOBAN in black, a plain white block of two storeys behind. Front looks north (-z).
+TVT.KB=2.36; // top of the park path it stands on
+TVT.koban=function(quad,box,K){
+ var Y=TVT.KB,WH=[1.22,1.22,1.20],WN=[0.105,0.090,0.055];
+ function o(x){x=x||{};if(!x.k)x.k=WH;if(!x.add)x.add=WN;return x;}
+ function N(x0,x1,y0,y1,z,q){quad([[x1,Y+y0,z],[x0,Y+y0,z],[x0,Y+y1,z],[x1,Y+y1,z]],o(q));}
+ function W(x,z0,z1,y0,y1,q){quad([[x,Y+y0,z0],[x,Y+y0,z1],[x,Y+y1,z1],[x,Y+y1,z0]],o(q));}
+ function E(x,z0,z1,y0,y1,q){quad([[x,Y+y0,z1],[x,Y+y0,z0],[x,Y+y1,z0],[x,Y+y1,z1]],o(q));}
+ function B(x0,y0,z0,x1,y1,z1,q,skip){q=o(q);box(x0,Y+y0,z0,x1,Y+y1,z1,q,skip);}
+ var SN={d:'snow',k:K.SNOW,add:[0.02,0.02,0.02]},TI={d:'ktile',k:[1.42,1.38,1.36]},LIT=[0.36,0.36,0.325];
+ var XL=-14.2,XR=-4.5,ZF=-29.55; // outer faces of the end walls, window line
+ // front: sill, grid window, soffit light falls on it at night
+ [[-13.9,-11.2],[-7.8,-4.8]].forEach(function(s){var w=s[1]-s[0];
+  N(s[0],s[1],-1,0.75,ZF,{oc:[0.62,0.62,0.9,0.9],add:[0.24,0.24,0.215]});N(s[0],s[1],3.5,3.75,ZF,{occ:0.55,add:LIT});
+  N(s[0]+0.08,s[1]-0.08,0.75,3.5,ZF+0.06,{d:'kwind',n:'kwinn',k:[1,1,1],em:1.0,g:0.40,occ:0.86,add:[0,0,0]});});
+ // door bay: two cheek walls out to the edge of the canopy, louvre with the name, sliding door
+ [[-11.2,-10.92],[-8.08,-7.8]].forEach(function(s){B(s[0],-1,-30.85,s[1],3.75,ZF,{oc:[0.66,0.66,0.9,0.9],add:[0.30,0.30,0.27]},'su');});
+ N(-10.92,-8.08,2.72,3.75,-30.45,{d:'klou',k:[1,1,1],add:[0.42,0.42,0.38],occ:0.9});quad([[-10.92,Y+2.72,-30.45],[-8.08,Y+2.72,-30.45],[-8.08,Y+2.72,-29.95],[-10.92,Y+2.72,-29.95]],o({occ:0.5,add:LIT}));
+ N(-10.92,-8.08,0.06,2.72,-29.95,{d:'kdoord',n:'kdoorn',k:[1,1,1],em:1.02,g:0.35,occ:0.9,add:[0,0,0]});
+ quad([[-10.92,Y+0.06,-29.95],[-8.08,Y+0.06,-29.95],[-8.08,Y+0.06,-30.9],[-10.92,Y+0.06,-30.9]],{k:[0.52,0.52,0.52],occ:0.75,add:[0.20,0.20,0.18]});
+ // canopy: white edge, pale underside, snow on top (the low roof carries on behind it)
+ B(XL+0.3,3.75,-31.0,XR-0.3,4.02,-25.4,{},'stu');N(XL+0.3,XR-0.3,3.4,3.75,-31.0,{});
+ quad([[XL+0.3,Y+3.4,-31.0],[XR-0.3,Y+3.4,-31.0],[XR-0.3,Y+3.75,ZF],[XL+0.3,Y+3.75,ZF]],o({k:[1.1,1.1,1.08],occ:0.55,add:[0.34,0.34,0.31]}));
+ W(XL+0.3,-31.0,-30.1,3.4,3.75);E(XR-0.3,-31.0,-30.1,3.4,3.75);
+ B(XL+0.4,4.02,-30.9,XR-0.4,4.16,-25.4,SN,'su');
+ // gold badge on the canopy edge: a plain disc
+ (function(){var x=-9.5,y=Y+3.72,z=-31.05,n=8;for(var i=0;i<n;i++){var a=i/n*6.2832,b=(i+1)/n*6.2832,r=0.15;quad([[x,y,z-0.05],[x-Math.cos(a)*r,y+Math.sin(a)*r,z],[x-Math.cos(b)*r,y+Math.sin(b)*r,z],[x-Math.cos(b)*r,y+Math.sin(b)*r,z]],{k:[1.0,0.74,0.24],add:[0.16,0.11,0.03]});}})();
+ // end walls, each: tiles with the word, white panel over a side window, tiles, all under a white coping
+ [[XL,W,1],[XR,E,-1]].forEach(function(s){var x=s[0],w=s[1],d=s[2];
+  w(x,-30.1,-27.9,-1,3.34,{d:'ktile',k:TI.k,add:[0.09,0.085,0.07],u:[0,0,0.55,1],oc:[0.7,0.7,1,1]});w(x,-30.1,-27.9,3.34,3.95,{d:'kword',k:TI.k,add:[0.16,0.15,0.13]});
+  w(x+d*0.05,-27.9,-26.25,2.75,3.95);w(x+d*0.05,-27.9,-26.25,-1,0.72,{oc:[0.7,0.7,0.95,0.95]});
+  w(x+d*0.14,-27.9,-26.25,0.72,2.75,{d:'kswd',n:'kswn',k:[1,1,1],em:0.92,g:0.35,add:[0,0,0]});
+  w(x,-26.25,-24.65,-1,3.95,{d:'ktile',k:TI.k,add:[0.06,0.055,0.045],u:[0.5,0,0.9,1],oc:[0.7,0.7,1,1]});
+  B(Math.min(x-d*0.04,x+d*0.36),3.95,-30.14,Math.max(x-d*0.04,x+d*0.36),4.1,-24.6,{top:SN},'');
+  N(Math.min(x,x+d*0.3),Math.max(x,x+d*0.3),-1,3.95,-30.1,{oc:[0.7,0.7,1,1]});
+  (d>0?E:W)(x+d*0.3,-30.1,ZF,-1,3.75,{oc:[0.62,0.62,0.85,0.85],add:[0.26,0.26,0.235]});
+  // back of the end wall and its inner side above the roof
+  var ix=x+d*0.3;(d>0?E:W)(ix,-30.1,-25.4,3.7,3.95);quad(d>0?[[x,Y-1,-24.65],[-13.4,Y-1,-24.65],[-13.4,Y+3.95,-24.65],[x,Y+3.95,-24.65]]:[[-5.2,Y-1,-24.65],[x,Y-1,-24.65],[x,Y+3.95,-24.65],[-5.2,Y+3.95,-24.65]],o());
+  // red lamp by the word
+  ball(x-d*0.08,3.65,-29.94,0.14);});
+ // the block behind: small windows, back door, a ladder up to its roof
+ B(-13.4,-1,-25.4,-5.2,6.62,-21.55,{occ:0.97,top:SN},'u');B(-13.48,6.62,-25.48,-5.12,6.74,-21.47,{top:SN},'');
+ W(-13.44,-24.5,-22.95,4.1,5.45,{d:'kswd',n:'kswn',k:[1,1,1],em:0.55,g:0.4,add:[0,0,0]});
+ [[-12.45,-11.95,4.35,5.4],[-7.25,-6.85,5.05,5.6]].forEach(function(q){N(q[0],q[1],q[2],q[3],-25.44,{k:[0.20,0.23,0.25],g:0.4});N(q[0]-0.06,q[1]+0.06,q[2]-0.09,q[2],-25.5,{k:K.GREY});});
+ W(-13.44,-22.7,-21.85,-0.1,2.05,{k:[0.56,0.58,0.60]});N(-10.3,-9.2,4.9,5.0,-25.43,{k:K.GREY});
+ [-6.32,-5.92].forEach(function(x){B(x,4.0,-25.62,x+0.05,7.5,-25.56,{k:K.GREY},'u');});for(var i=0;i<9;i++)B(-6.3,4.3+i*0.35,-25.61,-5.9,4.34+i*0.35,-25.57,{k:K.GREY},'ewu');
+ // two red lamps on the cheek walls
+ function ball(x,y,z,r){for(var i=0;i<8;i++)for(var j=0;j<4;j++){var a=i/8*6.2832,b=(i+1)/8*6.2832,u=(j-2)/4*3.1416,v=(j-1)/4*3.1416,f=function(q,e){return[x+Math.cos(q)*Math.cos(e)*r,Y+y+Math.sin(e)*r,z-Math.sin(q)*Math.cos(e)*r];};
+   var p=[f(a,u),f(b,u),f(b,v),f(a,v)];if(j===0)p=[f(a,u),f(b,v),f(a,v),f(a,v)];quad(p,{k:[0.95,0.09,0.06],add:[0.95,0.13,0.08]});}}
+ [-11.06,-7.94].forEach(function(x){ball(x,3.2,-30.97,0.15);});};
 // the clock: amber figures over a white name on black, four sides, Sapporo time,
 // twelve-hour figures as on the real one. Left half of the picture = day, right half = night.
 TVT.DIG={0:[[[0,.35],[.35,0],[.65,0],[1,.35],[1,1.65],[.65,2],[.35,2],[0,1.65],[0,.35]]],1:[[[.2,.3],[.55,0],[.55,2]]],2:[[[0,.45],[0,.35],[.35,0],[.65,0],[1,.35],[1,.7],[0,2],[1,2]]],
@@ -4857,6 +4936,8 @@ TVT.lamps=function(NODES,F,rnd,fogF){
  for(var y=30,j=0;y<89;y+=4.98,j++){if(y>60&&y<71)continue;add([j%2?1.5:-1.5,y,j%2?-1.2:1.2],3.6,[1,0.74,0.30],0);add([j%2?-1.2:1.2,y+2.2,j%2?1.5:-1.5],2.6,[1,0.66,0.22],0);}
  [[32,34],[44,30],[56,26],[78,24],[102,22],[114,18]].forEach(function(q){add([0,q[0],0],q[1],[0.15,0.075,0.012],1);});
  add([0,34,0],20,[0.20,0.10,0.015],1);add([0,46,0],18,[0.16,0.08,0.012],1);
+ // the police box: red lamps, light under its canopy
+ [[-11.06,3.18,-31.3],[-7.94,3.18,-31.3],[-14.42,3.65,-29.9],[-4.28,3.65,-29.9]].forEach(function(q){add([q[0],TVT.KB+q[1],q[2]],1.5,[0.9,0.10,0.04],0);});
  var RD=[1,0.10,0.13],OR=[1,0.25,0.10],VI=[0.55,0.24,1],BL=[0.16,0.24,1];
  NODES.forEach(function(q){var u=rnd(),big=q[1];add(q[0],big?3.6:2.3,big?(u<0.7?RD:u<0.86?VI:BL):(u<0.44?RD:u<0.62?OR:u<0.82?VI:BL),2);});
  var g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(P,3));g.setAttribute('c',new THREE.Float32BufferAttribute(C,3));g.setAttribute('s',new THREE.Float32BufferAttribute(A,3));g.setAttribute('nr',new THREE.Float32BufferAttribute(B,3));
@@ -4872,7 +4953,7 @@ TVT.lamps=function(NODES,F,rnd,fogF){
 // shade under the house and round the feet; at night the light that falls out from it
 TVT.ground=function(){var cv=document.createElement('canvas');cv.width=cv.height=256;var g=cv.getContext('2d'),K=256/64,c=128;
  function blob(x,z,rx,rz,a){g.save();g.translate(c+x*K,c+z*K);g.scale(rx*K,rz*K);var q=g.createRadialGradient(0,0,0,0,0,1);q.addColorStop(0,'rgba(0,0,0,'+a+')');q.addColorStop(0.55,'rgba(0,0,0,'+a*0.62+')');q.addColorStop(1,'rgba(0,0,0,0)');g.fillStyle=q;g.beginPath();g.arc(0,0,1,0,7);g.fill();g.restore();}
- blob(0,-1,31,31,0.62);[[-17.6,-17.6],[17.6,-17.6],[17.6,17.6],[-17.6,17.6]].forEach(function(p){blob(p[0],p[1],4.5,4.5,0.55);});blob(0,-20,14,6,0.4);
+ blob(0,-1,31,31,0.62);[[-17.6,-17.6],[17.6,-17.6],[17.6,17.6],[-17.6,17.6]].forEach(function(p){blob(p[0],p[1],4.5,4.5,0.55);});blob(0,-20,14,6,0.4);blob(-9.4,-26.6,7.6,7.4,0.75);
  var t=new THREE.CanvasTexture(cv);TVT.uni.gr={value:t};
  // the lawn block under the tower ends 23.7 m east of its axis
  var p=new THREE.PlaneGeometry(55.7,64);p.rotateX(-Math.PI/2);p.translate(-4.15,0,0);
@@ -4880,7 +4961,7 @@ TVT.ground=function(){var cv=document.createElement('canvas');cv.width=cv.height
   blending:THREE.CustomBlending,blendEquation:THREE.AddEquation,blendSrc:THREE.OneFactor,blendDst:THREE.OneMinusSrcAlphaFactor,
   vertexShader:'varying vec2 vU;varying vec2 p;varying float vF;void main(){p=position.xz;vU=vec2(p.x/64.0+0.5,0.5-p.y/64.0);vec4 mv=modelViewMatrix*vec4(position,1.0);vF=-mv.z;gl_Position=projectionMatrix*mv;}',
   fragmentShader:'uniform sampler2D gr;uniform float uD;uniform float uG;varying vec2 vU;varying vec2 p;varying float vF;void main(){float a=texture2D(gr,vU).a,r=length(p),f=smoothstep(900.0,300.0,vF);'+
-   'vec3 w=mix(vec3(0.16,0.10,0.05),vec3(0.26,0.155,0.055),uG)*exp(-r*r/420.0)*(1.0-smoothstep(0.0,0.75,uD));gl_FragColor=vec4(w*f,a*mix(0.30,0.62,uD)*f);}'}));
+   'vec3 w=mix(vec3(0.16,0.10,0.05),vec3(0.26,0.155,0.055),uG)*exp(-r*r/420.0)*(1.0-smoothstep(0.0,0.75,uD));vec2 q=(p-vec2(-9.5,-31.2))/vec2(6.2,3.4);w+=vec3(0.30,0.31,0.27)*exp(-dot(q,q))*(1.0-smoothstep(0.0,0.75,uD));gl_FragColor=vec4(w*f,a*mix(0.30,0.62,uD)*f);}'}));
  m.position.set(0,2.42,0);m.renderOrder=6.1;m.name='tvt_ground';m.userData.tvt=1;TVT.root.add(m);};
 TVT.frame=function(day,time){if(!TVT.pts)return;var U=TVT.uni,d=Math.max(0,Math.min(1,(day-0.04)/0.40));d=d*d*(3-2*d);
  var h=(typeof fxSliderEl!=='undefined'&&(fxSliderEl&&fxSliderEl.dataset.moved)||qp.get('fxTime')!==null)?fxHour:((Date.now()/36e5+9)%24),H=Math.floor(h)%12||12,M=Math.floor((h%1)*60),s=H+':'+(M<10?'0':'')+M;
@@ -9885,38 +9966,38 @@ TVT.frame=function(day,time){if(!TVT.pts)return;var U=TVT.uni,d=Math.max(0,Math.
  (function koban(){
   var KOBAN=[
    // 薄野交番 is a real building in FACE (tools/susukino, koban())
-   [346.4,-257.7,'大通交番','ODORI KOBAN',9.3,9.8,0.68,1.9], // size and place of the city survey: at 16 x 12 m it stood in the TV Tower's leg; 1.9 = up onto the park's snow (v236)
+   // 大通交番 is a real building beside the TV Tower (TVT.koban)
    [-173.5,-865.9,'札幌駅前交番','SAPPORO EKIMAE KOBAN',16.4,6.6,0.62],
    [-309,344,'南三条交番','MINAMI-SANJO KOBAN',7.8,5.4]];
   KOBAN.forEach(function(k){
    // 0.6 m wider than the data outline: drawn flush, its walls and signs
    // shared a plane with the PLATEAU body there and showed ragged
    // patches (owner 2026-12-19 「これが交番か？」)
-   var f=k[6]||1,y0=k[7]||0,x=k[0],z=k[1],kw=(k[4]||16)+0.6,kd=(k[5]||12)+0.6;
+   var f=k[6]||1,x=k[0],z=k[1],kw=(k[4]||16)+0.6,kd=(k[5]||12)+0.6;
    var tex=facadeTex(kw,8,'#e8ecf0','rgba(40,58,84,0.95)',4,2,0.55);
    // Drawn with normal depth testing: with depthTest off the koban
    // showed through the TV tower (and every other building) from far
    // away. The data building under each koban is hidden by
    // handDropPlateau instead.
-   texBox(kw,8.5*f,kd,x,y0+4.25*f,z,tex,0x2c3a4a);
-   lmBoxMesh(kw+0.5,1.1*f,kd+0.5,x,y0+9.05*f,z,0x2c3a4a,0.97); // roof
-   lmBox(kw+0.5,0.7*f,kd+0.5,x,y0+9.95*f,z,0xdfe7ef,0.9);           // snow
+   texBox(kw,8.5*f,kd,x,4.25*f,z,tex,0x2c3a4a);
+   lmBoxMesh(kw+0.5,1.1*f,kd+0.5,x,9.05*f,z,0x2c3a4a,0.97); // roof
+   lmBox(kw+0.5,0.7*f,kd+0.5,x,9.95*f,z,0xdfe7ef,0.9);           // snow
    // glass front + entrance light (south face)
    var glass=new THREE.Mesh(new THREE.PlaneGeometry(kw-4,5.5*f),
     new THREE.MeshBasicMaterial({color:0xffe2b0,transparent:true,opacity:0.85,depthWrite:false}));
    var kS=gridP(x,z,0,kd/2+0.15),kN=gridP(x,z,0,-kd/2-0.15),kT=gridP(x,z,0,Math.min(4,kd/2-0.6));
-   glass.position.set(kS[0],y0+3.2*f,kS[1]);glass.rotation.y=0.184;glass.renderOrder=9;scene.add(glass);
+   glass.position.set(kS[0],3.2*f,kS[1]);glass.rotation.y=0.184;glass.renderOrder=9;scene.add(glass);
    // sign band: 交番 / POLICE, both faces
-   signPlane(L3('交番','POLICE'),(kw-1)*f,3.4*f,kS[0],y0+7.6*f,kS[1],0.184,'#123a6e','#ffffff');
-   signPlane(L3('交番','POLICE'),(kw-1)*f,3.4*f,kN[0],y0+7.6*f,kN[1],Math.PI+0.184,'#123a6e','#ffffff');
-   signPlane(L3(k[2],k[3]),kw*f,3.2*f,kT[0],y0+11.7*f,kT[1],0.184,'#ffffff','#123a6e');
+   signPlane(L3('交番','POLICE'),(kw-1)*f,3.4*f,kS[0],7.6*f,kS[1],0.184,'#123a6e','#ffffff');
+   signPlane(L3('交番','POLICE'),(kw-1)*f,3.4*f,kN[0],7.6*f,kN[1],Math.PI+0.184,'#123a6e','#ffffff');
+   signPlane(L3(k[2],k[3]),kw*f,3.2*f,kT[0],11.7*f,kT[1],0.184,'#ffffff','#123a6e');
    // red lamp on a pole at the corner, with glow
    var kw0=kw-0.6,kd0=kd-0.6; // lamp stays where it was (data outline)
    var small=kw<10||kd<8,lp=small?gridP(x,z,kw0/2-1,kd0/2-1):gridP(x,z,kw0/2+1.5,kd0/2+1),lampX=lp[0],lampZ=lp[1];
-   lmBox(0.5,11*f,0.5,lampX,y0+5.5*f,lampZ,0x3a444e,0.95);
+   lmBox(0.5,11*f,0.5,lampX,5.5*f,lampZ,0x3a444e,0.95);
    var lamp=new THREE.Mesh(new THREE.SphereGeometry(small?1.0:1.7,14,10),
     new THREE.MeshBasicMaterial({color:0xff2a22,transparent:true,opacity:0.98,depthWrite:false}));
-   lamp.position.set(lampX,y0+11.6*f,lampZ);lamp.renderOrder=10;scene.add(lamp);
+   lamp.position.set(lampX,11.6*f,lampZ);lamp.renderOrder=10;scene.add(lamp);
    var glow=new THREE.Mesh(new THREE.SphereGeometry(small?1.8:3.6,14,10),
     new THREE.MeshBasicMaterial({color:0xff5040,transparent:true,opacity:0.28,
      blending:THREE.AdditiveBlending,depthWrite:false}));

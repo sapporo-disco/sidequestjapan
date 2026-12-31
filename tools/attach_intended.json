@@ -32,12 +32,6 @@
    "reason": "庇は小屋より張り出す（Claude判定23:56）／大通公園を地図の位置へ移したので位置を更新（Claude 2026-12-16）"
   },
   {
-   "key": "OVERHANG | 大通交番 | hut < munichMarket < landmarks | 320,-245",
-   "building": "ミュンヒェン小屋",
-   "part": "庇",
-   "reason": "庇は小屋より張り出す（Claude判定23:56）／大通公園を地図の位置へ移したので位置を更新（Claude 2026-12-16）"
-  },
-  {
    "key": "OVERHANG | tvtower | hut < munichMarket < landmarks | 325,-210",
    "building": "ミュンヒェン小屋",
    "part": "庇",

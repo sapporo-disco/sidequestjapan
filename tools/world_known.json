@@ -23,7 +23,7 @@
  "sign|signPlane<kita4nishi3|Plane": 2,
  "sign|texPlane<yodobashi|Plane": 2,
  "sign|texPlane<akarenga|Plane": 2,
- "sign|signPlane<koban|Plane": 4,
+ "sign|signPlane<koban|Plane": 2,
  "sign|signPlane<nakajimaPark|Plane": 2,
  "sign|signPlane<nakajimaDetail|Plane": 2,
  "over|busTerminal<landmarks|Box": 1,
