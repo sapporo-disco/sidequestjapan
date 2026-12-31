@@ -32,12 +32,6 @@
    "reason": "庇は小屋より張り出す（Claude判定23:56）／大通公園を地図の位置へ移したので位置を更新（Claude 2026-12-16）"
   },
   {
-   "key": "OVERHANG | 大通交番 | hut < munichMarket < landmarks | 320,-245",
-   "building": "ミュンヒェン小屋",
-   "part": "庇",
-   "reason": "庇は小屋より張り出す（Claude判定23:56）／大通公園を地図の位置へ移したので位置を更新（Claude 2026-12-16）"
-  },
-  {
    "key": "OVERHANG | tvtower | hut < munichMarket < landmarks | 325,-210",
    "building": "ミュンヒェン小屋",
    "part": "庇",
@@ -72,18 +66,6 @@
    "building": "ポールスター",
    "part": "円錐屋根",
    "reason": "円錐屋根は張り出す形（Claude判定23:56）"
-  },
-  {
-   "key": "OVERHANG | tvtower |  | 360,-215",
-   "building": "テレビ塔",
-   "part": "展望デッキの円筒",
-   "reason": "円筒デッキは塔の脚より張り出す形が実物（Claude判定23:56）"
-  },
-  {
-   "key": "OVERHANG | tvtower | tvTower < landmarks < ? | 360,-230",
-   "building": "テレビ塔",
-   "part": "展望デッキの円筒",
-   "reason": "円筒デッキは塔の脚より張り出す形が実物（Claude判定23:56）"
   },
   {
    "key": "OVERHANG | 南三条交番 | ? < koban < landmarks | -295,350",
