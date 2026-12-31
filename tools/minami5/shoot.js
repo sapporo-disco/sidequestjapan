@@ -1,6 +1,7 @@
 // node tools/minami5/shoot.js DIST PREFIX name,... [day|night|both] [URLQ]
 // Fixed cameras round the crossing of Minami-5 and Ekimae-dori. The p-* views stand where アニキ took the
 // photos of 2026-12-31 (position, tilt and lens worked out from the survey corners in the photo).
+// SITE=https://sidequestjapan.com fetches every file from the live site into DIST (an empty folder) and shows that.
 // Needs puppeteer-core and @sparticuz/chromium (npm install --prefix DIR, then NODE_PATH=DIR/node_modules).
 const http=require('http'),fs=require('fs'),path=require('path'),puppeteer=require('puppeteer-core');
 let C=require('@sparticuz/chromium');C=C.default||C;
@@ -14,7 +15,7 @@ const L={ // from a,y,b to a,y,b, fov (landscape)
 const views={};for(const k in P){const p=P[k],y=p[3]*Math.PI/180,t=p[4]*Math.PI/180;views['p-'+k]={v:[p[0],p[1],p[2],p[0]+50*Math.sin(y)*Math.cos(t),p[1]+50*Math.sin(t),p[2]-50*Math.cos(y)*Math.cos(t),2*Math.atan(1000/p[5])*180/Math.PI],s:[750,1000]};}
 for(const k in L)views[k]={v:L[k],s:[1200,800]};
 (async()=>{
- const srv=http.createServer((q,r)=>{let p=decodeURIComponent(q.url.split('?')[0]);if(p.endsWith('/'))p+='index.html';const f=path.join(DIST,p);if(!fs.existsSync(f)||fs.statSync(f).isDirectory()){r.writeHead(404);r.end();return;}r.writeHead(200,{'Content-Type':MIME[path.extname(f)]||'application/octet-stream'});fs.createReadStream(f).pipe(r);});
+ const srv=http.createServer((q,r)=>{let p=decodeURIComponent(q.url.split('?')[0]);const live=process.env.SITE&&process.env.SITE+q.url;if(p.endsWith('/'))p+='index.html';const f=path.join(DIST,p);if(live&&!fs.existsSync(f)&&!p.includes('..')){fs.mkdirSync(path.dirname(f),{recursive:true});require('child_process').spawnSync('curl',['-sfL','--retry','3','-o',f,live]);}if(!fs.existsSync(f)||fs.statSync(f).isDirectory()){r.writeHead(404);r.end();return;}r.writeHead(200,{'Content-Type':MIME[path.extname(f)]||'application/octet-stream'});fs.createReadStream(f).pipe(r);});
  await new Promise(r=>srv.listen(0,'127.0.0.1',r));
  const b=await puppeteer.launch({executablePath:await C.executablePath(),args:[...C.args,'--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist'],headless:'shell',protocolTimeout:600000});
  const pg=await b.newPage();await pg.setViewport({width:750,height:1000,deviceScaleFactor:1});
