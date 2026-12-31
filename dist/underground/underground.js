@@ -4832,7 +4832,7 @@ TVT.solid=function(K){
 // four views from the street; outline from the city survey): a low white front with a deep
 // canopy, door bay in the middle, grid windows both sides, brown tiled end walls with
 // KOBAN in black, a plain white block of two storeys behind. Front looks north (-z).
-TVT.KB=2.36; // top of the park path it stands on
+TVT.KB=2.27; // top of the park path it stands on
 TVT.koban=function(quad,box,K){
  var Y=TVT.KB,WH=[1.22,1.22,1.20],WN=[0.105,0.090,0.055];
  function o(x){x=x||{};if(!x.k)x.k=WH;if(!x.add)x.add=WN;return x;}
@@ -4843,9 +4843,9 @@ TVT.koban=function(quad,box,K){
  var SN={d:'snow',k:K.SNOW,add:[0.02,0.02,0.02]},TI={d:'ktile',k:[1.42,1.38,1.36]},LIT=[0.36,0.36,0.325];
  var XL=-14.2,XR=-4.5,ZF=-29.55; // outer faces of the end walls, window line
  // front: sill, grid window, soffit light falls on it at night
- [[-13.9,-11.2],[-7.8,-4.8]].forEach(function(s){var w=s[1]-s[0];
-  N(s[0],s[1],-1,0.75,ZF,{oc:[0.62,0.62,0.9,0.9],add:[0.24,0.24,0.215]});N(s[0],s[1],3.5,3.75,ZF,{occ:0.55,add:LIT});
-  N(s[0]+0.08,s[1]-0.08,0.75,3.5,ZF+0.06,{d:'kwind',n:'kwinn',k:[1,1,1],em:1.0,g:0.40,occ:0.86,add:[0,0,0]});});
+ [[-13.92,-11.18],[-7.82,-4.78]].forEach(function(s){var w=s[1]-s[0];
+  N(s[0],s[1],-1,0.75,ZF,{oc:[0.62,0.62,0.9,0.9],add:[0.24,0.24,0.215]});N(s[0],s[1],3.5,3.8,ZF,{occ:0.55,add:LIT});
+  N(s[0],s[1],0.75,3.5,ZF,{d:'kwind',n:'kwinn',k:[1,1,1],em:1.0,g:0.40,occ:0.86,add:[0,0,0]});});
  // door bay: two cheek walls out to the edge of the canopy, louvre with the name, sliding door
  [[-11.2,-10.92],[-8.08,-7.8]].forEach(function(s){B(s[0],-1,-30.85,s[1],3.75,ZF,{oc:[0.66,0.66,0.9,0.9],add:[0.30,0.30,0.27]},'su');});
  N(-10.92,-8.08,2.72,3.75,-30.45,{d:'klou',k:[1,1,1],add:[0.42,0.42,0.38],occ:0.9});quad([[-10.92,Y+2.72,-30.45],[-8.08,Y+2.72,-30.45],[-8.08,Y+2.72,-29.95],[-10.92,Y+2.72,-29.95]],o({occ:0.5,add:LIT}));
@@ -4962,7 +4962,7 @@ TVT.ground=function(){var cv=document.createElement('canvas');cv.width=cv.height
   vertexShader:'varying vec2 vU;varying vec2 p;varying float vF;void main(){p=position.xz;vU=vec2(p.x/64.0+0.5,0.5-p.y/64.0);vec4 mv=modelViewMatrix*vec4(position,1.0);vF=-mv.z;gl_Position=projectionMatrix*mv;}',
   fragmentShader:'uniform sampler2D gr;uniform float uD;uniform float uG;varying vec2 vU;varying vec2 p;varying float vF;void main(){float a=texture2D(gr,vU).a,r=length(p),f=smoothstep(900.0,300.0,vF);'+
    'vec3 w=mix(vec3(0.16,0.10,0.05),vec3(0.26,0.155,0.055),uG)*exp(-r*r/420.0)*(1.0-smoothstep(0.0,0.75,uD));vec2 q=(p-vec2(-9.5,-31.2))/vec2(6.2,3.4);w+=vec3(0.30,0.31,0.27)*exp(-dot(q,q))*(1.0-smoothstep(0.0,0.75,uD));gl_FragColor=vec4(w*f,a*mix(0.30,0.62,uD)*f);}'}));
- m.position.set(0,2.42,0);m.renderOrder=6.1;m.name='tvt_ground';m.userData.tvt=1;TVT.root.add(m);};
+ m.position.set(0,2.30,0);m.renderOrder=6.1;m.name='tvt_ground';m.userData.tvt=1;TVT.root.add(m);};
 TVT.frame=function(day,time){if(!TVT.pts)return;var U=TVT.uni,d=Math.max(0,Math.min(1,(day-0.04)/0.40));d=d*d*(3-2*d);
  var h=(typeof fxSliderEl!=='undefined'&&(fxSliderEl&&fxSliderEl.dataset.moved)||qp.get('fxTime')!==null)?fxHour:((Date.now()/36e5+9)%24),H=Math.floor(h)%12||12,M=Math.floor((h%1)*60),s=H+':'+(M<10?'0':'')+M;
  if(s!==TVT.shown)TVT.draw(s);
