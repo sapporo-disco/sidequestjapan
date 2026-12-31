@@ -1787,7 +1787,7 @@ function ptsFix(scene,night){
  var now=performance.now();
  if(now-PTS_T>2000){PTS_T=now;scene.traverse(function(o){
   if(!o.isPoints||!o.material||o.material.userData.ptsFix)return;var m=o.material;m.userData.ptsFix=1;
-  m.userData.wi=m.blending===THREE.AdditiveBlending&&(m.vertexColors||m.color.getHex()===0x7a4dff);
+  m.userData.wi=m.blending===THREE.AdditiveBlending&&(m.vertexColors||(m.color&&m.color.getHex()===0x7a4dff));
   m.userData.op=m.opacity;
   // LED bulbs stay small dots (they are bulbs on branches, not balls of light)
   var cap=m.userData.wi?'gl_PointSize*=smoothstep(3.0,16.0,-mvPosition.z);gl_PointSize=min(gl_PointSize,9.0);'

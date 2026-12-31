@@ -3,7 +3,8 @@
 import numpy as np,time,sys,os,json,re
 from PIL import Image,ImageFilter
 from scipy import ndimage as nd
-A0,A1,B0,B1=-128,128,-72,200
+A0,A1,B0,B1=-152,152,-96,216 # the ground map, metres; 4 px a metre (the same numbers stand in SNW.frag, SNW.build, susF and capture.js)
+SA,SB=-128,-72 # where the street-front pictures begin
 t0=time.time()
 HERE=os.path.dirname(os.path.abspath(__file__));OUT=os.path.join(HERE,'../../dist/underground/susukino/night/');CAP=sys.argv[1]
 def load(k):
@@ -23,7 +24,7 @@ for k in 'E W N S N5 S5'.split():
 S=np.concatenate(rows,0);al=np.clip(S[...,3:],0,1);rgb=np.where(al>.02,S[...,:3]/np.maximum(al,.02),0)
 im=(np.dstack([np.clip(rgb,0,1),al])*255).astype(np.uint8);Image.fromarray(im,'RGBA').save(OUT+'strip.webp',quality=70,method=6)
 # ---- light ----
-nx,ny=256,272
+nx,ny=304,312
 gx,gy=np.meshgrid(np.arange(nx)+A0+.5,np.arange(ny)+B0+.5)
 E=np.zeros((ny,nx,3),np.float32);D=np.zeros((ny,nx,2),np.float32)
 def emit(px,py,pz,nxn,nyn,L): # patches: position a, b, y ; normal ; power rgb
@@ -41,7 +42,7 @@ for k,(n,ax) in dict(E=((-1,0),'b'),W=((1,0),'b'),N=((0,1),'a'),S=((0,-1),'a'),N
     c,h,d=strip(k);L=(c**2.2)*h[...,None];q=8
     H_,W_=192//q,c.shape[1]//q
     Lp=L.reshape(H_,q,W_,q,3).mean((1,3));hp=h.reshape(H_,q,W_,q).mean((1,3));dp=(d*h).reshape(H_,q,W_,q).mean((1,3))/np.maximum(hp,.01)
-    yy,xx=np.mgrid[0:H_,0:W_];y=48-(yy+.5)*q/4;s=(xx+.5)*q/4+(B0 if ax=='b' else A0)
+    yy,xx=np.mgrid[0:H_,0:W_];y=48-(yy+.5)*q/4;s=(xx+.5)*q/4+(SB if ax=='b' else SA)
     m=(Lp.mean(-1)>.004)
     base=dict(E=-2,W=2,N=-20,S=11,N5=131,S5=132)[k];sg=dict(E=1,W=-1,N=-1,S=1,N5=-1,S5=1)[k];pl=base+sg*dp
     pa,pb=(pl,s) if ax=='b' else (s,pl)
@@ -49,7 +50,7 @@ for k,(n,ax) in dict(E=((-1,0),'b'),W=((1,0),'b'),N=((0,1),'a'),S=((0,-1),'a'),N
     print(k,m.sum(),round(time.time()-t0,1))
 SIGN=E.copy()
 # ---- street lamps ----
-LM=json.loads(re.search(r'SNW\.LAMP=(\[\[.*?\]\]);',open(os.path.join(HERE,'../../dist/underground/underground.js')).read()).group(1));lamps=[(q[0]+q[2]*2.2,q[1]+q[3]*2.2) for q in LM]+[(-6.7,26.3),(-6.7,42.3),(-6.7,58.6)]+[(s*12.5,b) for b in(-66,-50,-34) for s in(-1,1)]
+LM=json.loads(re.search(r'SNW\.LAMP=(\[\[.*?\]\]);',open(os.path.join(HERE,'../../dist/underground/underground.js')).read()).group(1));lamps=[(q[0]+q[2]*2.2,q[1]+q[3]*2.2) for q in LM]+[(-6.7,26.3),(-6.7,42.3),(-6.7,58.6)]+[(s*12.5,b) for b in(-90,-66,-50,-34) for s in(-1,1)]+[(s*121,b) for s in(-1,1) for b in range(-80,216,28)]
 lp=np.array(lamps,np.float32);e,dd=emit(lp[:,0],lp[:,1],np.full(len(lp),6.8,np.float32),None,None,np.tile(np.array([[1.0,.91,.80]],np.float32)*140,(len(lp),1)));E+=e;D+=dd*1.0
 # ---- shade ----
 T=load('top');H4=150-T['dist'];H4[~T['hit']]=0
@@ -65,7 +66,7 @@ op/=16
 m4=bld.astype(np.float32);near=1-np.clip(1.15*nd.gaussian_filter(m4,2.2)+.75*nd.gaussian_filter(m4,7),0,1) # 4 px a metre
 print('light',np.percentile(E[(H1<1)],[5,50,95],axis=0).round(3).tolist(),'sign',np.percentile(SIGN[H1<1],[50,95],axis=0).round(3).tolist(),round(time.time()-t0,1))
 # ---- what lies on the ground (4 px a metre): R = snow cover, G = wet gloss, B = worn white paint ----
-W,H=1024,1088
+W,H=1216,1248
 b,a=np.mgrid[0:H,0:W].astype(np.float32);a=a/4+A0+.125;b=b/4+B0+.125
 def noise(s,seed,ax=1,ay=1):
     r=np.random.default_rng(seed);n=nd.gaussian_filter(r.standard_normal((H,W)),(s*4*ay,s*4*ax),mode='wrap');return n/n.std()
@@ -74,7 +75,7 @@ def rect(x0,x1,y0,y1,s=.35): # soft edged, a little ragged
     r=.35*n1+.12*n3;f=lambda v:np.clip(v/s+.5,0,1);return f(a-x0+r)*f(x1-a+r)*f(b-y0+r)*f(y1-b+r)
 hw=np.where(b<-28,11.2,8.0)
 road=np.zeros((H,W),np.float32)
-R=[(-8,8,-20,200),(-11.2,11.2,-80,-20),(-130,130,-25.2,4.8),(-130,130,69.6,76.4),(-130,130,124.6,138.4),(-130,130,185,194),(-130,130,-67,-60.5),(-130,-122.5,-80,200),(121,130,-80,200)]
+R=[(-8,8,-20,230),(-11.2,11.2,-110,-20),(-170,170,-25.2,4.8),(-170,170,69.6,76.4),(-170,170,124.6,138.4),(-170,170,185,194),(-170,170,-67,-60.5),(-133,-122.5,-110,230),(121,131.5,-110,230)]
 for q in R:road=np.maximum(road,rect(*q))
 g=nd.gaussian_filter(road,6);road=np.clip((g-.5)*3+.5+.25*n3*.4,0,1) # round corners
 dist=nd.distance_transform_edt(~bld)/4 # metres to the nearest wall
@@ -89,10 +90,12 @@ ns=np.maximum(ns*(np.abs(a)<8.5),np.maximum(lanes(a,(3.4,),1.75,eb),lanes(a,(-3.
 ew=lanes(b,(-21.6,-19.8,-2.6,-.9,1.9),.55,ea);ew=np.maximum(ew,lanes(b,(-20.4,-.2),1.9,ea)*.97)*((b>-26)&(b<6))
 ew=np.maximum(ew,lanes(b,(128.2,134.9),1.25,ea)*((b>124)&(b<139)))
 ew=np.maximum(ew,lanes(b,(71.6,74.3),.5,ea)*((b>69)&(b<77)))
+ew=np.maximum(ew,lanes(b,(187.4,191.6),.6,ea)*((b>185)&(b<194)))
+side=np.maximum(lanes(a,(-129.6,-126.2),.7,eb)*(a<-122),lanes(a,(124,128.2),.7,eb)*(a>120.5))
 cross=(np.abs(a)<13)&(b>-31)&(b<18);cut=nd.gaussian_filter(cross.astype(np.float32),10)
 arm=nd.gaussian_filter(((np.abs(a)>14)).astype(np.float32),8)
 nsk=1-nd.gaussian_filter(((np.abs(a)>9)).astype(np.float32),4)
-dark=np.maximum(ns*nsk*(1-.10*cut),ew*np.clip(arm+.85*cut,0,1))
+dark=np.maximum(ns*nsk*(1-.10*cut),np.maximum(ew*np.clip(arm+.85*cut,0,1),side))
 # the tram's rails north and west of the crossing: two thin wet lines
 n8=noise(7,21);dark=np.clip(dark*np.clip(.98+.14*n8,.6,1.1)*(1+.22*n1),0,1)
 sroad=snow*(1-.97*dark)*(1-cut*np.clip(.28+.30*n8+.15*n2,0,.85))
@@ -120,14 +123,14 @@ foot=np.clip(near*1.0,0,1)
 im=np.stack([sn,wet,stripe*road],-1)
 im[bld]=[.8,0,0]
 Image.fromarray((np.clip(im,0,1)*255).astype(np.uint8)).save(OUT+'ground.webp',quality=72,method=6)
-# light map 1024x272: colour | direction, sky, foot shade
+# light map 1216x624: colour | direction, sky, foot shade
 def fill(x,m): # push the outside values under the buildings so that no dark leaks out at the walls
     i=nd.distance_transform_edt(m,return_distances=False,return_indices=True);return x[tuple(i)]
-b1=bld.reshape(272,4,256,4).mean((1,3))>.5
+b1=bld.reshape(ny,4,nx,4).mean((1,3))>.5
 E2=fill(E,b1);op2=fill(op,b1);D2=fill(D,b1)
 E2=nd.gaussian_filter(E2,(.6,.6,0));D2=nd.gaussian_filter(D2,(1.5,1.5,0));D2/=np.maximum(np.linalg.norm(D2,axis=-1,keepdims=True),1e-9)
-up=lambda x:np.asarray(Image.fromarray(x.astype(np.float32)).resize((512,544),Image.BICUBIC))
+up=lambda x:np.asarray(Image.fromarray(x.astype(np.float32)).resize((608,624),Image.BICUBIC))
 L=np.stack([up(E2[...,i]) for i in range(3)],-1);L=np.sqrt(np.clip(L/.9,0,1))
-nr=near.reshape(544,2,512,2).mean((1,3))
+nr=near.reshape(624,2,608,2).mean((1,3))
 G=np.stack([up(D2[...,0])*.5+.5,up(D2[...,1])*.5+.5,np.clip(up(op2),0,1)*(.25+.75*nr)],-1)
 out=np.concatenate([L,G],1);Image.fromarray((np.clip(out,0,1)*255).astype(np.uint8)).save(OUT+'light.webp',quality=82,method=6)

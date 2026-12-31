@@ -17,5 +17,5 @@ function CAP(o){const T=THREE,R=__R,s=__UG_SCENE(),S=Math.sin(.184),K=Math.cos(.
 (async()=>{const m=await open(DIST,300,300,Q);
  const take=async(name,o)=>{const r=await m.pg.evaluate(CAP,o);fs.writeFileSync(OUT+'/'+name+'.rgba',Buffer.from(r[0],'base64'));fs.writeFileSync(OUT+'/'+name+'.dist',Buffer.from(r[1],'base64'));fs.writeFileSync(OUT+'/'+name+'.json',JSON.stringify(o));console.log(name);};
  for(const k in S)await take(k,{p:S[k][0],d:S[k][1],up:[0,1,0],w:S[k][2],h:48,near:0,far:34,px:S[k][2]*4,py:192});
- await take('top',{p:[0,150,64],d:[0,-1,0],up:[0,0,-1],w:256,h:272,near:1,far:152,px:1024,py:1088});
+ await take('top',{p:[0,150,60],d:[0,-1,0],up:[0,0,-1],w:304,h:312,near:1,far:152,px:1216,py:1248});
  await m.close();process.exit(0);})().catch(e=>{console.log(e);process.exit(1);});

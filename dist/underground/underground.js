@@ -2522,7 +2522,7 @@ var SUS_FACE='uniform float uNk;uniform sampler2D tL;uniform float uNh;'+SUS_KIT
  'float jt=0.0;if(px<0.10)jt=B<0.55?max(1.0-smoothstep(0.012,0.02+px,abs(fract(y/0.11)-0.5)*0.11),(1.0-smoothstep(0.012,0.02+px,abs(fract(u/0.24+0.5*floor(y/0.11))-0.5)*0.24)))*0.30:max(1.0-smoothstep(0.012,0.02+px,abs(fract(y/1.75)-0.5)*1.75),1.0-smoothstep(0.012,0.02+px,abs(fract(u/1.6)-0.5)*1.6))*0.42;'+
  'float st=0.0,so=0.5;if(near>0.0){st=vn(vec2(u*2.3+sd,y*0.16));so=vn(vec2(u*0.35,y*0.35)+sd);}wa*=(1.0-jt*(1.0-smoothstep(0.03,0.10,px)))*(0.74+0.30*so)*(1.0-0.26*smoothstep(0.52,0.9,st)*near);if(B<0.55&&px<0.12)wa*=1.0+0.13*(hash(floor(vec2(u/0.24+0.5*floor(y/0.11),y/0.11)))-0.5)*(1.0-smoothstep(0.05,0.12,px));'+
  // light that reaches the wall: from the street map near the foot, the glow of the clouds above
- 'vec3 E=vec3(0.13,0.105,0.085);vec2 m=vec2((q.x+128.0)/256.0,1.0-(q.y+72.0)/272.0);if(uNh>0.5&&m.x>0.0&&m.x<1.0&&m.y>0.0&&m.y<1.0){vec3 l=texture2D(tL,vec2(clamp(m.x,0.004,0.996)*0.5,m.y)).rgb;vec2 e=smoothstep(vec2(0.0),vec2(0.05),m)*smoothstep(vec2(1.0),vec2(0.95),m);E=mix(E,l*l*0.9,e.x*e.y);}'+
+ 'vec3 E=vec3(0.13,0.105,0.085);vec2 m=vec2((q.x+152.0)/304.0,1.0-(q.y+96.0)/312.0);if(uNh>0.5&&m.x>0.0&&m.x<1.0&&m.y>0.0&&m.y<1.0){vec3 l=texture2D(tL,vec2(clamp(m.x,0.004,0.996)*0.5,m.y)).rgb;vec2 e=smoothstep(vec2(0.0),vec2(0.05),m)*smoothstep(vec2(1.0),vec2(0.95),m);E=mix(E,l*l*0.9,e.x*e.y);}'+
  'vec3 Ew=E*(0.80*exp(-max(y-1.5,0.0)*0.115)+0.055)+vec3(0.0065,0.0062,0.0085);vec3 nw=wa*Ew*1.5,dw=wa*(vec3(0.76,0.80,0.88)+vec3(1.0,0.80,0.58)*dif*0.75);'+
  'float foot=smoothstep(-0.2,1.4,y);nw*=0.35+0.65*foot;dw*=0.6+0.4*foot;vec3 gl=vec3(0.0);'+ // gl: what shines by itself, as seen
  // upper floors
@@ -4671,11 +4671,15 @@ FACE5.frame=function(day,time){var S=FACE5,U=S.uni;
 // Light, shade and the mirrored street fronts are worked out beforehand from
 // the map itself (tools/nightlook/README.md); no light sums while drawing.
 // ?snw=0 keeps the plain ground.
-var SNW={root:new THREE.Group(),state:0,t0:0,off:qp.get('snw')==='0'||FACE.off,V:'1',B:[-128,-72,256,272]};
+var SNW={root:new THREE.Group(),state:0,t0:0,off:qp.get('snw')==='0'||FACE.off,V:'1'};
 SNW.root.name='winterStreet';scene.add(SNW.root);
 SNW.uni=Object.assign({},FACE.uni,{t:{value:null},tG:{value:null},tL:{value:null},tR:{value:null},tS:{value:null},uK:{value:0},uR:{value:new THREE.Vector2()}});
 // how far the night look goes: after dark, near Susukino, not from high up
 SNW.haze=new THREE.Color(0.105,0.090,0.098);
+SNW.hemi=[new THREE.Color(0xbdd0ee),new THREE.Color(0x2c3448),new THREE.Color(0xd6cac6),new THREE.Color(0x3d342f)];
+// the ground beyond the winter street, and everything lit by the sky, loses its blue with it
+SNW.tone=function(){var k=NLU.k.value,H=SNW.hemi;hemi.color.copy(H[0]).lerp(H[2],k);hemi.groundColor.copy(H[1]).lerp(H[3],k);
+ if(k>0)roadMats.forEach(function(m){m.color.r*=1+0.02*k;m.color.g*=1-0.16*k;m.color.b*=1-0.34*k;});};
 SNW.night=function(){if(SNW.off)return 0;var x=camera.position.x-118,z=camera.position.z-440,d=Math.sqrt(x*x+z*z),f=function(v){v=Math.max(0,Math.min(1,v));return v*v*(3-2*v);};
  return f((0.35-Math.max(0,Math.sin((fxHour-6)/12*Math.PI)))/0.35)*f((620-d)/360)*f((240-camera.position.y)/170)*(fxState.light?1:0);};
 SNW.near=function(){var c=SNW.c||(SNW.c=new THREE.Vector3(118,10,440)),d=camera.position.distanceTo(c);return d<420;};
@@ -4689,7 +4693,7 @@ SNW.frag='precision highp float;uniform sampler2D tG;uniform sampler2D tL;unifor
   'vec4 c1=st3(d.x>0.0?0.0:1.0,(q.y+d.z*t1+72.0)/272.0,-d.y*t1,o+0.05*-d.y*t1),c2=st3(r,(q.x+d.x*t2+128.0)/256.0,-d.y*t2,o+0.05*-d.y*t2);'+
   'c1.rgb*=c1.a;c2.rgb*=c2.a;return t1<t2?c1+c2*(1.0-c1.a):c2+c1*(1.0-c2.a);}'+
  'float hh(vec2 q){return fract(sin(dot(q,vec2(12.98,78.23)))*43758.5);}float hv(vec2 q){vec2 i=floor(q),f=fract(q);f=f*f*(3.0-2.0*f);return mix(mix(hh(i),hh(i+vec2(1.0,0.0)),f.x),mix(hh(i+vec2(0.0,1.0)),hh(i+vec2(1.0,1.0)),f.x),f.y);}float hn(vec2 q){return hv(q)*0.5+hv(q*2.7+3.1)*0.3+hv(q*7.3+1.7)*0.2;}'+
- 'void main(){vec2 q=p.xz,uv=vec2((q.x+128.0)/256.0,1.0-(q.y+72.0)/272.0);vec2 lu=vec2(clamp(uv.x,0.004,0.996)*0.5,uv.y);'+
+ 'void main(){vec2 q=p.xz,uv=vec2((q.x+152.0)/304.0,1.0-(q.y+96.0)/312.0);vec2 lu=vec2(clamp(uv.x,0.004,0.996)*0.5,uv.y);'+
   'vec3 g=texture2D(tG,uv).rgb,l=texture2D(tL,lu).rgb,m=texture2D(tL,lu+vec2(0.5,0.0)).rgb;'+
   // detail: marks along the way the cars go, and a second, turned layer that hides the repeat
   'float ns=smoothstep(12.0,8.5,abs(q.x))*(1.0-0.65*smoothstep(15.0,9.0,abs(q.y+10.0)));'+
@@ -4707,7 +4711,7 @@ SNW.frag='precision highp float;uniform sampler2D tG;uniform sampler2D tL;unifor
   'n=pow(1.0-exp(-n*2.3),vec3(0.4545));'+
   'vec3 dy=mix(vec3(0.33,0.335,0.35),vec3(0.56,0.545,0.54),sl);dy=mix(dy,vec3(0.86,0.885,0.93),c*(0.86+0.14*h));dy=mix(dy,vec3(0.80,0.79,0.76),g.b*(1.0-c)*0.8);'+
   'dy*=clamp(1.0-dot(s,vec2(-0.45,0.75))*0.42,0.6,1.25)*mix(0.52,1.0,sqrt(m.b))*uL;'+
-  'vec3 o=mix(n,dy,uD);vec2 e=smoothstep(vec2(0.0),vec2(16.0),q-vec2(-128.0,-72.0))*smoothstep(vec2(0.0),vec2(16.0),vec2(128.0,200.0)-q);'+
+  'vec3 o=mix(n,dy,uD);vec2 e=smoothstep(vec2(0.0),vec2(18.0,24.0),q-vec2(-152.0,-96.0))*smoothstep(vec2(0.0),vec2(18.0,20.0),vec2(152.0,216.0)-q);'+
   'gl_FragColor=vec4(mix(o,fogColor,smoothstep(fogNear,fogFar,vF)),e.x*e.y*uK);}';
 // ridges along the kerbs and heaps at the corners: [a0,b0,a1,b1,width,height] and [a,b,radius,height]
 SNW.RIDGE=[[-8.7,21,-8.7,64,1.3,0.42],[8.7,20,8.7,64,1.2,0.38],[-8.8,82,-8.8,107,1.4,0.5],[8.7,82,8.7,117,1.3,0.45],[-8.7,152,-8.7,184,1.4,0.5],[8.8,152,8.8,184,1.3,0.45],
@@ -4781,7 +4785,7 @@ SNW.depth=function(){var w=NLU.walls;if(!w)return;var P=w.geometry.attributes.po
  var m=new THREE.Mesh(g,new THREE.ShaderMaterial({uniforms:w.material.uniforms,vertexShader:w.material.vertexShader,transparent:true,depthWrite:true,colorWrite:false,side:w.material.side,
   fragmentShader:'uniform vec4 uHotel;varying vec3 vW;void main(){if(uHotel.z>0.5&&vW.y<uHotel.w+2.0&&distance(vW.xz,uHotel.xy)<uHotel.z)discard;gl_FragColor=vec4(0.0);}'}));
  m.renderOrder=7.95;m.name='face_depth';m.matrixAutoUpdate=false;m.matrixWorld.copy(w.matrixWorld);m.updateMatrixWorld=function(){};SNW.root.add(m);SNW.pre=m;};
-SNW.build=function(){var S=SNW,g=new THREE.PlaneGeometry(256,272);g.rotateX(-Math.PI/2);g.translate(0,0.47,64);
+SNW.build=function(){var S=SNW,g=new THREE.PlaneGeometry(304,312);g.rotateX(-Math.PI/2);g.translate(0,0.47,60);
  S.root.position.set(FACE.o[0],0,FACE.o[1]);S.root.rotation.y=0.184;S.root.updateMatrixWorld(true);
  function mk(pile){return new THREE.ShaderMaterial({uniforms:S.uni,transparent:true,depthWrite:!!pile,side:pile?THREE.DoubleSide:THREE.FrontSide,polygonOffset:!pile,polygonOffsetFactor:-3,polygonOffsetUnits:-3,
   vertexShader:'varying vec3 p;varying vec3 vN;varying float vF;varying float vP;void main(){p=position;vN=normal;vP='+(pile?'smoothstep(0.44,0.58,position.y)':'0.0')+';vec4 mv=modelViewMatrix*vec4(position,1.0);vF=-mv.z;gl_Position=projectionMatrix*mv;}',fragmentShader:S.frag});}
@@ -16767,6 +16771,7 @@ function fxApplyLight(){
   m.color.setRGB(roadDim*(1-0.10*n),roadDim*(1-0.03*n),roadDim*(1+0.14*n));});
  markingMats.forEach(function(m){if(m.userData.baseColor)
   m.color.copy(m.userData.baseColor).multiplyScalar(0.55+0.45*(fxState.light?day:0.5));});
+ SNW.tone();
  var dayEff=fxState.light?day:0.55;fxDayEff=dayEff;
  buildingMats.forEach(function(m){if(m.uniforms.uDay)m.uniforms.uDay.value=dayEff;});
  WALL_NIGHT.value=Math.max(0,Math.min(1,(0.45-dayEff)/0.4));
