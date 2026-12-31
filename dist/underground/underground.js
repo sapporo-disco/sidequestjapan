@@ -4524,7 +4524,6 @@ FACE.frame=function(day,time){
  U.uD.value=d;U.uL.value=0.72+0.28*Math.min(1,day*1.3);U.uT.value=time;
  U.fogColor.value.copy(scene.fog.color);U.fogNear.value=scene.fog.near;U.fogFar.value=scene.fog.far;
  var C=0.983120,S=0.182964,x=camera.position.x-110.5,z=camera.position.z-380.5;U.cam.value.set(C*x-S*z,camera.position.y,S*x+C*z);};
-<<<<<<< HEAD
 // --- The corners of Minami-5 x Ekimae-dori and the avenue up to them: Nanko Building, Kikura Building, Prince 5.4,
 // Round One, and the Mimatsu Building with Don Quijote. Same way as FACE (tools/minami5/build.js), a set of its own
 // so that it comes later and only when it is near.
@@ -4590,7 +4589,6 @@ FACE5.frame=function(day,time){var S=FACE5,U=S.uni;
  if(FACE.state!==9)return; // light and fog are the same values as FACE's, set in FACE.frame
  var d=Math.max(0,Math.min(1,(day-0.04)/0.40));U.uD.value=d*d*(3-2*d);U.uL.value=0.72+0.28*Math.min(1,day*1.3);U.uT.value=time;
  U.fogColor.value.copy(scene.fog.color);U.fogNear.value=scene.fog.near;U.fogFar.value=scene.fog.far;};
-=======
 /*TVT BEGIN*/
 // --- Sapporo TV Tower (v236) -------------------------------------------------
 // The real steel frame, member by member: four splayed legs, the teal two-storey
@@ -5098,7 +5096,6 @@ TVT.frame=function(day,time){if(!TVT.pts)return;var U=TVT.uni,d=Math.max(0,Math.
  U.fogColor.value.copy(scene.fog.color);U.fogNear.value=scene.fog.near;U.fogFar.value=scene.fog.far;
  var C=0.983120,S=0.182964,x=camera.position.x-TVT.X,z=camera.position.z-TVT.Z;U.cam.value.set(C*x-S*z,camera.position.y,S*x+C*z);};
 /*TVT END*/
->>>>>>> origin/main
 (function landmarks(){
  // --- Sapporo Station: station shed, elevated platforms + trains to the
  // north, JR Tower (173m) at the east end, Stellar Place / Daimaru podium.
@@ -16574,12 +16571,9 @@ var fxDummy=new THREE.Object3D();
 function fxFrame(dt,t){
  fxApplyLight();
  STN.frame(fxDayEff,fxHour);
-<<<<<<< HEAD
- FACE.frame(fxDayEff,t);FACE5.frame(fxDayEff,t);
-=======
  FACE.frame(fxDayEff,t);
+ FACE5.frame(fxDayEff,t);
  TVT.frame(fxDayEff,t);
->>>>>>> origin/main
  // large visions: screen texture stays readable by day (near-full
  // opacity, true colours); at night brightness goes above 1 so the
  // screens glow against the dark facades. Colour only, no lights,
