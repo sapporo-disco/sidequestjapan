@@ -4879,7 +4879,7 @@ TVT.koban=function(quad,box,K){
  [-6.32,-5.92].forEach(function(x){B(x,4.0,-25.62,x+0.05,7.5,-25.56,{k:K.GREY},'u');});for(var i=0;i<9;i++)B(-6.3,4.3+i*0.35,-25.61,-5.9,4.34+i*0.35,-25.57,{k:K.GREY},'ewu');
  // two red lamps on the cheek walls
  function ball(x,y,z,r){for(var i=0;i<8;i++)for(var j=0;j<4;j++){var a=i/8*6.2832,b=(i+1)/8*6.2832,u=(j-2)/4*3.1416,v=(j-1)/4*3.1416,f=function(q,e){return[x+Math.cos(q)*Math.cos(e)*r,Y+y+Math.sin(e)*r,z-Math.sin(q)*Math.cos(e)*r];};
-   var p=[f(a,u),f(b,u),f(b,v),f(a,v)];if(j===0)p=[f(a,u),f(b,v),f(a,v),f(a,v)];quad(p,{k:[0.95,0.09,0.06],add:[0.95,0.13,0.08]});}}
+   var p=[f(a,u),f(b,u),f(b,v),f(a,v)];if(j===0)p=[f(a,u),f(b,v),f(a,v),f(a,v)];quad(p,{k:[0.95,0.09,0.06],add:[0.62,0.0,0.0]});}}
  [-11.06,-7.94].forEach(function(x){ball(x,3.2,-30.97,0.15);});};
 // the clock: amber figures over a white name on black, four sides, Sapporo time,
 // twelve-hour figures as on the real one. Left half of the picture = day, right half = night.
@@ -4937,7 +4937,7 @@ TVT.lamps=function(NODES,F,rnd,fogF){
  [[32,34],[44,30],[56,26],[78,24],[102,22],[114,18]].forEach(function(q){add([0,q[0],0],q[1],[0.15,0.075,0.012],1);});
  add([0,34,0],20,[0.20,0.10,0.015],1);add([0,46,0],18,[0.16,0.08,0.012],1);
  // the police box: red lamps, light under its canopy
- [[-11.06,3.18,-31.3],[-7.94,3.18,-31.3],[-14.42,3.65,-29.9],[-4.28,3.65,-29.9]].forEach(function(q){add([q[0],TVT.KB+q[1],q[2]],1.5,[0.9,0.10,0.04],0);});
+ [[-11.06,3.2,-30.97],[-7.94,3.2,-30.97],[-14.28,3.65,-29.94],[-4.42,3.65,-29.94]].forEach(function(q){add([q[0],TVT.KB+q[1],q[2]],1.5,[0.62,0.03,0.02],0);});
  var RD=[1,0.10,0.13],OR=[1,0.25,0.10],VI=[0.55,0.24,1],BL=[0.16,0.24,1];
  NODES.forEach(function(q){var u=rnd(),big=q[1];add(q[0],big?3.6:2.3,big?(u<0.7?RD:u<0.86?VI:BL):(u<0.44?RD:u<0.62?OR:u<0.82?VI:BL),2);});
  var g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(P,3));g.setAttribute('c',new THREE.Float32BufferAttribute(C,3));g.setAttribute('s',new THREE.Float32BufferAttribute(A,3));g.setAttribute('nr',new THREE.Float32BufferAttribute(B,3));
@@ -4947,6 +4947,8 @@ TVT.lamps=function(NODES,F,rnd,fogF){
    'if(s.y>0.5&&s.y<1.5)w*=uG;if(s.y>1.5&&s.y<2.5)w*=(1.0-uG)*(0.80+0.20*sin(uT*1.1+s.z*40.0));if(s.y>2.5)w*=0.30+0.70*smoothstep(-0.2,0.6,sin(uT*1.7+s.z*3.0));'+
    'if(nr.z>0.5){vec3 v=normalize(cam-position);w*=smoothstep(-0.05,0.55,v.x*nr.x+v.z*nr.y);}'+
    // far away a small lamp keeps two dots of width and dims instead
+   // the police box's glow sits on the middle of its lamp, drawn just in front of the ball from any side
+   'if(s.x<1.6)mv.xyz*=1.0-min(0.3,0.24/z);'+
    'if(s.x>10.0)mv.xyz*=1.0-min(0.5,11.0/z);float px=s.x*pp/z,lo=3.0;w*=px<lo?max(0.42,px/lo):1.0;w*=1.0-smoothstep(fogNear,fogFar,z)*0.8;vH=step(10.0,s.x);vC=vec4(c*w,1.0);gl_PointSize=w<0.004?0.0:clamp(px,lo,480.0);gl_Position=projectionMatrix*mv;if(w<0.004)gl_Position=vec4(2.0,2.0,2.0,1.0);}',
   fragmentShader:'varying vec4 vC;varying float vH;void main(){float r=length(gl_PointCoord-0.5)*2.0;if(r>1.0)discard;float g=pow(1.0-r,2.4),k=smoothstep(0.30,0.12,r);vec3 q=vC.rgb*mix(g*0.75,g*g*0.9+g*0.35,vH)+(vC.rgb*0.9+vec3(0.34,0.20,0.10)*length(vC.rgb))*k*(1.0-vH);gl_FragColor=vec4(q,1.0);}'}));
  m.name='tvt_lamps';m.renderOrder=9;m.userData.tvt=1;m.userData.pointsOk='lamps on the TV Tower';m.material.userData.ptsFix=1;m.frustumCulled=false;TVT.root.add(m);TVT.pts=m;};
