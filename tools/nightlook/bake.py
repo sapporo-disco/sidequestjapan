@@ -98,7 +98,7 @@ nsk=1-nd.gaussian_filter(((np.abs(a)>9)).astype(np.float32),4)
 dark=np.maximum(ns*nsk*(1-.10*cut),np.maximum(ew*np.clip(arm+.85*cut,0,1),side))
 # the tram's rails north and west of the crossing: two thin wet lines
 n8=noise(7,21);dark=np.clip(dark*np.clip(.98+.14*n8,.6,1.1)*(1+.22*n1),0,1)
-sroad=snow*(1-.97*dark)*(1-cut*np.clip(.28+.30*n8+.15*n2,0,.85))
+sroad=snow*(1-.97*dark)*(1-cut*np.clip(.10+.26*n8+.12*n2,0,.8))
 # crossings for walkers: bare asphalt with worn stripes
 stripe=np.zeros((H,W),np.float32);patch=np.zeros((H,W),np.float32)
 def zebra(x0,x1,y0,y1,along):

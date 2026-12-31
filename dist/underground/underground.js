@@ -2523,7 +2523,7 @@ var SUS_FACE='uniform float uNk;uniform sampler2D tL;uniform float uNh;'+SUS_KIT
  'float st=0.0,so=0.5;if(near>0.0){st=vn(vec2(u*2.3+sd,y*0.16));so=vn(vec2(u*0.35,y*0.35)+sd);}wa*=(1.0-jt*(1.0-smoothstep(0.03,0.10,px)))*(0.74+0.30*so)*(1.0-0.26*smoothstep(0.52,0.9,st)*near);if(B<0.55&&px<0.12)wa*=1.0+0.13*(hash(floor(vec2(u/0.24+0.5*floor(y/0.11),y/0.11)))-0.5)*(1.0-smoothstep(0.05,0.12,px));'+
  // light that reaches the wall: from the street map near the foot, the glow of the clouds above
  'vec3 E=vec3(0.13,0.105,0.085);vec2 m=vec2((q.x+152.0)/304.0,1.0-(q.y+96.0)/312.0);if(uNh>0.5&&m.x>0.0&&m.x<1.0&&m.y>0.0&&m.y<1.0){vec3 l=texture2D(tL,vec2(clamp(m.x,0.004,0.996)*0.5,m.y)).rgb;vec2 e=smoothstep(vec2(0.0),vec2(0.05),m)*smoothstep(vec2(1.0),vec2(0.95),m);E=mix(E,l*l*0.9,e.x*e.y);}'+
- 'vec3 Ew=E*(0.80*exp(-max(y-1.5,0.0)*0.115)+0.055)+vec3(0.0065,0.0062,0.0085);vec3 nw=wa*Ew*1.5,dw=wa*(vec3(0.76,0.80,0.88)+vec3(1.0,0.80,0.58)*dif*0.75);'+
+ 'vec3 Ew=E*(0.85*exp(-max(y-1.5,0.0)*0.135)+0.026)+vec3(0.0042,0.0040,0.0058);vec3 nw=wa*Ew*1.5,dw=wa*(vec3(0.76,0.80,0.88)+vec3(1.0,0.80,0.58)*dif*0.75);'+
  'float foot=smoothstep(-0.2,1.4,y);nw*=0.35+0.65*foot;dw*=0.6+0.4*foot;vec3 gl=vec3(0.0);'+ // gl: what shines by itself, as seen
  // upper floors
  'float s0=sd;sd+=wl*1.7;'+
@@ -2532,7 +2532,7 @@ var SUS_FACE='uniform float uNk;uniform sampler2D tL;uniform float uNh;'+SUS_KIT
   'float ld=(1.0-smoothstep(0.0,0.035,abs(v-0.27)))*0.5*near;nw*=1.0+ld*0.5;nw*=1.0-0.45*bx(v,0.80,0.90,0.03)*near;dw*=1.0-0.30*bx(v,0.80,0.90,0.03)*near;'+
   'nw=mix(nw,vec3(0.010),sl*0.85);dw=mix(dw,vec3(0.16,0.17,0.18),sl*0.8);'+
   'vec3 rf=E*0.09+vec3(0.004,0.005,0.009);if(wn>0.0&&near>0.0&&r>=0.36)rf+=E*0.40*pow(vn(vec2(u*0.9+sd,y*0.55+r*3.0)),3.0);vec3 gd=mix(vec3(0.17,0.21,0.26),vec3(0.46,0.55,0.63),smoothstep(0.35,0.95,v+0.12*sin(u*1.1+y*0.7)));'+
-  'vec3 ro=vec3(0.0);float on=step(r,0.36);if(on>0.5){vec3 t=r<0.18?vec3(1.0,0.72,0.40):r<0.25?vec3(1.0,0.88,0.68):r<0.30?vec3(0.80,0.90,1.0):r<0.33?vec3(0.92,0.35,0.62):vec3(0.45,0.38,0.95);'+
+  'vec3 ro=vec3(0.0);float on=step(r,0.36);if(on>0.5){vec3 t=r<0.18?vec3(1.0,0.72,0.40):r<0.25?vec3(1.0,0.88,0.68):r<0.325?vec3(0.80,0.90,1.0):r<0.345?vec3(0.92,0.35,0.62):vec3(0.45,0.38,0.95);'+
    'float iv=(v-0.30)/0.50,cu=0.0;float ed=0.10+0.30*r2;cu=max(step(w-x0,ed*(1.0-2.0*x0)),step((1.0-ed)*(1.0-2.0*x0),w-x0));float fo=0.72+0.28*sin(u*42.0+sd)*near;'+
    'ro=t*(0.30+0.55*iv*iv+0.55*exp(-pow((iv-0.90)*9.0,2.0)));ro=mix(ro,t*vec3(0.95,0.82,0.66)*0.46*fo,cu*step(0.35,r2));if(r2>0.72)ro*=0.55+0.45*smoothstep(0.25,0.5,abs(fract(y/0.075)-0.5)*2.0*near+0.5*(1.0-near));ro*=1.0-0.5*step(iv,0.34)*step(hash(vec2(floor(u*2.2),fl+sd)),0.55);ro*=0.62+0.5*r2;}'+
   'float mu=(1.0-smoothstep(0.02,0.03+px,abs(w-0.5)*cw))*wn;nw=mix(nw,rf,wn);gl+=ro*wn*(1.0-mu*0.9);dw=mix(dw,gd,wn);dw=mix(dw,vec3(0.2),mu*0.7);nw*=1.0-mu*0.6;'+
@@ -4704,10 +4704,10 @@ SNW.frag='precision highp float;uniform sampler2D tG;uniform sampler2D tL;unifor
   'vec3 E=l*l*0.9;E=max(vec3(0.0),mix(vec3(dot(E,vec3(0.3333))),E,1.45));vec2 dl=m.rg*2.0-1.0;float bump=clamp(1.0-dot(s,dl)*1.35,0.18,2.4);'+
   'vec3 al=mix(vec3(0.050,0.047,0.046),vec3(0.120,0.106,0.100),sl);al=mix(al,vec3(0.60,0.605,0.64)*(0.52+0.96*h),c);al=mix(al,vec3(0.50,0.44,0.34),g.b*(1.0-c)*0.85*smoothstep(0.25,0.6,h));'+
   'al*=1.0-0.35*vP*smoothstep(0.45,0.0,p.y-0.47);'+
-  'vec3 n=al*(E*bump*1.65*(0.45+0.55*m.b)+vec3(0.022,0.022,0.032)*m.b);'+
+  'vec3 n=al*(E*bump*1.80*(0.45+0.55*m.b)+vec3(0.022,0.022,0.032)*m.b);'+
   'float w=g.g*(1.0-0.85*c)*(1.0-vP);vec3 V=normalize(vec3(q.x,0.47,q.y)-cam);'+
   'if(uD<0.99&&w+c>0.01){vec3 d=V;d.xz+=s*(0.10+0.10*c);d=normalize(d);float fr=0.035+0.965*pow(1.0-clamp(-V.y,0.0,1.0),5.0);vec4 f=front(q,d,1.0+3.0*c);'+
-   'vec3 r=pow(f.rgb,vec3(2.2))+vec3(0.018,0.016,0.020)*(1.0-f.a);n+=r*fr*(w*2.6+0.12*c)*(0.55+0.9*h);}'+
+   'vec3 r=pow(f.rgb,vec3(2.2))+vec3(0.018,0.016,0.020)*(1.0-f.a);n+=r*fr*(w*3.5+0.14*c)*(0.55+0.9*h);}'+
   'n=pow(1.0-exp(-n*2.3),vec3(0.4545));'+
   'vec3 dy=mix(vec3(0.33,0.335,0.35),vec3(0.56,0.545,0.54),sl);dy=mix(dy,vec3(0.86,0.885,0.93),c*(0.86+0.14*h));dy=mix(dy,vec3(0.80,0.79,0.76),g.b*(1.0-c)*0.8);'+
   'dy*=clamp(1.0-dot(s,vec2(-0.45,0.75))*0.42,0.6,1.25)*mix(0.52,1.0,sqrt(m.b))*uL;'+
