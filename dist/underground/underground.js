@@ -4557,7 +4557,7 @@ FACE5.live=function(L){if(!L||!L.length)return;var p=[],u=[],k=[],ix=[];
     'c=vK.x<0.5?mix(vec3(0.90,0.10,0.34),vec3(1.0,0.55,0.12),0.5+0.5*w):mix(vec3(0.62,0.08,0.62),vec3(1.0,0.22,0.50),0.5+0.5*w);'+
     'c+=vec3(1.0,0.85,0.55)*bl(p,vec2(sin(s*1.3)*0.7,cos(s*1.7)*0.4),0.05)+vec3(0.55,0.35,1.0)*bl(p,vec2(cos(s)*0.8,sin(s*1.9)*0.5),0.12)*0.8;'+
     'c+=vec3(1.0)*smoothstep(0.03,0.0,abs(p.x*0.6+p.y-sin(s*2.0)*1.4))*0.35;c*=mix(1.05,0.80,uD);}'+
-   'else if(vK.x<2.5){float l=texture2D(t,vT).g,h=0.5+0.5*sin(T*0.45+q.y*3.0);c=mix(vec3(1.0,0.62,0.16),vec3(0.24,1.0,0.36),smoothstep(0.25,0.75,h))*l*1.25;a=l*0.96;c=mix(c,vec3(0.99,0.98,0.95)*l,uD*0.7);}'+
+   'else if(vK.x<2.5){float l=texture2D(t,vT).g,h=0.5+0.5*sin(T*0.45+q.y*3.0);c=mix(vec3(1.0,0.40,0.06),vec3(0.16,1.0,0.30),smoothstep(0.25,0.75,h))*l*1.25;a=l*0.96;c=mix(c,vec3(0.99,0.98,0.95)*l,uD*0.7);}'+
    'else{vec3 x=texture2D(t,vT).rgb;float h=T*0.5+vK.y*2.1,b=pow(max(0.0,sin(h)),1.6);c=x*x*b*1.5*(1.0-uD*0.75);a=0.0;}'+
    'float f=smoothstep(fogNear,fogFar,vF);gl_FragColor=vec4(mix(c,fogColor*a,f),a);}'}));
  m.renderOrder=8.2;m.name='face5_live';m.userData.face=1;FACE5.root.add(m);};

@@ -273,7 +273,7 @@ def _(im,d,w,h):
 def _(im,d,w,h): im=noise(im,3,1.2,21); d=ImageDraw.Draw(im); [d.line((0,y,w,y),fill=(178,170,164)) for y in (0,32)]; [d.line((x,(k%2)*32,x,(k%2)*32+32),fill=(178,170,164)) for k,x in enumerate((0,32,64,96))]; return im
 @tile('dk_sign',512,108,(12,11,13))
 def _(im,d,w,h):
-    d.rectangle((8,8,w-9,h-9),outline=(255,60,56),width=4); put(im,'驚安の殿堂',(30,32,192,74),(255,250,248),'k',edge=(200,30,34),ew=12); put(im,'ドン.キホーテ',(204,26,w-28,82),(255,222,0),'k','fill'); return glow(im,4,.28)
+    d.rectangle((8,8,w-9,h-9),outline=(255,60,56),width=4); put(im,'驚安の殿堂',(30,32,192,74),(255,250,248),'k',edge=(200,30,34),ew=12); put(im,'ドン.キホーテ',(202,22,w-24,86),(255,222,0),'k','fill',(255,222,0),9); return glow(im,4,.28)
 @tile('dk_wel',416,344,(30,14,80))              # round board: night over the town, stars, the word
 def _(im,d,w,h):
     vgrad(im,(58,20,116),(34,18,112)); r=random.Random(22)
@@ -303,17 +303,20 @@ def _(im,d,w,h):
 @tile('dk_in',416,168,(120,70,230))             # doors and inside of the shop: red frames, violet tubes, posters
 def _(im,d,w,h):
     r=random.Random(23); vgrad(im,(150,90,250),(104,50,210)); vgrad(im,(255,240,230),(250,196,190),(130,0,290,h)); [d.rectangle((x,4,x+30,9),fill=(255,255,255)) for x in range(134,280,40)]
-    shelves(im,d,(134,44,286,h),GD,24,17,(246,226,216)); d=ImageDraw.Draw(im)
-    for x,c in ((14,(60,150,90)),(70,(216,40,50)),(300,(250,218,50)),(356,(216,40,50))): d.rectangle((x,18,x+46,62),fill=c); d.rectangle((x+7,28,x+39,50),fill=(250,248,240))
-    for x in (14,70,300,356): d.rectangle((x,70,x+46,128),fill=(250,214,60)); d.ellipse((x+9,82,x+37,112),outline=(222,40,46),width=6)
+    shelves(im,d,(134,60,286,h),GD,24,13,(246,214,206)); d=ImageDraw.Draw(im)
+    def card(x,y,w0,h0,bg,t,c=W,f='k'): d.rectangle((x,y,x+w0,y+h0),fill=bg); put(im,t,(x+3,y+3,x+w0-3,y+h0-3),c,f)
+    card(10,14,50,32,(250,216,40),'薬',(30,110,60)); card(68,14,50,32,(206,34,60),'免税'); card(10,52,50,30,(206,34,60),'免税'); card(68,52,50,30,(70,40,160),'Tax Free')
+    card(294,14,52,32,(250,216,40),'薬',(30,110,60)); card(356,14,48,32,(60,40,150),'SALE'); card(182,12,52,30,(206,34,60),'タバコ',(255,226,60)); card(242,14,42,26,(250,248,240),'円',(200,30,40)); card(132,12,42,30,(250,240,230),'OPEN',(200,30,40))
+    for x,c in ((12,(250,214,60)),(70,(250,214,60)),(296,(250,214,60)),(358,(130,80,220))): d.rectangle((x,90,x+44,140),fill=c); d.ellipse((x+8,97,x+36,131),outline=(222,40,46),width=7)
+    for i in range(16): x,y=r.randint(130,276),r.randint(46,140); d.rectangle((x,y,x+r.randint(7,13),y+r.randint(6,12)),fill=r.choice(((255,255,250),(250,220,60),(230,50,60),(255,190,210),(90,170,230))))
     for x in (0,62,126,178,238,288,350,410): d.rectangle((x,0,x+5,h),fill=(214,24,36))
     d.rectangle((0,0,w,6),fill=(214,24,36)); d.rectangle((0,h-8,w,h),fill=(190,20,30)); return im
-@tile('dk_gacha',192,112,(236,236,232))         # capsule toy machines, two rows
+@tile('dk_gacha',192,112,(210,210,206))         # capsule toy machines, two rows of pale boxes with a dark window
 def _(im,d,w,h):
     r=random.Random(25)
     for j in range(2):
         for i in range(6):
-            x,y=i*32,j*56; d.rectangle((x+1,y+1,x+30,y+54),fill=(196,196,192)); d.rectangle((x+3,y+26,x+28,y+53),fill=(64,64,68)); d.rectangle((x+4,y+4,x+27,y+24),fill=sc(r.choice(((230,120,150),(120,170,220),(240,200,90),(150,130,200),(120,190,150))),r.uniform(.8,1.1))); d.ellipse((x+9,y+28,x+22,y+41),fill=(250,250,250),outline=(130,130,130)); d.rectangle((x+9,y+45,x+22,y+51),fill=(60,60,62))
+            x,y=i*32,j*56; d.rectangle((x+1,y+1,x+30,y+54),fill=(222,222,218),outline=(120,120,120)); d.rectangle((x+4,y+4,x+27,y+27),fill=(58,56,60)); d.rectangle((x+7,y+7,x+24,y+20),fill=sc(r.choice(((196,170,176),(170,180,196),(206,190,150),(176,168,196),(170,190,180))),r.uniform(.8,1.1))); d.ellipse((x+9,y+30,x+21,y+42),fill=(246,246,244),outline=(70,70,72),width=2); d.rectangle((x+8,y+45,x+23,y+52),fill=(50,50,54))
 @tile('dk_mim',240,40,(236,234,228))
 def _(im,d,w,h): put(im,'美松ビル',(84,7,156,h-7),(30,120,76),'k'); [d.rectangle((a,18,b,21),fill=(30,120,76)) for a,b in ((10,74),(166,230))]
 @tile('dk_hall',160,96,(226,196,130))
