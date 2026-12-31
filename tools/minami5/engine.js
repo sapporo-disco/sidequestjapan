@@ -76,7 +76,7 @@ function ring(P,y,d0,d1,m,under){const A=sides(off(P,d0)),B=off(P,d1),I=off(P,d0
  if(under)quad([a[0],y,a[1]],[b[0],y,b[1]],[c[0],y,c[1]],[d[0],y,d[1]],m);else quad([d[0],y,d[1]],[c[0],y,c[1]],[b[0],y,b[1]],[a[0],y,a[1]],m);}}
 
 const WHITE=M('white',{c:[.90,.90,.89]}),RIM=M('white',{c:[.80,.80,.79],max:8}),DARK=M('white',{c:[.17,.155,.15]}),BLK=M('white',{c:[.10,.095,.095]}),GREY=M('white',{c:[.52,.53,.54]}),STEEL=M('white',{c:[.60,.62,.63],max:9});
-const ROOF=M('roof',{rep:[5,5]}),CONC=M('conc',{rep:[4,4]});
+const ROOF=M('roof',{rep:[5,5],c:[.78,.80,.84]}),CONC=M('conc',{rep:[4,4]});
 const glassDay=()=>'wd'+Math.floor(rnd()*4);
 const lit=(p,dim)=>{const x=rnd();return x<p?{n:'wl'+Math.floor(rnd()*4),em:.92}:x<p+(dim||.12)?{n:'wm',em:.75}:{n:'wn',em:.10};};
 
