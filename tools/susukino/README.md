@@ -19,7 +19,7 @@ node tools/check_susukino.js --selftest
 - 角の人の絵の看板（NIKKA）は前からある物。色と面だけの絵に替える（次の回）。
 - マスコット・会社の印は描かない。店名は普通の字。
 
-- 2組に分かれている（v237）。`face`（絵 atlas.py）= su g2 co g3 st、`face2`（絵 atlas2.py）= ke 恵愛ビルとカラオケ館・ck 時計塔・ne アサヒの角と2Mと北星・kb 交番・g1 第1グリーンビル。交番と第1の絵は atlas.py が描いて2枚目に入れる（`SECOND`）。
+- 2組に分かれている（v240）。`face`（絵 atlas.py）= su g2 co g3 st、`face2`（絵 atlas2.py）= ke 恵愛ビルとカラオケ館・ck 時計塔・ne アサヒの角と2Mと北星・kb 交番・g1 第1グリーンビル。交番と第1の絵は atlas.py が描いて2枚目に入れる（`SECOND`）。
 - 北側の形は build2.js（build.js が読む）。光は全部いっしょに計算する。1枚目はほぼ一杯、2枚目は空きがある（2048のうち約1260行）。
 
 ## 根拠（写真）

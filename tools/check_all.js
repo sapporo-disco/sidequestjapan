@@ -4,6 +4,8 @@
 // check_gates (2026-12-25: the baked ticket-gate rooms have all their files, stay light, and are skipped by the wall-cutting tools),
 // check_station (2026-12-25: the baked Sapporo Station has all its files, fits together, stays light),
 // check_susukino (2026-12-28: the three buildings at the Susukino crossing are all there, light, on their lots, no mirrored sign; --selftest),
+// check_minami5 (2026-12-31: the five buildings round Minami-5 x Ekimae-dori, the same way; --selftest),
+// check_nightlook (2027-01-01: the winter street at Susukino: pictures there and light, lamps, snow and sleeve signs off the lanes and out of the houses; --selftest),
 // check_tvtower (2026-12-31: the TV Tower stands on its surveyed feet, 144 m, clock on four sides, light; --selftest),
 // check_overlap (doubles, roads, labels, roofs, shells ...),
 // check_attach (roof / wall pieces off, turned or floating on their building),
@@ -33,7 +35,7 @@
 const cp=require('child_process'),path=require('path');
 const NOSCREEN=process.argv.includes('--no-screen');
 let bad=0;
-for(const t of ['check_gates','check_station','check_susukino --selftest','check_tvtower --selftest','check_ground','check_underground','check_overlap','check_attach','test_attach_helpers','check_tour_walls','check_tour_gates','check_tour_screen','check_tour_screen LIVE','check_ceiling LIVE','check_ug_plan','check_plateau_ug','check_plateau_ug --selftest','check_exit_list','check_world','check_camera','check_world --selftest','check_signs','check_road','check_road --selftest','check_lost','check_lost --selftest','check_remnant','check_remnant --selftest','check_dests','check_signs --selftest','check_underground --selftest','world_regress']){
+for(const t of ['check_gates','check_station','check_susukino --selftest','check_minami5 --selftest','check_nightlook --selftest','check_tvtower --selftest','check_ground','check_underground','check_overlap','check_attach','test_attach_helpers','check_tour_walls','check_tour_gates','check_tour_screen','check_tour_screen LIVE','check_ceiling LIVE','check_ug_plan','check_plateau_ug','check_plateau_ug --selftest','check_exit_list','check_world','check_camera','check_world --selftest','check_signs','check_road','check_road --selftest','check_lost','check_lost --selftest','check_remnant','check_remnant --selftest','check_dests','check_signs --selftest','check_underground --selftest','world_regress']){
  const [name,arg]=t.split(' '),live=arg==='LIVE';
  if(NOSCREEN&&(name==='check_tour_screen'||name==='check_ceiling')){console.log('== '+t+' (skipped: --no-screen)');continue;}
  console.log('== '+t);

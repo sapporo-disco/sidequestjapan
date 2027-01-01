@@ -51,6 +51,7 @@ const ALLOW_DOUBLE=[
  [179,129,10,'未確認 Shinkin bank box vs PLATEAU (small overlap)'],
  [154,403,10,'未確認 Susukino koban: real spot not found in the data'],
  [-226,551,10,'未確認 Holiday Inn Express podium vs OSM (small overlap)'],
+ [182,542,4,'ラウンドワンのL字の切れ込みに建つ別のビル（測量の屋根7527、高さ22.6m、重なりなし）。OSMの外形だけ2mほどずれて32m2かかる'],
 ];
 function latlon(x,z){return (43.059-z/111132).toFixed(5)+','+(141.352+x/(111320*Math.cos(43.059*Math.PI/180))).toFixed(5);}
 function frames(st){
