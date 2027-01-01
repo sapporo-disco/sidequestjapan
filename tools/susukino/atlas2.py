@@ -5,7 +5,7 @@ Drawn from scratch after the owner's night photos of 2026-12-31: names in plain 
 import atlas as Z
 from atlas import *
 keep=('white','conc','roof','shutter','ceil','floor','curt','curtn','backwin','backwinn','wd0','wd1','wd2','wd3','wl0','wl1','wl2','wl3','wm','wn','infood','inconv','indrug','indim','stairs','shelff','shelfc','post0','post1','post2')
-T2={k:T[k] for k in list(keep)+SECOND+['louvre','ribv','g_ag','indaiso']}; T.clear(); T.update(T2)
+T2={k:T[k] for k in list(keep)+SECOND+['louvre','ribv','indaiso']}; T.clear(); T.update(T2)
 W=(255,255,255); K=(22,22,24); RD=(222,28,36)
 # ---- Keiai Building ----------------------------------------------------------
 @tile('k_name',320,76,(14,14,17))
@@ -187,5 +187,99 @@ def _(im,d,w,h):
 def _(im,d,w,h): vput(im,'すしざんまい',(7,8,w-7,h-8),(206,30,110),'s')
 @tile('h_24',56,44,(255,218,40))
 def _(im,d,w,h): put(im,'24時間',(5,4,w-5,21),(200,30,30),'k'); put(im,'年中無休',(5,24,w-5,40),(200,30,30),'k')
+# ---- New Hokusei, KITAKO S4, Toyoko Inn (photos 2026-12-31, Street View 2025-08); no mascots, no codes, plain lettering
+@tile('d_brick',160,120,(150,112,68))             # the yellowish brown bricks of New Hokusei, 3.2 x 2.4 m
+def _(im,d,w,h):
+    r=random.Random(23); q=h/24
+    for j in range(24):
+        x=-(j%2)*9
+        while x<w:
+            f=r.uniform(.90,1.10); d.rectangle((x+.5,j*q+.6,x+17,j*q+q-.6),fill=(int(178*f),int(134*f),int(82*f))); x+=18
+@tile('d_tyw',224,140,(240,242,248))               # the name on the narrow sides, in two rows
+def _(im,d,w,h): put(im,'toyoko-inn.com',(20,18,w-20,54),(54,88,160),'m',shear=.05); put(im,'東横イン',(20,62,w-20,128),(54,88,160),'k'); rim(d,w,h,(206,212,222),3)
+@tile('d_tywn',224,140,(60,76,104))
+def _(im,d,w,h): vgrad(im,(66,86,118),(50,62,88)); put(im,'toyoko-inn.com',(20,18,w-20,54),(84,176,255),'m',shear=.05,edge=(30,90,190),ew=6); put(im,'東横イン',(20,62,w-20,128),(70,160,255),'k',edge=(24,80,190),ew=8); rim(d,w,h,(60,150,255),3)
+@tile('d_ot',208,92,(44,30,26))
+def _(im,d,w,h): d.polygon([(4,5),(w-16,5),(w-5,20),(w-5,h-16),(4,h-16)],fill=(250,248,244)); [d.arc((14+i*5,20+i*4,62-i*5,68-i*4),30*i,300+20*i,fill=(200,54,44),width=4) for i in range(4)]; put(im,'おたる亭',(74,22,w-20,64),(28,24,24),'t')
+@tile('d_otw',340,40,(150,146,110))               # 9th floor window band with the shop's name on the glass
+def _(im,d,w,h):
+    vgrad(im,(178,172,128),(110,106,84)); [d.rectangle((x,0,x+4,h),fill=(26,24,24)) for x in range(0,w,38)]; put(im,'おたる亭',(92,5,232,h-5),(226,240,214),'t'); put(im,'本店',(258,12,300,h-10),(226,240,214),'t'); rim(d,w,h,(26,24,24),2)
+@tile('d_gin',190,380,(214,216,244))
+def _(im,d,w,h):
+    vgrad(im,(150,160,214),(206,208,240),(0,0,w,236)); r=random.Random(5)
+    d.polygon([(0,262),(40,230),(74,246),(120,214),(152,232),(w,222),(w,h),(0,h)],fill=(120,128,190))
+    for k in range(5): d.polygon([(0,262+k*22)]+[(x,262+k*22+10*math.sin(x/17+k*1.7)) for x in range(0,w+6,6)]+[(w,h),(0,h)],fill=((206,210,240),(140,146,204),(216,220,246),(160,166,216),(226,228,250))[k])
+    put(im,'世界最高賞受賞',(30,26,w-30,46),(176,130,70),'t'); d.arc((8,20,34,66),110,250,fill=(190,150,90),width=3); d.arc((w-34,20,w-8,66),-70,70,fill=(190,150,90),width=3)
+    put(im,'ohoro GIN',(32,104,w-22,130),(60,60,110),'t'); d.rectangle((16,140,54,192),fill=(226,190,90)); put(im,'GIN',(20,150,50,166),(60,40,10),'k'); put(im,'AWARDS',(20,172,50,181),(60,40,10),'b')
+    d.rounded_rectangle((96,140,114,164),3,fill=(120,116,112)); d.polygon([(98,164),(112,164),(114,190),(140,212),(140,324),(72,324),(72,212),(96,190)],fill=(206,226,232),outline=(96,112,130)); d.rectangle((78,222,134,312),fill=(214,232,206)); d.polygon([(78,290),(104,262),(134,284),(134,312),(78,312)],fill=(140,178,116)); put(im,'ohoro',(88,236,124,250),(60,80,70),'t')
+    d.line((80,206,80,318),fill=(255,255,255),width=3); put(im,'Hakkaisan',(62,344,w-62,358),(70,70,110),'t')
+@tile('d_koku',200,122,(160,16,32))
+def _(im,d,w,h): vgrad(im,(176,18,36),(140,12,28)); d.rectangle((0,0,w,14),fill=(120,10,22)); [d.ellipse((x,3,x+8,11),fill=(196,40,50)) for x in range(8,w,20)]; put(im,'札幌店',(82,26,118,36),(214,170,90),'t'); put(im,'虎鯨',(54,44,146,92),(226,182,96),'s'); put(im,'hujing',(84,98,118,110),(214,170,90),'t')
+@tile('d_tab',112,76,(226,72,30))
+def _(im,d,w,h): put(im,'たばこOK',(6,4,70,18),W,'k'); put(im,'2F',(6,24,40,46),W,'k'); put(im,'850円',(44,30,108,64),W,'k'); put(im,'たまつ〜',(4,50,42,64),W,'b'); rim(d,w,h,(250,190,120),2)
+@tile('d_nhk',112,34,(212,212,218))
+def _(im,d,w,h): put(im,'ニュー北星ビル',(6,8,w-6,h-8),(50,54,90),'b')
+@tile('d_nhv',22,190,(150,108,74))
+def _(im,d,w,h): m=Image.new('RGB',(190,22),(150,108,74)); put(m,'NEW HOKUSEI',(6,4,184,18),(70,52,40),'b'); im.paste(m.rotate(90,expand=True))
+@tile('d_yaki',96,64,(216,226,214))
+def _(im,d,w,h): [d.ellipse((46+x-6,16+y-6,46+x+6,16+y+6),fill=(20,20,20)) for x,y in ((-4,6),(8,6),(2,-5))]; d.rectangle((34,6,37,28),fill=(20,20,20)); put(im,'焼肉',(22,38,74,54),(90,100,92),'t'); [d.line((x,0,x,h),fill=(60,62,62)) for x in (24,48,72)]; d.line((0,32,w,32),fill=(60,62,62),width=2)
+@tile('d_ladder',96,64,(40,70,160))
+def _(im,d,w,h): vgrad(im,(60,104,200),(34,52,130)); d.ellipse((26,8,70,48),fill=(226,236,250)); d.arc((34,16,62,40),20,290,fill=(60,104,200),width=4); d.rectangle((14,54,82,59),fill=(190,210,246)); [d.line((x,0,x,h),fill=(20,30,60)) for x in (24,48,72)]; d.line((0,32,w,32),fill=(20,30,60),width=2)
+@tile('d_yel',96,120,(246,222,20))
+def _(im,d,w,h): vgrad(im,(240,214,16),(250,236,60)); put(im,'ビール',(10,30,86,62),(40,60,170),'k',shear=.1); d.ellipse((6,70,30,94),fill=(250,246,190)); d.rectangle((34,76,84,82),fill=(180,160,30)); d.rectangle((34,90,70,95),fill=(180,160,30)); [d.line((x,0,x,h),fill=(90,80,20)) for x in (24,48,72)]; [d.line((0,y,w,y),fill=(90,80,20),width=2) for y in (30,60,90)]
+@tile('d_850',148,76,(250,246,236))
+def _(im,d,w,h):
+    for i in range(0,w,8): d.rectangle((i,0,i+3,5),fill=(226,40,44)); d.rectangle((i,h-6,i+3,h-1),fill=(226,40,44))
+    for i in range(0,h,8): d.rectangle((0,i,5,i+3),fill=(226,40,44)); d.rectangle((w-6,i,w-1,i+3),fill=(226,40,44))
+    d.ellipse((12,12,40,32),fill=(70,90,200)); d.ellipse((12,42,40,62),fill=(120,70,170)); put(im,'大衆酒場',(44,12,106,34),(236,150,30),'k'); put(im,'850円',(44,40,106,64),(226,30,50),'k'); d.ellipse((112,12,138,32),fill=(80,170,90)); d.ellipse((112,42,138,62),fill=(60,140,200))
+@tile('d_red1',180,100,(150,18,26))
+def _(im,d,w,h):
+    d.rectangle((0,0,w,12),fill=(226,190,170)); d.rectangle((12,18,42,92),fill=(246,226,40)); vput(im,'営業中',(18,24,36,86),(30,24,20),'k')
+    for x in range(50,w-6,22): d.rectangle((x,26,x+18,92),fill=(252,214,160)); d.line((x+9,26,x+9,92),fill=(120,30,26),width=2); d.line((x,58,x+18,58),fill=(120,30,26),width=2)
+@tile('d_gd',52,60,(206,204,198))                   # one pane of the glass grid, day
+def _(im,d,w,h): vgrad(im,(40,76,136),(96,134,186),(3,3,w-3,h-3)); d.polygon([(4,h-5),(20,4),(32,4),(14,h-5)],fill=(120,154,200))
+@tile('d_gn',52,60,(150,148,142))
+def _(im,d,w,h): d.rectangle((3,3,w-4,h-4),fill=(20,24,30)); d.polygon([(4,h-5),(20,4),(32,4),(14,h-5)],fill=(28,34,42))
+def grid(im,d,w,h,nx,ny,c=(160,158,152)):
+    for i in range(1,nx): d.line((w*i/nx,0,w*i/nx,h),fill=c,width=2)
+    for i in range(1,ny): d.line((0,h*i/ny,w,h*i/ny),fill=c,width=2)
+@tile('d_shi',192,80,(250,250,246))
+def _(im,d,w,h): put(im,'C.STAND',(42,6,140,26),(150,70,50),'m'); put(im,'CAFE + PIZZA',(46,28,134,37),(150,70,50),'b'); d.polygon([(w,0),(w,40),(w-44,0)],fill=(190,60,44)); put(im,'6F',(w-24,5,w-5,18),W,'k'); d.ellipse((10,8,32,32),outline=(150,120,90),width=3); put(im,'SHISHA',(10,46,w-10,74),(110,44,36),'m','fill'); grid(im,d,w,h,6,2)
+@tile('d_kar',192,86,(250,250,248))
+def _(im,d,w,h): put(im,'カラオケ',(16,6,w-16,36),(222,36,48),'k','fill'); put(im,'まねきねこ',(48,50,w-10,74),(226,70,80),'k'); d.ellipse((12,50,36,74),fill=(250,206,80)); grid(im,d,w,h,6,2)
+@tile('d_kar2',224,86,(252,250,244))
+def _(im,d,w,h): d.ellipse((6,14,24,34),fill=(250,214,40)); put(im,'カラオケ',(28,10,110,38),(214,40,40),'k'); put(im,'まねきねこ',(118,12,216,38),(230,80,100),'k'); d.rectangle((0,50,w,h),fill=(252,250,248)); put(im,'KARAOKE MANEKINEKO',(10,58,w-10,78),(206,50,60),'b'); grid(im,d,w,h,7,2)
+@tile('d_pic',168,84,(232,240,206))                 # coloured panes where the picture of a mascot hangs
+def _(im,d,w,h): vgrad(im,(240,246,214),(214,232,190)); [d.ellipse((x-q,y-q,x+q,y+q),fill=c) for x,y,q,c in ((40,50,24,(244,150,60)),(88,34,20,(250,222,120)),(130,56,22,(236,110,90)),(70,70,12,(150,200,120)),(150,20,10,(250,180,90)))]; grid(im,d,w,h,5,2)
+@tile('d_ks4',150,20,(28,30,36))
+def _(im,d,w,h): put(im,'KITAKO S4 BLD.',(6,4,w-6,h-4),(206,232,246),'k')
+@tile('d_kit',216,82,(206,208,212))
+def _(im,d,w,h): [d.line((0,y,w,y),fill=(150,154,160),width=2) for y in range(2,h,6)]; put(im,'KITAKO',(24,26,w-24,62),(40,170,160),'k')
+@tile('d_kitn',216,82,(30,34,42))
+def _(im,d,w,h): [d.line((0,y,w,y),fill=(56,62,72),width=2) for y in range(2,h,6)]; put(im,'KITAKO',(24,26,w-24,62),(50,160,255),'k',edge=(14,50,130),ew=14)
+def strip(im,d,w,h,cols,bg,seed,n=14):
+    r=random.Random(seed); d.rectangle((0,0,w,h),fill=bg); q=h/n
+    for i in range(n): y=i*q; c=cols[i%len(cols)]; d.rectangle((2,y+2,w-3,y+q-2),fill=sc(bg,1.25)); [d.rectangle((w*.28,y+q*(.16+k*.22),w*.72,y+q*(.28+k*.22)),fill=c) for k in range(3) if r.random()<.85]
+@tile('d_vb',28,300,(84,40,28))
+def _(im,d,w,h): strip(im,d,w,h,[(255,246,226),(255,214,120),(250,250,250),(255,170,110)],(84,40,28),6); d.rectangle((2,2,w-3,20),fill=(250,196,40)); put(im,'1F',(6,5,w-6,17),(40,24,14),'k')
+@tile('d_vw',28,300,(250,250,250))
+def _(im,d,w,h): strip(im,d,w,h,[(214,40,50),(60,60,70),(226,60,70),(40,90,170)],(206,206,208),8); d.rectangle((2,h-96,w-3,h-3),fill=(252,250,250)); vput(im,'カラオケ',(7,h-92,w-7,h-8),(222,36,48),'k')
+# Toyoko Inn: one bay of the front, three storeys of it in three colours
+def bay(name,c,n,seed):
+    im=Image.new('RGB',(64,58),c if not n else sc(c,.62)); d=ImageDraw.Draw(im); r=random.Random(seed); d.rectangle((0,0,64,2),fill=sc(c,1.08 if not n else .7)); d.rectangle((17,15,47,45),fill=sc((236,232,224),1 if not n else .6))
+    if n==2: d.rectangle((20,18,44,42),fill=(255,214,142)); d.rectangle((20,18,28,42),fill=(246,190,112)); d.rectangle((37,18,44,42),fill=(246,190,112))
+    elif n: d.rectangle((20,18,44,42),fill=(26,30,38))
+    else: vgrad(im,(70,104,150),(150,176,206),(20,18,44,42)); d=ImageDraw.Draw(im); d.rectangle((20,18,26,42),fill=(210,214,216))
+    d.line((32,18,32,42),fill=sc((236,232,224),1 if not n else .5),width=2); T[name]=im
+for nm,c in (('t',(190,164,138)),('u',(222,212,198)),('l',(178,166,150))):
+    bay('d_b%sd'%nm,c,0,3); bay('d_b%sn'%nm,c,1,4); bay('d_b%sl'%nm,c,2,5)
+@tile('d_ty',448,92,(244,246,250))
+def _(im,d,w,h): put(im,'toyoko-inn.com',(16,30,206,66),(54,88,160),'m',shear=.05); put(im,'東横イン',(226,18,w-14,76),(54,88,160),'k'); rim(d,w,h,(206,212,222),3)
+@tile('d_tyn',448,92,(232,238,252))
+def _(im,d,w,h): vgrad(im,(214,226,250),(240,244,254)); put(im,'toyoko-inn.com',(16,30,206,66),(44,74,190),'m',shear=.05,edge=(150,186,250),ew=5); put(im,'東横イン',(226,18,w-14,76),(36,70,200),'k',edge=(150,186,250),ew=6); rim(d,w,h,(50,120,250),4)
+@tile('d_tv',40,300,(252,252,254))
+def _(im,d,w,h): d.rectangle((0,0,w,120),fill=(64,62,150)); vput(im,'東横イン',(8,10,w-8,112),W,'k'); vput(im,'札幌すすきの交差点',(10,128,w-10,h-8),(50,70,140),'b')
+@tile('d_tv2',30,110,(60,84,150))
+def _(im,d,w,h): rim(d,w,h,W,2); m=Image.new('RGB',(104,24),(60,84,150)); put(m,'toyoko inn',(6,4,98,20),W,'b'); im.paste(m.rotate(-90,expand=True),(3,3))
 if __name__=='__main__':
-    Z.WRAP.update(('a_tile','h_brick')); write(T,'face2','atlas2.json',300)
+    Z.WRAP.update(('a_tile','h_brick','d_brick','d_gd','d_gn','d_btd','d_btn','d_btl','d_bud','d_bun','d_bul','d_bld','d_bln','d_bll')); write(T,'face2','atlas2.json',300)

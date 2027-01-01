@@ -173,5 +173,72 @@ function hokusei(){part('ne');const Fs=sides(HP),[S,E,N,W]=Fs,H=25.3,L=S.L,BR=M(
  beam([31,32,-45],[31,37,-45],.05,STEEL);beam([33,32,-45.4],[33,35.6,-45.4],.04,STEEL);}
 // signs of the houses further up Ekimae-dori, hung on their survey walls
 function upstreet(){part('ne');const f=new Fac(17.1,-88.4,17.55,-68.1);f.vert(f.L-1.1,5.6,31.5,1.45,.45,.12,'a_3s',1.08);f.vert(f.L-4.6,5.4,27,1.35,.4,.12,'a_2m',.98);f.vert(f.L-11,5.4,19,1.3,.4,.12,'a_8m',.98);const g=new Fac(17.0,-92.6,17.0,-88.5);g.vert(2.6,6,30,1.4,.4,.12,'a_3s',.98);}
-keiai();karaoke();clock();beer();twoM();hokusei();upstreet();
-return[KP,QP,AP,MP,HP];};
+/* ===================== New Hokusei Building, KITAKO S4, Toyoko Inn (east of Hokusei) ===================== */
+const NP=rect(56.25,-56.7,73.45,-32.95),KT=rect(73.85,-56.8,82.4,-33.0),TY=rect(85.3,-56.4,117.8,-33.6);
+// a tall window with a round head: the wall left and right of it up to the top of the arch
+function archWall(f,s0,s1,y0,yA,yT,d,m,rim2){const r=(s1-s0)/2,c=(s0+s1)/2,rise=r*.42,n=10;for(let i=0;i<n;i++){const a=s0+(s1-s0)*i/n,b=s0+(s1-s0)*(i+1)/n,h=x=>yA-rise*(1-Math.sqrt(Math.max(0,1-((x-c)/r)**2)));
+  quad(f.P(a,h(a),0),f.P(b,h(b),0),f.P(b,yT,0),f.P(a,yT,0),m);quad(f.P(a,h(a),d),f.P(b,h(b),d),f.P(b,h(b),0),f.P(a,h(a),0),rim2);}
+ quad(f.P(s0,y0,0),f.P(s0,y0,d),f.P(s0,yA-rise,d),f.P(s0,yA-rise,0),rim2);quad(f.P(s1,y0,d),f.P(s1,y0,0),f.P(s1,yA-rise,0),f.P(s1,yA-rise,d),rim2);}
+function newHokusei(){part('nh');const Fs=sides(NP),[S,E,N,W]=Fs,H=35.2,L=S.L,BR=M('d_brick',{rep:[3.2,2.4],c:[.94,.96,1.06],em:.38}),DK=M('white',{c:[.17,.15,.14]}),PIP=M('white',{c:[.80,.78,.72],em:.2});
+ const g0=4.05,g1=8.65,gb=3.5;
+ S.r(0,g0,5.3,31.7,0,BR).r(g1,L,8.5,31.7,0,BR);archWall(S,g0,g1,gb,30.5,31.7,-.35,BR,DK);
+ S.r(0,1.3,31.7,H,0,BR).r(15.9,L,31.7,H,0,BR).r(1.3,15.9,33.7,H,0,BR);S.r(1.3,15.9,31.7,33.7,-.12,M('d_otw',{em:.62,emD:.05,g:.3,max:5}));S.box(1.0,16.2,31.55,31.72,-.1,.28,DK,DK,'');S.flat(1.3,15.9,33.7,-.12,0,DK,true);
+ S.box(0,L,H-.02,H+.22,-.3,.08,M('white',{c:[.66,.50,.33]}),DK,'');
+ // the glass column, floor by floor, with what hangs behind it
+ {const d=-.35,G=(y0,y1,em,o)=>S.r(g0,g1,y0,y1,d,M('wd1',Object.assign({uv:[0,0,1,.5],n:'wn',em,g:.5,max:9},o||{}))),P=(s0,s1,y0,y1,t,em)=>S.r(s0,s1,y0,y1,d+.05,M(t,{em,emD:.10,g:.25,max:4}));
+  G(gb,30.5,.10);S.r(g0,g1,3.5,5.1,d+.03,M('infood',{em:.55,emD:.1,max:9}));
+  P(g0+.1,g1-.1,24.8,26.9,'d_yaki',.75);[[23.9,24.2],[19.3,19.6]].forEach(q=>S.r(g0+.1,g1-.1,q[0],q[1],d+.05,M('white',{c:[.92,1,.98],em:1.5,emD:.1})));S.r(g0+.1,g1-.1,19.9,23.2,d+.04,M('white',{c:[.52,.56,.56],em:.5,emD:.04,g:.3}));
+  P(5.25,g1-.1,14.9,18.5,'d_ladder',.8);P(5.35,g1-.1,8.8,14.4,'d_yel',1.0);P(4.2,g1-.05,5.2,7.9,'d_850',1.15);
+  for(let i=0;i<=4;i++){const x=g0+(g1-g0)*i/4;S.box(x-.035,x+.035,gb,i%4?(i===2?30.5:30.1):29.5,d,d+.10,DK,DK,'tu');}for(let y=5;y<30;y+=1.34)S.box(g0,g1,y-.03,y+.03,d,d+.10,DK,DK,'lr');}
+ [[3.55,0],[9.05,0]].forEach(([s])=>{S.box(s-.14,s+.14,3.4,18.0,.02,.22,PIP,PIP,'');S.box(s-.14,s+.14,23.4,30.0,.02,.22,PIP,PIP,'');});S.r(3.35,3.75,18.4,23.0,.03,M('d_nhv',{em:.25,max:5}));
+ // signs on the brick
+ S.sign(9.4,15.4,28.6,31.0,.02,.38,'d_ot',.95,{side:DARK});S.sign(9.6,16.4,11.4,25.0,.02,.22,'d_gin',.95);
+ for(let i=0;i<9;i++){const x=9.8+i*.8;[[25.6,1],[10.8,0]].forEach(([y,up])=>{beam(S.P(x,y,0),S.P(x,y+(up?.3:-.3),.8),.02,STEEL);S.box(x-.10,x+.10,y+(up?.2:-.4),y+(up?.34:-.26),.7,.92,LAMP,STEEL,'');});}
+ S.sign(.05,3.3,6.7,9.3,.02,.24,'d_tab',1.15);S.sign(.15,3.3,5.35,6.5,.02,.20,'d_nhk',.8);
+ // red shop, entrance hall
+ S.sign(10.0,L-.05,3.5,8.45,.0,.22,'d_koku',.72,{side:M('white',{c:[.50,.06,.10]})});S.r(10.0,L,0,3.5,.05,M('d_red1',{em:.85,emD:.12,max:4}));S.r(g1,10.0,0,8.5,0,BR);
+ S.box(0,.35,0,5.3,-.5,.02,BR,BR,'t');S.box(3.2,g0,0,5.3,-.5,.02,BR,BR,'t');S.r(.35,3.2,4.0,5.3,0,BR);shop(S,.35,3.2,0,4.0,3.0,'indim',{m:1.4,w:4,em:1.2});shop(S,g0,g1,0,gb,3.4,'indim',{m:1.15,w:5,em:1.1,door:[6.4]});
+ // dark sleeve of lit names at the joint to KITAKO
+ S.vert(L-.12,5.2,32.6,.95,.34,.10,'d_vb',1.0);
+ [E,N].forEach(f=>f.r(0,f.L,0,H,0,M('backwin',{rep:[5,3.4],n:'backwinn',em:.45,c:[.84,.68,.50]})));W.r(0,W.L,0,H,0,M('white',{c:[.50,.37,.25],max:6,em:.3}));[E,N,W].forEach(f=>f.box(0,f.L,H-.02,H+.22,-.3,.04,DK,DK,'u'));
+ lid(NP,H,ROOF);const PH=M('white',{c:[.60,.44,.29],max:6,em:.4});boxOn(rect(56.6,-56.2,66.3,-40.9),H,43.3,PH);boxOn(rect(67.8,-55.4,72.8,-46),H,38.4,PH);
+ [[58.5,-42,50],[60.3,-42.6,49],[62.2,-42,47.5],[64.8,-43,48]].forEach(([x,z,y])=>{beam([x,43.2,z],[x,y,z],.06,STEEL);beam([x+.35,y-3.6,z],[x+.35,y-1.2,z],.16,RIM);beam([x-.35,y-4.2,z+.2],[x-.35,y-2.2,z+.2],.16,RIM);});}
+function kitako(){part('nh');const Fs=sides(KT),[S,E,N,W]=Fs,H=38.5,L=S.L,FR=M('white',{c:[.80,.80,.78],em:.42,max:5}),DK=M('white',{c:[.20,.20,.21]});
+ const g0=1.05,g1=7.55,gb=4.5,cw=(g1-g0)/6,rh=1.30;
+ S.r(0,g0,3.3,H,0,FR).r(g1,L,3.3,H,0,FR).r(g0,g1,3.3,gb,0,FR);archWall(S,g0,g1,gb,37.0,H,-.22,FR,M('white',{c:[.52,.51,.49]}));
+ S.r(g0,g1,gb,37.0,-.22,M('d_gd',{rep:[cw,rh],n:'d_gn',em:.9,g:.5}));
+ const P=(c0,c1,r0,r1,t,em,o)=>S.r(g0+c0*cw+.03,g0+c1*cw-.03,gb+r0*rh+.03,gb+r1*rh-.03,-.19,M(t,Object.assign({em,emD:.10,g:.2,max:4},o||{})));
+ P(0,6,0,2,'d_kar2',1.0);P(0,5,3,5,'d_pic',.95);P(0,6,6,8,'d_kar',1.0);P(0,5,12,14,'d_shi',.95);P(0,1,8,10.9,'white',.9,{c:[.50,.66,.96]});
+ [[1,11],[3,16],[2,22],[4,20],[0,18],[5,23]].forEach(([c,r])=>P(c,c+1,r,r+1,'white',.5,{c:[.86,.80,.62]}));P(0,3,14.2,14.6,'white',1.5,{c:[.9,1,1]});
+ // name over the entrance, red doorway
+ S.r(0,L,3.1,3.3,0,FR);S.sign(2.1,6.4,3.45,4.2,.02,.10,'d_ks4',1.15,{side:DK});S.box(0,1.2,0,3.1,-.5,.02,FR,FR,'t');S.box(L-1.2,L,0,3.1,-.5,.02,FR,FR,'t');shop(S,1.2,3.9,0,3.1,2.6,'indim',{m:1.3,w:4,em:.9});S.box(3.9,4.1,0,3.1,-.4,.02,FR,FR,'t');
+ shop(S,4.1,L-1.2,0,3.1,2.6,'indim',{m:1.5,w:4,em:1.1,frame:M('white',{c:[.70,.10,.12]}),door:[5.7]});
+ S.vert(L-.12,5.0,26.5,.80,.30,.10,'d_vw',1.05);S.box(L-.45,L-.1,26.5,37,.05,.5,DK,DK,'');
+ [E,N].forEach(f=>f.r(0,f.L,0,H,0,M('backwin',{rep:[5,3.4],n:'backwinn',em:.45,c:[.80,.80,.80]})));W.r(0,W.L,0,H,0,CONC);roofEdge(KT,H,.3,GREY);lid(KT,H,ROOF);
+ // slatted box with the name on the roof
+ {const p=rect(74.0,-35.6,82.3,-33.1),F=sides(p);F[0].r(0,F[0].L,H+.6,42.6,0,M('d_kit',{n:'d_kitn',em:1.3,max:5}));[F[1],F[3]].forEach(f=>f.r(0,f.L,H+.6,42.6,0,M('d_kit',{uv:[0,0,.1,1],n:'d_kitn',em:.5,max:5})));F[2].r(0,F[2].L,H+.6,42.6,0,GREY);lid(p,42.6,GREY);for(let i=0;i<5;i++)beam([74.3+i*1.9,H-.1,-34],[74.3+i*1.9,H+.7,-34],.08,STEEL);}
+ boxOn(rect(75.6,-54.5,81,-42),H,41,WHITE);}
+function toyoko(){part('nh');const Fs=sides(TY),[S,E,N,W]=Fs,H=45.4,L=S.L,CR=M('white',{c:[.86,.82,.75],max:5,em:.3}),WT=M('white',{c:[.93,.91,.87],max:6,em:.34}),BN=M('white',{c:[.62,.50,.43],max:5,em:.30}),LO=M('white',{c:[.64,.60,.54],max:5}),TN=M('white',{c:[.78,.71,.62],max:5,em:.34});
+ const x0=3.6,x1=L-1.2,nb=8,bw=(x1-x0)/nb,fh=3.14,y1=4.6;
+ const C=k=>k<2?'l':k<10?'t':'u';
+ // thirteen hotel floors, eight rooms wide
+ for(let k=0;k<13;k++){const y=y1+k*fh,c=C(k);for(let i=0;i<nb;i++){const on=rnd()<.40;S.r(x0+i*bw,x0+(i+1)*bw,y,y+fh,0,M('d_b'+c+'d',{n:'d_b'+c+(on?'l':'n'),em:.46,max:9}));}}
+ [[2,.42],[10,.5],[13,.35],[0,.25]].forEach(([k,h])=>S.box(x0-.1,L+.1,y1+k*fh-h/2,y1+k*fh+h/2,-.1,.22,WT,WT,''));
+ S.r(x1,L,y1,H,0,TN);
+ // the balconies of the escape stair at the west corner: brown fronts that stand out at an angle
+ S.r(0,x0,0,H,-1.5,TN);quad(S.P(x0,0,-1.5),S.P(x0,0,0),S.P(x0,H,0),S.P(x0,H,-1.5),TN);
+ for(let k=0;k<14;k++){const y=3.3+k*3.05,p=[[0,-1.4],[.15,-.15],[1.9,.35],[x0,.05]];for(let j=0;j<3;j++){const a=p[j],b=p[j+1];quad(S.P(a[0],y,a[1]),S.P(b[0],y,b[1]),S.P(b[0],y+1.15,b[1]),S.P(a[0],y+1.15,a[1]),BN);quad(S.P(a[0],y+1.15,a[1]+.02),S.P(b[0],y+1.15,b[1]+.02),S.P(b[0],y+1.30,b[1]+.02),S.P(a[0],y+1.30,a[1]+.02),WT);}
+  quad(S.P(0,y,-1.5),S.P(x0,y,-1.5),S.P(x0,y,.05),S.P(0,y,-.1),LO);}
+ // east corner: the same brown strips, names in a tall board
+ E.r(0,E.L,0,H,0,TN);for(let k=0;k<13;k++){const y=6.2+k*3.05;E.box(.3,3.4,y,y+1.15,0,.8,BN,WT,'');for(let i=0;i<3;i++){const s=5+i*4.4;E.r(s,s+1.5,y-.2,y+1.3,.02,M('wd1',Object.assign({g:.4,max:9},lit(.35))));}}
+ S.vert(L+.15,9.5,36,1.25,.4,.25,'d_tv',1.15);S.vert(L-1.0,5.2,14.0,.95,.35,.25,'d_tv2',1.1);
+ // street floor
+ S.r(x0,L,4.0,y1,0,LO);S.box(x0,x0+1.2,0,4,-.5,.02,LO,LO,'t');shop(S,x0+1.2,13,.3,4.0,3.2,'indim',{m:2.0,w:6,em:1.05});S.box(13,14.2,0,4,-.5,.02,LO,LO,'t');shop(S,14.2,21.5,0,4.0,3.6,'infood',{m:1.9,w:8,em:1.05,door:[17.8]});S.box(21.5,22.7,0,4,-.5,.02,LO,LO,'t');shop(S,22.7,L-.8,.3,4.0,3.2,'indim',{m:2.0,w:6,em:1.0});S.box(L-.8,L,0,4,-.5,.02,LO,LO,'t');S.r(x0+1.2,13,0,.3,0,LO);S.r(22.7,L-.8,0,.3,0,LO);
+ S.box(13.6,22.2,4.04,4.34,0,1.2,WT,WT,'');S.flat(13.8,22,4.03,.1,1.1,M('white',{c:[1,.92,.76],em:1.2,emD:.3}),true);
+ // dark blue hoarding in front of the stair
+ {const p=rect(83.1,-34.0,89.4,-32.9),F=sides(p);F.forEach((f,i)=>f.r(0,f.L,0,5.0,0,i?LO:WT));F[0].r(.3,F[0].L-.3,.5,4.6,.03,M('white',{c:[.09,.13,.26],max:6}));lid(p,5.0,GREY);}
+ [N,W].forEach(f=>f.r(0,f.L,0,H,0,M('backwin',{rep:[5,3.4],n:'backwinn',em:.45,c:[.88,.80,.72]})));lid(TY,H,ROOF);
+ // the big name on the roof, on all four sides of the lift house
+ {const p=rect(85.4,-50,117.7,-33.65),F=sides(p),y0=H+.1,yT=53.4;F[0].r(0,F[0].L,y0,yT,0,M('d_ty',{n:'d_tyn',em:1.05,max:5}));[F[1],F[3]].forEach(f=>f.r(0,f.L,y0,yT,0,M('d_tyw',{n:'d_tywn',em:1.15,max:5})));F[2].r(0,F[2].L,y0,yT,0,GREY);lid(p,yT-.3,ROOF);}}
+keiai();karaoke();clock();beer();twoM();hokusei();upstreet();newHokusei();kitako();toyoko();
+return[KP,QP,AP,MP,HP,NP,KT,TY];};

@@ -7,5 +7,6 @@
  "odoripark": "a park",
  "nakajimapark": "a park",
  "busTerminal": "a terminal, not a hotel: see its own sign board at the entrance",
- "tvtower": "the 144 m tower itself with its clock; Street View 2025-08 shows no name board on it, the pin carries the name"
+ "tvtower": "the 144 m tower itself with its clock; Street View 2025-08 shows no name board on it, the pin carries the name",
+ "toyokoSusukino": "the name is on the roof of the baked building itself (tools/susukino/build2.js toyoko(), d_ty), seen in pictures 2027-01-01; while loading a plain block stands there"
 }

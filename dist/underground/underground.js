@@ -1412,7 +1412,6 @@ var HOTEL_PERM=[
  ['toyokoSouth',213,-738,20,20,32,'balc','#e3d5bd','#0058a8','toyoko inn','#ffffff','#0058a8',4],
  ['abest',-215,212,34,28,34,'brick','#d9c3a5','#4f7a68','HOTEL ABEST','#222222','#ffffff',5],
  ['karaksa',-142,262,13,48,42,'fins','#e8e8e6','#2e9e5b','karaksa hotel','#6a6d70','#ffffff',10],
- ['toyokoSusukino',202,315,33,22,45,'grid','#c8a583','#00479d','東横イン','#ffffff','#00479d',5],
  ['frame',-302,547,18,31,24,'dark','#555a5e','#c0272d','FRAME HOTEL','#b02020','#f2c14e',4],
  ['koko2nd',-7,630,12,46,45,'fins','#9a8d7c','#3f444b','KOKO HOTEL','#2e3238','#ffffff',9],
  ['dormyAnnex',-239,279,17,48,30,'brick','#8a5f4d','#2e7a4a','dormy inn ANNEX','#4a382c','#ffffff',5],
@@ -1454,7 +1453,7 @@ function inHotelPerm(x,z){
  return false;}
 // Hotels that are already drawn as detailed landmarks: no second body,
 // the pin sits on the landmark. h = height, w/d = landmark footprint.
-var LANDMARK_HOTEL={stream:{h:79,w:66,d:54},parkHotel:{h:42,w:84,d:96},
+var LANDMARK_HOTEL={toyokoSusukino:{h:53.4,w:32.5,d:22.8,real:1},stream:{h:79,w:66,d:54},parkHotel:{h:42,w:84,d:96},
  intercontinental:{h:60,w:72,d:44},holidayExpress:{h:44,w:18,d:35,real:1},pearl:{h:31.2,w:30,d:11,real:1},grand:{h:58.4,w:34,d:44,real:1},
  monterey:{h:94,w:58,d:52},newotani:{h:46,w:50,d:70},fairfield:{h:46,w:56,d:44},tokurei:{h:50,w:90,d:43},nikko:{h:173,w:60,d:50,real:1},cross:{h:66,w:35,d:22},resol:{h:46,w:46,d:34},mercure:{h:64.7,w:37,d:40,real:1},granbell:{h:58.85,w:29,d:19,real:1},gracery:{h:69.8,w:43,d:39.1,real:1},mitsui:{h:46,w:28,d:36},mitsuiWest:{h:44,w:28,d:36},keio:{h:85,w:64,d:48},forza:{h:62,w:34,d:34},ana:{h:88.5,w:14,d:62},
  richEkimae:{h:43.1,w:29,d:20,real:1},gate:{h:72,w:52,d:44},tokyuStaySapporo:{h:48,w:36,d:34},royalCanvas:{h:40,w:44,d:36},richmond:{h:40,w:42,d:34},tokyuStayOdori:{h:46,w:38,d:34},gardenpalace:{h:49.5,w:49,d:44,real:1},sotetsu:{h:46,w:24,d:20,real:1},anaHoliday:{h:34.3,w:20,d:40,real:1},super:{h:52,w:24,d:30},vessel:{h:48,w:34,d:22,real:1},polestar:{h:27.6,w:52,d:45},prince:{h:107,w:50,d:50},solaria:{h:50,w:44,d:36},
@@ -3498,6 +3497,7 @@ cityReady.then(function(city){
       if(roadClearance(x,z)<1.3)return; // never on a carriageway / crossing
       if(Math.hypot(x+659,z+174)<22)return; // Odori W8 sculpture plaza
       if(Math.hypot(x-163.8,z-384.8)<11)return; // way into the Susukino police box
+      if(Math.hypot(x-170,z-358)<44&&qp.get('snw')!=='0'&&qp.get('face')!=='0')return; // the avenue beside the Susukino crossing has its own snow (SNW.RIDGE)
       var hv=Math.sin(x*12.9898+z*78.233+sd*37.7)*43758.5453,h=hv-Math.floor(hv);
       if(h<0.14)return; // gap: crossing, entrance, bus stop
       var hh=0.78+h*0.55;
@@ -4515,6 +4515,10 @@ FACE.block([[-18.35,-67.3],[-34.1,-67.3],[-34.1,-90.4],[-18.35,-90.4]],32.3,0xb4
 FACE.block([[27.2,-33.1],[22.9,-33.1],[17.3,-38.4],[17.3,-45.9],[27.2,-45.9]],14.1,0xb9b6b4,1);
 FACE.block([[27.1,-45.9],[17.4,-45.9],[17.4,-56.7],[27.1,-56.7]],32.1,0x5a3833,1);
 FACE.block([[55.6,-32.75],[28.1,-32.75],[28.1,-56.8],[55.6,-56.8]],25.3,0x755a48,1);
+// east of it: New Hokusei Building, KITAKO S4, Toyoko Inn
+FACE.block([[73.45,-32.95],[56.25,-32.95],[56.25,-56.7],[73.45,-56.7]],35.2,0x8a6a4a,1);
+FACE.block([[82.4,-33],[73.85,-33],[73.85,-56.8],[82.4,-56.8]],38.5,0xb0aea8,1);
+FACE.block([[117.8,-33.6],[85.3,-33.6],[85.3,-56.4],[117.8,-56.4]],45.4,0xb8a08a,1);
 // a painted board on the cut corner of the Susukino Building
 FACE.board=function(cv,w,h,y){var c=FACE.W(14.457,21.010),t=new THREE.CanvasTexture(cv);t.anisotropy=8; // 0.05 m in front of its case
  var m=new THREE.Mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshBasicMaterial({map:t,transparent:true,depthWrite:false}));
@@ -4594,20 +4598,20 @@ FACE.frame=function(day,time){
   if(now-FACE.t0<1800||now<(FACE.tn||0)||!HAND_BODIES)return;FACE.tn=now+250;if(!FACE.near())return;
   if(typeof DecompressionStream==='undefined'){FACE.state=9;return;}
   FACE.state=1;
-  fetch('/underground/susukino/face.bin.gz?v=5').then(function(r){if(!r.ok)throw 0;return new Response(r.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();})
+  fetch('/underground/susukino/face.bin.gz?v=6').then(function(r){if(!r.ok)throw 0;return new Response(r.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();})
    .then(function(b){FACE.data=FACE.parse(b);}).catch(function(){FACE.state=9;});
-  new THREE.TextureLoader().load('/underground/susukino/face.webp?v=5',function(t){t.anisotropy=8;FACE.uni.t.value=t;},undefined,function(){FACE.state=9;});
-  var TL=new THREE.TextureLoader();TL.load('/underground/susukino/ground.webp?v=5',function(g){TL.load('/underground/susukino/mirror.webp?v=5',function(r){FACE.ground(g,r);});});}
+  new THREE.TextureLoader().load('/underground/susukino/face.webp?v=6',function(t){t.anisotropy=8;FACE.uni.t.value=t;},undefined,function(){FACE.state=9;});
+  var TL=new THREE.TextureLoader();TL.load('/underground/susukino/ground.webp?v=6',function(g){TL.load('/underground/susukino/mirror.webp?v=6',function(r){FACE.ground(g,r);});});}
  var U=FACE.uni;
  if(FACE.state===1){if(!FACE.data||!U.t.value)return;
   FACE.build();FACE.data=null;FACE.state=2;FACE.old.visible=false;
   FACE.old.children.slice().forEach(function(o){o.geometry.dispose();o.material.dispose();FACE.old.remove(o);});}
  // then the north side, with its own sheet
  if(FACE.state===2&&FACE.stateN===0){FACE.stateN=1;FACE.uniN=Object.assign({},FACE.uni,{t:{value:null}});
-  fetch('/underground/susukino/face2.bin.gz?v=1').then(function(r){if(!r.ok)throw 0;return new Response(r.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();})
+  fetch('/underground/susukino/face2.bin.gz?v=2').then(function(r){if(!r.ok)throw 0;return new Response(r.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();})
    .then(function(b){FACE.dataN=FACE.parse(b);}).catch(function(){FACE.stateN=9;});
-  var TN=new THREE.TextureLoader();TN.load('/underground/susukino/face2.webp?v=1',function(t){t.anisotropy=8;FACE.uniN.t.value=t;},undefined,function(){FACE.stateN=9;});
-  TN.load('/underground/susukino/ground2.webp?v=1',function(g){TN.load('/underground/susukino/mirror2.webp?v=1',function(r){FACE.ground(g,r,1);});});}
+  var TN=new THREE.TextureLoader();TN.load('/underground/susukino/face2.webp?v=2',function(t){t.anisotropy=8;FACE.uniN.t.value=t;},undefined,function(){FACE.stateN=9;});
+  TN.load('/underground/susukino/ground2.webp?v=2',function(g){TN.load('/underground/susukino/mirror2.webp?v=2',function(r){FACE.ground(g,r,1);});});}
  if(FACE.stateN===1&&FACE.dataN&&FACE.uniN.t.value){FACE.build({data:FACE.dataN,uni:FACE.uniN,root:FACE.root,tag:'faceN_'});FACE.dataN=null;FACE.stateN=2;FACE.oldN.visible=false;if(FACE.clock)FACE.clock.visible=true;
   FACE.oldN.children.slice().forEach(function(o){o.geometry.dispose();o.material.dispose();FACE.oldN.remove(o);});}
  var d=Math.max(0,Math.min(1,(day-0.04)/0.40));d=d*d*(3-2*d);
@@ -4687,7 +4691,7 @@ FACE5.frame=function(day,time){var S=FACE5,U=S.uni;
 // Light, shade and the mirrored street fronts are worked out beforehand from
 // the map itself (tools/nightlook/README.md); no light sums while drawing.
 // ?snw=0 keeps the plain ground.
-var SNW={root:new THREE.Group(),state:0,t0:0,off:qp.get('snw')==='0'||FACE.off,V:'2'};
+var SNW={root:new THREE.Group(),state:0,t0:0,off:qp.get('snw')==='0'||FACE.off,V:'3'};
 SNW.root.name='winterStreet';scene.add(SNW.root);
 SNW.uni=Object.assign({},FACE.uni,{t:{value:null},tG:{value:null},tL:{value:null},tR:{value:null},tS:{value:null},uK:{value:0},uR:{value:new THREE.Vector2()}});
 // how far the night look goes: after dark, near Susukino, not from high up
@@ -4732,7 +4736,8 @@ SNW.frag='precision highp float;uniform sampler2D tG;uniform sampler2D tL;unifor
 // ridges along the kerbs and heaps at the corners: [a0,b0,a1,b1,width,height] and [a,b,radius,height]
 SNW.RIDGE=[[-8.7,21,-8.7,64,1.3,0.42],[8.7,20,8.7,64,1.2,0.38],[-8.8,82,-8.8,107,1.4,0.5],[8.7,82,8.7,117,1.3,0.45],[-8.7,152,-8.7,184,1.4,0.5],[8.8,152,8.8,184,1.3,0.45],
  [-12,-60,-12,-52,1.3,0.45],[12,-60,12,-50,1.3,0.45],[-118,-26.1,-42,-26.1,1.5,0.55],[20,-26.2,118,-26.2,1.5,0.55],[-118,5.5,-41,5.5,1.4,0.45],[36,5.6,118,5.6,1.5,0.5],
- [-118,124.0,-34,124.0,1.1,0.4],[22,124.0,118,124.0,1.1,0.4],[-118,139,-30,139,1.1,0.4],[46,139,118,139,1.1,0.42]];
+ [-118,124.0,-34,124.0,1.1,0.4],[22,124.0,118,124.0,1.1,0.4],[-118,139,-30,139,1.1,0.4],[46,139,118,139,1.1,0.42],
+ [18,-11.0,103,-11.0,3.0,1.05]];
 SNW.HEAP=[[-15.8,-26.6,2.2,0.95],[19.6,-26.6,2.4,1.1],[33.5,6.4,2.3,1.0],[-20.5,5.7,1.7,0.6],[-10.6,152.5,2.6,1.2],[18.5,140.2,1.9,0.7],[-19.5,140.4,2.7,1.25],[18.6,123.4,2.0,0.8],[9.3,66.6,1.3,0.5],[-10.2,83,1.8,0.75]];
 // street lamps: an iron bow with a lantern over the road and a smaller one over the pavement (his photos of
 // 2026-12-31). [a,b, which way the bow reaches]. The places are a guess, one every 16 to 26 m; the three in front
@@ -5638,156 +5643,6 @@ TVT.frame=function(day,time){if(!TVT.pts)return;var U=TVT.uni,d=Math.max(0,Math.
  // --- Susukino Station: NIKKA sign + ferris wheel ---
  // NIKKA sign (Susukino crossing): pale board, red cap and beard,
  // wheat sheaf and glass, red NIKKA letters, ad panel below.
- (function nikkaSign(){
-  // Susukino Building (Minami 4 Nishi 3-3, SE corner of the crossing). The
-  // body is one of the three FACE buildings (tools/susukino/); here only the
-  // painted board on the cut corner, hung where Street View 2025-08 shows it.
-  var cv=document.createElement('canvas');cv.width=640;cv.height=1024;
-  var g=cv.getContext('2d');
-  // 5th-generation board (2026): pale ground, King of Blenders in a
-  // red flat cap with a blue band, orange-red beard, red robe, white
-  // ruff collar, blue sleeves, glass raised to his mouth in one hand
-  // and a wheat sheaf in the other; red NIKKA letters on a cream band
-  // below. No crown, no navy ground, no bulb border on the real board.
-  var bg=g.createLinearGradient(0,0,0,860);
-  bg.addColorStop(0,'#eef4f8');bg.addColorStop(1,'#cfdde8');
-  g.fillStyle=bg;g.fillRect(0,0,640,860);
-  g.lineJoin='round';
-  function poly(pts,fill,stroke,lw){g.beginPath();g.moveTo(pts[0][0],pts[0][1]);
-   for(var i=1;i<pts.length;i++)g.lineTo(pts[i][0],pts[i][1]);
-   g.closePath();if(fill){g.fillStyle=fill;g.fill();}
-   if(stroke){g.strokeStyle=stroke;g.lineWidth=lw||6;g.stroke();}}
-  // blue sleeves / shoulders behind the robe
-  poly([[70,860],[90,600],[190,500],[250,860]],'#2c4a8e','#1c2c50',7);
-  poly([[570,860],[545,590],[445,500],[390,860]],'#2c4a8e','#1c2c50',7);
-  // red robe with fold shading
-  poly([[170,860],[205,560],[320,505],[435,560],[470,860]],'#c22e22','#7e1a12',7);
-  poly([[250,860],[275,585],[320,560],[300,860]],'rgba(0,0,0,0.16)');
-  poly([[360,860],[345,575],[395,600],[420,860]],'rgba(255,255,255,0.13)');
-  g.strokeStyle='rgba(90,15,10,0.65)';g.lineWidth=5;
-  [235,320,405].forEach(function(x){g.beginPath();g.moveTo(x,600);
-   g.quadraticCurveTo(x-12,730,x-6,855);g.stroke();});
-  // white ruff collar (zigzag)
-  var ruff=[];for(var ri=0;ri<=12;ri++){var ra=Math.PI*(ri/12);
-   ruff.push([320+Math.cos(ra)*128,505+Math.sin(ra)*62+(ri%2?16:-6)]);}
-  ruff.push([448,470],[192,470]);
-  poly(ruff,'#f6f2e8','#8a7a5c',6);
-  // face, three-quarter, looking down-left
-  var face=g.createLinearGradient(210,180,430,480);
-  face.addColorStop(0,'#f0c8a0');face.addColorStop(1,'#d99e6e');
-  g.fillStyle=face;g.beginPath();
-  g.moveTo(228,300);g.quadraticCurveTo(235,185,330,175);
-  g.quadraticCurveTo(425,185,420,305);g.quadraticCurveTo(415,420,330,445);
-  g.quadraticCurveTo(245,425,228,300);g.fill();
-  g.strokeStyle='#7a4a28';g.lineWidth=6;g.stroke();
-  g.fillStyle='rgba(200,110,70,0.35)';
-  g.beginPath();g.ellipse(262,360,34,24,0.3,0,6.29);g.fill();   // cheek
-  // ear
-  g.fillStyle='#e2ac7c';g.beginPath();g.ellipse(414,330,20,30,0,0,6.29);g.fill();
-  g.strokeStyle='#7a4a28';g.lineWidth=5;g.stroke();
-  // brows, eyes (glancing left), nose
-  g.strokeStyle='#5a3418';g.lineWidth=11;g.lineCap='round';
-  g.beginPath();g.moveTo(238,282);g.quadraticCurveTo(272,268,304,280);g.stroke();
-  g.beginPath();g.moveTo(332,276);g.quadraticCurveTo(362,264,390,276);g.stroke();
-  g.fillStyle='#fff';
-  g.beginPath();g.ellipse(272,302,23,12,0,0,6.29);g.fill();
-  g.beginPath();g.ellipse(360,298,21,11,0,0,6.29);g.fill();
-  g.fillStyle='#26303c';
-  g.beginPath();g.arc(262,303,8,0,6.29);g.arc(350,299,8,0,6.29);g.fill();
-  g.strokeStyle='rgba(122,74,40,0.9)';g.lineWidth=7;
-  g.beginPath();g.moveTo(316,300);g.quadraticCurveTo(300,345,292,362);
-  g.quadraticCurveTo(306,376,326,368);g.stroke();
-  // orange-red beard, long and pointed, with strand strokes
-  var beard=g.createLinearGradient(0,350,0,700);
-  beard.addColorStop(0,'#d8542a');beard.addColorStop(1,'#a83a18');
-  g.fillStyle=beard;g.beginPath();
-  g.moveTo(232,340);g.quadraticCurveTo(240,520,292,640);
-  g.quadraticCurveTo(315,700,338,640);g.quadraticCurveTo(405,540,416,345);
-  g.quadraticCurveTo(370,430,322,432);g.quadraticCurveTo(272,430,232,340);
-  g.fill();g.strokeStyle='#6e2810';g.lineWidth=6;g.stroke();
-  g.strokeStyle='rgba(255,170,90,0.55)';g.lineWidth=5;
-  for(var bs=-3;bs<=3;bs++){g.beginPath();g.moveTo(322+bs*24,445);
-   g.quadraticCurveTo(318+bs*30,560,330+bs*9,655);g.stroke();}
-  g.strokeStyle='rgba(110,40,16,0.6)';
-  for(var bs2=-2;bs2<=2;bs2++){g.beginPath();g.moveTo(334+bs2*26,450);
-   g.quadraticCurveTo(336+bs2*28,555,338+bs2*8,640);g.stroke();}
-  // moustache over the mouth
-  g.fillStyle='#c24820';g.beginPath();
-  g.moveTo(252,408);g.quadraticCurveTo(320,378,392,406);
-  g.quadraticCurveTo(360,448,320,442);g.quadraticCurveTo(282,448,252,408);g.fill();
-  g.strokeStyle='#6e2810';g.lineWidth=5;g.stroke();
-  // red flat cap with blue band, tilted
-  g.save();g.translate(322,168);g.rotate(-0.10);
-  g.fillStyle='#2c4a8e';g.beginPath();g.ellipse(0,26,122,34,0,0,6.29);g.fill();
-  g.strokeStyle='#16264a';g.lineWidth=6;g.stroke();
-  var cap=g.createLinearGradient(-120,-70,120,30);
-  cap.addColorStop(0,'#e0483a');cap.addColorStop(1,'#b02820');
-  g.fillStyle=cap;g.beginPath();
-  g.moveTo(-128,18);g.quadraticCurveTo(-118,-62,-20,-78);
-  g.quadraticCurveTo(95,-88,128,-30);g.quadraticCurveTo(138,8,110,24);
-  g.quadraticCurveTo(0,52,-128,18);g.fill();
-  g.strokeStyle='#6e1a12';g.lineWidth=6;g.stroke();
-  g.fillStyle='rgba(255,255,255,0.20)';g.beginPath();
-  g.ellipse(-38,-48,58,17,-0.18,0,6.29);g.fill();
-  g.restore();
-  // right hand (viewer left) raising a small glass to his mouth
-  g.strokeStyle='rgba(210,228,240,0.98)';g.lineWidth=7;
-  poly([[196,392],[252,392],[244,452],[204,452]],'rgba(240,170,70,0.92)','rgba(120,90,60,0.9)',5);
-  g.fillStyle='#e8b184';g.beginPath();g.ellipse(218,478,40,52,0.35,0,6.29);g.fill();
-  g.strokeStyle='#7a4a28';g.lineWidth=5;g.stroke();
-  [448,474,500].forEach(function(y){g.beginPath();
-   g.ellipse(238,y,30,14,0.25,0,6.29);g.fillStyle='#eec096';g.fill();g.stroke();});
-  // wheat sheaf in the other hand (viewer right)
-  g.strokeStyle='#c9922e';g.lineWidth=6;
-  for(var wi=-3;wi<=3;wi++){g.beginPath();g.moveTo(452,640);
-   g.quadraticCurveTo(470+wi*22,470,478+wi*30,300+Math.abs(wi)*26);g.stroke();}
-  for(var wg=0;wg<26;wg++){var wa2=(wg%7)-3,wrow=Math.floor(wg/7);
-   var wx=478+wa2*30+(wrow%2?9:-9),wy=300+Math.abs(wa2)*26+wrow*44;
-   g.fillStyle=wg%2?'#e8b84a':'#d8a032';g.beginPath();
-   g.ellipse(wx,wy,13,24,wa2*0.22,0,6.29);g.fill();
-   g.strokeStyle='rgba(140,95,20,0.7)';g.lineWidth=3;g.stroke();}
-  g.fillStyle='#e8b184';g.beginPath();g.ellipse(452,652,42,50,-0.3,0,6.29);g.fill();
-  g.strokeStyle='#7a4a28';g.lineWidth=5;g.stroke();
-  [622,648,674].forEach(function(y){g.beginPath();
-   g.ellipse(430,y,29,14,-0.2,0,6.29);g.fillStyle='#eec096';g.fill();g.stroke();});
-  // cream band with red NIKKA lettering
-  g.fillStyle='#f4efe2';g.fillRect(0,860,640,164);
-  g.fillStyle='#c22e22';g.textAlign='center';
-  g.font='italic 900 128px Georgia,"Times New Roman",serif';
-  g.fillText('NIKKA',320,988);
-  g.strokeStyle='#3a3f46';g.lineWidth=8;g.strokeRect(4,4,632,1016);
-  // board stack on the chamfered NW wall, facing the crossing.
-  // Real board is about 7.5m wide; drawn 11m wide so it reads at
-  // map scale, but stacked within the 29m building height:
-  // king board + NIKKA band, ad panel, SUSUKINO BLD. band, shops.
-  // advertisement panel below the board (BLACK highball) and the
-  // SUSUKINO BLD. band, as in the real building frontage
-  var acv=document.createElement('canvas');acv.width=640;acv.height=384;
-  var ag=acv.getContext('2d');
-  ag.fillStyle='#f2f4f6';ag.fillRect(0,0,640,384);
-  ag.fillStyle='#c97a1e';ag.beginPath();                    // bottle
-  ag.moveTo(215,60);ag.lineTo(245,60);ag.lineTo(248,120);
-  ag.quadraticCurveTo(285,150,285,210);ag.lineTo(285,340);
-  ag.quadraticCurveTo(285,362,262,362);ag.lineTo(198,362);
-  ag.quadraticCurveTo(175,362,175,340);ag.lineTo(175,210);
-  ag.quadraticCurveTo(175,150,212,120);ag.closePath();ag.fill();
-  ag.fillStyle='#2c2c2c';ag.fillRect(212,42,36,22);
-  ag.fillStyle='#1c1c1c';ag.fillRect(188,215,84,105);
-  ag.fillStyle='#f2c230';ag.font='700 26px sans-serif';ag.textAlign='center';
-  ag.fillText('BLACK',230,262);
-  ag.fillStyle='rgba(240,225,190,0.85)';                   // highball glass
-  ag.beginPath();ag.moveTo(320,110);ag.lineTo(420,110);ag.lineTo(408,350);
-  ag.lineTo(332,350);ag.closePath();ag.fill();
-  ag.strokeStyle='rgba(150,160,170,0.9)';ag.lineWidth=5;ag.stroke();
-  ag.fillStyle='#1c1c1c';ag.font='900 58px sans-serif';ag.textAlign='left';
-  ag.fillText('BLACK',440,240);
-  ag.font='italic 700 44px Georgia,serif';ag.fillStyle='#b08a4e';
-  ag.fillText('Clear',445,300);
-  ag.fillStyle='#333';ag.font='700 30px sans-serif';
-  ag.fillText('クセのない',36,120);ag.fillText('クリアな味わい',36,162);
-  ag.strokeStyle='#3a3f46';ag.lineWidth=6;ag.strokeRect(3,3,634,378);
-  FACE.board(cv,8.0,12.9,15.72);FACE.board(acv,8.0,4.65,6.62);
- })();
  var wheel=new THREE.Group();wheel.position.set(-89,55.75,323);wheel.rotation.y=0.184; // nORIA: diameter 44.5m, top 78m, on Norbesa roof
  var rim=new THREE.Mesh(new THREE.TorusGeometry(22.25,0.85,8,56),
   new THREE.MeshBasicMaterial({color:0xe8edf2,transparent:true,opacity:0.98,depthWrite:false}));
@@ -5944,7 +5799,7 @@ TVT.frame=function(day,time){if(!TVT.pts)return;var U=TVT.uni,d=Math.max(0,Math.
  // --- Green Buildings 1-3 (SE of the crossing) are FACE buildings
  // (tools/susukino/, Street View 2025-08); HAND_GROUND drops the data
  // duplicates underneath. Only the big screen of Dai-1 is hung here.
- (function greenScreen(){var c=FACE.W(12.88,51.6);visionPlane(7.16,7.9,c[0],8.74,c[1],-Math.PI/2+0.184,3.4);})();
+ (function greenScreen(){var c=FACE.W(12.88,51.6);visionPlane(7.4,3.62,c[0],6.935,c[1],-Math.PI/2+0.184,3.4);})();
  // --- Susukino at night, Minami 4 to Minami 7 along Ekimae-dori ---
  // Claude 14:00 item 1. The crossing itself (NIKKA on the Susukino
  // Building, the big screen on Dai-1 Green Building, COCONO) is drawn
