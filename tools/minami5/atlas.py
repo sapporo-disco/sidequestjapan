@@ -332,4 +332,11 @@ def _(im,d,w,h):
 @tile('dk_keiwa',56,320,(30,32,34))
 def _(im,d,w,h): vput(im,'第23桂和',(8,10,w-8,h-10),(236,255,246),'b')
 for n in ('strip','stripn'): T.pop(n,None)
+@tile('r1_sleeve',56,328,(246,246,244))        # plates of the sleeve sign at the south corner: plain shop names
+def _(im,d,w,h):
+    d.ellipse((9,8,47,46),outline=(40,70,190),width=7); d.ellipse((20,19,36,35),fill=(250,200,30))
+    d.rectangle((4,54,w-5,112),fill=(250,214,20)); put(im,'マツモト',(8,58,w-8,80),(30,40,130),'k'); put(im,'キヨシ',(10,84,w-10,108),(30,40,130),'k')
+    d.rectangle((4,118,w-5,174),fill=(224,40,44)); vput(im,'免税',(14,122,w-14,170),(250,250,250),'k')
+    d.rectangle((4,180,w-5,238),fill=(28,60,170)); put(im,'UTAGE',(8,198,w-8,220),(250,250,250),'k'); d.rectangle((4,244,w-5,300),fill=(236,240,246)); rim(d,w,h,(90,92,98),2)
+
 exec(_S.split('# ---- pack ---')[1].split('\n',1)[1].replace('range(4000)','range(500)').replace("'kb_brick')","'kb_brick','nk_span','nk_stone','kk_pan','pr_gold','pr_wall','pr_rel','r1_plank','dk_slab','dk_white','nk_btile','nwd0','nwd1','nwn0','nwn1','pr_dark')"))

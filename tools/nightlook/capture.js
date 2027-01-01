@@ -1,7 +1,7 @@
 // node tools/nightlook/capture.js DIST OUTDIR [URLQ] : straight pictures of the street fronts at night (with their distance)
 // and of the blocks from above, taken from the map itself. bake.py works out light, shade and mirror from them.
 const fs=require('fs'),{open}=require('./page.js');const [,,DIST,OUT,Q]=process.argv;fs.mkdirSync(OUT,{recursive:true});
-const S={E:[[-2,24,64],[1,0,0],272],W:[[2,24,64],[-1,0,0],272],N:[[0,24,-20],[0,0,-1],256],S:[[0,24,11],[0,0,1],256],N5:[[0,24,131],[0,0,-1],256],S5:[[0,24,132],[0,0,1],256]};
+const S={E:[[-2,24,96],[1,0,0],336],W:[[2,24,96],[-1,0,0],336],N:[[0,24,-20],[0,0,-1],256],S:[[0,24,11],[0,0,1],256],N5:[[0,24,131],[0,0,-1],256],S5:[[0,24,132],[0,0,1],256]};
 function CAP(o){const T=THREE,R=__R,s=__UG_SCENE(),S=Math.sin(.184),K=Math.cos(.184),w=(a,y,b)=>new T.Vector3(110.5+K*a+S*b,y,380.5-S*a+K*b),dv=(a,y,b)=>new T.Vector3(K*a+S*b,y,-S*a+K*b);
  const c=new T.OrthographicCamera(-o.w/2,o.w/2,o.h/2,-o.h/2,o.near,o.far),p=w(...o.p);c.position.copy(p);c.up.copy(dv(...o.up));c.lookAt(p.clone().add(dv(...o.d)));c.updateMatrixWorld(true);c.updateProjectionMatrix();
  const rt=new T.WebGLRenderTarget(o.px,o.py,{minFilter:T.NearestFilter,magFilter:T.NearestFilter});rt.depthTexture=new T.DepthTexture(o.px,o.py);rt.depthTexture.type=T.UnsignedIntType;
@@ -17,5 +17,5 @@ function CAP(o){const T=THREE,R=__R,s=__UG_SCENE(),S=Math.sin(.184),K=Math.cos(.
 (async()=>{const m=await open(DIST,300,300,Q);
  const take=async(name,o)=>{const r=await m.pg.evaluate(CAP,o);fs.writeFileSync(OUT+'/'+name+'.rgba',Buffer.from(r[0],'base64'));fs.writeFileSync(OUT+'/'+name+'.dist',Buffer.from(r[1],'base64'));fs.writeFileSync(OUT+'/'+name+'.json',JSON.stringify(o));console.log(name);};
  for(const k in S)await take(k,{p:S[k][0],d:S[k][1],up:[0,1,0],w:S[k][2],h:48,near:0,far:34,px:S[k][2]*4,py:192});
- await take('top',{p:[0,150,60],d:[0,-1,0],up:[0,0,-1],w:304,h:312,near:1,far:152,px:1216,py:1248});
+ await take('top',{p:[0,150,84],d:[0,-1,0],up:[0,0,-1],w:304,h:360,near:1,far:152,px:1216,py:1440});
  await m.close();process.exit(0);})().catch(e=>{console.log(e);process.exit(1);});

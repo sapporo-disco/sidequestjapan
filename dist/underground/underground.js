@@ -2522,7 +2522,7 @@ var SUS_FACE='uniform float uNk;uniform sampler2D tL;uniform float uNh;'+SUS_KIT
  'float jt=0.0;if(px<0.10)jt=B<0.55?max(1.0-smoothstep(0.012,0.02+px,abs(fract(y/0.11)-0.5)*0.11),(1.0-smoothstep(0.012,0.02+px,abs(fract(u/0.24+0.5*floor(y/0.11))-0.5)*0.24)))*0.30:max(1.0-smoothstep(0.012,0.02+px,abs(fract(y/1.75)-0.5)*1.75),1.0-smoothstep(0.012,0.02+px,abs(fract(u/1.6)-0.5)*1.6))*0.42;'+
  'float st=0.0,so=0.5;if(near>0.0){st=vn(vec2(u*2.3+sd,y*0.16));so=vn(vec2(u*0.35,y*0.35)+sd);}wa*=(1.0-jt*(1.0-smoothstep(0.03,0.10,px)))*(0.74+0.30*so)*(1.0-0.26*smoothstep(0.52,0.9,st)*near);if(B<0.55&&px<0.12)wa*=1.0+0.13*(hash(floor(vec2(u/0.24+0.5*floor(y/0.11),y/0.11)))-0.5)*(1.0-smoothstep(0.05,0.12,px));'+
  // light that reaches the wall: from the street map near the foot, the glow of the clouds above
- 'vec3 E=vec3(0.13,0.105,0.085);vec2 m=vec2((q.x+152.0)/304.0,1.0-(q.y+96.0)/312.0);if(uNh>0.5&&m.x>0.0&&m.x<1.0&&m.y>0.0&&m.y<1.0){vec3 l=texture2D(tL,vec2(clamp(m.x,0.004,0.996)*0.5,m.y)).rgb;vec2 e=smoothstep(vec2(0.0),vec2(0.05),m)*smoothstep(vec2(1.0),vec2(0.95),m);E=mix(E,l*l*0.9,e.x*e.y);}'+
+ 'vec3 E=vec3(0.13,0.105,0.085);vec2 m=vec2((q.x+152.0)/304.0,1.0-(q.y+96.0)/360.0);if(uNh>0.5&&m.x>0.0&&m.x<1.0&&m.y>0.0&&m.y<1.0){vec3 l=texture2D(tL,vec2(clamp(m.x,0.004,0.996)*0.5,m.y)).rgb;vec2 e=smoothstep(vec2(0.0),vec2(0.05),m)*smoothstep(vec2(1.0),vec2(0.95),m);E=mix(E,l*l*0.9,e.x*e.y);}'+
  'vec3 Ew=E*(0.85*exp(-max(y-1.5,0.0)*0.135)+0.026)+vec3(0.0042,0.0040,0.0058);vec3 nw=wa*Ew*1.5,dw=wa*(vec3(0.76,0.80,0.88)+vec3(1.0,0.80,0.58)*dif*0.75);'+
  'float foot=smoothstep(-0.2,1.4,y);nw*=0.35+0.65*foot;dw*=0.6+0.4*foot;vec3 gl=vec3(0.0);'+ // gl: what shines by itself, as seen
  // upper floors
@@ -4617,7 +4617,7 @@ FACE.frame=function(day,time){
 // --- The corners of Minami-5 x Ekimae-dori and the avenue up to them: Nanko Building, Kikura Building, Prince 5.4,
 // Round One, and the Mimatsu Building with Don Quijote. Same way as FACE (tools/minami5/build.js), a set of its own
 // so that it comes later and only when it is near.
-var FACE5={old:new THREE.Group(),root:new THREE.Group(),state:0,t0:0,off:FACE.off,V:'1'};
+var FACE5={old:new THREE.Group(),root:new THREE.Group(),state:0,t0:0,off:FACE.off,V:'3'};
 FACE5.old.name='face5Blocks';scene.add(FACE5.old);scene.add(FACE5.root);
 FACE5.o=FACE.W(0,131); // its file counts from the crossing with Minami-5
 FACE5.uni=Object.assign({},FACE.uni,{t:{value:null},cam:{value:new THREE.Vector3()}});
@@ -4679,6 +4679,42 @@ FACE5.frame=function(day,time){var S=FACE5,U=S.uni;
  if(FACE.state!==9)return; // light and fog are the same values as FACE's, set in FACE.frame
  var d=Math.max(0,Math.min(1,(day-0.04)/0.40));U.uD.value=d*d*(3-2*d);U.uL.value=0.72+0.28*Math.min(1,day*1.3);U.uT.value=time;
  U.fogColor.value.copy(scene.fog.color);U.fogNear.value=scene.fog.near;U.fogFar.value=scene.fog.far;};
+// --- Minami-6, both sides of Ekimae-dori, and the N Star Building (2027-01-02) ---
+// Same build and same way of working as the five of Minami-5 (tools/minami6/README.md).
+var FACE6={old:new THREE.Group(),root:new THREE.Group(),state:0,t0:0,off:FACE.off,V:'1'};
+FACE6.old.name='face6Blocks';scene.add(FACE6.old);scene.add(FACE6.root);
+FACE6.o=FACE.W(0,205);
+FACE6.uni=Object.assign({},FACE.uni,{t:{value:null},cam:{value:new THREE.Vector3()}});
+(function(){var B=FACE.old;FACE.old=FACE6.old;
+ FACE.block([[-12.8,173.8],[-24.2,173.8],[-24.2,165.6],[-31.2,165.6],[-31.2,173.8],[-33.9,173.8],[-33.9,183.7],[-13.5,183.7],[-12.8,183]],32.2,0x6b6050);
+ FACE.block([[27,196.2],[14.9,196.2],[14.9,207.5],[27,207.5]],22,0x4b4e56);
+ FACE.block([[14.9,195.6],[12.9,195.6],[12.9,207.5],[14.9,207.5]],5.4,0x8c6a5c);
+ FACE.block([[27,207.5],[12.9,207.5],[12.9,216.8],[27,216.8]],33.5,0x6f604f);
+ FACE.block([[34.6,216.8],[12.9,216.8],[12.9,244.9],[17,250],[34.6,249.8]],32,0xbab6ae);
+ FACE.block([[-13.3,196.1],[-19.4,196.1],[-19.4,206.6],[-13.3,206.6]],12.4,0xb7957f);
+ FACE.block([[-13.3,206.6],[-29.5,206.6],[-29.5,233.8],[-13.3,233.8]],29.4,0x8d8482);
+ FACE.old=B;})();
+FACE6.near=function(){var c=FACE6.c||(FACE6.c=new THREE.Vector3(150,18,582)),d=camera.position.distanceTo(c);
+ if(d>1200)return false;if(d<210)return true;
+ var f=FACE6.f||(FACE6.f=new THREE.Frustum()),m=FACE6.m||(FACE6.m=new THREE.Matrix4());
+ m.multiplyMatrices(camera.projectionMatrix,camera.matrixWorldInverse);f.setFromProjectionMatrix(m);
+ return f.intersectsSphere(FACE6.sp||(FACE6.sp=new THREE.Sphere(c,62)));};
+FACE6.frame=function(day,time){var S=FACE6,U=S.uni;
+ if(S.off||S.state===9)return;
+ if(S.state===0){var now=performance.now();if(!S.t0)S.t0=now;
+  if(now-S.t0<2400||now<(S.tn||0)||!HAND_BODIES)return;S.tn=now+250;if(!S.near())return;
+  if(typeof DecompressionStream==='undefined'){S.state=9;return;}
+  S.state=1;var D='/underground/minami6/',V='?v='+S.V;
+  fetch(D+'face.bin.gz'+V).then(function(r){if(!r.ok)throw 0;return new Response(r.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();})
+   .then(function(b){S.data=FACE.parse(b);}).catch(function(){S.state=9;});
+  new THREE.TextureLoader().load(D+'face.webp'+V,function(t){t.anisotropy=8;U.t.value=t;},undefined,function(){S.state=9;});}
+ if(S.state===1){if(!S.data||!U.t.value)return;
+  FACE.build(S);S.data=null;S.state=2;S.old.visible=false;
+  S.old.children.slice().forEach(function(o){o.geometry.dispose();o.material.dispose();S.old.remove(o);});}
+ var C=0.983120,Sn=0.182964,x=camera.position.x-S.o[0],z=camera.position.z-S.o[1];U.cam.value.set(C*x-Sn*z,camera.position.y,Sn*x+C*z);
+ if(FACE.state!==9)return; // light and fog are the same values as FACE's, set in FACE.frame
+ var d=Math.max(0,Math.min(1,(day-0.04)/0.40));U.uD.value=d*d*(3-2*d);U.uL.value=0.72+0.28*Math.min(1,day*1.3);U.uT.value=time;
+ U.fogColor.value.copy(scene.fog.color);U.fogNear.value=scene.fog.near;U.fogFar.value=scene.fog.far;};
 /*SNW BEGIN*/
 // --- Winter street at Susukino (2027-01-01) ---------------------------------
 // The ground round the crossing as it is on a snowy night: packed snow with
@@ -4687,7 +4723,7 @@ FACE5.frame=function(day,time){var S=FACE5,U=S.uni;
 // Light, shade and the mirrored street fronts are worked out beforehand from
 // the map itself (tools/nightlook/README.md); no light sums while drawing.
 // ?snw=0 keeps the plain ground.
-var SNW={root:new THREE.Group(),state:0,t0:0,off:qp.get('snw')==='0'||FACE.off,V:'2'};
+var SNW={root:new THREE.Group(),state:0,t0:0,off:qp.get('snw')==='0'||FACE.off,V:'6'};
 SNW.root.name='winterStreet';scene.add(SNW.root);
 SNW.uni=Object.assign({},FACE.uni,{t:{value:null},tG:{value:null},tL:{value:null},tR:{value:null},tS:{value:null},uK:{value:0},uR:{value:new THREE.Vector2()}});
 // how far the night look goes: after dark, near Susukino, not from high up
@@ -4706,10 +4742,10 @@ SNW.frag='precision highp float;uniform sampler2D tG;uniform sampler2D tL;unifor
  'vec4 st3(float r,float s,float y,float o){vec4 c=st(r,s,y)*0.4+st(r,s,y+o)*0.3+st(r,s,max(0.0,y-o))*0.3;return c;}'+
  'vec4 front(vec2 q,vec3 d,float o){float A=d.x>0.0?(q.y<-28.0?17.5:13.6):(q.y<-28.0?-17.5:-14.3),t1=(A-q.x)/d.x;if(t1<0.0)t1=1e4;'+
   'float B,r;if(d.z>0.0){if(q.y<17.5){B=17.9;r=3.0;}else{B=142.4;r=5.0;}}else{if(q.y>121.0){B=120.8;r=4.0;}else{B=-31.0;r=2.0;}}float t2=(B-q.y)/d.z;if(t2<0.0)t2=1e4;'+
-  'vec4 c1=st3(d.x>0.0?0.0:1.0,(q.y+d.z*t1+72.0)/272.0,-d.y*t1,o+0.05*-d.y*t1),c2=st3(r,(q.x+d.x*t2+128.0)/256.0,-d.y*t2,o+0.05*-d.y*t2);'+
+  'vec4 c1=st3(d.x>0.0?0.0:1.0,(q.y+d.z*t1+72.0)/336.0,-d.y*t1,o+0.05*-d.y*t1),c2=st3(r,(q.x+d.x*t2+128.0)/256.0,-d.y*t2,o+0.05*-d.y*t2);'+
   'c1.rgb*=c1.a;c2.rgb*=c2.a;return t1<t2?c1+c2*(1.0-c1.a):c2+c1*(1.0-c2.a);}'+
  'float hh(vec2 q){return fract(sin(dot(q,vec2(12.98,78.23)))*43758.5);}float hv(vec2 q){vec2 i=floor(q),f=fract(q);f=f*f*(3.0-2.0*f);return mix(mix(hh(i),hh(i+vec2(1.0,0.0)),f.x),mix(hh(i+vec2(0.0,1.0)),hh(i+vec2(1.0,1.0)),f.x),f.y);}float hn(vec2 q){return hv(q)*0.5+hv(q*2.7+3.1)*0.3+hv(q*7.3+1.7)*0.2;}'+
- 'void main(){vec2 q=p.xz,uv=vec2((q.x+152.0)/304.0,1.0-(q.y+96.0)/312.0);vec2 lu=vec2(clamp(uv.x,0.004,0.996)*0.5,uv.y);'+
+ 'void main(){vec2 q=p.xz,uv=vec2((q.x+152.0)/304.0,1.0-(q.y+96.0)/360.0);vec2 lu=vec2(clamp(uv.x,0.004,0.996)*0.5,uv.y);'+
   'vec3 g=texture2D(tG,uv).rgb,l=texture2D(tL,lu).rgb,m=texture2D(tL,lu+vec2(0.5,0.0)).rgb;'+
   // detail: marks along the way the cars go, and a second, turned layer that hides the repeat
   'float ns=smoothstep(12.0,8.5,abs(q.x))*(1.0-0.65*smoothstep(15.0,9.0,abs(q.y+10.0)));'+
@@ -4720,26 +4756,61 @@ SNW.frag='precision highp float;uniform sampler2D tG;uniform sampler2D tL;unifor
   'vec3 E=l*l*0.9;E=max(vec3(0.0),mix(vec3(dot(E,vec3(0.3333))),E,1.45));vec2 dl=m.rg*2.0-1.0;float bump=clamp(1.0-dot(s,dl)*1.35,0.18,2.4);'+
   'vec3 al=mix(vec3(0.050,0.047,0.046),vec3(0.120,0.106,0.100),sl);al=mix(al,vec3(0.60,0.605,0.64)*(0.52+0.96*h),c);al=mix(al,vec3(0.50,0.44,0.34),g.b*(1.0-c)*0.85*smoothstep(0.25,0.6,h));'+
   'al*=1.0-0.35*vP*smoothstep(0.45,0.0,p.y-0.47);'+
+  'float brk=0.0;vec3 dyb=vec3(0.0);'+
+  // brick paving along the avenue at Minami-5 and Minami-6: bonded bricks 22 x 11 cm, a yellow strip for the blind, grates
+  'float pv=smoothstep(8.55,8.75,abs(q.x))*smoothstep(13.9,13.7,abs(q.x))*(smoothstep(144.6,145.0,q.y)*smoothstep(184.4,184.0,q.y)+smoothstep(194.6,195.0,q.y)*smoothstep(252.0,251.0,q.y))*(1.0-vP)*(1.0-c);'+
+  'if(pv>0.01){vec2 bp=vec2(q.y/0.22,q.x/0.11);float rw=floor(bp.y);bp.x+=0.5*mod(rw,2.0);vec2 bi=vec2(floor(bp.x),rw),bf=fract(bp);float bw=clamp(fwidth(bp.y)*1.2,0.0,1.0),r1=hh(bi),r2=hh(bi+7.3);'+
+   'float jt=mix(smoothstep(0.02,0.07,bf.x)*smoothstep(0.98,0.93,bf.x)*smoothstep(0.03,0.13,bf.y)*smoothstep(0.97,0.87,bf.y),0.80,bw);vec3 bc=mix(vec3(0.200,0.130,0.092),vec3(0.285,0.205,0.150),mix(r1,0.5,bw*0.8));bc*=0.86+0.28*mix(r2,0.5,bw*0.8);'+
+   'float ye=smoothstep(0.17,0.15,abs(abs(q.x)-12.15));bc=mix(bc,vec3(0.44,0.31,0.095),ye*0.85);bc*=mix(0.42,1.0,jt);al=mix(al,bc,pv);brk=pv*jt;dyb=bc;}'+
   'vec3 n=al*(E*bump*1.80*(0.45+0.55*m.b)+vec3(0.022,0.022,0.032)*m.b);'+
-  'float w=g.g*(1.0-0.85*c)*(1.0-vP);vec3 V=normalize(vec3(q.x,0.47,q.y)-cam);'+
+  'float w=g.g*(1.0-0.85*c)*(1.0-vP);w*=mix(1.0,0.30+0.55*hv(q*0.55+4.0),pv);vec3 V=normalize(vec3(q.x,0.47,q.y)-cam);'+
   'if(uD<0.99&&w+c>0.01){vec3 d=V;d.xz+=s*(0.10+0.10*c);d=normalize(d);float fr=0.035+0.965*pow(1.0-clamp(-V.y,0.0,1.0),5.0);vec4 f=front(q,d,1.0+3.0*c);'+
    'vec3 r=pow(f.rgb,vec3(2.2))+vec3(0.018,0.016,0.020)*(1.0-f.a);n+=r*fr*(w*3.5+0.14*c)*(0.55+0.9*h);}'+
   'n=pow(1.0-exp(-n*2.3),vec3(0.4545));'+
-  'vec3 dy=mix(vec3(0.33,0.335,0.35),vec3(0.56,0.545,0.54),sl);dy=mix(dy,vec3(0.86,0.885,0.93),c*(0.86+0.14*h));dy=mix(dy,vec3(0.80,0.79,0.76),g.b*(1.0-c)*0.8);'+
+  'vec3 dy=mix(vec3(0.33,0.335,0.35),vec3(0.56,0.545,0.54),sl);dy=mix(dy,vec3(0.86,0.885,0.93),c*(0.86+0.14*h));dy=mix(dy,vec3(0.80,0.79,0.76),g.b*(1.0-c)*0.8);if(pv>0.01)dy=mix(dy,pow(dyb*2.1,vec3(0.4545)),pv);'+
   'dy*=clamp(1.0-dot(s,vec2(-0.45,0.75))*0.42,0.6,1.25)*mix(0.52,1.0,sqrt(m.b))*uL;'+
-  'vec3 o=mix(n,dy,uD);vec2 e=smoothstep(vec2(0.0),vec2(18.0,24.0),q-vec2(-152.0,-96.0))*smoothstep(vec2(0.0),vec2(18.0,20.0),vec2(152.0,216.0)-q);'+
+  'vec3 o=mix(n,dy,uD);vec2 e=smoothstep(vec2(0.0),vec2(18.0,24.0),q-vec2(-152.0,-96.0))*smoothstep(vec2(0.0),vec2(18.0,20.0),vec2(152.0,264.0)-q);'+
   'gl_FragColor=vec4(mix(o,fogColor,smoothstep(fogNear,fogFar,vF)),e.x*e.y*uK);}';
 // ridges along the kerbs and heaps at the corners: [a0,b0,a1,b1,width,height] and [a,b,radius,height]
 SNW.RIDGE=[[-8.7,21,-8.7,64,1.3,0.42],[8.7,20,8.7,64,1.2,0.38],[-8.8,82,-8.8,107,1.4,0.5],[8.7,82,8.7,117,1.3,0.45],[-8.7,152,-8.7,184,1.4,0.5],[8.8,152,8.8,184,1.3,0.45],
  [-12,-60,-12,-52,1.3,0.45],[12,-60,12,-50,1.3,0.45],[-118,-26.1,-42,-26.1,1.5,0.55],[20,-26.2,118,-26.2,1.5,0.55],[-118,5.5,-41,5.5,1.4,0.45],[36,5.6,118,5.6,1.5,0.5],
- [-118,124.0,-34,124.0,1.1,0.4],[22,124.0,118,124.0,1.1,0.4],[-118,139,-30,139,1.1,0.4],[46,139,118,139,1.1,0.42]];
+ [-118,124.0,-34,124.0,1.1,0.4],[22,124.0,118,124.0,1.1,0.4],[-118,139,-30,139,1.1,0.4],[46,139,118,139,1.1,0.42],[8.5,197,8.5,251,0.7,0.15],[-8.5,197,-8.5,251,0.7,0.17]];
 SNW.HEAP=[[-15.8,-26.6,2.2,0.95],[19.6,-26.6,2.4,1.1],[33.5,6.4,2.3,1.0],[-20.5,5.7,1.7,0.6],[-10.6,152.5,2.6,1.2],[18.5,140.2,1.9,0.7],[-19.5,140.4,2.7,1.25],[18.6,123.4,2.0,0.8],[9.3,66.6,1.3,0.5],[-10.2,83,1.8,0.75]];
 // street lamps: an iron bow with a lantern over the road and a smaller one over the pavement (his photos of
 // 2026-12-31). [a,b, which way the bow reaches]. The places are a guess, one every 16 to 26 m; the three in front
 // of COCONO (tools/susukino) stay as they are.
-SNW.LAMP=[[8.9,26,-1,0],[8.9,42,-1,0],[8.9,58,-1,0],[8.9,88,-1,0],[8.9,104,-1,0],[8.9,152,-1,0],[8.9,168,-1,0],[8.9,184,-1,0],[-8.9,88,1,0],[-8.9,104,1,0],[-8.9,152,1,0],[-8.9,168,1,0],[-8.9,184,1,0],[33,-26.4,0,1],[59,-26.4,0,1],[85,-26.4,0,1],[111,-26.4,0,1],[-46,-26.4,0,1],[-72,-26.4,0,1],[-98,-26.4,0,1],[38,6.0,0,-1],[64,6.0,0,-1],[90,6.0,0,-1],[116,6.0,0,-1],[-46,6.0,0,-1],[-72,6.0,0,-1],[-98,6.0,0,-1],[-100,123.2,0,1],[-74,123.2,0,1],[-48,123.2,0,1],[-24,123.2,0,1],[30,123.2,0,1],[56,123.2,0,1],[82,123.2,0,1],[108,123.2,0,1],[-88,139.8,0,-1],[-62,139.8,0,-1],[-36,139.8,0,-1],[42,139.8,0,-1],[68,139.8,0,-1],[94,139.8,0,-1]];
+SNW.LAMP=[[8.9,26,-1,0],[8.9,42,-1,0],[8.9,58,-1,0],[8.9,88,-1,0],[8.9,104,-1,0],[8.9,152,-1,0],[8.9,168,-1,0],[8.9,184,-1,0],[-8.9,88,1,0],[-8.9,104,1,0],[-8.9,152,1,0],[-8.9,168,1,0],[-8.9,184,1,0],[33,-26.4,0,1],[59,-26.4,0,1],[85,-26.4,0,1],[111,-26.4,0,1],[-46,-26.4,0,1],[-72,-26.4,0,1],[-98,-26.4,0,1],[38,6.0,0,-1],[64,6.0,0,-1],[90,6.0,0,-1],[116,6.0,0,-1],[-46,6.0,0,-1],[-72,6.0,0,-1],[-98,6.0,0,-1],[-100,123.2,0,1],[-74,123.2,0,1],[-48,123.2,0,1],[-24,123.2,0,1],[30,123.2,0,1],[56,123.2,0,1],[82,123.2,0,1],[108,123.2,0,1],[-88,139.8,0,-1],[-62,139.8,0,-1],[-36,139.8,0,-1],[42,139.8,0,-1],[68,139.8,0,-1],[94,139.8,0,-1],[8.9,199.6,-1,0],[8.9,213.4,-1,0],[8.9,227.2,-1,0],[8.9,241,-1,0],[-8.9,200.9,1,0],[-8.9,214.4,1,0],[-8.9,228,1,0],[-8.9,241.6,1,0]];
 // sleeve signs on the survey buildings: [a,b, axis they stand out along, side, from height, length] (tools/nightlook/sleeves.py)
-SNW.SLEEVE=[[13.29,104.42,0,-1,6.0,5.2],[13.29,110.34,0,-1,5.0,5.2],[13.3,116.76,0,-1,5.4,2.6],[-12.82,180.0,0,1,5.7,2.6],[-108.24,-32.28,1,1,5.3,2.6],[-99.34,-32.69,1,1,5.0,3.6],[-90.49,-32.65,1,1,5.2,7.4],[-81.52,-32.61,1,1,6.0,3.6],[-66.46,-32.72,1,1,5.5,9.5],[-60.34,-32.79,1,1,5.9,3.6],[-47.51,-32.96,1,1,5.9,7.4],[-117.04,120.46,1,1,5.9,5.2],[-110.01,120.48,1,1,5.2,5.2],[-105.44,120.48,1,1,6.1,9.5],[-72.28,119.51,1,1,5.9,9.5],[-64.41,119.38,1,1,5.8,7.4],[-58.8,119.38,1,1,5.7,5.2],[-47.38,120.83,1,1,5.9,7.4],[-41.91,120.79,1,1,5.4,2.6],[28.14,121.23,1,1,5.7,7.4],[65.46,119.63,1,1,5.8,7.4],[74.2,119.65,1,1,5.4,5.2],[-102.61,155.58,1,-1,4.9,7.4],[-94.96,155.47,1,-1,6.1,5.2],[-76.53,143.96,1,-1,5.1,9.5],[-70.0,141.99,1,-1,5.0,2.6],[-61.36,142.11,1,-1,5.1,9.5],[-54.23,142.21,1,-1,5.2,5.2],[-46.96,142.22,1,-1,5.0,5.2],[-38.14,142.01,1,-1,5.3,5.2],[27.01,142.53,1,-1,5.2,5.2],[33.22,142.55,1,-1,6.1,5.2],[40.12,142.58,1,-1,5.5,9.5],[56.42,142.98,1,-1,5.4,3.6],[67.21,145.45,1,-1,5.6,3.6],[75.2,145.48,1,-1,4.9,7.4],[79.89,145.5,1,-1,5.1,3.6],[85.41,143.28,1,-1,5.0,3.6]];
+SNW.SLEEVE=[[13.29,104.42,0,-1,6.0,5.2],[13.29,110.34,0,-1,5.0,5.2],[13.3,116.76,0,-1,5.4,2.6],[-108.24,-32.28,1,1,5.3,2.6],[-99.34,-32.69,1,1,5.0,3.6],[-90.49,-32.65,1,1,5.2,7.4],[-81.52,-32.61,1,1,6.0,3.6],[-66.46,-32.72,1,1,5.5,9.5],[-60.34,-32.79,1,1,5.9,3.6],[-47.51,-32.96,1,1,5.9,7.4],[-117.04,120.46,1,1,5.9,5.2],[-110.01,120.48,1,1,5.2,5.2],[-105.44,120.48,1,1,6.1,9.5],[-72.28,119.51,1,1,5.9,9.5],[-64.41,119.38,1,1,5.8,7.4],[-58.8,119.38,1,1,5.7,5.2],[-47.38,120.83,1,1,5.9,7.4],[-41.91,120.79,1,1,5.4,2.6],[28.14,121.23,1,1,5.7,7.4],[65.46,119.63,1,1,5.8,7.4],[74.2,119.65,1,1,5.4,5.2],[-102.61,155.58,1,-1,4.9,7.4],[-94.96,155.47,1,-1,6.1,5.2],[-76.53,143.96,1,-1,5.1,9.5],[-70.0,141.99,1,-1,5.0,2.6],[-61.36,142.11,1,-1,5.1,9.5],[-54.23,142.21,1,-1,5.2,5.2],[-46.96,142.22,1,-1,5.0,5.2],[-38.14,142.01,1,-1,5.3,5.2],[27.01,142.53,1,-1,5.2,5.2],[33.22,142.55,1,-1,6.1,5.2],[40.12,142.58,1,-1,5.5,9.5],[56.42,142.98,1,-1,5.4,3.6],[67.21,145.45,1,-1,5.6,3.6],[75.2,145.48,1,-1,4.9,7.4],[79.89,145.5,1,-1,5.1,3.6],[85.41,143.28,1,-1,5.0,3.6]];
+// rails along the kerb, [a, from b, to b], and bare street trees, [a,b,height]: his photos of 2027-01-01; each rail's ends and
+// the trees that no photo shows are a guess
+SNW.RAIL=[[8.85,197.4,199.2],[8.85,203.6,212.6],[8.85,217.4,226.2],[8.85,231.6,240.2],[-8.85,197.2,202.8],[-8.85,204.9,213.6],[-8.85,218.2,227.0],[-8.85,231.8,240.6],[8.85,162.5,173.5],[-8.85,154.5,166.0]];
+SNW.TREE=[[9.9,201.7,10.5],[9.9,215.4,9.6],[9.9,229.3,10.8],[9.9,242.9,10],[-9.9,203.7,10.8],[-9.9,216.6,9.4],[-9.9,230.1,10.2],[-9.9,243.3,9.8],[9.9,176.4,10.2],[9.9,160.2,9.6],[-9.9,177.6,9.8],[-9.9,160.6,10.4]];
+SNW.trees=function(){var S=SNW,P=[],N=[],C=[],I=[],T=[],R=mulberry(611); // T: the finest twigs, as thin lines
+ function twig(p,d,len,lv){var q=p,e=d,i,k;for(i=0;i<2;i++){var l=Math.hypot(e[0],e[1],e[2])||1,r=[q[0]+e[0]/l*len/2,q[1]+e[1]/l*len/2,q[2]+e[2]/l*len/2];T.push(q[0],q[1],q[2],r[0],r[1],r[2]);q=r;e=[e[0]/l+(R()-0.5)*0.5,e[1]/l+(R()-0.3)*0.35,e[2]/l+(R()-0.5)*0.5];
+   if(lv<6)for(k=0;k<(lv<5?2:1);k++)twig(q,[e[0]+(R()-0.5)*1.5,e[1]+(R()-0.35)*0.9,e[2]+(R()-0.5)*1.5],len*0.72,lv+1);}}
+ function limb(p,d,len,r,lv){if(lv>3){twig(p,d,len*1.15,lv);return;}var n=lv<2?5:lv<4?4:3,seg=lv===0?3:2,b0=-1,q=p.slice(),e=d.slice(),i,k;
+  for(i=0;i<=seg;i++){var l=Math.hypot(e[0],e[1],e[2])||1;e=[e[0]/l,e[1]/l,e[2]/l];var u=Math.abs(e[1])>0.9?[1,0,0]:[0,1,0],x=[e[1]*u[2]-e[2]*u[1],e[2]*u[0]-e[0]*u[2],e[0]*u[1]-e[1]*u[0]],m=Math.hypot(x[0],x[1],x[2]);x=[x[0]/m,x[1]/m,x[2]/m];
+   var z=[e[1]*x[2]-e[2]*x[1],e[2]*x[0]-e[0]*x[2],e[0]*x[1]-e[1]*x[0]],rr=Math.max(0.0012,r*(1-0.38*i/seg))*(lv===0&&i===0?1.35:1),b=P.length/3;
+   for(k=0;k<n;k++){var a=k/n*6.283185,c=Math.cos(a),s=Math.sin(a),v=[x[0]*c+z[0]*s,x[1]*c+z[1]*s,x[2]*c+z[2]*s];P.push(q[0]+v[0]*rr,q[1]+v[1]*rr,q[2]+v[2]*rr);N.push(v[0],v[1],v[2]);C.push(lv/5,R());}
+   if(b0>=0)for(k=0;k<n;k++){var k2=(k+1)%n;I.push(b0+k,b0+k2,b+k,b0+k2,b+k2,b+k);}b0=b;
+   if(i<seg){for(k=0;k<3;k++)q[k]+=e[k]*len/seg;var w=lv===0?0.05:0.20;e=[e[0]+(R()-0.5)*w*2,e[1]+(R()-0.35)*w,e[2]+(R()-0.5)*w*2];
+    if(lv>0)fork(q,e,len*0.66,r*0.42,Math.max(3,lv+1),lv>1?2:1);}}
+  if(lv<5)fork(q,e,len,r*0.62,lv+1,lv===0?4:lv<3?3:2);}
+ function fork(q,e,len,r,lv,n){for(var k=0;k<n;k++){var a=(k+R()*0.7)/n*6.283185,t=lv===1?0.62:0.55+R()*0.35,u=[Math.cos(a)*t,0.10+R()*0.25,Math.sin(a)*t];limb(q,[e[0]+u[0],e[1]*0.9+u[1],e[2]+u[2]],len*(lv===1?0.70:0.66)*(0.8+R()*0.4),r*(0.75+R()*0.3),lv);}}
+ limb([0,0,0],[0.02,1,0.02],0.33,0.0160,0);
+ var g=new THREE.BufferGeometry(),F=THREE.Float32BufferAttribute;g.setAttribute('position',new F(P,3));g.setAttribute('normal',new F(N,3));g.setAttribute('c',new F(C,2));g.setIndex(I);
+ var m=new THREE.InstancedMesh(g,new THREE.ShaderMaterial({uniforms:S.uni,vertexShader:'attribute vec2 c;varying vec2 vC;varying vec3 vN;varying vec3 vP;varying float vF;void main(){vC=c;vec4 w=instanceMatrix*vec4(position,1.0);vN=mat3(instanceMatrix)*normal;vP=w.xyz;vec4 mv=modelViewMatrix*w;vF=-mv.z;gl_Position=projectionMatrix*mv;}',
+  fragmentShader:'uniform float uD;uniform float uL;uniform vec3 fogColor;uniform float fogNear;uniform float fogFar;varying vec2 vC;varying vec3 vN;varying vec3 vP;varying float vF;void main(){vec3 n=normalize(vN);float side=clamp(0.55-0.45*n.y*0.3-0.35*n.x*sign(vP.x)*-1.0,0.0,1.2),low=exp(-max(0.0,vP.y-6.0)*0.20);'+
+   'vec3 b=mix(vec3(0.36,0.305,0.26),vec3(0.50,0.41,0.34),vC.x)*(0.80+0.40*vC.y);vec3 k=b*(vec3(1.0,0.80,0.60)*low*(0.55+0.75*side)+0.10);vec3 d=b*vec3(1.02,1.0,1.02)*(0.72+0.38*n.y+0.18*n.z)*1.25*uL;'+
+   'gl_FragColor=vec4(mix(mix(k,d,uD),fogColor,smoothstep(fogNear,fogFar,vF)),1.0);}'}),S.TREE.length);
+ var M4=new THREE.Matrix4(),qt=new THREE.Quaternion(),up=new THREE.Vector3(0,1,0);S.TREE.forEach(function(t,i){qt.setFromAxisAngle(up,i*2.4);M4.compose(new THREE.Vector3(t[0],0.42,t[1]),qt,new THREE.Vector3(t[2],t[2],t[2]));m.setMatrixAt(i,M4);});
+ m.frustumCulled=false;m.renderOrder=7;m.name='face_trees';S.root.add(m);
+ var L=new Float32Array(T.length*S.TREE.length),v3=new THREE.Vector3(),o=0;S.TREE.forEach(function(t,i){m.getMatrixAt(i,M4);for(var k=0;k<T.length;k+=3){v3.set(T[k],T[k+1],T[k+2]).applyMatrix4(M4);L[o++]=v3.x;L[o++]=v3.y;L[o++]=v3.z;}});
+ g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(L,3));
+ m=new THREE.LineSegments(g,new THREE.ShaderMaterial({uniforms:S.uni,transparent:true,depthWrite:false,vertexShader:'varying vec3 vP;varying float vF;void main(){vP=position;vec4 mv=modelViewMatrix*vec4(position,1.0);vF=-mv.z;gl_Position=projectionMatrix*mv;}',
+  fragmentShader:'uniform float uD;uniform float uL;uniform vec3 fogColor;uniform float fogNear;uniform float fogFar;varying vec3 vP;varying float vF;void main(){float low=exp(-max(0.0,vP.y-6.0)*0.20);vec3 b=vec3(0.50,0.40,0.33),k=b*(vec3(1.0,0.80,0.62)*low*0.95+0.12),d=b*1.05*uL;gl_FragColor=vec4(mix(mix(k,d,uD),fogColor,smoothstep(fogNear,fogFar,vF)),clamp(15.0/vF,0.05,0.85));}'}));
+ m.renderOrder=8.3;m.name='face_twigs';S.root.add(m);S.nTree=[I.length/3,T.length/6];};
 SNW.lamps=function(){var P=[],N=[],C=[],I=[],G=[];
  function ring(c,t,r,n,col){var b=P.length/3,ux=Math.abs(t[1])>0.9?[1,0,0]:[0,1,0],u=[t[1]*ux[2]-t[2]*ux[1],t[2]*ux[0]-t[0]*ux[2],t[0]*ux[1]-t[1]*ux[0]],l=Math.hypot(u[0],u[1],u[2])||1;u=[u[0]/l,u[1]/l,u[2]/l];
   var v=[t[1]*u[2]-t[2]*u[1],t[2]*u[0]-t[0]*u[2],t[0]*u[1]-t[1]*u[0]];for(var i=0;i<n;i++){var a=i/n*6.283185,x=Math.cos(a),y=Math.sin(a),q=[u[0]*x+v[0]*y,u[1]*x+v[1]*y,u[2]*x+v[2]*y];
@@ -4752,6 +4823,8 @@ SNW.lamps=function(){var P=[],N=[],C=[],I=[],G=[];
   for(i=0;i<=8;i++){var t=i/8*2.9,x=1.15*(1-Math.cos(t)),y=6.2+1.35*Math.sin(t);p.push([a+dx*x,y,b+dz*x]);r.push(0.07-0.003*i);}tube(p,r,5,iron);
   var e=p[8];function lan(x,y,z,s){tube([[x,y+0.34*s,z],[x,y+0.26*s,z]],[0.05,0.20*s],6,iron);tube([[x,y+0.26*s,z],[x,y+0.1*s,z],[x,y-0.12*s,z],[x,y-0.30*s,z],[x,y-0.31*s,z]],[0.17*s,0.29*s,0.29*s,0.15*s,0.01],6,lit);G.push([x,y,z,s]);}
   lan(e[0],e[1]-0.42,e[2],1.0);tube([[a,4.5,b],[a-dx*0.62,4.62,b-dz*0.62]],[0.04,0.035],4,iron);lan(a-dx*0.62,4.25,b-dz*0.62,0.72);});
+ var rl=[0.52,0.53,0.54,0];SNW.RAIL.forEach(function(q){var n=Math.max(1,Math.round((q[2]-q[1])/2)),i,b;for(i=0;i<=n;i++){b=q[1]+(q[2]-q[1])*i/n;tube([[q[0],0.4,b],[q[0],1.30,b]],[0.045,0.045],6,[0.26,0.30,0.28,0]);}
+  [0.92,1.24].forEach(function(y){tube([[q[0],y,q[1]],[q[0],y,q[2]]],[0.028,0.028],5,rl);});});
  return{P:P,N:N,C:C,I:I,G:G};};
 SNW.street=function(){var S=SNW,L=S.lamps(),g=new THREE.BufferGeometry(),F=THREE.Float32BufferAttribute;
  g.setAttribute('position',new F(L.P,3));g.setAttribute('normal',new F(L.N,3));g.setAttribute('c',new F(L.C,4));g.setIndex(L.I);
@@ -4801,13 +4874,13 @@ SNW.depth=function(){var w=NLU.walls;if(!w)return;var P=w.geometry.attributes.po
  var m=new THREE.Mesh(g,new THREE.ShaderMaterial({uniforms:w.material.uniforms,vertexShader:w.material.vertexShader,transparent:true,depthWrite:true,colorWrite:false,side:w.material.side,
   fragmentShader:'uniform vec4 uHotel;varying vec3 vW;void main(){if(uHotel.z>0.5&&vW.y<uHotel.w+2.0&&distance(vW.xz,uHotel.xy)<uHotel.z)discard;gl_FragColor=vec4(0.0);}'}));
  m.renderOrder=7.95;m.name='face_depth';m.matrixAutoUpdate=false;m.matrixWorld.copy(w.matrixWorld);m.updateMatrixWorld=function(){};SNW.root.add(m);SNW.pre=m;};
-SNW.build=function(){var S=SNW,g=new THREE.PlaneGeometry(304,312);g.rotateX(-Math.PI/2);g.translate(0,0.47,60);
+SNW.build=function(){var S=SNW,g=new THREE.PlaneGeometry(304,360);g.rotateX(-Math.PI/2);g.translate(0,0.47,84);
  S.root.position.set(FACE.o[0],0,FACE.o[1]);S.root.rotation.y=0.184;S.root.updateMatrixWorld(true);
  function mk(pile){return new THREE.ShaderMaterial({uniforms:S.uni,transparent:true,depthWrite:!!pile,side:pile?THREE.DoubleSide:THREE.FrontSide,polygonOffset:!pile,polygonOffsetFactor:-3,polygonOffsetUnits:-3,
   vertexShader:'varying vec3 p;varying vec3 vN;varying float vF;varying float vP;void main(){p=position;vN=normal;vP='+(pile?'smoothstep(0.44,0.58,position.y)':'0.0')+';vec4 mv=modelViewMatrix*vec4(position,1.0);vF=-mv.z;gl_Position=projectionMatrix*mv;}',fragmentShader:S.frag});}
  var m=new THREE.Mesh(g,mk(0));m.renderOrder=6.15;m.name='face_snow';S.root.add(m);
  var n=new THREE.Mesh(S.heaps(),mk(1));n.renderOrder=6.2;n.name='face_heaps';S.root.add(n);
- S.street();S.depth();S.root.children.forEach(function(o){o.userData.face=1;});};
+ S.street();S.trees();S.depth();S.root.children.forEach(function(o){o.userData.face=1;});};
 SNW.frame=function(day,time){skyUni.uCT.value=time||0;var S=SNW,U=S.uni;if(S.off||S.state===9||FACE.state===9)return;
  if(S.state===0){if(FACE.state!==2)return;var now=performance.now();if(now<(S.tn||0))return;S.tn=now+250;if(!S.near())return;
   S.state=1;var D='/underground/susukino/night/',V='?v='+S.V,TL=new THREE.TextureLoader(),bad=function(){S.state=9;};
@@ -9254,12 +9327,11 @@ TVT.frame=function(day,time){if(!TVT.pts)return;var U=TVT.uni,d=Math.max(0,Math.
   // not in the road. The avenue runs from the crossing centre
   // (110.5,380.5) along the street grid (0.184 rad).
   function aveX(z){var t=(380.5-z)/0.983;return 110.5-0.183*t;}
-  for(var i=0;i<14;i++){
-   var zE=448+i*12,zW=478+i*11;
-   // (none on the Don Quijote front, z 440-480: it carries its own signs)
-   if(i!==5&&(i<6||i>9)&&!(zE>440&&zE<480))board(aveX(zE)+21,12+(i%4)*3.5,zE,2.0,10,-Math.PI/2+0.184,neon[i%neon.length]);
-   // (none up to z 560 on the west side: the Nanko and Prince 5.4 buildings there carry their own signs, FACE5)
-   if(i!==8&&zW>560)board(aveX(zW)-21,11+((i+2)%4)*3.5,zW,2.0,9,Math.PI/2+0.184,neon[(i+3)%neon.length]);}
+  for(var i=0;i<5;i++){
+   var zE=448+i*12;
+   // (none on the Don Quijote front, z 440-480, none on the west side and none south of Minami-5:
+   // the buildings there carry their own signs, FACE5 and FACE6)
+   if(!(zE>440&&zE<480))board(aveX(zE)+21,12+(i%4)*3.5,zE,2.0,10,-Math.PI/2+0.184,neon[i%neon.length]);}
   // taxi stand row east of the crossing
   for(var tx=0;tx<5;tx++)lmBox(7,2,3,150+tx*11,1.25,404,0x2e3944,0.95);
   standBoard({text:L3('タクシー乗り場','TAXI'),bg:'#24303c',fg:'#ffd76a',w:6,h:1.4,x:172,y:3.6,z:400.5,ry:Math.PI+0.184,base:0,both:1});
@@ -16587,7 +16659,7 @@ function fxFrame(dt,t){
  fxApplyLight();
  STN.frame(fxDayEff,fxHour);
  FACE.frame(fxDayEff,t);
- FACE5.frame(fxDayEff,t);
+ FACE5.frame(fxDayEff,t);FACE6.frame(fxDayEff,t);
  SNW.frame(fxDayEff,t);
  TVT.frame(fxDayEff,t);
  // large visions: screen texture stays readable by day (near-full

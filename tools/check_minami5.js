@@ -18,7 +18,7 @@ const LOT={nanko:[[[-14.1,93.8],[-34.8,93.7],[-34.9,100.8],[-36.2,100.9],[-36.2,
  mimatsu:[[[37.3,78.5],[20.3,78.5],[20.3,85.9],[13.3,86],[13.3,99.7],[18.8,99.7],[18.7,100.6],[37.3,100.6]],1.2,1.9,32,[[20.3,78.6],[13.25,78.6],[13.25,86],[20.3,86]]]};
 function dist(P,a,b){let c=false,d=1e9;for(let i=0,j=P.length-1;i<P.length;j=i++){const p=P[j],q=P[i];if((p[1]>b)!==(q[1]>b)&&a<(q[0]-p[0])*(b-p[1])/(q[1]-p[1])+p[0])c=!c;
   const l=(q[0]-p[0])**2+(q[1]-p[1])**2,t=Math.max(0,Math.min(1,((a-p[0])*(q[0]-p[0])+(b-p[1])*(q[1]-p[1]))/l));d=Math.min(d,Math.hypot(a-p[0]-t*(q[0]-p[0]),b-p[1]-t*(q[1]-p[1])));}return c?0:d;}
-const SIGN=Object.keys(AT.t).filter(k=>/^(nk_(board|kara|party|neon|list|list2|lion|ken|ent|atel|rel)|kk_(ad|sleeve|h1|h2|h3|hv|yama|yamav)|pr_(joy|bld|miyo|guide|drug)|r1_(round|crane|crane2|dam|ten|park)|dk_(sign|wel|row|mim|list|keiwa))$/.test(k)).map(k=>[k,AT.t[k]]);
+const SIGN=Object.keys(AT.t).filter(k=>/^(nk_(board|kara|party|neon|list|list2|lion|ken|ent|atel|rel)|kk_(ad|sleeve|h1|h2|h3|hv|yama|yamav)|pr_(joy|bld|miyo|guide|drug)|r1_(round|crane|crane2|dam|ten|park|sleeve)|dk_(sign|wel|row|mim|list|keiwa))$/.test(k)).map(k=>[k,AT.t[k]]);
 function check(D,src){const bad=[],{H,P,U,I}=D,n=H.nv;if(!D.end)bad.push('face.bin.gz does not end where it should');
  if(I.length%3||I.some(k=>!(k>=0&&k<n)))bad.push('bad index');if(I.length/3>30000)bad.push(I.length/3+' triangles: too heavy');if(Object.keys(H.parts).length>5)bad.push('more than five drawings');
  const seen=new Set();
