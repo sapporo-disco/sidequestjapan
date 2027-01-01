@@ -83,7 +83,7 @@ def _(im,d,w,h): put(im,'YAKINIKU KIWAMI',(3,7,w-3,13),(60,60,70),'t'); vput(im,
 def fm(im,d,w,h,x0,x1,t=True):
     d.rectangle((0,0,w,h*.34),fill=(70,200,40)); d.rectangle((0,h*.34,w,h*.84),fill=(244,250,252)); d.rectangle((0,h*.84,w,h),fill=(20,84,200))
 @tile('ns_fm',400,40)
-def _(im,d,w,h): fm(im,d,w,h,0,0); d.rectangle((82,18,104,24),fill=(70,200,40)); d.rectangle((82,25,104,32),fill=(20,84,200)); put(im,'FamilyMart',(112,17,212,33),(20,70,170),'b'); dashes(d,(330,27,392,31),1,(90,110,160),5); [d.line((x,0,x,h),fill=(190,214,214)) for x in (134,268)]
+def _(im,d,w,h): fm(im,d,w,h,0,0); put(im,'FamilyMart',(112,17,212,33),(20,70,170),'b'); dashes(d,(330,27,392,31),1,(90,110,160),5); [d.line((x,0,x,h),fill=(190,214,214)) for x in (134,268)]
 @tile('ns_fmb',96,40)
 def _(im,d,w,h): fm(im,d,w,h,0,0); [d.line((x,0,x,h),fill=(190,214,214)) for x in (32,64)]
 @tile('ns_fmv',48,56)

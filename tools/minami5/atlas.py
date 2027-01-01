@@ -334,7 +334,7 @@ def _(im,d,w,h): vput(im,'第23桂和',(8,10,w-8,h-10),(236,255,246),'b')
 for n in ('strip','stripn'): T.pop(n,None)
 @tile('r1_sleeve',56,328,(246,246,244))        # plates of the sleeve sign at the south corner: plain shop names
 def _(im,d,w,h):
-    d.ellipse((9,8,47,46),outline=(40,70,190),width=7); d.ellipse((20,19,36,35),fill=(250,200,30))
+    put(im,'1F',(12,12,44,44),(40,70,190),'k')
     d.rectangle((4,54,w-5,112),fill=(250,214,20)); put(im,'マツモト',(8,58,w-8,80),(30,40,130),'k'); put(im,'キヨシ',(10,84,w-10,108),(30,40,130),'k')
     d.rectangle((4,118,w-5,174),fill=(224,40,44)); vput(im,'免税',(14,122,w-14,170),(250,250,250),'k')
     d.rectangle((4,180,w-5,238),fill=(28,60,170)); put(im,'UTAGE',(8,198,w-8,220),(250,250,250),'k'); d.rectangle((4,244,w-5,300),fill=(236,240,246)); rim(d,w,h,(90,92,98),2)

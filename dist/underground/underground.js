@@ -4760,7 +4760,7 @@ SNW.frag='precision highp float;uniform sampler2D tG;uniform sampler2D tL;unifor
   // brick paving along the avenue at Minami-5 and Minami-6: bonded bricks 22 x 11 cm, a yellow strip for the blind, grates
   'float pv=smoothstep(8.55,8.75,abs(q.x))*smoothstep(13.9,13.7,abs(q.x))*(smoothstep(144.6,145.0,q.y)*smoothstep(184.4,184.0,q.y)+smoothstep(194.6,195.0,q.y)*smoothstep(252.0,251.0,q.y))*(1.0-vP)*(1.0-c);'+
   'if(pv>0.01){vec2 bp=vec2(q.y/0.22,q.x/0.11);float rw=floor(bp.y);bp.x+=0.5*mod(rw,2.0);vec2 bi=vec2(floor(bp.x),rw),bf=fract(bp);float bw=clamp(fwidth(bp.y)*1.2,0.0,1.0),r1=hh(bi),r2=hh(bi+7.3);'+
-   'float jt=mix(smoothstep(0.02,0.07,bf.x)*smoothstep(0.98,0.93,bf.x)*smoothstep(0.03,0.13,bf.y)*smoothstep(0.97,0.87,bf.y),0.80,bw);vec3 bc=mix(vec3(0.200,0.130,0.092),vec3(0.285,0.205,0.150),mix(r1,0.5,bw*0.8));bc*=0.86+0.28*mix(r2,0.5,bw*0.8);'+
+   'float jt=mix(smoothstep(0.02,0.07,bf.x)*smoothstep(0.98,0.93,bf.x)*smoothstep(0.03,0.13,bf.y)*smoothstep(0.97,0.87,bf.y),0.80,bw);vec3 bc=mix(vec3(0.195,0.145,0.108),vec3(0.290,0.230,0.172),mix(r1,0.5,bw*0.8));bc*=0.86+0.28*mix(r2,0.5,bw*0.8);'+
    'float ye=smoothstep(0.17,0.15,abs(abs(q.x)-12.15));bc=mix(bc,vec3(0.44,0.31,0.095),ye*0.85);bc*=mix(0.42,1.0,jt);al=mix(al,bc,pv);brk=pv*jt;dyb=bc;}'+
   'vec3 n=al*(E*bump*1.80*(0.45+0.55*m.b)+vec3(0.022,0.022,0.032)*m.b);'+
   'float w=g.g*(1.0-0.85*c)*(1.0-vP);w*=mix(1.0,0.30+0.55*hv(q*0.55+4.0),pv);vec3 V=normalize(vec3(q.x,0.47,q.y)-cam);'+
@@ -4802,14 +4802,14 @@ SNW.trees=function(){var S=SNW,P=[],N=[],C=[],I=[],T=[],R=mulberry(611); // T: t
  var g=new THREE.BufferGeometry(),F=THREE.Float32BufferAttribute;g.setAttribute('position',new F(P,3));g.setAttribute('normal',new F(N,3));g.setAttribute('c',new F(C,2));g.setIndex(I);
  var m=new THREE.InstancedMesh(g,new THREE.ShaderMaterial({uniforms:S.uni,vertexShader:'attribute vec2 c;varying vec2 vC;varying vec3 vN;varying vec3 vP;varying float vF;void main(){vC=c;vec4 w=instanceMatrix*vec4(position,1.0);vN=mat3(instanceMatrix)*normal;vP=w.xyz;vec4 mv=modelViewMatrix*w;vF=-mv.z;gl_Position=projectionMatrix*mv;}',
   fragmentShader:'uniform float uD;uniform float uL;uniform vec3 fogColor;uniform float fogNear;uniform float fogFar;varying vec2 vC;varying vec3 vN;varying vec3 vP;varying float vF;void main(){vec3 n=normalize(vN);float side=clamp(0.55-0.45*n.y*0.3-0.35*n.x*sign(vP.x)*-1.0,0.0,1.2),low=exp(-max(0.0,vP.y-6.0)*0.20);'+
-   'vec3 b=mix(vec3(0.36,0.305,0.26),vec3(0.50,0.41,0.34),vC.x)*(0.80+0.40*vC.y);vec3 k=b*(vec3(1.0,0.80,0.60)*low*(0.55+0.75*side)+0.10);vec3 d=b*vec3(1.02,1.0,1.02)*(0.72+0.38*n.y+0.18*n.z)*1.25*uL;'+
+   'vec2 bq=vec2(atan(n.x,n.z)*3.2,vP.y*2.1);float bk=fract(sin(dot(floor(bq*vec2(1.0,0.6)+vP.xz*0.2),vec2(12.98,78.23)))*43758.5);vec3 b=mix(vec3(0.325,0.295,0.265),vec3(0.47,0.415,0.365),vC.x)*(0.72+0.40*vC.y+mix(0.22*bk,0.0,vC.x));vec3 k=b*(vec3(1.0,0.80,0.60)*low*(0.55+0.75*side)+0.10);vec3 d=b*vec3(1.02,1.0,1.02)*(0.72+0.38*n.y+0.18*n.z)*1.25*uL;'+
    'gl_FragColor=vec4(mix(mix(k,d,uD),fogColor,smoothstep(fogNear,fogFar,vF)),1.0);}'}),S.TREE.length);
  var M4=new THREE.Matrix4(),qt=new THREE.Quaternion(),up=new THREE.Vector3(0,1,0);S.TREE.forEach(function(t,i){qt.setFromAxisAngle(up,i*2.4);M4.compose(new THREE.Vector3(t[0],0.42,t[1]),qt,new THREE.Vector3(t[2],t[2],t[2]));m.setMatrixAt(i,M4);});
  m.frustumCulled=false;m.renderOrder=7;m.name='face_trees';S.root.add(m);
  var L=new Float32Array(T.length*S.TREE.length),v3=new THREE.Vector3(),o=0;S.TREE.forEach(function(t,i){m.getMatrixAt(i,M4);for(var k=0;k<T.length;k+=3){v3.set(T[k],T[k+1],T[k+2]).applyMatrix4(M4);L[o++]=v3.x;L[o++]=v3.y;L[o++]=v3.z;}});
  g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(L,3));
  m=new THREE.LineSegments(g,new THREE.ShaderMaterial({uniforms:S.uni,transparent:true,depthWrite:false,vertexShader:'varying vec3 vP;varying float vF;void main(){vP=position;vec4 mv=modelViewMatrix*vec4(position,1.0);vF=-mv.z;gl_Position=projectionMatrix*mv;}',
-  fragmentShader:'uniform float uD;uniform float uL;uniform vec3 fogColor;uniform float fogNear;uniform float fogFar;varying vec3 vP;varying float vF;void main(){float low=exp(-max(0.0,vP.y-6.0)*0.20);vec3 b=vec3(0.50,0.40,0.33),k=b*(vec3(1.0,0.80,0.62)*low*0.95+0.12),d=b*1.05*uL;gl_FragColor=vec4(mix(mix(k,d,uD),fogColor,smoothstep(fogNear,fogFar,vF)),clamp(15.0/vF,0.05,0.85));}'}));
+  fragmentShader:'uniform float uD;uniform float uL;uniform vec3 fogColor;uniform float fogNear;uniform float fogFar;varying vec3 vP;varying float vF;void main(){float low=exp(-max(0.0,vP.y-6.0)*0.20);vec3 b=vec3(0.47,0.41,0.36),k=b*(vec3(1.0,0.83,0.67)*low*0.92+0.12),d=b*1.05*uL;gl_FragColor=vec4(mix(mix(k,d,uD),fogColor,smoothstep(fogNear,fogFar,vF)),clamp(15.0/vF,0.05,0.85));}'}));
  m.renderOrder=8.3;m.name='face_twigs';S.root.add(m);S.nTree=[I.length/3,T.length/6];};
 SNW.lamps=function(){var P=[],N=[],C=[],I=[],G=[];
  function ring(c,t,r,n,col){var b=P.length/3,ux=Math.abs(t[1])>0.9?[1,0,0]:[0,1,0],u=[t[1]*ux[2]-t[2]*ux[1],t[2]*ux[0]-t[0]*ux[2],t[0]*ux[1]-t[1]*ux[0]],l=Math.hypot(u[0],u[1],u[2])||1;u=[u[0]/l,u[1]/l,u[2]/l];

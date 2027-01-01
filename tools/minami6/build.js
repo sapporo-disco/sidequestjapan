@@ -71,12 +71,12 @@ function sank(){setPart('sank');
  const [n,w,s,e]=sides(OUT.low),q=x=>x-195.6,WD=M('ka_wood',{rep:[1.6,1.6]}),RD=M('sj_red',{rep:[1.5,1.5],g:.18});
  w.r(0,q(199.5),0,3.1,0,WD);n.r(0,n.L,0,3.1,0,WD);lid([[14.9,195.6],[12.9,195.6],[12.9,199.5],[14.9,199.5]],3.1,ROOF);
  // the glowing sheet: arched foot, upright seams, leaning back towards the top
- const sail=M('ka_sail',{em:.70,emD:.34,g:.06}),K=q(199.47),nx=6,ny=5,lean=v=>.42-1.05*Math.pow(v,1.7),P=(u,v)=>{const y0=2.60+.38*Math.sin(Math.PI*u),y1=7.08+.12*Math.sin(Math.PI*u);return w.P(K*u,y0+(y1-y0)*v,lean(v));};
+ const sail=M('ka_sail',{em:.70,emD:.10,g:.06}),K=q(199.47),nx=6,ny=5,lean=v=>.42-1.05*Math.pow(v,1.7),P=(u,v)=>{const y0=2.60+.38*Math.sin(Math.PI*u),y1=7.08+.12*Math.sin(Math.PI*u);return w.P(K*u,y0+(y1-y0)*v,lean(v));};
  for(let i=0;i<nx;i++)for(let j=0;j<ny;j++){const u=i/nx,U=(i+1)/nx,v=j/ny,V=(j+1)/ny;quadUV(P(u,v),P(U,v),P(U,V),P(u,V),[u,v],[U,v],[U,V],[u,V],sail);}
  // its north wing flares out at the foot and runs up to a point behind
- const sd=M('ka_side',{em:.66,emD:.33}),Q=(u,v)=>{const x0=12.9-lean(v),x1=14.9,y0=2.60-.15*u,y1=7.08+1.5*u,fl=.62*Math.pow(1-v,1.6);return[x0+(x1-x0)*u,y0+(y1-y0)*v,195.6-fl*(.25+.75*u)];};
+ const sd=M('ka_side',{em:.66,emD:.10}),Q=(u,v)=>{const x0=12.9-lean(v),x1=14.9,y0=2.60-.15*u,y1=7.08+1.5*u,fl=.62*Math.pow(1-v,1.6);return[x0+(x1-x0)*u,y0+(y1-y0)*v,195.6-fl*(.25+.75*u)];};
  for(let i=0;i<3;i++)for(let j=0;j<ny;j++){const u=i/3,U=(i+1)/3,v=j/ny,V=(j+1)/ny;quadUV(Q(U,v),Q(u,v),Q(u,V),Q(U,V),[U,v],[u,v],[u,V],[U,V],sd);}
- for(let j=0;j<ny;j++){const v=j/ny,V=(j+1)/ny,a=P(1,v),c=P(1,V);quad(a,[14.9,a[1],a[2]],[14.9,c[1],c[2]],c,M('ka_side',{em:.6,emD:.3,max:9}));}
+ for(let j=0;j<ny;j++){const v=j/ny,V=(j+1)/ny,a=P(1,v),c=P(1,V);quad(a,[14.9,a[1],a[2]],[14.9,c[1],c[2]],c,M('ka_side',{em:.6,emD:.1,max:9}));}
  {const r=u=>{const a=P(u,1);return a;};for(let i=0;i<nx;i++){const a=r(i/nx),c=r((i+1)/nx);quad(a,c,[14.9,7.3,c[2]],[14.9,7.3,a[2]],GREY);}}
  w.flat(0,K,2.60,0,.40,lamp([1,.96,.82],.8,.3),true);
  // under it: wood slats, screen, black door, two vent hoods, cones
@@ -144,9 +144,8 @@ function hitsuji(){setPart('hitsuji');
  F.vert(.5,3.5,6.1,.95,.28,.12,'hi_sl',1.05);
  // red awning under snow, wooden front
  const A=(a,z,m,y0,d0,y1,d1)=>quad(F.P(a,y0,d0),F.P(z,y0,d0),F.P(z,y1,d1),F.P(a,y1,d1),m),AW=M('hi_awn',{rep:[2.4,.9],em:.05}),SN=M('hi_snow',{rep:[2.4,.9],em:.50}),WO=M('hi_wood',{rep:[1.6,1.6]});
- A(.15,10.35,SN,2.72,1.05,3.35,.03);F.r(.15,10.35,2.50,2.72,1.05,AW);F.flat(.15,10.35,2.52,0,1.04,lamp([1,.84,.58],.55,.12),true);[.15,10.35].forEach((s,i)=>{const a=F.P(s,2.5,i?1.05:0),b=F.P(s,2.5,i?0:1.05),c=F.P(s,i?3.35:2.72,i?0:1.05),d=F.P(s,i?2.72:3.35,i?1.05:0);quad(a,b,c,d,AW);});
- {const g0=.55,g1=3.05,m=1.8,y=2.75,Y=3.75,R=M('hi_snow',{rep:[2,1],em:.50});quad(F.P(g0,y,1.35),F.P(m,Y,1.35),F.P(m,Y,0),F.P(g0,y,0),R);quad(F.P(m,Y,1.35),F.P(g1,y,1.35),F.P(g1,y,0),F.P(m,Y,0),R);quadUV(F.P(g0,y,1.34),F.P(g1,y,1.34),F.P(m,Y,1.34),F.P(m,Y,1.34),[0,0],[1,0],[.5,.8],[.5,.8],WO);}
- F.r(0,F.L,0,3.0,0,WO);F.r(.75,2.85,.03,2.35,.03,M('hi_door',{em:.50,emD:.1,max:9}));F.box(3.15,4.4,.55,2.35,0,.12,M('hi_food',{em:1.1,emD:.4,max:9}),DARK,'');F.box(4.55,5.1,1.0,2.2,0,.06,M('hi_menu',{em:.8,emD:.3,max:9}),DARK,'');F.r(5.3,9.7,.03,2.42,.03,M('hi_shop',{em:1.0,emD:.25,max:9}));F.box(9.85,10.3,.8,2.2,0,.06,M('hi_menu',{em:.8,emD:.3,max:9}),DARK,'');[.45,3.0,5.2,9.8].forEach(s=>F.box(s-.09,s+.09,2.1,2.35,.05,.25,lamp([1,.74,.42],1.3,.2),DARK,''));}
+ A(.15,10.35,SN,3.02,1.02,3.38,.03);F.r(.15,10.35,2.62,3.02,1.05,Object.assign({},M('white',{c:[.90,.91,.95],em:.42,max:1.5})));F.r(.15,10.35,2.44,2.62,1.05,AW);F.flat(.15,10.35,2.52,0,1.04,lamp([1,.84,.58],.55,.12),true);[.15,10.35].forEach((s,i)=>{const a=F.P(s,2.5,i?1.05:0),b=F.P(s,2.5,i?0:1.05),c=F.P(s,i?3.35:2.72,i?0:1.05),d=F.P(s,i?2.72:3.35,i?1.05:0);quad(a,b,c,d,AW);});
+ F.r(0,F.L,0,3.0,0,WO);F.r(.75,2.85,.03,2.42,.03,M('hi_door',{em:.62,emD:.1,max:9}));F.box(3.15,4.4,.55,2.35,0,.12,M('hi_food',{em:1.1,emD:.4,max:9}),DARK,'');F.box(4.55,5.1,1.0,2.2,0,.06,M('hi_menu',{em:.8,emD:.3,max:9}),DARK,'');F.r(5.3,9.7,.03,2.42,.03,M('hi_shop',{em:1.0,emD:.25,max:9}));F.box(9.85,10.3,.8,2.2,0,.06,M('hi_menu',{em:.8,emD:.3,max:9}),DARK,'');[.45,3.0,5.2,9.8].forEach(s=>F.box(s-.09,s+.09,2.1,2.35,.05,.25,lamp([1,.74,.42],1.3,.2),DARK,''));}
 
 function g4(){setPart('g4');
  const [N,W,S,F]=sides(OUT.g4),H=29.4,q=2.52,n=10,PI=M('g4_pil',{rep:[.62,2.6]}),SP=M('g4_span',{rep:[2.4,1.5]}),PL=M('g4_pil',{rep:[1.6,3.2]}),T=25.3,y=k=>4.1+2.757*k,HW=1.3;
