@@ -109,17 +109,17 @@ function beer(){part('ne');const Fs=sides(AP),[CH,S,E,N,W]=Fs,H=14.1;
  W.sign(.3,4.2,3.3,4.3,.02,.3,'a_coco',1.1);[1,4.2].forEach(s=>[5.2,8.2,11].forEach(y=>win(W,s,y,1.5,1.4)));
  lid(AP,H-.3,ROOF);
  // corrugated wall of neon tubes: front, and a narrow wing folded back on each side
- const A=[17.75,-40.25],B=[25.2,-33.35],fr=new Fac(...A,...B),wl=new Fac(17.45,-41.9,...A),wr=new Fac(...B,27.1,-33.0),y0=14.75,yr=18.75;
- [[wl,29.4,29.7,[0,.14]],[fr,29.7,31.3,[.10,.90]],[wr,31.3,31.7,[.86,1]]].forEach(([f,ya,yb,u])=>{const n=f===fr?4:1,ys=t=>ya+(yb-ya)*t;
+ const A=[17.75,-40.25],B=[24.4,-33.85],fr=new Fac(...A,...B),wl=new Fac(17.45,-41.9,...A),wr=new Fac(...B,25.75,-33.0),y0=14.75,yr=18.75;
+ [[wl,29.6,29.8,[0,.14]],[fr,29.8,29.9,[.10,.90]],[wr,29.9,30.3,[.86,1]]].forEach(([f,ya,yb,u])=>{const n=f===fr?4:1,ys=t=>ya+(yb-ya)*t;
   for(let i=0;i<n;i++){const t0=i/n,t1=(i+1)/n,ua=u[0]+(u[1]-u[0])*t0,ub=u[0]+(u[1]-u[0])*t1;
    for(let j=0;j<3;j++){const v0=j/3,v1=(j+1)/3,q=(t,v)=>f.P(f.L*t,yr+(ys(t)-yr)*v,0);quad(q(t0,v0),q(t1,v0),q(t1,v1),q(t0,v1),M('a_yel',{em:1.12,emD:.10,uv:[ua,v0,ub,v1],max:9}));}
    f.r(f.L*t0,f.L*t1,y0,yr,.12,M('a_red',{em:1.08,emD:.10,uv:[ua,0,ub,1],max:9}));}
   f.flat(0,f.L,yr,0,.12,DK);f.flat(0,f.L,y0,-.4,.12,DK,true);
   const g=[f.P(f.L,y0,-.4),f.P(0,y0,-.4),f.P(0,ya,-.4),f.P(f.L,yb,-.4)];quad(...g,GREY);quad(f.P(0,ya,0),f.P(f.L,yb,0),f.P(f.L,yb,-.4),f.P(0,ya,-.4),RIM);});
- quad(wl.P(0,y0,-.4),wl.P(0,y0,.12),wl.P(0,29.4,.0),wl.P(0,29.4,-.4),DK);quad(wr.P(wr.L,y0,.12),wr.P(wr.L,y0,-.4),wr.P(wr.L,31.7,-.4),wr.P(wr.L,31.7,0),DK);
- for(let k=0;k<=6;k++){const x=.4+k*(fr.L-.8)/6;beam(fr.P(x,H-.3,-.6),fr.P(x,29.2,-.55),.08,STEEL);beam(fr.P(x,H-.3,-3.4),fr.P(x,27,-.55),.07,STEEL);beam(fr.P(x,H-.1,-.1),fr.P(x,y0,-.1),.06,DK);}
+ quad(wl.P(0,y0,-.4),wl.P(0,y0,.12),wl.P(0,29.6,.0),wl.P(0,29.6,-.4),DK);quad(wr.P(wr.L,y0,.12),wr.P(wr.L,y0,-.4),wr.P(wr.L,30.3,-.4),wr.P(wr.L,30.3,0),DK);
+ for(let k=0;k<=6;k++){const x=.4+k*(fr.L-.8)/6;beam(fr.P(x,H-.3,-.6),fr.P(x,29,-.55),.08,STEEL);beam(fr.P(x,H-.3,-3.4),fr.P(x,27,-.55),.07,STEEL);beam(fr.P(x,H-.1,-.1),fr.P(x,y0,-.1),.06,DK);}
  // the can stands in front of it, leaning a little to the right
- {const cx=5.15,cy=25.85,hh=6.85,hw=3.3,t=-.10,d=.75,R=(u,v)=>{const x=u*hw,y=v*hh;return[cx+x*Math.cos(t)-y*Math.sin(t),cy+x*Math.sin(t)+y*Math.cos(t)];};
+ {const cx=4.95,cy=25.75,hh=6.8,hw=3.1,t=-.10,d=.75,R=(u,v)=>{const x=u*hw,y=v*hh;return[cx+x*Math.cos(t)-y*Math.sin(t),cy+x*Math.sin(t)+y*Math.cos(t)];};
   const V=[[-1,.86],[-.975,.92],[-.94,1],[.90,1],[.945,.93],[.965,.90],[1,.90]],k=[];for(let i=0;i<V.length-1;i++)k.push([V[i],V[i+1]]);
   const CA=M('white',{c:[.52,.55,.62],em:.3}),pt=(u,v,dd)=>{const q=R(u,v);return fr.P(q[0],q[1],dd);};
   k.forEach(([p,q])=>{const n=q[0]-p[0]>1?3:1;for(let i=0;i<n;i++){const v0=p[0]+(q[0]-p[0])*i/n,v1=p[0]+(q[0]-p[0])*(i+1)/n,w0=p[1]+(q[1]-p[1])*i/n,w1=p[1]+(q[1]-p[1])*(i+1)/n,m=2;
@@ -136,15 +136,15 @@ function twoM(){part('ne');const Fs=sides(MP),[S,E,N,W]=Fs,H=32.1,RB=M('white',{
  W.vert(W.L-1.0,4.2,32.2,1.45,.45,.2,'a_2m',1.1);W.vert(2.0,4.2,15.8,1.3,.4,.2,'a_8m',1.1);
  lid(MP,H,ROOF);
  // black plinth and the white box board on the roof with its frame, lamps along the top edge and down the west edge
- const y0=33.6,y1=45.8,P=rect(17.5,-55.6,26.9,-46.1);{const p=off(P,-.5);sides(p).forEach((f,i)=>f.r(0,f.L,H,y0,0,BLK));}
+ const y0=35.4,y1=46.6,P=rect(17.2,-55.6,27.1,-46.1);{const p=off(P,-.5);sides(p).forEach((f,i)=>f.r(0,f.L,H,y0,0,BLK));}
  const [bs,be,bn,bw]=sides(P);bs.r(0,bs.L,y0,y1,0,M('a_samty',{em:1.02,max:4,lamp:33}));bw.r(0,bw.L,y0,y1,0,M('a_samtw',{em:.62,max:4,lamp:33}));
  [bs,bw].forEach(f=>{quad(f.P(f.L,y0,-.35),f.P(0,y0,-.35),f.P(0,y1,-.35),f.P(f.L,y1,-.35),GREY);f.flat(0,f.L,y1,-.35,0,RIM);f.flat(0,f.L,y0,-.35,0,DARK,true);
   for(let k=0;k<5;k++){const x=(k+.5)*f.L/5;beam(f.P(x,y1,0),f.P(x,y1+.8,1.3),.035,STEEL);f.box(x-.28,x+.28,y1+.72,y1+.92,1.1,1.5,LAMP,DARK,'');}});
  quad(bs.P(bs.L,y0,0),bs.P(bs.L,y0,-.35),bs.P(bs.L,y1,-.35),bs.P(bs.L,y1,0),RIM);quad(bw.P(0,y0,-.35),bw.P(0,y0,0),bw.P(0,y1,0),bw.P(0,y1,-.35),RIM);
- for(let k=0;k<7;k++){const y=y0+.6+k*1.85,q=bw.P(bw.L,y,0),r=[q[0]-1.35,y+.35,q[2]+.05];beam(q,r,.035,STEEL);const f=new Fac(r[0]-.25,r[2]+.2,r[0]+.25,r[2]+.2);f.box(0,.5,y+.25,y+.45,-.4,0,LAMP,DARK,'');}
+ for(let k=0;k<6;k++){const y=y0+.7+k*1.95,q=bw.P(bw.L,y,0),r=[q[0]-1.35,y+.35,q[2]+.05];beam(q,r,.035,STEEL);const f=new Fac(r[0]-.25,r[2]+.2,r[0]+.25,r[2]+.2);f.box(0,.5,y+.25,y+.45,-.4,0,LAMP,DARK,'');}
  // the open side: posts, rails and braces
- for(let i=0;i<=4;i++){const x=26.7,z=-55.3+i*2.25;beam([x,H,z],[x,y1-.2,z],.07,STEEL);if(i<4)for(let j=0;j<4;j++)beam([x,y0+j*3,z],[x,y0+(j+1)*3,z+2.25],.045,STEEL);}
- for(let j=0;j<=4;j++){const y=y0+j*3;beam([26.7,y,-55.3],[26.7,y,-46.3],.055,STEEL);beam([17.8,y,-55.3],[26.7,y,-55.3],.055,STEEL);}
+ for(let i=0;i<=4;i++){const x=26.7,z=-55.3+i*2.25;beam([x,H,z],[x,y1-.2,z],.07,STEEL);if(i<4)for(let j=0;j<4;j++)beam([x,y0+j*2.75,z],[x,y0+(j+1)*2.75,z+2.25],.045,STEEL);}
+ for(let j=0;j<=4;j++){const y=y0+j*2.75;beam([26.7,y,-55.3],[26.7,y,-46.3],.055,STEEL);beam([17.8,y,-55.3],[26.7,y,-55.3],.055,STEEL);}
 }
 /* ===================== Hokusei Building: brown brick, four ribbons of windows ===================== */
 const HP=rect(28.1,-56.8,55.6,-32.75);
