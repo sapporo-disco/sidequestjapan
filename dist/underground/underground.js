@@ -4489,9 +4489,9 @@ FACE.block=function(P,h,color,north){var sh=new THREE.Shape();
  var m=new THREE.Mesh(g,new THREE.MeshLambertMaterial({color:color}));m.renderOrder=7;(north?FACE.oldN:FACE.old).add(m);return m;};
 FACE.block([[28.6,18],[17.6,18],[12.64,24.28],[12.8,47.6],[28.6,47.6]],33.2,0x5f5046);
 FACE.block([[48.9,17.75],[28.95,17.75],[28.95,44.2],[48.9,44.2]],31.4,0x6b706c);
-FACE.block([[-14.6,18.2],[-27.8,18.2],[-27.8,38.9],[-14.6,38.9]],68.2,0x8a6555);
-FACE.block([[-27.8,22.2],[-119.2,22.2],[-119.2,43.2],[-27.8,43.2]],78,0x5a4f48);
-FACE.block([[-50,18.9],[-119.4,18.9],[-119.4,22.2],[-50,22.2]],20.6,0x4c4644);
+FACE.block([[-14.6,26.1],[-28.9,26.1],[-28.9,34.7],[-14.6,34.7]],73.9,0x7a5a50);
+FACE.block([[-28.9,18.6],[-119.2,18.6],[-119.2,43.2],[-28.9,43.2]],72.6,0x6a605a);
+FACE.block([[-14.6,34.7],[-28.9,34.7],[-28.9,38.9],[-14.6,38.9]],19.7,0x3c3e44);
 FACE.block([[-14.95,38.9],[-27.8,38.9],[-27.8,43.2],[-73,43.2],[-73,64.6],[-14.95,64.6]],43.4,0xab9d8a);
 FACE.block([[-73,43.2],[-119.3,43.2],[-119.3,64.6],[-73,64.6]],26.4,0x7d7368);
 FACE.block([[107.5,17.5],[61,17.5],[61,52.6],[114.4,52.6],[114.4,25.4]],31,0x77715f);
@@ -4586,7 +4586,7 @@ FACE.ground=function(tex,mir,north){tex.anisotropy=4;var K=north?'33.0':'17.6',g
    'vec3 mir(float a,float y){vec2 q=vec2((a+126.0)/256.0,y/64.0);if(q.y>0.99||q.x<0.0||q.x>1.0)return vec3(0.0);return texture2D(r,q,1.4).rgb;}'+
    'void main(){vec2 P=vec2(p.x,p.y*'+(north?'-1.0':'1.0')+');vec3 E=vec3(e.xy,e.z*'+(north?'-1.0':'1.0')+');vec2 v=vec2((p.x+126.0)/256.0,'+(north?'(P.y-18.0)/74.0':'(78.0-p.y)/74.0')+');float f=smoothstep(900.0,300.0,vF);vec3 n=vec3(0.0);float k=1.0,w=0.0;'+
    'if(v.y>0.0&&v.y<1.0){vec2 q=vec2(v.x,clamp(v.y,0.004,0.996)*0.5);n=texture2D(s,q+vec2(0.0,0.5)).rgb;n*=n*0.95;k=texture2D(s,q).r;vec2 z=smoothstep(vec2(0.0),vec2(0.03,0.08),v)*smoothstep(vec2(1.0),vec2(0.97,0.92),v);w=z.x*z.y;}'+
-   'if(uD<0.99&&P.y<'+K+'&&E.z>0.02){vec3 d=normalize(E);float b='+(north?'33.1':'p.x<-14.6?(p.x<-50.0?18.9:18.2):17.9')+';float t=(b-P.y)/d.z,g=mix(ns(p*1.3)*0.6+ns(p*5.0)*0.4,0.5,smoothstep(18.0,80.0,vF));'+
+   'if(uD<0.99&&P.y<'+K+'&&E.z>0.02){vec3 d=normalize(E);float b='+(north?'33.1':'p.x<-14.6?(p.x<-50.0?18.9:(p.x<-20.0?18.2:26.1)):17.9')+';float t=(b-P.y)/d.z,g=mix(ns(p*1.3)*0.6+ns(p*5.0)*0.4,0.5,smoothstep(18.0,80.0,vF));'+
    'float a=p.x+d.x*t+(g-0.5)*1.8,y=-d.y*t,o=0.7+y*0.13;'+
    'vec3 c=mir(a,y)*0.32+mir(a,y+o)*0.22+mir(a,max(0.0,y-o))*0.22+mir(a,y+2.0*o)*0.12+mir(a,max(0.0,y-2.0*o))*0.12;'+
    'float fr=0.06+0.94*pow(1.0-clamp(-d.y,0.0,1.0),4.0),j=smoothstep('+(north?'-26.0,-8.0':'-42.0,-24.0')+',P.y)*smoothstep(-126.0,-112.0,p.x)*smoothstep(130.0,116.0,p.x);c*=c;c=max(vec3(0.0),mix(vec3(dot(c,vec3(0.33))),c,1.6));n+=c*fr*(0.20+0.95*g)*j*1.15;}'+
@@ -5908,22 +5908,24 @@ TVT.frame=function(day,time){if(!TVT.pts)return;var U=TVT.uni,d=Math.max(0,Math.
   // COCONO SUSUKINO (Minami 4 Nishi 4-1-1, SW corner of the crossing),
   // 18 storeys, about 79m (Tokyu Land / press, 2023). The body is one of the
   // three FACE buildings (tools/susukino/). Here only the tall digital screen
-  // on the corner tower: a snowy town at night, drawn here, no real advert.
-  var c=FACE.W(-19.7,17.86),m=visionPlane(7.9,22.5,c[0],19.62,c[1],Math.PI+0.184,0);
-  m.material.map.dispose();m.material.map=canvasTex(352,1000,function(g,W,H){
-   var k,r=mulberry(5),gr=g.createLinearGradient(0,0,0,H);
-   gr.addColorStop(0,'#0a1440');gr.addColorStop(0.45,'#1c3f8c');gr.addColorStop(0.74,'#5a8fd0');gr.addColorStop(1,'#d8ecff');g.fillStyle=gr;g.fillRect(0,0,W,H);
-   for(k=0;k<26;k++){var x=k*W/25,y=170+60*Math.sin(k*0.55)+30*Math.sin(k*1.7),ag=g.createLinearGradient(0,y-150,0,y+150); // northern light
-    ag.addColorStop(0,'rgba(90,255,190,0)');ag.addColorStop(0.6,k%3?'rgba(90,255,190,0.42)':'rgba(170,120,255,0.40)');ag.addColorStop(1,'rgba(90,255,190,0)');g.fillStyle=ag;g.fillRect(x-9,y-150,20,300);}
-   g.textAlign='center';g.fillStyle='#ffffff';g.shadowColor='#7fd0ff';g.shadowBlur=22;g.font='800 62px sans-serif';g.fillText('SAPPORO',W/2,452,W-46);
-   g.shadowBlur=0;g.font='600 26px sans-serif';g.fillText('SUSUKINO',W/2,496,W-120);
-   [['#24406f',0.70,70],['#182c54',0.78,56]].forEach(function(L,j){for(var x2=-10;x2<W;){var bw=26+r()*L[2]*0.6,by=H*L[1]-r()*110;g.fillStyle=L[0];g.fillRect(x2,by,bw,H);
-     g.fillStyle='rgba(255,255,255,0.85)';g.fillRect(x2,by-5,bw,6);
-     for(var yy=by+14;yy<H*0.86;yy+=17)for(var xx=x2+6;xx<x2+bw-8;xx+=13)if(r()<0.5){g.fillStyle=r()<0.8?'#ffd88a':'#ff9d6a';g.fillRect(xx,yy,7,9);}x2+=bw+3;}});
-   g.fillStyle='#eef7ff';g.beginPath();g.moveTo(0,H);g.lineTo(0,H*0.87);for(k=0;k<=8;k++)g.lineTo(k*W/8,H*(0.865+0.02*Math.sin(k*1.9)));g.lineTo(W,H);g.fill();
-   [[52,0.93,120],[300,0.95,150],[232,0.90,84]].forEach(function(q){for(var t2=0;t2<4;t2++){var ty=H*q[1]-q[2]*(t2/4),tw=q[2]*0.36*(1-t2*0.21);g.fillStyle='#1d5a4c';g.beginPath();g.moveTo(q[0]-tw,ty);g.lineTo(q[0]+tw,ty);g.lineTo(q[0],ty-q[2]*0.42);g.fill();
-     g.fillStyle='#f4fbff';g.beginPath();g.moveTo(q[0]-tw*0.45,ty-q[2]*0.23);g.lineTo(q[0]+tw*0.45,ty-q[2]*0.23);g.lineTo(q[0],ty-q[2]*0.42);g.fill();}});
-   for(k=0;k<230;k++){g.fillStyle='rgba(255,255,255,'+(0.35+r()*0.6)+')';g.beginPath();g.arc(r()*W,r()*H,1+r()*3.4,0,6.29);g.fill();}});
+  // on the corner tower: bright like the real one (photo 2027-01-02) but with our own words, no real advert.
+  var c=FACE.W(-20.14,25.56),m=visionPlane(8.68,25.0,c[0],21.35,c[1],Math.PI+0.184,0);
+  m.material.map.dispose();m.material.map=canvasTex(352,1014,function(g,W,H){
+   var k,r=mulberry(5),J='"Hiragino Sans","Noto Sans CJK JP","Noto Sans JP","Yu Gothic",sans-serif',B=H*0.565,C=H*0.80;
+   var gr=g.createLinearGradient(0,0,0,B);gr.addColorStop(0,'#0d5fd0');gr.addColorStop(1,'#1a86f0');g.fillStyle=gr;g.fillRect(0,0,W,H);
+   g.strokeStyle='rgba(255,255,255,0.55)';g.lineWidth=2.4; // snow crystals
+   [[60,70,26],[300,40,15],[46,300,20],[170,505,15],[318,522,19]].forEach(function(q){for(k=0;k<6;k++){var t=k*Math.PI/3,x=Math.cos(t),y=Math.sin(t);g.beginPath();g.moveTo(q[0],q[1]);g.lineTo(q[0]+x*q[2],q[1]+y*q[2]);
+     [1,-1].forEach(function(d){var u=t+d*0.6;g.moveTo(q[0]+x*q[2]*0.55,q[1]+y*q[2]*0.55);g.lineTo(q[0]+x*q[2]*0.55+Math.cos(u)*q[2]*0.36,q[1]+y*q[2]*0.55+Math.sin(u)*q[2]*0.36);});g.stroke();}});
+   g.fillStyle='#ffffff';g.textAlign='center';g.textBaseline='middle';
+   [['ようこそ',272,62,82],['すすきのへ',176,150,76]].forEach(function(q){g.font='900 '+q[3]+'px '+J;q[0].split('').forEach(function(ch,i){g.fillText(ch,q[1],q[2]+i*q[3]*1.03);});});
+   g.fillStyle='#0f4fae';g.beginPath();g.moveTo(0,B);g.lineTo(0,B-66);g.lineTo(70,B-120);g.lineTo(120,B-82);g.lineTo(150,B-100);g.lineTo(230,B-40);g.lineTo(W,B-26);g.lineTo(W,B);g.fill();
+   g.fillStyle='#ffffff';g.beginPath();g.moveTo(40,B-97);g.lineTo(70,B-120);g.lineTo(98,B-99);g.lineTo(84,B-102);g.lineTo(72,B-92);g.lineTo(58,B-102);g.fill();
+   g.fillStyle='#ffffff';g.fillRect(0,B,W,C-B);g.fillStyle='#1457b8';g.font='900 46px '+J;g.fillText('冬の札幌',W/2,B+38);
+   g.fillStyle='#8fa0b4';g.font='800 50px sans-serif';g.fillText('SAPPORO',W/2,B+128,W-70);g.strokeStyle='#c4ccd6';g.lineWidth=3;g.beginPath();g.ellipse(W/2,B+128,150,62,0,0,6.29);g.stroke();
+   [['#f0701e','雪'],['#1faa62','市電'],['#e02a32','夜景'],['#2b3fc4','地下街']].forEach(function(q,i){var w=W/4,x=i*w;g.fillStyle='#ffffff';g.fillRect(x,C,w,H-C);g.fillStyle=q[0];g.globalAlpha=0.30;g.fillRect(x,C,w,80);g.globalAlpha=1;g.fillRect(x,C+80,w,H-C-80);
+    g.fillStyle=q[0];g.beginPath();g.arc(x+w/2,C+42,25,0,6.29);g.fill();g.fillStyle='#ffffff';g.font='900 '+(q[1].length>2?24:q[1].length>1?31:42)+'px '+J;g.fillText(q[1],x+w/2,C+104);
+    g.globalAlpha=0.85;for(k=0;k<3;k++)g.fillRect(x+14,C+130+k*16,w-28-k*12,5);g.globalAlpha=1;});
+   g.fillStyle='#16448f';g.fillRect(0,C,W,13);});
   m.material.map.anisotropy=8;
  })();
  // --- Susukino crossing, north corners: FACE buildings (tools/susukino/build2.js). Only the running dials of the clock

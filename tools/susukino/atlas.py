@@ -213,17 +213,40 @@ def _(im,d,w,h):
     for i in range(9): y=48+i*7; d.line((0,y,int((y-44)*.9),y),fill=(228,222,210),width=2)
     d.rectangle((72,30,118,h-12),fill=(196,186,168),outline=(120,108,94)); d.rectangle((78,36,94,h-14),fill=(110,96,82)); d.rectangle((98,36,113,h-14),fill=(110,96,82)); d.rectangle((80,16,110,26),fill=(250,216,60))
     d.line((56,h,8,36),fill=(156,150,140),width=3)
-@tile('atrium',352,224,(210,180,140))          # hall behind the canopy: floors, long escalators, lamps
+@tile('atrium',300,344,(20,18,16))             # left glass wall of the corner hall at night: game floor with lamps over a pub, 10.9 x 12.5 m
 def _(im,d,w,h):
-    vgrad(im,(255,236,200),(206,158,106))
-    for y in (6,70,136): d.rectangle((0,y+44,w,y+56),fill=(96,76,60)); d.line((0,y+44,w,y+44),fill=(255,248,226),width=2); [d.ellipse((x-3,y+4,x+3,y+10),fill=(255,255,240)) for x in range(12,w,24)]
-    for x in range(0,w,58): d.rectangle((x,0,x+7,h),fill=(170,136,102))
-    for (x0,y0,x1,y1) in ((40,200,190,118),(180,120,330,50)):
-        for o,c in ((0,(52,50,52)),(7,(150,152,156)),(12,(70,68,70))): d.line((x0,y0-o,x1,y1-o),fill=c,width=7 if o==0 else 3)
-    r=random.Random(6)
-    for x in range(10,w,17): 
-        for y in (92,158): d.rectangle((x,y,x+10,y+22),fill=sc(r.choice([(180,60,50),(240,220,180),(80,110,90),(60,60,70),(214,160,90)]),r.uniform(.8,1.1)))
-    d.rectangle((0,h-30,w,h),fill=(150,120,92))
+    r=random.Random(6); F=lambda y:int((18.5-y)/12.5*h)
+    vgrad(im,(96,78,38),(150,116,54),(0,0,w,F(14.9)))
+    for i in range(46): x=r.randint(-20,w); y=r.randint(0,F(15.9)); d.line((x,y,x+r.randint(20,90),y+r.randint(-5,9)),fill=r.choice([(150,124,66),(44,36,22),(190,160,90),(30,26,18)]),width=r.choice([1,2]))
+    for i in range(34): x=r.randint(4,w-6); y=r.randint(F(16.4),F(15.1)); d.rectangle((x,y,x+r.randint(2,9),y+r.randint(2,6)),fill=r.choice([(255,226,140),(226,170,80),(60,44,30),(36,28,22),(250,240,200)]))
+    d.rectangle((0,F(14.9),w,F(13.95)),fill=(44,40,36)); d.rectangle((0,F(13.95),w,F(9.7)),fill=(26,22,20))
+    for i in range(60): x=r.randint(0,w); y=r.randint(F(12.2),F(9.9)); d.rectangle((x,y,x+r.randint(3,14),y+r.randint(3,10)),fill=r.choice([(52,38,28),(70,50,32),(96,66,40),(40,32,30),(120,84,48)]))
+    d.rectangle((0,F(13.75),w,F(12.95)),fill=(12,11,12))
+    for t,a,b in (('ALES & STOUTS',18,104),('BRITISH PUB',128,198),('FISH & CHIPS',214,286)): put(im,t,(a,F(13.68),b,F(13.02)),(236,236,232),'t')
+    for x in range(22,w,40): y=F(12.3)+r.randint(0,10); d.line((x,F(12.95),x,y),fill=(60,50,40)); d.ellipse((x-7,y-3,x+7,y+6),fill=(255,206,120)); d.ellipse((x-3,y+1,x+3,y+5),fill=(255,246,210))
+    d.rectangle((0,F(9.7),w,F(8.9)),fill=(34,31,30)); vgrad(im,(40,35,30),(92,74,48),(0,F(8.9),w,h))
+    for i in range(16): x=r.randint(0,w); d.rectangle((x,r.randint(F(8.6),F(7)),x+r.randint(4,22),h),fill=r.choice([(60,48,36),(130,104,66),(44,38,34)]))
+@tile('atriumr',420,150,(150,116,70))          # right glass wall: warm wood hall, pale lit columns with ivy, 20 x 8 m
+def _(im,d,w,h):
+    r=random.Random(16); vgrad(im,(150,112,54),(104,78,42))
+    for i in range(30): x=r.randint(0,w); y=r.randint(0,h); d.rectangle((x,y,x+r.randint(10,46),y+r.randint(3,16)),fill=r.choice([(170,128,64),(124,92,46),(94,70,38),(196,152,84)]))
+    for y in range(0,h,6): d.line((0,y,w,y),fill=(112,82,42))
+    d.rectangle((0,0,w,5),fill=(214,178,104)); d.rectangle((0,int(h*.50),w,int(h*.57)),fill=(40,32,24)); d.polygon([(0,6),(110,20),(110,66),(0,76)],fill=(58,48,32))
+    for x in (150,214,290,372):
+        vgrad(im,(250,232,176),(214,188,126),(x,5,x+15,h)); d.line((x+15,5,x+15,h),fill=(120,96,56),width=2)
+        for yy in range(14,h-10,3):
+            if r.random()<.55: a=x+r.randint(-3,5); d.ellipse((a,yy,a+r.randint(3,6),yy+4),fill=r.choice([(86,104,40),(116,128,48),(66,82,34),(140,140,62)]))
+    for x in range(20,w,37): d.ellipse((x-2,12,x+2,16),fill=(255,250,210)); d.ellipse((x-1,int(h*.6)+4,x+1,int(h*.6)+6),fill=(255,240,190))
+    for x,y in ((30,92),(74,104),(118,96)): d.ellipse((x-9,y-9,x+9,y+9),fill=(246,214,120)); d.ellipse((x-5,y-6,x+5,y+4),fill=(255,248,210))
+    for i in range(46): x=r.randint(0,w); y=h-r.randint(4,28); d.rectangle((x,y,x+r.randint(4,12),h),fill=r.choice([(50,38,26),(86,66,40),(36,30,24),(150,118,70)]))
+    d.rectangle((0,h-6,w,h),fill=(34,28,22))
+@tile('lobby',256,72,(70,46,34))               # hotel lobby floor behind glass: dark wood ceiling, small lamps, seats
+def _(im,d,w,h):
+    r=random.Random(26); vgrad(im,(112,66,44),(58,40,34))
+    for x in range(0,w,8): d.line((x,0,x+6,26),fill=(92,54,36))
+    for i in range(26): x=r.randint(3,w-4); y=r.randint(6,34); d.ellipse((x-1,y-1,x+1,y+1),fill=(255,232,180))
+    for i in range(18): x=r.randint(0,w); d.rectangle((x,r.randint(44,54),x+r.randint(6,16),h),fill=r.choice([(44,34,32),(84,48,44),(60,50,50),(34,30,32)]))
+    d.line((150,46,196,46),fill=(255,214,140),width=2); d.line((160,60,178,20),fill=(250,200,130),width=1)
 def poster(name,c0,c1,c2,txt,seed):
     w,h=88,136; im=Image.new('RGB',(w,h)); vgrad(im,c0,c1); d=ImageDraw.Draw(im); r=random.Random(seed)
     d.ellipse((52,20,72,40),fill=(255,250,236))
@@ -336,35 +359,28 @@ def _(im,d,w,h):
     put(im,'エスコンフィールド北海道',(40,18,w-40,72),(255,255,255),'k',edge=(24,70,150),ew=12); rim(d,w,h,(240,240,240),4)
 
 # ---- COCONO SUSUKINO --------------------------------------------------------
-def clogo(bg,fg):
-    im=Image.new('RGB',(288,112),bg); 
-    if bg[0]>90: im.paste(T['stone'].resize((288,288)).crop((0,0,288,112)))
-    d=ImageDraw.Draw(im); put(im,'cocono',(30,10,258,70),fg,'k'); put(im,'SUSUKINO',(52,78,236,104),fg,'b'); return im
-T['c_logo']=clogo((176,132,114),(250,248,244)); T['c_logon']=clogo((8,7,7),(255,253,246))
-@tile('c_canopy',448,80,(22,20,20))
-def _(im,d,w,h): put(im,'cocono',(16,6,250,74),(255,255,255),'k'); put(im,'SUSUKINO',(266,30,436,70),(255,255,255),'b')
-@tile('c_usen',336,840,(38,38,46))
+@tile('c_usen',336,840,(9,9,13))
 def _(im,d,w,h):
-    vgrad(im,(46,46,56),(32,32,40)); rim(d,w,h,(244,244,246),8); put(im,'USEN',(58,138,w-58,222),W,'k'); put(im,'USEN-NEXT GROUP',(66,250,w-66,274),W,'b')
-    put(im,'U',(70,340,w-70,590),W,'k','fill')
-@tile('c_usenv',240,720,(24,24,28))
+    rim(d,w,h,(244,246,250),9)
+    for y in (.326,.66): d.rectangle((0,int(h*y)-3,w,int(h*y)+1),fill=(9,9,13))
+    put(im,'USEN',(int(w*.125),int(h*.238),int(w*.87),int(h*.318)),W,'k','fill'); d.line((int(w*.12),int(h*.3405),int(w*.88),int(h*.3405)),fill=(240,240,244),width=2)
+    put(im,'USEN-NEXT GROUP',(int(w*.11),int(h*.353),int(w*.89),int(h*.376)),W,'b','fill')
+    put(im,'U',(int(w*.24),int(h*.478),int(w*.74),int(h*.684)),W,'k','fill'); d.line((0,int(h*.66)-1,w,int(h*.66)-1),fill=(9,9,13),width=4)
+@tile('c_usenv',240,720,(11,11,15))
 def _(im,d,w,h):
-    rim(d,w,h,(244,244,246),9); vput(im,'お店の未来を創造する。',(92,34,148,440),W,'b')
+    rim(d,w,h,(244,246,250),9); [d.rectangle((0,int(h*y)-3,w,int(h*y)+1),fill=(11,11,15)) for y in (.326,.66)]; vput(im,'お店の未来を創造する。',(92,34,148,440),W,'b')
     for i,t in enumerate(('USEN レジ','USEN PAY','USEN MUSIC')): put(im,t,(34,478+i*74,w-34,478+i*74+34),W,'k'); d.line((40,466+i*74,w-40,466+i*74),fill=(150,150,156),width=1)
-@tile('c_banner',256,52,(250,230,120))
-def _(im,d,w,h): d.rectangle((0,0,44,h),fill=(60,160,220)); d.rectangle((w-44,0,w,h),fill=(60,160,220)); put(im,'24時まで営業中',(50,9,w-50,h-9),(30,40,90),'k')
 LIST=[('TOHO CINEMAS',(255,255,255),'b'),('アインズ&トルペ',(150,196,255),'k'),('ダイイチ',(255,84,70),'k'),('GiGO',(90,160,255),'k')]
-@tile('c_listn',336,320,(26,25,27))
+@tile('c_listn',384,352,(14,14,18))             # north wall of the corner: black slats, four names in Latin letters (photo 2027-01-02)
 def _(im,d,w,h):
-    for y in range(0,h,20): d.line((0,y,w,y),fill=(52,50,54),width=6)
-    for i,(t,c,f) in enumerate(LIST): put(im,t,(34,20+i*74,w-34,20+i*74+50),c,f)
+    for y in range(0,h,22): d.line((0,y,w,y),fill=(34,34,40),width=3)
+    put(im,'TOHO CINEMAS',(66,20,w-56,52),W,'b'); put(im,'AINZ&TULPE',(50,78,w-62,120),(64,74,214),'k',edge=(236,240,255),ew=12)
+    put(im,'Daiichi',(132,140,w-96,184),(255,58,48),'k'); put(im,'GiGO',(118,204,w-122,250),(56,152,255),'k')
 @tile('c_liste',368,512,(30,29,31))
 def _(im,d,w,h):
     for y in range(0,h,20): d.line((0,y,w,y),fill=(56,54,58),width=6)
     put(im,'COCONO SUSUKINO',(20,16,w-20,64),W,'k'); put(im,'- STREAM HOTEL -',(60,92,w-50,124),W,'t')
     for i,(t,c,f) in enumerate(LIST): put(im,t,(26,156+i*86,w-26,156+i*86+60),c,f)
-@tile('c_stream',448,56,(26,24,24))
-def _(im,d,w,h): put(im,'— STREAM HOTEL —',(12,12,w-12,h-12),(246,232,206),'t')
 def tenants(name,items,cols,w,h):
     im=Image.new('RGB',(w,h),(30,29,30)); d=ImageDraw.Draw(im); n=len(items); rows=math.ceil(n/cols); cw,chh=w/cols,h/rows
     for i,(t,bg,fg) in enumerate(items):
@@ -391,10 +407,6 @@ def _(im,d,w,h):
     for x in (60,150,214): d.rectangle((x,20,x+3,h),fill=(16,16,18))
 @tile('c_daiso',160,36,(18,18,20))
 def _(im,d,w,h): put(im,'DAISO',(12,5,w-12,h-5),(255,70,150),'k')
-@tile('c_lan',256,32,(60,54,48))               # row of paper-white lamps under the canopy
-def _(im,d,w,h):
-    for x in range(4,w,16): d.rounded_rectangle((x,3,x+10,h-4),4,fill=(255,250,236))
-
 # ---- Dai-1 and Dai-3 Green Buildings (2026-12-29) ----------------------------
 @tile('tan',96,96,(206,172,138))               # tan tile cladding of the corner stair, 2.4 x 2.4 m
 def _(im,d,w,h):
@@ -665,7 +677,7 @@ def _(im,d,w,h):
 @tile('kb_lint',170,20,(190,190,186))
 def _(im,d,w,h): put(im,'中央警察署薄野交番',(8,3,w-8,h-3),(34,34,36),'b')
 # large boards read from far away: a little smaller on the sheet
-for n,k in (('c_usen',.69),('c_usenv',.72),('kirinw',.62),('ichiban',.82),('g_maru',.77),('stad',.83),('c_liste',.78),('c_listn',.82),('kirin',.74),('su_v',.84),('g_v',.84),('t_can',.80),('t_hath',.88),('t_prom',.84),('t_beer',.90),('n_kai',.90),('c_stream',.78),('c_canopy',.90),('t_v3',.88),('n_teal',.88),('n_dark',.88),('atrium',.87),('g_city',.86),('g_sapp',.92)):
+for n,k in (('c_usen',.69),('c_usenv',.72),('kirinw',.62),('ichiban',.82),('g_maru',.77),('stad',.83),('c_liste',.78),('c_listn',.82),('kirin',.74),('su_v',.84),('g_v',.84),('t_can',.80),('t_hath',.88),('t_prom',.84),('t_beer',.90),('n_kai',.90),('t_v3',.88),('n_teal',.88),('n_dark',.88),('atrium',.87),('g_city',.86),('g_sapp',.92)):
     T[n]=T[n].resize((round(T[n].width*k),round(T[n].height*k)),Image.LANCZOS)
 
 # ---- pack -------------------------------------------------------------------
