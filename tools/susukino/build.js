@@ -188,9 +188,9 @@ function susukino(){PART='su';
  // sleeve signs
  W.vert(wl-.35,20.6,27.0,1.35,.42,.75,'su_v',1.05);
  N.vert(.35,22.4,27.4,1.05,.36,.75,'su_v',1.0);N.vert(.35,9.0,13.2,1.0,.34,.55,'otaru',1.0);
- // the three lit boards on the cut corner (2026-12-31): yellow picture, red letters, white board
- CH.box(.2,8.42,4.2,22.45,0,.40,BLK,DARK,'');
- CH.sign(.25,8.37,4.3,9.0,.40,.58,'su_blk',.98,{side:DARK});CH.sign(.8,7.8,9.35,11.65,.40,.52,'su_nkt',1.5,{side:DARK});CH.sign(.45,8.17,11.9,22.3,.40,.58,'su_nk',.98,{side:DARK});
+ // board on the corner: case and rims (the picture itself is hung by the page)
+ CH.box(.2,8.42,4.2,22.45,0,.55,M('white',{c:[.88,.87,.85],em:.35,glow:[.62,.56,.50]}),RIM,'');
+ CH.box(.2,8.42,9.0,9.2,.55,.62,RIM);
  for(let i=0;i<4;i++){const x=1.2+i*2.05;beam(CH.P(x,22.5,.5),CH.P(x,23.0,1.7),.04,DARK);CH.box(x-.28,x+.28,22.9,23.06,1.5,1.85,DARK,DARK);CH.flat(x-.22,x+.22,22.89,1.55,1.8,M('white',{c:[1,.97,.9],em:1.5}),true);}
  return{board:CH};}
 

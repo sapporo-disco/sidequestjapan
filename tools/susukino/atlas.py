@@ -243,27 +243,6 @@ def _(im,d,w,h): put(im,'すすきのビル',(8,5,w-8,34),(24,24,26),'b'); d.rec
 def _(im,d,w,h): put(im,'SUSUKINO BLD.',(20,14,w-20,h-14),(222,208,180),'b',shear=.18)
 @tile('su_bldn',352,64,(20,18,18))
 def _(im,d,w,h): put(im,'SUSUKINO BLD.',(20,14,w-20,h-14),(48,44,44),'b')
-@tile('su_nk',240,316,(236,206,60))             # yellow board: a sheaf of wheat over bands of red, white and blue (no figure, no mark)
-def _(im,d,w,h):
-    vgrad(im,(246,224,96),(228,186,40)); 
-    for y0,c in ((226,(250,250,246)),(238,(34,86,176)),(268,(250,250,246)),(276,(214,44,40))): d.polygon([(0,y0+18)]+[(x,y0+12*math.sin(x/38)) for x in range(0,w+4,4)]+[(w,h),(0,h)],fill=c)
-    for i in range(9):
-        a0=-math.pi/2+(i-4)*.17; x0,y0=w/2,250; L=208-abs(i-4)*9; d.line((x0,y0,x0+L*math.cos(a0),y0+L*math.sin(a0)),fill=(128,86,20),width=4)
-        for k in range(9):
-            t=.52+k*.058; x,y=x0+L*math.cos(a0)*t,y0+L*math.sin(a0)*t; [d.ellipse((x+q-6,y-9,x+q+6,y+5),fill=(250,204,62),outline=(130,84,20)) for q in (-6,6)]
-    d.rounded_rectangle((w/2-17,196,w/2+17,210),4,fill=(214,44,40)); rim(d,w,h,(30,28,28),4)
-@tile('su_nkt',320,56,(16,14,15))
-def _(im,d,w,h): put(im,'NIKKA',(20,6,w-20,h-6),(236,40,30),'s','fill')
-@tile('su_blk',400,196,(232,230,250))
-def _(im,d,w,h):
-    vgrad(im,(206,204,240),(232,232,250)); put(im,'クセの',(22,18,82,38),(24,24,28),'b'); put(im,'ない',(22,42,62,62),(24,24,28),'b'); put(im,'クリアな味わい',(22,66,104,82),(24,24,28),'b')
-    # bottle and glasses, drawn four times as large and then made small
-    g=im.resize((w*4,h*4),Image.BICUBIC); D=ImageDraw.Draw(g); z=lambda *a:[v*4 for v in a]
-    for x,y in ((206,64),(196,96)): D.arc(z(x+44,y+20,x+72,y+64),-90,90,fill=(140,142,176),width=18); D.rounded_rectangle(z(x,y,x+52,y+88),24,fill=(246,206,124),outline=(140,142,176),width=11); D.rectangle(z(x+4,y+4,x+48,y+16),fill=(255,255,255))
-    q=Image.new('RGBA',(360,720),(206,112,24,0)); e=ImageDraw.Draw(q); e.polygon(z(36,18,54,18,58,48,80,66,80,168,10,168,10,66,32,48),fill=(206,112,24,255)); e.rounded_rectangle(z(34,0,56,20),12,fill=(20,18,18,255)); e.rectangle(z(14,86,76,150),fill=(18,18,20,255)); e.line(z(18,72,18,84),fill=(250,190,90,255),width=14)
-    q=q.rotate(-12,Image.BICUBIC,expand=True); g.paste(q,(96*4,2*4),q); im=g.resize((w,h),Image.LANCZOS); d=ImageDraw.Draw(im)
-    put(im,'BLACK',(276,76,386,108),(16,16,20),'k'); put(im,'ハイボール',(278,114,386,128),(24,24,28),'b'); put(im,'Clear',(300,134,362,156),(180,130,60),'t',shear=.2)
-    rim(d,w,h,(250,250,252),3); return im
 @tile('otaru',44,176,(248,246,240))
 def _(im,d,w,h): rim(d,w,h,(40,40,44),2); vput(im,'おたる亭',(8,10,w-8,h-10),(20,20,22),'t')
 @tile('kirin',112,216,(212,34,40))

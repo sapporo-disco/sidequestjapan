@@ -16,7 +16,7 @@ node tools/check_susukino.js --selftest
 - 場所: a=交差点の中心から東へm、b=南へm（駅の `STN.W` と同じ）。寸法は build.js の中にそのまま書いてある。
 - ページ側: `underground.js` の `FACE`。届くまでと検査では同じ外形の箱（`FACE.block`）が立つ。`?face=0` で箱のまま。
 - 夜: `uD` で昼と夜の色を混ぜるだけ。光の計算は足していない。
-- 角のニッカの看板は、人の絵を描かない（麦の束と色の帯）。前は underground.js の `nikkaSign()` が人の絵を描いていた。v241 で焼いた板 `su_nk` `su_nkt` `su_blk` に替えた。
+- 角のニッカの看板は前からある `nikkaSign()` の絵のまま（01-02 アニキ「ニッカの看板は前の方がいい」）。枠だけ build.js。触らない。
 - マスコット・会社の印は描かない。店名は普通の字。
 
 - 2組に分かれている（v240）。`face`（絵 atlas.py）= su g2 co g3 st、`face2`（絵 atlas2.py）= ke 恵愛ビルとカラオケ館・ck 時計塔・ne アサヒの角と2Mと北星・nh ニュー北星ビルとKITAKOと東横イン・kb 交番・g1 第1グリーンビル。交番と第1の絵は atlas.py が描いて2枚目に入れる（`SECOND`）。

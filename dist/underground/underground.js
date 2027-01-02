@@ -5643,6 +5643,156 @@ TVT.frame=function(day,time){if(!TVT.pts)return;var U=TVT.uni,d=Math.max(0,Math.
  // --- Susukino Station: NIKKA sign + ferris wheel ---
  // NIKKA sign (Susukino crossing): pale board, red cap and beard,
  // wheat sheaf and glass, red NIKKA letters, ad panel below.
+ (function nikkaSign(){
+  // Susukino Building (Minami 4 Nishi 3-3, SE corner of the crossing). The
+  // body is one of the three FACE buildings (tools/susukino/); here only the
+  // painted board on the cut corner, hung where Street View 2025-08 shows it.
+  var cv=document.createElement('canvas');cv.width=640;cv.height=1024;
+  var g=cv.getContext('2d');
+  // 5th-generation board (2026): pale ground, King of Blenders in a
+  // red flat cap with a blue band, orange-red beard, red robe, white
+  // ruff collar, blue sleeves, glass raised to his mouth in one hand
+  // and a wheat sheaf in the other; red NIKKA letters on a cream band
+  // below. No crown, no navy ground, no bulb border on the real board.
+  var bg=g.createLinearGradient(0,0,0,860);
+  bg.addColorStop(0,'#eef4f8');bg.addColorStop(1,'#cfdde8');
+  g.fillStyle=bg;g.fillRect(0,0,640,860);
+  g.lineJoin='round';
+  function poly(pts,fill,stroke,lw){g.beginPath();g.moveTo(pts[0][0],pts[0][1]);
+   for(var i=1;i<pts.length;i++)g.lineTo(pts[i][0],pts[i][1]);
+   g.closePath();if(fill){g.fillStyle=fill;g.fill();}
+   if(stroke){g.strokeStyle=stroke;g.lineWidth=lw||6;g.stroke();}}
+  // blue sleeves / shoulders behind the robe
+  poly([[70,860],[90,600],[190,500],[250,860]],'#2c4a8e','#1c2c50',7);
+  poly([[570,860],[545,590],[445,500],[390,860]],'#2c4a8e','#1c2c50',7);
+  // red robe with fold shading
+  poly([[170,860],[205,560],[320,505],[435,560],[470,860]],'#c22e22','#7e1a12',7);
+  poly([[250,860],[275,585],[320,560],[300,860]],'rgba(0,0,0,0.16)');
+  poly([[360,860],[345,575],[395,600],[420,860]],'rgba(255,255,255,0.13)');
+  g.strokeStyle='rgba(90,15,10,0.65)';g.lineWidth=5;
+  [235,320,405].forEach(function(x){g.beginPath();g.moveTo(x,600);
+   g.quadraticCurveTo(x-12,730,x-6,855);g.stroke();});
+  // white ruff collar (zigzag)
+  var ruff=[];for(var ri=0;ri<=12;ri++){var ra=Math.PI*(ri/12);
+   ruff.push([320+Math.cos(ra)*128,505+Math.sin(ra)*62+(ri%2?16:-6)]);}
+  ruff.push([448,470],[192,470]);
+  poly(ruff,'#f6f2e8','#8a7a5c',6);
+  // face, three-quarter, looking down-left
+  var face=g.createLinearGradient(210,180,430,480);
+  face.addColorStop(0,'#f0c8a0');face.addColorStop(1,'#d99e6e');
+  g.fillStyle=face;g.beginPath();
+  g.moveTo(228,300);g.quadraticCurveTo(235,185,330,175);
+  g.quadraticCurveTo(425,185,420,305);g.quadraticCurveTo(415,420,330,445);
+  g.quadraticCurveTo(245,425,228,300);g.fill();
+  g.strokeStyle='#7a4a28';g.lineWidth=6;g.stroke();
+  g.fillStyle='rgba(200,110,70,0.35)';
+  g.beginPath();g.ellipse(262,360,34,24,0.3,0,6.29);g.fill();   // cheek
+  // ear
+  g.fillStyle='#e2ac7c';g.beginPath();g.ellipse(414,330,20,30,0,0,6.29);g.fill();
+  g.strokeStyle='#7a4a28';g.lineWidth=5;g.stroke();
+  // brows, eyes (glancing left), nose
+  g.strokeStyle='#5a3418';g.lineWidth=11;g.lineCap='round';
+  g.beginPath();g.moveTo(238,282);g.quadraticCurveTo(272,268,304,280);g.stroke();
+  g.beginPath();g.moveTo(332,276);g.quadraticCurveTo(362,264,390,276);g.stroke();
+  g.fillStyle='#fff';
+  g.beginPath();g.ellipse(272,302,23,12,0,0,6.29);g.fill();
+  g.beginPath();g.ellipse(360,298,21,11,0,0,6.29);g.fill();
+  g.fillStyle='#26303c';
+  g.beginPath();g.arc(262,303,8,0,6.29);g.arc(350,299,8,0,6.29);g.fill();
+  g.strokeStyle='rgba(122,74,40,0.9)';g.lineWidth=7;
+  g.beginPath();g.moveTo(316,300);g.quadraticCurveTo(300,345,292,362);
+  g.quadraticCurveTo(306,376,326,368);g.stroke();
+  // orange-red beard, long and pointed, with strand strokes
+  var beard=g.createLinearGradient(0,350,0,700);
+  beard.addColorStop(0,'#d8542a');beard.addColorStop(1,'#a83a18');
+  g.fillStyle=beard;g.beginPath();
+  g.moveTo(232,340);g.quadraticCurveTo(240,520,292,640);
+  g.quadraticCurveTo(315,700,338,640);g.quadraticCurveTo(405,540,416,345);
+  g.quadraticCurveTo(370,430,322,432);g.quadraticCurveTo(272,430,232,340);
+  g.fill();g.strokeStyle='#6e2810';g.lineWidth=6;g.stroke();
+  g.strokeStyle='rgba(255,170,90,0.55)';g.lineWidth=5;
+  for(var bs=-3;bs<=3;bs++){g.beginPath();g.moveTo(322+bs*24,445);
+   g.quadraticCurveTo(318+bs*30,560,330+bs*9,655);g.stroke();}
+  g.strokeStyle='rgba(110,40,16,0.6)';
+  for(var bs2=-2;bs2<=2;bs2++){g.beginPath();g.moveTo(334+bs2*26,450);
+   g.quadraticCurveTo(336+bs2*28,555,338+bs2*8,640);g.stroke();}
+  // moustache over the mouth
+  g.fillStyle='#c24820';g.beginPath();
+  g.moveTo(252,408);g.quadraticCurveTo(320,378,392,406);
+  g.quadraticCurveTo(360,448,320,442);g.quadraticCurveTo(282,448,252,408);g.fill();
+  g.strokeStyle='#6e2810';g.lineWidth=5;g.stroke();
+  // red flat cap with blue band, tilted
+  g.save();g.translate(322,168);g.rotate(-0.10);
+  g.fillStyle='#2c4a8e';g.beginPath();g.ellipse(0,26,122,34,0,0,6.29);g.fill();
+  g.strokeStyle='#16264a';g.lineWidth=6;g.stroke();
+  var cap=g.createLinearGradient(-120,-70,120,30);
+  cap.addColorStop(0,'#e0483a');cap.addColorStop(1,'#b02820');
+  g.fillStyle=cap;g.beginPath();
+  g.moveTo(-128,18);g.quadraticCurveTo(-118,-62,-20,-78);
+  g.quadraticCurveTo(95,-88,128,-30);g.quadraticCurveTo(138,8,110,24);
+  g.quadraticCurveTo(0,52,-128,18);g.fill();
+  g.strokeStyle='#6e1a12';g.lineWidth=6;g.stroke();
+  g.fillStyle='rgba(255,255,255,0.20)';g.beginPath();
+  g.ellipse(-38,-48,58,17,-0.18,0,6.29);g.fill();
+  g.restore();
+  // right hand (viewer left) raising a small glass to his mouth
+  g.strokeStyle='rgba(210,228,240,0.98)';g.lineWidth=7;
+  poly([[196,392],[252,392],[244,452],[204,452]],'rgba(240,170,70,0.92)','rgba(120,90,60,0.9)',5);
+  g.fillStyle='#e8b184';g.beginPath();g.ellipse(218,478,40,52,0.35,0,6.29);g.fill();
+  g.strokeStyle='#7a4a28';g.lineWidth=5;g.stroke();
+  [448,474,500].forEach(function(y){g.beginPath();
+   g.ellipse(238,y,30,14,0.25,0,6.29);g.fillStyle='#eec096';g.fill();g.stroke();});
+  // wheat sheaf in the other hand (viewer right)
+  g.strokeStyle='#c9922e';g.lineWidth=6;
+  for(var wi=-3;wi<=3;wi++){g.beginPath();g.moveTo(452,640);
+   g.quadraticCurveTo(470+wi*22,470,478+wi*30,300+Math.abs(wi)*26);g.stroke();}
+  for(var wg=0;wg<26;wg++){var wa2=(wg%7)-3,wrow=Math.floor(wg/7);
+   var wx=478+wa2*30+(wrow%2?9:-9),wy=300+Math.abs(wa2)*26+wrow*44;
+   g.fillStyle=wg%2?'#e8b84a':'#d8a032';g.beginPath();
+   g.ellipse(wx,wy,13,24,wa2*0.22,0,6.29);g.fill();
+   g.strokeStyle='rgba(140,95,20,0.7)';g.lineWidth=3;g.stroke();}
+  g.fillStyle='#e8b184';g.beginPath();g.ellipse(452,652,42,50,-0.3,0,6.29);g.fill();
+  g.strokeStyle='#7a4a28';g.lineWidth=5;g.stroke();
+  [622,648,674].forEach(function(y){g.beginPath();
+   g.ellipse(430,y,29,14,-0.2,0,6.29);g.fillStyle='#eec096';g.fill();g.stroke();});
+  // cream band with red NIKKA lettering
+  g.fillStyle='#f4efe2';g.fillRect(0,860,640,164);
+  g.fillStyle='#c22e22';g.textAlign='center';
+  g.font='italic 900 128px Georgia,"Times New Roman",serif';
+  g.fillText('NIKKA',320,988);
+  g.strokeStyle='#3a3f46';g.lineWidth=8;g.strokeRect(4,4,632,1016);
+  // board stack on the chamfered NW wall, facing the crossing.
+  // Real board is about 7.5m wide; drawn 11m wide so it reads at
+  // map scale, but stacked within the 29m building height:
+  // king board + NIKKA band, ad panel, SUSUKINO BLD. band, shops.
+  // advertisement panel below the board (BLACK highball) and the
+  // SUSUKINO BLD. band, as in the real building frontage
+  var acv=document.createElement('canvas');acv.width=640;acv.height=384;
+  var ag=acv.getContext('2d');
+  ag.fillStyle='#f2f4f6';ag.fillRect(0,0,640,384);
+  ag.fillStyle='#c97a1e';ag.beginPath();                    // bottle
+  ag.moveTo(215,60);ag.lineTo(245,60);ag.lineTo(248,120);
+  ag.quadraticCurveTo(285,150,285,210);ag.lineTo(285,340);
+  ag.quadraticCurveTo(285,362,262,362);ag.lineTo(198,362);
+  ag.quadraticCurveTo(175,362,175,340);ag.lineTo(175,210);
+  ag.quadraticCurveTo(175,150,212,120);ag.closePath();ag.fill();
+  ag.fillStyle='#2c2c2c';ag.fillRect(212,42,36,22);
+  ag.fillStyle='#1c1c1c';ag.fillRect(188,215,84,105);
+  ag.fillStyle='#f2c230';ag.font='700 26px sans-serif';ag.textAlign='center';
+  ag.fillText('BLACK',230,262);
+  ag.fillStyle='rgba(240,225,190,0.85)';                   // highball glass
+  ag.beginPath();ag.moveTo(320,110);ag.lineTo(420,110);ag.lineTo(408,350);
+  ag.lineTo(332,350);ag.closePath();ag.fill();
+  ag.strokeStyle='rgba(150,160,170,0.9)';ag.lineWidth=5;ag.stroke();
+  ag.fillStyle='#1c1c1c';ag.font='900 58px sans-serif';ag.textAlign='left';
+  ag.fillText('BLACK',440,240);
+  ag.font='italic 700 44px Georgia,serif';ag.fillStyle='#b08a4e';
+  ag.fillText('Clear',445,300);
+  ag.fillStyle='#333';ag.font='700 30px sans-serif';
+  ag.fillText('クセのない',36,120);ag.fillText('クリアな味わい',36,162);
+  ag.strokeStyle='#3a3f46';ag.lineWidth=6;ag.strokeRect(3,3,634,378);
+  FACE.board(cv,8.0,12.9,15.72);FACE.board(acv,8.0,4.65,6.62);
+ })();
  var wheel=new THREE.Group();wheel.position.set(-89,55.75,323);wheel.rotation.y=0.184; // nORIA: diameter 44.5m, top 78m, on Norbesa roof
  var rim=new THREE.Mesh(new THREE.TorusGeometry(22.25,0.85,8,56),
   new THREE.MeshBasicMaterial({color:0xe8edf2,transparent:true,opacity:0.98,depthWrite:false}));
